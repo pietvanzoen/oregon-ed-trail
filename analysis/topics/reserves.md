@@ -64,22 +64,23 @@ triggers page](reserves-trigger.md) covers the three tests and each forecast so 
 
 ### Positions on record
 
-Gov. Tina Kotek's 2027-29 recommended budget describes no draw on the fund's balance and counts its forecasted ending
-balance toward the state's reserves [SRC:gov/budget/2027-29_gb_revenue.pdf p.2] [SRC:gov/budget/2027-29_gb_revenue.pdf p.9].
-In November 2026 Kotek said tapping one-time reserves for Portland Public Schools' budget problems goes against
-enrollment-driven state investment [NEWS:NEWS-2026-katu-kotek-pps-1], and at a May 2026 forum the two Ways and Means
-co-chairs at the time saw no reason to tap the fund that year [NEWS:NEWS-20260510-wweek-1]. On the other side, a newly
-elected House member suggested in November 2026 drawing on the fund as a bridge while lawmakers work on a longer-term
-plan [NEWS:NEWS-20261112-katu-2].
+Gov. Tina Kotek's 2027-29 Governor's Recommended Budget expects $347.3 million of lottery money to go into the fund in
+2027-29 [SRC:gov/budget/2027-29_gb_revenue.pdf p.9], and expects its ending balance and the Rainy Day Fund's together to
+equal 8.4% of 2027-29 General Fund expenditures [SRC:gov/budget/2027-29_gb_revenue.pdf p.2]. In 2026, Kotek said
+tapping one-time reserves for Portland Public Schools' budget problems goes against enrollment-driven state investment
+[NEWS:NEWS-2026-katu-kotek-pps-1], and the Ways and Means co-chairs at the time saw no reason for a draw that year
+[NEWS:NEWS-20260510-wweek-1], while Portland Public Schools asked for $500 million from the fund to buy down pension
+rates statewide [NEWS:NEWS-20261102-opb-1] and a House member-elect suggested using it as a bridge
+[NEWS:NEWS-20261112-katu-2].
 
 In November 2026, Rep. Ricki Ruiz, D-District 50 (Gresham) [SRC:legislature/members/ruiz.html], described an initial
 proposal for targeted, one-time Public Employees Retirement System (PERS) relief from the fund. The archive's only
 record of it is one social media post, which names no amount or bill
-[SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt]. PERS contributions are an ongoing cost, so the
-objection to one-time money for ongoing costs that a Ways and Means co-chair raised in May 2026
-[NEWS:NEWS-20260510-wweek-1], and that legislative leaders raised as Kotek described them in October 2026
-[NEWS:NEWS-20261102-opb-1], could also apply to Ruiz's proposal, though his post doesn't say what
-form the relief would take. What districts pay PERS in 2027-29, and why the rate rises for districts whose prepaid
+[SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt]. Sen. Kate Lieber, D-District 14 (Beaverton & Southwest Portland) [SRC:legislature/members/lieber.html], then a Ways
+and Means co-chair, in May 2026 [NEWS:NEWS-20260510-wweek-1] and, as Kotek described them in October 2026, legislative
+leaders [NEWS:NEWS-20261102-opb-1] warned that paying ongoing costs with one-time money leaves a cliff later. PERS
+contributions are an ongoing cost, so that objection could also apply to Ruiz's proposal, though his post doesn't say
+what form the relief would take. What districts pay PERS in 2027-29, and why the rate rises for districts whose prepaid
 pension accounts run out, is on `topics/cost-drivers.md`.
 
 ### Past draws and the 2021 veto
@@ -257,6 +258,11 @@ million balance projected for the end of 2025-27 in the December 2026 forecast [
   investments for economic development priorities throughout the state." After deposits and that transfer, the Rainy
   Day Fund is expected to end 2027-29 at $2,053.7 million, which with the forecasted Education Stability Fund ending
   balance "equates to 8.4% of 2027-29 General Fund expenditures" [SRC:gov/budget/2027-29_gb_revenue.pdf p.2].
+- The Education Stability Fund receives 18% of lottery transfers until its balance equals 5% of General Fund
+  revenues. "A total of $347.3 million is expected to be deposited in the Education Stability Fund in the 2027-29
+  biennium. Of this amount, 10% is dedicated to the Oregon Growth Account. The remaining 90%, or $312.5 million, will
+  be available for the support of general education in Oregon." The 5% threshold isn't forecast to be reached
+  [SRC:gov/budget/2027-29_gb_revenue.pdf p.9].
 
 ## Derived figures
 
