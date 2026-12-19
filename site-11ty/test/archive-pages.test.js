@@ -369,7 +369,7 @@ describe("home", () => {
     const html = buildHome(ctx(rows(["2026-12-10", "Past"], ["2026-12-12", "Today"], ["2027-01-05", "Later"]))).html;
     assert.match(
       html,
-      /<h2 id="coming-up">Coming up<\/h2><p class="cu-event"><strong>Dec\. 12, 2026:<\/strong> Today note/,
+      /<h2 id="coming-up">Coming up<\/h2><p class="cu-event cu-clamp"><strong>Dec\. 12, 2026:<\/strong> Today note/,
     );
     assert.ok(!html.includes("Past") && !html.includes("Later"));
   });
@@ -384,6 +384,18 @@ describe("home", () => {
     assert.match(
       buildHome(ctx(rows(["2027-01-30 to 02-02", "Session"]))).html,
       /<strong>Jan\. 30-Feb\. 2, 2027:<\/strong>/,
+    ));
+  it("shows a row's bold headline, as plain text, unclamped", () => {
+    const html = buildHome(
+      ctx(rows(["2026-12-12", "**[Wagner](/people/wagner/) names chairs** (the Senate's): a long list"])),
+    ).html;
+    assert.match(html, /<p class="cu-event"><strong>Dec\. 12, 2026:<\/strong> Wagner names chairs note<\/p>/);
+    assert.ok(!html.includes("long list"));
+  });
+  it("shows a row without a headline as plain text, clamped", () =>
+    assert.match(
+      buildHome(ctx(rows(["2026-12-12", "[Kotek](/people/kotek/) acts: a & b"]))).html,
+      /<p class="cu-event cu-clamp"><strong>Dec\. 12, 2026:<\/strong> Kotek acts: a &#38; b note<\/p>/,
     ));
   it("leaves Coming up out when every row is past", () =>
     assert.ok(!buildHome(ctx(rows(["2026-12-10", "Past"]))).html.includes("Coming up")));

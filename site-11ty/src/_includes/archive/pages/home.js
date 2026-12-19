@@ -53,11 +53,13 @@ export function buildHome(ctx) {
       .join("") +
     `</div>${art ? `<div class="hero-art">${inline(art)}</div>` : ""}</div></section>`;
 
-  // Coming up: the next key row of timeline.md dated today or later
+  // Coming up: the next key row of timeline.md dated today or later, as plain text (links are unreadable on the dark
+  // card): its headline, or the whole event cut at three lines (adr/20261219-1254-timeline-headlines.md)
   const next = parseTimelineRows(timeline).find((r) => r.date.length === 10 && r.date >= today && !r.reason);
   const coming = next
     ? `<section class="coming-up" aria-labelledby="coming-up">${renderIcon("calendar", "i cu-icon")}<div class="cu-text">` +
-      `<h2 id="coming-up">Coming up</h2><p class="cu-event"><strong>${formatApDate(next.date, next.end)}:</strong> ${inline(`${next.event} ${next.source}`)}</p></div>` +
+      `<h2 id="coming-up">Coming up</h2><p class="cu-event${next.headline ? "" : " cu-clamp"}"><strong>${formatApDate(next.date, next.end)}:</strong> ` +
+      `${escapeHtml(toPlainText(next.headline ?? next.event))} ${inline(next.source)}</p></div>` +
       `<p class="cu-more"><a href="/timeline/">All dates</a></p></section>`
     : "";
 

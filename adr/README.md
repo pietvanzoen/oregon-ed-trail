@@ -129,3 +129,4 @@ The concrete signal that should reopen this.
 | [2026-12-18](20261218-1704-auto-merge-vetted-source-prs.md) | A vetted sources PR that only adds documents from official hosts is approved and merged by a workflow |
 | [2026-12-18](20261218-1844-function-names-and-size-limits.md) | Module-level site functions start with a verb from a fixed list; function size limits only go down |
 | [2026-12-19](20261219-0110-timeline-event-types.md) | Timeline rows carry a type chosen for parents (Money, Public meeting, Rules for schools, Statements, Leadership, Districts, Key dates); committee meetings are listed before their agenda, with their own feed |
+| [2026-12-19](20261219-1254-timeline-headlines.md) | A long timeline row may open with its headline in bold; the home page Coming up card and the calendar feeds show it |
