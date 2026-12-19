@@ -33,6 +33,21 @@ describe("parseTimelineRows", () => {
   });
 });
 
+describe("parseTimelineRows headline", () => {
+  it("takes the event's opening bold words as its headline, none without them", () => {
+    const [a, b] = parseTimelineRows(
+      "| 2027-01-19 | Leadership | **Wagner issues [assignments](/x/)** (Senate's): Sen. A | x |\n| 2027-01-20 | Key dates | Day **160** | x |",
+    );
+    assert.equal(a.headline, "Wagner issues [assignments](/x/)");
+    assert.equal(b.headline, undefined);
+  });
+  it("uses the headline as a calendar event's title, and the whole event as its description", () =>
+    assert.match(
+      toIcsCalendar(parseTimelineRows("| 2027-02-01 | Money | **Forecast out**: details | x |"), "2027-01-01"),
+      /SUMMARY:Forecast out\r\nDESCRIPTION:Forecast out: details\r\n/,
+    ));
+});
+
 describe("toIcsCalendar", () => {
   const ics = toIcsCalendar(parseTimelineRows(TEXT), "2027-01-20");
   it("lists key rows from today on: not past rows, minor rows or month-only dates", () => {

@@ -7,8 +7,10 @@ import { toPlainText } from "./format.js";
 
 const ROW = /^\| (\d{4}-\d{2}(?:-\d{2})?)(?: to (\d{2}-\d{2}))? \| ([A-Za-z ]+) \| (.+?) \| (.*) \|$/;
 const MINOR = / \(minor: ([^()]+)\)$/;
+const HEADLINE = /^\*\*(.+?)\*\*/; // adr/20261219-1254-timeline-headlines.md
 
-/** Each dated row: { line, date, end, type, event, reason, source }; reason is set only on a minor row. */
+/** Each dated row: { line, date, end, type, event, headline, reason, source }; reason is set only on a minor row,
+ * headline only on a row whose event opens in bold. */
 export function parseTimelineRows(text) {
   return text
     .split("\n")
@@ -16,7 +18,8 @@ export function parseTimelineRows(text) {
     .filter(Boolean)
     .map(([line, date, end, type, event, source]) => {
       const minor = event.match(MINOR);
-      return { line, date, end, type, event: minor ? event.slice(0, minor.index) : event, reason: minor?.[1], source };
+      const text = minor ? event.slice(0, minor.index) : event;
+      return { line, date, end, type, event: text, headline: text.match(HEADLINE)?.[1], reason: minor?.[1], source };
     });
 }
 
@@ -97,7 +100,7 @@ export function toIcsCalendar(rows, today, name = "K-12 funding dates") {
       const last = r.end
         ? `${em < m ? y + 1 : y}-${String(em).padStart(2, "0")}-${String(ed).padStart(2, "0")}`
         : r.date;
-      const summary = toPlainText(r.event);
+      const summary = toPlainText(r.headline ?? r.event);
       return [
         "BEGIN:VEVENT",
         `UID:${uid}@oregonedtrail.org`,
@@ -105,6 +108,7 @@ export function toIcsCalendar(rows, today, name = "K-12 funding dates") {
         `DTSTART;VALUE=DATE:${r.date.replace(/-/g, "")}`,
         `DTEND;VALUE=DATE:${formatIcsDate(computeDayAfter(last))}`,
         `SUMMARY:${escapeIcsText(summary)}`,
+        ...(r.headline ? [`DESCRIPTION:${escapeIcsText(toPlainText(r.event))}`] : []),
         `CATEGORIES:${escapeIcsText(r.type)}`,
         `URL:${SITE}/timeline/`,
         "END:VEVENT",
