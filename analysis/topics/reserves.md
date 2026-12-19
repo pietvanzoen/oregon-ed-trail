@@ -53,6 +53,13 @@ deposits, set at 18% of net lottery proceeds until the fund reaches its cap [SRC
 Withdrawals from the Education Stability Fund must go to public education [SRC:fiscal/lro/2025-11_reserve-funds.pdf p.1],
 which the Legislative Fiscal Office describes as K-12 and post-secondary education [SRC:fiscal/lfo/2020-09_budget-reserve-funds.pdf p.2].
 The archive has no source that says whether paying down districts' pension costs counts.
+In November 2026, Rep. Ricki Ruiz, D-District 50 (Gresham) [SRC:legislature/members/ruiz.html], described an initial
+proposal for targeted, one-time Public Employees Retirement System (PERS) relief from the fund. The archive's only
+record of it is one social media post, which names no amount or bill
+[SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt]. Sen. Kate Lieber, a Ways and Means co-chair, warned
+at a May 2026 forum that paying ongoing costs with one-time money leaves a cliff later [NEWS:NEWS-20260510-wweek-1]. PERS
+contributions are an ongoing cost, so that objection could also apply to Ruiz's proposal, though his post doesn't say
+what form the relief would take. What districts pay PERS in 2027-29 is on `topics/cost-drivers.md`.
 
 ### Whether an economic trigger is met
 
@@ -61,33 +68,6 @@ trigger or the Governor's emergency declaration, unless a 2027 forecast is low e
 makes the finding, and no archived source from the Legislative Fiscal Office, the Legislative Revenue Office, the
 forecasters or Legislative Counsel (the Legislature's lawyers) says whether any trigger is met now. The [economic
 triggers page](reserves-trigger.md) covers the three tests and each forecast so far.
-
-### Positions on record
-
-Gov. Tina Kotek's 2027-29 recommended budget describes no draw on the fund's balance
-[SRC:gov/budget/2027-29_gb_revenue.pdf p.2] [SRC:gov/budget/2027-29_gb_revenue.pdf p.9]. In October 2026 she said using
-the fund was up to the Legislature [NEWS:NEWS-20261102-opb-1], and at a Nov. 6, 2026, press conference she said tapping
-one-time reserves for Portland Public Schools' budget problems goes against enrollment-driven state investment
-[NEWS:NEWS-2026-katu-kotek-pps-1]. At a May 7, 2026, forum the Ways and Means co-chairs at the time saw no reason for a
-draw that year [NEWS:NEWS-20260510-wweek-1]. For a draw, Portland Public Schools asked in November 2026 for $500 million
-from the fund to buy down pension rates statewide [NEWS:NEWS-20261102-opb-1]. Tammy Carpenter, D-District 27
-(Beaverton and Cedar Hills), who won a House seat in the Nov. 3, 2026, election (unofficial results), suggested drawing
-on the fund to help schools while lawmakers work on a longer-term funding plan [NEWS:NEWS-20261112-katu-2]
-[SRC:legislature/members/2026-11-03_general-election-results_state-representative.html]
-[SRC:legislature/members/helm.html].
-
-In November 2026, Rep. Ricki Ruiz, D-District 50 (Gresham) [SRC:legislature/members/ruiz.html], described an initial
-proposal for targeted, one-time Public Employees Retirement System (PERS) relief from the fund. The archive's only
-record of it is one social media post, which names no amount or bill
-[SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt].
-
-Sen. Kate Lieber, D-District 14 (Beaverton & Southwest Portland)
-[SRC:legislature/members/lieber.html], a Ways and Means co-chair, warned at the May 2026 forum that paying ongoing costs
-with one-time money leaves a cliff later [NEWS:NEWS-20260510-wweek-1]. In October 2026 Kotek described legislative
-leaders' argument against one-time money the same way [NEWS:NEWS-20261102-opb-1]. PERS contributions
-are an ongoing cost, so that objection could also apply to Ruiz's proposal, though his post doesn't say
-what form the relief would take. What districts pay PERS in 2027-29, and why the rate rises for districts whose prepaid
-pension accounts run out, is on `topics/cost-drivers.md`.
 
 ### Past draws and the 2021 veto
 
