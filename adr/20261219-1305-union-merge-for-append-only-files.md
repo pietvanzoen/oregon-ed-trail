@@ -20,14 +20,17 @@ path's manifest records must also stay in fetch-time order (the last one is the 
 add two What's new rows with the same date, page and kind. Duplicate queue paths and URLs were already errors.
 `adr/README.md` drops its index table; `make adrs` lists the records.
 
-Union merge only helps git run locally. Tested: `git merge` and `git rebase` both keep both lines once the branch has
-this `.gitattributes`; a branch cut before it still conflicts on the merge that brings it in (git reads the attribute
-from the branch being merged into). GitHub's merge button, "Update branch" and its "can be merged" check ignore it
-([community discussion 9288](https://github.com/orgs/community/discussions/9288)), and a conflicting PR can't merge.
-So the `merge-main-into-prs` Action, after each push to main, merges main into every open same-repo PR that GitHub
-marks as conflicting, with git, and pushes with the fetch bot's deploy key so the PR's checks rerun. A conflict git
-can't resolve gets the `merge-conflict` label instead. Only conflicting PRs are touched: a merge-base change
-dismisses an approval ([GitHub changelog, 2023-06-06](https://github.blog/changelog/2023-06-06-security-enhancements-to-required-approvals-on-pull-requests/)),
+Union merge only helps git run locally. Tested: `git merge` and `git rebase` both keep both lines once the branch
+has this `.gitattributes`; a branch cut before it still conflicts on the merge that brings it in (git reads the
+attribute from the branch being merged into). GitHub's merge button, "Update branch" and its "can be merged" check
+ignore it ([community discussion 9288](https://github.com/orgs/community/discussions/9288)), and a conflicting PR
+can't merge. So the `merge-main-into-prs` Action, after each push to main and hourly, merges main into every open
+same-repo PR that GitHub marks as conflicting, with git, reruns the derive scripts, and pushes with the fetch bot's
+deploy key (`20261121-1525-fetch-bot-pushes-with-deploy-key.md`; the key now also pushes PR branches) so the PR's
+checks rerun. `fetch-sources` skips that merge commit, since main's own run fetches main's queue rows. A conflict
+git can't resolve gets the `merge-conflict` label instead. Only conflicting PRs are touched: a merge-base change
+dismisses an approval ([GitHub changelog,
+2023-06-06](https://github.blog/changelog/2023-06-06-security-enhancements-to-required-approvals-on-pull-requests/)),
 but a conflicting PR needs a new approval after any fix anyway.
 
 ## Options weighed
@@ -45,5 +48,6 @@ but a conflicting PR needs a new approval after any fix anyway.
   ADRs, so there is no build to generate it in.
 
 ## Revisit when
-A union merge puts a wrong row on main that the checks missed, GitHub starts honouring `merge=union` (then drop the Action), or the Action's pushes keep colliding with
+A union merge puts a wrong row on main that the checks missed, GitHub starts honouring `merge=union` (then drop the
+Action), or the Action's pushes keep colliding with
 threads pushing to the same branch.

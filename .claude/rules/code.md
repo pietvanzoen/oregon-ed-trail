@@ -108,7 +108,8 @@ Least new code that fully does the job; adapted from the ponytail rules
 ## Key files
 - `.gitattributes` — our CSVs (`analysis/**/*.csv`, `sources/_*.csv`) are stored with LF endings; archived files
   aren't touched (`adr/20261123-2131-csv-line-endings-via-gitattributes.md`); the files branches add rows to merge
-  with `merge=union`, and the checks catch rows it keeps twice (`adr/20261219-1305-union-merge-for-append-only-files.md`)
+  with `merge=union`, and the checks catch rows it keeps twice; the `merge-main-into-prs` Action applies it to PRs GitHub marks as conflicting
+  (`adr/20261219-1305-union-merge-for-append-only-files.md`)
 - `adr/YYYYMMDD-HHMM-<slug>.md` — architecture decision records, named by the UTC time they're created: context,
   decision, options weighed, when to revisit
 - Tools: `tools/search.py` (scored by `tools/eval_search.py` on the frozen sets in `tools/tests/search_eval/`;

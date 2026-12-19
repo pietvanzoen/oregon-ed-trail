@@ -28,6 +28,8 @@ concurrency:
 
 jobs:
   fetch:
+    # A merge of main by merge-main-into-prs counts main's queue rows as changed; main's own run fetches those.
+    if: github.event.head_commit.author.name != 'merge-main bot'
     runs-on: ubuntu-latest
     steps:
       # Pushes with a deploy key, which is on the main ruleset's bypass list (personal repos can't list GitHub
