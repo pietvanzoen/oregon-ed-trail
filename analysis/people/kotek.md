@@ -68,11 +68,13 @@ Governor's Recommended Budget for 2027-29 in December [NEWS:NEWS-2026-salemrepor
   established almost 30 years ago. Maybe it has to be student need" [NEWS:NEWS-2026-katu-kotek-pps-1]. She added
   that rethinking it "is a longer conversation than what is happening in districts right now"
   [NEWS:NEWS-2026-katu-kotek-pps-1].
-- At the same press conference, answering The Bulletin's question about special education funding: "We need to have
-  a conversation: Can we get that cap higher? And I'm open to that conversation. I am looking at it in my budget"
-  [NEWS:NEWS-20261110-bulletin-1]. The recording's machine transcript, not yet checked against the audio, adds that
-  she did not know if the state could do as much as people were asking
-  [VID:gov/video/2026-11-06_kotek-press-conference@0:23:31].
+- At the same press conference, The Bulletin asked about special education funding after the Oct. 15 shooting at
+  Silver Rail Elementary in Bend [NEWS:NEWS-20261023-opb-1]. Kotek said there was no connection between the two, then, on the special education
+  cap (then 11%): "We need to have a conversation: Can we get that cap higher? And I'm open to that conversation. I am
+  looking at it in my budget" [NEWS:NEWS-20261110-bulletin-1]. The recording's machine transcript, not yet checked
+  against the audio, has the "no connection" answer and adds that she did not know if the state could do as much as
+  people are asking for [VID:gov/video/2026-11-06_kotek-press-conference@0:23:19]. Her Dec. 1 recommended budget
+  then included the $27.0 million to raise the cap to 12% (above).
 
 ## On online schools
 - In a statement to the Oregon Journalism Project, published Nov. 3, 2026, Kotek said she "is actively reviewing the
