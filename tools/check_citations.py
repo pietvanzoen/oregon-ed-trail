@@ -202,7 +202,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pending", action="store_true")
     ap.add_argument("--pr", type=int, help="pull request number: require an updates.csv row for it")
-    ap.add_argument("--base", default="origin/main", help="branch the PR merges into, for --pr")
+    ap.add_argument("--base", default="origin/main", help="branch the PR merges into, for --pr and --kept")
     ap.add_argument("--kept", action="store_true", help="fail a citation that leaves every topic page since --base")
     ap.add_argument("--lengths", action="store_true", help='list each topic page\'s words (STYLE.md, "Length")')
     a = ap.parse_args()
@@ -658,7 +658,7 @@ def check_pr_citations(base, errors):
     for tag in sorted(before - now):
         errors.append(
             f"--kept: this PR drops {tag} from every topic page; a trim moves a cited fact with its tag "
-            "(label the PR drops-citation if the citation was wrong)"
+            "(if the citation was wrong, ask the maintainer to label the PR drops-citation)"
         )
 
 

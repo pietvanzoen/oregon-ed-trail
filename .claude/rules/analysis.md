@@ -192,4 +192,5 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
 - `analysis/updates.csv` — What's new for readers (`date, text, page, pr, kind`; `kind` is `correction`,
   `research` or `site`: `adr/20261124-2210-whats-new-kinds.md`; the site shows it newest first with site changes
   last, the overview the latest three that aren't `site`). A PR that changes reader-facing files must add a row with its number (CI checks;
-  label `no-update` to waive). The maintainers' record is the PR description
+  label `no-update` to waive). CI also fails a PR that drops a citation from every topic page (`check_citations.py
+  --kept`; the maintainer labels `drops-citation` to waive, when the citation was wrong). The maintainers' record is the PR description

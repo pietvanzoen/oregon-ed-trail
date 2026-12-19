@@ -73,7 +73,8 @@ Then, as the issue needs:
   or are found; `site` rows stay off the overview). Append it at the end; the site sorts. CI fails
   a PR that changes reader-facing files (anything in `analysis/` except `updates.csv`, or the news index) without a
   row for its number. The PR description is the maintainers' record; this is for readers. For a PR readers don't need to hear about (a typo, a citation page fix), the maintainer labels it
-  `no-update` instead; don't add that label yourself.
+  `no-update` instead; don't add that label yourself. The same goes for `drops-citation`, which waives the CI check
+  that fails a citation leaving every topic page (`STYLE.md`, "Length"): only the maintainer adds it.
 
 **Give a proposal space in line with its formality** (`RESEARCH.md`, "The model": law, bill, budget line, formal
 request, statement, social post). A statement or social post with no amount and no bill gets a sentence in the
