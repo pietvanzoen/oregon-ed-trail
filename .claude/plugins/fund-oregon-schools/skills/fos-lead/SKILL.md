@@ -98,7 +98,10 @@ Merge only when every document in the PR is a pass (by you, or by the maintainer
    the dropped ones with their reasons; then one or two lines on what was left unchecked.
 2. Check the PR touches nothing outside `sources/`
    (`gh api repos/pietvanzoen/oregon-ed-trail/pulls/<PR>/files --jq '.[].filename'`). If it does, stop and ask.
-3. Wait for the fetch-sources commit to land, remove `needs-judgement` if you added it, then add the `vetted` label:
+3. Wait for the fetch-sources commit to land. A PR with a merge conflict runs no workflows, so the label would do
+   nothing: wait for the `merge-main-into-prs` Action to merge `main` in (it runs on each push to `main` and hourly;
+   if it labels the PR `merge-conflict`, merge by hand). Its push removes `vetted`, so label after it lands. Remove
+   `needs-judgement` if you added it, then add the `vetted` label:
 
 ```bash
 gh api -X POST repos/pietvanzoen/oregon-ed-trail/issues/<PR>/labels -f "labels[]=vetted"
