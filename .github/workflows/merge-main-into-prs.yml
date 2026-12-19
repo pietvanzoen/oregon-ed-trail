@@ -1,0 +1,63 @@
+name: merge-main-into-prs
+
+# GitHub's merge button ignores `merge=union` (.gitattributes), so two PRs that each add a row to analysis/updates.csv
+# conflict there even though git would merge them. After each push to main, this merges main into every open PR that
+# GitHub marks as conflicting, with git, where merge=union applies, and pushes the merge commit. A conflict git can't
+# resolve either gets the `merge-conflict` label for a person or thread to fix.
+# Why: adr/20261219-1305-union-merge-for-append-only-files.md
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write   # only to add or remove the merge-conflict label
+
+concurrency:
+  group: merge-main-into-prs
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      # The deploy key (adr/20261121-1525-fetch-bot-pushes-with-deploy-key.md) pushes the merge so each PR's checks
+      # rerun on it; a GITHUB_TOKEN push wouldn't trigger them.
+      - uses: actions/checkout@v4
+        with:
+          ssh-key: ${{ secrets.FETCH_DEPLOY_KEY }}
+          fetch-depth: 0
+      - name: Merge main into conflicting PRs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          git config user.name "merge-main bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Same-repo PRs into main only: a fork's branch can't be pushed from here.
+          prs=$(gh api "repos/$REPO/pulls?state=open&base=main&per_page=100" \
+            --jq ".[] | select(.head.repo.full_name == \"$REPO\") | .number")
+          for n in $prs; do
+            # GitHub works out mergeability in the background after a push to main; null means not yet.
+            for _ in 1 2 3 4 5 6; do
+              state=$(gh api "repos/$REPO/pulls/$n" --jq '"\(.mergeable) \(.head.ref)"')
+              [ "${state%% *}" != null ] && break
+              sleep 10
+            done
+            mergeable=${state%% *} branch=${state#* }
+            if [ "$mergeable" != false ]; then echo "#$n: no conflict ($mergeable)"; continue; fi
+            git fetch -q origin "$branch"
+            git checkout -q -B pr FETCH_HEAD
+            if git merge -q --no-edit -m "Merge main into $branch (merge-main-into-prs)" origin/main; then
+              git push -q origin "HEAD:refs/heads/$branch" || { echo "::warning::#$n: push to $branch failed"; continue; }
+              echo "#$n: merged main into $branch"
+              gh api -X DELETE "repos/$REPO/issues/$n/labels/merge-conflict" >/dev/null 2>&1 || true
+            else
+              echo "#$n: conflict git can't resolve in: $(git diff --name-only --diff-filter=U | tr '\n' ' ')"
+              git merge --abort
+              gh api "repos/$REPO/issues/$n/labels" -f 'labels[]=merge-conflict' >/dev/null
+              echo "- #$n ($branch): conflict git can't resolve; labelled merge-conflict" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done

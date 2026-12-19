@@ -23,12 +23,18 @@ add two What's new rows with the same date, page and kind. Duplicate queue paths
 Union merge only helps git run locally. Tested: `git merge` and `git rebase` both keep both lines once the branch has
 this `.gitattributes`; a branch cut before it still conflicts on the merge that brings it in (git reads the attribute
 from the branch being merged into). GitHub's merge button, "Update branch" and its "can be merged" check ignore it
-([community discussion 9288](https://github.com/orgs/community/discussions/9288)), so a PR can still show a conflict
-on GitHub; a local merge of main then resolves it without hand edits.
+([community discussion 9288](https://github.com/orgs/community/discussions/9288)), and a conflicting PR can't merge.
+So the `merge-main-into-prs` Action, after each push to main, merges main into every open same-repo PR that GitHub
+marks as conflicting, with git, and pushes with the fetch bot's deploy key so the PR's checks rerun. A conflict git
+can't resolve gets the `merge-conflict` label instead. Only conflicting PRs are touched: a merge-base change
+dismisses an approval ([GitHub changelog, 2023-06-06](https://github.blog/changelog/2023-06-06-security-enhancements-to-required-approvals-on-pull-requests/)),
+but a conflicting PR needs a new approval after any fix anyway.
 
 ## Options weighed
 - **`merge=union` plus checks** (chosen): no tooling, works in every clone and Action; the checks turn the cases
-  union gets wrong into a `make check` error. Doesn't help GitHub's own merge paths.
+  union gets wrong into a `make check` error. The Action covers GitHub's merge button.
+- **Action merges main into every PR behind main**, not only conflicting ones: reruns CI and dismisses approvals on
+  PRs that could merge as they are.
 - **One file per row** (e.g. `analysis/updates/<date>-<pr>.csv`): no shared file to conflict on, anywhere; changes
   every reader of these files (site build, checks, the fetch bot, skills) for a problem a local merge now solves.
 - **A custom merge driver** (sort and dedupe on merge): needs `git config` in each clone; cloud clones and Actions
@@ -39,4 +45,5 @@ on GitHub; a local merge of main then resolves it without hand edits.
   ADRs, so there is no build to generate it in.
 
 ## Revisit when
-A union merge puts a wrong row on main that the checks missed, or GitHub starts honouring `merge=union`.
+A union merge puts a wrong row on main that the checks missed, GitHub starts honouring `merge=union` (then drop the Action), or the Action's pushes keep colliding with
+threads pushing to the same branch.

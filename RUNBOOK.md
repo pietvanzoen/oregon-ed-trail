@@ -41,6 +41,14 @@ Setup (maintainer, once): Settings → General → "Allow auto-merge"; Settings 
 account's token, pull requests: write on this repo only); a `vetted` label. The merge uses `COPILOT_REVIEW_TOKEN`
 (pietbot), so it starts the Pages deploy on `main`.
 
+## Conflicting PRs
+GitHub won't merge a PR with a conflict, and its merge button ignores `merge=union` (`.gitattributes`), so two PRs
+that each add a row to `analysis/updates.csv`, the glossary, the queue or the manifest would block each other. After
+each push to `main`, the `merge-main-into-prs` Action merges `main` into every open PR GitHub marks as conflicting,
+with git (where union applies), and pushes with `FETCH_DEPLOY_KEY` so the PR's checks rerun. A conflict git can't
+resolve gets the `merge-conflict` label: merge `main` into the branch yourself. The push, like any, removes a
+`vetted` label and dismisses an approval. Why: `adr/20261219-1305-union-merge-for-append-only-files.md`.
+
 ## Weekly refresh
 The Action re-fetches everything on Monday mornings. A changed document keeps its old copy in `<dir>/_prior/`
 and is logged in `sources/_versions_log.csv`. A document removed or moved upstream shows up as a failed download

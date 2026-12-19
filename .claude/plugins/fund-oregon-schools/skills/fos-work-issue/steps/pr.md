@@ -5,8 +5,8 @@
 First bring in what merged while you worked: `git fetch origin main && git merge origin/main` (merge, never
 rebase: the branch is already pushed and the fetch bot pushes to it too). `analysis/updates.csv`,
 `analysis/glossary.csv`, `sources/_queue.csv`, `sources/_manifest.jsonl` and `sources/_versions_log.csv` merge on
-their own, keeping both sides' lines (`merge=union` in `.gitattributes`); if `make check` then reports a row twice,
-keep the right version. Other conflicts are nearly always in files both sides add rows or sections to:
+their own, keeping both sides' lines (`merge=union` in `.gitattributes`; on GitHub the `merge-main-into-prs` Action
+does this merge for you after each push to main); if `make check` then reports a row twice, keep the right version. Other conflicts are nearly always in files both sides add rows or sections to:
 `analysis/positions.csv`, `analysis/proposals.csv`, and the folder list in `.claude/rules/sources.md`. Keep both
 sides' lines, drop only exact duplicates, and keep the CSV header once. Then run `make derive`, commit any change in
 `analysis/derived/`, and run `make check`. A conflict anywhere else (a topic file, `START.md`, a data CSV) means
