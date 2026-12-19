@@ -15,7 +15,6 @@ import {
   formatCapValue,
   getLocaleName,
   getShareGroups,
-  getShownShares,
   getSizeGroup,
   getWeightBounds,
   LOCALE_NAMES,
@@ -29,7 +28,6 @@ import {
   buildWorkedExample,
   filterVisibleRows,
   formatCapNote,
-  formatGroupsSummary,
   formatShare,
   formatSpokenSummary,
   formatSumNote,
@@ -160,12 +158,7 @@ function update(shout = false) {
     $("calc-effects").innerHTML = renderWeightEffects(computeWeightEffects(model, weights, cap));
   $("calc-by-size").innerHTML = renderGroups(buildGroups(r.rows, bySize, SIZE_NAMES));
   $("calc-by-locale").innerHTML = renderGroups(buildGroups(r.rows, byLocale, LOCALE_NAMES));
-  const shown = getShownShares(weights, model.weights, cap);
-  for (const k of SHARE_KEYS) {
-    $(`calc-share-${k}`).hidden = !shown.includes(k);
-    $(`calc-by-${k}`).innerHTML = renderGroups(buildShareGroups(r.rows, shares[k]));
-  }
-  $("calc-tables-sum").textContent = formatGroupsSummary(shown);
+  for (const k of SHARE_KEYS) $(`calc-by-${k}`).innerHTML = renderGroups(buildShareGroups(r.rows, shares[k]));
   const id = $("calc-ex").value;
   $("calc-ex-students").innerHTML = renderStudents(
     model.districts.find((d) => d.id === id),

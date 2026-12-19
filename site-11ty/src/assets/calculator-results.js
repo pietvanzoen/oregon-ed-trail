@@ -342,11 +342,6 @@ export function getShareGroups(districts, key) {
   return { of, quarters };
 }
 
-// the share tables to show: a weight that differs from current law, and special education also when the cap does
-export function getShownShares(weights, law, cap) {
-  return SHARE_KEYS.filter((k) => Math.abs(weights[k] - law[k]) >= 1e-9 || (k === "sped" && cap !== LAW_CAP));
-}
-
 // buildGroups() for a share grouping, each row carrying its share of students and its cut points: from its own lowest
 // share (none for the first) to under the next quarter's lowest share (none for the last)
 /** @param {Row[]} rows @param {ReturnType<typeof getShareGroups>} shares */

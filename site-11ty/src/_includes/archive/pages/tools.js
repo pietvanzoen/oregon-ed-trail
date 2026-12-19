@@ -24,7 +24,6 @@ import {
   filterVisibleRows,
   formatCapNote,
   formatCents,
-  formatGroupsSummary,
   formatSumNote,
   formatUsd,
   LABELS,
@@ -166,7 +165,7 @@ function renderGroupTable(id, caption, first, rows, withStudents = false) {
   return `<h3 id="${id}-h">${caption}</h3><section class="scroll" tabindex="0" aria-labelledby="${id}-h"><table class="calc-groups" aria-labelledby="${id}-h"><thead><tr><th scope="col">${first}</th><th scope="col">Districts</th>${withStudents ? '<th scope="col">Share of state\'s students</th>' : ""}<th scope="col">Get more</th><th scope="col">Get less</th><th scope="col">No change</th><th scope="col">Total change</th><th scope="col">Change, % of funding</th></tr></thead><tbody id="${id}">${renderGroups(rows)}</tbody></table></section>`;
 }
 
-// a table per share grouping, hidden until its weight (or the special education cap) differs from current law
+// a table per share grouping: poverty, English learners, special education
 function renderShareTables(districts, rows) {
   return SHARE_KEYS.map((k) => {
     const { column, short, about } = SHARE_NAMES[k];
@@ -178,7 +177,7 @@ function renderShareTables(districts, rows) {
       true,
     );
     const note = `<p class="calc-hint">${about}; a district's share is that count divided by its resident students (ADMr), both for 2026-27. Cut points are rounded to two decimals. Districts are sorted by that share and cut into four quarters of about equal resident students; a district goes wholly into the quarter that holds the middle of its students.</p>`;
-    return `<div id="calc-share-${k}" hidden>${table}${note}</div>`;
+    return `${table}${note}`;
   }).join("");
 }
 
@@ -189,9 +188,9 @@ function renderGroupDetails(p, B, districts, rows) {
   const unplaced = districts.filter((_d, i) => !byLocale[i] || !bySize[i]).map((d) => d.name);
   if (unplaced.length) throw new Error(`formula calculator: no size or locale for ${unplaced.join(", ")}`);
   return (
-    `<details id="calc-tables" class="viz-fns"><summary id="calc-tables-sum">${formatGroupsSummary([])}</summary>` +
+    `<details id="calc-tables" class="viz-fns"><summary>Tables by kind of district: size, locale, and share of students in poverty, English learners and special education</summary>` +
     p.render(
-      `Each district's change, added up by kind of district: by size, in resident students (ADMr) in 2026-27 ${B}, and by the locale type the National Center for Education Statistics gives each district [SRC:reference/nces/2024-25_edge-geocode-public-lea.zip]. When a poverty, English learner or special education weight or the special education cap differs from current law, a table also adds it up by that share of students (see the note under each table). Change, % of funding is the group's total change as a share of its formula funding, the state grant plus local revenue. Counts include changes that round to $1 or more.`,
+      `Each district's change, added up by kind of district: by size, in resident students (ADMr) in 2026-27 ${B}, and by the locale type the National Center for Education Statistics gives each district [SRC:reference/nces/2024-25_edge-geocode-public-lea.zip]. The last three tables add it up by each district's share of students in poverty, English learners and special education (see the note under each table). Change, % of funding is the group's total change as a share of its formula funding, the state grant plus local revenue. Counts include changes that round to $1 or more.`,
       "tools/formula-calculator",
     ) +
     renderGroupTable("calc-by-size", "By size", "Resident students", buildGroups(rows, bySize, SIZE_NAMES)) +

@@ -423,10 +423,6 @@ export const SHARE_NAMES = {
     about: "Special education students are the IEP child count",
   },
 };
-// the summary of the details holding the group tables: size and locale always, then the share tables shown
-export function formatGroupsSummary(keys) {
-  return ["Tables by kind of district: size, locale", ...keys.map((k) => SHARE_NAMES[k].short)].join(", ");
-}
 
 // the chart's hover and tap note for one dot
 export function renderTip(p) {

@@ -17,7 +17,6 @@ import {
   getDirection,
   getLocaleName,
   getShareGroups,
-  getShownShares,
   getSizeGroup,
   LOCALE_NAMES,
   OUTSIDE_ID,
@@ -32,7 +31,6 @@ import {
   filterVisibleRows,
   formatCapNote,
   formatExtYearNote,
-  formatGroupsSummary,
   formatShareRange,
   formatSignedUsd,
   formatSpokenSummary,
@@ -1081,28 +1079,5 @@ describe("renderGroups share rows", () => {
   });
   it("adds no share cell to a size or locale row", () => {
     assert.match(renderGroups([row]), /<th scope="row">Q<\/th><td>2<\/td><td>1<\/td>/);
-  });
-});
-
-describe("getShownShares", () => {
-  const law = { sped: 0.25, el: 0.25, poverty: 0.25, small: 1 };
-  it("shows none at current law", () => assert.deepEqual(getShownShares(law, law, 0.11), []));
-  it("shows each share whose weight differs, in the order poverty, English learners, special education", () => {
-    assert.deepEqual(getShownShares({ ...law, el: 1, poverty: 0.5 }, law, 0.11), ["poverty", "el"]);
-    assert.deepEqual(getShownShares({ ...law, sped: 0.5, el: 1, poverty: 0.5 }, law, 0.11), ["poverty", "el", "sped"]);
-  });
-  it("shows special education share when only the cap differs, and ignores weights with no share table", () => {
-    assert.deepEqual(getShownShares(law, law, Infinity), ["sped"]);
-    assert.deepEqual(getShownShares({ ...law, small: 2 }, law, 0.11), []);
-  });
-});
-
-describe("formatGroupsSummary", () => {
-  it("names size and locale, then each share table shown", () => {
-    assert.equal(formatGroupsSummary([]), "Tables by kind of district: size, locale");
-    assert.equal(
-      formatGroupsSummary(["poverty", "el", "sped"]),
-      "Tables by kind of district: size, locale, poverty share, English learner share, special education share",
-    );
   });
 });
