@@ -53,6 +53,7 @@ deposits, set at 18% of net lottery proceeds until the fund reaches its cap [SRC
 Withdrawals from the Education Stability Fund must go to public education [SRC:fiscal/lro/2025-11_reserve-funds.pdf p.1],
 which the Legislative Fiscal Office describes as K-12 and post-secondary education [SRC:fiscal/lfo/2020-09_budget-reserve-funds.pdf p.2].
 The archive has no source that says whether paying down districts' pension costs counts.
+
 In November 2026, Rep. Ricki Ruiz, D-District 50 (Gresham) [SRC:legislature/members/ruiz.html], described an initial
 proposal for targeted, one-time Public Employees Retirement System (PERS) relief from the fund. The archive's only
 record of it is one social media post, which names no amount or bill
