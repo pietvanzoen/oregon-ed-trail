@@ -1,6 +1,6 @@
 # A vetted, add-only sources PR is approved and merged by a workflow
 
-Status: accepted (2026-12-18, PR #518)
+Status: accepted (2026-12-18, PR #518). Trigger changed by [20261219-1257-source-pr-gate-on-workflow-run.md](20261219-1257-source-pr-gate-on-workflow-run.md)
 
 ## Context
 `fos-lead` vets every document on a sources PR and was meant to merge it itself, but the `main` ruleset needs one

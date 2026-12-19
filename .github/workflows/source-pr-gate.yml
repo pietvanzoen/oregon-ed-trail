@@ -1,16 +1,20 @@
 # Approves and auto-merges a sources PR once the vetting step labels it `vetted` and tools/source_pr_gate.py finds
-# nothing for the maintainer to see. A push after vetting removes the label, so new files get vetted again; the
-# main ruleset's "dismiss stale approvals" drops the approval, so auto-merge waits for a new one.
-# pull_request_target runs main's copy of this file and tool, so a PR can't change its own gate; it never checks out
-# or runs the PR's code. adr/20261218-1704-auto-merge-vetted-source-prs.md.
+# nothing for the maintainer to see. Labelling reruns `check`; when it passes, workflow_run starts the gate from
+# main's copy of this file and tool, so a PR can't change its own gate, and the PR's code is never checked out or run.
+# A push after vetting removes the label (unvet), and the main ruleset's "dismiss stale approvals" drops the approval.
+# GitHub blocks pull_request_target in public repos since Dec 2, 2026. adr/20261219-1257-source-pr-gate-on-workflow-run.md.
 name: source-pr-gate
 on:
-  pull_request_target:
-    types: [labeled, synchronize]
+  pull_request:
+    types: [synchronize]
+  workflow_run:
+    workflows: [check]
+    types: [completed]
 permissions: {}
 jobs:
+  # Runs the PR's copy of this file, which is safe: a PR that changes it fails the gate (a file outside sources/).
   unvet:
-    if: ${{ github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'vetted') }}
+    if: ${{ github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'vetted') }}
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write
@@ -21,12 +25,41 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
         run: gh api --silent -X DELETE "repos/$GITHUB_REPOSITORY/issues/$PR/labels/vetted"
 
-  gate:
-    if: ${{ github.event.action == 'labeled' && github.event.label.name == 'vetted' && github.event.pull_request.head.repo.full_name == github.repository }}
+  # Picks the PR whose check passed, if it's labelled vetted after its head commit was pushed. No environment here,
+  # so every PR's check doesn't create a deployment.
+  find:
+    if: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository }}
     runs-on: ubuntu-latest
-    # on the job, not the workflow: a group keeps one pending run, so a later label event could cancel a pending unvet
+    permissions:
+      actions: read
+      pull-requests: read
+    outputs:
+      pr: ${{ steps.find.outputs.pr }}
+    steps:
+      - id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.workflow_run.pull_requests[0].number }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          if [ -z "$PR" ]; then echo "No PR for this run"; exit 0; fi
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR")
+          if [ "$(jq -r .head.sha <<<"$pr")" != "$SHA" ]; then echo "Not the PR's head commit"; exit 0; fi
+          if ! jq -e '[.labels[].name] | index("vetted")' <<<"$pr" >/dev/null; then echo "Not labelled vetted"; exit 0; fi
+          # vetted must be newer than the push: unvet may not have run yet when a push's own check finishes
+          labelled=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR/timeline?per_page=100" \
+            --jq '.[] | select(.event == "labeled" and .label.name == "vetted") | .created_at' | sort | tail -1)
+          pushed=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$SHA&event=pull_request&per_page=100" \
+            --jq '[.workflow_runs[].created_at] | min')
+          if [[ ! "$labelled" > "$pushed" ]]; then echo "::notice::labelled before $SHA was pushed; vet it and label again"; exit 0; fi
+          echo "pr=$PR" >> "$GITHUB_OUTPUT"
+
+  gate:
+    needs: find
+    if: ${{ needs.find.outputs.pr != '' }}
+    runs-on: ubuntu-latest
     concurrency:
-      group: source-pr-gate-${{ github.event.pull_request.number }}
+      group: source-pr-gate-${{ needs.find.outputs.pr }}
       cancel-in-progress: false
     # Holds the approval token; its deployment branch rule (main only) keeps it from a PR branch's workflows.
     environment: source-auto-merge
@@ -40,13 +73,12 @@ jobs:
       - name: Check the PR is a vetted, source-only PR
         env:
           GH_TOKEN: ${{ github.token }}
-          PR: ${{ github.event.pull_request.number }}
-          SHA: ${{ github.event.pull_request.head.sha }}
+          PR: ${{ needs.find.outputs.pr }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -o pipefail  # a bare run: step has no pipefail, and the gate's exit code must survive the tee
           gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" > "$RUNNER_TEMP/pr.json"
-          # only the commit that was labelled: a later push gets its label removed by unvet and must be vetted again
-          if [ "$(jq -r .head.sha "$RUNNER_TEMP/pr.json")" != "$SHA" ]; then echo "::error::pushed after labelling"; exit 1; fi
+          if [ "$(jq -r .head.sha "$RUNNER_TEMP/pr.json")" != "$SHA" ]; then echo "::error::pushed after the check"; exit 1; fi
           echo "SHA=$SHA" >> "$GITHUB_ENV"
           page=1; echo '[]' > "$RUNNER_TEMP/files.json"
           while :; do
@@ -59,7 +91,7 @@ jobs:
       - name: Approve the checked commit
         env:
           GH_TOKEN: ${{ secrets.SOURCES_APPROVE_TOKEN }}
-          PR: ${{ github.event.pull_request.number }}
+          PR: ${{ needs.find.outputs.pr }}
         run: |
           gh api --silent -X POST "repos/$GITHUB_REPOSITORY/pulls/$PR/reviews" -f event=APPROVE -f commit_id="$SHA" \
             -f body="Automatic approval: source-pr-gate found only new, vetted documents from official hosts (adr/20261218-1704-auto-merge-vetted-source-prs.md)."
@@ -67,5 +99,5 @@ jobs:
       - name: Merge once the required checks pass
         env:
           GH_TOKEN: ${{ secrets.COPILOT_REVIEW_TOKEN }}
-          PR: ${{ github.event.pull_request.number }}
+          PR: ${{ needs.find.outputs.pr }}
         run: gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --auto --squash --match-head-commit "$SHA"
