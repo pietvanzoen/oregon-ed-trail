@@ -369,10 +369,12 @@ describe("home", () => {
     const html = buildHome(ctx(rows(["2026-12-10", "Past"], ["2026-12-12", "Today"], ["2027-01-05", "Later"]))).html;
     assert.match(
       html,
-      /<h2 id="coming-up">Coming up<\/h2><p class="cu-event"><span class="cu-clamp"><strong>Dec\. 12, 2026:<\/strong> Today<\/span> note/,
+      /<h2 id="coming-up">Today<\/h2><p class="cu-event"><span class="cu-clamp"><strong>Dec\. 12, 2026:<\/strong> Today<\/span> note/,
     );
     assert.ok(!html.includes("Past") && !html.includes("Later"));
   });
+  it('says "Coming up" for a row after today', () =>
+    assert.match(buildHome(ctx(rows(["2027-01-05", "Later"]))).html, /<h2 id="coming-up">Coming up<\/h2>/));
   it("skips minor rows", () => {
     const html = buildHome(
       ctx(rows(["2026-12-12", "Small (minor: no K-12 funding item)"], ["2026-12-13", "Big"])),

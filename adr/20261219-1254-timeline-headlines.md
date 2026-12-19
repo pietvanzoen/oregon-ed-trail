@@ -10,7 +10,7 @@ same full text as each event's title.
 ## Decision
 A row may open its event with its headline in bold: its first words, which read alone as what happened. The card
 shows the headline, or the whole event as plain text cut at three lines when there is none. The calendar feeds use the
-headline as the event title when there is one. The card shows plain text, no links.
+headline as the event title when there is one. The card shows plain text, no links, and is headed "Today" when the row is dated today (the site rebuilds daily at 1:17 AM Pacific).
 
 ## Options weighed
 - **Cut the card at three lines (CSS only)**: smallest change, but long rows stop mid-word and feed titles stay long.

@@ -57,7 +57,7 @@ export function buildHome(ctx) {
   const next = parseTimelineRows(timeline).find((r) => r.date.length === 10 && r.date >= today && !r.reason);
   const coming = next
     ? `<section class="coming-up" aria-labelledby="coming-up">${renderIcon("calendar", "i cu-icon")}<div class="cu-text">` +
-      `<h2 id="coming-up">Coming up</h2><p class="cu-event"><span${next.headline ? "" : ' class="cu-clamp"'}><strong>${formatApDate(next.date, next.end)}:</strong> ` +
+      `<h2 id="coming-up">${next.date === today ? "Today" : "Coming up"}</h2><p class="cu-event"><span${next.headline ? "" : ' class="cu-clamp"'}><strong>${formatApDate(next.date, next.end)}:</strong> ` +
       `${escapeHtml(toPlainText(next.headline ?? next.event))}</span> ${inline(next.source)}</p></div>` +
       `<p class="cu-more"><a href="/timeline/">All dates</a></p></section>`
     : "";
