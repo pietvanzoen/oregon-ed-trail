@@ -105,7 +105,7 @@ The label reruns `check`; when it passes, the `source-pr-gate` workflow runs `to
 hosts (`check_sources.py`'s list) (no `orgs/`, nothing changed or removed, every queued row fetched on the branch), it approves the PR
 and merges it once the required checks pass. Otherwise its run summary lists the reasons and the PR waits for the
 maintainer: tell them which reasons it gave. A push after you add the label removes it; vet what the push added and
-add the label again. If the run says the label came before the push, remove it and add it again. The fetch on `main` that follows the merge finds every row already archived and commits nothing.
+add the label again. If the run says the label came before the push, vet what the push added, then remove the label and add it again. The fetch on `main` that follows the merge finds every row already archived and commits nothing.
 Why: `adr/20261218-1704-auto-merge-vetted-source-prs.md`.
 
 ## 5. Draft the issues

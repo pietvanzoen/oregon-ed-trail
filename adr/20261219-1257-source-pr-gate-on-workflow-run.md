@@ -11,8 +11,9 @@ policy that allows it. Every `source-pr-gate` run after PR #518 ended `startup_f
 Labelling a PR reruns `check` (it listens for `labeled`). When `check` passes, `workflow_run` starts the gate from
 main's copy of the workflow and tool, as `pull_request_target` did. A `find` job, with no environment, looks up the
 open PR into `main` whose head is the checked commit and asks `tools/source_pr_gate.py --ready` whether to go on: the
-label must be newer than the commit's push (its first workflow run, or a later force-push back to it), and the gate
-approves each commit once, so a maintainer who turns auto-merge off isn't overridden by the next check run. Because
+label must be newer than the commit's arrival on the branch (its first workflow run there, or any later force-push).
+The gate runs again on every passing check while the label is on, so to hold a PR the maintainer removes `vetted`
+and turns off auto-merge. Because
 `workflow_run` always runs on `main`, the environment's branch rule no longer limits the base branch; `find` does. Removing the label on a push moves to a `pull_request` job, which may run the PR's copy:
 a PR that edits it fails the gate anyway, since the gate passes only files under `sources/`.
 

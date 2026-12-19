@@ -26,8 +26,8 @@ jobs:
         run: gh api --silent -X DELETE "repos/$GITHUB_REPOSITORY/issues/$PR/labels/vetted"
 
   # Picks the PR whose check passed and asks tools/source_pr_gate.py --ready whether to go on: base is main, the
-  # commit is the head, `vetted` was added after it was pushed, and the gate hasn't approved it yet. No environment
-  # here, so every PR's check doesn't create a deployment.
+  # commit is the head, and `vetted` was added after it reached the branch. No environment here, so every PR's check
+  # doesn't create a deployment. A later passing check while `vetted` is on approves again: remove it to hold the PR.
   find:
     if: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository }}
     runs-on: ubuntu-latest
@@ -55,8 +55,7 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" > "$d/pr.json"
           gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR/timeline?per_page=100" --jq '.[]' | jq -s . > "$d/timeline.json"
           gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$SHA&event=pull_request&per_page=100" --jq .workflow_runs > "$d/runs.json"
-          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/reviews?per_page=100" --jq '.[]' | jq -s . > "$d/reviews.json"
-          ready=$(python3 tools/source_pr_gate.py --ready "$SHA" "$MAIN" "$d/pr.json" "$d/timeline.json" "$d/runs.json" "$d/reviews.json")
+          ready=$(python3 tools/source_pr_gate.py --ready "$SHA" "$MAIN" "$d/pr.json" "$d/timeline.json" "$d/runs.json")
           echo "PR #$PR: $ready"
           if [ "$ready" = ready ]; then echo "pr=$PR" >> "$GITHUB_OUTPUT"; fi
 
