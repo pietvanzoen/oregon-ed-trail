@@ -59,6 +59,9 @@ gh api repos/pietvanzoen/oregon-ed-trail/pulls -f title="Sources: <plain descrip
 
 ## 3. Read and vet each document
 
+With many or long documents, hand this step to the vetting agent (a fresh agent with
+`fos-work-issue/reviewers/sources.md`) and go through its Questions with the maintainer.
+
 Read the archived text, not a summary of it: `python3 tools/doc.py <path fragment> <page>` or `--grep`. For a
 scanned page or text below a `--- OCR of this page` line, render the page and look at it. Read enough to judge it:
 the title page, contents, method or summary, and the pages the lead pointed at.
@@ -101,11 +104,11 @@ Merge only when every document in the PR is a pass (by you, or by the maintainer
 gh api -X POST repos/pietvanzoen/oregon-ed-trail/issues/<PR>/labels -f "labels[]=vetted"
 ```
 
-The `source-pr-gate` workflow then runs `tools/source_pr_gate.py`. If the PR only adds new documents from official
+The label reruns `check`; when it passes, the `source-pr-gate` workflow runs `tools/source_pr_gate.py`. If the PR only adds new documents from official
 hosts (`check_sources.py`'s list) (no `orgs/`, nothing changed or removed, every queued row fetched on the branch), it approves the PR
 and merges it once the required checks pass. Otherwise its run summary lists the reasons and the PR waits for the
 maintainer: tell them which reasons it gave. A push after you add the label removes it; vet what the push added and
-add the label again. The fetch on `main` that follows the merge finds every row already archived and commits nothing.
+add the label again. If the run says the label came before the push, vet what the push added, then remove the label and add it again. The fetch on `main` that follows the merge finds every row already archived and commits nothing.
 Why: `adr/20261218-1704-auto-merge-vetted-source-prs.md`.
 
 ## 5. Draft the issues
