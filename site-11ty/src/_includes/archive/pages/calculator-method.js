@@ -264,7 +264,7 @@ ${renderWeightEffectsTable(f.effects, "method-effects")}`;
 
 /**
  * "How districts are grouped": the share tables' quarters.
- * @param {{B: string, E1: string}} f
+ * @param {{B: string}} f
  */
 export function renderGroupsMarkdown(f) {
   return `## How districts are grouped

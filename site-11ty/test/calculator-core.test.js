@@ -33,6 +33,7 @@ import {
   formatCapNote,
   formatExtYearNote,
   formatGroupsSummary,
+  formatShareRange,
   formatSignedUsd,
   formatSpokenSummary,
   formatSumNote,
@@ -1021,7 +1022,7 @@ describe("getShareGroups", () => {
 });
 
 describe("buildShareGroups", () => {
-  it("builds each quarter's row with its share range and share of students as its label and column", () => {
+  it("builds each quarter's row with its cut points and share of students", () => {
     const shares = {
       of: ["Lowest quarter", "Highest quarter", "Highest quarter"],
       quarters: [
@@ -1034,11 +1035,52 @@ describe("buildShareGroups", () => {
       { change: -5, odeTotal: 500 },
       { change: -5, odeTotal: 500 },
     ];
-    // 7.64% shows as 7.6%; 10.5% to 20.0%; the low row gains 10 of 1,000 = 1%, the high loses 10 of 1,000 = -1%
-    assert.deepEqual(buildShareGroups(rows, shares), [
-      { name: "7.6%", n: 1, up: 1, down: 0, none: 0, total: 10, pct: 1, students: 0.3 },
-      { name: "10.5% to 20.0%", n: 2, up: 0, down: 2, none: 0, total: -10, pct: -1, students: 0.7 },
-    ]);
+    // the low row gains 10 of 1,000 = 1%, the high loses 10 of 1,000 = -1%; the cut between them is 10.5%
+    const [low, high] = buildShareGroups(rows, shares);
+    assert.deepEqual(low, {
+      name: "Lowest quarter",
+      n: 1,
+      up: 1,
+      down: 0,
+      none: 0,
+      total: 10,
+      pct: 1,
+      from: undefined,
+      below: 0.105,
+      students: 0.3,
+    });
+    assert.deepEqual(high, {
+      name: "Highest quarter",
+      n: 2,
+      up: 0,
+      down: 2,
+      none: 0,
+      total: -10,
+      pct: -1,
+      from: 0.105,
+      below: undefined,
+      students: 0.7,
+    });
+  });
+});
+
+describe("formatShareRange", () => {
+  it("labels the first, middle and last quarters by their cut points, to two decimals", () => {
+    assert.equal(formatShareRange({ from: undefined, below: 0.0771 }), "Under 7.71%");
+    assert.equal(formatShareRange({ from: 0.0771, below: 0.1054 }), "7.71% to under 10.54%");
+    assert.equal(formatShareRange({ from: 0.1337, below: undefined }), "13.37% or more");
+    assert.equal(formatShareRange({ from: undefined, below: undefined }), "All");
+  });
+});
+
+describe("renderGroups share rows", () => {
+  const row = { name: "Q", n: 2, up: 1, down: 1, none: 0, total: 0, pct: 0 };
+  it("labels a share row by its cut points and adds its share of students after Districts", () => {
+    const html = renderGroups([{ ...row, from: 0.105, below: 0.2, students: 0.244 }]);
+    assert.match(html, /<th scope="row">10.50% to under 20.00%<\/th><td>2<\/td><td>24%<\/td><td>1<\/td>/);
+  });
+  it("adds no share cell to a size or locale row", () => {
+    assert.match(renderGroups([row]), /<th scope="row">Q<\/th><td>2<\/td><td>1<\/td>/);
   });
 });
 

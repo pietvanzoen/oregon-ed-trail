@@ -189,7 +189,7 @@ describe("renderEffectsMarkdown", () => {
 });
 
 describe("renderGroupsMarkdown", () => {
-  const text = renderGroupsMarkdown({ B: "[B]", E1: "[E]" });
+  const text = renderGroupsMarkdown({ B: "[B]" });
   it("says how the quarters are cut, cited", () => {
     assert.match(text, /^## How districts are grouped/);
     assert.match(text, /four quarters of about equal resident students/);

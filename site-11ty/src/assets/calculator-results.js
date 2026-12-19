@@ -347,20 +347,21 @@ export function getShownShares(weights, law, cap) {
   return SHARE_KEYS.filter((k) => Math.abs(weights[k] - law[k]) >= 1e-9 || (k === "sped" && cap !== LAW_CAP));
 }
 
-// buildGroups() for a share grouping, each row labeled with its quarter's share range and carrying its share of students
+// buildGroups() for a share grouping, each row carrying its share of students and its cut points: from its own lowest
+// share (none for the first) to under the next quarter's lowest share (none for the last)
 /** @param {Row[]} rows @param {ReturnType<typeof getShareGroups>} shares */
 export function buildShareGroups(rows, shares) {
-  const percent = (v) => `${(v * 100).toFixed(1)}%`;
   return buildGroups(
     rows,
     shares.of,
     shares.quarters.map((q) => q.name),
   ).map((g, i) => {
-    const { min, max, students } = shares.quarters[i];
+    const next = shares.quarters[i + 1];
     return {
       ...g,
-      name: percent(min) === percent(max) ? percent(min) : `${percent(min)} to ${percent(max)}`,
-      students,
+      from: i ? shares.quarters[i].min : undefined,
+      below: next?.min,
+      students: shares.quarters[i].students,
     };
   });
 }
