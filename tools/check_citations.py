@@ -602,11 +602,13 @@ def check_line_views(rel, v, errors):
         return []
     alt_series = alt.get("series") or []
     if not 1 <= len(alt_series) <= 4:
-        errors.append(f"{rel}: a line chart has one to four series (more don't read at 360px)")
+        errors.append(f"{rel}: an alt_view has one to four series (more don't read at 360px)")
     if not all(0 < len(str(t or "")) <= 24 for t in (v.get("view_label"), alt.get("label"))):
         errors.append(f"{rel}: an alt_view needs a view_label and a label, each at most 24 characters")
     if not all(s.get("column") or v.get("column") for s in alt_series):
-        errors.append(f"{rel}: a line visual needs a unit, an x_label, and a column (its own, or on each series)")
+        errors.append(f"{rel}: each alt_view series needs a column (its own, or the visual's)")
+    for k in sorted(set(alt) - {"label", "subtitle", "series"}):
+        errors.append(f"{rel}: an alt_view holds only a label, a subtitle and series, not `{k}`")
     return alt_series
 
 

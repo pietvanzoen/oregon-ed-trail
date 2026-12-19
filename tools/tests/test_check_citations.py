@@ -973,6 +973,15 @@ class CheckCitations(ArchiveTest):
             f"series '{'S' * 25}' has 2 points for 3 x labels",
         ):
             assert msg in r.stdout, (msg, r.stdout)
+        no_column = {"label": "N", "points": ["data/y/a", "data/y/b", "data/y/a"]}
+        visual(dict(ok, id="bad", view_label="B", column=None, alt_view=dict(alt, series=[no_column] * 5, notes=[])))
+        r = self.run_tool("check_citations.py")
+        for msg in (
+            "bad.json: an alt_view has one to four series",
+            "bad.json: each alt_view series needs a column",
+            "bad.json: an alt_view holds only a label, a subtitle and series, not `notes`",
+        ):
+            assert msg in r.stdout, (msg, r.stdout)
         visual(dict(ok, id="bad", view_label="Before"))
         r = self.run_tool("check_citations.py")
         assert "bad.json: a view_label needs an alt_view" in r.stdout, r.stdout

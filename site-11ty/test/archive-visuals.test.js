@@ -415,6 +415,7 @@ it("switches between two views of a line on one scale, each with its own table",
   // the text version has a table per view, each named for its view
   assert.match(html, /<caption class="vh">Line: Before<\/caption>/);
   assert.match(html, /<caption class="vh">Line: After<\/caption>/);
+  assert.match(html, /<p class="viz-pie-note"><b>After<\/b><\/p><p class="viz-pie-note">Figures in/);
   assert.match(html, /aria-label="Line: After: table"/);
   const tags = findVisualTags(fixture(v), v);
   assert.ok(tags.includes("[SRC:t.pdf p.3]"), tags); // p.3 is only in the after view

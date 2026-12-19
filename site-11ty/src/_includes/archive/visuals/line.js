@@ -27,8 +27,8 @@ export function renderLine(ctx, v, here) {
     5,
     `analysis/visuals/${v.id}.json`,
   );
-  const drawn = views.map((w) => renderView(ctx, v, w, scale));
   const marks = getMarks(v);
+  const drawn = views.map((w) => renderView(ctx, v, w, { ...scale, marks }));
   const notes = [
     ...marks.map(
       (m) =>
@@ -67,14 +67,13 @@ function getMarks(v) {
 }
 
 // One view: its plot (subtitle, lines, labels, x axis, phone key) and its table for the text version
-function renderView(ctx, v, w, { step, top }) {
+function renderView(ctx, v, w, { step, top, marks }) {
   const n = v.x.length;
   const { rows, cols, series } = w;
   const colRows = cols.map((s) => getLineRows(ctx, v, s));
   const caption = `${v.title}${w.label ? `: ${w.label}` : ""}`;
   const X = (i) => getX(n, i);
   const Y = (r) => (1 - Number(r.value) / top) * 100;
-  const xLabel = formatX;
   const grid = Array.from(
     { length: Math.round(top / step) + 1 },
     (_, k) => `<span class="viz-line-grid" style="top:${(100 - (k * step * 100) / top).toFixed(2)}%"></span>`,
@@ -99,7 +98,7 @@ function renderView(ctx, v, w, { step, top }) {
         .map((r, i) =>
           r
             ? `<span class="viz-line-dot viz-line-s${j + 1}${X(i) > 66 ? " viz-line-dot--r" : ""}${Y(r) < 25 ? " viz-line-dot--low" : ""}" style="left:${X(i).toFixed(2)}%;top:${Y(r).toFixed(2)}%">` +
-              `<span class="viz-line-tip">${escapeHtml(series[j].label)}, ${xLabel(v.x[i])}: ${escapeHtml(formatAmount(r.value, r.unit, "bar"))}</span></span>`
+              `<span class="viz-line-tip">${escapeHtml(series[j].label)}, ${formatX(v.x[i])}: ${escapeHtml(formatAmount(r.value, r.unit, "bar"))}</span></span>`
             : "",
         )
         .join(""),
@@ -125,7 +124,7 @@ function renderView(ctx, v, w, { step, top }) {
     .map(
       (rs, j) =>
         `<span class="viz-line-item"><span class="viz-line-key viz-line-s${j + 1}"></span>` +
-        `<span><b>${escapeHtml(series[j].label)}</b> <span class="viz-line-v">${escapeHtml(formatAmount(rs[ends[j]].value, rs[ends[j]].unit, "bar"))} in ${xLabel(v.x[ends[j]])}</span></span></span>`,
+        `<span><b>${escapeHtml(series[j].label)}</b> <span class="viz-line-v">${escapeHtml(formatAmount(rs[ends[j]].value, rs[ends[j]].unit, "bar"))} in ${formatX(v.x[ends[j]])}</span></span></span>`,
     )
     .join("");
   const startLabels = labels.starts
@@ -137,7 +136,7 @@ function renderView(ctx, v, w, { step, top }) {
   const xs = v.x
     .map((x, i) => {
       const t = getTickClass(i, n);
-      return `<span class="viz-line-x${t ? ` viz-line-x-${t}` : ""}" style="left:${X(i).toFixed(2)}%">${xLabel(x)}</span>`;
+      return `<span class="viz-line-x${t ? ` viz-line-x-${t}` : ""}" style="left:${X(i).toFixed(2)}%">${formatX(x)}</span>`;
     })
     .join("");
   // the unit is named once, above the table, so the columns fit a phone; whole dollars keep their $ and commas
@@ -147,6 +146,8 @@ function renderView(ctx, v, w, { step, top }) {
   const gl = (j) => (v.table_group && j === rows.length - 1 ? ' class="viz-line-gl"' : "");
   const cell = (r) => (named ? formatPlainNumber(r.value) : formatMoney(r));
   const table =
+    // with two views, a visible name over each table says which one it is
+    (w.label ? `<p class="viz-pie-note"><b>${escapeHtml(w.label)}</b></p>` : "") +
     (named ? `<p class="viz-pie-note">Figures in ${escapeHtml(unitWords(rows.flat().find(Boolean).unit))}.</p>` : "") +
     (cols.length
       ? `<p class="viz-pie-note">The columns after ${escapeHtml(series.at(-1).label)} are in this table only, not drawn.</p>`
@@ -169,7 +170,6 @@ function renderView(ctx, v, w, { step, top }) {
     `</tbody></table></section>`;
   // Event markers (adr/20261206-2223-line-chart-event-markers.md): a dashed line at an x label, its label in a row of
   // its own above the plot so labels never cover a line or each other; the text version lists each with its note
-  const marks = getMarks(v);
   const MARK_H = 18;
   const markRow = marks.length
     ? `<div class="viz-line-evs" aria-hidden="true" style="height:${marks.length * MARK_H}px">${marks
