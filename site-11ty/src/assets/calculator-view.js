@@ -388,13 +388,47 @@ export function formatCapNote(districts, cap) {
   };
 }
 
+// a share quarter's label from its cut points, so neighbouring quarters never seem to overlap
+export function formatShareRange({ from, below }) {
+  const percent = (v) => `${(v * 100).toFixed(2)}%`;
+  if (from === undefined) return below === undefined ? "All" : `Under ${percent(below)}`;
+  return below === undefined ? `${percent(from)} or more` : `${percent(from)} to under ${percent(below)}`;
+}
+
+// a group table's rows; a share table's rows are labeled by their share range and carry the share of the state's students
 export function renderGroups(list) {
   return list
     .map(
       (x) =>
-        `<tr><th scope="row">${escapeHtml(x.name)}</th><td>${x.n}</td><td>${x.up}</td><td>${x.down}</td><td>${x.none}</td><td${renderToneAttr(x.total)}>${formatSignedUsd(x.total)}</td><td${renderPctToneAttr(x.pct / 100, 2)}>${formatPct(x.pct / 100, 2)}</td></tr>`,
+        `<tr><th scope="row">${escapeHtml(x.students === undefined ? x.name : formatShareRange(x))}</th><td>${x.n}</td>${x.students === undefined ? "" : `<td>${Math.round(x.students * 100)}%</td>`}<td>${x.up}</td><td>${x.down}</td><td>${x.none}</td><td${renderToneAttr(x.total)}>${formatSignedUsd(x.total)}</td><td${renderPctToneAttr(x.pct / 100, 2)}>${formatPct(x.pct / 100, 2)}</td></tr>`,
     )
     .join("");
+}
+
+// the share tables' names: short in the details' summary and each heading ("By poverty share"), column for the first column
+export const SHARE_NAMES = {
+  poverty: {
+    short: "poverty share",
+    column: "Share counted in poverty",
+    about: "Students counted in poverty are the department's Census-based estimate",
+  },
+  el: {
+    short: "English learner share",
+    column: "Share who are English learners",
+    about: "English learners are the department's count",
+  },
+  sped: {
+    short: "special education share",
+    column: "Share in special education",
+    about: "Special education students are the IEP child count",
+  },
+};
+
+// the "Open all tables" button: a click opens every table unless all are open, then closes them; label to match
+/** @param {boolean[]} open each table's open state */
+export function formatOpenAll(open) {
+  const all = open.length > 0 && open.every(Boolean);
+  return { next: !all, label: all ? "Close all tables" : "Open all tables", expanded: all };
 }
 
 // the chart's hover and tap note for one dot

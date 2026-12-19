@@ -11,6 +11,7 @@ import {
   renderChangesList,
   renderColumnsMarkdown,
   renderEffectsMarkdown,
+  renderGroupsMarkdown,
   renderReadingsMarkdown,
   renderStepsMarkdown,
 } from "../src/_includes/archive/pages/calculator-method.js";
@@ -185,4 +186,13 @@ describe("renderEffectsMarkdown", () => {
     assert.match(text, /share is 5%\. Of the 197 districts, 152 have .* at the 11% cap \[B\]/));
   it("ends with the table, largest share first", () =>
     assert.match(text, /<tbody id="method-effects"><tr><th scope="row">Small/));
+});
+
+describe("renderGroupsMarkdown", () => {
+  const text = renderGroupsMarkdown({ B: "[B]" });
+  it("says how the quarters are cut, cited", () => {
+    assert.match(text, /^## How districts are grouped/);
+    assert.match(text, /four quarters of about equal resident students/);
+    assert.match(text, /ADMr\) \[B\]/);
+  });
 });
