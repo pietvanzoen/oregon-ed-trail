@@ -2,7 +2,7 @@ name: check
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened, labeled, unlabeled]  # labeled: the no-update label reruns the check; `vetted` reruns it to start source-pr-gate
+    types: [opened, synchronize, reopened, labeled, unlabeled]  # labeled: the no-update and drops-citation labels rerun the check; `vetted` reruns it to start source-pr-gate
   push:
     branches: [main]
   workflow_dispatch:  # the olis-calendar Action starts it on its PR (a PR opened with GITHUB_TOKEN starts nothing)
@@ -33,6 +33,9 @@ jobs:
         run: make test
       - name: Derived figures match their scripts
         run: make derive-check
+      - name: Citations stay on some topic page
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'drops-citation') }}
+        run: python3 tools/check_citations.py --kept --base origin/${{ github.base_ref }}
       - name: What's new row for this PR
         if: ${{ !cancelled() && github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'no-update') }}
         run: python3 tools/check_citations.py --pr ${{ github.event.pull_request.number }} --base origin/${{ github.base_ref }}

@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 import unittest
 
@@ -684,6 +685,53 @@ class CheckCitations(ArchiveTest):
         subprocess.run(git + ["commit", "-qam", "guide"], check=True)
         r = self.run_tool("check_citations.py", "--pr", "7", "--base", "main")
         assert r.returncode == 0 and want not in r.stdout, r.stdout
+
+    def topic_page(self, name, analysis, extra="", sources="- A fact [SRC:gov/test_page.html].\n"):
+        self.write(
+            f"analysis/topics/{name}.md",
+            f"---\nsummary: >\n  About 4% of students. Most are small.\ndescription: D.\ngroup: How much\n{extra}---\n"
+            f"# {name}\n\n## Analysis\n\n{analysis}\n\n## What the sources say\n\n{sources}\n## Derived figures\n",
+        )
+
+    def test_page_length(self):
+        # STYLE.md "Length": an overview section past 600 words warns (split), a page past 1,300 warns (trim);
+        # tags, comments and link targets aren't words; "(below)" pointers warn
+        words = lambda n: " ".join(["word"] * n)
+        tags = " [SRC:gov/test_page.html]" * 50 + " <!-- " + words(900) + " -->"
+        self.topic_page(
+            "over", f"{words(100)}\n\n### Big part\n\n{words(610)}{tags}\n\n### Small\n\n{words(50)}", "order: 1\n"
+        )
+        self.topic_page("total", "\n\n".join(f"### Part {i}\n\n{words(280)}" for i in range(5)))
+        self.topic_page("part", f"{words(700)}\n\n### Rest\n\n{words(650)}", "parent: over\n")
+        self.topic_page("fine", f"[{words(5)}](topics/over.md){tags}\n\n{words(590)} (sources below).")
+        out = self.run_tool("check_citations.py").stdout
+        assert 'over.md: section "Big part" has 610 words' in out, out
+        assert "over.md: Our analysis has" not in out, out
+        assert "total.md: Our analysis has 1,400 words" in out and "or move a section to a part page" in out, out
+        assert 'part.md: section "Rest"' not in out and "part.md: Our analysis has 1,350 words" in out, out
+        assert "fine.md:" in out and "(sources below)" in out, out
+        assert not any("fine.md" in x and "words" in x for x in out.splitlines()), out
+        out = self.run_tool("check_citations.py", "--lengths").stdout
+        assert "over.md 760 610 " in out and "part.md 1350 700 " in out, out
+
+    def test_pr_keeps_citations(self):
+        # --kept: a citation that leaves every topic page fails; moving it to another page passes
+        self.topic_page("a", "Text [NEWS:NEWS-1].", sources="- A fact [NEWS:NEWS-1].\n")
+        git = ["git", "-C", self.root, "-c", "user.email=t@t", "-c", "user.name=t"]
+        subprocess.run(git + ["init", "-q", "-b", "main"], check=True)
+        subprocess.run(git + ["add", "-A"], check=True)
+        subprocess.run(git + ["commit", "-qm", "base"], check=True)
+        subprocess.run(git + ["checkout", "-qb", "pr"], check=True)
+        self.topic_page("a", "Text.")
+        self.topic_page("b", "Text [NEWS:NEWS-1].", sources="- A fact [NEWS:NEWS-1].\n")
+        subprocess.run(git + ["add", "-A"], check=True)
+        subprocess.run(git + ["commit", "-qm", "move"], check=True)
+        r = self.run_tool("check_citations.py", "--kept", "--base", "main")
+        assert "drops" not in r.stdout, r.stdout
+        os.remove(os.path.join(self.root, "analysis/topics/b.md"))
+        subprocess.run(git + ["commit", "-qam", "cut"], check=True)
+        r = self.run_tool("check_citations.py", "--kept", "--base", "main")
+        assert r.returncode == 1 and "[NEWS:NEWS-1]" in r.stdout and "drops" in r.stdout, r.stdout
 
     def test_summary_length_errors(self):
         # STYLE.md "In short": two or three sentences, at most 25 words each, 40 in all; abbreviations don't split
