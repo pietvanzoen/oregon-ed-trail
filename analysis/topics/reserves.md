@@ -98,7 +98,7 @@ positions on record, each with when it was stated and which draw it was about:
 
 In November 2026, Rep. Ricki Ruiz, D-District 50 (Gresham) [SRC:legislature/members/ruiz.html], a co-chair of the Ways and Means
 Education Subcommittee in 2026 [SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.3], described an initial proposal for targeted, one-time Public Employees Retirement System (PERS) relief from
-the fund. It rests on one social media post with no amount or bill. Ruiz describes his proposal as relief while longer-term reform is developed
+the fund. The archive's only record of it is one social media post, which names no amount or bill. Ruiz describes his proposal as relief while longer-term reform is developed
 [SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt].
 
 PERS contributions are an ongoing cost, so the objections on record to one-time money for ongoing costs (Lieber's and
@@ -110,7 +110,7 @@ districts whose prepaid pension accounts run out, is on `topics/cost-drivers.md`
 
 ### Past draws and the 2021 veto
 
-No money has been taken from the fund since the 2020 transfer [SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.3]
+No withdrawal has been made from the fund since the 2020 transfer [SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.3]
 [SRC:fiscal/oea/2026-12_forecast.pdf p.73], and none of its past uses paid for pension costs. The
 Legislative Fiscal Office lists nine allocations, which total $1,540.6 million, not adjusted for inflation [DER:reserves/esf_withdrawals_total]. They went to the State School Fund or other education programs,
 mostly to balance or rebalance the state budget in the downturns of 2001-03, 2007-11 and 2020.

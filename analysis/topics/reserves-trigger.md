@@ -54,9 +54,9 @@ that revisions back to April 2025 changed little in the direction or magnitude o
 
 Timing is the other open point. The jobs test counts declines "in the last 12 months"
 [SRC:legislature/constitution/oregon-constitution.html], and January-March 2026 ended March 31, 2026; the archive
-has no source on how those 12 months are counted for a finding in the 2027 session. In 2021 a Legislative Counsel (the Legislature's lawyers)
-opinion argued that a trigger met earlier in the budget period left the fund available, and Gov. Kate Brown vetoed
-the draw anyway [NEWS:NEWS-20210512-opb-1] [SRC:legislature/laws/2021orlaw0289.pdf p.1]. Nor does the archive say whether a trigger found in 2025-27 would support spending in the
+has no source on how those 12 months are counted for a finding in the 2027 session. In 2021 an opinion from Legislative Counsel (the Legislature's
+lawyers) argued that a trigger met earlier in the budget period left the fund available, and Gov. Kate Brown vetoed
+the draw [NEWS:NEWS-20210512-opb-1] [SRC:legislature/laws/2021orlaw0289.pdf p.1]. Nor does the archive say whether a trigger found in 2025-27 would support spending in the
 2027-29 budget.
 
 ### The Legislature makes the finding
@@ -157,6 +157,13 @@ The archive can't tell what they relied on.
   published April 8, 2026, and revised April 28, 2026 [SRC:orgs/osba-cosa/2026-04-08_legislative-report.pdf p.1], wrote that the Legislature did not use the Education Stability Fund or the Rainy Day Fund to
   balance the budget "despite meeting the economic triggers to access those funds"; the report doesn't say which
   trigger [SRC:orgs/osba-cosa/2026-04-08_legislative-report.pdf p.4].
+- In 2021, House and Senate Democrats' school funding plan "hinges on the utilization of $200 million in funding from
+  the Education Stability Fund" [SRC:legislature/press/2021-05-11_democrats-9.3b-school-funding-plan.pdf p.1];
+  Senate Bill 226 carried the transfer [SRC:legislature/press/2021-05-11_democrats-9.3b-school-funding-plan.pdf p.2].
+  Committee staff wrote that the fund "has been accessed nine times" and that the transfer would bring the State
+  School Fund to $9.3 billion [SRC:legislature/olis/2021R1/241974_sb226-staff-measure-summary.pdf p.1]. The State
+  School Fund budget bill, Senate Bill 5514, assumed the transfer
+  [SRC:legislature/olis/2021R1/61116_sb5514-budget-report.pdf p.2].
 - Gov. Kate Brown objected in a May 10, 2021, letter, calling the plan "a potentially unconstitutional use of
   Education Stability Funds in the K-12 school budget"; a Legislative Counsel opinion argued that a trigger met once
   in the budget period left the fund available; Rep. Dan Rayfield, the lead budget writer, defended the plan
