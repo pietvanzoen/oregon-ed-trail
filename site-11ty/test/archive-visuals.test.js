@@ -380,6 +380,46 @@ describe("pie", () => {
   });
 });
 
+it("switches between two views of a line on one scale, each with its own table", () => {
+  const v = {
+    id: "l",
+    kind: "line",
+    title: "Line",
+    column: "value",
+    unit: "$M",
+    x_label: "Year",
+    x: ["2024", "2025", "2026"],
+    view_label: "Before",
+    series: [{ label: "L", points: ["data/t/1", "data/t/2", "data/t/1"] }],
+    alt_view: {
+      label: "After",
+      subtitle: "Adjusted.",
+      series: [{ label: "L", points: ["data/t/1", "data/t/3", "data/t/1"] }],
+    },
+  };
+  const html = renderVisual(fixture(v), "l", true);
+  // one radio group names both views; the first is shown until the second is picked (CSS :has, no script)
+  assert.match(html, /<fieldset class="viz-views-pick"><legend class="vh">Show<\/legend>/);
+  assert.match(
+    html,
+    /<input type="radio" name="l-view" id="l-view1" class="viz-vw1" checked><label for="l-view1">Before<\/label>/,
+  );
+  assert.match(
+    html,
+    /<input type="radio" name="l-view" id="l-view2" class="viz-vw2"><label for="l-view2">After<\/label>/,
+  );
+  assert.equal(html.match(/<path /g).length, 2);
+  // the scale is shared: the before view alone (top 20) would step every $5 million; with the after view's 30, both step $10 million
+  assert.equal(html.match(/Gridlines every \$10 million/g).length, 2);
+  assert.match(html, /<div class="viz-view viz-view2"><p class="viz-sub">Adjusted\. Gridlines/);
+  // the text version has a table per view, each named for its view
+  assert.match(html, /<caption class="vh">Line: Before<\/caption>/);
+  assert.match(html, /<caption class="vh">Line: After<\/caption>/);
+  assert.match(html, /aria-label="Line: After: table"/);
+  const tags = findVisualTags(fixture(v), v);
+  assert.ok(tags.includes("[SRC:t.pdf p.3]"), tags); // p.3 is only in the after view
+});
+
 describe("chart scales", () => {
   const line = (pts) => ({
     ...fixture({

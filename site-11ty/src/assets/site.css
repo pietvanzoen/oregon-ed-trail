@@ -305,6 +305,16 @@ path.viz-line-s3{stroke:var(--l3);stroke-dasharray:7 4}path.viz-line-s4{stroke:v
 .viz-line-table th[scope=row],.viz-line-table thead th:first-child{padding-left:0;text-align:left}
 .viz-line-table thead th{font-size:13px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);white-space:normal}
 .viz-line-table th[scope=colgroup]{text-align:center;padding-bottom:2px}.viz-line-table colgroup+colgroup{border-left:1px solid var(--line)}.viz-line-table .viz-line-gl{padding-right:14px}
+/* A line chart with two views (#288): radio buttons styled as a two-part switch; the second view shows once picked */
+.viz-views-pick{display:flex;flex-wrap:wrap;border:0;padding:0;margin:0 0 10px;min-width:0;position:relative}
+.viz-views-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.viz-views-pick label{min-height:36px;display:flex;align-items:center;padding:0 14px;border:2px solid var(--ink);font-size:15px;font-weight:600;cursor:pointer;background:var(--white);color:var(--ink)}
+.viz-views-pick label:first-of-type{border-radius:4px 0 0 4px}
+.viz-views-pick label:last-of-type{border-radius:0 4px 4px 0;border-left:0}
+.viz-views-pick input:checked+label{background:var(--ink);color:var(--white)}
+.viz-views-pick input:focus-visible+label{outline:3px solid var(--ink);box-shadow:0 0 0 6px var(--focus);position:relative}
+.viz-view2,.viz-views:has(.viz-vw2:checked) .viz-view1{display:none}
+.viz-views:has(.viz-vw2:checked) .viz-view2{display:block}
 .viz-sub{font-size:14px;color:var(--muted);margin:-8px 0 12px}
 .viz-swatch{width:16px;height:12px;border-radius:2px;flex:none;display:inline-block}
 .viz-swatch--budgeted{background:var(--slate)}.viz-swatch--proposed{background:var(--blue)}

@@ -956,6 +956,21 @@ class CheckCitations(ArchiveTest):
             "bad.json: a table_group label is at most 40 characters",
         ):
             assert msg in r.stdout, (msg, r.stdout)
+        # a second view behind a switch (#288): named, both labels short, its series checked like the first's
+        alt = {"label": "After", "series": [{"label": "L", "points": ["data/y/a", "data/y/b", "data/y/a"]}]}
+        visual(dict(ok, id="two", view_label="Before", alt_view=alt))
+        r = self.run_tool("check_citations.py")
+        assert "two.json" not in r.stdout, r.stdout
+        visual(dict(ok, id="bad", alt_view=dict(alt, label="A" * 25, series=[short])))
+        r = self.run_tool("check_citations.py")
+        for msg in (
+            "bad.json: an alt_view needs a view_label and a label, each at most 24 characters",
+            f"series '{'S' * 25}' has 2 points for 3 x labels",
+        ):
+            assert msg in r.stdout, (msg, r.stdout)
+        visual(dict(ok, id="bad", view_label="Before"))
+        r = self.run_tool("check_citations.py")
+        assert "bad.json: a view_label needs an alt_view" in r.stdout, r.stdout
         nowhere = {"x": "9", "label": "M" * 29, "note": "Uncited."}
         visual(dict(ok, id="bad", markers=[nowhere] * 4))
         r = self.run_tool("check_citations.py")

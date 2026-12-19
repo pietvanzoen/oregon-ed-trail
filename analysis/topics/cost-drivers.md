@@ -133,8 +133,6 @@ These are average salaries; the department reports benefits and pension costs ap
 [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.25], so they don't show what a district's staff cost
 in all. That also depends on how many people it employs.
 
-<!-- site: visual staff-salaries-history -->
-
 All four averages fell after inflation in 2021-22, then recovered by 2025-26. In our adjustment of every year with the
 same index, the teacher average went from $57,457 in 2020-21 [DER:staff_salaries/adj_teachers_2020_21] to $55,085 in
 2021-22 [DER:staff_salaries/adj_teachers_2021_22] and was lowest in 2022-23 at $53,331
@@ -146,12 +144,12 @@ principal average from $98,282 [DER:staff_salaries/adj_principals_2020_21] to $9
 [DER:staff_salaries/adj_assistant_principals_2020_21] to $86,983
 [DER:staff_salaries/adj_assistant_principals_2021_22].
 
+<!-- site: visual staff-salaries-history -->
+
 Our figures run 1.1% to 2.2% above the department's adjusted figures for 2015-16, 2019-20 and 2025-26
 [DER:staff_salaries/gap_vs_ode_2015_16] [DER:staff_salaries/gap_vs_ode_2019_20]. The department doesn't say how it
 applies the index, and the ways of averaging it tried for this page don't close the gap. For each category, ours and
 the department's show the same direction from 2015-16 to 2025-26.
-
-<!-- site: visual staff-salaries-adjusted -->
 
 ### One district: Portland Public Schools
 
