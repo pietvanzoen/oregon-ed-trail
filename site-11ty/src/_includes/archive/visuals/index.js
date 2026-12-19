@@ -33,7 +33,7 @@ export function findVisualTags(ctx, v) {
           [...(b.ref ? [b] : []), ...(b.parts || [])].map((x) => getRow(ctx, v, x.ref, x.column ?? b.column).cite),
         ),
         ...(v.bars || []).map((b) => b.note || ""),
-        ...[...(v.series || []), ...(v.table_columns || [])].flatMap((x) => [
+        ...[...(v.series || []), ...(v.alt_view?.series || []), ...(v.table_columns || [])].flatMap((x) => [
           ...getLineRows(ctx, v, x)
             .filter(Boolean)
             .map((r) => r.cite),

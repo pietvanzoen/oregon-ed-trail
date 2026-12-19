@@ -1,0 +1,176 @@
+{
+  "id": "staff-salaries-history",
+  "kind": "line",
+  "title": "Before inflation, average salaries rose every year from 2015-16 to 2025-26; after inflation, they dropped in 2021-22, stayed low in 2022-23, then returned near their 2015-16 level",
+  "description": "Line chart: Oregon's average salaries for superintendents, principals, assistant principals and teachers, 2015-16 to 2025-26, before and after inflation.",
+  "unit": "$",
+  "subtitle": "Statewide average salary of superintendents, principals, assistant principals and teachers in each school year, in dollars of that year; not adjusted for inflation.",
+  "x_label": "School year",
+  "x": [
+    "2015-16",
+    "2016-17",
+    "2017-18",
+    "2018-19",
+    "2019-20",
+    "2020-21",
+    "2021-22",
+    "2022-23",
+    "2023-24",
+    "2024-25",
+    "2025-26"
+  ],
+  "view_label": "Before inflation",
+  "series": [
+    {
+      "label": "Superintendents",
+      "column": "superintendents",
+      "points": [
+        "data/staff_salaries/salaries-2015-16",
+        "data/staff_salaries/salaries-2016-17",
+        "data/staff_salaries/salaries-2017-18",
+        "data/staff_salaries/salaries-2018-19",
+        "data/staff_salaries/salaries-2019-20",
+        "data/staff_salaries/salaries-2020-21",
+        "data/staff_salaries/salaries-2021-22",
+        "data/staff_salaries/salaries-2022-23",
+        "data/staff_salaries/salaries-2023-24",
+        "data/staff_salaries/salaries-2024-25",
+        "data/staff_salaries/salaries-2025-26"
+      ]
+    },
+    {
+      "label": "Principals",
+      "column": "principals",
+      "points": [
+        "data/staff_salaries/salaries-2015-16",
+        "data/staff_salaries/salaries-2016-17",
+        "data/staff_salaries/salaries-2017-18",
+        "data/staff_salaries/salaries-2018-19",
+        "data/staff_salaries/salaries-2019-20",
+        "data/staff_salaries/salaries-2020-21",
+        "data/staff_salaries/salaries-2021-22",
+        "data/staff_salaries/salaries-2022-23",
+        "data/staff_salaries/salaries-2023-24",
+        "data/staff_salaries/salaries-2024-25",
+        "data/staff_salaries/salaries-2025-26"
+      ]
+    },
+    {
+      "label": "Assistant principals",
+      "column": "assistant_principals",
+      "points": [
+        "data/staff_salaries/salaries-2015-16",
+        "data/staff_salaries/salaries-2016-17",
+        "data/staff_salaries/salaries-2017-18",
+        "data/staff_salaries/salaries-2018-19",
+        "data/staff_salaries/salaries-2019-20",
+        "data/staff_salaries/salaries-2020-21",
+        "data/staff_salaries/salaries-2021-22",
+        "data/staff_salaries/salaries-2022-23",
+        "data/staff_salaries/salaries-2023-24",
+        "data/staff_salaries/salaries-2024-25",
+        "data/staff_salaries/salaries-2025-26"
+      ]
+    },
+    {
+      "label": "Teachers",
+      "column": "teachers",
+      "points": [
+        "data/staff_salaries/salaries-2015-16",
+        "data/staff_salaries/salaries-2016-17",
+        "data/staff_salaries/salaries-2017-18",
+        "data/staff_salaries/salaries-2018-19",
+        "data/staff_salaries/salaries-2019-20",
+        "data/staff_salaries/salaries-2020-21",
+        "data/staff_salaries/salaries-2021-22",
+        "data/staff_salaries/salaries-2022-23",
+        "data/staff_salaries/salaries-2023-24",
+        "data/staff_salaries/salaries-2024-25",
+        "data/staff_salaries/salaries-2025-26"
+      ]
+    }
+  ],
+  "alt_view": {
+    "label": "After inflation",
+    "subtitle": "Statewide average salary of superintendents, principals, assistant principals and teachers in each school year, in 2012-13 dollars: our adjustment with the West Region consumer price index.",
+    "series": [
+      {
+        "label": "Superintendents",
+        "column": "value",
+        "points": [
+          "derived/staff_salaries/adj_superintendents_2015_16",
+          "derived/staff_salaries/adj_superintendents_2016_17",
+          "derived/staff_salaries/adj_superintendents_2017_18",
+          "derived/staff_salaries/adj_superintendents_2018_19",
+          "derived/staff_salaries/adj_superintendents_2019_20",
+          "derived/staff_salaries/adj_superintendents_2020_21",
+          "derived/staff_salaries/adj_superintendents_2021_22",
+          "derived/staff_salaries/adj_superintendents_2022_23",
+          "derived/staff_salaries/adj_superintendents_2023_24",
+          "derived/staff_salaries/adj_superintendents_2024_25",
+          "derived/staff_salaries/adj_superintendents_2025_26"
+        ]
+      },
+      {
+        "label": "Principals",
+        "column": "value",
+        "points": [
+          "derived/staff_salaries/adj_principals_2015_16",
+          "derived/staff_salaries/adj_principals_2016_17",
+          "derived/staff_salaries/adj_principals_2017_18",
+          "derived/staff_salaries/adj_principals_2018_19",
+          "derived/staff_salaries/adj_principals_2019_20",
+          "derived/staff_salaries/adj_principals_2020_21",
+          "derived/staff_salaries/adj_principals_2021_22",
+          "derived/staff_salaries/adj_principals_2022_23",
+          "derived/staff_salaries/adj_principals_2023_24",
+          "derived/staff_salaries/adj_principals_2024_25",
+          "derived/staff_salaries/adj_principals_2025_26"
+        ]
+      },
+      {
+        "label": "Assistant principals",
+        "column": "value",
+        "points": [
+          "derived/staff_salaries/adj_assistant_principals_2015_16",
+          "derived/staff_salaries/adj_assistant_principals_2016_17",
+          "derived/staff_salaries/adj_assistant_principals_2017_18",
+          "derived/staff_salaries/adj_assistant_principals_2018_19",
+          "derived/staff_salaries/adj_assistant_principals_2019_20",
+          "derived/staff_salaries/adj_assistant_principals_2020_21",
+          "derived/staff_salaries/adj_assistant_principals_2021_22",
+          "derived/staff_salaries/adj_assistant_principals_2022_23",
+          "derived/staff_salaries/adj_assistant_principals_2023_24",
+          "derived/staff_salaries/adj_assistant_principals_2024_25",
+          "derived/staff_salaries/adj_assistant_principals_2025_26"
+        ]
+      },
+      {
+        "label": "Teachers",
+        "column": "value",
+        "points": [
+          "derived/staff_salaries/adj_teachers_2015_16",
+          "derived/staff_salaries/adj_teachers_2016_17",
+          "derived/staff_salaries/adj_teachers_2017_18",
+          "derived/staff_salaries/adj_teachers_2018_19",
+          "derived/staff_salaries/adj_teachers_2019_20",
+          "derived/staff_salaries/adj_teachers_2020_21",
+          "derived/staff_salaries/adj_teachers_2021_22",
+          "derived/staff_salaries/adj_teachers_2022_23",
+          "derived/staff_salaries/adj_teachers_2023_24",
+          "derived/staff_salaries/adj_teachers_2024_25",
+          "derived/staff_salaries/adj_teachers_2025_26"
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "The Oregon Department of Education reports these averages from its Staff Position Data Collection [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.21]. Its report cards draw them as charts, and no card prints the figures for all 11 years. The chart starts in 2015-16, where the department's latest chart starts; earlier cards print earlier years. Each year here is from the latest archived card that prints it, which is the 2025-26 card for 2015-16, 2019-20 and 2025-26 [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21], the 2017-18 card for 2016-17 and 2017-18 [SRC:ode/accountability/2018_statewide-report-card_2017-18.pdf p.22], the 2024-25 card for 2018-19 and 2024-25 [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.21], and each other year's own card [SRC:ode/accountability/2021_statewide-report-card_2020-21.pdf p.21] [SRC:ode/accountability/2022_statewide-report-card_2021-22.pdf p.21] [SRC:ode/accountability/2023_statewide-report-card_2022-23.pdf p.22] [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.21].",
+    "The 2018-19 report card printed a higher superintendent average for 2018-19 than the 2023-24 and 2024-25 cards do [SRC:ode/accountability/2019_statewide-report-card_2018-19.pdf p.21] [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.21] [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.21]. The chart uses the later figure.",
+    "The 2016-17 report card says its teacher figure for that year \"may include additional extra duty pay and thus not be perfectly comparable to previous years\" [SRC:ode/accountability/2017_statewide-report-card_2016-17.pdf p.16].",
+    "The after inflation view is our adjustment. It puts the averages in 2012-13 dollars with the consumer price index for the West region, all items, the index the department names [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21] [SRC:reference/fred/cuur0400sa0.txt], averaged over each school year from July to June [DER:staff_salaries/adj_teachers_2025_26].",
+    "The department prints its own adjusted figures for three years. Ours are higher by {derived/staff_salaries/gap_vs_ode_2015_16} in 2015-16, {derived/staff_salaries/gap_vs_ode_2019_20} in 2019-20 and {derived/staff_salaries/gap_vs_ode_2025_26} in 2025-26 [DER:staff_salaries/gap_vs_ode_2015_16] [DER:staff_salaries/gap_vs_ode_2019_20] [DER:staff_salaries/gap_vs_ode_2025_26]; the department doesn't say how it applies the index, and the ways of averaging it tried for this chart don't close the gap [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21]. Both show the same direction for each category from 2015-16 to 2025-26.",
+    "The index has no value for October 2025 [SRC:reference/fred/cuur0400sa0.txt], so the 2025-26 average uses the other 11 months [DER:staff_salaries/adj_teachers_2025_26].",
+    "The department's own figures after inflation, which its report cards print for a few years only, are on [the cost drivers page](topics/cost-drivers.md#staff-and-pay) [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21] [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.21]."
+  ]
+}
