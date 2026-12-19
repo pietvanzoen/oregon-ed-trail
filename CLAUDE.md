@@ -21,7 +21,8 @@ archive's emails and records requests.
   GitHub Action downloads it (cloud sandboxes usually can't reach oregon.gov or the Legislature's site).
   A PR that only adds sources, whatever thread made it, gets the vetting agent (a fresh agent with
   `fos-work-issue/reviewers/sources.md`): copy its verdict table into the PR body and, if every document passes,
-  add the `vetted` label (`fos-lead` step 4) so it merges on its own. The watch-triage run never labels.
+  add the `vetted` label (`fos-lead` step 4) so it merges on its own. Exception: the watch-triage run vets as its
+  skill says but never adds the label; its PRs wait for the maintainer.
 - **A new lead** (a forwarded email, a link, a note): follow `.claude/plugins/fund-oregon-schools/skills/fos-lead/SKILL.md`
   with the maintainer: archive and vet its documents on a sources PR that merges on its own once labelled `vetted` (`source-pr-gate`), and draft issues for the rest.
 - **The watch digest** (the `watch-digest` issue the `watch-sources` Action fills): follow
