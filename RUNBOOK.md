@@ -27,11 +27,13 @@ On your own computer `python3 tools/fetch_sources.py` does the same (needs `pdft
 `tools/ocr_pdfs.py` also needs `tesseract`).
 
 ## Automatic merge of vetted sources PRs
-After `fos-lead` vets every document on a sources PR it adds the `vetted` label. The `source-pr-gate` Action
+After every document on a sources PR passes vetting (the vetting agent, `fos-work-issue/reviewers/sources.md`, or
+`fos-lead` step 3 with the maintainer), the session adds the `vetted` label. The label reruns `check`; when it passes, the `source-pr-gate` Action
 (`tools/source_pr_gate.py`) then approves the PR and turns on auto-merge, but only if the PR adds new files under
 `sources/` and nothing else: no changed or removed file, nothing in `_prior/` or `orgs/`, the queue and manifest only
 gain lines, every new manifest URL (and where it redirected) is on a host `check_sources.py` treats as official (government sites plus BoardBook, Invintus and the Oregon Encyclopedia), every added document has a manifest line and every queued row was
-fetched on the branch. Anything else waits for the maintainer, with the reasons in the run summary. A push after
+fetched on the branch. Anything else waits for the maintainer, with the reasons in the run summary. To hold a labelled PR, remove `vetted` and turn off auto-merge (the PR page's "Disable auto-merge"). A label older than the head commit's
+push is ignored (the run says so): vet the new commit and add the label again. A push after
 labelling removes the label, and the ruleset's "dismiss stale approvals on push" drops the approval (keep it on).
 The watch-triage run never adds it. Why: `adr/20261218-1704-auto-merge-vetted-source-prs.md`.
 
@@ -39,6 +41,15 @@ Setup (maintainer, once): Settings → General → "Allow auto-merge"; Settings 
 `source-auto-merge` with deployment branches limited to `main` and a secret `SOURCES_APPROVE_TOKEN` (the approving
 account's token, pull requests: write on this repo only); a `vetted` label. The merge uses `COPILOT_REVIEW_TOKEN`
 (pietbot), so it starts the Pages deploy on `main`.
+
+## Conflicting PRs
+GitHub won't merge a PR with a conflict, and its merge button ignores `merge=union` (`.gitattributes`), so two PRs
+that each add a row to `analysis/updates.csv`, the glossary, the queue or the manifest would block each other. After
+each push to `main`, and hourly, the `merge-main-into-prs` Action merges `main` into every open PR GitHub marks as
+conflicting, with git (where union applies), reruns `make derive`, and pushes with `FETCH_DEPLOY_KEY` so the PR's
+checks rerun. Run it by hand from the Actions tab (`workflow_dispatch`). A conflict git can't resolve gets the
+`merge-conflict` label, which the next run removes once the PR merges cleanly: merge `main` into the branch
+yourself. The push, like any, removes a `vetted` label and dismisses an approval. Why: `adr/20261219-1305-union-merge-for-append-only-files.md`.
 
 ## Weekly refresh
 The Action re-fetches everything on Monday mornings. A changed document keeps its old copy in `<dir>/_prior/`
@@ -59,7 +70,8 @@ open). Items it has looked at are listed in `watch/seen.txt`, so each one appear
 - **Hearings:** the `hearings` row queries the Legislature's open data API for the committees named in its
   `$filter` (House and Senate Education, Ways and Means Education) and lists each held meeting once, linked to its
   Meeting Materials page (video, agenda, Recording Log). Add a committee by adding its code to the filter. The
-  recording's download link has to be copied from the player by hand (see "Hearing video" below).
+  recording's download link has to be copied from the player by hand (see "Hearing video" below); a digest comment
+  that lists new hearings starts by mentioning the repo owner, so GitHub emails them.
 - **Bills:** the `measures` row queries the API for every measure filed in one session and lists each one whose
   catch line or "relating to" clause matches a keyword, linked to its OLIS overview page. Presession-filed bills
   appear about two weeks before the session starts (the 2025 ones were posted Dec 31, 2024), so the first run lists

@@ -336,7 +336,11 @@ def main():
             errors.append(f"{where}: no visual {v} (analysis/visuals/{v}.json)")
     check_people_and_positions(errors, labels)
     check_mechanisms(topic_meta, glossary, errors)
+    terms = {}
     for n, g in enumerate(glossary_rows, 2):  # a term's Read more pages
+        if g["term"] in terms:  # a union merge (.gitattributes) keeps both sides' copies of an edited row
+            errors.append(f"analysis/glossary.csv:{n}: term {g['term']} is also on line {terms[g['term']]}")
+        terms.setdefault(g["term"], n)
         tip = (g.get("tooltip") or "").strip().lower()
         if not tip:
             errors.append(f"analysis/glossary.csv:{n}: no tooltip (.claude/rules/analysis.md rule 11)")
@@ -532,7 +536,14 @@ def check_updates(rel, errors):
     if cols != UPDATE_COLS:
         errors.append(f"{rel}: columns must be {','.join(UPDATE_COLS)}")
         return
+    seen = {}
     for n, r in enumerate(rows, 2):
+        if None in r:
+            errors.append(f"{rel}:{n}: more fields than columns; quote a text with a comma in it")
+        key = tuple(r.get(c) for c in ("date", "pr", "page", "kind"))  # what an edit to a row's text leaves alone
+        if key in seen:  # a union merge (.gitattributes) keeps both sides' versions of a row both edited
+            errors.append(f"{rel}:{n}: same date, pr, page and kind as line {seen[key]}; keep one row")
+        seen.setdefault(key, n)
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["date"]):
             errors.append(f"{rel}:{n}: date must be YYYY-MM-DD")
         if not r["text"].strip():
@@ -579,6 +590,26 @@ def icon_names():
     if not os.path.exists(ICONS):
         return set()
     return set(re.findall(r"^  ([a-z-]+):", open(ICONS, encoding="utf-8").read(), re.MULTILINE))
+
+
+def check_line_views(rel, v, errors):
+    """A line chart's optional second view behind a switch, on the same scale (adr/20261219-1346-line-chart-two-views.md).
+    Returns its series, which the caller checks like the first view's."""
+    alt = v.get("alt_view")
+    if not alt:
+        if v.get("view_label"):
+            errors.append(f"{rel}: a view_label needs an alt_view (it names the first of two views)")
+        return []
+    alt_series = alt.get("series") or []
+    if not 1 <= len(alt_series) <= 4:
+        errors.append(f"{rel}: an alt_view has one to four series (more don't read at 360px)")
+    if not all(0 < len(str(t or "")) <= 24 for t in (v.get("view_label"), alt.get("label"))):
+        errors.append(f"{rel}: an alt_view needs a view_label and a label, each at most 24 characters")
+    if not all(s.get("column") or v.get("column") for s in alt_series):
+        errors.append(f"{rel}: each alt_view series needs a column (its own, or the visual's)")
+    for k in sorted(set(alt) - {"label", "subtitle", "series"}):
+        errors.append(f"{rel}: an alt_view holds only a label, a subtitle and series, not `{k}`")
+    return alt_series
 
 
 def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
@@ -814,7 +845,9 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
         if len(str(v.get("table_group") or "")) > 40:
             errors.append(f"{rel}: a table_group label is at most 40 characters")
         units = set()
-        for what, s in [("series", s) for s in series] + [("table column", c) for c in cols]:
+        for what, s in [("series", s) for s in series + check_line_views(rel, v, errors)] + [
+            ("table column", c) for c in cols
+        ]:
             label, points = s.get("label") or "", s.get("points") or []
             if not label or len(label) > 24:
                 errors.append(

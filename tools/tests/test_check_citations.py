@@ -21,10 +21,13 @@ class CheckCitations(ArchiveTest):
         # What's new: updates.csv has its own columns (no source); --pr wants a row for a PR touching analysis/
         self.write("analysis/a.md", "Good [SRC:gov/test_page.html]\n")
         self.write(
-            "analysis/updates.csv", "date,text,page,pr,kind\n2026-11-21,Ok,a.md,5,site\nNov 21,,nope.md,x,news\n"
+            "analysis/updates.csv",
+            "date,text,page,pr,kind\n2026-11-21,Ok,a.md,5,site\nNov 21,,nope.md,x,news\n2026-11-21,Ok edited,a.md,5,site\n2026-11-21,Ok,a.md,5,research\nbad,row,a.md,5,site,extra\n",
         )
         r = self.run_tool("check_citations.py")
-        assert r.returncode == 1 and r.stdout.count("ERROR") == 5 and "no 'source'" not in r.stdout, r.stdout
+        assert "updates.csv:4: same date, pr, page and kind as line 2" in r.stdout, r.stdout
+        assert "updates.csv:6: more fields" in r.stdout and "Traceback" not in r.stderr, r.stdout + r.stderr
+        assert r.returncode == 1 and r.stdout.count("ERROR") == 8 and "no 'source'" not in r.stdout, r.stdout
         self.write("analysis/updates.csv", "date,text,page,pr,kind\n2026-11-21,Ok,a.md,5,research\n")
         git = ["git", "-C", self.root, "-c", "user.email=t@t", "-c", "user.name=t"]
         subprocess.run(git + ["init", "-q", "-b", "main"], check=True)
@@ -203,9 +206,11 @@ class CheckCitations(ArchiveTest):
             "analysis/glossary.csv",
             "term,full_name,kind,tooltip,definition,source,topics\n"
             "SSF,State School Fund,acronym,t,d,[NEWS:NEWS-1],t1\nCSL,current service level,acronym,t,d,[NEWS:NEWS-1],t1; nope\n"
-            "ESF,Education Stability Fund,acronym,t,d,[NEWS:NEWS-1],\n",
+            "ESF,Education Stability Fund,acronym,t,d,[NEWS:NEWS-1],\n"
+            "SSF,State School Fund,acronym,t2,d,[NEWS:NEWS-1],t1\n",
         )
         out = self.run_tool("check_citations.py").stdout
+        assert "glossary.csv:5: term SSF is also on line 2" in out, out
         assert "glossary.csv:3: topic nope isn't a topic (analysis/topics/nope.md)" in out, out
         assert "glossary.csv:2:" not in out and "glossary.csv:4:" not in out, out
 
@@ -956,6 +961,30 @@ class CheckCitations(ArchiveTest):
             "bad.json: a table_group label is at most 40 characters",
         ):
             assert msg in r.stdout, (msg, r.stdout)
+        # a second view behind a switch (#288): named, both labels short, its series checked like the first's
+        alt = {"label": "After", "series": [{"label": "L", "points": ["data/y/a", "data/y/b", "data/y/a"]}]}
+        visual(dict(ok, id="two", view_label="Before", alt_view=alt))
+        r = self.run_tool("check_citations.py")
+        assert "two.json" not in r.stdout, r.stdout
+        visual(dict(ok, id="bad", alt_view=dict(alt, label="A" * 25, series=[short])))
+        r = self.run_tool("check_citations.py")
+        for msg in (
+            "bad.json: an alt_view needs a view_label and a label, each at most 24 characters",
+            f"series '{'S' * 25}' has 2 points for 3 x labels",
+        ):
+            assert msg in r.stdout, (msg, r.stdout)
+        no_column = {"label": "N", "points": ["data/y/a", "data/y/b", "data/y/a"]}
+        visual(dict(ok, id="bad", view_label="B", column=None, alt_view=dict(alt, series=[no_column] * 5, notes=[])))
+        r = self.run_tool("check_citations.py")
+        for msg in (
+            "bad.json: an alt_view has one to four series",
+            "bad.json: each alt_view series needs a column",
+            "bad.json: an alt_view holds only a label, a subtitle and series, not `notes`",
+        ):
+            assert msg in r.stdout, (msg, r.stdout)
+        visual(dict(ok, id="bad", view_label="Before"))
+        r = self.run_tool("check_citations.py")
+        assert "bad.json: a view_label needs an alt_view" in r.stdout, r.stdout
         nowhere = {"x": "9", "label": "M" * 29, "note": "Uncited."}
         visual(dict(ok, id="bad", markers=[nowhere] * 4))
         r = self.run_tool("check_citations.py")
