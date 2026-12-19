@@ -99,8 +99,7 @@ special session unless the presiding officers indicated three-fifths of each cha
 
 In November 2026, Rep. Ricki Ruiz, D-District 50 (Gresham) [SRC:legislature/members/ruiz.html], a co-chair of the Ways and Means
 Education Subcommittee in 2026 [SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.3], described an initial proposal for targeted, one-time Public Employees Retirement System (PERS) relief from
-the fund. It suggests a narrower draw is being discussed, though it rests on one social media post with no amount or
-bill. It still needs the same vote and trigger. Ruiz describes his proposal as relief while longer-term reform is developed
+the fund. It still needs the same vote and trigger. Ruiz describes his proposal as relief while longer-term reform is developed
 [SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt].
 
 PERS contributions are an ongoing cost, so the objections on record to one-time money for ongoing costs (Lieber's and
@@ -122,8 +121,7 @@ another emergency affecting school budgets, were not met. A Legislative Counsel 
 met earlier in the budget period left the fund available. Lawmakers kept the State School Fund at $9.3 billion
 mainly with lottery money instead.
 
-The Legislative Fiscal Office's lottery tables show no withdrawal in 2021-23, 2023-25 or 2025-27, as of March 2026.
-If the Legislature draws on the fund in 2027-29, then it would be the first withdrawal since 2020. A draw for pension
+A draw for pension
 costs would be the first in the record. The 2021 veto shows that a governor's reading of the conditions can stop
 spending the Legislature has budgeted from the fund.
 

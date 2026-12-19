@@ -28,9 +28,8 @@ at least 3% below current appropriations (the 3% test) [SRC:legislature/constitu
 The 2% test hasn't been met by any of the six 2025-27 forecasts through the December 2026 revenue forecast. The largest decline in gross General Fund revenue (all General Fund tax and other revenue, before
 transfers out) from the close-of-session forecast (the forecast the 2025-27 budget was built on, $35,759.8 million)
 was 1.76%, in the September 2025 forecast [SRC:fiscal/oea/2025-09_forecast.pdf p.27]
-[DER:reserves/esf_2pct_gross_max_decline]. The forecasters put that drop down mostly to the federal tax law H.R. 1,
-with economic revisions and a changed kicker credit also playing a part [SRC:fiscal/oea/2025-09_forecast.pdf p.6]
-[SRC:fiscal/oea/2025-09_forecast.pdf p.27]. Every forecast since June 2026 has put revenue above the close-of-session
+[DER:reserves/esf_2pct_gross_max_decline].
+Every forecast since June 2026 has put revenue above the close-of-session
 forecast. Available resources, which add the balance carried in from 2023-25, fell 2.24% in September 2025
 [DER:reserves/esf_2pct_resources_2025-09], but the constitution's test is about revenue.
 
@@ -74,12 +73,7 @@ said the 2026 Legislature used neither the Education Stability Fund nor the Rain
 "despite meeting the economic triggers to access those funds"; they didn't say which triggers
 [SRC:orgs/osba-cosa/2026-04-08_legislative-report.pdf p.4]. Their report came out before the June 2026 forecast,
 released May 20, 2026, the first to show the January-March 2026 decline [SRC:fiscal/oea/2026-06_forecast.pdf p.1].
-Before then the archive has two figures that come closest: the 2.24% fall in available resources from the close-of-session
-forecast in September 2025, a measure the 2% test doesn't use, and a 1.5% drop, at an annual rate, in payroll
-jobs in April-June 2025. The archive lacks the quarter before it, January-March 2025; if that quarter also fell, the
-two would make two quarters in a row, though it ended more than 12 months before their report
-[SRC:fiscal/oea/2025-09_forecast.pdf p.44] [SRC:fiscal/oea/2025-09_forecast.pdf p.46]. The archive can't tell what
-they relied on.
+The archive can't tell what they relied on.
 
 ## What the sources say
 
