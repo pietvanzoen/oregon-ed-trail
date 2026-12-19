@@ -12,8 +12,8 @@ same proposal.
 ## Decision
 A post is a lead: archive the hearing, release, letter or news report it points at, and cite that. An official's or
 organization's own post may be cited only when no other venue records the claim, and is replaced once one does.
-The maintainer also dropped the Ruiz post for now: it and everything citing it were removed, and the file is in git
-history.
+The maintainer also dropped the Ruiz post for now: the file, its manifest line and everything citing it were
+removed, so the Sources page doesn't list it; both are in git history.
 
 ## Options weighed
 - **No social sources at all**: every citation can be fetched and checked, but a decider's proposal made only on

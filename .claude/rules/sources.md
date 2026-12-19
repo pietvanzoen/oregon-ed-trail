@@ -13,6 +13,8 @@ Archived files are cited as `[SRC:<path under sources/> p.<page>]` (`.claude/rul
        `tools/olis_calendar.py`)
      - `legislature/bills/` measure text and staff measure summaries
      - `legislature/press/` caucus and committee press releases; `legislature/appointments/` committee assignment memos;
+       `legislature/social/` an official's own social media post, caption text saved by hand, only as a last resort
+       (see "Social media posts" below);
        `legislature/members/` legislators' official member pages and the member listings that link to them, and
        Secretary of State election results for legislative seats (`<election date>_general-election-results_<office>.html`)
      - `legislature/lpro/` Legislative Policy and Research Office reports (e.g. session summaries)
