@@ -69,6 +69,7 @@ from common import (
     ROOT,
     SOURCES,
     TAG_RE,
+    TIMELINE_TYPES,
     archived,
     front_matter,
     manifest_by_path,
@@ -286,6 +287,8 @@ def main():
                     errors.append(
                         f"{rel}: only topic files, person profiles and guides may have front matter (.claude/rules/analysis.md rule 4)"
                     )
+                if rel == os.path.join("analysis", "timeline.md"):
+                    check_timeline(rel, lines, errors)
                 if SUMMARY_MARKER.search(text):
                     errors.append(
                         f"{rel}: guides write their own step text and link the topic "
@@ -969,6 +972,24 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
                 errors.append(f"{rel}: {what} links to {target}{hash_}; that file has no heading with that id")
         for kind, body in tags:
             check_tag(rel, kind, body)
+
+
+def check_timeline(rel, lines, errors):
+    """timeline.md: rows in date order, each typed from TIMELINE_TYPES; a minor row ends its event with
+    "(minor: <reason>)" (adr/20261218-1246-olis-calendar-action.md, adr/20261219-0110-timeline-event-types.md)."""
+    last = ""
+    for n, line in lines:
+        if not re.match(r"^\| \d{4}-", line):
+            continue
+        cells = line.split(" | ")
+        date, kind, event = line[2:12].split(" ")[0], cells[1], cells[2] if len(cells) > 2 else ""
+        if date < last:
+            errors.append(f"{rel}:{n}: dated before the row above; keep the rows in date order")
+        last = date
+        if kind not in TIMELINE_TYPES:
+            errors.append(f"{rel}:{n}: type {kind} isn't one of {', '.join(TIMELINE_TYPES)}")
+        if "(minor" in event and not re.search(r" \(minor: [^()]+\)$", event):
+            errors.append(f'{rel}:{n}: a minor row ends its event with "(minor: <reason>)"')
 
 
 def check_der_figures(rel, lines, derived, errors):

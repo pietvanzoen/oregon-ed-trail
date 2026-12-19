@@ -42,6 +42,33 @@ Least new code that fully does the job; adapted from the ponytail rules
     date in); "it's simpler in one function" (it's harder to test, so the test gets skipped); "I'll split it
     later" (split the part you touched now); "it's only a sum in the page script" (the sum is logic; move it to
     the core and test it).
+- **Names (site code, `site-11ty/`):** a module-level function is a `function` declaration (not `const x = () =>`)
+  whose name starts with a verb from this list, then a capital letter or nothing:
+
+  | Verb | For |
+  |---|---|
+  | `compute`, `count` | a derived number (`computeDistrictGrant`, `countSped`) |
+  | `format`, `to` | a value as display text, or another type (`formatMoney`, `toSlug`) |
+  | `parse` | text to a value |
+  | `build` | a data structure, page list or layout (`buildGlossaryPages`, `buildSankeyLayout`) |
+  | `render` | an HTML or SVG string (`renderBars`, `renderSwarm`) |
+  | `is`, `has`, `can` | a boolean (`isMatch`) |
+  | `get`, `find`, `filter`, `sort` | a lookup or a selection (`getRow`, `findBrokenLinks`) |
+  | `check` | a validation that throws or reports (`checkFormula`) |
+  | `read`, `load`, `write` | files and the network (`readCsv`) |
+  | `set`, `show`, `hide`, `update`, `draw`, `add` | changing the page or an object in place (`setTone`, `addBacklinks`) |
+  | `escape`, `encode`, `strip`, `truncate`, `patch`, `throw` | what the verb says (`escapeHtml`) |
+
+  A function that fits none: add a verb here and to the regex in `site-11ty/biome.jsonc` in the same PR, and say
+  why. Biome checks the list (`useNamingConvention`); `test/patterns.test.js` fails on a module-level arrow
+  function. Local callbacks and helpers are free. One-letter names only in a callback or loop body of a few lines
+  (Google JS style: a scope of 10 lines or fewer), never `l`, `O` or `I`, never at module level (`$` and `h`, the
+  DOM-lookup and hyperscript shorthands, are the exceptions). Abbreviations only for glossary terms (`admw`,
+  `ssf`, `gpg`, `sped`). Python in `tools/` follows PEP 8. Why: `adr/20261218-1844-function-names-and-size-limits.md`.
+- **Function size:** Biome (`site-11ty/biome.jsonc`) and Ruff (`ruff.toml`) cap complexity, parameters and length at
+  today's worst function (tests are exempt). Never raise a cap; when you split the function at a cap, lower it to the next worst. New
+  code aims for the tools' defaults (cognitive complexity 15, 4 parameters, 50 lines); more than 4 parameters means
+  one options object, as `filterVisibleRows(rows, { query, key, dir })` takes.
 - **Comments** say only the why the code can't show, in one line.
 - **Bugs:** grep all callers first, then fix the cause in shared code.
 - **Keep** validation and error handling when moving or merging code.
@@ -57,13 +84,13 @@ Least new code that fully does the job; adapted from the ponytail rules
   are tested against inline fixtures with hand-worked values, plus invariants (a bound, a total) for rows too
   costly to work out by hand; each new row gets a value or an invariant. CI's rerun of the scripts on the real data
   stays the regression check. Site code (`site-11ty/`) is tested where it's a functional core: a page script's logic with no DOM access
-  (`src/assets/ssf-formula.js`, `src/assets/calculator-results.js`, `src/assets/calculator-view.js`, `src/assets/calculator-csv.js`) and the build's modules in `src/_includes/archive/`
+  (`src/assets/ssf-formula.js`, `src/assets/calculator-results.js`, `src/assets/calculator-view.js`, `src/assets/calculator-csv.js`; adding a weight: `site-11ty/README.md`, "Changing the formula calculator") and the build's modules in `src/_includes/archive/`
   get `node:test` cases in `site-11ty/test/` (no test dependencies; `make test` runs them, after `npm ci` in
   `site-11ty/` since the build's modules import the site's). A page script stays a thin
   shell that reads and writes the page (`adr/20261210-0004-node-tests-for-site-functional-cores.md`). The build's
   shell is `load.js`, the only build module that reads files, runs `git` or reads the clock (`eleventy.config.js` reads the built site and runs the pure checks in `src/_includes/site-checks.js`); the build's modules are tested
   (`adr/20261212-2130-site-build-functional-core.md`). The rest of the site is covered by CI's site build (`cd site-11ty && npm ci &&
-  npx eleventy`), failing on a broken internal link, an unknown `[[id]]` or an indexable page with no meta
+  npx eleventy`), failing on a broken internal link, a link to a `#section` the page has no id for, a calculator CSV or data column with no description (or a description with no column; `calculator-columns.js`), an unknown `[[id]]` or an indexable page with no meta
   description or with a title or description another page uses. Why: `adr/20261126-1944-tests-per-tool-with-unittest.md`.
 - **Linters (CI, blocking):** Ruff checks and formats `tools/` (`ruff.toml`), Biome lints and formats `site-11ty/`
   JS and lints its CSS (`site-11ty/biome.jsonc`), `site-11ty/unused-css.js` (PurgeCSS) fails on a selector no built
@@ -84,7 +111,7 @@ Least new code that fully does the job; adapted from the ponytail rules
 - `adr/YYYYMMDD-HHMM-<slug>.md` — architecture decision records, named by the UTC time they're created: context,
   decision, options weighed, when to revisit
 - Tools: `tools/search.py` (scored by `tools/eval_search.py` on the frozen sets in `tools/tests/search_eval/`;
-  `tools/search_misses.py` collects the misses research PRs report), `tools/doc.py`, `tools/linkify.py`, `tools/check_citations.py`, `tools/check_sources.py`, `tools/fetch_sources.py`, `tools/ocr_pdfs.py`, `tools/save_youtube.py`, `tools/next_issue.py`, `tools/watch_sources.py` (with `watch/`: the feeds and the seen-list), `tools/hearing_prompt.py` (spelling hints for hearing transcripts), `tools/parse_ssf_districts.py` (the formula calculator's district data from ODE's estimate pages and ADMw breakouts), `tools/parse_district_ids.py` (each district's NCES number and Census boundary, for a map), `tools/derive_<topic>.py`,
+  `tools/search_misses.py` collects the misses research PRs report), `tools/doc.py`, `tools/linkify.py`, `tools/check_citations.py`, `tools/check_sources.py`, `tools/source_pr_gate.py` (which sources PRs merge without the maintainer), `tools/fetch_sources.py`, `tools/ocr_pdfs.py`, `tools/save_youtube.py`, `tools/next_issue.py`, `tools/watch_sources.py` (with `watch/`: the feeds and the seen-list), `tools/olis_calendar.py` (timeline rows for upcoming committee meetings, run daily by the `olis-calendar` Action), `tools/hearing_prompt.py` (spelling hints for hearing transcripts), `tools/parse_ssf_districts.py` (the formula calculator's district data from ODE's estimate pages and ADMw breakouts), `tools/parse_district_ids.py` (each district's NCES number and Census boundary, for a map), `tools/derive_<topic>.py`,
   `tools/tests/` (one `test_<tool>.py` per tool, `helpers.py`)
 - `Makefile` — the common commands (`make` lists them); CI's check job runs `make citations sources test derive-check`.
   Why: `adr/20261126-2010-makefile-for-common-commands.md`
