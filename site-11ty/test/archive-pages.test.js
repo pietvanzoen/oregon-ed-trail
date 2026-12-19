@@ -1,10 +1,10 @@
 // The page builders (src/_includes/archive/pages/): the logic in them, on small fixtures. Not whole-page snapshots.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { glossaryPages } from "../src/_includes/archive/pages/glossary.js";
+import { buildGlossaryPages } from "../src/_includes/archive/pages/glossary.js";
 import { buildHome } from "../src/_includes/archive/pages/home.js";
-import { listPages, timelineMd } from "../src/_includes/archive/pages/lists.js";
-import { peoplePages } from "../src/_includes/archive/pages/people.js";
+import { buildListPages, renderTimelineMarkdown } from "../src/_includes/archive/pages/lists.js";
+import { buildPeoplePages } from "../src/_includes/archive/pages/people.js";
 
 const base = {
   srcInfo: {},
@@ -24,7 +24,7 @@ const base = {
   gitDate: () => "",
   today: "2026-12-12",
   start: "",
-  timeline: "| 2026-12-10 | Past | note |",
+  timeline: "| Date | Type | Event | Source |\n|---|---|---|---|\n| 2026-12-10 | Key dates | Past | note |",
   updates: [],
   people: [],
   profiles: {},
@@ -36,13 +36,14 @@ const base = {
   manifest: {},
   quotes: [],
   tables: { "ssf_history.csv": [], "reserves.csv": [], "qem_gap.csv": [] },
+  files: [],
 };
 
 describe("glossary", () => {
   const term = (t) => ({ term: t, kind: "term", definition: "A fund.", source: "", tooltip: "A fund." });
   const one = (g, ctx = {}) => {
     const pages = [];
-    glossaryPages(
+    buildGlossaryPages(
       { ...base, ...ctx, glossaryAll: [{ source: "", tooltip: "", full_name: "", topics: "", ...g }] },
       pages,
     );
@@ -126,7 +127,7 @@ describe("glossary", () => {
     assert.throws(() => one({ ...qem, definition: "D.", topics: "nope" }, topicCtx), /QEM: topic nope/));
   it("throws when two terms make one page", () =>
     assert.throws(
-      () => glossaryPages({ ...base, glossaryAll: [term("State School Fund"), term("State school fund")] }, []),
+      () => buildGlossaryPages({ ...base, glossaryAll: [term("State School Fund"), term("State school fund")] }, []),
       /two terms make the page \/glossary\/state-school-fund\//,
     ));
 });
@@ -159,7 +160,7 @@ describe("people", () => {
     },
   };
   const pages = [];
-  peoplePages(ctx, pages);
+  buildPeoplePages(ctx, pages);
   const p = pages.find((x) => x.id === "person:jo");
   it("boxes a person with no profile and marks the page a stub", () => {
     assert.ok(p.stub);
@@ -230,7 +231,7 @@ describe("people's stances and proposals", () => {
     ],
   };
   const pages = [];
-  peoplePages(ctx, pages);
+  buildPeoplePages(ctx, pages);
   const body = (id) => pages.find((x) => x.id === `person:${id}`).body;
   it("lists a person's own stances with the topic pages of the mechanisms they bear on", () => {
     assert.ok(body("jo").includes("Jo&#39;s stance") || body("jo").includes("Jo's stance"));
@@ -246,7 +247,7 @@ describe("people's stances and proposals", () => {
 
 describe("retired pages", () => {
   const pages = [];
-  listPages(base, pages);
+  buildListPages(base, pages);
   for (const id of ["decisions", "questions", "promises"])
     it(`/${id}/ is a noindex stub that says where its content went`, () => {
       const p = pages.find((x) => x.id === id);
@@ -261,11 +262,65 @@ describe("retired pages", () => {
 describe("timeline", () => {
   it("keeps the end month of a range across months", () => {
     const pages = [];
-    listPages(
-      { ...base, timeline: "| Date | Event | Source |\n|---|---|---|\n| 2027-01-30 to 02-02 | Session | note |" },
+    buildListPages(
+      {
+        ...base,
+        timeline:
+          "| Date | Type | Event | Source |\n|---|---|---|---|\n| 2027-01-30 to 02-02 | Key dates | Session | note |",
+      },
       pages,
     );
-    assert.match(pages.find((x) => x.id === "timeline").body, /Jan\. 30-Feb\. 2, 2027/);
+    assert.match(pages.find((x) => x.id === "timeline").body, /<h3>2027[^<]*<\/h3>[\s\S]*>Jan\. 30-Feb\. 2</);
+  });
+  it("groups both sections by year, what's happened newest first, and keeps each date on one line", () => {
+    const pages = [];
+    const text =
+      "| Date | Type | Event | Source |\n|---|---|---|---|\n| 2025-03-01 | Money | Old | note |\n| 2026-02-01 | Money | Newer | note |\n| 2026-12-20 | Money | Ahead | note |";
+    buildListPages({ ...base, timeline: text }, pages);
+    const body = pages.find((x) => x.id === "timeline").body;
+    const past = body.split(/What\S{1,5}s happened/)[1];
+    assert.ok(past.indexOf("<h3>2026") < past.indexOf("Newer") && past.indexOf("Newer") < past.indexOf("<h3>2025"));
+    assert.ok(past.indexOf("<h3>2025") < past.indexOf("Old"));
+    assert.match(past, /<span class="tl-date">Feb\. 1<\/span>/);
+    const up = body.split(/What\S{1,5}s happened/)[0];
+    assert.ok(up.indexOf("<h3>2026") < up.indexOf("Ahead")); // coming up is grouped by year too
+    assert.match(up, /<span class="tl-date">Dec\. 20<\/span>/);
+  });
+  it("leaves a key row that isn't a public meeting out of the meetings feed", () => {
+    const files = [];
+    const text = "| Date | Type | Event | Source |\n|---|---|---|---|\n| 2026-12-20 | Money | Budget | note |";
+    buildListPages({ ...base, timeline: text, files }, []);
+    assert.ok(!files.find((f) => f.path === "/meetings.ics").text.includes("BEGIN:VEVENT"));
+    assert.ok(files.find((f) => f.path === "/timeline.ics").text.includes("BEGIN:VEVENT"));
+  });
+  it("collapses minor rows under each section, with their reason, and offers the feed's subscribe buttons", () => {
+    const pages = [];
+    const minor = (d) => `| ${d} | Public meeting | Committee meets: Media (minor: no K-12 funding item) | note |`;
+    const text = `| Date | Type | Event | Source |\n|---|---|---|---|\n${minor("2026-12-01")}\n| 2026-12-20 | Public meeting | Key | note |\n${minor("2026-12-21")}`;
+    const files = [];
+    buildListPages({ ...base, timeline: text, files }, pages);
+    const body = pages.find((x) => x.id === "timeline").body;
+    const [ahead, past] = body.split(/What\S{1,5}s happened/);
+    // the feed holds the key row ahead only
+    const ics = files.find((f) => f.path === "/timeline.ics").text;
+    assert.equal(ics.match(/BEGIN:VEVENT/g).length, 1);
+    assert.match(ics, /SUMMARY:Key/);
+    // the meetings feed: key public meetings ahead, with its own buttons
+    const meetings = files.find((f) => f.path === "/meetings.ics").text;
+    assert.equal(meetings.match(/BEGIN:VEVENT/g).length, 1);
+    assert.match(meetings, /X-WR-CALNAME:Oregon Ed Trail: committee meetings on K-12 funding/);
+    assert.match(ahead, /href="webcal:\/\/oregonedtrail\.org\/meetings\.ics"/);
+    assert.match(ahead, /<span class="tl-type tl-public-meeting">Public meeting<\/span> Key/);
+    assert.match(ahead, /href="webcal:\/\/oregonedtrail\.org\/timeline\.ics"/);
+    assert.match(
+      ahead,
+      /href="https:\/\/calendar\.google\.com\/calendar\/r\?cid=webcal%3A%2F%2Foregonedtrail\.org%2Ftimeline\.ics"/,
+    );
+    assert.match(ahead, /<details class="tl-minor"><summary>1 minor meeting<\/summary>/);
+    assert.match(ahead, /Media <em>\(Minor: no K-12 funding item\.\)<\/em>/);
+    assert.ok(ahead.indexOf("Key") < ahead.indexOf("tl-minor"));
+    assert.match(past, /<details class="tl-minor"><summary>1 minor meeting<\/summary>/);
+    assert.ok(!body.includes("(minor:"));
   });
 });
 
@@ -281,7 +336,7 @@ describe("What's new", () => {
   };
   it("lists newest first, and the later row first on one date", () => {
     const pages = [];
-    listPages(ctx, pages);
+    buildListPages(ctx, pages);
     const html = pages.find((x) => x.id === "updates").body;
     const at = ["Newest", "Same day later row", "Same day first row", "Oldest"].map((t) => html.indexOf(t));
     assert.ok(at[0] > 0 && at.every((n, i) => i === 0 || n > at[i - 1]), at.join());
@@ -309,7 +364,7 @@ describe("home", () => {
     FILE_ENTITY: { "topics/a.md": "topic:a" },
     entities: { "topic:a": { kind: "Topic", icon: "topic", title: "Alpha", url: "/topics/a/", lines: [] } },
   });
-  const rows = (...r) => r.map(([d, e]) => `| ${d} | ${e} | note |`).join("\n");
+  const rows = (...r) => r.map(([d, e]) => `| ${d} | Key dates | ${e} | note |`).join("\n");
   it('picks "Coming up" as the first timeline row on or after today', () => {
     const html = buildHome(ctx(rows(["2026-12-10", "Past"], ["2026-12-12", "Today"], ["2027-01-05", "Later"]))).html;
     assert.match(
@@ -317,6 +372,13 @@ describe("home", () => {
       /<h2 id="coming-up">Coming up<\/h2><p class="cu-event"><strong>Dec\. 12, 2026:<\/strong> Today note/,
     );
     assert.ok(!html.includes("Past") && !html.includes("Later"));
+  });
+  it("skips minor rows", () => {
+    const html = buildHome(
+      ctx(rows(["2026-12-12", "Small (minor: no K-12 funding item)"], ["2026-12-13", "Big"])),
+    ).html;
+    assert.match(html, /<strong>Dec\. 13, 2026:<\/strong> Big note/);
+    assert.ok(!html.includes("Small"));
   });
   it("keeps the end month of a range across months", () =>
     assert.match(
@@ -366,14 +428,38 @@ describe("home", () => {
   });
 });
 
-describe("timelineMd", () => {
-  const head = "| Date | Event | Source |\n|---|---|---|\n";
-  const text = `# T\n\n${head}| 2026-08 | A | s |\n| 2026-11-16 | B | s |\n| 2026-12-01 to 12-05 | C | s |\n\nEnd\n`;
-  it("splits rows at today, puts past rows newest first and writes AP dates", () =>
-    assert.equal(
-      timelineMd(text, "2026-12-01"),
-      `# T\n\n## Coming up\n\n${head}| Dec. 1-5, 2026 | C | s |\n\n## What's happened\n\n${head}| Nov. 16, 2026 | B | s |\n| August 2026 | A | s |\n\nEnd\n`,
+describe("renderTimelineMarkdown", () => {
+  const head = "| Date | Type | Event | Source |\n|---|---|---|---|\n";
+  const text = `# T\n\n${head}| 2026-08 | Key dates | A | s |\n| 2026-11-16 | Money | B | s |\n| 2026-12-01 to 12-05 | Districts | C | s |\n\nEnd\n`;
+  it("splits rows at today, puts past rows newest first under year headings and writes AP dates", () => {
+    const md = renderTimelineMarkdown(text, "2026-12-01");
+    assert.ok(md.startsWith("# T\n\n## Coming up\n\n"));
+    assert.ok(md.endsWith("\n\nEnd\n"));
+    assert.match(
+      md,
+      /<span class="tl-date">Dec\. 1-5<\/span> \| <span class="tl-type tl-districts">Districts<\/span> C s \|/,
+    );
+    assert.ok(!md.includes("| Source |")); // the source ends the event: two columns
+    const past = md.slice(md.indexOf("## What's happened"));
+    assert.match(past, /### 2026 \{#y2026\}/);
+    const up = md.slice(0, md.indexOf("## What's happened"));
+    assert.match(up, /### 2026 \{#up2026\}/);
+    assert.ok(past.indexOf("Nov. 16<") < past.indexOf("August<"));
+  });
+  it("throws on a table without the Type column", () =>
+    assert.throws(
+      () =>
+        renderTimelineMarkdown(
+          "| Date | Event | Source |\n|---|---|---|\n| 2026-08 | Key dates | A | s |",
+          "2026-12-01",
+        ),
+      /must start \| Date \| Type/,
+    ));
+  it("keeps both years on a range ahead that runs into the next year", () =>
+    assert.match(
+      renderTimelineMarkdown(`${head}| 2026-12-30 to 01-02 | Key dates | R | s |\n`, "2026-12-01"),
+      /### 2026 \{#up2026\}[\s\S]*Dec\. 30, 2026-Jan\. 2, 2027/,
     ));
   it("leaves out Coming up when nothing is ahead", () =>
-    assert.ok(!timelineMd(text, "2027-01-01").includes("Coming up")));
+    assert.ok(!renderTimelineMarkdown(text, "2027-01-01").includes("Coming up")));
 });

@@ -42,6 +42,33 @@ Least new code that fully does the job; adapted from the ponytail rules
     date in); "it's simpler in one function" (it's harder to test, so the test gets skipped); "I'll split it
     later" (split the part you touched now); "it's only a sum in the page script" (the sum is logic; move it to
     the core and test it).
+- **Names (site code, `site-11ty/`):** a module-level function is a `function` declaration (not `const x = () =>`)
+  whose name starts with a verb from this list, then a capital letter or nothing:
+
+  | Verb | For |
+  |---|---|
+  | `compute`, `count` | a derived number (`computeDistrictGrant`, `countSped`) |
+  | `format`, `to` | a value as display text, or another type (`formatMoney`, `toSlug`) |
+  | `parse` | text to a value |
+  | `build` | a data structure, page list or layout (`buildGlossaryPages`, `buildSankeyLayout`) |
+  | `render` | an HTML or SVG string (`renderBars`, `renderSwarm`) |
+  | `is`, `has`, `can` | a boolean (`isMatch`) |
+  | `get`, `find`, `filter`, `sort` | a lookup or a selection (`getRow`, `findBrokenLinks`) |
+  | `check` | a validation that throws or reports (`checkFormula`) |
+  | `read`, `load`, `write` | files and the network (`readCsv`) |
+  | `set`, `show`, `hide`, `update`, `draw`, `add` | changing the page or an object in place (`setTone`, `addBacklinks`) |
+  | `escape`, `encode`, `strip`, `truncate`, `patch`, `throw` | what the verb says (`escapeHtml`) |
+
+  A function that fits none: add a verb here and to the regex in `site-11ty/biome.jsonc` in the same PR, and say
+  why. Biome checks the list (`useNamingConvention`); `test/patterns.test.js` fails on a module-level arrow
+  function. Local callbacks and helpers are free. One-letter names only in a callback or loop body of a few lines
+  (Google JS style: a scope of 10 lines or fewer), never `l`, `O` or `I`, never at module level (`$` and `h`, the
+  DOM-lookup and hyperscript shorthands, are the exceptions). Abbreviations only for glossary terms (`admw`,
+  `ssf`, `gpg`, `sped`). Python in `tools/` follows PEP 8. Why: `adr/20261218-1844-function-names-and-size-limits.md`.
+- **Function size:** Biome (`site-11ty/biome.jsonc`) and Ruff (`ruff.toml`) cap complexity, parameters and length at
+  today's worst function (tests are exempt). Never raise a cap; when you split the function at a cap, lower it to the next worst. New
+  code aims for the tools' defaults (cognitive complexity 15, 4 parameters, 50 lines); more than 4 parameters means
+  one options object, as `filterVisibleRows(rows, { query, key, dir })` takes.
 - **Comments** say only the why the code can't show, in one line.
 - **Bugs:** grep all callers first, then fix the cause in shared code.
 - **Keep** validation and error handling when moving or merging code.
@@ -80,11 +107,13 @@ Least new code that fully does the job; adapted from the ponytail rules
 
 ## Key files
 - `.gitattributes` — our CSVs (`analysis/**/*.csv`, `sources/_*.csv`) are stored with LF endings; archived files
-  aren't touched (`adr/20261123-2131-csv-line-endings-via-gitattributes.md`)
+  aren't touched (`adr/20261123-2131-csv-line-endings-via-gitattributes.md`); the files branches add rows to merge
+  with `merge=union`, and the checks catch rows it keeps twice; the `merge-main-into-prs` Action applies it to PRs GitHub marks as conflicting
+  (`adr/20261219-1305-union-merge-for-append-only-files.md`)
 - `adr/YYYYMMDD-HHMM-<slug>.md` — architecture decision records, named by the UTC time they're created: context,
   decision, options weighed, when to revisit
 - Tools: `tools/search.py` (scored by `tools/eval_search.py` on the frozen sets in `tools/tests/search_eval/`;
-  `tools/search_misses.py` collects the misses research PRs report), `tools/doc.py`, `tools/linkify.py`, `tools/check_citations.py`, `tools/check_sources.py`, `tools/source_pr_gate.py` (which sources PRs merge without the maintainer), `tools/fetch_sources.py`, `tools/ocr_pdfs.py`, `tools/save_youtube.py`, `tools/next_issue.py`, `tools/watch_sources.py` (with `watch/`: the feeds and the seen-list), `tools/hearing_prompt.py` (spelling hints for hearing transcripts), `tools/parse_ssf_districts.py` (the formula calculator's district data from ODE's estimate pages and ADMw breakouts), `tools/parse_district_ids.py` (each district's NCES number and Census boundary, for a map), `tools/derive_<topic>.py`,
+  `tools/search_misses.py` collects the misses research PRs report), `tools/doc.py`, `tools/linkify.py`, `tools/check_citations.py`, `tools/check_sources.py`, `tools/source_pr_gate.py` (which sources PRs merge without the maintainer), `tools/fetch_sources.py`, `tools/ocr_pdfs.py`, `tools/save_youtube.py`, `tools/next_issue.py`, `tools/watch_sources.py` (with `watch/`: the feeds and the seen-list), `tools/olis_calendar.py` (timeline rows for upcoming committee meetings, run daily by the `olis-calendar` Action), `tools/hearing_prompt.py` (spelling hints for hearing transcripts), `tools/parse_ssf_districts.py` (the formula calculator's district data from ODE's estimate pages and ADMw breakouts), `tools/parse_district_ids.py` (each district's NCES number and Census boundary, for a map), `tools/derive_<topic>.py`,
   `tools/tests/` (one `test_<tool>.py` per tool, `helpers.py`)
 - `Makefile` — the common commands (`make` lists them); CI's check job runs `make citations sources test derive-check`.
   Why: `adr/20261126-2010-makefile-for-common-commands.md`

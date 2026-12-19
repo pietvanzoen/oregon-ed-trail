@@ -27,11 +27,13 @@ On your own computer `python3 tools/fetch_sources.py` does the same (needs `pdft
 `tools/ocr_pdfs.py` also needs `tesseract`).
 
 ## Automatic merge of vetted sources PRs
-After `fos-lead` vets every document on a sources PR it adds the `vetted` label. The `source-pr-gate` Action
+After every document on a sources PR passes vetting (the vetting agent, `fos-work-issue/reviewers/sources.md`, or
+`fos-lead` step 3 with the maintainer), the session adds the `vetted` label. The label reruns `check`; when it passes, the `source-pr-gate` Action
 (`tools/source_pr_gate.py`) then approves the PR and turns on auto-merge, but only if the PR adds new files under
 `sources/` and nothing else: no changed or removed file, nothing in `_prior/` or `orgs/`, the queue and manifest only
 gain lines, every new manifest URL (and where it redirected) is on a host `check_sources.py` treats as official (government sites plus BoardBook, Invintus and the Oregon Encyclopedia), every added document has a manifest line and every queued row was
-fetched on the branch. Anything else waits for the maintainer, with the reasons in the run summary. A push after
+fetched on the branch. Anything else waits for the maintainer, with the reasons in the run summary. To hold a labelled PR, remove `vetted` and turn off auto-merge (the PR page's "Disable auto-merge"). A label older than the head commit's
+push is ignored (the run says so): vet the new commit and add the label again. A push after
 labelling removes the label, and the ruleset's "dismiss stale approvals on push" drops the approval (keep it on).
 The watch-triage run never adds it. Why: `adr/20261218-1704-auto-merge-vetted-source-prs.md`.
 
@@ -39,6 +41,15 @@ Setup (maintainer, once): Settings → General → "Allow auto-merge"; Settings 
 `source-auto-merge` with deployment branches limited to `main` and a secret `SOURCES_APPROVE_TOKEN` (the approving
 account's token, pull requests: write on this repo only); a `vetted` label. The merge uses `COPILOT_REVIEW_TOKEN`
 (pietbot), so it starts the Pages deploy on `main`.
+
+## Conflicting PRs
+GitHub won't merge a PR with a conflict, and its merge button ignores `merge=union` (`.gitattributes`), so two PRs
+that each add a row to `analysis/updates.csv`, the glossary, the queue or the manifest would block each other. After
+each push to `main`, and hourly, the `merge-main-into-prs` Action merges `main` into every open PR GitHub marks as
+conflicting, with git (where union applies), reruns `make derive`, and pushes with `FETCH_DEPLOY_KEY` so the PR's
+checks rerun. Run it by hand from the Actions tab (`workflow_dispatch`). A conflict git can't resolve gets the
+`merge-conflict` label, which the next run removes once the PR merges cleanly: merge `main` into the branch
+yourself. The push, like any, removes a `vetted` label and dismisses an approval. Why: `adr/20261219-1305-union-merge-for-append-only-files.md`.
 
 ## Weekly refresh
 The Action re-fetches everything on Monday mornings. A changed document keeps its old copy in `<dir>/_prior/`
@@ -59,7 +70,8 @@ open). Items it has looked at are listed in `watch/seen.txt`, so each one appear
 - **Hearings:** the `hearings` row queries the Legislature's open data API for the committees named in its
   `$filter` (House and Senate Education, Ways and Means Education) and lists each held meeting once, linked to its
   Meeting Materials page (video, agenda, Recording Log). Add a committee by adding its code to the filter. The
-  recording's download link has to be copied from the player by hand (see "Hearing video" below).
+  recording's download link has to be copied from the player by hand (see "Hearing video" below); a digest comment
+  that lists new hearings starts by mentioning the repo owner, so GitHub emails them.
 - **Bills:** the `measures` row queries the API for every measure filed in one session and lists each one whose
   catch line or "relating to" clause matches a keyword, linked to its OLIS overview page. Presession-filed bills
   appear about two weeks before the session starts (the 2025 ones were posted Dec 31, 2024), so the first run lists
@@ -70,6 +82,43 @@ open). Items it has looked at are listed in `watch/seen.txt`, so each one appear
   add a news record, draft an issue, or drop it with one line saying why. Then comment what was done and close the
   issue; the next run opens a new one. Nothing is quoted or cited from the digest itself (CLAUDE.md rule 1).
 - **A red run** means a feed couldn't be read or listed no items: check its URL, or whether the page layout changed.
+
+## Committee meetings on the timeline
+The `olis-calendar` Action runs every morning (`tools/olis_calendar.py`,
+`adr/20261218-1246-olis-calendar-action.md`). It reads the Legislature's open data API for meetings from two weeks before that day on (to settle
+early rows whose meeting has passed)
+of the Ways and Means committee and its Education Subcommittee and the Senate and House Education committees, and
+the revenue committees' forecast meetings. It archives each meeting's agenda (or, until the agenda is posted, the
+meeting's record), writes a row per meeting in `analysis/timeline.md` cited to it, and opens or updates one PR from the branch `calendar/olis`.
+
+- **Key or minor:** a row ends with `(minor: no K-12 funding item on the agenda)` unless an agenda item's title
+  names funding, the formula, the Quality Education Model, reserves, a forecast or the Department of Education, or a
+  budget (except in the full Ways and Means committee, which hears every agency's budget), or its bill is in
+  `analysis/bills.csv`. Check each call against the agenda before merging: delete the marker to make a row key, or
+  write `(minor: <your reason>)`, in your own words and with no parentheses in the reason, to make one minor (a row carrying the tool's own wording is redecided each run). Later runs keep a row that's
+  key on `main` key, and keep your own minor reason.
+- **Before the agenda:** a scheduled meeting of the Ways and Means, Education Subcommittee or Education committees
+  gets a row as soon as the Legislature lists it, ending `agenda not posted yet` and cited to the meeting's record
+  from the API (`legislature/olis/<session>/meeting_<code>_<YYYY-MM-DD-HHMM>.json`). It counts as key until the
+  agenda is posted; then the agenda's row replaces it and is called key or minor as above (your own
+  `(minor: <reason>)` on an early row is kept). An early row whose meeting passed before the next run is settled on
+  that run, up to two weeks back: replaced by the agenda's row, or dropped if the meeting was cancelled. In the 2025 session,
+  meetings were posted a median of about five days ahead (`PostedDate`, which may be the latest revision).
+- **Corrections:** each run rewrites the rows it wrote (`<committee> meets, <time>: ...`, cited only to agendas or
+  meeting records) that are dated that day or later, and drops a meeting that was cancelled or moved. To keep your own wording, reword the start or add a citation: the row is then yours, and the tool
+  neither rewrites it nor drops it if the meeting is cancelled. Each run rebuilds the branch from `main` (and pushes
+  only when its rows changed), unless your commit is on top: then it leaves the branch alone until you merge, so
+  merge an edited PR soon. A revised agenda is
+  re-fetched by the weekly refresh on `main`.
+- **Not automated:** Quality Education Commission meetings, interim legislative days and session deadlines are
+  added by hand, as rows cited to their own sources.
+- **Type:** every row the tool writes is a Public meeting (`adr/20261219-0110-timeline-event-types.md`). A type you
+  set on one of its rows is kept.
+- **Feeds:** the site builds `/timeline.ics` from key rows dated today or later, and `/meetings.ics` from those of
+  them typed Public meeting, so a scheduled meeting is in both from the start and drops out if its agenda is minor.
+- **A red run:** at the PR step, Actions can't open PRs in this repository (Settings > Actions > General > "Allow
+  GitHub Actions to create and approve pull requests"); the branch is pushed, so a PR can be opened by hand. At the
+  last step, an agenda failed to download: it stays queued (cited as pending on the PR) and the next run retries it.
 
 ## Things the fetcher can't do
 - **Hearing video.** The Legislature's player (Invintus) has a download link for each hearing's MP3. Queue that

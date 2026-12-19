@@ -21,10 +21,13 @@ class CheckCitations(ArchiveTest):
         # What's new: updates.csv has its own columns (no source); --pr wants a row for a PR touching analysis/
         self.write("analysis/a.md", "Good [SRC:gov/test_page.html]\n")
         self.write(
-            "analysis/updates.csv", "date,text,page,pr,kind\n2026-11-21,Ok,a.md,5,site\nNov 21,,nope.md,x,news\n"
+            "analysis/updates.csv",
+            "date,text,page,pr,kind\n2026-11-21,Ok,a.md,5,site\nNov 21,,nope.md,x,news\n2026-11-21,Ok edited,a.md,5,site\n2026-11-21,Ok,a.md,5,research\nbad,row,a.md,5,site,extra\n",
         )
         r = self.run_tool("check_citations.py")
-        assert r.returncode == 1 and r.stdout.count("ERROR") == 5 and "no 'source'" not in r.stdout, r.stdout
+        assert "updates.csv:4: same date, pr, page and kind as line 2" in r.stdout, r.stdout
+        assert "updates.csv:6: more fields" in r.stdout and "Traceback" not in r.stderr, r.stdout + r.stderr
+        assert r.returncode == 1 and r.stdout.count("ERROR") == 8 and "no 'source'" not in r.stdout, r.stdout
         self.write("analysis/updates.csv", "date,text,page,pr,kind\n2026-11-21,Ok,a.md,5,research\n")
         git = ["git", "-C", self.root, "-c", "user.email=t@t", "-c", "user.name=t"]
         subprocess.run(git + ["init", "-q", "-b", "main"], check=True)
@@ -203,9 +206,11 @@ class CheckCitations(ArchiveTest):
             "analysis/glossary.csv",
             "term,full_name,kind,tooltip,definition,source,topics\n"
             "SSF,State School Fund,acronym,t,d,[NEWS:NEWS-1],t1\nCSL,current service level,acronym,t,d,[NEWS:NEWS-1],t1; nope\n"
-            "ESF,Education Stability Fund,acronym,t,d,[NEWS:NEWS-1],\n",
+            "ESF,Education Stability Fund,acronym,t,d,[NEWS:NEWS-1],\n"
+            "SSF,State School Fund,acronym,t2,d,[NEWS:NEWS-1],t1\n",
         )
         out = self.run_tool("check_citations.py").stdout
+        assert "glossary.csv:5: term SSF is also on line 2" in out, out
         assert "glossary.csv:3: topic nope isn't a topic (analysis/topics/nope.md)" in out, out
         assert "glossary.csv:2:" not in out and "glossary.csv:4:" not in out, out
 
@@ -340,6 +345,30 @@ class CheckCitations(ArchiveTest):
         self.write("analysis/v.md", "Bold [VID:legislature/video/h@1:02:05], gone [VID:x/nope@0:01]\n")
         r = self.run_tool("check_citations.py")
         assert r.stdout.count("ERROR") == 1 and "unknown video x/nope" in r.stdout, r.stdout
+
+    def test_timeline_rows(self):
+        # rows in date order, each with a type from the list; a minor row ends its event with "(minor: <reason>)"
+        # (adr/20261218-1246-olis-calendar-action.md, adr/20261219-0110-timeline-event-types.md)
+        ok = "| Date | Type | Event | Source |\n|---|---|---|---|\n| 2027-01-19 | Key dates | A [SRC:gov/test_page.html] | x |\n"
+        self.write(
+            "analysis/timeline.md",
+            ok
+            + "| 2027-02-01 | Public meeting | B (minor: no K-12 funding item) | [SRC:gov/test_page.html] |\n"
+            + "| 2027-03 | Money | Month-only row | [SRC:gov/test_page.html] |\n"
+            + "| 2027-03-02 | Statements | C | [SRC:gov/test_page.html] |\n",
+        )
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 0, r.stdout
+        self.write(
+            "analysis/timeline.md",
+            ok + "| 2027-01-02 | Districts | Early (minor: no item) | [SRC:gov/test_page.html] |\n"
+            "| 2027-02-01 | Money | B (minor) | [SRC:gov/test_page.html] |\n"
+            "| 2027-02-02 | Rules for schools | (minor: first) C | [SRC:gov/test_page.html] |\n"
+            "| 2027-02-03 | Hearing | D | [SRC:gov/test_page.html] |\n",
+        )
+        r = self.run_tool("check_citations.py")
+        assert r.stdout.count("ERROR") == 4 and "before the row above" in r.stdout, r.stdout
+        assert "type Hearing isn't one of" in r.stdout, r.stdout
 
     def test_visuals(self):
         # bars point to data rows by id or to derived rows; every note, box and arrow is cited or open

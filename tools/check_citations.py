@@ -69,6 +69,7 @@ from common import (
     ROOT,
     SOURCES,
     TAG_RE,
+    TIMELINE_TYPES,
     archived,
     front_matter,
     manifest_by_path,
@@ -286,6 +287,8 @@ def main():
                     errors.append(
                         f"{rel}: only topic files, person profiles and guides may have front matter (.claude/rules/analysis.md rule 4)"
                     )
+                if rel == os.path.join("analysis", "timeline.md"):
+                    check_timeline(rel, lines, errors)
                 if SUMMARY_MARKER.search(text):
                     errors.append(
                         f"{rel}: guides write their own step text and link the topic "
@@ -333,7 +336,11 @@ def main():
             errors.append(f"{where}: no visual {v} (analysis/visuals/{v}.json)")
     check_people_and_positions(errors, labels)
     check_mechanisms(topic_meta, glossary, errors)
+    terms = {}
     for n, g in enumerate(glossary_rows, 2):  # a term's Read more pages
+        if g["term"] in terms:  # a union merge (.gitattributes) keeps both sides' copies of an edited row
+            errors.append(f"analysis/glossary.csv:{n}: term {g['term']} is also on line {terms[g['term']]}")
+        terms.setdefault(g["term"], n)
         tip = (g.get("tooltip") or "").strip().lower()
         if not tip:
             errors.append(f"analysis/glossary.csv:{n}: no tooltip (.claude/rules/analysis.md rule 11)")
@@ -529,7 +536,14 @@ def check_updates(rel, errors):
     if cols != UPDATE_COLS:
         errors.append(f"{rel}: columns must be {','.join(UPDATE_COLS)}")
         return
+    seen = {}
     for n, r in enumerate(rows, 2):
+        if None in r:
+            errors.append(f"{rel}:{n}: more fields than columns; quote a text with a comma in it")
+        key = tuple(r.get(c) for c in ("date", "pr", "page", "kind"))  # what an edit to a row's text leaves alone
+        if key in seen:  # a union merge (.gitattributes) keeps both sides' versions of a row both edited
+            errors.append(f"{rel}:{n}: same date, pr, page and kind as line {seen[key]}; keep one row")
+        seen.setdefault(key, n)
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["date"]):
             errors.append(f"{rel}:{n}: date must be YYYY-MM-DD")
         if not r["text"].strip():
@@ -969,6 +983,24 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
                 errors.append(f"{rel}: {what} links to {target}{hash_}; that file has no heading with that id")
         for kind, body in tags:
             check_tag(rel, kind, body)
+
+
+def check_timeline(rel, lines, errors):
+    """timeline.md: rows in date order, each typed from TIMELINE_TYPES; a minor row ends its event with
+    "(minor: <reason>)" (adr/20261218-1246-olis-calendar-action.md, adr/20261219-0110-timeline-event-types.md)."""
+    last = ""
+    for n, line in lines:
+        if not re.match(r"^\| \d{4}-", line):
+            continue
+        cells = line.split(" | ")
+        date, kind, event = line[2:12].split(" ")[0], cells[1], cells[2] if len(cells) > 2 else ""
+        if date < last:
+            errors.append(f"{rel}:{n}: dated before the row above; keep the rows in date order")
+        last = date
+        if kind not in TIMELINE_TYPES:
+            errors.append(f"{rel}:{n}: type {kind} isn't one of {', '.join(TIMELINE_TYPES)}")
+        if "(minor" in event and not re.search(r" \(minor: [^()]+\)$", event):
+            errors.append(f'{rel}:{n}: a minor row ends its event with "(minor: <reason>)"')
 
 
 def check_der_figures(rel, lines, derived, errors):

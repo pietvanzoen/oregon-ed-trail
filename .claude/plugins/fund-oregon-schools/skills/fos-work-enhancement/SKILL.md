@@ -47,7 +47,7 @@ Follow `code.md`'s "Before writing" list: read the affected code and list everyw
 code that fully does the job; tests as `code.md` says, written first: for logic with branches, parsing or money
 figures, write the hand-worked test, run it and see it fail, then write the code (red, green). Site layout and
 trivial changes are exempt; CI's site build covers them. Add an ADR (`adr/README.md`) when you weigh options and pick
-one, and add its row to the table there.
+one; there is no index table to update (`make adrs` lists them).
 
 ## 4. Check
 
