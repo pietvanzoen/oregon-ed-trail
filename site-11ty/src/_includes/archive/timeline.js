@@ -7,7 +7,7 @@ import { toPlainText } from "./format.js";
 
 const ROW = /^\| (\d{4}-\d{2}(?:-\d{2})?)(?: to (\d{2}-\d{2}))? \| ([A-Za-z ]+) \| (.+?) \| (.*) \|$/;
 const MINOR = / \(minor: ([^()]+)\)$/;
-const HEADLINE = /^\*\*(.+?)\*\*/; // a long row's opening words in bold: its short form (adr/20261219-1254-timeline-headlines.md)
+const HEADLINE = /^\*\*(.+?)\*\*/; // adr/20261219-1254-timeline-headlines.md
 
 /** Each dated row: { line, date, end, type, event, headline, reason, source }; reason is set only on a minor row,
  * headline only on a row whose event opens in bold. */
@@ -108,6 +108,7 @@ export function toIcsCalendar(rows, today, name = "K-12 funding dates") {
         `DTSTART;VALUE=DATE:${r.date.replace(/-/g, "")}`,
         `DTEND;VALUE=DATE:${formatIcsDate(computeDayAfter(last))}`,
         `SUMMARY:${escapeIcsText(summary)}`,
+        ...(r.headline ? [`DESCRIPTION:${escapeIcsText(toPlainText(r.event))}`] : []),
         `CATEGORIES:${escapeIcsText(r.type)}`,
         `URL:${SITE}/timeline/`,
         "END:VEVENT",

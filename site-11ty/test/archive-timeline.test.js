@@ -41,10 +41,10 @@ describe("parseTimelineRows headline", () => {
     assert.equal(a.headline, "Wagner issues [assignments](/x/)");
     assert.equal(b.headline, undefined);
   });
-  it("uses the headline as a calendar event's title", () =>
+  it("uses the headline as a calendar event's title, and the whole event as its description", () =>
     assert.match(
       toIcsCalendar(parseTimelineRows("| 2027-02-01 | Money | **Forecast out**: details | x |"), "2027-01-01"),
-      /SUMMARY:Forecast out\r\n/,
+      /SUMMARY:Forecast out\r\nDESCRIPTION:Forecast out: details\r\n/,
     ));
 });
 

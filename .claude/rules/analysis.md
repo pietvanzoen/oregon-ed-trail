@@ -176,7 +176,9 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
   `(minor: <reason>)` (no parentheses in the reason) is minor, the rest are key: `adr/20261218-1246-olis-calendar-action.md`.
   An event longer than about 150 characters opens with its headline in bold when its first words read alone as what
   happened (`**Gov. Tina Kotek releases her 2027-29 recommended budget**, with …`); the home page's Coming up box and
-  the calendar feeds show only those words (`adr/20261219-1254-timeline-headlines.md`).
+  the calendar feeds use them as the event's title (`adr/20261219-1254-timeline-headlines.md`). Rows that
+  `tools/olis_calendar.py` writes get no headline: bolding one makes it the maintainer's row, which the tool stops
+  updating; the card cuts them at three lines.
   Each row has one Type (`adr/20261219-0110-timeline-event-types.md`). Ask in this order and take the first yes:
   1. **Public meeting:** a legislative committee meeting on a set date, from when it's scheduled (the agenda says
      whether it takes testimony; other public bodies' meetings, such as the Quality Education Commission's, are Key dates)?
