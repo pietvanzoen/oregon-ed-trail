@@ -5,6 +5,7 @@ import {
   buildGroups,
   buildOutsideRow,
   buildScatterPoints,
+  buildShareGroups,
   buildSwarmLayout,
   computeCapCost,
   computeOnTopAdded,
@@ -15,6 +16,8 @@ import {
   formatCapValue,
   getDirection,
   getLocaleName,
+  getShareGroups,
+  getShownShares,
   getSizeGroup,
   LOCALE_NAMES,
   OUTSIDE_ID,
@@ -29,6 +32,7 @@ import {
   filterVisibleRows,
   formatCapNote,
   formatExtYearNote,
+  formatGroupsSummary,
   formatSignedUsd,
   formatSpokenSummary,
   formatSumNote,
@@ -963,5 +967,100 @@ describe("renderWeightEffectsTable", () => {
     assert.match(html, /aria-labelledby="x-cap"><table class="calc-groups"><caption id="x-cap"/);
     assert.equal(html.match(/<th scope="col">/g).length, 6);
     assert.match(html, /<tbody id="x"><\/tbody>/);
+  });
+});
+
+describe("getShareGroups", () => {
+  // a district with ADMr, 2026-27 poverty students and, optionally, an IEP child count and the department's special education count
+  const d = (id, admr, poverty, sped = 0, iepChild) => ({
+    id,
+    admr: { cur: admr },
+    counts: { cur: { poverty, el: 0, sped } },
+    ...(iepChild === undefined ? {} : { iep: { cur: { child: iepChild, capped: sped } } }),
+  });
+  // total ADMr 100, so a quarter is 25 students. Shares: w 10%, y 20%, z 20%, v 40%. y and z tie, y first by id.
+  const districts = [d("z", 40, 8), d("y", 20, 4), d("w", 20, 2), d("v", 20, 8)];
+  const g = getShareGroups(districts, "poverty");
+  it("puts each district wholly in the quarter holding the middle of its students, ties by id", () => {
+    // sorted w, y, z, v. Students before + half its own: w 0+10=10 -> 4*10/100 = 0.4 -> quarter 0;
+    // y 20+10=30 -> 1.2 -> 1; z 40+20=60 -> 2.4 -> 2 (it spans the 50 and 75 cuts); v 80+10=90 -> 3.6 -> 3
+    assert.deepEqual(g.of, ["Third quarter", "Second quarter", "Lowest quarter", "Highest quarter"]);
+  });
+  it("gives each quarter's districts, share of students and share range", () => {
+    assert.deepEqual(g.quarters, [
+      { name: "Lowest quarter", n: 1, students: 0.2, min: 0.1, max: 0.1 },
+      { name: "Second quarter", n: 1, students: 0.2, min: 0.2, max: 0.2 },
+      { name: "Third quarter", n: 1, students: 0.4, min: 0.2, max: 0.2 },
+      { name: "Highest quarter", n: 1, students: 0.2, min: 0.4, max: 0.4 },
+    ]);
+  });
+  it("counts special education from the IEP child count, and from the department's count where a district has none", () => {
+    // p: 10 of 50 = 20% by child count (5 by the capped count would tie q at 10% and put p first); q: 5 of 50 = 10%
+    const s = getShareGroups([d("p", 50, 0, 5, 10), d("q", 50, 0, 5)], "sped");
+    // q first: 0+25 -> 1.0 -> quarter 1; p: 50+25 -> 3.0 -> quarter 3. The two empty quarters are left out
+    assert.deepEqual(s.of, ["Highest quarter", "Second quarter"]);
+    assert.deepEqual(
+      s.quarters.map((x) => [x.name, x.min]),
+      [
+        ["Second quarter", 0.1],
+        ["Highest quarter", 0.2],
+      ],
+    );
+  });
+  it("sums the quarters' districts and students to the whole state", () => {
+    const many = getShareGroups(
+      Array.from({ length: 9 }, (_, i) => d(String(i), 10 + i, i)),
+      "poverty",
+    );
+    assert.equal(
+      many.quarters.reduce((t, x) => t + x.n, 0),
+      9,
+    );
+    assert.ok(Math.abs(many.quarters.reduce((t, x) => t + x.students, 0) - 1) < 1e-9);
+  });
+});
+
+describe("buildShareGroups", () => {
+  it("builds each quarter's row with its share range and share of students as its label and column", () => {
+    const shares = {
+      of: ["Lowest quarter", "Highest quarter", "Highest quarter"],
+      quarters: [
+        { name: "Lowest quarter", n: 1, students: 0.3, min: 0.0764, max: 0.0764 },
+        { name: "Highest quarter", n: 2, students: 0.7, min: 0.105, max: 0.2 },
+      ],
+    };
+    const rows = [
+      { change: 10, odeTotal: 1000 },
+      { change: -5, odeTotal: 500 },
+      { change: -5, odeTotal: 500 },
+    ];
+    // 7.64% shows as 7.6%; 10.5% to 20.0%; the low row gains 10 of 1,000 = 1%, the high loses 10 of 1,000 = -1%
+    assert.deepEqual(buildShareGroups(rows, shares), [
+      { name: "7.6%", n: 1, up: 1, down: 0, none: 0, total: 10, pct: 1, students: 0.3 },
+      { name: "10.5% to 20.0%", n: 2, up: 0, down: 2, none: 0, total: -10, pct: -1, students: 0.7 },
+    ]);
+  });
+});
+
+describe("getShownShares", () => {
+  const law = { sped: 0.25, el: 0.25, poverty: 0.25, small: 1 };
+  it("shows none at current law", () => assert.deepEqual(getShownShares(law, law, 0.11), []));
+  it("shows each share whose weight differs, in the order poverty, English learners, special education", () => {
+    assert.deepEqual(getShownShares({ ...law, el: 1, poverty: 0.5 }, law, 0.11), ["poverty", "el"]);
+    assert.deepEqual(getShownShares({ ...law, sped: 0.5, el: 1, poverty: 0.5 }, law, 0.11), ["poverty", "el", "sped"]);
+  });
+  it("shows special education share when only the cap differs, and ignores weights with no share table", () => {
+    assert.deepEqual(getShownShares(law, law, Infinity), ["sped"]);
+    assert.deepEqual(getShownShares({ ...law, small: 2 }, law, 0.11), []);
+  });
+});
+
+describe("formatGroupsSummary", () => {
+  it("names size and locale, then each share table shown", () => {
+    assert.equal(formatGroupsSummary([]), "Tables by kind of district: size, locale");
+    assert.equal(
+      formatGroupsSummary(["poverty", "el", "sped"]),
+      "Tables by kind of district: size, locale, poverty share, English learner share, special education share",
+    );
   });
 });

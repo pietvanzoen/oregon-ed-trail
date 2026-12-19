@@ -300,3 +300,67 @@ export function computeWeightEffects(model, weights, cap = LAW_CAP) {
   });
   return effects.sort((a, b) => (b.share ?? -1) - (a.share ?? -1));
 }
+
+// "Who gains and loses" by share of students: poverty, English learners and special education, each a district's 2026-27
+// count ÷ its ADMr (special education: the IEP child count, or the department's count where a district has none).
+// Districts are sorted by share, ties by id, and cut into four quarters of about equal resident students; a district
+// goes wholly into the quarter that holds the middle of its students. The quarters hold different numbers of districts.
+export const SHARE_KEYS = ["poverty", "el", "sped"];
+const QUARTER_NAMES = ["Lowest quarter", "Second quarter", "Third quarter", "Highest quarter"];
+function getShare(d, key) {
+  const count = key === "sped" ? (d.iep?.cur.child ?? d.counts.cur.sped) : d.counts.cur[key];
+  return d.admr.cur ? count / d.admr.cur : 0;
+}
+/**
+ * of: each district's quarter, in the districts' order (buildGroups()'s groupOf); quarters: the non-empty ones, lowest
+ * share first, with their districts, share of the state's resident students and lowest and highest share.
+ * @param {District[]} districts @param {string} key
+ */
+export function getShareGroups(districts, key) {
+  const shares = districts.map((d) => getShare(d, key));
+  const order = districts
+    .map((_d, i) => i)
+    .sort((a, b) => shares[a] - shares[b] || districts[a].id.localeCompare(districts[b].id, "en", { numeric: true }));
+  const total = computeSum(districts, (d) => d.admr.cur);
+  const of = /** @type {string[]} */ ([]);
+  let before = 0;
+  for (const i of order) {
+    const admr = districts[i].admr.cur;
+    of[i] = QUARTER_NAMES[Math.min(3, Math.floor((4 * (before + admr / 2)) / total))];
+    before += admr;
+  }
+  const quarters = QUARTER_NAMES.map((name) => {
+    const ids = districts.map((_d, i) => i).filter((i) => of[i] === name);
+    return {
+      name,
+      n: ids.length,
+      students: computeSum(ids, (i) => districts[i].admr.cur) / total,
+      min: Math.min(...ids.map((i) => shares[i])),
+      max: Math.max(...ids.map((i) => shares[i])),
+    };
+  }).filter((q) => q.n);
+  return { of, quarters };
+}
+
+// the share tables to show: a weight that differs from current law, and special education also when the cap does
+export function getShownShares(weights, law, cap) {
+  return SHARE_KEYS.filter((k) => Math.abs(weights[k] - law[k]) >= 1e-9 || (k === "sped" && cap !== LAW_CAP));
+}
+
+// buildGroups() for a share grouping, each row labeled with its quarter's share range and carrying its share of students
+/** @param {Row[]} rows @param {ReturnType<typeof getShareGroups>} shares */
+export function buildShareGroups(rows, shares) {
+  const percent = (v) => `${(v * 100).toFixed(1)}%`;
+  return buildGroups(
+    rows,
+    shares.of,
+    shares.quarters.map((q) => q.name),
+  ).map((g, i) => {
+    const { min, max, students } = shares.quarters[i];
+    return {
+      ...g,
+      name: percent(min) === percent(max) ? percent(min) : `${percent(min)} to ${percent(max)}`,
+      students,
+    };
+  });
+}

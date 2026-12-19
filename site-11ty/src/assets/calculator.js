@@ -7,17 +7,21 @@ import {
   buildGroups,
   buildOutsideRow,
   buildScatterPoints,
+  buildShareGroups,
   computeSummary,
   computeWeightEffects,
   countStudents,
   findNearestDot,
   formatCapValue,
   getLocaleName,
+  getShareGroups,
+  getShownShares,
   getSizeGroup,
   getWeightBounds,
   LOCALE_NAMES,
   readCap,
   readWeights,
+  SHARE_KEYS,
   SIZE_NAMES,
 } from "./calculator-results.js";
 import {
@@ -25,6 +29,7 @@ import {
   buildWorkedExample,
   filterVisibleRows,
   formatCapNote,
+  formatGroupsSummary,
   formatShare,
   formatSpokenSummary,
   formatSumNote,
@@ -52,6 +57,7 @@ let said;
 const law = computeResults(model, model.weights);
 const bySize = model.districts.map((d) => getSizeGroup(d.admr.cur));
 const byLocale = model.districts.map((d) => getLocaleName(d.locale));
+const shares = Object.fromEntries(SHARE_KEYS.map((k) => [k, getShareGroups(model.districts, k)]));
 function setTone(el, tone) {
   el.classList.remove("calc-up", "calc-down");
   if (tone) el.classList.add(tone);
@@ -154,6 +160,12 @@ function update(shout = false) {
     $("calc-effects").innerHTML = renderWeightEffects(computeWeightEffects(model, weights, cap));
   $("calc-by-size").innerHTML = renderGroups(buildGroups(r.rows, bySize, SIZE_NAMES));
   $("calc-by-locale").innerHTML = renderGroups(buildGroups(r.rows, byLocale, LOCALE_NAMES));
+  const shown = getShownShares(weights, model.weights, cap);
+  for (const k of SHARE_KEYS) {
+    $(`calc-share-${k}`).hidden = !shown.includes(k);
+    $(`calc-by-${k}`).innerHTML = renderGroups(buildShareGroups(r.rows, shares[k]));
+  }
+  $("calc-tables-sum").textContent = formatGroupsSummary(shown);
   const id = $("calc-ex").value;
   $("calc-ex-students").innerHTML = renderStudents(
     model.districts.find((d) => d.id === id),

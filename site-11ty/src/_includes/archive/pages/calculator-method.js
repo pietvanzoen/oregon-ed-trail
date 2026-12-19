@@ -261,3 +261,15 @@ ${LABELS[top.key]} has the largest share moved, ${pct(top)}. Special education's
 
 ${renderWeightEffectsTable(f.effects, "method-effects")}`;
 }
+
+/**
+ * "How districts are grouped": the share tables' quarters.
+ * @param {{B: string, E1: string}} f
+ */
+export function renderGroupsMarkdown(f) {
+  return `## How districts are grouped
+
+The calculator adds up each district's change by size and by locale type. When a weight for poverty, English learners or special education differs from current law, or the special education cap does, it also adds up the change by that group's share of students.
+
+A district's share is its 2026-27 count of those students divided by its resident students (ADMr) ${f.B}. Poverty is the department's Census-based estimate of students counted in poverty. Special education is the IEP child count before the cap, or the department's count for a district with no child count. Districts are sorted by share, ties by district number, and cut into four quarters of about equal resident students. A district stays whole: it goes in the quarter that holds the middle of its students, counted from the lowest share up. The quarters hold different numbers of districts and only about a quarter of students each, so each table shows its quarter's share range and share of students. The shares don't change with the weights or the cap, so the quarters stay the same.`;
+}
