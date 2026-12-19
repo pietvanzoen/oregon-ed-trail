@@ -1,6 +1,6 @@
 # A vetted, add-only sources PR is approved and merged by a workflow
 
-Status: accepted (2026-12-18, PR #518)
+Status: accepted (2026-12-18, PR #518). Trigger changed by [20261219-1257-source-pr-gate-on-workflow-run.md](20261219-1257-source-pr-gate-on-workflow-run.md)
 
 ## Context
 `fos-lead` vets every document on a sources PR and was meant to merge it itself, but the `main` ruleset needs one
@@ -9,7 +9,8 @@ can't exempt a PR from the approval by the paths it changes, and merge queues an
 organisation; this repo belongs to a user.
 
 ## Decision
-When the vetting step labels a PR `vetted`, the `source-pr-gate` workflow (`pull_request_target`, so main's copy of the
+When the vetting step labels a PR `vetted`, the `source-pr-gate` workflow (`pull_request_target`, since replaced by
+`workflow_run`: see 20261219-1257-source-pr-gate-on-workflow-run.md; either way main's copy of the
 workflow and `tools/source_pr_gate.py` run, never the PR's code) checks the PR is add-only under `sources/`: no
 changed, removed, `_prior/` or `orgs/` file, the queue and manifest only gain lines, every new manifest URL and its redirect is on
 `check_sources.py`'s list of official hosts (government sites plus BoardBook, Invintus and the Oregon Encyclopedia), every added
