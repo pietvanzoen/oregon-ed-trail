@@ -1,8 +1,12 @@
+import contextlib
+import io
 import json
+import os
+import tempfile
 import unittest
 
 import helpers  # noqa: F401  (puts tools/ on sys.path)
-from source_pr_gate import reasons
+from source_pr_gate import not_ready, ready_main, reasons
 
 REPO = {"full_name": "o/r"}
 OK_URL = "https://www.oregon.gov/ode/x.pdf"
@@ -137,6 +141,66 @@ class Gate(unittest.TestCase):
     def test_queue_row_not_fetched_on_the_branch(self):
         files = [*good(), queue("https://www.oregon.gov/z.pdf,ode/z.pdf,Z,2026,ode,")]
         assert reasons(pr("vetted"), files) == ["queue row ode/z.pdf: not fetched on this branch"]
+
+
+SHA = "abc"
+
+
+def open_pr(*labels, base="main", sha=SHA):
+    return {"labels": [{"name": n} for n in labels], "base": {"ref": base}, "head": {"sha": sha, "ref": "claude/x"}}
+
+
+def labelled(at, name="vetted"):
+    return {"event": "labeled", "label": {"name": name}, "created_at": at}
+
+
+RUNS = [
+    {"created_at": "2026-12-19T10:00:00Z", "head_branch": "claude/x"},
+    {"created_at": "2026-12-19T10:05:00Z", "head_branch": "claude/x"},
+    {"created_at": "2026-12-19T08:00:00Z", "head_branch": "claude/other"},  # the same commit on another branch
+]
+
+
+class Ready(unittest.TestCase):
+    def test_labelled_after_push(self):
+        assert not_ready(open_pr("vetted"), [labelled("2026-12-19T10:01:00Z")], RUNS, SHA, "main") is None
+
+    def test_skips(self):
+        t = [labelled("2026-12-19T10:01:00Z")]
+        assert not_ready(open_pr("vetted", base="claude/a"), t, RUNS, SHA, "main") == "base is claude/a, not main"
+        assert not_ready(open_pr("vetted", sha="new"), t, RUNS, SHA, "main") == "abc isn't the PR's head commit"
+        assert not_ready(open_pr(), t, RUNS, SHA, "main") == "not labelled vetted"
+        assert not_ready(open_pr("vetted"), [], RUNS, SHA, "main") == "labelled before abc was pushed"
+        assert not_ready(open_pr("vetted"), t, [], SHA, "main") == "labelled before abc was pushed"
+
+    def test_label_newer_than_the_commit_on_another_branch_only(self):
+        t = [labelled("2026-12-19T09:00:00Z")]
+        assert not_ready(open_pr("vetted"), t, RUNS, SHA, "main") == "labelled before abc was pushed"
+
+    def test_label_older_than_push(self):
+        t = [labelled("2026-12-19T09:00:00Z"), labelled("2026-12-19T09:30:00Z", "needs-judgement")]
+        assert not_ready(open_pr("vetted"), t, RUNS, SHA, "main") == "labelled before abc was pushed"
+
+    def test_any_later_force_push(self):
+        t = [
+            labelled("2026-12-19T10:01:00Z"),
+            {"event": "head_ref_force_pushed", "commit_id": None, "created_at": "2026-12-19T11:00:00Z"},
+        ]
+        assert not_ready(open_pr("vetted"), t, RUNS, SHA, "main") == "labelled before abc was pushed"
+        t.append(labelled("2026-12-19T11:02:00Z"))
+        assert not_ready(open_pr("vetted"), t, RUNS, SHA, "main") is None
+
+    def test_ready_main_prints_ready(self):
+        with tempfile.TemporaryDirectory() as d:
+            paths = []
+            for n, data in enumerate([open_pr("vetted"), [labelled("2026-12-19T10:01:00Z")], RUNS]):
+                paths.append(os.path.join(d, f"{n}.json"))
+                with open(paths[-1], "w") as f:
+                    json.dump(data, f)
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                assert ready_main(SHA, "main", *paths) == 0
+        assert out.getvalue() == "ready\n"
 
 
 if __name__ == "__main__":

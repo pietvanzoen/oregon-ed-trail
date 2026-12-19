@@ -2,11 +2,14 @@
 """Decide whether a vetted sources PR may merge without the maintainer (the source-pr-gate workflow).
 
     python3 tools/source_pr_gate.py pr.json files.json   # pr.json: GET pulls/N; files.json: GET pulls/N/files
+    python3 tools/source_pr_gate.py --ready SHA main pr.json timeline.json runs.json
+                                                         # prints "ready", or why the gate skips this check run
 
 Prints each reason the PR must wait for the maintainer and exits 1, or exits 0 when there is none. Passes only a PR
 labelled `vetted` (and not `needs-judgement` or `needs-human`) that adds new documents under sources/ from the hosts
 check_sources.py treats as official copies (government sites, plus the few vendor hosts listed there), appends to the queue and manifest, and has fetched every queued row. Why:
-adr/20261218-1704-auto-merge-vetted-source-prs.md.
+adr/20261218-1704-auto-merge-vetted-source-prs.md and
+adr/20261219-1257-source-pr-gate-on-workflow-run.md.
 """
 
 import csv
@@ -84,6 +87,24 @@ def reasons(pr, files):
     return out
 
 
+def not_ready(pr, timeline, runs, sha, default_branch):
+    """Why the gate shouldn't run for this check of `sha` (None: run it). ISO 8601 UTC times compare as strings."""
+    if pr["base"]["ref"] != default_branch:
+        return f"base is {pr['base']['ref']}, not {default_branch}"
+    if pr["head"]["sha"] != sha:
+        return f"{sha} isn't the PR's head commit"
+    if "vetted" not in {label["name"] for label in pr["labels"]}:
+        return "not labelled vetted"
+    # when sha reached this branch: its first workflow run here, or any later force-push (GitHub's REST timeline
+    # doesn't always say which commit a force-push brought, so every one counts)
+    pushes = [min((r["created_at"] for r in runs if r.get("head_branch") == pr["head"]["ref"]), default="")]
+    pushes += [e["created_at"] for e in timeline if e.get("event") == "head_ref_force_pushed"]
+    vetted = [e["created_at"] for e in timeline if e.get("event") == "labeled" and e["label"]["name"] == "vetted"]
+    if not pushes[0] or not vetted or max(vetted) <= max(pushes):
+        return f"labelled before {sha} was pushed"
+    return None
+
+
 def main(pr_file, files_file):
     with open(pr_file, encoding="utf-8") as f:
         pr = json.load(f)
@@ -96,5 +117,17 @@ def main(pr_file, files_file):
     return 1 if found else 0
 
 
+def ready_main(sha, default_branch, *files):
+    data = []
+    for name in files:
+        with open(name, encoding="utf-8") as f:
+            data.append(json.load(f))
+    pr, timeline, runs = data
+    print(not_ready(pr, timeline, runs, sha, default_branch) or "ready")
+    return 0
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--ready"]:
+        sys.exit(ready_main(*sys.argv[2:7]))
     sys.exit(main(*sys.argv[1:3]))

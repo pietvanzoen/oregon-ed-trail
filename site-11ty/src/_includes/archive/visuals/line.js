@@ -14,21 +14,66 @@ import { formatRefs, getLineRows, renderNotesBlock, renderVizLinks } from "./row
 const LINE_H = 240; // the plot's height in px, at every width
 
 export function renderLine(ctx, v, here) {
-  const n = v.x.length;
-  const rows = v.series.map((s) => getLineRows(ctx, v, s));
-  const cols = v.table_columns || []; // listed in the table only, not drawn (#301)
-  const colRows = cols.map((s) => getLineRows(ctx, v, s));
-  const { step, top } = computeNiceScale(
-    rows
-      .flat()
+  // an optional second view behind a switch, drawn on the same scale so switching moves the lines, not the axis (#288)
+  const views = [
+    { label: v.view_label, subtitle: v.subtitle, series: v.series, cols: v.table_columns || [] },
+    ...(v.alt_view ? [{ ...v.alt_view, cols: [] }] : []),
+  ].map((w) => ({ ...w, rows: w.series.map((s) => getLineRows(ctx, v, s)) }));
+  const scale = computeNiceScale(
+    views
+      .flatMap((w) => w.rows.flat())
       .filter(Boolean)
       .map((r) => Number(r.value)),
     5,
     `analysis/visuals/${v.id}.json`,
   );
-  const X = (i) => (n === 1 ? 0 : (i / (n - 1)) * 100);
+  const marks = getMarks(v);
+  const drawn = views.map((w) => renderView(ctx, v, w, { ...scale, marks }));
+  const notes = [
+    ...marks.map(
+      (m) =>
+        `Marker at ${formatX(m.x)}, ${escapeHtml(m.label)}: ${renderVizLinks(ctx, escapeHtml(formatRefs(ctx, v, m.note)))}`,
+    ),
+    ...views
+      .flatMap((w) => [...w.series, ...w.cols])
+      .filter((s) => s.gap)
+      .map((s) => `${escapeHtml(s.label)}: ${renderVizLinks(ctx, escapeHtml(formatRefs(ctx, v, s.gap)))}`),
+    ...(v.notes || []).map((t) => renderVizLinks(ctx, escapeHtml(formatRefs(ctx, v, t)))),
+  ];
+  const list =
+    drawn.map((d) => d.table).join("") +
+    (notes.length ? `<ul class="viz-notes">${notes.map((t) => `<li>${t}</li>`).join("")}</ul>` : "");
+  const pick = (k) =>
+    `<input type="radio" name="${v.id}-view" id="${v.id}-view${k}" class="viz-vw${k}"${k === 1 ? " checked" : ""}>` +
+    `<label for="${v.id}-view${k}">${escapeHtml(views[k - 1].label)}</label>`;
+  const chart =
+    views.length === 1
+      ? drawn[0].plot
+      : `<div class="viz-views"><fieldset class="viz-views-pick"><legend class="vh">Show</legend>${pick(1)}${pick(2)}</fieldset>` +
+        drawn.map((d, k) => `<div class="viz-view viz-view${k + 1}">${d.plot}</div>`).join("") +
+        "</div>";
+  return chart + renderNotesBlock(here, "Notes and text version", list);
+}
+
+function formatX(x) {
+  return escapeHtml(x).replace(/(\d)-(\d)/g, "$1‑$2");
+}
+function getX(n, i) {
+  return n === 1 ? 0 : (i / (n - 1)) * 100;
+}
+// Each marker with its place on the x axis
+function getMarks(v) {
+  return (v.markers || []).map((m, k) => ({ ...m, k, at: getX(v.x.length, v.x.indexOf(m.x)) }));
+}
+
+// One view: its plot (subtitle, lines, labels, x axis, phone key) and its table for the text version
+function renderView(ctx, v, w, { step, top, marks }) {
+  const n = v.x.length;
+  const { rows, cols, series } = w;
+  const colRows = cols.map((s) => getLineRows(ctx, v, s));
+  const caption = `${v.title}${w.label ? `: ${w.label}` : ""}`;
+  const X = (i) => getX(n, i);
   const Y = (r) => (1 - Number(r.value) / top) * 100;
-  const xLabel = (x) => escapeHtml(x).replace(/(\d)-(\d)/g, "$1‑$2");
   const grid = Array.from(
     { length: Math.round(top / step) + 1 },
     (_, k) => `<span class="viz-line-grid" style="top:${(100 - (k * step * 100) / top).toFixed(2)}%"></span>`,
@@ -53,7 +98,7 @@ export function renderLine(ctx, v, here) {
         .map((r, i) =>
           r
             ? `<span class="viz-line-dot viz-line-s${j + 1}${X(i) > 66 ? " viz-line-dot--r" : ""}${Y(r) < 25 ? " viz-line-dot--low" : ""}" style="left:${X(i).toFixed(2)}%;top:${Y(r).toFixed(2)}%">` +
-              `<span class="viz-line-tip">${escapeHtml(v.series[j].label)}, ${xLabel(v.x[i])}: ${escapeHtml(formatAmount(r.value, r.unit, "bar"))}</span></span>`
+              `<span class="viz-line-tip">${escapeHtml(series[j].label)}, ${formatX(v.x[i])}: ${escapeHtml(formatAmount(r.value, r.unit, "bar"))}</span></span>`
             : "",
         )
         .join(""),
@@ -62,7 +107,7 @@ export function renderLine(ctx, v, here) {
   const ys = rows.map((rs) => rs.map((r) => (r ? Y(r) : null)));
   const labels = computeLineLabels(
     ys,
-    v.series.map((s) => s.label),
+    series.map((s) => s.label),
     LINE_H,
   );
   const ends = Object.fromEntries(labels.ends.map(({ j, i }) => [j, i])); // each series' last point
@@ -70,7 +115,7 @@ export function renderLine(ctx, v, here) {
     .map(
       ({ j, i, y }) =>
         `<span class="viz-line-end" style="top:${y.toFixed(0)}px"><span class="viz-line-key viz-line-s${j + 1}"></span>` +
-        `<span><b>${escapeHtml(v.series[j].label)}</b><br><span class="viz-line-v">${escapeHtml(formatAmount(rows[j][i].value, rows[j][i].unit, "bar"))}</span></span></span>`,
+        `<span><b>${escapeHtml(series[j].label)}</b><br><span class="viz-line-v">${escapeHtml(formatAmount(rows[j][i].value, rows[j][i].unit, "bar"))}</span></span></span>`,
     )
     .join("");
   // on a phone the names go in a key under the plot instead, so the plot gets the full width; each
@@ -79,7 +124,7 @@ export function renderLine(ctx, v, here) {
     .map(
       (rs, j) =>
         `<span class="viz-line-item"><span class="viz-line-key viz-line-s${j + 1}"></span>` +
-        `<span><b>${escapeHtml(v.series[j].label)}</b> <span class="viz-line-v">${escapeHtml(formatAmount(rs[ends[j]].value, rs[ends[j]].unit, "bar"))} in ${xLabel(v.x[ends[j]])}</span></span></span>`,
+        `<span><b>${escapeHtml(series[j].label)}</b> <span class="viz-line-v">${escapeHtml(formatAmount(rs[ends[j]].value, rs[ends[j]].unit, "bar"))} in ${formatX(v.x[ends[j]])}</span></span></span>`,
     )
     .join("");
   const startLabels = labels.starts
@@ -91,7 +136,7 @@ export function renderLine(ctx, v, here) {
   const xs = v.x
     .map((x, i) => {
       const t = getTickClass(i, n);
-      return `<span class="viz-line-x${t ? ` viz-line-x-${t}` : ""}" style="left:${X(i).toFixed(2)}%">${xLabel(x)}</span>`;
+      return `<span class="viz-line-x${t ? ` viz-line-x-${t}` : ""}" style="left:${X(i).toFixed(2)}%">${formatX(x)}</span>`;
     })
     .join("");
   // the unit is named once, above the table, so the columns fit a phone; whole dollars keep their $ and commas
@@ -101,19 +146,21 @@ export function renderLine(ctx, v, here) {
   const gl = (j) => (v.table_group && j === rows.length - 1 ? ' class="viz-line-gl"' : "");
   const cell = (r) => (named ? formatPlainNumber(r.value) : formatMoney(r));
   const table =
+    // with two views, a visible name over each table says which one it is
+    (w.label ? `<p class="viz-pie-note"><b>${escapeHtml(w.label)}</b></p>` : "") +
     (named ? `<p class="viz-pie-note">Figures in ${escapeHtml(unitWords(rows.flat().find(Boolean).unit))}.</p>` : "") +
     (cols.length
-      ? `<p class="viz-pie-note">The columns after ${escapeHtml(v.series.at(-1).label)} are in this table only, not drawn.</p>`
+      ? `<p class="viz-pie-note">The columns after ${escapeHtml(series.at(-1).label)} are in this table only, not drawn.</p>`
       : "") +
     // a wide table scrolls sideways; the region can take focus so a keyboard can scroll it
-    `<section class="viz-line-scroll" aria-label="${escapeHtml(v.title)}: table" tabindex="0"><table class="viz-line-table"><caption class="vh">${escapeHtml(v.title)}</caption>` +
+    `<section class="viz-line-scroll" aria-label="${escapeHtml(caption)}: table" tabindex="0"><table class="viz-line-table"><caption class="vh">${escapeHtml(caption)}</caption>` +
     // an optional label over the table columns, saying what they have in common (#301)
     (v.table_group
-      ? `<colgroup span="${v.series.length + 1}"></colgroup><colgroup span="${cols.length}"></colgroup><thead>` +
-        `<tr><td colspan="${v.series.length + 1}"></td><th scope="colgroup"${cols.length > 1 ? ` colspan="${cols.length}"` : ""}>${escapeHtml(v.table_group)}</th></tr>`
+      ? `<colgroup span="${series.length + 1}"></colgroup><colgroup span="${cols.length}"></colgroup><thead>` +
+        `<tr><td colspan="${series.length + 1}"></td><th scope="colgroup"${cols.length > 1 ? ` colspan="${cols.length}"` : ""}>${escapeHtml(v.table_group)}</th></tr>`
       : "<thead>") +
     `<tr><th scope="col">${escapeHtml(v.x_label)}</th>` +
-    `${[...v.series, ...cols].map((s, j) => `<th scope="col"${gl(j)}>${escapeHtml(s.label)}</th>`).join("")}</tr></thead><tbody>` +
+    `${[...series, ...cols].map((s, j) => `<th scope="col"${gl(j)}>${escapeHtml(s.label)}</th>`).join("")}</tr></thead><tbody>` +
     v.x
       .map(
         (x, i) =>
@@ -123,7 +170,6 @@ export function renderLine(ctx, v, here) {
     `</tbody></table></section>`;
   // Event markers (adr/20261206-2223-line-chart-event-markers.md): a dashed line at an x label, its label in a row of
   // its own above the plot so labels never cover a line or each other; the text version lists each with its note
-  const marks = (v.markers || []).map((m, k) => ({ ...m, k, at: X(v.x.indexOf(m.x)) }));
   const MARK_H = 18;
   const markRow = marks.length
     ? `<div class="viz-line-evs" aria-hidden="true" style="height:${marks.length * MARK_H}px">${marks
@@ -134,23 +180,11 @@ export function renderLine(ctx, v, here) {
         .join("")}</div>`
     : "";
   const markLines = marks.map((m) => `<span class="viz-line-evline" style="left:${m.at.toFixed(2)}%"></span>`).join("");
-  const notes = [
-    ...marks.map(
-      (m) =>
-        `Marker at ${xLabel(m.x)}, ${escapeHtml(m.label)}: ${renderVizLinks(ctx, escapeHtml(formatRefs(ctx, v, m.note)))}`,
-    ),
-    ...[...v.series, ...cols]
-      .filter((s) => s.gap)
-      .map((s) => `${escapeHtml(s.label)}: ${renderVizLinks(ctx, escapeHtml(formatRefs(ctx, v, s.gap)))}`),
-    ...(v.notes || []).map((t) => renderVizLinks(ctx, escapeHtml(formatRefs(ctx, v, t)))),
-  ];
-  const list = table + (notes.length ? `<ul class="viz-notes">${notes.map((t) => `<li>${t}</li>`).join("")}</ul>` : "");
-  return (
-    `<p class="viz-sub">${v.subtitle ? `${escapeHtml(v.subtitle)} ` : ""}Gridlines every ${escapeHtml(formatAmount(step, v.unit, "step"))}, from ${v.unit === "%" ? "0%" : "$0"}.</p>` +
+  const plot =
+    `<p class="viz-sub">${w.subtitle ? `${escapeHtml(w.subtitle)} ` : ""}Gridlines every ${escapeHtml(formatAmount(step, v.unit, "step"))}, from ${v.unit === "%" ? "0%" : "$0"}.</p>` +
     `<div class="viz-line-wrap">${markRow}<div class="viz-line-plot" style="height:${LINE_H}px">${grid}${markLines}` +
     `<svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">${paths}</svg>` +
     `<div class="viz-line-marks" aria-hidden="true">${dots}${startLabels}</div><div class="viz-line-ends" aria-hidden="true">${endLabels}</div></div>` +
-    `<div class="viz-line-xs" aria-hidden="true">${xs}</div><div class="viz-line-legend" aria-hidden="true">${legend}</div></div>` +
-    renderNotesBlock(here, "Notes and text version", list)
-  );
+    `<div class="viz-line-xs" aria-hidden="true">${xs}</div><div class="viz-line-legend" aria-hidden="true">${legend}</div></div>`;
+  return { plot, table };
 }

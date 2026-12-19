@@ -59,6 +59,9 @@ gh api repos/pietvanzoen/oregon-ed-trail/pulls -f title="Sources: <plain descrip
 
 ## 3. Read and vet each document
 
+With many or long documents, hand this step to the vetting agent (a fresh agent with
+`fos-work-issue/reviewers/sources.md`) and go through its Questions with the maintainer.
+
 Read the archived text, not a summary of it: `python3 tools/doc.py <path fragment> <page>` or `--grep`. For a
 scanned page or text below a `--- OCR of this page` line, render the page and look at it. Read enough to judge it:
 the title page, contents, method or summary, and the pages the lead pointed at.
@@ -95,17 +98,20 @@ Merge only when every document in the PR is a pass (by you, or by the maintainer
    the dropped ones with their reasons; then one or two lines on what was left unchecked.
 2. Check the PR touches nothing outside `sources/`
    (`gh api repos/pietvanzoen/oregon-ed-trail/pulls/<PR>/files --jq '.[].filename'`). If it does, stop and ask.
-3. Wait for the fetch-sources commit to land, remove `needs-judgement` if you added it, then add the `vetted` label:
+3. Wait for the fetch-sources commit to land. A PR with a merge conflict runs no workflows, so the label would do
+   nothing: wait for the `merge-main-into-prs` Action to merge `main` in (it runs on each push to `main` and hourly;
+   if it labels the PR `merge-conflict`, merge by hand). Its push removes `vetted`, so label after it lands. Remove
+   `needs-judgement` if you added it, then add the `vetted` label:
 
 ```bash
 gh api -X POST repos/pietvanzoen/oregon-ed-trail/issues/<PR>/labels -f "labels[]=vetted"
 ```
 
-The `source-pr-gate` workflow then runs `tools/source_pr_gate.py`. If the PR only adds new documents from official
+The label reruns `check`; when it passes, the `source-pr-gate` workflow runs `tools/source_pr_gate.py`. If the PR only adds new documents from official
 hosts (`check_sources.py`'s list) (no `orgs/`, nothing changed or removed, every queued row fetched on the branch), it approves the PR
 and merges it once the required checks pass. Otherwise its run summary lists the reasons and the PR waits for the
 maintainer: tell them which reasons it gave. A push after you add the label removes it; vet what the push added and
-add the label again. The fetch on `main` that follows the merge finds every row already archived and commits nothing.
+add the label again. If the run says the label came before the push, vet what the push added, then remove the label and add it again. The fetch on `main` that follows the merge finds every row already archived and commits nothing.
 Why: `adr/20261218-1704-auto-merge-vetted-source-prs.md`.
 
 ## 5. Draft the issues
