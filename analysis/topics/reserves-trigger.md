@@ -5,8 +5,8 @@ description: >
   Whether an economic trigger to draw on Oregon's Education Stability Fund is met: the 2% and 3% revenue
   tests and the payroll jobs test in 2025-27.
 summary: >
-  Economic triggers are three conditions in the Oregon Constitution that let lawmakers draw on the Education
-  Stability Fund. Two test revenue forecasts; the third tests payroll jobs. The Legislature decides whether one is met.
+  Economic triggers are three conditions in the Oregon Constitution that, with a three-fifths vote, let lawmakers
+  spend the Education Stability Fund's savings. Two test revenue forecasts; the third tests payroll jobs. The Legislature decides whether one is met.
 group: How much
 parent: reserves
 mechanisms:
@@ -54,20 +54,21 @@ that revisions back to April 2025 changed little in the direction or magnitude o
 
 Timing is the other open point. The jobs test counts declines "in the last 12 months"
 [SRC:legislature/constitution/oregon-constitution.html], and January-March 2026 ended March 31, 2026; the archive
-has no source on how those 12 months are counted for a finding in the 2027 session. In 2021 a Legislative Counsel
+has no source on how those 12 months are counted for a finding in the 2027 session. In 2021 a Legislative Counsel (the Legislature's lawyers)
 opinion argued that a trigger met earlier in the budget period left the fund available, and Gov. Kate Brown vetoed
-the draw anyway. Nor does the archive say whether a trigger found in 2025-27 would support spending in the
+the draw anyway [NEWS:NEWS-20210512-opb-1] [SRC:legislature/laws/2021orlaw0289.pdf p.1]. Nor does the archive say whether a trigger found in 2025-27 would support spending in the
 2027-29 budget.
 
 ### The Legislature makes the finding
 
-If the Legislature finds the jobs test met, a draw on the principal needs the three-fifths votes but no emergency
+If the Legislature finds the jobs test met, a draw on the principal needs a three-fifths vote in each chamber but no emergency
 declaration. The Governor can still veto single items in an appropriation bill
-[SRC:legislature/constitution/oregon-constitution.html], as Gov. Kate Brown did with spending from the fund in 2021. If the Legislature
+[SRC:legislature/constitution/oregon-constitution.html], as Gov. Kate Brown did with spending from the fund in 2021
+[SRC:legislature/laws/2021orlaw0289.pdf p.1]. If the Legislature
 doesn't find a trigger met, a draw also needs an emergency declaration.
 
 The Legislature makes the finding, and no archived source from the Legislative Fiscal Office, the Legislative
-Revenue Office, the forecasters or Legislative Counsel (the Legislature's lawyers) says whether any trigger is met
+Revenue Office, the forecasters or Legislative Counsel says whether any trigger is met
 now. The Oregon School Boards Association and the Coalition of Oregon School Administrators, in an April 2026 report,
 said the 2026 Legislature used neither the Education Stability Fund nor the Rainy Day Fund to balance the budget
 "despite meeting the economic triggers to access those funds"; they didn't say which triggers
@@ -156,6 +157,14 @@ The archive can't tell what they relied on.
   published April 8, 2026, and revised April 28, 2026 [SRC:orgs/osba-cosa/2026-04-08_legislative-report.pdf p.1], wrote that the Legislature did not use the Education Stability Fund or the Rainy Day Fund to
   balance the budget "despite meeting the economic triggers to access those funds"; the report doesn't say which
   trigger [SRC:orgs/osba-cosa/2026-04-08_legislative-report.pdf p.4].
+- Gov. Kate Brown objected in a May 10, 2021, letter, calling the plan "a potentially unconstitutional use of
+  Education Stability Funds in the K-12 school budget"; a Legislative Counsel opinion argued that a trigger met once
+  in the budget period left the fund available; Rep. Dan Rayfield, the lead budget writer, defended the plan
+  [NEWS:NEWS-20210512-opb-1]. She vetoed section 5 of Senate Bill 5514,
+  the $200 million limit for spending money transferred from the fund, when she signed the bill on June 15, 2021
+  [SRC:legislature/laws/2021orlaw0289.pdf p.1]. Her veto letter, as quoted by The Oregonian, pointed to "the limited
+  circumstances in which the Legislature can access the principal"; the fund held about $415 million in mid-May 2021.
+  House Republican Leader Christine Drazan criticized the veto [NEWS:NEWS-20210617-eastoregonian-1].
 
 ## Derived figures
 

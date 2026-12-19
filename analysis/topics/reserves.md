@@ -70,6 +70,10 @@ enrollment-driven state investment [NEWS:NEWS-2026-katu-kotek-pps-1]. A newly el
 drawing on the fund to help schools while lawmakers work on a longer-term plan [NEWS:NEWS-20261112-katu-2]. The
 positions on record, each with when it was stated and which draw it was about:
 
+- For a 2025-27 draw, Kotek's office said in April 2026 that she remained open to discussing all options to support
+  districts. It said she did not plan at that time to declare an economic emergency and call a special session unless
+  the presiding officers indicated three-fifths of each chamber would approve [SRC:gov/eo/eo-26-06_faq.pdf p.2]
+  [SRC:gov/eo/eo-26-06_faq.pdf p.3] [NEWS:NEWS-20260416-ktvz-1].
 - Sen. Kate Lieber, D-District 14 (Beaverton & Southwest Portland) [SRC:legislature/members/lieber.html], at a May
   7, 2026, school funding forum, about a 2025-27 draw, objected to one-time money for ongoing costs; she said the
   Legislature might have looked to the fund in the 2026 session had it been forced to cut school funding below the
@@ -92,14 +96,9 @@ positions on record, each with when it was stated and which draw it was about:
   from the Rainy Day Fund for economic development [SRC:gov/budget/2027-29_gb_revenue.pdf p.2]
   [SRC:gov/budget/2027-29_gb_revenue.pdf p.9]. See `topics/grb-2027-29.md`.
 
-For a 2025-27 draw, Kotek's office said in April 2026 that she remained open to
-discussing all options to support districts. It said she did not plan at that time to declare an economic emergency and call a
-special session unless the presiding officers indicated three-fifths of each chamber would approve [SRC:gov/eo/eo-26-06_faq.pdf p.2] [SRC:gov/eo/eo-26-06_faq.pdf p.3]
-[NEWS:NEWS-20260416-ktvz-1].
-
 In November 2026, Rep. Ricki Ruiz, D-District 50 (Gresham) [SRC:legislature/members/ruiz.html], a co-chair of the Ways and Means
 Education Subcommittee in 2026 [SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.3], described an initial proposal for targeted, one-time Public Employees Retirement System (PERS) relief from
-the fund. It still needs the same vote and trigger. Ruiz describes his proposal as relief while longer-term reform is developed
+the fund. It rests on one social media post with no amount or bill. Ruiz describes his proposal as relief while longer-term reform is developed
 [SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt].
 
 PERS contributions are an ongoing cost, so the objections on record to one-time money for ongoing costs (Lieber's and
@@ -111,7 +110,8 @@ districts whose prepaid pension accounts run out, is on `topics/cost-drivers.md`
 
 ### Past draws and the 2021 veto
 
-No money has been taken from the fund since the 2020 transfer, and none of its past uses paid for pension costs. The
+No money has been taken from the fund since the 2020 transfer [SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.3]
+[SRC:fiscal/oea/2026-12_forecast.pdf p.73], and none of its past uses paid for pension costs. The
 Legislative Fiscal Office lists nine allocations, which total $1,540.6 million, not adjusted for inflation [DER:reserves/esf_withdrawals_total]. They went to the State School Fund or other education programs,
 mostly to balance or rebalance the state budget in the downturns of 2001-03, 2007-11 and 2020.
 
@@ -279,7 +279,6 @@ million balance projected for the end of 2025-27 in the December 2026 forecast [
   [SRC:legislature/press/2026-11-18_house-republicans_revenue-forecast.pdf]
   [SRC:legislature/press/2026-11-18_senate-republicans_revenue-forecast.pdf]
   [SRC:legislature/press/2026-11_brock-smith_revenue-forecast.pdf].
-
 
 ## Derived figures
 
