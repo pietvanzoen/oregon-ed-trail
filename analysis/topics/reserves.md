@@ -64,49 +64,18 @@ triggers page](reserves-trigger.md) covers the three tests and each forecast so 
 
 ### Positions on record
 
-In May 2026 the two Ways and Means co-chairs saw no reason to tap the fund that year [NEWS:NEWS-20260510-wweek-1].
-In November 2026 Gov. Tina Kotek said tapping one-time reserves for Portland Public Schools' budget problems goes against
-enrollment-driven state investment [NEWS:NEWS-2026-katu-kotek-pps-1]. A newly elected House member suggested
-drawing on the fund to help schools while lawmakers work on a longer-term plan [NEWS:NEWS-20261112-katu-2]. The
-positions on record, each with when it was stated and which draw it was about:
+Gov. Tina Kotek's 2027-29 recommended budget describes no draw on the fund's balance
+[SRC:gov/budget/2027-29_gb_revenue.pdf p.2], and in 2026 the two Ways and Means co-chairs saw no reason to tap the
+fund [NEWS:NEWS-20260510-wweek-1], while legislative leaders, as Kotek described them, dismissed using it and argued
+against one-time money for an ongoing budget hole [NEWS:NEWS-20261102-opb-1].
 
-- For a 2025-27 draw, Kotek's office said in April 2026 that she remained open to discussing all options to support
-  districts. It said she did not plan at that time to declare an economic emergency and call a special session unless
-  the presiding officers indicated three-fifths of each chamber would approve [SRC:gov/eo/eo-26-06_faq.pdf p.2]
-  [SRC:gov/eo/eo-26-06_faq.pdf p.3] [NEWS:NEWS-20260416-ktvz-1].
-- Sen. Kate Lieber, D-District 14 (Beaverton & Southwest Portland) [SRC:legislature/members/lieber.html], at a May
-  7, 2026, school funding forum, about a 2025-27 draw, objected to one-time money for ongoing costs; she said the
-  Legislature might have looked to the fund in the 2026 session had it been forced to cut school funding below the
-  current service level (what it costs to keep existing programs going for the next two years) [NEWS:NEWS-20260510-wweek-1].
-- Rep. Tawna Sanchez, D-District 43 (North and Northeast Portland) [SRC:legislature/members/sanchez.html], at the
-  same forum, objected on timing, saying worse years are coming, and cautioned against relying on one-time dollars
-  [NEWS:NEWS-20260510-wweek-1].
-- Kotek said in November 2026 that tapping one-time reserves for Portland Public Schools' budget problems goes
-  against enrollment-driven state investment [NEWS:NEWS-2026-katu-kotek-pps-1]. In October 2026 she described
-  unnamed legislative leaders' objection to filling an ongoing budget hole with one-time money as one she could
-  understand, framing it as their argument; she said they dismissed using the fund when she raised it [NEWS:NEWS-20261102-opb-1].
-- Tammy Carpenter, D-District 27 (Beaverton and Cedar Hills), who won the seat in the Nov. 3, 2026, election
-  (unofficial results), suggested in November 2026, in the debate over Portland Public Schools' 2027-28 gap, drawing
-  on the fund to help schools while lawmakers work on a longer-term plan, with no amount, as KATU paraphrased her
-  [NEWS:NEWS-20261112-katu-2]
-  [SRC:legislature/members/2026-11-03_general-election-results_state-representative.html]
-  [SRC:legislature/members/helm.html].
-- Kotek's 2027-29 recommended budget, released Dec. 1, 2026, describes no draw on the fund's balance and counts its
-  forecasted ending balance toward the state's reserves; it proposes a one-time $595.0 million transfer
-  from the Rainy Day Fund for economic development [SRC:gov/budget/2027-29_gb_revenue.pdf p.2]
-  [SRC:gov/budget/2027-29_gb_revenue.pdf p.9]. See `topics/grb-2027-29.md`.
-
-In November 2026, Rep. Ricki Ruiz, D-District 50 (Gresham) [SRC:legislature/members/ruiz.html], a co-chair of the Ways and Means
-Education Subcommittee in 2026 [SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.3], described an initial proposal for targeted, one-time Public Employees Retirement System (PERS) relief from
-the fund. The archive's only record of it is one social media post, which names no amount or bill. Ruiz describes his proposal as relief while longer-term reform is developed
-[SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt].
-
-PERS contributions are an ongoing cost, so the objections on record to one-time money for ongoing costs (Lieber's and
-the leaders' objection Kotek described) could also apply to Ruiz's proposal, as could Sanchez's caution against
-relying on one-time dollars, though his post doesn't say what form the relief would take
-[SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt]. The archive has no
-statement on the fund from Lieber or Sanchez since May 2026. What districts pay PERS in 2027-29, and why the rate rises for
-districts whose prepaid pension accounts run out, is on `topics/cost-drivers.md`.
+In November 2026, Rep. Ricki Ruiz, D-District 50 (Gresham) [SRC:legislature/members/ruiz.html], described an initial
+proposal for targeted, one-time Public Employees Retirement System (PERS) relief from the fund. The archive's only
+record of it is one social media post, which names no amount or bill
+[SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt]. PERS contributions are an ongoing cost, so the
+objection to one-time money for ongoing costs could also apply to Ruiz's proposal, though his post doesn't say what
+form the relief would take. What districts pay PERS in 2027-29, and why the rate rises for districts whose prepaid
+pension accounts run out, is on `topics/cost-drivers.md`.
 
 ### Past draws and the 2021 veto
 
