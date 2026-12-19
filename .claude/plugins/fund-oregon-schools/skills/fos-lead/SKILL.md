@@ -59,6 +59,9 @@ gh api repos/pietvanzoen/oregon-ed-trail/pulls -f title="Sources: <plain descrip
 
 ## 3. Read and vet each document
 
+With many or long documents, hand this step to the vetting agent (a fresh agent with
+`fos-work-issue/reviewers/sources.md`) and go through its Questions with the maintainer.
+
 Read the archived text, not a summary of it: `python3 tools/doc.py <path fragment> <page>` or `--grep`. For a
 scanned page or text below a `--- OCR of this page` line, render the page and look at it. Read enough to judge it:
 the title page, contents, method or summary, and the pages the lead pointed at.
