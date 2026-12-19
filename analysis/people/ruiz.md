@@ -47,19 +47,7 @@ co-chair is Sen. Kate Lieber, D-District 14 (Beaverton & Southwest Portland) [SR
   of Oregon" [NEWS:NEWS-20260121-katu-1].
 - Same interview: "We're not repeating the same cycle and expecting different results" [NEWS:NEWS-20260121-katu-1].
 
-## November 2026 proposals
-- Nov. 19, 2026, in his own Instagram post after an Oregon School Boards Association panel: "Our long-term vision is to build a new education funding system that is equitable, targeted,
-  and tailored to the unique needs of each region of Oregon" [SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt]. It includes "an adequate resource needs
-  cost model that increases the number of prototype school models" (the Quality Education Model costs schooling from prototype schools
-  [SRC:ode/qec/2026_qem_report.pdf p.93]) [SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt]. He says what he heard at
-  James John Elementary reinforced his belief in the immediate relief approach [SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt].
-
 ## On the Education Stability Fund
-- Same post, among the work he says he "previewed": "We also discussed" "an initial proposal to use one-time Education Stability Fund dollars to provide targeted PERS relief to
-  districts experiencing significant financial strain, particularly those that have already tapped into their own
-  reserves" [SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt]. On why now: "Our districts cannot wait years for a better funding system while
-  making increasingly difficult decisions today" [SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt]. He also says it "won’t fix the long-term issues until
-  we overhaul the whole education funding system" [SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt]. The post gives no dollar amount and names no bill.
 - February 2026: told KATU that discussions about possibly tapping reserves were ongoing and lawmakers would keep
   monitoring (KATU paraphrase, no direct quote) [NEWS:NEWS-20260217-katu-1]. The fund was not tapped in the 2026 session
   [NEWS:NEWS-20260510-wweek-1].
@@ -69,10 +57,5 @@ co-chair is Sen. Kate Lieber, D-District 14 (Beaverton & Southwest Portland) [SR
   Model. It compares 2025-27 funding with the 2024 model; the 2026 model (status quo $13.78 billion for 2027-29) sets
   a new bar, so the 2025-27 finding doesn't carry
   into 2027-29.
-- His November 2026 reserve proposal goes further than his February 2026 stance (per KATU's paraphrase, keep
-  monitoring). It is narrower than Portland Public Schools' request for a $500 million statewide buy-down of Public Employees Retirement System
-  (PERS) rates [NEWS:NEWS-20261102-opb-1]: targeted at districts under strain, especially those that have already
-  used their own reserves. He presents it as one-time money while a new funding system is built, which speaks to
-  the objection that reserves shouldn't pay ongoing costs, though PERS payments are themselves an ongoing cost.
 - He wants a different yardstick for "adequate," not necessarily less money. Open question: what level he'd fund to
   in 2027-29 while the model is under review.
