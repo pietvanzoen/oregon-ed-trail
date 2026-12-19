@@ -129,7 +129,7 @@ Menu and footer (`chrome/`): on screens up to 880px wide (where the links no lon
 white list under the masthead: Guides, Topics, Who decides, Tools, a divider, then **About this site**. Desktop keeps the nav links inline, with no
 About link. Without JavaScript the list stays open. The footer has a row of links (About this site, What's new,
 Contact: hello@oregonedtrail.org with the address shown as text, Research archive on GitHub), the one-line explainer
-with pills, and "Run by Oregon public school parents. Text and data CC BY 4.0, code MIT, archived documents their publishers' (terms)", linking to `LICENSE-content.md`.
+with pills, and "Run by Oregon public school parents. Text and data CC BY 4.0, code MIT, archived documents belong to their publishers (terms)", linking to `LICENSE-content.md`.
 
 Home page (`home/`), built from `analysis/START.md`: a white top band (title, description, two buttons from START.md's
 paragraph of links, the first one blue; an image paragraph

@@ -95,7 +95,7 @@ const FOOTER = `<footer class="foot">
   <div class="wrap">
     <nav aria-label="About the site"><ul class="foot-links">${FOOT_LINKS.map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join("")}</ul></nav>
     <p>${HOW_TO_READ}</p>
-    <p class="foot-small">Run by Oregon public school parents. Text and data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code MIT, archived documents their publishers' (<a href="${BLOB}LICENSE-content.md">terms</a>).</p>
+    <p class="foot-small">Run by Oregon public school parents. Text and data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code MIT, archived documents belong to their publishers (<a href="${BLOB}LICENSE-content.md">terms</a>).</p>
   </div>
 </footer>
 <div id="card" class="card" role="dialog" aria-modal="false" aria-labelledby="card-kind card-title" hidden>
