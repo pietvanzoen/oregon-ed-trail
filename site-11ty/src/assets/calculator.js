@@ -11,9 +11,10 @@ import {
   computeSummary,
   computeWeightEffects,
   countStudents,
+  findComparisons,
   findNearestDot,
   formatCapValue,
-  getComparisons,
+  getCandidates,
   getLocaleName,
   getShareGroups,
   getSizeGroup,
@@ -159,10 +160,13 @@ function update(shout = false) {
   // six more runs of the formula, so only while the panel is open; opening it reruns update()
   if ($("calc-effects-box").open)
     $("calc-effects").innerHTML = renderWeightEffects(computeWeightEffects(model, weights, cap));
-  $("calc-by-size").innerHTML = renderGroups(buildGroups(r.rows, bySize, SIZE_NAMES));
-  $("calc-by-locale").innerHTML = renderGroups(buildGroups(r.rows, byLocale, LOCALE_NAMES));
-  for (const k of SHARE_KEYS) $(`calc-by-${k}`).innerHTML = renderGroups(buildShareGroups(r.rows, shares[k]));
-  const compare = formatComparisons(getComparisons(r.rows, model.districts, weights, model.weights, cap));
+  const groupings = [
+    { key: "size", rows: buildGroups(r.rows, bySize, SIZE_NAMES) },
+    { key: "locale", rows: buildGroups(r.rows, byLocale, LOCALE_NAMES) },
+    ...SHARE_KEYS.map((key) => ({ key, rows: buildShareGroups(r.rows, shares[key]) })),
+  ];
+  for (const g of groupings) $(`calc-by-${g.key}`).innerHTML = renderGroups(g.rows);
+  const compare = formatComparisons(findComparisons(groupings, getCandidates(weights, model.weights, cap)));
   $("calc-compare").textContent = compare;
   $("calc-compare").hidden = !compare;
   const id = $("calc-ex").value;

@@ -361,8 +361,7 @@ export function buildShareGroups(rows, shares) {
   });
 }
 
-// "Who gains and loses" sentences (#534): which groupings the paragraph names. The starting thresholds are tuned against
-// the sweep in test/calculator-compare.test.js, and the method page states them.
+// "Who gains and loses" sentences (#534): thresholds checked by the sweep test and stated on the method page
 export const SPREAD_MIN = 0.2; // percentage points between a grouping's highest and lowest group
 export const END_MIN_DISTRICTS = 5; // a smaller group is never an end
 export const STILL_BELOW = 0.05; // a group whose percent is under this in size doesn't move
@@ -409,9 +408,12 @@ function findContext(groupings, comparisons) {
   return undefined;
 }
 
-// What the paragraph names. groupings: [{key, rows}] in the order size, locale, poverty, el, sped, each rows from
-// buildGroups() (a share grouping's from buildShareGroups()); candidates: getCandidates(). Returns up to two comparisons,
-// ranked by spread, then the context. moved: whether any district's change shows as $1 or more
+/**
+ * What the paragraph names: up to two comparisons ranked by spread, then the context sentence.
+ * @param {{key: string, rows: any[]}[]} groupings size, locale, then the shares, rows from buildGroups()
+ * @param {string[]} candidates getCandidates()
+ * @returns {{moved: boolean, comparisons: any[], context: any}} moved: any change shows as $1 or more
+ */
 export function findComparisons(groupings, candidates) {
   const ranked = groupings
     .filter((g) => candidates.includes(g.key))
@@ -435,7 +437,7 @@ export function findComparisons(groupings, candidates) {
   return { moved, comparisons, context: findContext(groupings, comparisons) };
 }
 
-// findComparisons() on computeResults()'s rows and the districts they came from
+// findComparisons() on computeResults()'s rows and the districts they came from (the tests and the review script)
 /** @param {Row[]} rows @param {District[]} districts @param {Record<string, number>} weights @param {Record<string, number>} law @param {number} cap */
 export function getComparisons(rows, districts, weights, law, cap) {
   const groupings = [
