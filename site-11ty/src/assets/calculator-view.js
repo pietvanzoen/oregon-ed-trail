@@ -424,6 +424,13 @@ export const SHARE_NAMES = {
   },
 };
 
+// the "Open all tables" button: a click opens every table unless all are open, then closes them; label to match
+/** @param {boolean[]} open each table's open state */
+export function formatOpenAll(open) {
+  const all = open.length > 0 && open.every(Boolean);
+  return { next: !all, label: all ? "Close all tables" : "Open all tables", expanded: all };
+}
+
 // the chart's hover and tap note for one dot
 export function renderTip(p) {
   return `<strong>${escapeHtml(p.name)}</strong><span>${formatSignedUsd(p.change)}, ${formatPct(p.y, 1)} of funding</span><span>Weighted students ${formatPct(p.x, 1)}</span>`;

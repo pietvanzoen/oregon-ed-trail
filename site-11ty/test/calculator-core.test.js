@@ -31,6 +31,7 @@ import {
   filterVisibleRows,
   formatCapNote,
   formatExtYearNote,
+  formatOpenAll,
   formatShareRange,
   formatSignedUsd,
   formatSpokenSummary,
@@ -1080,4 +1081,14 @@ describe("renderGroups share rows", () => {
   it("adds no share cell to a size or locale row", () => {
     assert.match(renderGroups([row]), /<th scope="row">Q<\/th><td>2<\/td><td>1<\/td>/);
   });
+});
+
+describe("formatOpenAll", () => {
+  it("opens all when any table is closed", () => {
+    assert.deepEqual(formatOpenAll([true, false, true]), { next: true, label: "Open all tables", expanded: false });
+    assert.deepEqual(formatOpenAll([false, false]), { next: true, label: "Open all tables", expanded: false });
+  });
+  it("closes all when every table is open", () =>
+    assert.deepEqual(formatOpenAll([true, true]), { next: false, label: "Close all tables", expanded: true }));
+  it("opens when there are no tables", () => assert.equal(formatOpenAll([]).next, true));
 });

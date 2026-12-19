@@ -160,24 +160,25 @@ function renderEffectsPanel(p, model) {
   )}${renderWeightEffectsTable(effects, "calc-effects")}</details>`;
 }
 
-// a group table; withStudents adds the share tables' column of each group's share of the state's students
-function renderGroupTable(id, caption, first, rows, withStudents = false) {
-  return `<h3 id="${id}-h">${caption}</h3><section class="scroll" tabindex="0" aria-labelledby="${id}-h"><table class="calc-groups" aria-labelledby="${id}-h"><thead><tr><th scope="col">${first}</th><th scope="col">Districts</th>${withStudents ? '<th scope="col">Share of state\'s students</th>' : ""}<th scope="col">Get more</th><th scope="col">Get less</th><th scope="col">No change</th><th scope="col">Total change</th><th scope="col">Change, % of funding</th></tr></thead><tbody id="${id}">${renderGroups(rows)}</tbody></table></section>`;
+// a group table in its own details, closed until opened; withStudents adds the share tables' column of each group's
+// share of the state's students; note goes under the table
+function renderGroupTable(id, caption, first, rows, withStudents = false, note = "") {
+  return `<details class="viz-fns calc-group"><summary id="${id}-h">${caption}</summary><section class="scroll" tabindex="0" aria-labelledby="${id}-h"><table class="calc-groups" aria-labelledby="${id}-h"><thead><tr><th scope="col">${first}</th><th scope="col">Districts</th>${withStudents ? '<th scope="col">Share of state\'s students</th>' : ""}<th scope="col">Get more</th><th scope="col">Get less</th><th scope="col">No change</th><th scope="col">Total change</th><th scope="col">Change, % of funding</th></tr></thead><tbody id="${id}">${renderGroups(rows)}</tbody></table></section>${note}</details>`;
 }
 
 // a table per share grouping: poverty, English learners, special education
 function renderShareTables(districts, rows) {
   return SHARE_KEYS.map((k) => {
     const { column, short, about } = SHARE_NAMES[k];
-    const table = renderGroupTable(
+    const note = `<p class="calc-hint">${about}; a district's share is that count divided by its resident students (ADMr), both for 2026-27. Cut points are rounded to two decimals. Districts are sorted by that share and cut into four quarters of about equal resident students; a district goes wholly into the quarter that holds the middle of its students.</p>`;
+    return renderGroupTable(
       `calc-by-${k}`,
       `By ${short}`,
       column,
       buildShareGroups(rows, getShareGroups(districts, k)),
       true,
+      note,
     );
-    const note = `<p class="calc-hint">${about}; a district's share is that count divided by its resident students (ADMr), both for 2026-27. Cut points are rounded to two decimals. Districts are sorted by that share and cut into four quarters of about equal resident students; a district goes wholly into the quarter that holds the middle of its students.</p>`;
-    return `${table}${note}`;
   }).join("");
 }
 
@@ -188,20 +189,27 @@ function renderGroupDetails(p, B, districts, rows) {
   const unplaced = districts.filter((_d, i) => !byLocale[i] || !bySize[i]).map((d) => d.name);
   if (unplaced.length) throw new Error(`formula calculator: no size or locale for ${unplaced.join(", ")}`);
   return (
-    `<details id="calc-tables" class="viz-fns"><summary>Tables by kind of district: size, locale, and share of students in poverty, English learners and special education</summary>` +
+    `<div id="calc-tables">` +
     p.render(
       `Each district's change, added up by kind of district: by size, in resident students (ADMr) in 2026-27 ${B}, and by the locale type the National Center for Education Statistics gives each district [SRC:reference/nces/2024-25_edge-geocode-public-lea.zip]. The last three tables add it up by each district's share of students in poverty, English learners and special education (see the note under each table). Change, % of funding is the group's total change as a share of its formula funding, the state grant plus local revenue. Counts include changes that round to $1 or more.`,
       "tools/formula-calculator",
     ) +
+    `<p hidden><button type="button" id="calc-open-all" class="btn btn-2" aria-controls="calc-tables">Open all tables</button></p>` +
     renderGroupTable("calc-by-size", "By size", "Resident students", buildGroups(rows, bySize, SIZE_NAMES)) +
-    renderGroupTable("calc-by-locale", "By locale type", "Locale type", buildGroups(rows, byLocale, LOCALE_NAMES)) +
-    p
-      .render(
-        `NCES sorts schools into 12 locales, such as large city or rural fringe, in four types: city, suburb, town and rural [SRC:reference/nces/edge-geocode-public-techdoc.pdf p.10]. A district gets the locale of the schools that enroll a majority of its students, not of where the district sits. If no single locale has a majority but one type does, such as rural, the district gets that type's locale with the most students, such as rural fringe. Otherwise it gets the locale with the largest share of its schools, weighted by enrollment [SRC:reference/nces/edge-geocode-public-techdoc.pdf p.10]. This table groups districts by locale type. A large district can span several types [SRC:reference/nces/edge-geocode-public-techdoc.pdf p.10].`,
-        "tools/formula-calculator",
-      )
-      .replace("<p>", '<p class="calc-hint">') +
-    `${renderShareTables(districts, rows)}</details>`
+    renderGroupTable(
+      "calc-by-locale",
+      "By locale type",
+      "Locale type",
+      buildGroups(rows, byLocale, LOCALE_NAMES),
+      false,
+      p
+        .render(
+          `NCES sorts schools into 12 locales, such as large city or rural fringe, in four types: city, suburb, town and rural [SRC:reference/nces/edge-geocode-public-techdoc.pdf p.10]. A district gets the locale of the schools that enroll a majority of its students, not of where the district sits. If no single locale has a majority but one type does, such as rural, the district gets that type's locale with the most students, such as rural fringe. Otherwise it gets the locale with the largest share of its schools, weighted by enrollment [SRC:reference/nces/edge-geocode-public-techdoc.pdf p.10]. This table groups districts by locale type. A large district can span several types [SRC:reference/nces/edge-geocode-public-techdoc.pdf p.10].`,
+          "tools/formula-calculator",
+        )
+        .replace("<p>", '<p class="calc-hint">'),
+    ) +
+    `${renderShareTables(districts, rows)}</div>`
   );
 }
 
