@@ -277,7 +277,7 @@ describe("findComparisons: the context sentence", () => {
     );
     assert.match(
       text(findComparisons([big(-0.9, 1, 2)], ["size"])),
-      /The three districts with 20,000 or more resident students get 0\.9% less in all \(1 get more, 2 less\)\.$/,
+      /The three districts with 20,000 or more resident students get 0\.9% less in all \(1 gets more, 2 less\)\.$/,
     );
     // a group that doesn't move: Under 250 at −0.01% is the high end, and 0.02% is above it
     const still = sized({
@@ -375,5 +375,16 @@ describe("getShareGroups: ties at a quarter's edge", () => {
     // by number, 9 before 10 before 100; the middles are at 12.5, 37.5, 62.5 and 87.5 of 100 students: quarters 0, 1, 2, 3
     const g = getShareGroups([d("100"), d("9"), d("10"), d("2")], "poverty");
     assert.deepEqual(g.of, ["Highest quarter", "Second quarter", "Third quarter", "Lowest quarter"]);
+  });
+});
+
+describe("formatComparisons verb after a count of one", () => {
+  it("says 1 gets, not 1 get", () => {
+    const end = (pct, up, down) => ({ name: "Rural", n: 5, up, down, none: 0, pct, mode: "normal" });
+    const text = formatComparisons({
+      moved: true,
+      comparisons: [{ key: "locale", high: end(0.4, 4, 1), low: end(-0.3, 1, 4) }],
+    });
+    assert.match(text, /\(4 get more, 1 less\).*\(1 gets more, 4 less\)/);
   });
 });

@@ -527,10 +527,15 @@ function formatGroupName(key, g, later) {
   const rank = `with the ${SHARE_RANKS[g.name]} share`;
   return `${later ? "" : "districts "}${rank}${later ? "" : ` ${SHARE_OF[key]}`}${quarter}`;
 }
+// the verb after a count: "1 gets", "2 get"
+function formatGet(count) {
+  return count === 1 ? "gets" : "get";
+}
 function formatMoves({ up, down, n }) {
   if (up === n || down === n) return `all ${n} get ${up === n ? "more" : "less"}`;
   // a zero count is left out, as the other count then says it all
-  return !up ? `${down} get less` : !down ? `${up} get more` : `${up} get more, ${down} less`;
+  if (!up) return `${down} ${formatGet(down)} less`;
+  return !down ? `${up} ${formatGet(up)} more` : `${up} ${formatGet(up)} more, ${down} less`;
 }
 
 // one end's clause: "[group] get 1.1% more funding in all (68 get more, 11 less)"
@@ -544,8 +549,8 @@ function formatEnd(key, g, later, opens = false) {
     const [count, own, group] = g.pct > 0 ? [g.down, "less", "more"] : [g.up, "more", "less"];
     const tail = `while the group gets ${pct}% ${group} funding in all`;
     // a figure doesn't open a sentence (AP), so the count moves behind "Of the"
-    if (opens) return `Of the ${formatNumber(g.n)} ${name}, ${formatNumber(count)} get ${own}, ${tail}`;
-    return `${formatNumber(count)} of the ${formatNumber(g.n)} ${name} get ${own}, ${tail}`;
+    if (opens) return `Of the ${formatNumber(g.n)} ${name}, ${formatNumber(count)} ${formatGet(count)} ${own}, ${tail}`;
+    return `${formatNumber(count)} of the ${formatNumber(g.n)} ${name} ${formatGet(count)} ${own}, ${tail}`;
   }
   return g.pct > 0
     ? `${counted} get ${pct}% more funding in all (${formatMoves(g)})`
