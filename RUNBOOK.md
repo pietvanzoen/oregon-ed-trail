@@ -27,7 +27,8 @@ On your own computer `python3 tools/fetch_sources.py` does the same (needs `pdft
 `tools/ocr_pdfs.py` also needs `tesseract`).
 
 ## Automatic merge of vetted sources PRs
-After `fos-lead` vets every document on a sources PR it adds the `vetted` label. The label reruns `check`; when it passes, the `source-pr-gate` Action
+After a session vets every document on a sources PR (`fos-lead` steps 3-4, whatever thread made the PR) it adds the
+`vetted` label. The label reruns `check`; when it passes, the `source-pr-gate` Action
 (`tools/source_pr_gate.py`) then approves the PR and turns on auto-merge, but only if the PR adds new files under
 `sources/` and nothing else: no changed or removed file, nothing in `_prior/` or `orgs/`, the queue and manifest only
 gain lines, every new manifest URL (and where it redirected) is on a host `check_sources.py` treats as official (government sites plus BoardBook, Invintus and the Oregon Encyclopedia), every added document has a manifest line and every queued row was
