@@ -21,10 +21,12 @@ class CheckCitations(ArchiveTest):
         # What's new: updates.csv has its own columns (no source); --pr wants a row for a PR touching analysis/
         self.write("analysis/a.md", "Good [SRC:gov/test_page.html]\n")
         self.write(
-            "analysis/updates.csv", "date,text,page,pr,kind\n2026-11-21,Ok,a.md,5,site\nNov 21,,nope.md,x,news\n"
+            "analysis/updates.csv",
+            "date,text,page,pr,kind\n2026-11-21,Ok,a.md,5,site\nNov 21,,nope.md,x,news\n2026-11-21,Ok,a.md,5,site\n",
         )
         r = self.run_tool("check_citations.py")
-        assert r.returncode == 1 and r.stdout.count("ERROR") == 5 and "no 'source'" not in r.stdout, r.stdout
+        assert "updates.csv:4: same row as line 2" in r.stdout, r.stdout
+        assert r.returncode == 1 and r.stdout.count("ERROR") == 6 and "no 'source'" not in r.stdout, r.stdout
         self.write("analysis/updates.csv", "date,text,page,pr,kind\n2026-11-21,Ok,a.md,5,research\n")
         git = ["git", "-C", self.root, "-c", "user.email=t@t", "-c", "user.name=t"]
         subprocess.run(git + ["init", "-q", "-b", "main"], check=True)
@@ -203,9 +205,11 @@ class CheckCitations(ArchiveTest):
             "analysis/glossary.csv",
             "term,full_name,kind,tooltip,definition,source,topics\n"
             "SSF,State School Fund,acronym,t,d,[NEWS:NEWS-1],t1\nCSL,current service level,acronym,t,d,[NEWS:NEWS-1],t1; nope\n"
-            "ESF,Education Stability Fund,acronym,t,d,[NEWS:NEWS-1],\n",
+            "ESF,Education Stability Fund,acronym,t,d,[NEWS:NEWS-1],\n"
+            "SSF,State School Fund,acronym,t2,d,[NEWS:NEWS-1],t1\n",
         )
         out = self.run_tool("check_citations.py").stdout
+        assert "glossary.csv:5: term SSF is also on line 2" in out, out
         assert "glossary.csv:3: topic nope isn't a topic (analysis/topics/nope.md)" in out, out
         assert "glossary.csv:2:" not in out and "glossary.csv:4:" not in out, out
 

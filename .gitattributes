@@ -3,3 +3,14 @@
 # Why: adr/20261123-2131-csv-line-endings-via-gitattributes.md
 analysis/**/*.csv text eol=lf
 sources/_*.csv text eol=lf
+
+# Files that branches add lines to, merged by keeping both sides' lines (merge=union) instead of stopping on a conflict.
+# Only a local `git merge` or `git rebase` uses it; GitHub's merge button, "Update branch" and its conflict check don't.
+# check_citations.py and check_sources.py catch what a union merge can get wrong: a row kept twice (both sides edited
+# it), a glossary term on two rows, or a path's manifest lines out of fetch order.
+# Why: adr/20261219-1305-union-merge-for-append-only-files.md
+analysis/updates.csv merge=union
+analysis/glossary.csv merge=union
+sources/_queue.csv merge=union
+sources/_manifest.jsonl merge=union
+sources/_versions_log.csv merge=union

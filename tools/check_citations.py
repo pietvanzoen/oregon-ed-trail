@@ -336,7 +336,11 @@ def main():
             errors.append(f"{where}: no visual {v} (analysis/visuals/{v}.json)")
     check_people_and_positions(errors, labels)
     check_mechanisms(topic_meta, glossary, errors)
+    terms = {}
     for n, g in enumerate(glossary_rows, 2):  # a term's Read more pages
+        if g["term"] in terms:  # a union merge (.gitattributes) keeps both sides' copies of an edited row
+            errors.append(f"analysis/glossary.csv:{n}: term {g['term']} is also on line {terms[g['term']]}")
+        terms.setdefault(g["term"], n)
         tip = (g.get("tooltip") or "").strip().lower()
         if not tip:
             errors.append(f"analysis/glossary.csv:{n}: no tooltip (.claude/rules/analysis.md rule 11)")
@@ -532,7 +536,12 @@ def check_updates(rel, errors):
     if cols != UPDATE_COLS:
         errors.append(f"{rel}: columns must be {','.join(UPDATE_COLS)}")
         return
+    seen = {}
     for n, r in enumerate(rows, 2):
+        row = tuple(r.values())  # a union merge (.gitattributes) can keep a row twice
+        if row in seen:
+            errors.append(f"{rel}:{n}: same row as line {seen[row]}")
+        seen.setdefault(row, n)
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["date"]):
             errors.append(f"{rel}:{n}: date must be YYYY-MM-DD")
         if not r["text"].strip():
