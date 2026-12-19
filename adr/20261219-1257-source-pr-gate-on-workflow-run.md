@@ -1,6 +1,6 @@
 # The source PR gate runs on workflow_run, not pull_request_target
 
-Status: accepted (2026-12-19, PR #TBD). Changes the trigger in
+Status: accepted (2026-12-19, PR #540). Changes the trigger in
 [20261218-1704-auto-merge-vetted-source-prs.md](20261218-1704-auto-merge-vetted-source-prs.md); the rest of that record stands.
 
 ## Context
