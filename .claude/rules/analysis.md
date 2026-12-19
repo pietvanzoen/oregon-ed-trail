@@ -49,7 +49,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      its cited line in `## What the sources say` uses, right after the fact, and our own figures carry `[DER:…]`;
      every fact the analysis states must also have a cited line there. Our inference carries no source tag. No
      "Sources:" lines or "(see … below)" pointers. Why: `adr/20261205-2215-analysis-cites-sources-inline.md`. Inside `## Analysis`, `###` subheadings, paragraph length
-     and lists follow `STYLE.md`, "Analysis sections a reader can scan". A total the document prints itself is a source fact; it's derived only when we do the adding.
+     and lists follow `STYLE.md`, "Analysis sections a reader can scan", and its length and what stays in it follow `STYLE.md`, "Length". A total the document prints itself is a source fact; it's derived only when we do the adding.
      Plain unit rescaling ($1,271M as $1.271 billion) is allowed under sources.
    - Every calculated value lives in `analysis/derived/<topic>.csv`, written only by `tools/derive_<topic>.py`
      (one plain script per topic, no shared library). Columns: `id, value, unit, kind, label, method, inputs,
@@ -129,7 +129,8 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
     The fact-checker starts fresh: it gets the branch, the rule files its prompt names and a neutral checklist, not the session's reasoning
     or notes on what's uncertain. It reports only (no edits, pushes or GitHub comments). A second fresh reviewer checks consistency with the rest of the archive and
     fairness of framing, and a third checks clarity against `STYLE.md`
-    (`.claude/plugins/fund-oregon-schools/skills/fos-work-issue/reviewers/`). Checklist: every quote verbatim,
+    (`.claude/plugins/fund-oregon-schools/skills/fos-work-issue/reviewers/`). When a topic's `## Analysis` changes,
+    a page editor reads the whole page against `STYLE.md`, "Length", once, before the three. Checklist: every quote verbatim,
     correctly attributed and on the cited page; every factual sentence supported by its citation without
     overstatement; news summaries in own words, quotes under 25 words; nothing in the wrong section (an inference
     among source facts, or a calculation shown as a source figure instead of a DER row), "Analysis:" kept apart from
