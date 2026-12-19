@@ -2,7 +2,7 @@ import json
 import unittest
 
 import helpers  # noqa: F401  (puts tools/ on sys.path)
-from source_pr_gate import reasons
+from source_pr_gate import not_ready, reasons
 
 REPO = {"full_name": "o/r"}
 OK_URL = "https://www.oregon.gov/ode/x.pdf"
@@ -137,6 +137,54 @@ class Gate(unittest.TestCase):
     def test_queue_row_not_fetched_on_the_branch(self):
         files = [*good(), queue("https://www.oregon.gov/z.pdf,ode/z.pdf,Z,2026,ode,")]
         assert reasons(pr("vetted"), files) == ["queue row ode/z.pdf: not fetched on this branch"]
+
+
+SHA = "abc"
+GATE = "Automatic approval: source-pr-gate found"
+
+
+def open_pr(*labels, base="main", sha=SHA):
+    return {"labels": [{"name": n} for n in labels], "base": {"ref": base}, "head": {"sha": sha}}
+
+
+def labelled(at, name="vetted"):
+    return {"event": "labeled", "label": {"name": name}, "created_at": at}
+
+
+RUNS = [{"created_at": "2026-12-19T10:00:00Z"}, {"created_at": "2026-12-19T10:05:00Z"}]
+
+
+class Ready(unittest.TestCase):
+    def test_labelled_after_push(self):
+        assert not_ready(open_pr("vetted"), [labelled("2026-12-19T10:01:00Z")], RUNS, [], SHA, "main") is None
+
+    def test_skips(self):
+        t = [labelled("2026-12-19T10:01:00Z")]
+        assert not_ready(open_pr("vetted", base="claude/a"), t, RUNS, [], SHA, "main") == "base is claude/a, not main"
+        assert not_ready(open_pr("vetted", sha="new"), t, RUNS, [], SHA, "main") == "abc isn't the PR's head commit"
+        assert not_ready(open_pr(), t, RUNS, [], SHA, "main") == "not labelled vetted"
+        assert not_ready(open_pr("vetted"), [], RUNS, [], SHA, "main") == "labelled before abc was pushed"
+        assert not_ready(open_pr("vetted"), t, [], [], SHA, "main") == "labelled before abc was pushed"
+
+    def test_label_older_than_push(self):
+        t = [labelled("2026-12-19T09:00:00Z"), labelled("2026-12-19T09:30:00Z", "needs-judgement")]
+        assert not_ready(open_pr("vetted"), t, RUNS, [], SHA, "main") == "labelled before abc was pushed"
+
+    def test_force_push_back_to_an_old_commit(self):
+        t = [
+            labelled("2026-12-19T10:01:00Z"),
+            {"event": "head_ref_force_pushed", "commit_id": SHA, "created_at": "2026-12-19T11:00:00Z"},
+        ]
+        assert not_ready(open_pr("vetted"), t, RUNS, [], SHA, "main") == "labelled before abc was pushed"
+        t.append(labelled("2026-12-19T11:02:00Z"))
+        assert not_ready(open_pr("vetted"), t, RUNS, [], SHA, "main") is None
+
+    def test_already_approved_by_the_gate(self):
+        t = [labelled("2026-12-19T10:01:00Z")]
+        mine = {"state": "APPROVED", "commit_id": SHA, "body": GATE + " only new documents"}
+        older = {**mine, "commit_id": "old"}
+        assert not_ready(open_pr("vetted"), t, RUNS, [mine], SHA, "main") == "the gate already approved abc"
+        assert not_ready(open_pr("vetted"), t, RUNS, [older], SHA, "main") is None
 
 
 if __name__ == "__main__":

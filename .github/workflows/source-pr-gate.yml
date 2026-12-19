@@ -25,34 +25,40 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
         run: gh api --silent -X DELETE "repos/$GITHUB_REPOSITORY/issues/$PR/labels/vetted"
 
-  # Picks the PR whose check passed, if it's labelled vetted after its head commit was pushed. No environment here,
-  # so every PR's check doesn't create a deployment.
+  # Picks the PR whose check passed and asks tools/source_pr_gate.py --ready whether to go on: base is main, the
+  # commit is the head, `vetted` was added after it was pushed, and the gate hasn't approved it yet. No environment
+  # here, so every PR's check doesn't create a deployment.
   find:
     if: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository }}
     runs-on: ubuntu-latest
     permissions:
       actions: read
+      contents: read
       pull-requests: read
     outputs:
       pr: ${{ steps.find.outputs.pr }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
       - id: find
         env:
           GH_TOKEN: ${{ github.token }}
-          PR: ${{ github.event.workflow_run.pull_requests[0].number }}
           SHA: ${{ github.event.workflow_run.head_sha }}
+          MAIN: ${{ github.event.repository.default_branch }}
         run: |
-          if [ -z "$PR" ]; then echo "No PR for this run"; exit 0; fi
-          pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR")
-          if [ "$(jq -r .head.sha <<<"$pr")" != "$SHA" ]; then echo "Not the PR's head commit"; exit 0; fi
-          if ! jq -e '[.labels[].name] | index("vetted")' <<<"$pr" >/dev/null; then echo "Not labelled vetted"; exit 0; fi
-          # vetted must be newer than the push: unvet may not have run yet when a push's own check finishes
-          labelled=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR/timeline?per_page=100" \
-            --jq '.[] | select(.event == "labeled" and .label.name == "vetted") | .created_at' | sort | tail -1)
-          pushed=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$SHA&event=pull_request&per_page=100" \
-            --jq '[.workflow_runs[].created_at] | min')
-          if [[ ! "$labelled" > "$pushed" ]]; then echo "::notice::labelled before $SHA was pushed; vet it and label again"; exit 0; fi
-          echo "pr=$PR" >> "$GITHUB_OUTPUT"
+          set -o pipefail
+          PR=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/pulls" \
+            --jq "[.[] | select(.state == \"open\" and .head.sha == \"$SHA\" and .base.ref == \"$MAIN\")][0].number // empty")
+          if [ -z "$PR" ]; then echo "No open PR into $MAIN with head $SHA"; exit 0; fi
+          d=$RUNNER_TEMP
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" > "$d/pr.json"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR/timeline?per_page=100" --jq '.[]' | jq -s . > "$d/timeline.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$SHA&event=pull_request&per_page=100" --jq .workflow_runs > "$d/runs.json"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/reviews?per_page=100" --jq '.[]' | jq -s . > "$d/reviews.json"
+          ready=$(python3 tools/source_pr_gate.py --ready "$SHA" "$MAIN" "$d/pr.json" "$d/timeline.json" "$d/runs.json" "$d/reviews.json")
+          echo "PR #$PR: $ready"
+          if [ "$ready" = ready ]; then echo "pr=$PR" >> "$GITHUB_OUTPUT"; fi
 
   gate:
     needs: find
