@@ -592,6 +592,24 @@ def icon_names():
     return set(re.findall(r"^  ([a-z-]+):", open(ICONS, encoding="utf-8").read(), re.MULTILINE))
 
 
+def check_line_views(rel, v, errors):
+    """A line chart's optional second view behind a switch, on the same scale (adr/20261219-1346-line-chart-two-views.md).
+    Returns its series, which the caller checks like the first view's."""
+    alt = v.get("alt_view")
+    if not alt:
+        if v.get("view_label"):
+            errors.append(f"{rel}: a view_label needs an alt_view (it names the first of two views)")
+        return []
+    alt_series = alt.get("series") or []
+    if not 1 <= len(alt_series) <= 4:
+        errors.append(f"{rel}: a line chart has one to four series (more don't read at 360px)")
+    if not all(0 < len(str(t or "")) <= 24 for t in (v.get("view_label"), alt.get("label"))):
+        errors.append(f"{rel}: an alt_view needs a view_label and a label, each at most 24 characters")
+    if not all(s.get("column") or v.get("column") for s in alt_series):
+        errors.append(f"{rel}: a line visual needs a unit, an x_label, and a column (its own, or on each series)")
+    return alt_series
+
+
 def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
     """A visual holds no numbers of its own: bars point to rows, and every text in it is cited (.claude/rules/analysis.md, Key files)."""
     if not isinstance(v, dict) or v.get("id") != name:
@@ -808,22 +826,16 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
     elif v.get("kind") == "line":  # adr/20261205-1430-line-charts.md
         x, series = v.get("x") or [], v.get("series") or []
         cols = v.get("table_columns") or []  # values listed in the text version only, not drawn (#301)
-        alt = v.get("alt_view")  # a second view behind a switch, on the same scale (#288)
-        alt_series = (alt or {}).get("series") or []
         if (
             not v.get("unit")
             or not v.get("x_label")
-            or not all(s.get("column") or v.get("column") for s in series + alt_series + cols)
+            or not all(s.get("column") or v.get("column") for s in series + cols)
         ):
             errors.append(f"{rel}: a line visual needs a unit, an x_label, and a column (its own, or on each series)")
         if len(x) < 3 or len(set(x)) != len(x):
             errors.append(f"{rel}: a line visual needs at least 3 x labels, none repeated")
-        if not 1 <= len(series) <= 4 or (alt and not 1 <= len(alt_series) <= 4):
+        if not 1 <= len(series) <= 4:
             errors.append(f"{rel}: a line chart has one to four series (more don't read at 360px)")
-        if alt and not all(0 < len(str(t or "")) <= 24 for t in (v.get("view_label"), alt.get("label"))):
-            errors.append(f"{rel}: an alt_view needs a view_label and a label, each at most 24 characters")
-        if v.get("view_label") and not alt:
-            errors.append(f"{rel}: a view_label needs an alt_view (it names the first of two views)")
         if len(cols) > 4:
             errors.append(f"{rel}: a line chart has at most four table columns")
         if v.get("table_group") is not None and not cols:
@@ -831,7 +843,9 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
         if len(str(v.get("table_group") or "")) > 40:
             errors.append(f"{rel}: a table_group label is at most 40 characters")
         units = set()
-        for what, s in [("series", s) for s in series + alt_series] + [("table column", c) for c in cols]:
+        for what, s in [("series", s) for s in series + check_line_views(rel, v, errors)] + [
+            ("table column", c) for c in cols
+        ]:
             label, points = s.get("label") or "", s.get("points") or []
             if not label or len(label) > 24:
                 errors.append(
