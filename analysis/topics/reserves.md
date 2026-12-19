@@ -64,16 +64,21 @@ triggers page](reserves-trigger.md) covers the three tests and each forecast so 
 
 ### Positions on record
 
-Gov. Tina Kotek's 2027-29 recommended budget describes no draw on the fund's balance
-[SRC:gov/budget/2027-29_gb_revenue.pdf p.2], and in 2026 the two Ways and Means co-chairs saw no reason to tap the
-fund [NEWS:NEWS-20260510-wweek-1], while legislative leaders, as Kotek described them, dismissed using it and argued
-against one-time money for an ongoing budget hole [NEWS:NEWS-20261102-opb-1].
+Gov. Tina Kotek's 2027-29 recommended budget describes no draw on the fund's balance and counts its forecasted ending
+balance toward the state's reserves [SRC:gov/budget/2027-29_gb_revenue.pdf p.2] [SRC:gov/budget/2027-29_gb_revenue.pdf p.9].
+In November 2026 Kotek said tapping one-time reserves for Portland Public Schools' budget problems goes against
+enrollment-driven state investment [NEWS:NEWS-2026-katu-kotek-pps-1], and at a May 2026 forum the two Ways and Means
+co-chairs at the time saw no reason to tap the fund that year [NEWS:NEWS-20260510-wweek-1]. On the other side, a newly
+elected House member suggested in November 2026 drawing on the fund as a bridge while lawmakers work on a longer-term
+plan [NEWS:NEWS-20261112-katu-2].
 
 In November 2026, Rep. Ricki Ruiz, D-District 50 (Gresham) [SRC:legislature/members/ruiz.html], described an initial
 proposal for targeted, one-time Public Employees Retirement System (PERS) relief from the fund. The archive's only
 record of it is one social media post, which names no amount or bill
 [SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt]. PERS contributions are an ongoing cost, so the
-objection to one-time money for ongoing costs could also apply to Ruiz's proposal, though his post doesn't say what
+objection to one-time money for ongoing costs that a Ways and Means co-chair raised in May 2026
+[NEWS:NEWS-20260510-wweek-1], and that legislative leaders raised as Kotek described them in October 2026
+[NEWS:NEWS-20261102-opb-1], could also apply to Ruiz's proposal, though his post doesn't say what
 form the relief would take. What districts pay PERS in 2027-29, and why the rate rises for districts whose prepaid
 pension accounts run out, is on `topics/cost-drivers.md`.
 
@@ -248,6 +253,10 @@ million balance projected for the end of 2025-27 in the December 2026 forecast [
   [SRC:legislature/press/2026-11-18_house-republicans_revenue-forecast.pdf]
   [SRC:legislature/press/2026-11-18_senate-republicans_revenue-forecast.pdf]
   [SRC:legislature/press/2026-11_brock-smith_revenue-forecast.pdf].
+- "The Governor's Budget proposes a one-time transfer of $595.0 million from the Rainy Day Fund to make critical
+  investments for economic development priorities throughout the state." After deposits and that transfer, the Rainy
+  Day Fund is expected to end 2027-29 at $2,053.7 million, which with the forecasted Education Stability Fund ending
+  balance "equates to 8.4% of 2027-29 General Fund expenditures" [SRC:gov/budget/2027-29_gb_revenue.pdf p.2].
 
 ## Derived figures
 
