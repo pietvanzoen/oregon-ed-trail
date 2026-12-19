@@ -1,6 +1,6 @@
 # Social media posts are leads, cited only when nothing else records the claim
 
-Status: accepted (2026-12-19, PR #N)
+Status: accepted (2026-12-19, PR #561)
 
 ## Context
 The archive held one social media post, Rep. Ricki Ruiz's Nov. 19, 2026, Instagram caption, saved by hand. It
