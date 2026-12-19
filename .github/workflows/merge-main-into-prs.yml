@@ -1,0 +1,78 @@
+name: merge-main-into-prs
+
+# GitHub's merge button ignores `merge=union` (.gitattributes), so two PRs that each add a row to analysis/updates.csv
+# conflict there even though git would merge them. This merges main into every open PR that GitHub marks as
+# conflicting, with git, where merge=union applies, reruns the derive scripts, and pushes. A conflict git can't
+# resolve gets the `merge-conflict` label for a person or thread to fix.
+# Why: adr/20261219-1305-union-merge-for-append-only-files.md
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "41 * * * *"   # hourly: a PR that starts conflicting after a push to its own branch, or wasn't ready
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read    # list PRs and their mergeability
+  issues: write          # add, create and remove the merge-conflict label
+
+concurrency:
+  group: merge-main-into-prs
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      # The deploy key (adr/20261121-1525-fetch-bot-pushes-with-deploy-key.md) pushes the merge so each PR's checks
+      # rerun on it; a GITHUB_TOKEN push wouldn't trigger them.
+      - uses: actions/checkout@v4
+        with:
+          ssh-key: ${{ secrets.FETCH_DEPLOY_KEY }}
+          fetch-depth: 0
+          filter: blob:none  # sources/ holds large PDFs; the merge fetches the blobs it needs
+      - name: Merge main into conflicting PRs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          git config user.name "merge-main bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          note() { echo "$1"; echo "- $1" >> "$GITHUB_STEP_SUMMARY"; }
+          unlabel() { gh api -X DELETE "repos/$REPO/issues/$1/labels/merge-conflict" >/dev/null 2>&1 || true; }
+          # Same-repo PRs into main only: a fork's branch can't be pushed from here.
+          prs=$(gh api --paginate "repos/$REPO/pulls?state=open&base=main&per_page=100" \
+            --jq ".[] | select(.head.repo.full_name == \"$REPO\") | .number")
+          for n in $prs; do
+            # GitHub works out mergeability in the background after a push to main; null means not yet.
+            state="null"
+            for _ in 1 2 3 4 5 6; do
+              state=$(gh api "repos/$REPO/pulls/$n" --jq '"\(.mergeable) \(.head.ref)"') || state="null"
+              [ "${state%% *}" != null ] && break
+              sleep 10
+            done
+            mergeable=${state%% *} branch=${state#* }
+            if [ "$mergeable" = null ]; then note "#$n: mergeability not worked out yet; the next run retries"; continue; fi
+            if [ "$mergeable" != false ]; then echo "#$n: no conflict"; unlabel "$n"; continue; fi
+            git fetch -q origin "$branch" || { note "#$n: couldn't fetch $branch"; continue; }
+            git checkout -q -B pr FETCH_HEAD
+            if ! git merge -q --no-edit -m "Merge main into $branch (merge-main-into-prs)" origin/main; then
+              note "#$n ($branch): conflict git can't resolve in $(git diff --name-only --diff-filter=U | tr '\n' ' ')"
+              git merge --abort || git reset -q --hard
+              gh api "repos/$REPO/issues/$n/labels" -f 'labels[]=merge-conflict' >/dev/null || note "#$n: couldn't label"
+              continue
+            fi
+            # The merge can change what the derive scripts write; CI's derive-check fails if it isn't committed.
+            if make derive >/dev/null 2>&1; then
+              git add analysis/derived
+              git diff --cached --quiet || git commit -q -m "Rerun the derive scripts after merging main"
+            else
+              note "#$n ($branch): make derive failed after merging main; pushed the merge without it"
+              git checkout -q -- analysis/derived && git clean -qfd analysis/derived
+            fi
+            git push -q origin "HEAD:refs/heads/$branch" || { note "#$n: push to $branch failed"; continue; }
+            note "#$n ($branch): merged main"
+            unlabel "$n"
+          done
