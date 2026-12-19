@@ -1,6 +1,7 @@
 // pattern: functional core
 // The formula calculator's method page (/tools/formula-calculator/method/): its text, from the figures tools.js passes
 // in, as Markdown for Page.render. Tested in test/calculator-method.test.js. Why: adr/20261218-0650-calculator-column-descriptions-in-the-build.md
+import { END_MIN_DISTRICTS, SPREAD_MIN, STILL_BELOW } from "../../../assets/calculator-results.js";
 import { formatCents, LABELS, renderWeightEffectsTable } from "../../../assets/calculator-view.js";
 import { STACK } from "../../../assets/html.js";
 import { computeSum, LAW_CAP } from "../../../assets/ssf-formula.js";
@@ -263,7 +264,7 @@ ${renderWeightEffectsTable(f.effects, "method-effects")}`;
 }
 
 /**
- * "How districts are grouped": the share tables' quarters.
+ * "How districts are grouped": the share tables' quarters, and which groups the sentences above the chart name.
  * @param {{B: string}} f
  */
 export function renderGroupsMarkdown(f) {
@@ -271,5 +272,20 @@ export function renderGroupsMarkdown(f) {
 
 The calculator adds up each district's change by size and by locale type. It also adds it up by each district's share of students in poverty, English learners and special education.
 
-A district's share is its 2026-27 count of those students divided by its resident students (ADMr) ${f.B}. Poverty is the department's Census-based estimate of students counted in poverty. Special education is the IEP child count before the cap, or the department's count for a district with no child count. Districts are sorted by share, ties by district number, and cut into four quarters of about equal resident students. A district stays whole: it goes in the quarter that holds the middle of its students, counted from the lowest share up. The quarters hold different numbers of districts and only about a quarter of students each, so each table shows its quarter's share range and share of students. The shares don't change with the weights or the cap, so the quarters stay the same.`;
+A district's share is its 2026-27 count of those students divided by its resident students (ADMr) ${f.B}. Poverty is the department's Census-based estimate of students counted in poverty. Special education is the IEP child count before the cap, or the department's count for a district with no child count. Districts are sorted by share, ties by district number, and cut into four quarters of about equal resident students. A district stays whole: it goes in the quarter that holds the middle of its students, counted from the lowest share up. The quarters hold different numbers of districts and only about a quarter of students each, so each table shows its quarter's share range and share of students. The shares don't change with the weights or the cap, so the quarters stay the same.
+
+### What the sentences at the top of "Who gains and loses" name
+
+After you change a weight or the cap, up to three sentences name which kinds of district get more and which get less. They come from fixed templates filled with the tables' rows, so the same weights and cap always give the same text. Nothing in a sentence is missing from a table below it. The figures are each group's total change as a share of its formula funding, with counts of districts whose grant changes by $1 or more. The sentences show when any district changes by that much.
+
+Each kind of grouping is a candidate for a sentence: size and locale always, and a share grouping when its weight differs from current law's. Special education share is also a candidate when the cap differs. Foster care and neglected and delinquent, pregnant and parenting, and the small school corrections have no share table, so they never get a sentence of their own.
+
+- **Ends.** A grouping's ends are its groups with the highest and lowest percent. A group of fewer than ${END_MIN_DISTRICTS} districts is never an end.
+- **Qualifying.** A grouping qualifies when the two ends are at least ${SPREAD_MIN} percentage points apart and point opposite ways, or one end changes by less than ${STILL_BELOW}% of its funding.
+- **Ranking.** Qualifying groupings are ranked by the gap between their ends, ties in the order size, locale, poverty share, English learner share, special education share. The first is named, then the next one that isn't size when the first is locale, or locale when the first is size, since most of the smallest districts are rural. At most two are named.
+- **A group the total misleads about.** When most of an end's districts go the other way from its total, the sentence leads with that count: "seven of the 10 city districts get less, while the group gets 0.8% more funding in all".
+- **The 20,000-or-more group.** The three largest districts are too few to be an end, so when a size comparison is named and their percent lies outside its ends, a last sentence gives it.
+- **Nothing qualifies.** The sentence then says the largest percent change in any group in the tables, rounded up to one decimal.
+
+These values were checked against about 270 settings of the weights and cap, and kept.`;
 }

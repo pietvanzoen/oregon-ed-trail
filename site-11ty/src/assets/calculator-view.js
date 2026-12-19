@@ -498,3 +498,77 @@ export function renderWeightEffects(effects) {
 export function renderWeightEffectsTable(effects, id) {
   return `<section class="scroll" tabindex="0" aria-labelledby="${id}-cap"><table class="calc-groups"><caption id="${id}-cap" class="vh">Each weight raised by 0.1: weighted students added, money moved and share moved</caption><thead><tr><th scope="col">Weight raised by 0.1</th><th scope="col">Weighted students added</th><th scope="col">Money moved</th><th scope="col">Share moved</th><th scope="col">Get more</th><th scope="col">Get less</th></tr></thead><tbody id="${id}">${renderWeightEffects(effects)}</tbody></table></section>`;
 }
+
+// "Who gains and loses" sentences (#534): the picks from calculator-results.js's findComparisons() as fixed templates, no
+// model and nothing random. Counts in words from one to nine outside the parentheses, as STYLE.md has it.
+const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+function formatNumber(n) {
+  return NUMBER_WORDS[n] ?? String(n);
+}
+const LOCALE_PHRASES = { City: "city", Suburb: "suburban", Town: "town", Rural: "rural" };
+const SHARE_RANKS = {
+  "Lowest quarter": "lowest",
+  "Second quarter": "second-lowest",
+  "Third quarter": "second-highest",
+  "Highest quarter": "highest",
+};
+const SHARE_OF = {
+  poverty: "of students counted in poverty",
+  el: "of English learner students",
+  sped: "of special education students",
+};
+
+// a group's name as the sentence says it; later: the grouping's second end, which drops what the first already said
+function formatGroupName(key, g, later) {
+  if (key === "size") return `districts with ${g.name.replace(/^U/, "u")} resident students`;
+  if (key === "locale") return `${LOCALE_PHRASES[g.name]} districts`;
+  const share = Math.round(g.students * 100);
+  const quarter = share >= 24 && share <= 26 ? "" : ` (${share}% of students)`;
+  const rank = `with the ${SHARE_RANKS[g.name]} share`;
+  return `${later ? "" : "districts "}${rank}${later ? "" : ` ${SHARE_OF[key]}`}${quarter}`;
+}
+function formatMoves({ up, down, n }) {
+  if (up === n || down === n) return `all ${n} get ${up === n ? "more" : "less"}`;
+  // a zero count is left out, as the other count then says it all
+  return !up ? `${down} get less` : !down ? `${up} get more` : `${up} get more, ${down} less`;
+}
+
+// one end's clause: "[group] get 1.1% more funding in all (68 get more, 11 less)"
+function formatEnd(key, g, later, opens = false) {
+  const name = formatGroupName(key, g, later);
+  const counted = key === "size" || key === "locale" ? name : `the ${formatNumber(g.n)} ${name}`;
+  const pct = Math.abs(g.pct).toFixed(1);
+  if (g.mode === "still") return `${counted} change by less than 0.1%`;
+  if (g.mode === "against") {
+    // the end's total goes one way and most of its districts the other
+    const [count, own, group] = g.pct > 0 ? [g.down, "less", "more"] : [g.up, "more", "less"];
+    const tail = `while the group gets ${pct}% ${group} funding in all`;
+    // a figure doesn't open a sentence (AP), so the count moves behind "Of the"
+    if (opens) return `Of the ${formatNumber(g.n)} ${name}, ${formatNumber(count)} get ${own}, ${tail}`;
+    return `${formatNumber(count)} of the ${formatNumber(g.n)} ${name} get ${own}, ${tail}`;
+  }
+  return g.pct > 0
+    ? `${counted} get ${pct}% more funding in all (${formatMoves(g)})`
+    : `${counted} get ${pct}% less (${formatMoves(g)})`;
+}
+
+function formatContext(context) {
+  if (context.kind === "none")
+    return `No group in the tables below changes by more than ${Math.max(0.1, Math.ceil(context.max * 10 - 1e-9) / 10).toFixed(1)}% of its funding in all.`;
+  const g = context.end;
+  const who = `The ${formatNumber(g.n)} districts with 20,000 or more resident students`;
+  return g.mode === "still"
+    ? `${who} change by less than 0.1%.`
+    : `${who} get ${Math.abs(g.pct).toFixed(1)}% ${g.pct > 0 ? "more" : "less"} in all (${formatMoves(g)}).`;
+}
+
+// the paragraph: "" when no district moves
+export function formatComparisons({ moved, comparisons, context }) {
+  if (!moved) return "";
+  const sentences = comparisons.map(
+    (c, i) =>
+      `${i ? "" : "Compared with current law, "}${formatEnd(c.key, c.high, false, i > 0)}, and ${formatEnd(c.key, c.low, true)}.`,
+  );
+  const first = sentences.map((x, i) => (i ? x.charAt(0).toUpperCase() + x.slice(1) : x));
+  return [...first, ...(context ? [formatContext(context)] : [])].join(" ");
+}

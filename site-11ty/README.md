@@ -74,6 +74,8 @@ Where a key `k` must reach, in order:
 7. `src/assets/calculator-results.js`: `getWeightBounds` if the weight's range isn't 0 to 3 (a negative weight needs a
    negative lower bound); the page's boxes and `readWeights` take their range from it.
 
+The sentences at the top of "Who gains and loses" (`getComparisons()` in `calculator-results.js`, `formatComparisons()` in `calculator-view.js`) name groups by their `buildGroups()` rows, so a new grouping needs its rows in `getComparisons()`'s `groupings` and its name in `formatGroupName()`. A new weight with no grouping of its own gets no sentence. After changing the selection, the thresholds or the wording, run `node test/calc-compare-review.mjs` to rewrite `test/fixtures/calc-compare-review.txt`, read it, and commit it; `test/calculator-compare-sweep.test.js` fails while it is stale.
+
 The test can't check these: the method page's step text (`calculator-method.js`), the worked example's and students
 table's wording, the golden fixtures in `test/fixtures/golden/` (a frozen copy of the data; re-freeze it and its
 cases together), a changed-weight case for it in `formula-check.js`'s invariant checks, a row in `analysis/updates.csv` and an ADR if the change rests on a reading of the law. Why the

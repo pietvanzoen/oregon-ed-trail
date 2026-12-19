@@ -13,6 +13,7 @@ import {
   countStudents,
   findNearestDot,
   formatCapValue,
+  getComparisons,
   getLocaleName,
   getShareGroups,
   getSizeGroup,
@@ -28,6 +29,7 @@ import {
   buildWorkedExample,
   filterVisibleRows,
   formatCapNote,
+  formatComparisons,
   formatOpenAll,
   formatShare,
   formatSpokenSummary,
@@ -160,6 +162,9 @@ function update(shout = false) {
   $("calc-by-size").innerHTML = renderGroups(buildGroups(r.rows, bySize, SIZE_NAMES));
   $("calc-by-locale").innerHTML = renderGroups(buildGroups(r.rows, byLocale, LOCALE_NAMES));
   for (const k of SHARE_KEYS) $(`calc-by-${k}`).innerHTML = renderGroups(buildShareGroups(r.rows, shares[k]));
+  const compare = formatComparisons(getComparisons(r.rows, model.districts, weights, model.weights, cap));
+  $("calc-compare").textContent = compare;
+  $("calc-compare").hidden = !compare;
   const id = $("calc-ex").value;
   $("calc-ex-students").innerHTML = renderStudents(
     model.districts.find((d) => d.id === id),

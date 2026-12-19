@@ -127,7 +127,7 @@ const SIZES = [
   [20000, "5,000 to 19,999"],
   [Infinity, "20,000 or more"],
 ];
-export const SIZE_NAMES = SIZES.map(([, name]) => name);
+export const SIZE_NAMES = /** @type {string[]} */ (SIZES.map(([, name]) => name));
 // a NaN admr matches no size, so it throws
 export function getSizeGroup(admr) {
   return /** @type {[number, string]} */ (SIZES.find(([max]) => admr < max))[1];
@@ -359,4 +359,103 @@ export function buildShareGroups(rows, shares) {
       students: shares.quarters[i].students,
     };
   });
+}
+
+// "Who gains and loses" sentences (#534): which groupings the paragraph names. The starting thresholds are tuned against
+// the sweep in test/calculator-compare.test.js, and the method page states them.
+export const SPREAD_MIN = 0.2; // percentage points between a grouping's highest and lowest group
+export const END_MIN_DISTRICTS = 5; // a smaller group is never an end
+export const STILL_BELOW = 0.05; // a group whose percent is under this in size doesn't move
+const ORDER = ["size", "locale", ...SHARE_KEYS];
+
+// The groupings that can be named: size and locale always; a share grouping when its weight differs from current law's,
+// and special education's also when the cap does
+/** @param {Record<string, number>} weights @param {Record<string, number>} law @param {number} cap */
+export function getCandidates(weights, law, cap) {
+  const differs = (k) => Math.abs(weights[k] - law[k]) > 1e-9 || (k === "sped" && cap !== LAW_CAP);
+  return ["size", "locale", ...SHARE_KEYS.filter(differs)];
+}
+
+// an end's template: "still" doesn't move, "against" has most of its districts going against its total, else "normal"
+function getEndMode(g) {
+  if (Math.abs(g.pct) < STILL_BELOW) return "still";
+  return (g.total > 0 && g.down > g.up) || (g.total < 0 && g.up > g.down) ? "against" : "normal";
+}
+
+// a grouping's highest and lowest eligible groups and whether they are worth a sentence: a spread of SPREAD_MIN with the
+// ends pointing opposite ways, or one that doesn't move
+function findEnds(rows) {
+  const eligible = rows.filter((g) => g.n >= END_MIN_DISTRICTS);
+  if (eligible.length < 2) return undefined;
+  const high = eligible.reduce((a, b) => (b.pct > a.pct ? b : a));
+  const low = eligible.reduce((a, b) => (b.pct < a.pct ? b : a));
+  const spread = high.pct - low.pct;
+  const still = Math.abs(high.pct) < STILL_BELOW || Math.abs(low.pct) < STILL_BELOW;
+  const opposite = high.pct >= STILL_BELOW && low.pct <= -STILL_BELOW;
+  return spread >= SPREAD_MIN - 1e-9 && (opposite || still) ? { spread, high, low } : undefined;
+}
+
+// the sentence after the comparisons: the 20,000-or-more group when it lies outside a shown size comparison, or what the
+// tables hold when no grouping qualifies
+function findContext(groupings, comparisons) {
+  if (!comparisons.length) {
+    const all = groupings.flatMap((g) => g.rows.map((x) => Math.abs(x.pct)));
+    return { kind: "none", max: Math.max(0, ...all) };
+  }
+  const size = comparisons.find((c) => c.key === "size");
+  const large = groupings.find((g) => g.key === "size")?.rows.find((x) => x.name === SIZE_NAMES[SIZE_NAMES.length - 1]);
+  if (size && large && (large.pct > size.high.pct || large.pct < size.low.pct))
+    return { kind: "large", end: { ...large, mode: getEndMode(large) } };
+  return undefined;
+}
+
+// What the paragraph names. groupings: [{key, rows}] in the order size, locale, poverty, el, sped, each rows from
+// buildGroups() (a share grouping's from buildShareGroups()); candidates: getCandidates(). Returns up to two comparisons,
+// ranked by spread, then the context. moved: whether any district's change shows as $1 or more
+export function findComparisons(groupings, candidates) {
+  const ranked = groupings
+    .filter((g) => candidates.includes(g.key))
+    .flatMap((g) => {
+      const ends = findEnds(g.rows);
+      return ends ? [{ key: g.key, ...ends }] : [];
+    })
+    .sort((a, b) => b.spread - a.spread || ORDER.indexOf(a.key) - ORDER.indexOf(b.key));
+  // size and locale mostly name the same districts (94 of the 105 under 1,000 are rural), so a second one isn't both
+  const pair = new Set(["size", "locale"]);
+  const second = ranked.slice(1).find((c) => !(pair.has(ranked[0].key) && pair.has(c.key)));
+  const comparisons = [ranked[0], second]
+    .filter((c) => c !== undefined)
+    .map((c) => ({
+      key: c.key,
+      spread: c.spread,
+      high: { ...c.high, mode: getEndMode(c.high) },
+      low: { ...c.low, mode: getEndMode(c.low) },
+    }));
+  const moved = groupings.some((g) => g.rows.some((x) => x.up + x.down > 0));
+  return { moved, comparisons, context: findContext(groupings, comparisons) };
+}
+
+// findComparisons() on computeResults()'s rows and the districts they came from
+/** @param {Row[]} rows @param {District[]} districts @param {Record<string, number>} weights @param {Record<string, number>} law @param {number} cap */
+export function getComparisons(rows, districts, weights, law, cap) {
+  const groupings = [
+    {
+      key: "size",
+      rows: buildGroups(
+        rows,
+        districts.map((d) => getSizeGroup(d.admr.cur)),
+        SIZE_NAMES,
+      ),
+    },
+    {
+      key: "locale",
+      rows: buildGroups(
+        rows,
+        districts.map((d) => getLocaleName(d.locale)),
+        LOCALE_NAMES,
+      ),
+    },
+    ...SHARE_KEYS.map((key) => ({ key, rows: buildShareGroups(rows, getShareGroups(districts, key)) })),
+  ];
+  return findComparisons(groupings, getCandidates(weights, law, cap));
 }

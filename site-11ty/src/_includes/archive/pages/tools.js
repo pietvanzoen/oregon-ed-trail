@@ -191,7 +191,7 @@ function renderGroupDetails(p, B, districts, rows) {
   return (
     `<div id="calc-tables">` +
     p.render(
-      `Each district's change, added up by kind of district: by size, in resident students (ADMr) in 2026-27 ${B}, and by the locale type the National Center for Education Statistics gives each district [SRC:reference/nces/2024-25_edge-geocode-public-lea.zip]. The last three tables add it up by each district's share of students in poverty, English learners and special education (see the note under each table). Change, % of funding is the group's total change as a share of its formula funding, the state grant plus local revenue. Counts include changes that round to $1 or more.`,
+      `Each district's change, added up by kind of district: by size, in resident students (ADMr) in 2026-27 ${B}, and by the locale type the National Center for Education Statistics gives each district [SRC:reference/nces/2024-25_edge-geocode-public-lea.zip]. The last three tables add it up by each district's share of students in poverty, English learners and special education (see the note under each table). Change, % of funding is the group's total change as a share of its formula funding, the state grant plus local revenue.`,
       "tools/formula-calculator",
     ) +
     `<p hidden><button type="button" id="calc-open-all" class="btn btn-2" aria-controls="calc-tables">Open all tables</button></p>` +
@@ -284,6 +284,8 @@ Weights don't change the formula's total, ${formatUsd(model.pot)} (<a href="#the
       "tools/formula-calculator",
     )}</div>` +
     `<h2>Who gains and loses</h2>` +
+    // the sentences are plain text, not a live region: calc-say stays the one spoken summary
+    `<p id="calc-compare" hidden></p><p class="calc-hint">Counts include changes that round to $1 or more.</p>` +
     `<figure class="calc-fig"><figcaption><strong>Each district's change, as a share of its funding.</strong><span class="calc-hint">One dot per district with a grant, sized by resident students; dots stack where they would overlap. Funding is the state grant plus local revenue. Blue gets more and orange less: a district gets more when your weights raise its weighted student count faster than the state average. The table further down lists every district.</span></figcaption><div id="calc-scatter"></div></figure>` +
     renderGroupDetails(p, B, model.districts, base.rows) +
     `<h2>District by district</h2>` +

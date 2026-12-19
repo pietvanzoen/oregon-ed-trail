@@ -195,4 +195,9 @@ describe("renderGroupsMarkdown", () => {
     assert.match(text, /four quarters of about equal resident students/);
     assert.match(text, /ADMr\) \[B\]/);
   });
+  it("states the thresholds the sentences use", () => {
+    assert.match(text, /fewer than 5 districts is never an end/);
+    assert.match(text, /at least 0\.2 percentage points apart/);
+    assert.match(text, /less than 0\.05% of its funding/);
+  });
 });
