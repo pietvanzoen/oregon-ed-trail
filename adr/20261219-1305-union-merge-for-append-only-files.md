@@ -13,10 +13,12 @@ Threads resolve conflicts with a local `git fetch origin main && git merge origi
 ## Decision
 `.gitattributes` sets `merge=union` on `analysis/updates.csv`, `analysis/glossary.csv`, `sources/_queue.csv`,
 `sources/_manifest.jsonl` and `sources/_versions_log.csv`. Where both sides changed the same lines, git keeps both
-sides' lines (ours first) instead of stopping. The checks catch what that can get wrong: a row kept twice in
-`updates.csv` or `_versions_log.csv`, a manifest record kept twice or a path's manifest records out of fetch-time
-order (the last one is the current copy), and a glossary term on two rows (both sides edited it). Duplicate queue
-paths and URLs were already errors. `adr/README.md` drops its index table; `make adrs` lists the records.
+sides' lines (ours first) instead of stopping. The checks catch what that can get wrong. When both sides edit one
+row, union keeps both versions, which differ, so the checks compare a key an edit leaves alone: an update's date,
+PR, page and kind; a glossary term; a manifest record's path and fetch time; a versions-log row's prior copy. A
+path's manifest records must also stay in fetch-time order (the last one is the current copy). One cost: a PR can't
+add two What's new rows with the same date, page and kind. Duplicate queue paths and URLs were already errors.
+`adr/README.md` drops its index table; `make adrs` lists the records.
 
 Union merge only helps git run locally. Tested: `git merge` and `git rebase` both keep both lines once the branch has
 this `.gitattributes`; a branch cut before it still conflicts on the merge that brings it in (git reads the attribute

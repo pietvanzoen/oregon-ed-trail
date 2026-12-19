@@ -4,10 +4,11 @@
 analysis/**/*.csv text eol=lf
 sources/_*.csv text eol=lf
 
-# Files that branches add lines to, merged by keeping both sides' lines (merge=union) instead of stopping on a conflict.
-# Only a local `git merge` or `git rebase` uses it; GitHub's merge button, "Update branch" and its conflict check don't.
-# check_citations.py and check_sources.py catch what a union merge can get wrong: a row kept twice (both sides edited
-# it), a glossary term on two rows, or a path's manifest lines out of fetch order.
+# Files that branches add lines to, merged by keeping both sides' lines (merge=union) instead of stopping on a
+# conflict. Only a local `git merge` or `git rebase` uses it; GitHub's merge button, "Update branch" and its conflict
+# check don't. check_citations.py and check_sources.py catch what a union merge can get wrong: both versions of a row
+# both sides edited (same key twice: an update's date, PR, page and kind; a glossary term; a manifest path and fetch
+# time), or a path's manifest records out of fetch order.
 # Why: adr/20261219-1305-union-merge-for-append-only-files.md
 analysis/updates.csv merge=union
 analysis/glossary.csv merge=union

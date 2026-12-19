@@ -8,7 +8,8 @@ Errors:
     OLIS path without a session folder (e.g. legislature/olis/2025R1/...), or a news site URL (news is never
     archived: add a record to sources/news/index.jsonl instead)
   - archived file under sources/ with no line in sources/_manifest.jsonl
-  - a manifest line or sources/_versions_log.csv row kept twice, or a path's manifest lines out of fetch-time order
+  - two manifest records for one path and fetch time, two sources/_versions_log.csv rows for one prior copy, or a
+    path's manifest records out of fetch-time order
     (the last line per path is the current copy). These files merge with merge=union (.gitattributes), which keeps
     both sides' lines in whatever order they meet, so these checks catch what a union merge can get wrong
 Warnings:
@@ -17,7 +18,6 @@ Warnings:
 """
 
 import csv
-import json
 import os
 import re
 import sys
@@ -76,24 +76,25 @@ def ext(s):
 
 def check_union_merged(errors):
     """The files .gitattributes merges with merge=union: no line twice; each path's manifest lines in fetch order."""
-    seen, last = set(), {}
+    seen, last = {}, {}
     for n, rec in enumerate(read_jsonl(MANIFEST), 1):
-        key, where = json.dumps(rec, sort_keys=True), f"sources/_manifest.jsonl record {n}"
-        if key in seen:
-            errors.append(f"{where}: same record as an earlier line")
-        seen.add(key)
         path, at = rec.get("path"), rec.get("fetched_at") or ""
+        where = f"sources/_manifest.jsonl record {n}"
+        if (path, at) in seen:  # a union merge keeps both sides' versions of a record both edited
+            errors.append(f"{where}: {path} fetched at {at} is also record {seen[path, at]}; keep one")
+        seen.setdefault((path, at), n)
         if at < last.get(path, ""):
-            errors.append(f"{where}: {path} fetched before its line above; keep each path's lines in fetch order")
+            errors.append(f"{where}: {path} fetched before its record above; keep each path's records in fetch order")
         last[path] = max(at, last.get(path, ""))
     log = os.path.join(SOURCES, "_versions_log.csv")
     if os.path.exists(log):
         with open(log, newline="", encoding="utf-8") as f:
             rows = {}
-            for n, row in enumerate(csv.reader(f), 1):
-                if tuple(row) in rows:
-                    errors.append(f"sources/_versions_log.csv:{n}: same row as line {rows[tuple(row)]}")
-                rows.setdefault(tuple(row), n)
+            for n, row in enumerate(csv.DictReader(f), 2):
+                key = (row.get("path"), row.get("prior_copy"))
+                if key in rows:
+                    errors.append(f"sources/_versions_log.csv:{n}: {key[1]} is also logged on line {rows[key]}")
+                rows.setdefault(key, n)
 
 
 def main():

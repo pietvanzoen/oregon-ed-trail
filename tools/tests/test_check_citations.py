@@ -22,11 +22,12 @@ class CheckCitations(ArchiveTest):
         self.write("analysis/a.md", "Good [SRC:gov/test_page.html]\n")
         self.write(
             "analysis/updates.csv",
-            "date,text,page,pr,kind\n2026-11-21,Ok,a.md,5,site\nNov 21,,nope.md,x,news\n2026-11-21,Ok,a.md,5,site\n",
+            "date,text,page,pr,kind\n2026-11-21,Ok,a.md,5,site\nNov 21,,nope.md,x,news\n2026-11-21,Ok edited,a.md,5,site\n2026-11-21,Ok,a.md,5,research\nbad,row,a.md,5,site,extra\n",
         )
         r = self.run_tool("check_citations.py")
-        assert "updates.csv:4: same row as line 2" in r.stdout, r.stdout
-        assert r.returncode == 1 and r.stdout.count("ERROR") == 6 and "no 'source'" not in r.stdout, r.stdout
+        assert "updates.csv:4: same date, pr, page and kind as line 2" in r.stdout, r.stdout
+        assert "updates.csv:6: more fields" in r.stdout and "Traceback" not in r.stderr, r.stdout + r.stderr
+        assert r.returncode == 1 and r.stdout.count("ERROR") == 8 and "no 'source'" not in r.stdout, r.stdout
         self.write("analysis/updates.csv", "date,text,page,pr,kind\n2026-11-21,Ok,a.md,5,research\n")
         git = ["git", "-C", self.root, "-c", "user.email=t@t", "-c", "user.name=t"]
         subprocess.run(git + ["init", "-q", "-b", "main"], check=True)

@@ -538,10 +538,12 @@ def check_updates(rel, errors):
         return
     seen = {}
     for n, r in enumerate(rows, 2):
-        row = tuple(r.values())  # a union merge (.gitattributes) can keep a row twice
-        if row in seen:
-            errors.append(f"{rel}:{n}: same row as line {seen[row]}")
-        seen.setdefault(row, n)
+        if None in r:
+            errors.append(f"{rel}:{n}: more fields than columns; quote a text with a comma in it")
+        key = tuple(r.get(c) for c in ("date", "pr", "page", "kind"))  # what an edit to a row's text leaves alone
+        if key in seen:  # a union merge (.gitattributes) keeps both sides' versions of a row both edited
+            errors.append(f"{rel}:{n}: same date, pr, page and kind as line {seen[key]}; keep one row")
+        seen.setdefault(key, n)
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["date"]):
             errors.append(f"{rel}:{n}: date must be YYYY-MM-DD")
         if not r["text"].strip():
