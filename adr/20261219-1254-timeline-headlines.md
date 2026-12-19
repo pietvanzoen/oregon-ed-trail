@@ -1,6 +1,6 @@
 # A long timeline row marks its headline in bold; the home page card shows the headline or three lines
 
-Status: accepted (2026-12-19, PR #TBD)
+Status: accepted (2026-12-19, PR #538)
 
 ## Context
 The home page's Coming up card printed the whole next timeline row. The Dec. 18, 2026, committee assignments row
