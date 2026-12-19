@@ -52,7 +52,7 @@ overview page's section (or its text before the first ### subheading) past 600 w
 
     python3 tools/check_citations.py --pr 64 --base origin/main  # also: a PR that changes reader-facing files
                                                                 # must add an updates.csv row with its number
-                                                                # and keep every citation on some topic page
+    python3 tools/check_citations.py --kept --base origin/main  # fail a citation that leaves every topic page
 """
 
 import argparse
@@ -65,6 +65,7 @@ import re
 import subprocess
 import sys
 from decimal import ROUND_HALF_UP, Decimal
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import (
@@ -157,24 +158,25 @@ def words(text):
 
 def analysis_lengths(lines):
     """Words per part of ## Analysis, in order: the text before the first ### subheading, then each subsection;
-    and the words under ## What the sources say."""
-    parts, sec, src = [["", ""]], None, ""
-    for _, line in lines:
+    the words under ## What the sources say; and the "(below)" pointers in ## Analysis, as (line number, text)."""
+    parts, sec, src, pointers = [["", ""]], None, "", []
+    for n, line in lines:
         if line.startswith("## "):
             sec = line[3:].strip()
         elif sec == SECTIONS[0] and line.startswith("### "):
             parts.append([line[4:].strip(), ""])
         elif sec == SECTIONS[0]:
             parts[-1][1] += line + "\n"
+            pointers += [(n, m.group()) for m in POINTER.finditer(line)]
         elif sec == SECTIONS[1]:
             src += line + "\n"
-    return [(head, words(text)) for head, text in parts], words(src)
+    return [(head, words(text)) for head, text in parts], words(src), pointers
 
 
 def check_length(rel, lines, part_page, warnings):
     """STYLE.md "Length": an overview section past SECTION_WORDS is a part page; a page past PAGE_WORDS is trimmed.
-    Warnings until the trims land (adr/20261219-1600-topic-page-length.md)."""
-    parts, _ = analysis_lengths(lines)
+    Warnings until the trims land (adr/20261219-1527-topic-page-length.md)."""
+    parts, _, pointers = analysis_lengths(lines)
     total = sum(n for _, n in parts)
     for head, n in parts:
         if n > SECTION_WORDS and not part_page:
@@ -185,11 +187,8 @@ def check_length(rel, lines, part_page, warnings):
     if total > PAGE_WORDS:
         how = "trim it" if part_page else "trim it, or move a section to a part page"
         warnings.append(f'{rel}: Our analysis has {total:,} words, past {PAGE_WORDS:,}; {how} (STYLE.md, "Length")')
-    sec = None
-    for n, line in lines:
-        sec = line[3:].strip() if line.startswith("## ") else sec
-        for m in POINTER.finditer(line) if sec == SECTIONS[0] else ():
-            warnings.append(f"{rel}:{n}: {m.group()} pointer in Our analysis; name the fact or cite it inline")
+    for n, text in pointers:
+        warnings.append(f"{rel}:{n}: {text} pointer in Our analysis; name the fact or cite it inline")
 
 
 def rounds_to(value, shown):
@@ -204,6 +203,7 @@ def main():
     ap.add_argument("--pending", action="store_true")
     ap.add_argument("--pr", type=int, help="pull request number: require an updates.csv row for it")
     ap.add_argument("--base", default="origin/main", help="branch the PR merges into, for --pr")
+    ap.add_argument("--kept", action="store_true", help="fail a citation that leaves every topic page since --base")
     ap.add_argument("--lengths", action="store_true", help='list each topic page\'s words (STYLE.md, "Length")')
     a = ap.parse_args()
     errors, warnings = [], []
@@ -407,6 +407,7 @@ def main():
                 errors.append(f"analysis/glossary.csv:{n}: topic {t} isn't a topic (analysis/topics/{t}.md)")
     if a.pr:
         check_pr_update(a.pr, a.base, errors, warnings, guide_steps)
+    if a.kept:
         check_pr_citations(a.base, errors)
 
     for w in sorted(set(warnings)):
@@ -638,31 +639,34 @@ def topic_tags(texts):
 
 def check_pr_citations(base, errors):
     """A trim deletes or moves text, and a moved fact keeps its citation: so a citation on some topic page before the
-    PR is on some topic page after it (adr/20261219-1600-topic-page-length.md)."""
-    git = ["git", "-C", ROOT]
-    fork = subprocess.run(git + ["merge-base", base, "HEAD"], capture_output=True, text=True, check=False)
-    if fork.returncode:
-        errors.append(f"--pr: git merge-base {base} HEAD failed: {fork.stderr.strip()}")
-        return
-    fork = fork.stdout.strip()
-    names = subprocess.run(
-        git + ["ls-tree", "--name-only", fork, "analysis/topics/"], capture_output=True, text=True, check=True
-    ).stdout.split()
-    before = topic_tags(
-        subprocess.run(git + ["show", f"{fork}:{n}"], capture_output=True, text=True, check=True).stdout
-        for n in names
-        if n.endswith(".md")
+    PR is on some topic page after it (adr/20261219-1527-topic-page-length.md)."""
+
+    def git(*args):
+        out = subprocess.run(["git", "-C", ROOT, *args], capture_output=True, text=True, check=False)
+        if out.returncode:
+            errors.append(f"--kept: git {args[0]} failed: {out.stderr.strip()}")
+        return out.stdout
+
+    fork = git("merge-base", base, "HEAD").strip()
+    names = (
+        [n for n in git("ls-tree", "--name-only", fork, "analysis/topics/").split() if n.endswith(".md")]
+        if fork
+        else []
     )
-    now = topic_tags(open(f, encoding="utf-8").read() for f in glob.glob(os.path.join(ANALYSIS, "topics", "*.md")))
+    before = topic_tags([git("show", *(f"{fork}:{n}" for n in names))] if names else [])
+    now = topic_tags(Path(f).read_text(encoding="utf-8") for f in glob.glob(os.path.join(ANALYSIS, "topics", "*.md")))
     for tag in sorted(before - now):
-        errors.append(f"--pr: this PR drops {tag} from every topic page; a trim moves a cited fact with its tag")
+        errors.append(
+            f"--kept: this PR drops {tag} from every topic page; a trim moves a cited fact with its tag "
+            "(label the PR drops-citation if the citation was wrong)"
+        )
 
 
 def print_lengths():
     """page, words in Our analysis, its longest part, words under What the sources say."""
     print("page analysis longest sources")
     for f in sorted(glob.glob(os.path.join(ANALYSIS, "topics", "*.md"))):
-        parts, src = analysis_lengths(list(enumerate(open(f, encoding="utf-8").read().split("\n"), 1)))
+        parts, src, _ = analysis_lengths(enumerate(Path(f).read_text(encoding="utf-8").split("\n"), 1))
         print(os.path.basename(f), sum(n for _, n in parts), max(n for _, n in parts), src)
 
 

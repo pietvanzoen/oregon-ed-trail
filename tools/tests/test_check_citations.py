@@ -710,8 +710,7 @@ class CheckCitations(ArchiveTest):
         assert "over.md 760 610 " in out and "part.md 1350 700 " in out, out
 
     def test_pr_keeps_citations(self):
-        # --pr: a citation that leaves every topic page fails; moving it to another page passes
-        self.write("analysis/updates.csv", "date,text,page,pr,kind\n2026-11-21,Ok,topics/a.md,7,research\n")
+        # --kept: a citation that leaves every topic page fails; moving it to another page passes
         self.topic_page("a", "Text [NEWS:NEWS-1].", sources="- A fact [NEWS:NEWS-1].\n")
         git = ["git", "-C", self.root, "-c", "user.email=t@t", "-c", "user.name=t"]
         subprocess.run(git + ["init", "-q", "-b", "main"], check=True)
@@ -722,11 +721,11 @@ class CheckCitations(ArchiveTest):
         self.topic_page("b", "Text [NEWS:NEWS-1].", sources="- A fact [NEWS:NEWS-1].\n")
         subprocess.run(git + ["add", "-A"], check=True)
         subprocess.run(git + ["commit", "-qm", "move"], check=True)
-        r = self.run_tool("check_citations.py", "--pr", "7", "--base", "main")
+        r = self.run_tool("check_citations.py", "--kept", "--base", "main")
         assert "drops" not in r.stdout, r.stdout
         os.remove(os.path.join(self.root, "analysis/topics/b.md"))
         subprocess.run(git + ["commit", "-qam", "cut"], check=True)
-        r = self.run_tool("check_citations.py", "--pr", "7", "--base", "main")
+        r = self.run_tool("check_citations.py", "--kept", "--base", "main")
         assert r.returncode == 1 and "[NEWS:NEWS-1]" in r.stdout and "drops" in r.stdout, r.stdout
 
     def test_summary_length_errors(self):

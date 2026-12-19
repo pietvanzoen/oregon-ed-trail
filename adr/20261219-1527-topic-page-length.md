@@ -18,8 +18,8 @@ test on a hold-out of two sections not shown before.
 becomes a part page; a sentence stays only if removing it would change its section's answer, with an always-keep
 list, a history rule and a table of where other text goes. A trim deletes or moves text word for word.
 `check_citations.py` counts prose words and warns (it doesn't fail yet) on a long page, a long overview section and a
-"(below)" pointer; `--lengths` lists every page; `--pr` fails when a citation leaves every topic page, so a trim
-can't lose a source. A new page editor reviewer, on Fable where the session can choose, reads each changed page
+"(below)" pointer; `--lengths` lists every page; `--kept`, its own CI step, fails when a citation leaves every topic
+page, so a trim can't lose a source (a PR that removes a wrong citation on purpose is labelled `drops-citation`). A new page editor reviewer, on Fable where the session can choose, reads each changed page
 whole, once, before the three reviewers, and reports cuts as should-findings; the clarity reviewer keeps wording only.
 
 ## Options weighed
@@ -31,7 +31,7 @@ whole, once, before the three reviewers, and reports cuts as should-findings; th
   whole page can't be judged that way. Not chosen.
 - **A page editor reviewer plus the checker (chosen)**: the checker counts, the editor judges what earns its place.
   Costs one more agent on each PR that changes a topic's analysis.
-- **Have the fact-checker confirm that moved facts kept their citation**: replaced by the `--pr` citation check,
+- **Have the fact-checker confirm that moved facts kept their citation**: replaced by the `--kept` citation check,
   which needs no model.
 - **Collapse "What the sources say" on the site**: not now; its length is only reported (`--lengths`).
 

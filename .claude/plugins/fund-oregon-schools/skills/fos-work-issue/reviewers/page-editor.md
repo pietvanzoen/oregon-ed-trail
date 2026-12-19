@@ -17,8 +17,8 @@ Setup:
 d=$(mktemp -d) && git clone -q https://github.com/pietvanzoen/oregon-ed-trail "$d" && cd "$d"
 git fetch -q origin {{BRANCH}} && git checkout -q FETCH_HEAD   # run every later command in "$d"
 git diff --stat {{BASE}} -- analysis/topics/                     # the pages to review
-python3 tools/check_citations.py --lengths > /tmp/after.txt
-git checkout -q {{BASE}} && python3 tools/check_citations.py --lengths > /tmp/before.txt && git checkout -q FETCH_HEAD
+after=$(python3 tools/check_citations.py --lengths)
+git checkout -q {{BASE}}; before=$(python3 tools/check_citations.py --lengths 2>&1); git checkout -q FETCH_HEAD
 ```
 
 If the clone or fetch fails with HTTP 429 (too many concurrent transfers), wait 5 seconds and retry once.
@@ -31,9 +31,9 @@ text would land.
 
 ## Checks, in order
 
-1. **Totals.** From `/tmp/before.txt` and `/tmp/after.txt`, give each page's words before and after, and its longest
+1. **Totals.** From `$before` and `$after`, give each page's words before and after, and its longest
    part. An overview section past 600 words is a part page to split out (name the section and the part page's
-   title). A page past 1,300 words needs a trim; say how many words to cut. A page under the limit can still have
+   title). If `$before` is an error (a base older than `--lengths`), give the before totals as "not counted". A page past 1,300 words needs a trim; say how many words to cut. A page under the limit can still have
    sentences that fail check 2.
 2. **The test.** For each `###` section, take the answer its heading states. A sentence stays only if removing it
    would change that answer for the reader. Keep everything on the "Always keep" list in `STYLE.md`, "Length", and

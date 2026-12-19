@@ -101,7 +101,7 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
 
   - **A trim** deletes or moves text word for word, adding at most a joining word. It keeps exact figures (rounding
     is for new text) and every citation: a fact moved to "What the sources say" takes its tag along
-    (`check_citations.py --pr` fails a citation that leaves every topic page). After a cut, check for a reference
+    (CI runs `check_citations.py --kept`, which fails a citation that leaves every topic page). After a cut, check for a reference
     left stranded: a pointer word, a figure used again later, a `[DER:…]` tag whose only sentence went.
 - **In short.** Each topic file has a `summary` in its front matter, shown as "In short" at the top of the page and
   on the topic's card wherever the topic is linked. Write it for a parent with no budget background: two or three
