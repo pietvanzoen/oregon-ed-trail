@@ -39,7 +39,8 @@ Archived files are cited as `[SRC:<path under sources/> p.<page>]` (`.claude/rul
 
 ## News records
 6. News is copyrighted: store metadata, a summary in your own words, and at most short quotes (< 25 words each)
-   with attribution. Never full article text. (States Newsroom / Oregon Capital Chronicle allows republishing,
+   with attribution. Never full article text. A recording from a news outlet's channel keeps only its transcript and
+   a manifest line naming the `channel`, not the audio (`adr/20261219-2238-news-recordings-transcript-only.md`). (States Newsroom / Oregon Capital Chronicle allows republishing,
    but follow the same rule anyway for consistency.) A news record is our own summary, so it may be corrected:
    recheck it against the article (never from memory or another outlet), fix the summary or key facts, add a dated
    `note` saying what changed, and say so in the PR. Why: `adr/20261123-0249-correcting-news-records.md`.
