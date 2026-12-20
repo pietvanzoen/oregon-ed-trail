@@ -38,12 +38,12 @@ one action and a one-line reason:
   research PR (`fos-lead` "Never": no analysis here).
 - **Press release off topic** (a keyword matched but it isn't about K-12 funding, the budget or results: a tribute,
   a campus policy, a federal health bill). → **Drop**.
-- **Newsletter** (from "New newsletters"; a legislator's email newsletter whose text matched a keyword): judge it
-  like a press release. This sandbox usually can't open the newsletter hosts (GovDelivery, Mailchimp, Constant
-  Contact), so queue the ones whose title or matched keywords point at the budget, the forecast, reserves, school
-  funding or results, path `legislature/newsletters/<member>_<YYYY-MM-DD>_<slug>.html`, and let the vetting agent read
-  the fetched copy; drop the rest ("newsletter off topic", e.g. matched only "school" on a holiday note). A line
-  that says "Text not read" → queue it if its title is on topic, otherwise drop it.
+- **Newsletter** (from "New newsletters"; every new newsletter of the watched legislators, unfiltered): judge it
+  like a press release, by its text where you can open it. This sandbox usually can't reach the newsletter hosts
+  (GovDelivery, Mailchimp, Constant Contact): then queue the ones whose title points at the budget, the forecast,
+  reserves, school funding or results, or that come from an education or budget chair during the session, path
+  `legislature/newsletters/<member>_<YYYY-MM-DD>_<slug>.html`, and let the vetting agent read the fetched copy and
+  drop what's off topic. A holiday note or an event invitation → **Drop** ("newsletter off topic").
 - **Changed archived document**: compare the texts (`diff <dir>/_prior/<file>.txt <dir>/<file>.txt`, prior copy named
   in `sources/_versions_log.csv`). Navigation, dates on the page, vote tallies or a rename that changes no figure or
   statement → **Drop** ("page chrome"). A changed figure, date, rule or statement → check what cites it

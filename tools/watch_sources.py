@@ -7,8 +7,8 @@ Feeds are listed in watch/feeds.csv (kind `rss`; `links`: every <a> whose href c
 Legislature's OData CommitteeMeetings query, one item per held meeting; `measures`: its OData Measures query, one
 item per filed bill; or `newsletters`: a legislator's "Newsletters" list feed, one item per newsletter). A feed item is
 new if its URL isn't in watch/seen.txt or already queued; a press release goes in the digest only if its title or
-description matches a keyword (a bill: its catch line or relating-to clause; a newsletter: its own text, which is
-downloaded), a hearing always does (the feed's query picks the committees).
+description matches a keyword (a bill: its catch line or relating-to clause); a hearing or a newsletter always does
+(the feed's query picks the committees; the feeds.csv rows pick the members).
 Changed documents come from sources/_versions_log.csv (the fetch-sources weekly refresh); a change whose extracted
 text is identical (markup only) is skipped. Every item looked at is added to watch/seen.txt. No file is written when
 nothing is new. Runs in the watch-sources GitHub Action; triage of the digest is a separate step (RUNBOOK).
@@ -18,7 +18,6 @@ import argparse
 import csv
 import datetime
 import difflib
-import html
 import html.parser
 import json
 import os
@@ -30,7 +29,7 @@ import zoneinfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import ROOT, manifest_by_path, read_queue, text_path
-from fetch_sources import VERSIONS_LOG, _describe, download, html_to_text
+from fetch_sources import VERSIONS_LOG, _describe, download
 
 FEEDS = os.path.join(ROOT, "watch", "feeds.csv")
 SEEN = os.path.join(ROOT, "watch", "seen.txt")
@@ -118,7 +117,7 @@ def hearing_items(data, today):
         name = (m.get("Committee") or {}).get("CommitteeName") or code
         slug = when.replace("T", "-").replace(":", "-")
         url = f"https://olis.oregonlegislature.gov/liz/{m['SessionKey']}/Committees/{code}/{slug}/MeetingMaterials"
-        out.append((f"{chamber} {name} ({code}) hearing, {when.replace('T', ' ')}", url, ""))
+        out.append((f"{chamber} {name} ({code}) hearing, {when.replace('T', ' ')}".lstrip(), url, ""))
     return out
 
 
@@ -133,28 +132,10 @@ def measure_items(data):
     return out
 
 
-NEWSLETTER_LINK_RE = re.compile(r'<a href="([^"]+)"[^>]*>(.*?)</a>', re.DOTALL)
-
-
-def newsletter_items(data):
+def newsletter_items(data, base):
     """(title, newsletter URL, '') per item of a member's "Newsletters" list feed (SharePoint listfeed.aspx), whose items
     have no title of their own: the link to the newsletter is in the description. An item with no link is skipped."""
-    out = []
-    for _, _, desc in rss_items(data):
-        if m := NEWSLETTER_LINK_RE.search(desc):
-            out.append((html.unescape(re.sub(r"<[^>]+>", "", m[2])).strip(), html.unescape(m[1]), ""))
-    return out
-
-
-def newsletter_line(title, url, who):
-    """Digest line for a newsletter whose text matches a keyword, or that couldn't be read; None otherwise. Titles
-    are generic ("Happy Holidays!"), so the newsletter itself is read."""
-    link = urllib.parse.quote(url, safe=":/?&=%#,;+@!$'()*~")
-    try:
-        hits = keywords(html_to_text(download(url)[0]))
-    except Exception as e:  # noqa: BLE001
-        return f"- [{title}]({link}): {who}. Text not read ({_describe(e)})"
-    return f"- [{title}]({link}): {who}. Matched: {', '.join(hits)}" if hits else None
+    return [link for _, _, desc in rss_items(data) for link in link_items(desc.encode(), base, "")[:1]]
 
 
 def text_change(old, new):
@@ -214,7 +195,9 @@ def main():
             elif feed["kind"] == "measures":
                 items = measure_items(data)
             elif feed["kind"] == "newsletters":
-                items = newsletter_items(data)
+                items = newsletter_items(data, final_url)
+                if rss_items(data) and not items:
+                    raise ValueError("items with no newsletter link (has the list's layout changed?)")
             else:
                 items = link_items(data, final_url, feed["match"])
         except Exception as e:  # noqa: BLE001
@@ -231,9 +214,8 @@ def main():
             if urllib.parse.unquote(url) in have:
                 continue
             link = urllib.parse.quote(url, safe=":/?&=%#,;+@!$'()*~")
-            if feed["kind"] == "newsletters":
-                if line := newsletter_line(title, url, feed["name"]):
-                    newsletters.append(line)
+            if feed["kind"] == "newsletters":  # titles are generic ("Happy Holidays!"), so every one is listed
+                newsletters.append(f"- [{title or url}]({link}): {feed['name']}")
             elif feed["kind"] == "hearings":
                 hearings.append(f"- [{title}]({link}): recording, agenda and Recording Log")
             elif hits := keywords(f"{title} {desc}"):

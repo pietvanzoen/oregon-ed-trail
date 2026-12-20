@@ -19,6 +19,14 @@ Amended 2026-12-09: feeds can also be the Legislature's OData queries, for educa
 newly filed bills (`measures`, one session per row). A session's first bills run lists a few hundred, so the
 Action splits a digest across comments under GitHub's size limit.
 
+Amended 2026-12-20: the hearings query also covers the full Ways and Means committee, the interim Emergency Board
+and the Joint Committee on Public Education Appropriation. A `newsletters` kind reads a legislator's "Newsletters"
+list on their member site through SharePoint's list feed, for 12 members picked by their 2027 roles (education,
+budget and revenue chairs, presiding officers). Every new newsletter is listed, unfiltered: titles are generic and
+the maintainer chose to see the content before adding a keyword filter. Members' own press release feeds were not
+added, because the Legislature's press release feed already carries every member's and caucus's releases. Social
+accounts stay out (`adr/20261219-2305-social-posts-are-leads.md`).
+
 ## Options weighed
 - **Daily Action, digest issue, seen-list in the repo** (chosen): no model, stdlib only, reaches the sites, and the
   issue is a queue a person or a scheduled session can work through. Costs a small commit on main when something new
@@ -33,4 +41,5 @@ Action splits a digest across comments under GitHub's size limit.
 
 ## Revisit when
 The digest is mostly noise after a month of triage (narrow the keywords, or drop pages that change every week), a
-feed's layout changes, or newsletters or Google Alerts get added (#76).
+feed's layout changes, Google Alerts get added (#76), the newsletters section is mostly noise (add the keyword
+filter, matched on the newsletter's own text), or the committee chairs change (update the newsletter rows).

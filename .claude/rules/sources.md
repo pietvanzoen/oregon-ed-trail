@@ -13,7 +13,8 @@ Archived files are cited as `[SRC:<path under sources/> p.<page>]` (`.claude/rul
        `tools/olis_calendar.py`)
      - `legislature/bills/` measure text and staff measure summaries
      - `legislature/press/` caucus and committee press releases; `legislature/newsletters/` a legislator's email
-       newsletter, as `<member>_<YYYY-MM-DD>_<slug>.html` (`<member>` as in `analysis/people/people.csv`);
+       newsletter, as `<member>_<YYYY-MM-DD>_<slug>.html` (`<member>`: the member site's path, as in
+       `oregonlegislature.gov/<member>`, which is also the id in `analysis/people/people.csv`);
        `legislature/appointments/` committee assignment memos;
        `legislature/social/` an official's own social media post, caption text saved by hand, only as a last resort
        (see "Social media posts" below);

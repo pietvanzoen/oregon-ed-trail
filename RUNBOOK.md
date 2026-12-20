@@ -70,8 +70,9 @@ open). Items it has looked at are listed in `watch/seen.txt`, so each one appear
 - **Newsletters:** a `newsletters` row is a legislator's "Newsletters" list on their member site, read through
   SharePoint's list feed: `https://www.oregonlegislature.gov/<member>/_layouts/15/listfeed.aspx?List=%7B<list id>%7D`.
   The list id is the `ctx.listName` next to `ctx.ListTitle = "Newsletters"` (or "Offsite Newsletters") in the source
-  of the member's `Pages/news.aspx`. The feed shows only recently changed items, so an empty feed is normal. The
-  Action downloads each new newsletter and lists it if its text matches a keyword, or if it couldn't be read. Members'
+  of the member's `Pages/news.aspx`. The feed shows only recently changed items, so an empty feed is normal. Every
+  new newsletter is listed, with no keyword filter (titles like "Happy Holidays!" say nothing; a filter can come once
+  the content is known). Members'
   press releases need no row of their own: the Legislature's press release feed carries every member's and caucus's.
   Rows follow the 2027 chairs of the education, budget and revenue committees and the presiding officers; change them
   when the chairs change.
