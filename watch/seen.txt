@@ -310,6 +310,8 @@ changed:reference/oregon-encyclopedia_measure-5.html@2026-12-08T03:39:16+00:00
 changed:reference/oregon-encyclopedia_measure-5.html@2026-12-15T11:33:28+00:00
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-announces-10-million-in-infrastructure-funding-for-small-communities
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-announces-14-8-million-to-expand-oregons-industrial-site-readiness
+item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-announces-resignation-of-oregon-department-of-education-director
+item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-appoints-jefferson-county-district-attorney
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-appoints-rob-frank-as-harney-county-judge
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-convenes-2026-tribal-state-government-to-government-summit
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-orders-flags-lowered-in-honor-of-fire-chief-george-martin
@@ -321,6 +323,7 @@ item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-so
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-takes-action-to-protect-student-mental-health-and-increase-student-outcomes
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-unveils-2027–2029-recommended-budget
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/student-feedback-shows-promise-for-governor-koteks-cell-phone-free-school-policy
+item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/workgroup-delivers-recommendations-to-guide-transportation-solutions
 item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/HED/2025-10-01-08-30/MeetingMaterials
 item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/HED/2025-11-17-08-30/MeetingMaterials
 item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/HED/2026-01-13-08-30/MeetingMaterials
@@ -436,6 +439,7 @@ item:https://www.oregonlegislature.gov/houserepublicans/Documents/2026-11-18--re
 item:https://www.oregonlegislature.gov/linthicumd/PressReleases/2026-12-1 Senate Republicans Elect Leadership Team Ahead of 2027 Legislative Session.pdf
 item:https://www.oregonlegislature.gov/senatedemocrats/Documents/Central Oregon Senators Mourn Tragedy at Local Elementary School.pdf
 item:https://www.oregonlegislature.gov/senatedemocrats/Documents/Legislative Committees This Week Explore Ways to Make Life Better for All Oregonians.pdf
+item:https://www.oregonlegislature.gov/senatedemocrats/Documents/On Jan. 1, Oregon Has New Tools for Affordability, Children’s Futures, and Corporate Accountability.pdf
 item:https://www.oregonlegislature.gov/senatedemocrats/Documents/Oregon Democrats Envision a Better Future for Healthcare Access.pdf
 item:https://www.oregonlegislature.gov/senatedemocrats/Documents/Oregon Senate Democrats Get Set for More Progress on Job Growth, Affordable Housing, and Disability Justice.pdf
 item:https://www.oregonlegislature.gov/senatedemocrats/Documents/Oregon Senate Democrats Unite Around Leadership Team for 2027 Legislative Session.pdf

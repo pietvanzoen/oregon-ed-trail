@@ -51,8 +51,9 @@ the added or changed sentences in those files, in our own words: skip quotes, ci
 5. **Answer first.** The first sentence of each new or changed section says where things stand.
    A topic file's `## Analysis` comes first on the page, so it reads on its own: it cites source facts inline with chips (never "above", never "(see … below)"; flag a
    source chip on our own inference), and doesn't lean on a
-   figure or term that only the sections under it introduce. Flag side details that belong in "What the sources
-   say", text that repeats a chart on the page, and an absence noted where none would be expected (`STYLE.md`).
+   figure or term that only the sections under it introduce. Flag text that repeats a chart on the page, and an
+   absence noted where none would be expected (`STYLE.md`). What stays in the analysis and what moves (side details,
+   length) is the page editor's call, not yours.
 6. **References and terms.** Every "it", "this", "they" and "the fund" has one clear referent. Abbreviations and
    terms of art are spelled out or described as `STYLE.md` says, and defined in a few words on first use on the
    page. A term with an `analysis/glossary.csv` row is written as the row's term or full name, so the site links it;
@@ -61,7 +62,9 @@ the added or changed sentences in those files, in our own words: skip quotes, ci
    For a legislator's party, district and the district's area, look them up in `analysis/people/people.csv`
    (`party`, `district`, `area`). Each page should say where a legislator's district is at least once, and the
    area in the text should match `area` (the official label from the member page; compass abbreviations like N/NE
-   are fine, and "&" may be "and"). Don't flag a short label as understating the district: it's the official one. If the
+   are fine, and "&" may be "and"; `make check` fails a full "D-District 14 (area)" label that matches no row's
+   party, district and area, but not one that matches the wrong person or chamber, so check the person). Don't flag
+   a short label as understating the district: it's the official one. If the
    person's columns are empty or the person isn't in the file, note it as `style` with "needs: party, district and
    area in people.csv", never `must` or `should`.
 

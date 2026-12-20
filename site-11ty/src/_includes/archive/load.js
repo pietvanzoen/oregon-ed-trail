@@ -1,3 +1,4 @@
+// pattern: imperative shell
 // The build's shell: the only module that reads files, runs git or reads the clock
 // (adr/20261212-2130-site-build-functional-core.md). Everything else works on what load() returns.
 import { execFileSync } from "node:child_process";
@@ -5,70 +6,69 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "@11ty/gray-matter";
 import { parse } from "csv-parse/sync";
+import { findNewestDate, parseGitLog } from "./data.js";
+import { toLocalDate } from "./format.js";
 
 const ROOT = path.resolve(import.meta.dirname, "../../../..");
 
-const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
-const csv = (p) => parse(read(p), { columns: true, skip_empty_lines: true, relax_column_count: true });
-const jsonl = (p) =>
-  read(p)
+function read(p) {
+  return fs.readFileSync(path.join(ROOT, p), "utf8");
+}
+function readCsv(p) {
+  return parse(read(p), { columns: true, skip_empty_lines: true, relax_column_count: true });
+}
+function readJsonl(p) {
+  return read(p)
     .split("\n")
-    .filter((l) => l.trim())
-    .map((l) => JSON.parse(l));
-const list = (dir, ext) =>
-  fs
+    .filter((line) => line.trim())
+    .map((line) => JSON.parse(line));
+}
+function readFileNames(dir, ext) {
+  return fs
     .readdirSync(path.join(ROOT, dir))
     .filter((f) => f.endsWith(ext))
     .sort();
+}
 // file name -> parsed file, for every file in a folder
-const each = (dir, ext, parse) => Object.fromEntries(list(dir, ext).map((f) => [f, parse(`${dir}/${f}`)]));
+function readEach(dir, ext, parse) {
+  return Object.fromEntries(readFileNames(dir, ext).map((f) => [f, parse(`${dir}/${f}`)]));
+}
 
-// Every path git log names, with the position of the newest commit that touches it and that commit's date, from one
-// git call (CI checks out full history). --no-renames lists both sides of a move, as a path-limited git log matches.
+// One git call for every file's date (CI checks out full history). --no-renames lists both sides of a move, as a
+// path-limited git log matches.
 // shortcut: merge commits list no files, so on a branch with merges (a PR's merge ref) a date can differ from
 // `git log -1 -- <file>`; main's history is linear, so the deployed site matches. Revisit if main gets merge commits.
-function gitLog() {
-  const seen = new Map();
-  let out = "";
+function readGitLog() {
   try {
-    out = execFileSync(
+    return execFileSync(
       "git",
       ["-c", "core.quotePath=false", "log", "--no-renames", "--name-only", "--format=%x01%cs"],
-      {
-        cwd: ROOT,
-        encoding: "utf8",
-        maxBuffer: 1 << 30,
-      },
+      { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 30 },
     );
   } catch {
-    return seen;
+    return ""; // shortcut: no git (a source tarball) means no "Last updated" dates; fail here if dates become required
   }
-  out.split("\x01").forEach((commit, i) => {
-    const [date, ...files] = commit.split("\n");
-    for (const f of files) if (f && !seen.has(f)) seen.set(f, [i, date]);
-  });
-  return seen;
 }
 
 export function load() {
-  const people = csv("analysis/people/people.csv");
-  const log = gitLog();
+  const people = readCsv("analysis/people/people.csv");
+  const log = parseGitLog(readGitLog());
   return {
-    queue: csv("sources/_queue.csv"),
-    manifest: jsonl("sources/_manifest.jsonl"),
-    news: jsonl("sources/news/index.jsonl"),
-    derived: each("analysis/derived", ".csv", csv), // "<file>.csv" -> rows
-    data: each("analysis/data", ".csv", csv),
-    visuals: Object.values(each("analysis/visuals", ".json", (p) => JSON.parse(read(p)))),
+    queue: readCsv("sources/_queue.csv"),
+    manifest: readJsonl("sources/_manifest.jsonl"),
+    news: readJsonl("sources/news/index.jsonl"),
+    derived: readEach("analysis/derived", ".csv", readCsv), // "<file>.csv" -> rows
+    data: readEach("analysis/data", ".csv", readCsv),
+    visuals: Object.values(readEach("analysis/visuals", ".json", (p) => JSON.parse(read(p)))),
     people,
-    positions: csv("analysis/positions.csv"),
-    proposals: csv("analysis/proposals.csv"),
-    mechanisms: csv("analysis/mechanisms.csv"),
-    glossary: csv("analysis/glossary.csv"),
-    updates: csv("analysis/updates.csv"),
-    quotes: jsonl("analysis/people/quotes_all.jsonl"),
-    topics: each("analysis/topics", ".md", (p) => matter(read(p))), // "<file>.md" -> { data, content }
-    guides: each("analysis/guides", ".md", (p) => matter(read(p))),
+    positions: readCsv("analysis/positions.csv"),
+    proposals: readCsv("analysis/proposals.csv"),
+    mechanisms: readCsv("analysis/mechanisms.csv"),
+    glossary: readCsv("analysis/glossary.csv"),
+    updates: readCsv("analysis/updates.csv"),
+    quotes: readJsonl("analysis/people/quotes_all.jsonl"),
+    topics: readEach("analysis/topics", ".md", (p) => matter(read(p))), // "<file>.md" -> { data, content }
+    guides: readEach("analysis/guides", ".md", (p) => matter(read(p))),
     // A person's profile, for those who have one
     profiles: Object.fromEntries(
       people
@@ -79,12 +79,7 @@ export function load() {
     start: read("analysis/START.md"),
     timeline: read("analysis/timeline.md"),
     // Date of the last commit touching any of these files or folders, for "Last updated"
-    gitDate: (files) => {
-      let best = null;
-      for (const f of files)
-        for (const [p, hit] of log) if ((p === f || p.startsWith(`${f}/`)) && (!best || hit[0] < best[0])) best = hit;
-      return best ? best[1] : "";
-    },
-    today: new Date().toISOString().slice(0, 10),
+    gitDate: (files) => findNewestDate(log, files),
+    today: toLocalDate(new Date()),
   };
 }

@@ -1,6 +1,6 @@
 ---
 name: fos-work-issue
-description: Work a research issue in the oregon-ed-trail repo end to end — find and queue the documents, get them fetched on the issue branch, write the cited analysis, run the three independent reviewers, and open a PR for the maintainer to merge. Use when asked to "work on issue #N", "tackle the next issue", or by the scheduled run that picks up issues labelled `auto`.
+description: Work a research issue in the oregon-ed-trail repo end to end — find and queue the documents, get them fetched on the issue branch, write the cited analysis, run the page editor and the three independent reviewers, and open a PR for the maintainer to merge. Use when asked to "work on issue #N", "tackle the next issue", or by the scheduled run that picks up issues labelled `auto`.
 ---
 
 # Work a research issue

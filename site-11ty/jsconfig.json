@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": true,
+    "noImplicitAny": false
+  },
+  "files": [
+    "src/assets/ssf-formula.js",
+    "src/assets/calculator-results.js",
+    "src/assets/calculator-view.js",
+    "src/assets/calculator-csv.js",
+    "src/_includes/formula-check.js"
+  ]
+}

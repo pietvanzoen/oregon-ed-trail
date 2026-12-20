@@ -178,7 +178,7 @@ revenue bills that touch a listed mechanism. A bill's mechanisms are optional.
 
 One row per stance. A new stance gets a new row, even from someone already on record. A wrong row is corrected in
 place: the PR says what changed and why, and What's new gets a `correction` row; git keeps the history
-(`adr/20261201-0646-positions-corrected-in-place.md`). `mechanisms` is one or more mechanism ids, separated by `;` (the PPS PERS buy-down touches the Education Stability Fund and PERS rates); `about` is optional, a proposal or bill id, and stays empty for a stance on a choice with no bill or proposal yet, such as a reserve draw.
+(`adr/20261201-0646-positions-corrected-in-place.md`). `mechanisms` is one or more mechanism ids, separated by `;` (the PPS PERS buy-down touches the Education Stability Fund and PERS rates); `about` is optional, a proposal or bill id, and stays empty for a stance on a choice with no bill or proposal yet, such as a reserve draw. A sole proposer's stance on their own proposal, dated the same day, shows on topic pages as that proposal's row, in the stance's words (`adr/20261220-1241-topic-positions-from-the-csvs.md`).
 `actor` is a `people.csv` id or an organization's name. `date` is when the stance was stated or reported. `stance`
 can be `none stated` when someone was asked and declined. Only stances on the record.
 
@@ -186,7 +186,8 @@ can be `none stated` when someone was asked and declined. Only stances on the re
   including letters filed as testimony in OLIS), `letter` (a formal letter to deciders not filed as testimony),
   `official document` (something an office publishes: FAQ, executive order, budget, report), `press release`,
   `remarks` (spoken: press conference, interview, forum, hearing remarks; usually known through a news record),
-  `commentary` (op-ed, column, newsletter) or `post` (social media). Every row has one.
+  `commentary` (op-ed, column, newsletter) or `post` (social media, only as a last resort: a post is a lead,
+  `.claude/rules/sources.md`, "Social media posts"). Every row has one.
 - **Which stances count.** Record a stance only if all three hold:
   - (a) it's on the record: in a primary document in the archive, or in a news record that quotes the actor or
     reports what they said, attributed to them (venue `remarks`, or whatever the record shows). A reporter's
@@ -281,7 +282,7 @@ issues to it in the order they should run, and agents take the first free one.
 |---|---|---|
 | Start here (the home page) | `analysis/START.md` | A landing page with no figures: the guides first, then the main topics and what's new |
 | Guides (`/guides/`) | `analysis/guides/*.md`, placing each linked topic's `summary` | Walk a new reader through how the parts fit, step by step, each step linked to the topic with its evidence |
-| Topics | `analysis/topics/*.md` | The evidence on one subject |
+| Topics | `analysis/topics/*.md`, plus the `positions.csv` and `proposals.csv` rows on each page's `mechanisms` | The evidence on one subject, and the dated stances and proposals on it |
 | Who decides, and each person's page | `people.csv`, `positions.csv`, `proposals.csv`, `analysis/people/*.md` | Roles, plus each person's dated stances and the proposals they made |
 | What they've said, The numbers, Timeline, Glossary, Sources | as named | Reference |
 | Charts and diagrams (`/visuals/`), each with its own page | `analysis/visuals/*.json` | Show a comparison or a flow at a glance, embedded in any page; each visual's page gives its text version, notes and sources |

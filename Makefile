@@ -2,7 +2,7 @@
 # locally means the check job will too. Why a Makefile: adr/20261126-2010-makefile-for-common-commands.md.
 PYTHON ?= python3
 .DEFAULT_GOAL := help
-.PHONY: help check citations sources test derive derive-check eval-search lint site serve
+.PHONY: help check citations sources test derive derive-check eval-search lint site serve adrs
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-13s %s\n", $$1, $$2}'
@@ -34,8 +34,11 @@ lint: ## Ruff on tools/ (CI pins its version in lint.yml; needs ruff installed)
 	ruff check
 	ruff format --check
 
-site: ## Build the site into site-11ty/_site
-	cd site-11ty && npm ci && npx eleventy
+site: ## Build the site into site-11ty/_site and check it for unused CSS
+	cd site-11ty && npm ci && npx eleventy && node unused-css.js
 
 serve: ## Build and serve the site at http://localhost:8080
 	cd site-11ty && npm ci && npx eleventy --serve
+
+adrs: ## List the decision records: file, decision (its heading) and whether it's superseded
+	@awk 'FNR == 1 { t = substr($$0, 3) } /^Status:/ { s = /^Status: superseded|Superseded by/ ? "  (superseded)" : ""; print FILENAME "  " t s; nextfile }' adr/2*.md

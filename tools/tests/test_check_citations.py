@@ -1,4 +1,6 @@
 import json
+import os
+import re
 import subprocess
 import unittest
 
@@ -21,10 +23,13 @@ class CheckCitations(ArchiveTest):
         # What's new: updates.csv has its own columns (no source); --pr wants a row for a PR touching analysis/
         self.write("analysis/a.md", "Good [SRC:gov/test_page.html]\n")
         self.write(
-            "analysis/updates.csv", "date,text,page,pr,kind\n2026-11-21,Ok,a.md,5,site\nNov 21,,nope.md,x,news\n"
+            "analysis/updates.csv",
+            "date,text,page,pr,kind\n2026-11-21,Ok,a.md,5,site\nNov 21,,nope.md,x,news\n2026-11-21,Ok edited,a.md,5,site\n2026-11-21,Ok,a.md,5,research\nbad,row,a.md,5,site,extra\n",
         )
         r = self.run_tool("check_citations.py")
-        assert r.returncode == 1 and r.stdout.count("ERROR") == 5 and "no 'source'" not in r.stdout, r.stdout
+        assert "updates.csv:4: same date, pr, page and kind as line 2" in r.stdout, r.stdout
+        assert "updates.csv:6: more fields" in r.stdout and "Traceback" not in r.stderr, r.stdout + r.stderr
+        assert r.returncode == 1 and r.stdout.count("ERROR") == 8 and "no 'source'" not in r.stdout, r.stdout
         self.write("analysis/updates.csv", "date,text,page,pr,kind\n2026-11-21,Ok,a.md,5,research\n")
         git = ["git", "-C", self.root, "-c", "user.email=t@t", "-c", "user.name=t"]
         subprocess.run(git + ["init", "-q", "-b", "main"], check=True)
@@ -46,15 +51,40 @@ class CheckCitations(ArchiveTest):
     def test_people_and_positions(self):
         # people.csv area must be on the member page it cites (zero-width spaces ignored; no page, no check);
         # a position's actor is a people.csv id or an organization's name, with a known venue and a date
-        for m in ("doe", "roe"):
+        # any cited member page may hold the area (election results live there too); district labels in text
+        # ("D-District 22 (N/NE Portland)") must match a people.csv row or a member page cited on the line
+        pages = {
+            "doe": "Democrat - District 22 - N/NE\u200b Portland\n",
+            "roe": "Democrat - District 22 - N/NE\u200b Portland\n",
+            "results": "State Representative, District 27: results\n",
+            "lc": "Republican - District 5 - Lincoln City\n",
+        }
+        for m, txt in pages.items():
             self.write(f"sources/legislature/members/{m}.html", "x")
-            self.write(f"sources/legislature/members/{m}.html.txt", "Democrat - District 22 - N/NE\u200b Portland\n")
+            self.write(f"sources/legislature/members/{m}.html.txt", txt)
+        res, doe = "[SRC:legislature/members/results.html]", "[SRC:legislature/members/doe.html]"
         self.write(
             "analysis/people/people.csv",
-            "id,name,area,source\nkotek,Tina Kotek,Statewide,[NEWS:NEWS-1]\n"
-            "doe,Jane Doe,N/NE Portland,[SRC:legislature/members/doe.html]\n"
-            "roe,Ray Roe,North and Northeast Portland,[SRC:legislature/members/roe.html]\n",
+            "id,name,party,district,area,source\nkotek,Tina Kotek,,,Statewide,[NEWS:NEWS-1]\n"
+            f"doe,Jane Doe,D,22,N/NE Portland,{doe}\n"
+            "roe,Ray Roe,D,22,North and Northeast Portland,[SRC:legislature/members/roe.html]\n"
+            f"poe,Pat Poe,D,27,N/NE Portland,{res} {doe}\n"
+            f"zoe,Zed Zoe,D,27,Nowhere,{res} {doe}\n"
+            "moe,Mo Moe,R,9,Hood & Sandy,[NEWS:NEWS-1]\n",
         )
+        paras = [
+            "Sen. Jane Doe, D-District 22 (N/NE Portland), spoke.",  # 1
+            "Sen. Al Low, R-District 5 (Lincoln City), sponsored it [SRC:legislature/members/lc.html].",  # 3
+            "Rep. Mo Moe, R-District 9 (Hood and Sandy), voted.",  # 5
+            "Sen. Jane Doe, D-District 22 (Southeast Portland), spoke.",  # 7
+            "Rep. Ed Eby, R-District 9 (Lincoln City), voted.",  # 9
+            "Sen. Jane Doe, D-District 22 (North and Northeast Portland), spoke.",  # 11
+            "Sen. Al Low, R-District 99 (Lincoln City), sponsored it [SRC:legislature/members/lc.html].",  # 13
+            "Sen. Al Low, R-District 5 (Lincoln), sponsored it [SRC:legislature/members/lc.html].",  # 15
+            "Sen. Al Low, D-District 5 (Lincoln City), sponsored it [SRC:legislature/members/lc.html].",  # 17
+            "Sen. Jane Doe, D-District 22\n(SE Portland), spoke.",  # 19: wrapped
+        ]
+        self.write("analysis/notes.md", "\n\n".join(paras))
         self.write(
             "analysis/positions.csv",
             "actor,date,stance,source,venue\nkotek,2026-11,s,[NEWS:NEWS-1],remarks\n"
@@ -69,8 +99,17 @@ class CheckCitations(ArchiveTest):
             "positions.csv:4: venue must be one of",
             "positions.csv:5: venue must be one of",
             "people.csv:4: area 'North and Northeast Portland' isn't on legislature/members/roe.html",
+            "people.csv:6: area 'Nowhere' isn't on legislature/members/results.html or legislature/members/doe.html",
+            "analysis/notes.md:7: district label 'D-District 22 (Southeast Portland)'",
+            "analysis/notes.md:9: district label 'R-District 9 (Lincoln City)'",
+            "analysis/notes.md:13: district label 'R-District 99 (Lincoln City)'",  # the page is District 5's
+            "analysis/notes.md:15: district label 'R-District 5 (Lincoln)'",  # part of the page's label
+            "analysis/notes.md:17: district label 'D-District 5 (Lincoln City)'",  # the page's member is a Republican
+            "analysis/notes.md:19: district label 'D-District 22 (SE Portland)'",
         ):
             assert msg in out, (msg, out)
+        assert "people.csv:5" not in out and "notes.md:1:" not in out and "notes.md:3:" not in out, out
+        assert "notes.md:5:" not in out and "notes.md:11:" not in out, out  # "&" and compass words (STYLE.md, Names)
         assert "Portland Public Schools" not in out, out  # an organization's name is a valid actor
         assert "positions.csv:2: venue" not in out and "positions.csv:3: venue" not in out, out
         assert "people.csv:2" not in out and "people.csv:3" not in out, out
@@ -169,11 +208,36 @@ class CheckCitations(ArchiveTest):
             "analysis/glossary.csv",
             "term,full_name,kind,tooltip,definition,source,topics\n"
             "SSF,State School Fund,acronym,t,d,[NEWS:NEWS-1],t1\nCSL,current service level,acronym,t,d,[NEWS:NEWS-1],t1; nope\n"
-            "ESF,Education Stability Fund,acronym,t,d,[NEWS:NEWS-1],\n",
+            "ESF,Education Stability Fund,acronym,t,d,[NEWS:NEWS-1],\n"
+            "SSF,State School Fund,acronym,t2,d,[NEWS:NEWS-1],t1\n",
         )
         out = self.run_tool("check_citations.py").stdout
+        assert "glossary.csv:5: term SSF is also on line 2" in out, out
         assert "glossary.csv:3: topic nope isn't a topic (analysis/topics/nope.md)" in out, out
         assert "glossary.csv:2:" not in out and "glossary.csv:4:" not in out, out
+
+    def test_glossary_tooltips(self):
+        # rule 11: every row has a tooltip, and it doesn't open with the term or full name its title already shows
+        self.write(
+            "analysis/glossary.csv",
+            "term,full_name,kind,tooltip,definition,source\n"
+            "SSF,State School Fund,acronym,The main source of state money for schools,d,[NEWS:NEWS-1]\n"
+            "ADM,average daily membership,acronym,ADM: the student count,d,[NEWS:NEWS-1]\n"
+            'QEM,Quality Education Model,acronym,"quality education model, the estimate",d,[NEWS:NEWS-1]\n'
+            "biennium,,term,,d,[NEWS:NEWS-1]\n"
+            "kicker,,term,Kicker: a refund,d,[NEWS:NEWS-1]\n"
+            "baseline,,label,On this site the point of comparison,d,[NEWS:NEWS-1]\n"
+            "Measure 5,Ballot Measure 5 (1990),term,Ballot Measure 5 (1990) cut taxes,d,[NEWS:NEWS-1]\n"
+            f"ESF,Education Stability Fund,acronym,{'x' * 128},d,[NEWS:NEWS-1]\n"
+            f"OEA,Office of Economic Analysis,acronym,{'x' * 124},d,[NEWS:NEWS-1]\n",
+        )
+        out = self.run_tool("check_citations.py").stdout
+        for n in (3, 4, 6, 8):
+            assert f"glossary.csv:{n}: tooltip repeats" in out, out
+        assert "glossary.csv:5: no tooltip" in out, out
+        # the search snippet is "Education Stability Fund (ESF): " (32) + tooltip + "." in 160: 128 x's is one too many
+        assert "glossary.csv:9: tooltip too long" in out and "glossary.csv:10:" not in out, out
+        assert "glossary.csv:2:" not in out and "glossary.csv:7:" not in out, out
 
     def test_glossary(self):
         # rule 11: unknown abbreviations warn; glossary terms, "(XYZ)" and tags don't
@@ -284,6 +348,30 @@ class CheckCitations(ArchiveTest):
         r = self.run_tool("check_citations.py")
         assert r.stdout.count("ERROR") == 1 and "unknown video x/nope" in r.stdout, r.stdout
 
+    def test_timeline_rows(self):
+        # rows in date order, each with a type from the list; a minor row ends its event with "(minor: <reason>)"
+        # (adr/20261218-1246-olis-calendar-action.md, adr/20261219-0110-timeline-event-types.md)
+        ok = "| Date | Type | Event | Source |\n|---|---|---|---|\n| 2027-01-19 | Key dates | A [SRC:gov/test_page.html] | x |\n"
+        self.write(
+            "analysis/timeline.md",
+            ok
+            + "| 2027-02-01 | Public meeting | B (minor: no K-12 funding item) | [SRC:gov/test_page.html] |\n"
+            + "| 2027-03 | Money | Month-only row | [SRC:gov/test_page.html] |\n"
+            + "| 2027-03-02 | Statements | C | [SRC:gov/test_page.html] |\n",
+        )
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 0, r.stdout
+        self.write(
+            "analysis/timeline.md",
+            ok + "| 2027-01-02 | Districts | Early (minor: no item) | [SRC:gov/test_page.html] |\n"
+            "| 2027-02-01 | Money | B (minor) | [SRC:gov/test_page.html] |\n"
+            "| 2027-02-02 | Rules for schools | (minor: first) C | [SRC:gov/test_page.html] |\n"
+            "| 2027-02-03 | Hearing | D | [SRC:gov/test_page.html] |\n",
+        )
+        r = self.run_tool("check_citations.py")
+        assert r.stdout.count("ERROR") == 4 and "before the row above" in r.stdout, r.stdout
+        assert "type Hearing isn't one of" in r.stdout, r.stdout
+
     def test_visuals(self):
         # bars point to data rows by id or to derived rows; every note, box and arrow is cited or open
         self.write(
@@ -367,6 +455,68 @@ class CheckCitations(ArchiveTest):
         assert "bar 'derived/z/q'" in out, out
         assert "bad-flow.json: arrow a -> nope: no box nope" in out and "unknown NEWS id NEWS-9" in out, out
         assert "bad-flow.json: arrow 'y' has no citation" in out and "renamed.json: id must be 'renamed'" in out, out
+
+    def test_visual_sankey(self):
+        # a sankey: nodes in columns, links from a column to a later one, each a row; a middle node's ins match its outs
+        self.write(
+            "analysis/data/h.csv",
+            "id,amount_million,source\na,10.0,[SRC:gov/test_page.html]\nb,5.0,[SRC:gov/test_page.html]\n"
+            "c,15.1,[SRC:gov/test_page.html]\nd,20.0,[SRC:gov/test_page.html]\n",
+        )
+        ok = {
+            "id": "ok-sankey",
+            "kind": "sankey",
+            "title": "T",
+            "description": "D",
+            "column": "amount_million",
+            "unit": "$M",
+            "nodes": [
+                {"id": "a", "label": "A", "col": 0},
+                {"id": "b", "label": "B", "col": 0},
+                {"id": "m", "label": "M", "col": 1},
+                {"id": "z", "label": "Z", "col": 2},
+            ],
+            "links": [
+                {"from": "a", "to": "m", "ref": "data/h/a"},
+                {"from": "b", "to": "m", "ref": "data/h/b"},
+                {"from": "m", "to": "z", "ref": "data/h/c"},
+            ],
+            "notes": ["N [SRC:gov/test_page.html]."],
+        }
+        visual = lambda v: self.write(f"analysis/visuals/{v['id']}.json", json.dumps(v))
+        visual(ok)
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 0 and "0 errors" in r.stdout, r.stdout
+        bad = dict(
+            ok,
+            id="bad-sankey",
+            nodes=ok["nodes"] + [{"id": "y", "label": "Y 2", "col": 2, "stream": "nope"}],
+            streams=[{"id": "s", "label": "S"}, {"id": "t"}],
+            links=[
+                {"from": "a", "to": "m", "ref": "data/h/a"},
+                {"from": "b", "to": "m", "ref": "data/h/b"},
+                {"from": "m", "to": "z", "ref": "data/h/d"},
+                {"from": "z", "to": "a", "ref": "data/h/a"},
+                {"from": "m", "to": "q", "ref": "data/h/zz"},
+            ],
+        )
+        visual(bad)
+        visual({k: x for k, x in dict(ok, id="no-unit").items() if k != "unit"})
+        visual({k: x for k, x in dict(ok, id="no-links").items() if k != "links"})
+        out = self.run_tool("check_citations.py").stdout
+        assert out.count("ERROR") == 14, out
+        assert "bad-sankey.json: sankey streams need an id and a label each, at most five" in out, out
+        assert "bad-sankey.json: node y: stream 'nope' isn't in `streams`" in out, out
+        assert "bad-sankey.json: node 'Y 2': a label types a number" in out, out
+        assert "bad-sankey.json: link z -> a: a link goes to a later column" in out, out
+        assert "bad-sankey.json: link m -> q: no node q" in out, out
+        assert "bad-sankey.json: link 'data/h/zz' doesn't point to a row with a number" in out, out
+        assert "bad-sankey.json: node m: in 15.0 but out 20.0" in out, out
+        assert "bad-sankey.json: node y has no links" in out, out
+        assert "no-unit.json: a sankey needs a column and the unit $M" in out, out
+        assert "no-links.json: a sankey needs nodes and links" in out and "no-links.json: node z has no links" in out, (
+            out
+        )
 
     def test_conditions_visuals(self):
         # a conditions visual: all/any groups of cited boxes, optional items and seats, a result; no digits in labels
@@ -536,6 +686,70 @@ class CheckCitations(ArchiveTest):
         subprocess.run(git + ["commit", "-qam", "guide"], check=True)
         r = self.run_tool("check_citations.py", "--pr", "7", "--base", "main")
         assert r.returncode == 0 and want not in r.stdout, r.stdout
+
+    def topic_page(self, name, analysis, extra="", sources="- A fact [SRC:gov/test_page.html].\n"):
+        self.write(
+            f"analysis/topics/{name}.md",
+            f"---\nsummary: >\n  About 4% of students. Most are small.\ndescription: D.\ngroup: How much\n{extra}---\n"
+            f"# {name}\n\n## Analysis\n\n{analysis}\n\n## What the sources say\n\n{sources}\n## Derived figures\n",
+        )
+
+    def test_page_length(self):
+        # STYLE.md "Length": an overview section past 600 words warns (split), a page past 1,300 warns (trim);
+        # tags, comments and link targets aren't words; "(below)" pointers warn
+        words = lambda n: " ".join(["word"] * n)
+        tags = " [SRC:gov/test_page.html]" * 50 + " <!-- " + words(900) + " -->"
+        self.topic_page(
+            "over", f"{words(100)}\n\n### Big part\n\n{words(610)}{tags}\n\n### Small\n\n{words(50)}", "order: 1\n"
+        )
+        self.topic_page("total", "\n\n".join(f"### Part {i}\n\n{words(280)}" for i in range(5)))
+        self.topic_page("part", f"{words(700)}\n\n### Rest\n\n{words(650)}", "parent: over\n")
+        self.topic_page("fine", f"[{words(5)}](topics/over.md){tags}\n\n{words(590)} (sources below).")
+        out = self.run_tool("check_citations.py").stdout
+        assert 'over.md: section "Big part" has 610 words' in out, out
+        assert "over.md: Our analysis has" not in out, out
+        assert "total.md: Our analysis has 1,400 words" in out and "or move a section to a part page" in out, out
+        assert 'part.md: section "Rest"' not in out and "part.md: Our analysis has 1,350 words" in out, out
+        assert "fine.md:" in out and "(sources below)" in out, out
+        assert not any("fine.md" in x and "words" in x for x in out.splitlines()), out
+        out = self.run_tool("check_citations.py", "--lengths").stdout
+        assert "over.md 760 610 " in out and "part.md 1350 700 " in out, out
+
+    def test_positions_heading_warns(self):
+        # STYLE.md "Positions": no section of positions anywhere on a topic page; the generated card lists them
+        self.topic_page(
+            "a",
+            "Text.\n\n### Positions on record\n\n- K said no.",
+            sources="#### Stances, 2026\n\n- F [SRC:gov/test_page.html].\n",
+        )
+        self.topic_page(
+            "b", "Text on the funding position of the state.\n\n### What the fund holds\n\n- **Balance.** B."
+        )
+        self.topic_page("c", "Text.\n\n- **Proposals.** P asked for $1.")
+        out = self.run_tool("check_citations.py").stdout
+        assert 'a.md:13: heading "Positions on record"' in out, out
+        assert 'a.md:19: heading "Stances, 2026"' in out, out
+        assert 'c.md:13: bullet "Proposals."' in out, out
+        assert not re.search(r"b\.md:\d+: (heading|bullet)", out), out
+
+    def test_pr_keeps_citations(self):
+        # --kept: a citation that leaves every topic page fails; moving it to another page passes
+        self.topic_page("a", "Text [NEWS:NEWS-1].", sources="- A fact [NEWS:NEWS-1].\n")
+        git = ["git", "-C", self.root, "-c", "user.email=t@t", "-c", "user.name=t"]
+        subprocess.run(git + ["init", "-q", "-b", "main"], check=True)
+        subprocess.run(git + ["add", "-A"], check=True)
+        subprocess.run(git + ["commit", "-qm", "base"], check=True)
+        subprocess.run(git + ["checkout", "-qb", "pr"], check=True)
+        self.topic_page("a", "Text.")
+        self.topic_page("b", "Text [NEWS:NEWS-1].", sources="- A fact [NEWS:NEWS-1].\n")
+        subprocess.run(git + ["add", "-A"], check=True)
+        subprocess.run(git + ["commit", "-qm", "move"], check=True)
+        r = self.run_tool("check_citations.py", "--kept", "--base", "main")
+        assert "drops" not in r.stdout, r.stdout
+        os.remove(os.path.join(self.root, "analysis/topics/b.md"))
+        subprocess.run(git + ["commit", "-qam", "cut"], check=True)
+        r = self.run_tool("check_citations.py", "--kept", "--base", "main")
+        assert r.returncode == 1 and "[NEWS:NEWS-1]" in r.stdout and "drops" in r.stdout, r.stdout
 
     def test_summary_length_errors(self):
         # STYLE.md "In short": two or three sentences, at most 25 words each, 40 in all; abbreviations don't split
@@ -759,6 +973,16 @@ class CheckCitations(ArchiveTest):
             ],
             "notes": ["{data/y/b:w} in 3 [SRC:gov/test_page.html]."],
             "markers": [{"x": "2", "label": "Law takes effect", "note": "In 2 [SRC:gov/test_page.html]."}],
+            # columns in the text version only, checked like series (#301)
+            "table_columns": [
+                {
+                    "label": "T",
+                    "column": "w",
+                    "points": [None, "data/y/a", "data/y/b"],
+                    "gap": "No 1 [SRC:gov/test_page.html].",
+                }
+            ],
+            "table_group": "Parts of L",
         }
         visual = lambda v: self.write(f"analysis/visuals/{v['id']}.json", json.dumps(v))
         visual(ok)
@@ -786,6 +1010,47 @@ class CheckCitations(ArchiveTest):
         visual(dict(ok, id="bad", series=ok["series"] * 3))  # six series
         r = self.run_tool("check_citations.py")
         assert "bad.json: a line chart has one to four series" in r.stdout, r.stdout
+        empty = {"label": "E", "points": [None, None, None], "gap": "None [SRC:gov/test_page.html]."}
+        visual(dict(ok, id="bad", table_columns=[no_gap_note, short, empty] * 2))  # six table columns
+        r = self.run_tool("check_citations.py")
+        for msg in (
+            "bad.json: a line chart has at most four table columns",
+            "table column 'W' has a gap (null point) and needs a `gap` note",
+            f"table column '{'S' * 25}' has 2 points for 3 x labels",
+            "table column 'E' needs at least 1 point",
+        ):
+            assert msg in r.stdout, (msg, r.stdout)
+        visual(dict(ok, id="bad", table_columns=[], table_group="G" * 41))
+        r = self.run_tool("check_citations.py")
+        for msg in (
+            "bad.json: a table_group needs table_columns",
+            "bad.json: a table_group label is at most 40 characters",
+        ):
+            assert msg in r.stdout, (msg, r.stdout)
+        # a second view behind a switch (#288): named, both labels short, its series checked like the first's
+        alt = {"label": "After", "series": [{"label": "L", "points": ["data/y/a", "data/y/b", "data/y/a"]}]}
+        visual(dict(ok, id="two", view_label="Before", alt_view=alt))
+        r = self.run_tool("check_citations.py")
+        assert "two.json" not in r.stdout, r.stdout
+        visual(dict(ok, id="bad", alt_view=dict(alt, label="A" * 25, series=[short])))
+        r = self.run_tool("check_citations.py")
+        for msg in (
+            "bad.json: an alt_view needs a view_label and a label, each at most 24 characters",
+            f"series '{'S' * 25}' has 2 points for 3 x labels",
+        ):
+            assert msg in r.stdout, (msg, r.stdout)
+        no_column = {"label": "N", "points": ["data/y/a", "data/y/b", "data/y/a"]}
+        visual(dict(ok, id="bad", view_label="B", column=None, alt_view=dict(alt, series=[no_column] * 5, notes=[])))
+        r = self.run_tool("check_citations.py")
+        for msg in (
+            "bad.json: an alt_view has one to four series",
+            "bad.json: each alt_view series needs a column",
+            "bad.json: an alt_view holds only a label, a subtitle and series, not `notes`",
+        ):
+            assert msg in r.stdout, (msg, r.stdout)
+        visual(dict(ok, id="bad", view_label="Before"))
+        r = self.run_tool("check_citations.py")
+        assert "bad.json: a view_label needs an alt_view" in r.stdout, r.stdout
         nowhere = {"x": "9", "label": "M" * 29, "note": "Uncited."}
         visual(dict(ok, id="bad", markers=[nowhere] * 4))
         r = self.run_tool("check_citations.py")
@@ -796,6 +1061,12 @@ class CheckCitations(ArchiveTest):
             f"marker '{'M' * 29}' note has no citation",
         ):
             assert msg in r.stdout, (msg, r.stdout)
+        bare = {"label": "T", "points": ["data/y/a", "data/y/a", "data/y/b"]}  # no column, and the visual has none
+        visual(
+            dict(ok, id="bad", column=None, series=[dict(s, column="v") for s in ok["series"]], table_columns=[bare])
+        )
+        r = self.run_tool("check_citations.py")
+        assert "bad.json: a line visual needs a unit, an x_label, and a column" in r.stdout, r.stdout
         visual(dict(ok, id="bad", x_label=""))
         r = self.run_tool("check_citations.py")
         assert "bad.json: a line visual needs a unit, an x_label, and a column" in r.stdout, r.stdout

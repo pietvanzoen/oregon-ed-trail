@@ -49,7 +49,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      its cited line in `## What the sources say` uses, right after the fact, and our own figures carry `[DER:…]`;
      every fact the analysis states must also have a cited line there. Our inference carries no source tag. No
      "Sources:" lines or "(see … below)" pointers. Why: `adr/20261205-2215-analysis-cites-sources-inline.md`. Inside `## Analysis`, `###` subheadings, paragraph length
-     and lists follow `STYLE.md`, "Analysis sections a reader can scan". A total the document prints itself is a source fact; it's derived only when we do the adding.
+     and lists follow `STYLE.md`, "Analysis sections a reader can scan", and its length and what stays in it follow `STYLE.md`, "Length". A total the document prints itself is a source fact; it's derived only when we do the adding.
      Plain unit rescaling ($1,271M as $1.271 billion) is allowed under sources.
    - Every calculated value lives in `analysis/derived/<topic>.csv`, written only by `tools/derive_<topic>.py`
      (one plain script per topic, no shared library). Columns: `id, value, unit, kind, label, method, inputs,
@@ -87,10 +87,10 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      charts, so a shared part style never implies they're the same money. Why: `adr/20261204-0600-stacked-bar-parts.md`.
      A trend over time is a line chart (`kind: line`): `x` labels (at least 3), an `x_label`, and one to four `series`,
      each a `label` (at most 24 characters, shown at the line's end) and one `points` entry per x label, a row or `null`
-     where the source has no usable figure; a series with a `null` needs a cited `gap` note. The axis starts at $0. An optional
+     where the source has no usable figure; a series with a `null` needs a cited `gap` note. An optional `table_columns` list (at most four, each shaped like a series) adds columns to the text version's table without drawing them, for the parts of a line that sums several rows; an optional `table_group` (at most 40 characters) heads them. An optional `alt_view` (a `label`, optional `subtitle` and its own one to four `series`) is a second view of the same chart behind a switch, on the same scale, when one view alone would mislead (salaries before and after inflation); a `view_label` names the first view, both labels at most 24 characters. The axis starts at $0. An optional
      `markers` list (at most three) marks dated events: each an `x` label, a `label` of at most 28 characters and a cited
      `note`; the site draws a dashed line there and lists the markers in the text version. Under
-     it, a table of every value is the text version, then the gap notes and chart notes. Why: `adr/20261205-1430-line-charts.md`, `adr/20261206-2223-line-chart-event-markers.md`. A worked example is `kind: steps`: numbered steps, each an equation, the example's calculation table (one labelled operation per row, `result` and `final` rows in bold, `pending` with why a figure is missing) and cited notes, plus an optional reference `table` collapsed under the steps; figures are `{data/...}` refs in the row's own `unit`, with `|<spec>` for display (`|4` decimals, `|M2` millions, `|#` no unit), and labels and cells type no digits. Why: `adr/20261205-0547-worked-example-steps-from-data-rows.md`.
+     it, a table of every value is the text version, then the gap notes and chart notes. Why: `adr/20261205-1430-line-charts.md`, `adr/20261206-2223-line-chart-event-markers.md`, `adr/20261217-1818-line-chart-table-columns.md`, `adr/20261219-1346-line-chart-two-views.md`. A worked example is `kind: steps`: numbered steps, each an equation, the example's calculation table (one labelled operation per row, `result` and `final` rows in bold, `pending` with why a figure is missing) and cited notes, plus an optional reference `table` collapsed under the steps; figures are `{data/...}` refs in the row's own `unit`, with `|<spec>` for display (`|4` decimals, `|M2` millions, `|#` no unit), and labels and cells type no digits. Why: `adr/20261205-0547-worked-example-steps-from-data-rows.md`.
      A rule's conditions are `kind: conditions`: `groups` in file order, joined by "and", each `mode: all` ("All of these")
      or `mode: any` ("At least one of these", at least 2 boxes, joined by "or"); a box has a `label` and a `cite` or
      `open`, and may hold `items` (at least 2, each a `label` and a `cite` or `open`, shown as "One of:"), a cited `note` (one line under the card's label and items), an `icon` from `icons.js` and `seats` (a
@@ -104,6 +104,13 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      `tentative`, `expected`; only an `expected` span may give months alone), and an optional `rule`, one of its one-day
      events, drawn as a dashed line across every lane. Notes are cited. The list of events by date is the text version
      and replaces the plot on phones. Why: `adr/20261215-0649-calendar-visuals.md`.
+     Money moving between budget accounts is `kind: sankey` (a cash flow diagram): a `column` and the unit `$M` (every row too), `nodes` (a `label`
+     with no digits and a `col`, 0 for sources) and `links`, each a row from a node to one in a later column; band widths
+     are to one scale (the thinnest drawn as hairlines) and a node that money passes through takes in what it sends out (to within half a unit of each figure's last digit),
+     so the figures that meet at a node come from one budget stage. Optional `streams` (up to five, id and label) colour
+     each band by its source node's `stream`, named in a key. The table of links is the text version. Why: `adr/20261216-2324-sankey-visuals.md`.
+     Before review, check a new or changed visual, rendered at desktop and phone widths, against the checklist in
+     `fos-work-issue/reviewers/visuals.md`; a visuals reviewer runs the same checks. Why: `adr/20261217-0619-visuals-reviewer-and-checklist.md`.
    - Guides walk through topics in order: one `##` section per step, written in our own words and cited like any
      analysis, each step linking the topic page it's built from. `topics` lists those topics in step order. A guide
      adds no claims its citations don't support and embeds visuals by id. `check_citations.py` warns when a step's
@@ -116,13 +123,17 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
 8\. Prefer structured outputs (CSV/JSONL) alongside readable Markdown. Every CSV row has a `source` column, except
    `analysis/derived/*.csv`, whose rows name their `inputs`, and `analysis/updates.csv`, whose rows name their PR. In `analysis/positions.csv` a new stance gets a new
    row; a wrong row is corrected in place, and the PR says what changed and why. Every row has a `venue`
-   (RESEARCH.md, `positions.csv`). Why: `adr/20261201-0646-positions-corrected-in-place.md`.
+   (RESEARCH.md, `positions.csv`). Why: `adr/20261201-0646-positions-corrected-in-place.md`. Stances and proposals go in
+   `positions.csv` and `proposals.csv`, never as a section or list anywhere on a topic page (Our analysis gives one
+   sentence on where they stand at most; `make check` warns on a heading or bold-lead bullet that names them): each topic page lists the rows on its `mechanisms` in a generated "Positions on record" card
+   (`adr/20261220-1241-topic-positions-from-the-csvs.md`).
 10\. **Independent fact-check before a PR is ready.** When a session adds research (new or changed files in
     `analysis/`, new news records, new quotes), it starts a separate fact-checker agent before asking for a merge.
     The fact-checker starts fresh: it gets the branch, the rule files its prompt names and a neutral checklist, not the session's reasoning
     or notes on what's uncertain. It reports only (no edits, pushes or GitHub comments). A second fresh reviewer checks consistency with the rest of the archive and
     fairness of framing, and a third checks clarity against `STYLE.md`
-    (`.claude/plugins/fund-oregon-schools/skills/fos-work-issue/reviewers/`). Checklist: every quote verbatim,
+    (`.claude/plugins/fund-oregon-schools/skills/fos-work-issue/reviewers/`). When a topic's `## Analysis` changes,
+    a page editor reads the whole page against `STYLE.md`, "Length", once, before the three. Checklist: every quote verbatim,
     correctly attributed and on the cited page; every factual sentence supported by its citation without
     overstatement; news summaries in own words, quotes under 25 words; nothing in the wrong section (an inference
     among source facts, or a calculation shown as a source figure instead of a DER row), "Analysis:" kept apart from
@@ -133,9 +144,13 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
     reported as "verify after fetch", not guessed. The session verifies each finding against the source before fixing
     it, and the PR description says what the fact-check found and what changed.
 11\. **Glossary.** When analysis uses an abbreviation or term of art that isn't in `analysis/glossary.csv`, add a
-    row (cited, like everything else). Acronyms get a short plain-text `tooltip`, shown in a preview card on the
-    first use on each page of the acronym or its full name, which links to the term's page (a term of art gets the same, its card
-    showing its tooltip or the start of its definition); every row gets its own page under Glossary, and every page that uses it lists it
+    row (cited, like everything else). Every row gets a short plain-text `tooltip` that says what it is, drawn from its
+    definition (a short form's, like GRB, from its full-name row), without opening with the term or full name its card and list title already show ("The student count the
+    formula is built on", not "ADM: average daily membership, …"; short enough that "Full name (ACRONYM): " and it fit the 160-character search snippet; `check_citations.py`
+    enforces all three). It's the line under the
+    term on the Glossary page and in its preview card, shown on the
+    first use on each page of the acronym or its full name (a term of art matched in any case), which links to the term's page;
+    every row gets its own page under Glossary, and every page that uses it lists it
     under "Terms on this page". A word this site gives its own meaning (baseline, benchmark, proposal) is `kind: label`:
     listed and linked from "Terms on this page", but not linked in running text. Don't use one abbreviation for two things: OEA is the
     Office of Economic Analysis, so write out "Oregon Education Association".
@@ -152,7 +167,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
 - `analysis/people/people.csv` — everyone with a role in the budget (`id` used by proposals and positions)
 - `analysis/data/*.csv` — SSF history, QEM gap, forecasts, reserves: values copied from sources only (or same-row sums, above)
 - `analysis/derived/<topic>.csv` — every value we calculated, written by `tools/derive_<topic>.py` (never by hand)
-- `analysis/visuals/<id>.json` — charts (`kind: bars`, `kind: pie`, `kind: line` and `kind: calendar` for dated steps, drawn with the site's own CSS) and diagrams (`kind: flow`; `kind: steps` for a worked example; `kind: conditions` for a rule's all/any conditions): each
+- `analysis/visuals/<id>.json` — charts (`kind: bars`, `kind: pie`, `kind: line`, `kind: calendar` for dated steps and `kind: sankey` for money between accounts, drawn with the site's own CSS) and diagrams (`kind: flow`; `kind: steps` for a worked example; `kind: conditions` for a rule's all/any conditions): each
   has its own page at `/visuals/<id>/` with a generated text version, its notes and its sources (all listed at
   `/visuals/`); `id` columns in
   `analysis/data/*.csv` exist for the rows visuals point to
@@ -161,8 +176,29 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
   step, written in our own words, cited and linking its topic page; published at `/guides/<slug>/`
 - `analysis/glossary.csv` — abbreviations and terms: full name, hover tooltip, cited definition, and `topics` (optional:
   the topic pages that explain it, `;`-separated, main one first, shown under Read more on its page)
-- `analysis/START.md` (home page), `analysis/timeline.md`
+- `analysis/START.md` (home page), `analysis/timeline.md` (one table in date order; a row whose event ends with
+  `(minor: <reason>)` (no parentheses in the reason) is minor, the rest are key: `adr/20261218-1246-olis-calendar-action.md`.
+  An event longer than about 150 characters opens with its headline in bold when its first words read alone as what
+  happened (`**Gov. Tina Kotek releases her 2027-29 recommended budget**, with …`); the home page's Coming up box and
+  the calendar feeds use them as the event's title (`adr/20261219-1254-timeline-headlines.md`). Rows that
+  `tools/olis_calendar.py` writes get no headline: bolding one makes it the maintainer's row, which the tool stops
+  updating; the card cuts them at three lines.
+  Each row has one Type (`adr/20261219-0110-timeline-event-types.md`). Ask in this order and take the first yes:
+  1. **Public meeting:** a legislative committee meeting on a set date, from when it's scheduled (the agenda says
+     whether it takes testimony; other public bodies' meetings, such as the Quality Education Commission's, are Key dates)?
+  2. **Money:** an amount for schools set, passed, proposed by the governor or forecast (budgets, budget bills,
+     forecasts, pension rates, the district estimate)?
+  3. **Rules for schools:** a law, executive order or State Board rule that changes what schools must do?
+  4. **Districts:** a school district acting or asking (its board, superintendent, a request to the state; a district
+     leader's change of role too)?
+  5. **Leadership:** someone takes, loses or leaves a state or legislative role that decides school money (election,
+     primary, appointment, nomination, committee assignments, resignation)?
+  6. **Statements:** an official says something without deciding it (a quote, platform, reaction to a forecast, a
+     proposal that isn't a bill yet)?
+  7. **Key dates:** anything else on a fixed date (session dates, deadlines, reports released, informational meetings).
+  A request for money that changes nothing yet is not Money: a district's ask is Districts, a legislator's idea is Statements)
 - `analysis/updates.csv` — What's new for readers (`date, text, page, pr, kind`; `kind` is `correction`,
   `research` or `site`: `adr/20261124-2210-whats-new-kinds.md`; the site shows it newest first with site changes
   last, the overview the latest three that aren't `site`). A PR that changes reader-facing files must add a row with its number (CI checks;
-  label `no-update` to waive). The maintainers' record is the PR description
+  label `no-update` to waive). CI also fails a PR that drops a citation from every topic page (`check_citations.py
+  --kept`; the maintainer labels `drops-citation` to waive, when the citation was wrong). The maintainers' record is the PR description

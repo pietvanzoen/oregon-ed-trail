@@ -7,10 +7,14 @@ paths:
 ## Path conventions for archived files (rule 2)
 Archived files are cited as `[SRC:<path under sources/> p.<page>]` (`.claude/rules/analysis.md`, rule 2). Paths:
      - `gov/` Governor's office: recommended budgets, press releases, executive orders, letters
-     - `legislature/olis/<session>/<docId>_<slug>.pdf` committee meeting documents from OLIS
+     - `legislature/olis/<session>/<docId>_<slug>.pdf` committee meeting documents from OLIS; a meeting's agenda is
+       `legislature/olis/<session>/agenda_<committee code>_<YYYY-MM-DD-HHMM>.pdf`, and before an agenda is posted the
+       meeting's API record `legislature/olis/<session>/meeting_<committee code>_<YYYY-MM-DD-HHMM>.json` (both queued by
+       `tools/olis_calendar.py`)
      - `legislature/bills/` measure text and staff measure summaries
      - `legislature/press/` caucus and committee press releases; `legislature/appointments/` committee assignment memos;
-       `legislature/social/` legislators' own social media posts, saved by hand (caption text, exact);
+       `legislature/social/` an official's own social media post, caption text saved by hand, only as a last resort
+       (see "Social media posts" below);
        `legislature/members/` legislators' official member pages and the member listings that link to them, and
        Secretary of State election results for legislative seats (`<election date>_general-election-results_<office>.html`)
      - `legislature/lpro/` Legislative Policy and Research Office reports (e.g. session summaries)
@@ -35,10 +39,19 @@ Archived files are cited as `[SRC:<path under sources/> p.<page>]` (`.claude/rul
 
 ## News records
 6. News is copyrighted: store metadata, a summary in your own words, and at most short quotes (< 25 words each)
-   with attribution. Never full article text. (States Newsroom / Oregon Capital Chronicle allows republishing,
+   with attribution. Never full article text. A recording from a news outlet's channel keeps only its transcript and
+   a manifest line naming the `channel`, not the audio (`adr/20261219-2238-news-recordings-transcript-only.md`). (States Newsroom / Oregon Capital Chronicle allows republishing,
    but follow the same rule anyway for consistency.) A news record is our own summary, so it may be corrected:
    recheck it against the article (never from memory or another outlet), fix the summary or key facts, add a dated
    `note` saying what changed, and say so in the PR. Why: `adr/20261123-0249-correcting-news-records.md`.
+
+## Social media posts
+A social media post is a lead, not a source: the archive doesn't monitor social media, so citing the posts someone
+happened to see would give a partial record. Find what the post points at (a hearing, a press release, a letter, a
+news report quoting the person) and archive that, citing it instead of the post. Only an official's or
+organization's own post, and only when no other venue records the claim, may be archived (caption text, exact, saved
+by hand under `legislature/social/` or the poster's folder) and cited; once another venue records it, cite that and
+remove the post. Why: `adr/20261219-2305-social-posts-are-leads.md`.
 
 ## Key files
 - `sources/_queue.csv` — what to fetch (url, path, title, date, kind, notes)

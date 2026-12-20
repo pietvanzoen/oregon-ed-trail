@@ -34,8 +34,8 @@ documents are archived here from PPS's own URLs, using that archive to find them
 
 ## License
 Our analysis and the website text are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): reuse them for
-anything, with credit. The code is MIT ([`LICENSE`](LICENSE)). Files in `sources/` belong to their publishers and
-aren't covered by either. Details: [`LICENSE-content.md`](LICENSE-content.md).
+anything, with credit. The code, and everything else outside `analysis/`, `website/` and `sources/`, is MIT
+([`LICENSE`](LICENSE)). Files in `sources/` belong to their publishers and aren't covered by either. Details: [`LICENSE-content.md`](LICENSE-content.md).
 
 ## Quick use
 ```bash

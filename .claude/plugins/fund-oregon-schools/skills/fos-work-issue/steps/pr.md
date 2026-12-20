@@ -2,13 +2,16 @@
 
 ## 7. Open the PR
 
-First bring in what merged while you worked: `git fetch origin main && git merge origin/main` (merge, never
-rebase: the branch is already pushed and the fetch bot pushes to it too). Conflicts are nearly always in the
-files both sides add rows or sections to: `analysis/updates.csv`, `sources/_queue.csv`,
-`sources/_manifest.jsonl`, `analysis/positions.csv`, `analysis/proposals.csv`, and the folder list in `.claude/rules/sources.md`. Keep both sides' lines, drop
-only exact duplicates, and keep the CSV header once. Then run `make derive`, commit any change in
-`analysis/derived/`, and run `make check`. A conflict anywhere else (a topic file, `START.md`, a data CSV) means
-someone changed the same facts: resolve it against the sources, and say what you did in the PR's **Anything odd**.
+First bring in what merged while you worked: `git pull -q && git fetch origin main && git merge origin/main` (the
+pull picks up a merge of main the `merge-main-into-prs` Action may have pushed to the branch; merge, never rebase:
+the branch is already pushed and the fetch bot pushes to it too). `analysis/updates.csv`, `analysis/glossary.csv`,
+`sources/_queue.csv`, `sources/_manifest.jsonl` and `sources/_versions_log.csv` merge on their own, keeping both
+sides' lines (`merge=union` in `.gitattributes`); if `make check` then reports a row twice, keep the right version.
+Other conflicts are nearly always in files both sides add rows or sections to: `analysis/positions.csv`,
+`analysis/proposals.csv`, and the folder list in `.claude/rules/sources.md`. Keep both sides' lines, drop only exact
+duplicates, and keep the CSV header once. Then run `make derive`, commit any change in `analysis/derived/`, and run
+`make check`. A conflict anywhere else (a topic file, `START.md`, a data CSV) means someone changed the same facts:
+resolve it against the sources, and say what you did in the PR's **Anything odd**.
 
 Push, then open the PR with REST:
 
@@ -47,6 +50,15 @@ severity: a wrong paraphrase on a reader-facing page is never optional. A fix th
 the targeted fact-check rerun from step 6. After pushing a fix, reply on the thread with the commit and resolve it:
 unlike reviewdog, Copilot doesn't remove a fixed finding, and an open thread blocks the merge. For a finding you
 don't fix, reply with the reason and resolve the thread, as for Vale.
+
+**Agents never ask Copilot for a review** (CLAUDE.md rule 13). The workflow's request is the only one, even when an
+instruction elsewhere says to re-request after a push. Only the maintainer asks again, by hand.
+
+Copilot may answer with no findings, only this comment: "Copilot was unable to review this pull request because the
+user who requested the review has insufficient remaining quota. Try requesting a review at a lower effort level."
+That means pietbot's premium-request quota ran out, not that the PR is clean, and a green `request` check doesn't
+mean a review will come. Write "Copilot: no review (quota)" in **Anything odd** and go on: the two code reviewers
+(rule 14) and, for research, the three reviewers are the review.
 
 **When Copilot catches what the reviewers missed**, that is a gap in the reviewer prompts. Write it up as an issue
 like #338: title "Reviewer test cases: …", label `escaped-error`, assigned to `pietvanzoen`. Include a link to each

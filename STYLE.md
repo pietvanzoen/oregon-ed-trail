@@ -41,24 +41,28 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
     each added day statewide, by our estimate, if all of it pays for the days."
 - **Analysis sections a reader can scan.** Readers scan a page before they read it. A topic's `## Analysis` longer
   than about 250 words gets `###` subheadings, one per question it answers. A subheading says what that part covers
-  or finds ("What a draw needs", "Positions on record"), not a label ("Background", "Other issues"). Use `###`
+  or finds ("What a draw needs", "Whether a trigger is met"), not a label ("Background", "Other issues"). Use `###`
   only: never add a `##` (`.claude/rules/analysis.md` rule 4), and if two levels aren't enough, simplify the text.
   Each subsection opens with its answer, as above.
   - **Paragraphs** have no more than 5 sentences, one idea each (GOV.UK; Vale `FOS.ParagraphLength`).
   - **Subheadings** about every 3 to 5 paragraphs (GOV.UK); no tool checks this, so whoever writes the section
     places them.
-  - **Bullets** only for parallel items (positions, conditions, options, open questions): at least two, after a
-    lead-in sentence, and each bullet keeps its own citations. An argument or an if/then chain stays in prose. Don't
-    put several lists close together.
-  - Yes: "### Positions on record", a lead-in that says where the positions stand ("In May 2026 the two Ways and
-    Means co-chairs saw no reason for a 2025-27 draw; in November 2026 Kotek said…"), then one cited bullet per
-    person, each with its date, and the inference after the list in prose.
+  - **Bullets** only for parallel items (conditions, options, open questions): at least two, after a lead-in
+    sentence, and each bullet keeps its own citations. An argument or an if/then chain stays in prose. Don't put
+    several lists close together.
+  - Yes: "### What a draw needs", a lead-in that says what it takes ("Lawmakers can spend the fund's balance only
+    with a three-fifths vote and one of three conditions"), then one cited bullet per condition.
   - No: one 250-word paragraph that runs from the vote rule through a proposal to officials' objections.
+  - **Positions** get no section or list of their own anywhere on a topic page, What the sources say included. Our
+    analysis gives at most one sentence on where officials' stances stand, plus our own inference; each stance is a
+    row in `analysis/positions.csv` or `proposals.csv`, which the people pages and the topic pages list. `make check`
+    warns on a heading that names positions or stances.
   - Why: `adr/20261127-0051-analysis-subheadings-and-lists.md`.
   - **What stays in "Our analysis":** what a general reader needs to follow the decision. Side details go to "What
     the sources say": how an amount splits between the General Fund and Lottery Funds, two documents giving a share
-    against different bases, an item outside the page's subject (child care buildings on a K-12 page), a document
-    not archived yet.
+    against different bases, an item outside the page's subject (child care buildings on a K-12 page). A document
+    not archived yet goes in the page's closing list of what's still to research. "Length", below, says how to
+    tell what stays.
   - **Charts:** don't repeat in text what a chart on the page shows. Keep the sentence that answers the
     subsection's question, and say what the chart can't (an assumption, a gap).
   - **Citations in the analysis:** cite each source fact inline, with the tag its line under "What the sources say"
@@ -66,6 +70,42 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
     chip on our own reading ("by our count", "most likely"), and no "Sources:" lines or "(see … below)" pointers.
     Rule 4 in `.claude/rules/analysis.md` covers the citations; why:
     `adr/20261205-2215-analysis-cites-sources-inline.md`.
+- **Length.** A topic's Our analysis is read by a parent or a legislative staffer who has read In short and wants
+  to know how the thing works and how sure we are, not how we checked. It should take about 5 minutes: at most
+  1,300 words (about 238 words a minute; Brysbaert 2019). On an overview page, a section past about 600 words
+  becomes a part page (`adr/20261213-2348-overview-and-part-topic-pages.md`); a part page past 1,300 words is
+  trimmed. `tools/check_citations.py` counts prose words (citation tags, comments and link targets left out),
+  warns on both, and `--lengths` lists every page. Why: `adr/20261219-1527-topic-page-length.md`.
+  - **The test:** a sentence stays only if removing it would change the answer to its section's question. Each
+    `###` subheading states that answer, so the test has something to judge against.
+  - **Always keep:** what the thing is and how it works, including where its money comes from; the baseline a figure
+    is compared with; one assumption sentence for each estimate; who said something and when, where the statement is
+    the point; the steps of a mechanism (SB 141's ladder of consequences); a gap sentence that stops a comparison
+    the reader would otherwise make.
+  - **History** stays when it explains how today's mechanism came to be, sizes today's number, or is precedent for
+    a decision still to be made: at most one history section a page, answer first. A trend over years is a line
+    chart, and the text doesn't repeat it. Longer history is a part page or a guide step. The history of a source's
+    own figure (its revisions and release dates) goes to "What the sources say".
+  - **Move or delete:**
+
+    | Kind of text | Where it goes |
+    |---|---|
+    | Statute subsections, formula mechanics, a bill's procedural steps | "What the sources say", as cited lines |
+    | A source's revisions, release dates and own caveats | "What the sources say" |
+    | Our reconciliation of two sources or two figures | Deleted, unless it changes the answer (then one clause) |
+    | Method checks, cross-checks, exact values | "Derived figures" (usually there already); the text keeps the rounded figure |
+    | Our own remarks on a source ("the deck doesn't say which index") | Deleted: they're inference, so rule 4 keeps them out of "What the sources say" |
+    | What the archive doesn't have yet | One closing list, a line each, or the research issue |
+    | How we searched | The issue or the PR |
+    | A side topic | The page that covers it, with a link |
+    | Officials' positions, listed or summarized | `analysis/positions.csv` and `proposals.csv`; one sentence on where they stand stays (see "Positions") |
+    | One district on a statewide page | A short example at most |
+    | "(below)" and "(see … below)" pointers | Deleted |
+
+  - **A trim** deletes or moves text word for word, adding at most a joining word. It keeps exact figures (rounding
+    is for new text) and every citation: a fact moved to "What the sources say" takes its tag along
+    (CI runs `check_citations.py --kept`, which fails a citation that leaves every topic page). After a cut, check for a reference
+    left stranded: a pointer word, a figure used again later, a `[DER:…]` tag whose only sentence went.
 - **In short.** Each topic file has a `summary` in its front matter, shown as "In short" at the top of the page and
   on the topic's card wherever the topic is linked. Write it for a parent with no budget background: two or three
   sentences of prose, about 35 words in all and no more than 25 words a sentence (`tools/check_citations.py`
@@ -96,9 +136,9 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
     and gives extra weight to some students."
   - No: "This page looks at the formula." (says nothing a search result can use)
   - Glossary pages are built, not written: the description is the term's name and a colon ("Full name (ACRONYM)" for
-    an acronym, since people search the acronym), then its `tooltip`, else its definition's whole first sentences, up to
-    160 characters in all; a first sentence longer than that is cut at a word. So a tooltip, and a definition's first
-    sentence, says what the term is, briefly.
+    an acronym, since people search the acronym), then its `tooltip` (the build falls back to the definition's first sentences, but every row has one), and the
+    whole must fit in 160 characters. So a tooltip says what the term is, briefly, without repeating its name (rule 11
+    in `.claude/rules/analysis.md`; `check_citations.py` checks both).
 - **No issue numbers in reader-facing text.** Say what's still to research in plain words, without "(#57)". The
   work is tracked in a research issue, which the footer's "Research in progress" link lists on GitHub (open issues with the
   `research` label). A topic's maintainer note (the paragraph before `## Analysis`, shown at the page foot) may keep issue
@@ -154,7 +194,10 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   member's official page on the Legislature's site. `area` is the place label on that page's district line, copied
   exactly, so it stays in sync with the Legislature: "Democrat - District 22 - N/NE Portland" gives `N/NE Portland`
   (a role after the places, like "- Whip", isn't part of it). `tools/check_citations.py` errors if the archived page
-  no longer contains it. In running text, write the label as it reads: compass abbreviations (N, NE, SW, N/NE) are
+  no longer contains it, and if a full label in the text ("D-District 14 (Beaverton & Southwest
+  Portland)") matches neither some row's `party`, `district` and `area` nor the district line of a member page cited
+  in the same paragraph (it doesn't check that the row is the person named, or the chamber). In running text, write
+  the label as it reads: compass abbreviations (N, NE, SW, N/NE) are
   fine in a district label, and "&" may be written "and"; add nothing else. The label names the places the
   Legislature lists, not the district's full extent, so write "(Beaverton & Southwest Portland)" or "(Beaverton and
   Southwest Portland)", not "which covers …". We don't use hometowns: most member pages don't state where the
@@ -195,7 +238,8 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   billions to two decimals ($12.61 billion); where a figure leads a page, add the source's exact figure once in
   brackets ($12.61 billion ($12,606.0 million)). "What the sources say", tables and derived rows keep the source's
   precision, and a derived figure shown in billions gets its own row in billions. A chart label uses the same unit as
-  the text beside it. A table may put the unit in its column header ("$ billion").
+  the text beside it. A table may put the unit in its column header ("$ billion"). A negative amount takes a minus
+  sign (−, U+2212, not a hyphen) before the dollar sign: −$2.5 million, as the site's build prints it.
 - **Numbers:** one through nine in words, 10 and up in figures; figures for ages, percentages and money.
 - **Percent:** 4.2%. Percentage points: "3 percentage points", not "3%".
 - **Dates:** Dec. 1, 2026; March 2026 (months with a day are abbreviated: Jan., Feb., Aug., Sept., Oct., Nov.,

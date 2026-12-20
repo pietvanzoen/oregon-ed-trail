@@ -22,8 +22,10 @@ with the topic). With --pr, a warning for each guide step built from a topic fil
 analysis/updates.csv (What's new) has its own columns instead of a source: date, text, page, pr, kind
 (research, correction or site).
 A position's actor is a people.csv id or an organization's name, its venue and date are known forms, and its mechanisms and `about`
-exist (mechanisms, proposals and bills point at each other by id; RESEARCH.md, "The model"). A people.csv area must appear on the
-legislature/members/ page its row cites. Tags in any *source column are checked.
+exist (mechanisms, proposals and bills point at each other by id; RESEARCH.md, "The model"). A people.csv area must appear on a
+legislature/members/ page its row cites, and a district label in analysis text ("D-District 14 (Beaverton & Southwest Portland)")
+must match some people.csv row's party, district and area or the district line of a legislature/members/ page cited in its
+paragraph (not checked: that the row is the named person, or the chamber). Tags in any *source column are checked.
 Visuals (analysis/visuals/<id>.json; adr/20261125-0411-visuals-as-derived-entities.md): the id matches the file name,
 a known kind, a title and a description; a flow's rows hold groups (containers) whose spans fit its `columns`; every bar points to a data row by id (data/<file>/<id>, the file's `id`
 column) or a derived row (derived/<topic>/<id>) with a number; bars sit in `bars` (no panels, lines or annotations),
@@ -38,10 +40,19 @@ with needed at most total, an optional `note` (label and cite), an `icon` from i
 A calendar visual has `from` and `to` months and one to six lanes (labels of at most 24 characters) of events, each a data
 row with `event`, a `start` date (and an `end` for a span; only an `expected` span may give months alone) inside the range and a
 known `status`; its `rule` is one of its one-day events, and its notes are cited.
+A sankey has a `column` and a `unit`, nodes with a label (no digits) and a `col`, and links from a node to one in a later
+column, each a row with a number in $M; a node with links in and out takes in what it sends out, give or take rounding.
+Optional `streams` (at most five, each an id and a label) colour the bands by their source node's `stream`.
 A data file with an `id` column needs a unique id on every row.
+Length (STYLE.md, "Length"; prose words in ## Analysis, tags, comments and link targets left out) warns, for now: an
+overview page's section (or its text before the first ### subheading) past 600 words, a page past 1,300 words, and a
+"(below)" or "(see … below)" pointer in the analysis.
+
+    python3 tools/check_citations.py --lengths  # each topic page's words: analysis, its longest part, sources
 
     python3 tools/check_citations.py --pr 64 --base origin/main  # also: a PR that changes reader-facing files
                                                                 # must add an updates.csv row with its number
+    python3 tools/check_citations.py --kept --base origin/main  # fail a citation that leaves every topic page
 """
 
 import argparse
@@ -54,6 +65,7 @@ import re
 import subprocess
 import sys
 from decimal import ROUND_HALF_UP, Decimal
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import (
@@ -64,6 +76,7 @@ from common import (
     ROOT,
     SOURCES,
     TAG_RE,
+    TIMELINE_TYPES,
     archived,
     front_matter,
     manifest_by_path,
@@ -74,6 +87,9 @@ from common import (
 )
 
 SECTIONS = ["Analysis", "What the sources say", "Derived figures"]
+SECTION_WORDS, PAGE_WORDS = 600, 1300  # STYLE.md "Length": ~5 minutes at 238 words a minute, a part page at ~600
+WORD = re.compile(r"[A-Za-z0-9$%][\w'$%.,-]*")
+POINTER = re.compile(r"\([^()]*\bbelow\)")  # "(below)", "(sources below)", "(see … below)"
 DER_COLS = ["id", "value", "unit", "kind", "label", "method", "inputs", "assumptions"]
 UPDATE_COLS = ["date", "text", "page", "pr", "kind"]
 CALENDAR_STATUSES = ("happened", "set by law", "tentative", "expected")  # how a calendar event is drawn
@@ -134,6 +150,68 @@ def numbers(text):
     return [x.replace(",", "") for x in NUM_RE.findall(TAG_RE.sub(" ", text))]
 
 
+def words(text):
+    """Prose words: citation tags, HTML comments and link targets don't count."""
+    text = re.sub(r"<!--.*?-->", " ", TAG_RE.sub(" ", text), flags=re.DOTALL)
+    return len(WORD.findall(re.sub(r"\]\([^)]*\)", " ", text)))
+
+
+POSITIONS_HEAD = re.compile(r"\b(positions?|stances?)\b", re.IGNORECASE)
+POSITIONS_BULLET = re.compile(r"\s*- \*\*((?:Positions?|Stances?|Proposals?)\b[^*]*)\*\*")
+
+
+def analysis_lengths(lines):
+    """Words per part of ## Analysis, in order: the text before the first ### subheading, then each subsection;
+    the words under ## What the sources say; and the "(below)" pointers in ## Analysis, as (line number, text)."""
+    parts, sec, src, pointers = [["", ""]], None, "", []
+    for n, line in lines:
+        if line.startswith("## "):
+            sec = line[3:].strip()
+        elif sec == SECTIONS[0] and line.startswith("### "):
+            parts.append([line[4:].strip(), ""])
+        elif sec == SECTIONS[0]:
+            parts[-1][1] += line + "\n"
+            pointers += [(n, m.group()) for m in POINTER.finditer(line)]
+        elif sec == SECTIONS[1]:
+            src += line + "\n"
+    return [(head, words(text)) for head, text in parts], words(src), pointers
+
+
+def check_length(rel, lines, part_page, warnings):
+    """STYLE.md "Length": an overview section past SECTION_WORDS is a part page; a page past PAGE_WORDS is trimmed.
+    Warnings until the trims land (adr/20261219-1527-topic-page-length.md)."""
+    parts, _, pointers = analysis_lengths(lines)
+    total = sum(n for _, n in parts)
+    for head, n in parts:
+        if n > SECTION_WORDS and not part_page:
+            where = f'section "{head}"' if head else "the text before the first subheading"
+            warnings.append(
+                f"{rel}: {where} has {n:,} words; an overview section past {SECTION_WORDS:,} becomes a part page"
+            )
+    if total > PAGE_WORDS:
+        how = "trim it" if part_page else "trim it, or move a section to a part page"
+        warnings.append(f'{rel}: Our analysis has {total:,} words, past {PAGE_WORDS:,}; {how} (STYLE.md, "Length")')
+    for n, text in pointers:
+        warnings.append(f"{rel}:{n}: {text} pointer in Our analysis; name the fact or cite it inline")
+
+
+def check_positions_headings(rel, lines, warnings):
+    """STYLE.md "Positions": a topic page has no section of positions or stances, in any part; they are rows in
+    positions.csv and proposals.csv, which the page's generated card lists (#546).
+    shortcut: headings and bold-lead bullets only; an unheaded run of stance bullets is left to the reviewers."""
+    for n, line in lines:
+        if line.startswith("#") and POSITIONS_HEAD.search(line):
+            what = f'heading "{line.lstrip("#").strip()}"'
+        elif m := POSITIONS_BULLET.match(line):
+            what = f'bullet "{m.group(1)}"'
+        else:
+            continue
+        warnings.append(
+            f"{rel}:{n}: {what}: positions get no section or list of their own; add rows to "
+            'analysis/positions.csv or proposals.csv, which the page lists (STYLE.md, "Positions")'
+        )
+
+
 def rounds_to(value, shown):
     """True if value, rounded to the precision shown ("22,100" -> hundreds, "4.0" -> tenths), equals shown."""
     d = Decimal(shown)
@@ -145,7 +223,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pending", action="store_true")
     ap.add_argument("--pr", type=int, help="pull request number: require an updates.csv row for it")
-    ap.add_argument("--base", default="origin/main", help="branch the PR merges into, for --pr")
+    ap.add_argument("--base", default="origin/main", help="branch the PR merges into, for --pr and --kept")
+    ap.add_argument("--kept", action="store_true", help="fail a citation that leaves every topic page since --base")
+    ap.add_argument("--lengths", action="store_true", help='list each topic page\'s words (STYLE.md, "Length")')
     a = ap.parse_args()
     errors, warnings = [], []
     guide_steps = {}  # guide path -> {topic: heading of the step that first links it}
@@ -157,6 +237,9 @@ def main():
     pending = [p for p in qpaths if not archived(p, manifest)]
     if a.pending:
         print("\n".join(pending) or "nothing pending")
+        return 0
+    if a.lengths:
+        print_lengths()
         return 0
 
     news = read_jsonl(NEWS_INDEX)
@@ -233,6 +316,7 @@ def main():
             glossary_rows = list(csv.DictReader(fh))
         glossary = {r["term"] for r in glossary_rows}
 
+    labels = []  # (where, line, district label match), checked against people.csv after the walk
     data_rows, visuals, markers = {}, {}, []  # checked after the walk, once every data row is read
     topic_meta = {}  # topic id -> (path, front matter), for the overview and part check after the walk
     for dirpath, _, files in os.walk(ANALYSIS):
@@ -252,6 +336,9 @@ def main():
                     for m in TAG_RE.finditer(line):
                         check_tag(f"{rel}:{n}", m.group(1), m.group(2))
                     markers += [(f"{rel}:{n}", v) for v in VISUAL_MARKER.findall(line)]
+                for m in DISTRICT_LABEL.finditer(text):  # over the text: labels wrap across lines
+                    para = text[text.rfind("\n\n", 0, m.start()) + 1 : (text.find("\n\n", m.end()) + 1 or len(text))]
+                    labels.append((f"{rel}:{text.count(chr(10), 0, m.start()) + 1}", para, m))
                 check_der_figures(rel, body_lines, derived, errors)
                 check_glossary(rel, lines, glossary, warnings)  # the summary too: STYLE.md allows no abbreviations
                 if os.path.dirname(full) == os.path.join(ANALYSIS, "topics"):
@@ -268,6 +355,8 @@ def main():
                     if meta.get("group", TOPIC_GROUPS[0]) not in TOPIC_GROUPS:
                         errors.append(f"{rel}: group {meta['group']} isn't one of {'; '.join(TOPIC_GROUPS)}")
                     check_sections(rel, body_lines, news_text, errors, warnings)
+                    check_length(rel, body_lines, "parent" in meta, warnings)
+                    check_positions_headings(rel, body_lines, warnings)
                 elif os.path.dirname(full) == os.path.join(ANALYSIS, "people"):
                     check_front_matter(rel, meta, body, {"description"}, errors, warnings)
                 elif os.path.dirname(full) == os.path.join(ANALYSIS, "guides"):
@@ -277,6 +366,8 @@ def main():
                     errors.append(
                         f"{rel}: only topic files, person profiles and guides may have front matter (.claude/rules/analysis.md rule 4)"
                     )
+                if rel == os.path.join("analysis", "timeline.md"):
+                    check_timeline(rel, lines, errors)
                 if SUMMARY_MARKER.search(text):
                     errors.append(
                         f"{rel}: guides write their own step text and link the topic "
@@ -322,14 +413,28 @@ def main():
     for where, v in markers:
         if v not in visuals:
             errors.append(f"{where}: no visual {v} (analysis/visuals/{v}.json)")
-    check_people_and_positions(errors)
+    check_people_and_positions(errors, labels)
     check_mechanisms(topic_meta, glossary, errors)
+    terms = {}
     for n, g in enumerate(glossary_rows, 2):  # a term's Read more pages
+        if g["term"] in terms:  # a union merge (.gitattributes) keeps both sides' copies of an edited row
+            errors.append(f"analysis/glossary.csv:{n}: term {g['term']} is also on line {terms[g['term']]}")
+        terms.setdefault(g["term"], n)
+        tip = (g.get("tooltip") or "").strip().lower()
+        if not tip:
+            errors.append(f"analysis/glossary.csv:{n}: no tooltip (.claude/rules/analysis.md rule 11)")
+        elif any(x and re.match(rf"{re.escape(x.lower())}(?!\w)", tip) for x in (g["term"], g.get("full_name"))):
+            errors.append(f"analysis/glossary.csv:{n}: tooltip repeats the term or full name its title shows (rule 11)")
+        name = f"{g['full_name']} ({g['term']})" if g.get("kind") == "acronym" and g.get("full_name") else g["term"]
+        if len(name) + len(tip) + 3 > DESC_MAX:  # the search snippet is "<name>: <tooltip>." (STYLE.md)
+            errors.append(f"analysis/glossary.csv:{n}: tooltip too long for its search snippet ({DESC_MAX} characters)")
         for t in filter(None, (x.strip() for x in (g.get("topics") or "").split(";"))):
             if t not in topic_meta:
                 errors.append(f"analysis/glossary.csv:{n}: topic {t} isn't a topic (analysis/topics/{t}.md)")
     if a.pr:
         check_pr_update(a.pr, a.base, errors, warnings, guide_steps)
+    if a.kept:
+        check_pr_citations(a.base, errors)
 
     for w in sorted(set(warnings)):
         print("warn ", w)
@@ -347,15 +452,52 @@ def model_csv(name):
         return list(csv.DictReader(fh))
 
 
-def check_people_and_positions(errors):
-    """people.csv areas, and positions' actor, venue and date (RESEARCH.md, "The model")."""
-    people = {r["id"] for r in model_csv("people/people.csv")}
-    for n, r in enumerate(model_csv("people/people.csv"), 2):
-        # area is the member page's district label, copied exactly (STYLE.md, Names); catches drift on refresh
-        m = re.search(r"\[SRC:(legislature/members/[^\]\s]+\.html)\]", r.get("source") or "")
-        tp = m and r.get("area") and text_path(m.group(1))
-        if tp and r["area"] not in ZERO_WIDTH.sub("", open(tp, encoding="utf-8").read()):
-            errors.append(f"analysis/people/people.csv:{n}: area {r['area']!r} isn't on {m.group(1)}")
+MEMBER_PAGE = re.compile(r"\[SRC:(legislature/members/[^\]\s]+\.html)\]")
+DISTRICT_LABEL = re.compile(r"\b([DRI])-District\s+(\d+)\s+\(([^)]+)\)")
+
+
+def member_text(path):
+    tp = text_path(path)
+    return ZERO_WIDTH.sub("", open(tp, encoding="utf-8").read()) if tp else ""
+
+
+COMPASS = {"northeast": "ne", "northwest": "nw", "southeast": "se", "southwest": "sw", "north": "n", "south": "s"}
+COMPASS |= {"east": "e", "west": "w"}
+
+
+def norm_area(s):
+    # STYLE.md, Names: "&" may be "and", compass words may be abbreviated ("N/NE" = "North and Northeast")
+    s = re.sub(r"\b(" + "|".join(COMPASS) + r")\b", lambda m: COMPASS[m.group(1)], s.lower())
+    return " ".join(s.replace("&", " and ").replace("/", " and ").split())
+
+
+def check_people_and_positions(errors, labels):
+    """people.csv areas, district labels in text, and positions' actor, venue and date (RESEARCH.md, "The model")."""
+    rows = model_csv("people/people.csv")
+    people = {r["id"] for r in rows}
+    for n, r in enumerate(rows, 2):
+        # area is the member page's district label, copied exactly (STYLE.md, Names); catches drift on refresh.
+        # Any cited members/ page may hold it: election results are filed there too
+        pages = [p for p in MEMBER_PAGE.findall(r.get("source") or "") if text_path(p)]  # no page, no check
+        if r.get("area") and pages and not any(r["area"] in member_text(p) for p in pages):
+            errors.append(f"analysis/people/people.csv:{n}: area {r['area']!r} isn't on {' or '.join(pages)}")
+    # shortcut: a label matches any row or cited page with its party, district and area, not the named person or
+    # chamber (Senate 14 and House 14 can share a party), in .md files only, quotes included; add a name matcher
+    # if a wrong-person label gets through review
+    areas = {(r.get("party"), r.get("district"), norm_area(r.get("area") or "")) for r in rows}
+    for where, para, m in labels:
+        party, district, area = m.groups()
+        line = rf"\b(Democrat|Republican|Independent) - District 0*{district} - (.+?)(?: - |$)"
+        on_page = (re.search(line, member_text(p), re.MULTILINE) for p in MEMBER_PAGE.findall(para))
+        if (party, district, norm_area(area)) not in areas and not any(
+            pm and pm.group(1)[0] == party and norm_area(pm.group(2)) == norm_area(area) for pm in on_page
+        ):
+            label = " ".join(m.group(0).split())
+            errors.append(
+                f"{where}: district label {label!r} matches no people/people.csv row (party, district, area) "
+                "and no legislature/members/ page cited in its paragraph"
+            )
+
     for n, p in enumerate(model_csv("positions.csv"), 2):
         where = f"analysis/positions.csv:{n}"
         if p.get("venue") not in VENUES:
@@ -475,7 +617,14 @@ def check_updates(rel, errors):
     if cols != UPDATE_COLS:
         errors.append(f"{rel}: columns must be {','.join(UPDATE_COLS)}")
         return
+    seen = {}
     for n, r in enumerate(rows, 2):
+        if None in r:
+            errors.append(f"{rel}:{n}: more fields than columns; quote a text with a comma in it")
+        key = tuple(r.get(c) for c in ("date", "pr", "page", "kind"))  # what an edit to a row's text leaves alone
+        if key in seen:  # a union merge (.gitattributes) keeps both sides' versions of a row both edited
+            errors.append(f"{rel}:{n}: same date, pr, page and kind as line {seen[key]}; keep one row")
+        seen.setdefault(key, n)
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["date"]):
             errors.append(f"{rel}:{n}: date must be YYYY-MM-DD")
         if not r["text"].strip():
@@ -517,11 +666,68 @@ def check_pr_update(pr, base, errors, warnings=None, guide_steps=None):
         )
 
 
+def topic_tags(texts):
+    return {m.group() for t in texts for m in TAG_RE.finditer(t)}
+
+
+def check_pr_citations(base, errors):
+    """A trim deletes or moves text, and a moved fact keeps its citation: so a citation on some topic page before the
+    PR is on some topic page after it (adr/20261219-1527-topic-page-length.md)."""
+
+    def git(*args):
+        out = subprocess.run(["git", "-C", ROOT, *args], capture_output=True, text=True, check=False)
+        if out.returncode:
+            errors.append(f"--kept: git {args[0]} failed: {out.stderr.strip()}")
+        return out.stdout
+
+    fork = git("merge-base", base, "HEAD").strip()
+    names = (
+        [n for n in git("ls-tree", "--name-only", fork, "analysis/topics/").split() if n.endswith(".md")]
+        if fork
+        else []
+    )
+    before = topic_tags([git("show", *(f"{fork}:{n}" for n in names))] if names else [])
+    now = topic_tags(Path(f).read_text(encoding="utf-8") for f in glob.glob(os.path.join(ANALYSIS, "topics", "*.md")))
+    for tag in sorted(before - now):
+        errors.append(
+            f"--kept: this PR drops {tag} from every topic page; a trim moves a cited fact with its tag "
+            "(if the citation was wrong, ask the maintainer to label the PR drops-citation)"
+        )
+
+
+def print_lengths():
+    """page, words in Our analysis, its longest part, words under What the sources say."""
+    print("page analysis longest sources")
+    for f in sorted(glob.glob(os.path.join(ANALYSIS, "topics", "*.md"))):
+        parts, src, _ = analysis_lengths(enumerate(Path(f).read_text(encoding="utf-8").split("\n"), 1))
+        print(os.path.basename(f), sum(n for _, n in parts), max(n for _, n in parts), src)
+
+
 def icon_names():
     """The names in the site's icon sprite (adr/20261210-1924-one-icon-per-meaning.md)."""
     if not os.path.exists(ICONS):
         return set()
     return set(re.findall(r"^  ([a-z-]+):", open(ICONS, encoding="utf-8").read(), re.MULTILINE))
+
+
+def check_line_views(rel, v, errors):
+    """A line chart's optional second view behind a switch, on the same scale (adr/20261219-1346-line-chart-two-views.md).
+    Returns its series, which the caller checks like the first view's."""
+    alt = v.get("alt_view")
+    if not alt:
+        if v.get("view_label"):
+            errors.append(f"{rel}: a view_label needs an alt_view (it names the first of two views)")
+        return []
+    alt_series = alt.get("series") or []
+    if not 1 <= len(alt_series) <= 4:
+        errors.append(f"{rel}: an alt_view has one to four series (more don't read at 360px)")
+    if not all(0 < len(str(t or "")) <= 24 for t in (v.get("view_label"), alt.get("label"))):
+        errors.append(f"{rel}: an alt_view needs a view_label and a label, each at most 24 characters")
+    if not all(s.get("column") or v.get("column") for s in alt_series):
+        errors.append(f"{rel}: each alt_view series needs a column (its own, or the visual's)")
+    for k in sorted(set(alt) - {"label", "subtitle", "series"}):
+        errors.append(f"{rel}: an alt_view holds only a label, a subtitle and series, not `{k}`")
+    return alt_series
 
 
 def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
@@ -739,23 +945,39 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
                 cited.append((f"{what} {x.get('label')!r}", x.get("cite", "")))
     elif v.get("kind") == "line":  # adr/20261205-1430-line-charts.md
         x, series = v.get("x") or [], v.get("series") or []
-        if not v.get("unit") or not v.get("x_label") or not all(s.get("column") or v.get("column") for s in series):
+        cols = v.get("table_columns") or []  # values listed in the text version only, not drawn (#301)
+        if (
+            not v.get("unit")
+            or not v.get("x_label")
+            or not all(s.get("column") or v.get("column") for s in series + cols)
+        ):
             errors.append(f"{rel}: a line visual needs a unit, an x_label, and a column (its own, or on each series)")
         if len(x) < 3 or len(set(x)) != len(x):
             errors.append(f"{rel}: a line visual needs at least 3 x labels, none repeated")
         if not 1 <= len(series) <= 4:
             errors.append(f"{rel}: a line chart has one to four series (more don't read at 360px)")
+        if len(cols) > 4:
+            errors.append(f"{rel}: a line chart has at most four table columns")
+        if v.get("table_group") is not None and not cols:
+            errors.append(f"{rel}: a table_group needs table_columns (it heads them)")
+        if len(str(v.get("table_group") or "")) > 40:
+            errors.append(f"{rel}: a table_group label is at most 40 characters")
         units = set()
-        for s in series:
+        for what, s in [("series", s) for s in series + check_line_views(rel, v, errors)] + [
+            ("table column", c) for c in cols
+        ]:
             label, points = s.get("label") or "", s.get("points") or []
             if not label or len(label) > 24:
                 errors.append(
-                    f"{rel}: series {label!r} needs a label of at most 24 characters (it sits beside the line)"
+                    f"{rel}: {what} {label!r} needs a label of at most 24 characters"
+                    + (" (it sits beside the line)" if what == "series" else "")
                 )
             if len(points) != len(x):
-                errors.append(f"{rel}: series {label!r} has {len(points)} points for {len(x)} x labels")
-            if sum(p is not None for p in points) < 2:
+                errors.append(f"{rel}: {what} {label!r} has {len(points)} points for {len(x)} x labels")
+            if what == "series" and sum(p is not None for p in points) < 2:
                 errors.append(f"{rel}: series {label!r} needs at least 2 points")
+            if what != "series" and not any(points):
+                errors.append(f"{rel}: table column {label!r} needs at least 1 point")
             for p in points:
                 if p is not None:
                     value(p, "point", s.get("column"))
@@ -763,10 +985,10 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
                     topic, _, did = p[len("derived/") :].partition("/")
                     units.add((derived.get(topic, {}).get(did) or {}).get("unit"))
             if None in points and not s.get("gap"):
-                errors.append(f"{rel}: series {label!r} has a gap (null point) and needs a `gap` note saying why")
+                errors.append(f"{rel}: {what} {label!r} has a gap (null point) and needs a `gap` note saying why")
             if s.get("gap"):
                 refs_in(s["gap"])
-                cited.append((f"series {label!r} gap", s["gap"]))
+                cited.append((f"{what} {label!r} gap", s["gap"]))
         if len(units) > 1:
             errors.append(
                 f"{rel}: derived points mix units ({', '.join(sorted(map(str, units)))}); one chart, one unit"
@@ -841,8 +1063,54 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
                 f"{rel}: rule {v['rule']} must be a one-day event in a lane (the dashed line across every lane)"
             )
         cited += [("note", n) for n in v.get("notes", [])]
+    elif v.get("kind") == "sankey":  # adr/20261216-2324-sankey-visuals.md
+        if not v.get("column") or v.get("unit") != "$M":  # the site writes sankey amounts in millions and billions
+            errors.append(f"{rel}: a sankey needs a column and the unit $M")
+        if not v.get("nodes") or not v.get("links"):
+            errors.append(f"{rel}: a sankey needs nodes and links")
+        ids = [x.get("id") for x in v.get("nodes") or []]
+        for i in {i for i in ids if not i or ids.count(i) > 1}:
+            errors.append(f"{rel}: node id {i!r} is missing or used twice")
+        nodes = {x.get("id"): x for x in v.get("nodes") or []}
+        for x in nodes.values():
+            if not x.get("label") or not isinstance(x.get("col"), int) or x["col"] < 0:
+                errors.append(f"{rel}: node {x.get('id')} needs a label and a `col` (0 or more)")
+            elif re.search(r"\d", x["label"]):  # its amount is filled from its links' rows
+                errors.append(f"{rel}: node {x['label']!r}: a label types a number")
+        streams = [s.get("id") for s in v.get("streams") or [] if s.get("label")]  # band colours: the site has five
+        if len(streams) != len(v.get("streams") or []) or len(streams) > 5:
+            errors.append(f"{rel}: sankey streams need an id and a label each, at most five")
+        for x in nodes.values():
+            if x.get("stream") is not None and x["stream"] not in streams:
+                errors.append(f"{rel}: node {x.get('id')}: stream {x['stream']!r} isn't in `streams`")
+        ins, outs = {}, {}
+        for ln in v.get("links") or []:
+            a, b, ref = ln.get("from"), ln.get("to"), ln.get("ref", "")
+            amount = value(ref, "link")
+            if ref.startswith("derived/"):
+                topic, _, did = ref[len("derived/") :].partition("/")
+                if (derived.get(topic, {}).get(did) or {}).get("unit") not in (None, "$M"):
+                    errors.append(f"{rel}: link {a} -> {b}: {ref} isn't in $M")
+            if a not in nodes or b not in nodes:
+                errors.append(f"{rel}: link {a} -> {b}: no node {b if a in nodes else a}")
+            elif nodes[a].get("col", 0) >= nodes[b].get("col", 0):
+                errors.append(f"{rel}: link {a} -> {b}: a link goes to a later column")
+            elif amount is not None:  # a middle node's ins and outs are compared only over valid links
+                outs.setdefault(a, []).append(amount)
+                ins.setdefault(b, []).append(amount)
+        ends = {e for ln in v.get("links") or [] for e in (ln.get("from"), ln.get("to"))}
+        for i in nodes:
+            if i not in ends:
+                errors.append(f"{rel}: node {i} has no links")
+            if i in ins and i in outs:  # each figure is rounded: allow half a unit of its last digit per figure
+                tol = sum(Decimal("0.5").scaleb(d.as_tuple().exponent) for d in ins[i] + outs[i])
+                if abs(sum(ins[i]) - sum(outs[i])) > tol:
+                    errors.append(f"{rel}: node {i}: in {sum(ins[i])} but out {sum(outs[i])}")
+        for n in v.get("notes", []):
+            refs_in(n)
+        cited += [("note", n) for n in v.get("notes", [])]
     else:
-        errors.append(f"{rel}: kind must be bars, pie, line, flow, steps, conditions or calendar")
+        errors.append(f"{rel}: kind must be bars, pie, line, flow, steps, conditions, calendar or sankey")
     for what, text in cited:
         tags = TAG_RE.findall(text or "")
         if not tags:
@@ -855,6 +1123,24 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
                 errors.append(f"{rel}: {what} links to {target}{hash_}; that file has no heading with that id")
         for kind, body in tags:
             check_tag(rel, kind, body)
+
+
+def check_timeline(rel, lines, errors):
+    """timeline.md: rows in date order, each typed from TIMELINE_TYPES; a minor row ends its event with
+    "(minor: <reason>)" (adr/20261218-1246-olis-calendar-action.md, adr/20261219-0110-timeline-event-types.md)."""
+    last = ""
+    for n, line in lines:
+        if not re.match(r"^\| \d{4}-", line):
+            continue
+        cells = line.split(" | ")
+        date, kind, event = line[2:12].split(" ")[0], cells[1], cells[2] if len(cells) > 2 else ""
+        if date < last:
+            errors.append(f"{rel}:{n}: dated before the row above; keep the rows in date order")
+        last = date
+        if kind not in TIMELINE_TYPES:
+            errors.append(f"{rel}:{n}: type {kind} isn't one of {', '.join(TIMELINE_TYPES)}")
+        if "(minor" in event and not re.search(r" \(minor: [^()]+\)$", event):
+            errors.append(f'{rel}:{n}: a minor row ends its event with "(minor: <reason>)"')
 
 
 def check_der_figures(rel, lines, derived, errors):
