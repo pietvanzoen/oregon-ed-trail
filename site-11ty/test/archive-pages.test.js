@@ -5,6 +5,7 @@ import { buildGlossaryPages } from "../src/_includes/archive/pages/glossary.js";
 import { buildHome } from "../src/_includes/archive/pages/home.js";
 import { buildListPages, renderTimelineMarkdown } from "../src/_includes/archive/pages/lists.js";
 import { buildPeoplePages } from "../src/_includes/archive/pages/people.js";
+import { renderPositionsMarkdown } from "../src/_includes/archive/pages/topics.js";
 
 const base = {
   srcInfo: {},
@@ -479,4 +480,49 @@ describe("renderTimelineMarkdown", () => {
     ));
   it("leaves out Coming up when nothing is ahead", () =>
     assert.ok(!renderTimelineMarkdown(text, "2027-01-01").includes("Coming up")));
+});
+
+describe("topic positions", () => {
+  const people = [{ id: "kotek" }, { id: "lieber" }];
+  const positions = [
+    { actor: "kotek", date: "2026-04", stance: "Open to it", source: "[SRC:a.pdf p.2]", mechanisms: "esf" },
+    { actor: "lieber", date: "2026-05-07", stance: "No reason", source: "[NEWS:n-1]", mechanisms: "esf;rdf" },
+    { actor: "Oregon Business & Industry", date: "2026", stance: "Against", source: "[SRC:b.pdf]", mechanisms: "rdf" },
+    { actor: "kotek", date: "2026-12-01", stance: "Elsewhere", source: "[SRC:c.pdf]", mechanisms: "ssf" },
+  ];
+  const proposals = [
+    {
+      proposal: "Buy down PERS",
+      proposed_by: "PPS",
+      date: "2026-11-02",
+      mechanisms: "esf;pers",
+      amount: "$500M",
+      source: "[NEWS:o-1]",
+    },
+    {
+      proposal: "Use it as a bridge",
+      proposed_by: "kotek; lieber",
+      date: "2026-11-12",
+      mechanisms: "esf",
+      amount: "",
+      source: "[NEWS:k-2]",
+    },
+  ];
+  const ctx = { people, positions, proposals };
+  it("lists the rows whose mechanisms overlap the page's, newest first, people linked", () =>
+    assert.equal(
+      renderPositionsMarkdown(ctx, ["esf", "rdf"]),
+      [
+        "## Positions on record {#positions}",
+        "",
+        "- [[kotek]], [[lieber]], Nov. 12, 2026, proposed: Use it as a bridge. [NEWS:k-2]",
+        "- PPS, Nov. 2, 2026, proposed: Buy down PERS ($500M). [NEWS:o-1]",
+        "- [[lieber]], May 7, 2026: No reason. [NEWS:n-1]",
+        "- [[kotek]], April 2026: Open to it. [SRC:a.pdf p.2]",
+        "- Oregon Business &#38; Industry, 2026: Against. [SRC:b.pdf]",
+        "",
+      ].join("\n"),
+    ));
+  it("is empty for a page with no matching rows", () => assert.equal(renderPositionsMarkdown(ctx, ["qem"]), ""));
+  it("is empty for a page with no mechanisms", () => assert.equal(renderPositionsMarkdown(ctx, []), ""));
 });

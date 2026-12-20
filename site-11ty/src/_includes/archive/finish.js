@@ -28,6 +28,12 @@ const SECTIONS = {
   analysis: ["box-analysis", "think", "Our analysis", "Our interpretation, not a source"],
   "what-the-sources-say": ["box-docs", "doc", "What the documents say"],
   "derived-figures": ["box-numbers", "calc", "Our calculations"],
+  positions: [
+    "box-plain",
+    "person",
+    "Positions on record",
+    "Stances and proposals from the archive's records, newest first",
+  ],
 };
 
 // Backlinks: every page that links to or first-mentions an entity

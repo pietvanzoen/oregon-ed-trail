@@ -55,7 +55,7 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   - No: one 250-word paragraph that runs from the vote rule through a proposal to officials' objections.
   - **Positions** get no section or list of their own. Our analysis gives at most one sentence on where officials'
     stances stand, plus our own inference; each stance is a row in `analysis/positions.csv` or `proposals.csv`,
-    which the people pages (and, after #546, the topic pages) list.
+    which the people pages and the topic pages list.
   - Why: `adr/20261127-0051-analysis-subheadings-and-lists.md`.
   - **What stays in "Our analysis":** what a general reader needs to follow the decision. Side details go to "What
     the sources say": how an amount splits between the General Fund and Lottery Funds, two documents giving a share
