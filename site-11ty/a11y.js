@@ -4,15 +4,14 @@
 // adr/20261220-1503-axe-in-a-browser-in-ci.md.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { join } from "node:path";
 import { chromium } from "playwright";
-import { AXE_TAGS, formatReport } from "./a11y-core.js";
+import { AXE_TAGS, buildPageUrls, formatReport, getFilePath } from "./a11y-core.js";
 
 const AXE = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 const ORIGIN = "http://site.test";
 
 // The states a page script makes, which a scan of the built HTML can't reach. Add one when a page gains a control,
-// card or view (.claude/rules/code.md, "Accessibility"). Each runs at desktop and phone width.
+// card or view (.claude/rules/code.md, "Linters"). Each runs at desktop and phone width.
 const STATES = [
   ["/search/?q=state+school+fund", "search results", (p) => p.locator("#search-results a").first().waitFor()],
   ["/topics/formula/", "citation card open", (p) => p.locator("button.cite").first().click()],
@@ -48,19 +47,14 @@ const STATES = [
 const DESKTOP = { viewport: { width: 1280, height: 900 } };
 const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
 
-/** The URL of every built page, as the site serves it. */
-function findPages() {
-  const html = readdirSync("_site", { recursive: true }).filter((f) => f.endsWith("index.html"));
-  return [...html.map((f) => `/${f.slice(0, -"index.html".length)}`), "/404.html"].sort();
-}
-
 /** A browser context that serves _site/ at ORIGIN and blocks every other host (analytics). */
 async function loadContext(browser, options) {
-  const context = await browser.newContext(options);
+  // no animations: axe would read a card's text mid fade-in as low contrast
+  const context = await browser.newContext({ ...options, reducedMotion: "reduce" });
   await context.route("**/*", (route) => {
     const url = new URL(route.request().url());
     if (url.origin !== ORIGIN) return route.abort();
-    const path = join("_site", decodeURIComponent(url.pathname), url.pathname.endsWith("/") ? "index.html" : "");
+    const path = getFilePath(url.pathname);
     return existsSync(path) ? route.fulfill({ path }) : route.fulfill({ status: 404 });
   });
   return context;
@@ -93,7 +87,8 @@ async function readScan(context, url, name, act) {
 const browser = await chromium.launch();
 const scans = [];
 const desktop = await loadContext(browser, DESKTOP);
-for (const url of findPages()) scans.push(await readScan(desktop, url, url));
+const files = readdirSync("_site", { recursive: true }).filter((f) => f.endsWith(".html"));
+for (const url of buildPageUrls(files)) scans.push(await readScan(desktop, url, url));
 const phone = await loadContext(browser, PHONE);
 for (const [context, width] of [
   [desktop, "desktop"],

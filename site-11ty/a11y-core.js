@@ -12,6 +12,23 @@ export const AXE_TAGS = [...WCAG_TAGS, "best-practice"];
  * @typedef {{ name: string, violations: Finding[], incomplete: Finding[] }} Scan
  */
 
+/**
+ * The URL of each built page from its file under _site/ (`a/index.html` is `/a/`), sorted.
+ * @param {string[]} files
+ */
+export function buildPageUrls(files) {
+  return files.map((f) => `/${f.endsWith("index.html") ? f.slice(0, -"index.html".length) : f}`).sort();
+}
+
+/**
+ * The file under _site/ that a URL path serves: a folder's index.html, or the file itself.
+ * @param {string} pathname
+ */
+export function getFilePath(pathname) {
+  const path = decodeURIComponent(pathname);
+  return `_site${path}${path.endsWith("/") ? "index.html" : ""}`;
+}
+
 /** @param {Finding} finding */
 function isWcag(finding) {
   return finding.tags.some((tag) => WCAG_TAGS.includes(tag));
