@@ -8,6 +8,7 @@ import {
   formatApAnyDate,
   formatApDate,
   formatApMonth,
+  formatBothSources,
   formatMoney,
   formatPlainNumber,
   formatThousands,
@@ -112,6 +113,15 @@ describe("patterns", () => {
     ]));
   it("escapes text to match it literally", () =>
     assert.ok(new RegExp(`^${escapeRegex("a.b (c)* $1")}$`).test("a.b (c)* $1")));
+});
+
+describe("formatBothSources", () => {
+  it("keeps each tag once, in order of first use", () =>
+    assert.equal(
+      formatBothSources("[NEWS:a] [SRC:x.pdf p.2]", "[NEWS:b] [NEWS:a]"),
+      "[NEWS:a] [SRC:x.pdf p.2] [NEWS:b]",
+    ));
+  it("is empty when neither row has a tag", () => assert.equal(formatBothSources("", ""), ""));
 });
 
 describe("formatApAnyDate", () => {
