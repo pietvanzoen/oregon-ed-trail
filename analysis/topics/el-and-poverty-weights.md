@@ -78,8 +78,8 @@ neighborhood income, regional wages and the shares of Hispanic and Black student
   measure, and noted the formula adds nothing for a high concentration of need
   [SRC:legislature/lpro/2024-10_air_funding-alternatives.pdf p.34] [SRC:legislature/lpro/2024-10_air_funding-alternatives.pdf p.35].
 
-Two things limit these findings. AIR's $2,702 and $7,992 figures are statistical estimates of how far 2022-23 spending fell
-short of what its chosen target would cost, while the 0.005 correlation measures what districts spent in 2022-23. And the findings cover more
+AIR's $2,702 and $7,992 gaps compare actual 2022-23 spending with a
+statistical estimate of what its chosen target would cost, while the 0.005 correlation measures only what districts spent. And the findings cover more
 than the formula: AIR's spending figures are current spending from state and local sources
 [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.42], which by our reading includes money outside the formula
 that also follows poverty, such as the Student Investment Account's grants.
@@ -104,10 +104,11 @@ Education Law Center's counts all state and local money, not only the formula.
 By our estimate, doubling the poverty weight at the same 2026-27 total would raise 90 districts' grants
 [DER:el_and_poverty_weights/sb401_districts_up] by about $28.0 million in all [DER:el_and_poverty_weights/sb401_gain_m] and lower
 103 others' [DER:el_and_poverty_weights/sb401_districts_down] by about $27.0 million [DER:el_and_poverty_weights/sb401_loss_m],
-compared with current law's 0.25 weight. Gains exceed losses because the higher weight frees about $1.3 million
-[DER:el_and_poverty_weights/sb401_outside_m] now paid for students the department funds outside its district-by-district
-estimates, less about $0.2 million [DER:el_and_poverty_weights/sb401_floor_m] that districts whose local taxes already
-cover their amount don't receive. Senate Bill 401 (2025) would have made that change, raising the poverty weight from
+compared with current law's 0.25 weight. Gains exceed losses because the
+lower amount per weighted student also applies to students the department funds outside its district-by-district
+estimates, which moves about $1.3 million [DER:el_and_poverty_weights/sb401_outside_m] from them to districts. And about
+$0.2 million [DER:el_and_poverty_weights/sb401_floor_m] of the higher formula amounts goes to districts whose local taxes
+already cover their formula amount, so their grants don't change. Senate Bill 401 (2025) would have made that change, raising the poverty weight from
 0.25 to 0.5 and leaving foster care and neglected and delinquent children at 0.25
 [SRC:legislature/bills/2025R1_SB401_introduced.pdf p.2]. The Legislature's site lists it as still in the Senate
 Committee on Education [SRC:legislature/bills/2025R1_SB401_overview.html]. Two 2021 bills proposed the same doubling and
@@ -143,17 +144,17 @@ Hudson, D-District 49 (Troutdale, Fairview, Wood Village, Gresham, Portland) [SR
 who chaired the House Education Committee in 2026
 [SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.2], favors a full formula rewrite rather
 than fixing the poverty count alone, aiming for legislation in 2027 with changes in effect by 2029-30 [NEWS:NEWS-20260709-oregonian-1]. The
-speaker nominee's Dec. 18, 2026, appointments for 2027 leave him off the House P-12 Education Committee and name him to
-Ways and Means and its Education Subcommittee
-[SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.1]
-[SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3].
+appointments for 2027 that the speaker nominee made on Dec. 18, 2026, effective once the House elects him speaker,
+don't name Hudson to the House P-12 Education Committee; they name him to Ways and Means and its Education Subcommittee
+[SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.1] [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3]
+[SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.4].
 
-Counting students by their enrollment in benefit programs would be a different change. A Salem-Keizer model reported by The Oregonian would count all directly certified students [NEWS:NEWS-20260709-oregonian-1], those matched to
-enrollment in benefit programs [SRC:legislature/olis/2025I1/317452_hed-new-mexico-family-income-index-staff-chart.pdf p.1],
+A Salem-Keizer model reported by The Oregonian would count all students matched to enrollment in benefit programs, a method called direct
+certification [NEWS:NEWS-20260709-oregonian-1] [SRC:legislature/olis/2025I1/317452_hed-new-mexico-family-income-index-staff-chart.pdf p.1],
 at the current extra amount, with no added money [NEWS:NEWS-20260709-oregonian-1]. The article puts that extra at about $2,800 on a base of
 about $11,200 per student [NEWS:NEWS-20260709-oregonian-1]; for 2026-27 our estimate gives $2,909 [DER:el_and_poverty_weights/poverty_extra_per_student]
 on $11,638 per weighted student [DER:el_and_poverty_weights/per_weighted_student]. By the article's account, the model
-would lower the base by about $400 per student. In the model's estimate, compared with current law, Salem-Keizer,
+would lower the base by about $400 per student. In the model's estimate, Salem-Keizer,
 Medford, Springfield, Reynolds, Gresham and David Douglas would each gain $1.5 million to $2.7 million, and Portland
 and Beaverton would lose nearly $5 million and $7 million [NEWS:NEWS-20260709-oregonian-1].
 
@@ -217,7 +218,7 @@ and Beaverton would lose nearly $5 million and $7 million [NEWS:NEWS-20260709-or
   Jersey) [SRC:legislature/lpro/2024-10_air_funding-alternatives.pdf p.10].
   California's concentration grant adds 65% of the base grant for each student above 55% at-risk
   [SRC:legislature/lpro/2024-10_air_funding-alternatives.pdf p.10]. Under the expiring formula AIR describes, Colorado's at-risk weight ran 1.12 to 1.30 by
-  concentration [SRC:legislature/lpro/2024-10_air_funding-alternatives.pdf p.22]; its English learner weight is 1.08
+  concentration [SRC:legislature/lpro/2024-10_air_funding-alternatives.pdf p.22]; its English learner weight was 1.08
   [SRC:legislature/lpro/2024-10_air_funding-alternatives.pdf p.23].
 - Its comparison table lists Oregon's economic disadvantage weight as "Weight = 1.5" and English learners as "Weight =
   1.5" [SRC:legislature/lpro/2024-10_air_funding-alternatives.pdf p.28]. AIR's formula review lists 0.25 for students
@@ -264,10 +265,10 @@ and Beaverton would lose nearly $5 million and $7 million [NEWS:NEWS-20260709-or
 - Rep. Ruiz, D-District 50 [SRC:legislature/members/ruiz.html]; Rep. Hudson, D-District 49
   [SRC:legislature/members/hudson.html].
 - Hudson chaired the House Committee on Education
-  [SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.2]. The speaker nominee's Dec. 18, 2026,
-  appointments for 2027 leave him off the House P-12 Education Committee and name him to Ways and Means and its
-  Education Subcommittee [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.1]
-  [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3].
+  [SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.2]. The appointments for 2027 that the speaker
+  nominee made on Dec. 18, 2026, effective once the House elects him speaker, don't name him to the House P-12
+  Education Committee; they name him to Ways and Means and its Education Subcommittee [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.1]
+  [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3] [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.4].
 
 ### The Oregonian's July 2026 report
 
