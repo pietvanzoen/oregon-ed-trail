@@ -39,6 +39,17 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   figure from a `[DER:…]` row where it helps a reader picture the size (per added school day, per student).
   - Yes: "The budget aims for districts to add four instructional days in the 2028-29 school year … $68.8 million for
     each added day statewide, by our estimate, if all of it pays for the days."
+- **Status sections.** A status section ("Length" defines it) gives, in order: the answer in plain words, including
+  what isn't known and why; one clause on what the answer decides, unless the section before it says so, or a link to
+  the section that does; what would count (the tests or steps, as a list when there are several); the next dated
+  event, what it settles and its source; and who makes the call. A new forecast or report changes the answer and the
+  date; its figures go to "What the sources say", so the section doesn't grow with each one.
+  - Yes: Reserves' "Whether an economic trigger is met", after "What a draw needs": "No forecast has met either
+    revenue trigger, and the archive can't tell whether the jobs trigger is met." Then the three tests as bullets,
+    the figures, the next forecasts' dates and which test each can settle, and "The Legislature decides whether a
+    trigger is met."
+  - No: a section that lists the three trigger tests and each forecast's figures but never says where things stand
+    or when that could change.
 - **Analysis sections a reader can scan.** Readers scan a page before they read it. A topic's `## Analysis` longer
   than about 250 words gets `###` subheadings, one per question it answers. A subheading says what that part covers
   or finds ("What a draw needs", "Whether a trigger is met"), not a label ("Background", "Other issues"). Use `###`
@@ -73,9 +84,14 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
 - **Length.** A topic's Our analysis is read by a parent or a legislative staffer who has read In short and wants
   to know how the thing works and how sure we are, not how we checked. It should take about 5 minutes: at most
   1,300 words (about 238 words a minute; Brysbaert 2019). On an overview page, a section past about 600 words
-  becomes a part page (`adr/20261213-2348-overview-and-part-topic-pages.md`); a part page past 1,300 words is
-  trimmed. `tools/check_citations.py` counts prose words (citation tags, comments and link targets left out),
-  warns on both, and `--lengths` lists every page. Why: `adr/20261219-1527-topic-page-length.md`.
+  is trimmed first. It becomes a part page (`adr/20261213-2348-overview-and-part-topic-pages.md`) only if it is
+  still past 600 words and is a lasting section; a status section stays on its overview page ("Status sections").
+  A part page past 1,300 words is trimmed. `tools/check_citations.py` counts prose words (citation tags, comments
+  and link targets left out), warns on both, and `--lengths` lists every page. Why:
+  `adr/20261219-1527-topic-page-length.md`, `adr/20261220-1403-split-lasting-sections-and-status-sections.md`.
+  - **Lasting or status:** a status section is one whose answer a known coming event (a forecast, a report, a vote)
+    will replace. A lasting section stays true after that event: how a mechanism works, how a decision gets made,
+    history. A section on what the archive doesn't have yet is neither: it goes to the page's closing list (below).
   - **The test:** a sentence stays only if removing it would change the answer to its section's question. Each
     `###` subheading states that answer, so the test has something to judge against.
   - **Always keep:** what the thing is and how it works, including where its money comes from; the baseline a figure

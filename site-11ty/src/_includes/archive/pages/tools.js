@@ -6,6 +6,7 @@ import {
   buildGroups,
   buildOutsideRow,
   buildShareGroups,
+  CAP_VALUES,
   computeCapCost,
   computeOnTopAdded,
   computeWeightEffects,
@@ -240,7 +241,7 @@ export function buildToolPages(ctx, pages) {
   const p = new Page(ctx, "tool:formula-calculator", URL_PATH, "State School Fund formula calculator");
   const smallField = `<div class="calc-field"><label for="w-small">${LABELS.small}</label><input id="w-small" name="small" type="number" min="${getWeightBounds("small")[0]}" max="${getWeightBounds("small")[1]}" step="0.1" value="1" inputmode="decimal" aria-describedby="w-small-hint w-small-error"><p id="w-small-hint" class="calc-hint">Scales the set amounts the law adds for remote small elementary schools and small high schools, from 0.5 to 2. Current law: 1.00, at which they add ${Math.round(students.small).toLocaleString("en-US")} weighted students to the 2026-27 count.</p><p id="w-small-diff" class="calc-delta"></p><p id="w-small-error" class="calc-error" aria-live="polite"></p></div>`;
   // the special education cap, from 11% to 20% or none (#396)
-  const capOptions = [...Array.from({ length: 10 }, (_, i) => [String(11 + i), `${11 + i}%`]), ["none", "No cap"]]
+  const capOptions = CAP_VALUES.map((v) => [v, v === "none" ? "No cap" : `${v}%`])
     .map(([v, label]) => `<option value="${v}"${v === formatCapValue(LAW_CAP) ? " selected" : ""}>${label}</option>`)
     .join("");
   const overCap = model.districts.filter((d) => d.iep.cur.child > d.counts.cur.sped).length;
@@ -262,7 +263,7 @@ export function buildToolPages(ctx, pages) {
 The results are our own illustrative calculation, not department figures. Student counts stay as the department counted them; only the weights and the special education cap change.`,
       "tools/formula-calculator",
     ) +
-    `<h2>Weights and cap to try</h2><div id="calc-form" class="calc-form">${form}<p class="calc-actions"><button type="button" id="calc-reset" class="btn btn-2">Back to current law</button></p></div>` +
+    `<h2>Weights and cap to try</h2><div id="calc-form" class="calc-form">${form}<p class="calc-actions"><button type="button" id="calc-reset" class="btn btn-2">${renderIcon("reset")}Back to current law</button></p></div>` +
     `<details class="calc-why"><summary>Why only these weights?</summary>${p.render(
       `These five are the only per-student weights the department prints with a student count for every district ${B}. Special education here includes students the department approved above the 11% cap, which has its own box. The law gives 0.25 to students in poverty, in foster care and in facilities for neglected and delinquent children in one term, but counts poverty from Census Bureau data and the other two from the Department of Human Services ${ORS}. The department prints poverty on its own line and the other two together ${B}, so each line has its own box.
 
@@ -277,6 +278,8 @@ The results are our own illustrative calculation, not department figures. Studen
     `<div><dt>${renderIcon("up", "i calc-i-up")}Money shifted</dt><dd><span id="calc-gain">$0</span><span class="calc-hint"><span id="calc-gain-pct">0.00%</span> of the ${billions(model.pot)} the formula shares in 2026-27.</span></dd></div>` +
     `<div><dt>${renderIcon("down", "i calc-i-down")}Cost to hold every district harmless</dt><dd><span id="calc-hold">$0</span><span class="calc-hint">What the state would add, on top of the formula, so no district gets less than the department's estimate.</span></dd></div>` +
     `<div><dt>Districts</dt><dd><span id="calc-counts">0 more, 0 less</span><span class="calc-hint"><span id="calc-none">${base.rows.length}</span> with no change.</span></dd></div></dl><p id="calc-say" class="vh" aria-live="polite"></p>` +
+    `<p class="calc-actions"><button type="button" id="calc-share" class="btn btn-2 btn-blue">${renderIcon("send")}Share this calculation</button> <button type="button" id="calc-csv" class="btn btn-2 btn-line">${renderIcon("download")}Download as CSV</button> <span id="calc-share-status" class="calc-hint" role="status"></span></p>` +
+    `<p class="calc-hint">The file has a row for every district and a column for every step of the worked example further down, at the weights and cap you set. <a href="${URL_PATH}${current.name}" download>Download the current-law file</a>, which works without JavaScript. A spreadsheet set to use a comma for decimals may misread the numbers.</p>` +
     `<div class="calc-notes">${p.render(
       `**One school year.** These figures are for 2026-27, the second year of the 2025-27 budget. The Legislature sets the State School Fund for two years: ${billions(state.ssf_2025_27)} for school districts and education service districts in 2025-27, split 49/51 between the years, so ${billions(state.ssf_2026_27)} in 2026-27 ${E} [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.2]. The formula's total also counts local revenue, mostly property taxes.
 
@@ -341,8 +344,6 @@ The tables below show one district's students, the weight each group gets and th
         model.ratio,
       ),
     )}</tbody></table></section>` +
-    `<p class="calc-actions"><button type="button" id="calc-csv" class="btn btn-2">Download this calculation (CSV)</button></p>` +
-    `<p class="calc-hint">The file has a row for every district and a column for every step above, at the weights and cap you set. <a href="${URL_PATH}${current.name}" download>Download the current-law file</a>, which works without JavaScript. A spreadsheet set to use a comma for decimals may misread the numbers.</p>` +
     p.render(
       `## Method and data
 
@@ -369,7 +370,7 @@ The [method page](${METHOD_URL}) gives [every step as a spreadsheet formula](${M
   const capDock = `<p class="calc-dock-f"><label for="d-cap">Special education cap</label><select id="d-cap" data-k="cap">${capOptions}</select></p>`;
   const dock = dockField(DOCK[0]) + capDock + DOCK.slice(1).map(dockField).join("");
   Object.assign(p, {
-    sideEnd: `<section class="box side-box calc-dock" aria-labelledby="dock-h"><h2 class="side-title" id="dock-h">Change weights and cap</h2><div id="calc-dock">${dock}</div><p class="calc-dock-f"><button type="button" id="calc-dock-reset" class="btn btn-2">Back to current law</button></p></section>`,
+    sideEnd: `<section class="box side-box calc-dock" aria-labelledby="dock-h"><h2 class="side-title" id="dock-h">Change weights and cap</h2><div id="calc-dock">${dock}</div><p class="calc-actions calc-dock-a"><button type="button" id="calc-dock-reset" class="btn btn-2">${renderIcon("reset")}Reset</button><button type="button" id="calc-dock-share" class="btn btn-2 btn-blue btn-icon" aria-label="Share this calculation" data-tip="Share this calculation">${renderIcon("send")}</button><button type="button" id="calc-dock-csv" class="btn btn-2 btn-line btn-icon" aria-label="Download as CSV" data-tip="Download as CSV">${renderIcon("download")}</button><span id="calc-dock-status" class="calc-hint" aria-hidden="true"></span></p></section>`,
     sourceFile: [DATA, STATE, IDS, "site-11ty/src/assets/ssf-formula.js"],
     seo: "Oregon school funding formula calculator",
     description:

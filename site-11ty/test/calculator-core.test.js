@@ -7,6 +7,7 @@ import {
   buildScatterPoints,
   buildShareGroups,
   buildSwarmLayout,
+  CAP_VALUES,
   computeCapCost,
   computeOnTopAdded,
   computeSummary,
@@ -610,6 +611,12 @@ describe("getLargerYear and formatExtYearNote", () => {
       buildWorkedExample(F, mk(13, 12), 1, mk(9, 10), 1).find((x) => x.label === "Extended ADMw").note,
       "The larger year's ADMw: 2025-26 at current law, 2026-27 at your weights",
     );
+  });
+});
+
+describe("CAP_VALUES", () => {
+  it("is 11 to 20 percent, then no cap", () => {
+    assert.deepEqual(CAP_VALUES, ["11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "none"]);
   });
 });
 
