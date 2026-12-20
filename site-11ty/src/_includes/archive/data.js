@@ -56,6 +56,11 @@ export function buildIndex(archive) {
 }
 
 // `git log --name-only --format=%x01%cs` output, newest first -> file -> [commit number, date] of its newest commit
+// A sole proposer's same-day stance on their proposal is the same item (adr/20261220-1241-topic-positions-from-the-csvs.md)
+export function findOwnStance(positions, r) {
+  return positions.find((x) => x.about === r.id && x.actor === r.proposed_by && x.date === r.date);
+}
+
 export function parseGitLog(out) {
   const seen = new Map();
   out.split("\x01").forEach((commit, i) => {
