@@ -135,7 +135,7 @@ def measure_items(data):
 def newsletter_items(data, base):
     """(title, newsletter URL, '') per item of a member's "Newsletters" list feed (SharePoint listfeed.aspx), whose items
     have no title of their own: the link to the newsletter is in the description. An item with no link is skipped."""
-    return [link for _, _, desc in rss_items(data) for link in link_items(desc.encode(), base, "")[:1]]
+    return [link for _, _, desc in rss_items(data) for link in link_items(desc.encode(), base, "http")[:1]]
 
 
 def text_change(old, new):
@@ -196,7 +196,7 @@ def main():
                 items = measure_items(data)
             elif feed["kind"] == "newsletters":
                 items = newsletter_items(data, final_url)
-                if rss_items(data) and not items:
+                if len(rss_items(data)) > 1 and not items:  # one item with no link yet can be a draft
                     raise ValueError("items with no newsletter link (has the list's layout changed?)")
             else:
                 items = link_items(data, final_url, feed["match"])

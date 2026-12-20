@@ -25,7 +25,7 @@ NEWSLETTERS = b"""<?xml version="1.0"?><rss version="2.0"><channel><title>Newsle
 <item><title>(no title)</title><link>https://leg.x/m/Lists/newsletters/DispForm.aspx?ID=1</link>
 <description>&lt;div&gt;&lt;b&gt;E-Newsletter:&lt;/b&gt; &lt;a target="_blank" href='https://n.x/two'&gt;Week &lt;b&gt;2&lt;/b&gt;&lt;/a&gt;&lt;/div&gt;</description></item>
 <item><title>(no title)</title><link>https://leg.x/m/Lists/newsletters/DispForm.aspx?ID=0</link>
-<description>&lt;div&gt;no link yet&lt;/div&gt;</description></item>
+<description>&lt;div&gt;&lt;a name="top"&gt;&lt;/a&gt;no link yet&lt;/div&gt;</description></item>
 </channel></rss>"""
 
 
@@ -185,8 +185,12 @@ class WatchSources(ArchiveTest):
         PAGE["body"] = b'<?xml version="1.0"?><rss version="2.0"><channel><title>t</title></channel></rss>'
         r = self.run_tool("watch_sources.py", "--out", f"{self.root}/digest2.md")
         assert r.returncode == 0, r.stderr
-        PAGE["body"] = NEWSLETTERS.split(b"<item>")[0] + b"<item>" + NEWSLETTERS.split(b"<item>")[3]
+        head, *items = NEWSLETTERS.split(b"<item>")
+        PAGE["body"] = head + b"<item>" + items[2]  # one item with no link: a draft, not a failure
         r = self.run_tool("watch_sources.py", "--out", f"{self.root}/digest3.md")
+        assert r.returncode == 0, r.stderr
+        PAGE["body"] = head + (b"<item>" + items[2].replace(b"</channel></rss>", b"")) * 2 + b"</channel></rss>"
+        r = self.run_tool("watch_sources.py", "--out", f"{self.root}/digest4.md")
         assert r.returncode == 1 and "Sen. A newsletters: ValueError: items with no newsletter link" in r.stderr, (
             r.stderr
         )
