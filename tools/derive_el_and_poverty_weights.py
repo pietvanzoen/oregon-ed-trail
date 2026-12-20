@@ -44,8 +44,9 @@ total = lambda k: sum(f(r, k) for r in rows)
 out = []
 
 
-def add(id_, value, unit, kind, label, method, inputs, assumptions=""):
-    out.append((id_, value, unit, kind, label, method, inputs, assumptions))
+def add(*row):
+    """One derived row: id, value, unit, kind, label, method, inputs and, optionally, assumptions."""
+    out.append(row if len(row) == 8 else (*row, ""))
 
 
 # --- How much follows each weight, 2026-27 ---------------------------------------------------------------------

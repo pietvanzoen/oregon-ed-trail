@@ -30,8 +30,7 @@ delinquent children [SRC:legislature/ors/ors327.html]. The poverty count rests o
 
 In the department's 2026-27 estimate, 57,645 English learners [DER:el_and_poverty_weights/el_students] and 57,941 students counted in
 poverty [DER:el_and_poverty_weights/poverty_students] add 4.4% [DER:el_and_poverty_weights/el_share_admw] and 2.2% [DER:el_and_poverty_weights/poverty_share_admw] to all
-districts' weighted count. The department's own breakdown for 2024-25 is close: 4.55% and 2.41%
-[SRC:gov/racial-justice-council/2026-04-27_education-committee-minutes-and-materials.pdf p.29].
+districts' weighted count.
 
 In dollars, the 2026-27 formula amount per weighted student is $11,638 [DER:el_and_poverty_weights/per_weighted_student], before each
 district's teacher experience adjustment [SRC:legislature/ors/ors327.html]. So each English learner brings about $5,819 more
@@ -42,8 +41,7 @@ $168 million [DER:el_and_poverty_weights/poverty_gpg_m] of 2026-27 formula money
 
 In 2026-27 the formula counts 11.0% of resident students in poverty [DER:el_and_poverty_weights/poverty_share_admr]. The department's
 own measure for tracking results, which counts students whose families get benefits such as food assistance, put
-about a third, 33.4%, in poverty in 2024-25 [SRC:ode/qec/2026_qem_report.pdf p.20]. The two count different things;
-how far the formula's count falls short district by district is separate research.
+about a third, 33.4%, in poverty in 2024-25 [SRC:ode/qec/2026_qem_report.pdf p.20]. The two count different things.
 
 Two other state grants already use a poverty weight of 0.5 instead of 0.25: the Student Investment Account's grants
 to districts [SRC:legislature/ors/ors327.html] and the Statewide Education Initiatives Account's payments to education
@@ -64,6 +62,8 @@ and 26.4% [DER:el_and_poverty_weights/el_air_uplift_45]. In a district with othe
 share of its total, while AIR's weights multiply [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.36], so by our
 reading the gap would be wider.
 
+### State and local money in Oregon does not rise much with poverty
+
 For poverty, no figure-for-figure comparison is possible: AIR measures need with an index that mixes Census poverty,
 neighborhood income and regional wages [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.13], while the
 formula counts students. AIR's findings show state and local money in Oregon that does not rise much with poverty:
@@ -78,12 +78,8 @@ formula counts students. AIR's findings show state and local money in Oregon tha
   measure, and noted the formula adds nothing for a high concentration of need
   [SRC:legislature/lpro/2024-10_air_funding-alternatives.pdf p.34] [SRC:legislature/lpro/2024-10_air_funding-alternatives.pdf p.35].
 
-By our count, the poverty weight adds at most 7.7% to the weighted count of any district with 1,000 or more students,
-measured against its resident students before its other weights [DER:el_and_poverty_weights/poverty_uplift_max].
-
 Two things limit these findings. AIR's figures are statistical estimates of what reaching its chosen target would
-cost, not what districts spend, and AIR's 2024 report says state policymakers will need to decide whether and how to
-build such cost factors into the state's school finance system [SRC:legislature/lpro/2024-10_air_funding-alternatives.pdf p.36]. And money
+cost, not what districts spend. And money
 outside the formula, such as the Student Investment Account's grants, also follows poverty; AIR's spending figures
 cover current spending from state and local sources [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.42],
 which by our reading includes those grants.
@@ -124,7 +120,6 @@ Senate Bill 444, which also doubled the foster care and neglected and delinquent
 Our estimate runs SB 401 through the department's 2026-27 estimate with the same total, student counts and local
 revenue:
 
-- About $27.0 million would come from districts that lose [DER:el_and_poverty_weights/sb401_loss_m].
 - As a rough guide, districts where more than about 11.0% of resident students are counted in poverty would gain
   [DER:el_and_poverty_weights/sb401_break_even_share]; a district's other weights and adjustments move its break-even. Each student
   counted in poverty would bring about $5,694 more [DER:el_and_poverty_weights/sb401_poverty_extra_per_student], while the amount per
@@ -133,10 +128,7 @@ revenue:
 - The largest gain would be David Douglas's, $2.02 million [DER:el_and_poverty_weights/sb401_top_gain_m]; the largest loss would be Beaverton's,
   $4.09 million [DER:el_and_poverty_weights/sb401_top_loss_m]. Reynolds, where 17.3% of resident students are counted in poverty
   [DER:el_and_poverty_weights/reynolds_poverty_share_admr], would gain $1.56 million [DER:el_and_poverty_weights/sb401_reynolds_gain_m], $121 per weighted
-  student [DER:el_and_poverty_weights/sb401_reynolds_gain_per_admw]. Salem-Keizer would gain $1.95 million
-  [DER:el_and_poverty_weights/sb401_salem_keizer_gain_m], $42 per weighted student [DER:el_and_poverty_weights/sb401_salem_keizer_gain_per_admw]. Portland,
-  at 8.4% [DER:el_and_poverty_weights/portland_poverty_share_admr], would lose $2.75 million [DER:el_and_poverty_weights/sb401_portland_loss_m], $53 per
-  weighted student [DER:el_and_poverty_weights/sb401_portland_loss_per_admw].
+  student [DER:el_and_poverty_weights/sb401_reynolds_gain_per_admw].
 - Making up every losing district's loss would cost about $27.0 million in 2026-27 [DER:el_and_poverty_weights/sb401_loss_m]. Funding
   the extra weight without lowering the amount per weighted student would take at most about $170 million more state
   money in 2026-27; the figure includes districts whose local taxes would already cover their increase, so the real
@@ -144,11 +136,7 @@ revenue:
 
 So doubling the weight without changing how poverty is counted would add $121 per weighted student for Reynolds [DER:el_and_poverty_weights/sb401_reynolds_gain_per_admw],
 compared with the formula amount of $11,638 per weighted student [DER:el_and_poverty_weights/per_weighted_student], and districts with
-lower poverty would get less unless money is added. Counting students the way the department's own measure does
-would be a different change. A model built for the Salem-Keizer School District, reported by The Oregonian, would count every student the
-department's measure counts (students directly certified through benefits such as food assistance) at the current
-extra amount, with no added money [NEWS:NEWS-20260709-oregonian-1]. The model would lower the base by about $400 per student, according to the article
-[NEWS:NEWS-20260709-oregonian-1]. The [formula calculator](/tools/formula-calculator/) runs other weights the same way
+lower poverty would get less unless money is added. The [formula calculator](/tools/formula-calculator/) runs other weights the same way
 as our estimate.
 
 ### Where the 2027 decision stands
@@ -156,6 +144,12 @@ as our estimate.
 As of Dec. 12, 2026, the archive has no 2027 bill on the weights. In July 2026, Rep. Hudson, who chaired the House
 Education Committee in 2026, said he would work toward a broader formula rewrite for the 2027 session, aiming for
 changes in effect by 2029-30 [NEWS:NEWS-20260709-oregonian-1].
+
+Counting students the way the department's own measure does
+would be a different change. A model built for the Salem-Keizer School District, reported by The Oregonian, would count every student the
+department's measure counts (students directly certified through benefits such as food assistance) at the current
+extra amount, with no added money [NEWS:NEWS-20260709-oregonian-1]. The model would lower the base by about $400 per student, according to the article
+[NEWS:NEWS-20260709-oregonian-1].
 
 ## What the sources say
 
