@@ -201,7 +201,15 @@ describe("people's stances and proposals", () => {
       { actor: "jo", date: "2026-05", stance: "Jo's stance", venue: "remarks", mechanisms: "m1;m2", source: "" },
       { actor: "Some Org", date: "2026-06", stance: "Org stance", venue: "letter", mechanisms: "m1", source: "" },
       // jo's same-day stance on her own p1 merges into it; a later one, and one on the joint p2, stay stances
-      { actor: "jo", date: "2026-11", stance: "Backs it", venue: "remarks", mechanisms: "m2", source: "", about: "p1" },
+      {
+        actor: "jo",
+        date: "2026-11",
+        stance: "Backs it",
+        venue: "remarks",
+        mechanisms: "m2",
+        source: "[NEWS:b]",
+        about: "p1",
+      },
       {
         actor: "jo",
         date: "2026-12",
@@ -229,7 +237,7 @@ describe("people's stances and proposals", () => {
         proposal: "Jo's idea",
         mechanisms: "m2",
         amount: "$5M",
-        source: "",
+        source: "[NEWS:a] [NEWS:b]",
       },
       {
         id: "p2",
@@ -266,7 +274,8 @@ describe("people's stances and proposals", () => {
   });
   it("shows a sole proposer's same-day stance on their proposal once, as the proposal's row in the stance's words", () => {
     const [stances, props] = body("jo").split("Proposals");
-    assert.ok(props.includes("Backs it") && !stances.includes("Backs it<"));
+    assert.ok(props.includes(">Backs it<") && !stances.includes(">Backs it<"));
+    assert.ok(props.includes('aria-label="2 sources: a; b"')); // p1's [NEWS:a] [NEWS:b] and the stance's [NEWS:b], each once
     assert.ok(!props.includes("Jo's idea") && !props.includes("Jo&#39;s idea") && props.includes("$5M"));
     assert.ok(stances.includes("Still backs it") && stances.includes("Backs the joint"));
   });

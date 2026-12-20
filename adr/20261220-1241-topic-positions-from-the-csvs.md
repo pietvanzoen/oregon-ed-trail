@@ -19,7 +19,7 @@ it states one), with both rows' sources. A later stance on it, or one from a co-
 It sits after Our analysis, before What the sources say (at the end of a page without that section)
 (`site-11ty/src/_includes/archive/pages/topics.js`, `renderPositionsMarkdown`).
 People pages apply the same merge (#565): the stance leaves the person's Positions table, and the proposal's row in
-their Proposals table takes the stance's words and both sources (`findOwnStance`, which `people.js` imports).
+their Proposals table takes the stance's words and both sources (`findOwnStance` in `data.js`).
 
 ## Options weighed
 - **A card in the main column after Our analysis** (chosen): the stances are one to three sentences each and carry

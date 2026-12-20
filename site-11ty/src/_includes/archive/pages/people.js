@@ -2,9 +2,9 @@
 // The person pages and the Who decides page.
 
 import { escapeHtml, STACK } from "../../../assets/html.js";
-import { truncate } from "../format.js";
+import { findOwnStance } from "../data.js";
+import { formatBothSources, truncate } from "../format.js";
 import { Page, renderTable } from "../page.js";
-import { findOwnStance, formatBothSources } from "./topics.js";
 
 const PARTY = { D: "Democrat", R: "Republican", I: "Independent" };
 

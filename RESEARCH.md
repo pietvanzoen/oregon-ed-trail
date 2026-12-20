@@ -178,7 +178,7 @@ revenue bills that touch a listed mechanism. A bill's mechanisms are optional.
 
 One row per stance. A new stance gets a new row, even from someone already on record. A wrong row is corrected in
 place: the PR says what changed and why, and What's new gets a `correction` row; git keeps the history
-(`adr/20261201-0646-positions-corrected-in-place.md`). `mechanisms` is one or more mechanism ids, separated by `;` (the PPS PERS buy-down touches the Education Stability Fund and PERS rates); `about` is optional, a proposal or bill id, and stays empty for a stance on a choice with no bill or proposal yet, such as a reserve draw. A sole proposer's stance on their own proposal, dated the same day, shows on topic pages as that proposal's row, in the stance's words (`adr/20261220-1241-topic-positions-from-the-csvs.md`).
+(`adr/20261201-0646-positions-corrected-in-place.md`). `mechanisms` is one or more mechanism ids, separated by `;` (the PPS PERS buy-down touches the Education Stability Fund and PERS rates); `about` is optional, a proposal or bill id, and stays empty for a stance on a choice with no bill or proposal yet, such as a reserve draw. A sole proposer's stance on their own proposal, dated the same day, shows on topic pages and the person's page as that proposal's row, in the stance's words (`adr/20261220-1241-topic-positions-from-the-csvs.md`).
 `actor` is a `people.csv` id or an organization's name. `date` is when the stance was stated or reported. `stance`
 can be `none stated` when someone was asked and declined. Only stances on the record.
 

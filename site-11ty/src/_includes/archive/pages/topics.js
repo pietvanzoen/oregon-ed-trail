@@ -3,7 +3,8 @@
 
 import { escapeHtml } from "../../../assets/html.js";
 import { TOPIC_GROUPS } from "../entities.js";
-import { formatApAnyDate } from "../format.js";
+import { findOwnStance } from "../data.js";
+import { formatApAnyDate, formatBothSources } from "../format.js";
 import { Page, renderNumberTiles } from "../page.js";
 
 export function buildTopicPages(ctx, pages) {
@@ -98,17 +99,6 @@ export function renderPositionsMarkdown({ people, positions, proposals, mechanis
       .join(" ")}<span class="vh">: </span></span>`;
   const line = (x) => `- ${tags(x)}${who(x.who)}, ${formatApAnyDate(x.r.date)}: ${toSentence(x.text)} ${x.source}`;
   return `## Positions on record {#positions}\n\n${rows.map(line).join("\n")}\n`;
-}
-
-// A sole proposer's stance on their proposal, the same day, is the same item: topic cards and people pages show one
-// row, worded as the stance, with both rows' sources (adr/20261220-1241-topic-positions-from-the-csvs.md)
-export function findOwnStance(positions, r) {
-  return positions.find((x) => x.about === r.id && x.actor === r.proposed_by && x.date === r.date);
-}
-
-// Both rows' sources, each tag once
-export function formatBothSources(a, b) {
-  return [...new Set(`${a} ${b}`.match(/\[[^\]]+\]/g))].join(" ");
 }
 
 // The card goes before What the sources say, or at the end of a page without that section
