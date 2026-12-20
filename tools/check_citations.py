@@ -156,6 +156,10 @@ def words(text):
     return len(WORD.findall(re.sub(r"\]\([^)]*\)", " ", text)))
 
 
+POSITIONS_HEAD = re.compile(r"\b(positions?|stances?)\b", re.IGNORECASE)
+POSITIONS_BULLET = re.compile(r"\s*- \*\*((?:Positions?|Stances?|Proposals?)\b[^*]*)\*\*")
+
+
 def analysis_lengths(lines):
     """Words per part of ## Analysis, in order: the text before the first ### subheading, then each subsection;
     the words under ## What the sources say; and the "(below)" pointers in ## Analysis, as (line number, text)."""
@@ -193,14 +197,19 @@ def check_length(rel, lines, part_page, warnings):
 
 def check_positions_headings(rel, lines, warnings):
     """STYLE.md "Positions": a topic page has no section of positions or stances, in any part; they are rows in
-    positions.csv and proposals.csv, which the page's generated card lists (#546)."""
+    positions.csv and proposals.csv, which the page's generated card lists (#546).
+    shortcut: headings and bold-lead bullets only; an unheaded run of stance bullets is left to the reviewers."""
     for n, line in lines:
-        head = line.lstrip("#").strip()
-        if line.startswith("#") and re.search(r"\b(positions?|stances?)\b", head, re.IGNORECASE):
-            warnings.append(
-                f'{rel}:{n}: heading "{head}": positions get no section of their own; add rows to '
-                'analysis/positions.csv or proposals.csv, which the page lists (STYLE.md, "Positions")'
-            )
+        if line.startswith("#") and POSITIONS_HEAD.search(line):
+            what = f'heading "{line.lstrip("#").strip()}"'
+        elif m := POSITIONS_BULLET.match(line):
+            what = f'bullet "{m.group(1)}"'
+        else:
+            continue
+        warnings.append(
+            f"{rel}:{n}: {what}: positions get no section or list of their own; add rows to "
+            'analysis/positions.csv or proposals.csv, which the page lists (STYLE.md, "Positions")'
+        )
 
 
 def rounds_to(value, shown):
