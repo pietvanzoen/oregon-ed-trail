@@ -308,6 +308,8 @@ changed:reference/oregon-encyclopedia_measure-5.html@2026-12-01T04:49:52+00:00
 changed:reference/oregon-encyclopedia_measure-5.html@2026-12-02T20:03:39+00:00
 changed:reference/oregon-encyclopedia_measure-5.html@2026-12-08T03:39:16+00:00
 changed:reference/oregon-encyclopedia_measure-5.html@2026-12-15T11:33:28+00:00
+item:http://content.govdelivery.com/accounts/ORLEG/bulletins/431b3b2
+item:http://content.govdelivery.com/accounts/ORLEG/bulletins/435ef68
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-announces-10-million-in-infrastructure-funding-for-small-communities
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-announces-14-8-million-to-expand-oregons-industrial-site-readiness
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-announces-resignation-of-oregon-department-of-education-director
@@ -324,10 +326,14 @@ item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-ta
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-unveils-2027–2029-recommended-budget
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/student-feedback-shows-promise-for-governor-koteks-cell-phone-free-school-policy
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/workgroup-delivers-recommendations-to-guide-transportation-solutions
+item:https://conta.cc/4CTpQwu
+item:https://mailchi.mp/oregonlegislature/august-18262287?e=25086868f6
+item:https://mailchi.mp/oregonlegislature/november-1162026
 item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/EB/2025-06-27-23-30/MeetingMaterials
 item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/EB/2025-11-18-17-30/MeetingMaterials
 item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/EB/2026-06-17-08-30/MeetingMaterials
 item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/EB/2026-09-10-08-00/MeetingMaterials
+item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/EB/2026-12-03-08-30/MeetingMaterials
 item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/HED/2025-10-01-08-30/MeetingMaterials
 item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/HED/2025-11-17-08-30/MeetingMaterials
 item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/HED/2026-01-13-08-30/MeetingMaterials
