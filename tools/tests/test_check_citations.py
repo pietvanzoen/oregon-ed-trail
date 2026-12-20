@@ -694,8 +694,8 @@ class CheckCitations(ArchiveTest):
         )
 
     def test_page_length(self):
-        # STYLE.md "Length": an overview section past 600 words warns (trim, then split only a lasting section), a page
-        # past 1,300 warns (trim);
+        # STYLE.md "Length": an overview section past 600 words warns (trim, then split only a lasting section),
+        # a page past 1,300 warns (trim);
         # tags, comments and link targets aren't words; "(below)" pointers warn
         words = lambda n: " ".join(["word"] * n)
         tags = " [SRC:gov/test_page.html]" * 50 + " <!-- " + words(900) + " -->"

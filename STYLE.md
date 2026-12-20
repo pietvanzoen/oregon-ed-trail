@@ -40,13 +40,14 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   - Yes: "The budget aims for districts to add four instructional days in the 2028-29 school year … $68.8 million for
     each added day statewide, by our estimate, if all of it pays for the days."
 - **Status sections.** A status section ("Length" defines it) gives, in order: the answer in plain words, including
-  what isn't known and why; one clause on what the answer decides, or a link to the section that says it; what would
-  count (the tests or steps, as a list when there are several); the next dated event, what it settles and its source;
-  and who makes the call. A new forecast or report changes the answer and the date; its figures go to "What the
-  sources say", so the section doesn't grow with each one.
-  - Yes: SB 141's "Where it stands": "No district has been judged against its targets yet, so the archive can't say
-    whether the system is working. … the Oregon Department of Education's first report on each district is due
-    Feb. 1, 2028 …"
+  what isn't known and why; one clause on what the answer decides, unless the section before it says so, or a link to
+  the section that does; what would count (the tests or steps, as a list when there are several); the next dated
+  event, what it settles and its source; and who makes the call. A new forecast or report changes the answer and the
+  date; its figures go to "What the sources say", so the section doesn't grow with each one.
+  - Yes: Reserves' "Whether an economic trigger is met", after "What a draw needs": "No forecast has met either
+    revenue trigger, and the archive can't tell whether the jobs trigger is met." Then the three tests as bullets,
+    the figures, the next forecasts' dates and which test each can settle, and "The Legislature decides whether a
+    trigger is met."
   - No: a section that lists the three trigger tests and each forecast's figures but never says where things stand
     or when that could change.
 - **Analysis sections a reader can scan.** Readers scan a page before they read it. A topic's `## Analysis` longer

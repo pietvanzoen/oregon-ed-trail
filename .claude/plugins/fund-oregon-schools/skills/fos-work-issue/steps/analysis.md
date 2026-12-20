@@ -35,7 +35,8 @@ Then, as the issue needs:
   titled by its H1. When the research changes what the page found, update the summary and description in the same
   PR.
 - A status section follows `STYLE.md`, "Status sections". Its next dated event is a row in `analysis/timeline.md`,
-  and an issue rechecks the section after that event, with a matching `Waits for:` line; open one if none exists.
+  and an issue labelled `blocked` rechecks the section after that event, with a matching `Waits for:` line; open
+  one if none exists.
 - Structured data in `analysis/data/<name>.csv` with a `source` column on every row: values copied from sources
   only. A total the document prints is a source value; one we add up is derived.
 - Every calculated value (per-row and totals) goes in `analysis/derived/<topic>.csv`, written only by a plain

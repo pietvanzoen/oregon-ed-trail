@@ -88,7 +88,7 @@ from common import (
 )
 
 SECTIONS = ["Analysis", "What the sources say", "Derived figures"]
-SECTION_WORDS, PAGE_WORDS = 600, 1300  # STYLE.md "Length": ~5 minutes at 238 words a minute, a part page at ~600
+SECTION_WORDS, PAGE_WORDS = 600, 1300  # STYLE.md "Length": ~5 min at 238 words a minute; long sections trim first
 WORD = re.compile(r"[A-Za-z0-9$%][\w'$%.,-]*")
 POINTER = re.compile(r"\([^()]*\bbelow\)")  # "(below)", "(sources below)", "(see … below)"
 DER_COLS = ["id", "value", "unit", "kind", "label", "method", "inputs", "assumptions"]
