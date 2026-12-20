@@ -2,8 +2,8 @@
 // The topic pages and the /topics/ list.
 
 import { escapeHtml } from "../../../assets/html.js";
-import { TOPIC_GROUPS } from "../entities.js";
 import { findOwnStance } from "../data.js";
+import { TOPIC_GROUPS } from "../entities.js";
 import { formatApAnyDate, formatBothSources } from "../format.js";
 import { Page, renderNumberTiles } from "../page.js";
 
