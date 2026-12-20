@@ -16,7 +16,9 @@ the stance, or the proposal with its amount, and its citation chip. A page with 
 sole proposer's own stance on their proposal, dated the same day (`about` = the proposal's id, `actor` = its
 `proposed_by`), is the same item: it shows as one Proposal row, worded as the stance (which carries no amount unless
 it states one), with both rows' sources. A later stance on it, or one from a co-proposer, stays its own Stance row.
-It sits after Our analysis, before What the sources say (at the end of a page without that section)
+`check_citations.py` warns on a topic-page heading or bold-lead bullet naming positions, stances or proposals, so a
+hand-written list doesn't come back. It sits after Our analysis, before What the sources say (at the end of a page
+without that section)
 (`site-11ty/src/_includes/archive/pages/topics.js`, `renderPositionsMarkdown`).
 
 ## Options weighed

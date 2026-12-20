@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import subprocess
 import unittest
 
@@ -721,11 +722,15 @@ class CheckCitations(ArchiveTest):
             "Text.\n\n### Positions on record\n\n- K said no.",
             sources="#### Stances, 2026\n\n- F [SRC:gov/test_page.html].\n",
         )
-        self.topic_page("b", "Text on the funding position of the state.")
+        self.topic_page(
+            "b", "Text on the funding position of the state.\n\n### What the fund holds\n\n- **Balance.** B."
+        )
+        self.topic_page("c", "Text.\n\n- **Proposals.** P asked for $1.")
         out = self.run_tool("check_citations.py").stdout
         assert 'a.md:13: heading "Positions on record"' in out, out
         assert 'a.md:19: heading "Stances, 2026"' in out, out
-        assert "b.md" not in out or "heading" not in out, out
+        assert 'c.md:13: bullet "Proposals."' in out, out
+        assert not re.search(r"b\.md:\d+: (heading|bullet)", out), out
 
     def test_pr_keeps_citations(self):
         # --kept: a citation that leaves every topic page fails; moving it to another page passes
