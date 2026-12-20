@@ -1,11 +1,11 @@
 ---
 name: fos-watch-triage
-description: Triage the open `watch-digest` issue in the oregon-ed-trail repo without the maintainer present — the new press releases, bills, hearings and changed archived documents the watch-sources Action found. Queues documents worth archiving on one sources PR that it never merges, opens issues for the rest, records each decision on the digest and closes it. Use in the weekly scheduled triage run, or when asked to "triage the watch digest".
+description: Triage the open `watch-digest` issue in the oregon-ed-trail repo without the maintainer present — the new press releases, newsletters, bills, hearings and changed archived documents the watch-sources Action found. Queues documents worth archiving on one sources PR that it never merges, opens issues for the rest, records each decision on the digest and closes it. Use in the weekly scheduled triage run, or when asked to "triage the watch digest".
 ---
 
 # Triage the watch digest
 
-The `watch-sources` Action (RUNBOOK, "Watched feeds") posts new press releases, bills, hearings and archived documents
+The `watch-sources` Action (RUNBOOK, "Watched feeds") posts new press releases, legislators' newsletters, bills, hearings and archived documents
 whose text changed to one open issue labelled `watch-digest`. This skill works through that issue in one unattended run. It
 follows `fos-lead` steps 0-3 and 5 for vetting and drafting, with the differences below, because nobody is there
 to answer a question.
@@ -38,6 +38,12 @@ one action and a one-line reason:
   research PR (`fos-lead` "Never": no analysis here).
 - **Press release off topic** (a keyword matched but it isn't about K-12 funding, the budget or results: a tribute,
   a campus policy, a federal health bill). → **Drop**.
+- **Newsletter** (from "New newsletters"; a legislator's email newsletter whose text matched a keyword): judge it
+  like a press release. This sandbox usually can't open the newsletter hosts (GovDelivery, Mailchimp, Constant
+  Contact), so queue the ones whose title or matched keywords point at the budget, the forecast, reserves, school
+  funding or results, path `legislature/newsletters/<member>_<YYYY-MM-DD>_<slug>.html`, and let the vetting agent read
+  the fetched copy; drop the rest ("newsletter off topic", e.g. matched only "school" on a holiday note). A line
+  that says "Text not read" → queue it if its title is on topic, otherwise drop it.
 - **Changed archived document**: compare the texts (`diff <dir>/_prior/<file>.txt <dir>/<file>.txt`, prior copy named
   in `sources/_versions_log.csv`). Navigation, dates on the page, vote tallies or a rename that changes no figure or
   statement → **Drop** ("page chrome"). A changed figure, date, rule or statement → check what cites it

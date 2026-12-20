@@ -67,8 +67,17 @@ open). Items it has looked at are listed in `watch/seen.txt`, so each one appear
 
 - **Add a feed:** a row in `watch/feeds.csv`: `kind` is `rss` for an RSS feed, or `links` for a page whose post links
   all contain `match` (the Governor's newsroom). Take the URL from a link on the agency's own page.
+- **Newsletters:** a `newsletters` row is a legislator's "Newsletters" list on their member site, read through
+  SharePoint's list feed: `https://www.oregonlegislature.gov/<member>/_layouts/15/listfeed.aspx?List=%7B<list id>%7D`.
+  The list id is the `ctx.listName` next to `ctx.ListTitle = "Newsletters"` (or "Offsite Newsletters") in the source
+  of the member's `Pages/news.aspx`. The feed shows only recently changed items, so an empty feed is normal. The
+  Action downloads each new newsletter and lists it if its text matches a keyword, or if it couldn't be read. Members'
+  press releases need no row of their own: the Legislature's press release feed carries every member's and caucus's.
+  Rows follow the 2027 chairs of the education, budget and revenue committees and the presiding officers; change them
+  when the chairs change.
 - **Hearings:** the `hearings` row queries the Legislature's open data API for the committees named in its
-  `$filter` (House and Senate Education, Ways and Means Education) and lists each held meeting once, linked to its
+  `$filter` (House and Senate Education, Ways and Means and its Education Subcommittee, the interim Emergency Board
+  and the Joint Committee on Public Education Appropriation) and lists each held meeting once, linked to its
   Meeting Materials page (video, agenda, Recording Log). Add a committee by adding its code to the filter. The
   recording's download link has to be copied from the player by hand (see "Hearing video" below); a digest comment
   that lists new hearings starts by mentioning the repo owner, so GitHub emails them.

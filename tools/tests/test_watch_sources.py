@@ -2,7 +2,7 @@ import os
 import unittest
 
 from helpers import PAGE, ArchiveTest
-from watch_sources import hearing_items, keywords, link_items, measure_items, rss_items, text_change
+from watch_sources import hearing_items, keywords, link_items, measure_items, newsletter_items, rss_items, text_change
 
 RSS = b"""<?xml version="1.0"?><rss version="2.0"><channel><title>Feed</title>
 <item><title>Statement on the Revenue Forecast</title><link>https://leg.x/a b.pdf</link>
@@ -17,6 +17,17 @@ MEASURES = b"""{"value": [
    "CatchLine": "Prohibits school districts from closing schools.", "RelatingTo": "Relating to school closures."},
   {"SessionKey": "2027R1", "MeasurePrefix": "HB", "MeasureNumber": 3001,
    "CatchLine": "Changes speed limits.", "RelatingTo": "Relating to highways."}]}"""
+
+# A member's SharePoint "Newsletters" list feed: the item has no title; the newsletter's link is in the description.
+# The channel title stands in for the newsletter's text, since the test server sends this same body for every URL.
+NEWSLETTERS = b"""<?xml version="1.0"?><rss version="2.0"><channel><title>School funding news</title>
+<item><title>(no title)</title><link>https://leg.x/m/Lists/newsletters/DispForm.aspx?ID=2</link>
+<description>&lt;div&gt;&lt;b&gt;URL and Title:&lt;/b&gt; &lt;a href="NEWS_URL/one"&gt;Last Newsletter &amp;#39;til Fall&lt;/a&gt;&lt;/div&gt;</description></item>
+<item><title>(no title)</title><link>https://leg.x/m/Lists/newsletters/DispForm.aspx?ID=1</link>
+<description>&lt;div&gt;&lt;b&gt;E-Newsletter:&lt;/b&gt; &lt;a href="NEWS_URL/gone"&gt;Week 2&lt;/a&gt;&lt;/div&gt;</description></item>
+<item><title>(no title)</title><link>https://leg.x/m/Lists/newsletters/DispForm.aspx?ID=0</link>
+<description>&lt;div&gt;no link yet&lt;/div&gt;</description></item>
+</channel></rss>"""
 
 
 class Helpers(unittest.TestCase):
@@ -72,6 +83,13 @@ class Helpers(unittest.TestCase):
             "Relating to school closures.",
         )
         assert len(measure_items(MEASURES)) == 2
+
+    def test_newsletter_items(self):
+        # title and URL from the link in the description, entities decoded; an item with no link is skipped
+        assert newsletter_items(NEWSLETTERS.replace(b"NEWS_URL", b"https://n.x")) == [
+            ("Last Newsletter 'til Fall", "https://n.x/one", ""),
+            ("Week 2", "https://n.x/gone", ""),
+        ]
 
     def test_text_change(self):
         # blank lines and spacing don't count; one line swapped is +1/-1, one line dropped is +0/-1
@@ -146,6 +164,21 @@ class WatchSources(ArchiveTest):
         PAGE["body"] = b'{"value": []}'
         r = self.run_tool("watch_sources.py", "--out", f"{self.root}/digest2.md")
         assert r.returncode == 0 and not os.path.exists(f"{self.root}/digest2.md"), r.stderr
+
+    def test_newsletters(self):
+        # every newsletter is read; listed if its text matches a keyword, or if it couldn't be read, never twice
+        PAGE["body"] = NEWSLETTERS.replace(b"NEWS_URL", self.url.encode())
+        self.write("watch/feeds.csv", f"name,kind,url,match\nSen. A newsletters,newsletters,{self.url},\n")
+        r = self.run_tool("watch_sources.py", "--out", f"{self.root}/digest.md")
+        assert r.returncode == 0, r.stderr
+        digest = self.read("digest.md")
+        assert "### New newsletters (2)" in digest, digest
+        assert f"- [Last Newsletter 'til Fall]({self.url}/one): Sen. A newsletters. Matched: school" in digest, digest
+        assert f"- [Week 2]({self.url}/gone): Sen. A newsletters. Text not read (HTTP 404" in digest, digest
+        assert f"item:{self.url}/gone" in self.read("watch/seen.txt")
+        PAGE["body"] = b'<?xml version="1.0"?><rss version="2.0"><channel><title>t</title></channel></rss>'
+        r = self.run_tool("watch_sources.py", "--out", f"{self.root}/digest2.md")
+        assert r.returncode == 0, r.stderr  # an empty list feed is normal, not a failed feed
 
     def test_feed_failure(self):
         self.write("watch/feeds.csv", f"name,kind,url,match\nGone feed,rss,{self.url}/gone,\n")

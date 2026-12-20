@@ -1,6 +1,6 @@
 name: watch-sources
 
-# Finds new school-funding press releases and bills, and education committee hearings, on the feeds in
+# Finds new school-funding press releases, newsletters and bills, and education and budget committee hearings, on the feeds in
 # watch/feeds.csv and archived documents whose text changed in the weekly refresh (tools/watch_sources.py), adds them to the open
 # `watch-digest` issue (or opens one), and commits watch/seen.txt. Triage of the digest happens in a separate
 # session (RUNBOOK, "Watched feeds"). Runs on GitHub's runners because cloud sandboxes usually can't reach

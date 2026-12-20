@@ -12,7 +12,9 @@ Archived files are cited as `[SRC:<path under sources/> p.<page>]` (`.claude/rul
        meeting's API record `legislature/olis/<session>/meeting_<committee code>_<YYYY-MM-DD-HHMM>.json` (both queued by
        `tools/olis_calendar.py`)
      - `legislature/bills/` measure text and staff measure summaries
-     - `legislature/press/` caucus and committee press releases; `legislature/appointments/` committee assignment memos;
+     - `legislature/press/` caucus and committee press releases; `legislature/newsletters/` a legislator's email
+       newsletter, as `<member>_<YYYY-MM-DD>_<slug>.html` (`<member>` as in `analysis/people/people.csv`);
+       `legislature/appointments/` committee assignment memos;
        `legislature/social/` an official's own social media post, caption text saved by hand, only as a last resort
        (see "Social media posts" below);
        `legislature/members/` legislators' official member pages and the member listings that link to them, and
