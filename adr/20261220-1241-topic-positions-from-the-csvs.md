@@ -12,9 +12,11 @@ rows from the CSVs; topic pages listed none.
 Each topic page gets a generated "Positions on record" card listing every `positions.csv` and `proposals.csv` row
 whose `mechanisms` overlap the page's `mechanisms:` front matter, newest first: a tag for its kind (Proposal or
 Stance) and one for each of its mechanisms, then who (linked to their people page when they have one), the date,
-the stance or proposal (with its amount) and its citation chip. A page with no matching rows gets no card. A
-proposer's own stance on their proposal (`about` = the proposal's id, actor among `proposed_by`) is the same item:
-it shows as one Proposal row, worded as the stance, with both sources. It sits after Our analysis, before What the documents say
+the stance, or the proposal with its amount, and its citation chip. A page with no matching rows gets no card. A
+sole proposer's own stance on their proposal, dated the same day (`about` = the proposal's id, `actor` = its
+`proposed_by`), is the same item: it shows as one Proposal row, worded as the stance (which carries no amount unless
+it states one), with both rows' sources. A later stance on it, or one from a co-proposer, stays its own Stance row.
+It sits after Our analysis, before What the sources say (at the end of a page without that section)
 (`site-11ty/src/_includes/archive/pages/topics.js`, `renderPositionsMarkdown`).
 
 ## Options weighed

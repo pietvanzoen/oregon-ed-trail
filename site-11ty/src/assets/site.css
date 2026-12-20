@@ -110,9 +110,9 @@ article>.box+h2{margin-top:16px}
 .box-short p{font-size:21px;line-height:1.5;padding:18px 24px 20px;margin:0}
 .box-analysis{background:var(--think)}
 .pos-tags{display:block;margin-bottom:2px}
-.mk{display:inline-block;font-size:13px;line-height:1.4;padding:1px 8px;border-radius:999px;margin-right:4px;background:var(--ground);color:var(--ink);font-weight:500}
-.mk-p{background:var(--deep);color:var(--white)}
-.mk-s{background:var(--line)}
+.pos-tag{display:inline-block;font-size:13px;line-height:1.4;padding:1px 8px;border-radius:999px;margin-right:4px;background:var(--ground);color:var(--ink);font-weight:500}
+.pos-tag-proposal{background:var(--deep);color:var(--white)}
+.pos-tag-stance{background:var(--line)}
 .box-analysis .h-icon{color:var(--ink)}
 .box-analysis .box-note{margin-top:-10px}
 .box h3:first-child{margin-top:0}

@@ -14,8 +14,7 @@ export function buildTopicPages(ctx, pages) {
     p.summaryHtml = e.summary && p.render(e.summary, `topics/${f}`); // before the body: the summary comes first on the page
     // the generated positions go after Our analysis, as their own card
     const pos = renderPositionsMarkdown(ctx, e.mechanisms);
-    const text = e.text.replace(/^## What the sources say/m, (h) => (pos ? `${pos}\n${h}` : h));
-    p.body = p.render(renderNumberTiles(text), `topics/${f}`);
+    p.body = p.render(renderNumberTiles(addPositionsMarkdown(e.text, pos)), `topics/${f}`);
     Object.assign(p, { summary: e.summary, line: e.summary, seo: e.seo, description: e.description });
     p.sourceFile = `analysis/topics/${f}`;
     const up = entities[e.parent];
@@ -75,21 +74,21 @@ export function renderPositionsMarkdown({ people, positions, proposals, mechanis
     list(names)
       .map((n) => (ids.has(n) ? `[[${n}]]` : escapeHtml(n)))
       .join(", ");
-  const props = proposals.filter(on);
-  // A proposer's own stance on their proposal is the same item: one row, worded as the stance, with both sources
-  const ownStance = (pr) => positions.find((r) => r.about === pr.id && list(pr.proposed_by).includes(r.actor));
-  const merged = new Set(props.map(ownStance).filter(Boolean));
+  // A sole proposer's stance on their proposal, the same day, is the same item: one row, worded as the stance
+  const props = proposals.filter(on).map((r) => ({
+    r,
+    own: positions.find((x) => x.about === r.id && x.actor === r.proposed_by && x.date === r.date),
+  }));
+  const merged = new Set(props.map((x) => x.own));
   const rows = [
-    ...props.map((r) => {
-      const own = ownStance(r);
-      return {
-        kind: "Proposal",
-        r,
-        who: r.proposed_by,
-        text: own ? own.stance : r.proposal + (r.amount ? ` (${r.amount})` : ""),
-        source: own ? `${r.source} ${own.source}` : r.source,
-      };
-    }),
+    ...props.map(({ r, own }) => ({
+      kind: "Proposal",
+      r,
+      who: r.proposed_by,
+      text: own ? own.stance : r.proposal + (r.amount ? ` (${r.amount})` : ""),
+      // both rows' sources, each tag once
+      source: own ? [...new Set(`${r.source} ${own.source}`.match(/\[[^\]]+\]/g))].join(" ") : r.source,
+    })),
     ...positions
       .filter((r) => on(r) && !merged.has(r))
       .map((r) => ({ kind: "Stance", r, who: r.actor, text: r.stance, source: r.source })),
@@ -97,13 +96,20 @@ export function renderPositionsMarkdown({ people, positions, proposals, mechanis
   if (!rows.length) return "";
   const name = (m) => escapeHtml(mechanisms.find((x) => x.id === m)?.name || m);
   const tags = (x) =>
-    `<span class="pos-tags"><span class="mk mk-${x.kind === "Proposal" ? "p" : "s"}">${x.kind}</span> ${list(
+    `<span class="pos-tags"><span class="pos-tag pos-tag-${x.kind.toLowerCase()}">${x.kind}</span> ${list(
       x.r.mechanisms,
     )
-      .map((m) => `<span class="mk">${name(m)}</span>`)
+      .map((m) => `<span class="pos-tag">${name(m)}</span>`)
       .join(" ")}<span class="vh">: </span></span>`;
   const line = (x) => `- ${tags(x)}${who(x.who)}, ${formatApAnyDate(x.r.date)}: ${toSentence(x.text)} ${x.source}`;
   return `## Positions on record {#positions}\n\n${rows.map(line).join("\n")}\n`;
+}
+
+// The card goes before What the sources say, or at the end of a page without that section
+export function addPositionsMarkdown(text, pos) {
+  if (!pos) return text;
+  const at = text.search(/^## What the sources say/m);
+  return at < 0 ? `${text}\n${pos}` : `${text.slice(0, at)}${pos}\n${text.slice(at)}`;
 }
 
 function toSentence(t) {

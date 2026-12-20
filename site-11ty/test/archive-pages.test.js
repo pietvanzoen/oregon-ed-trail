@@ -5,7 +5,7 @@ import { buildGlossaryPages } from "../src/_includes/archive/pages/glossary.js";
 import { buildHome } from "../src/_includes/archive/pages/home.js";
 import { buildListPages, renderTimelineMarkdown } from "../src/_includes/archive/pages/lists.js";
 import { buildPeoplePages } from "../src/_includes/archive/pages/people.js";
-import { renderPositionsMarkdown } from "../src/_includes/archive/pages/topics.js";
+import { addPositionsMarkdown, renderPositionsMarkdown } from "../src/_includes/archive/pages/topics.js";
 
 const base = {
   srcInfo: {},
@@ -503,14 +503,16 @@ describe("topic positions", () => {
     pos("lieber", "2026-05-07", "No reason", "[NEWS:n-1]", "esf;rdf"),
     pos("Oregon Business & Industry", "2026", "Against", "[SRC:b.pdf]", "rdf"),
     pos("kotek", "2026-12-01", "Elsewhere", "[SRC:c.pdf]", "ssf"),
-    pos("kotek", "2026-11-12", "Backs the bridge", "[NEWS:k-3]", "esf", "bridge"),
+    pos("kotek", "2026-11-12", "Backs the bridge", "[NEWS:k-2] [NEWS:k-3]", "esf", "bridge"),
+    pos("kotek", "2026-12-05", "Still backs it", "[NEWS:k-4]", "esf", "bridge"),
+    pos("lieber", "2026-11-02", "Backs the buy-down", "[NEWS:l-2]", "esf", "pers"),
     pos("Senate Republican Caucus", "2026-11-12", "Against the bridge", "[NEWS:s-1]", "esf", "bridge"),
   ];
   const proposals = [
     {
       id: "pers",
       proposal: "Buy down PERS",
-      proposed_by: "PPS",
+      proposed_by: "PPS; lieber",
       date: "2026-11-02",
       mechanisms: "esf;pers",
       amount: "$500M",
@@ -519,7 +521,7 @@ describe("topic positions", () => {
     {
       id: "bridge",
       proposal: "Use it as a bridge",
-      proposed_by: "kotek; lieber",
+      proposed_by: "kotek",
       date: "2026-11-12",
       mechanisms: "esf",
       amount: "",
@@ -528,22 +530,32 @@ describe("topic positions", () => {
   ];
   const ctx = { people, positions, proposals, mechanisms };
   const tags = (kind, ...ms) =>
-    `<span class="pos-tags"><span class="mk mk-${kind === "Proposal" ? "p" : "s"}">${kind}</span> ${ms.map((m) => `<span class="mk">${m}</span>`).join(" ")}<span class="vh">: </span></span>`;
-  it("lists the rows on the page's mechanisms, newest first, tagged with kind and mechanisms", () =>
+    `<span class="pos-tags"><span class="pos-tag pos-tag-${kind.toLowerCase()}">${kind}</span> ${ms.map((m) => `<span class="pos-tag">${m}</span>`).join(" ")}<span class="vh">: </span></span>`;
+  it("lists the rows on the page's mechanisms, newest first, tagged; a sole proposer's same-day stance merges into the proposal", () =>
     assert.equal(
       renderPositionsMarkdown(ctx, ["esf", "rdf"]),
       [
         "## Positions on record {#positions}",
         "",
-        `- ${tags("Proposal", "ESF")}[[kotek]], [[lieber]], Nov. 12, 2026: Backs the bridge. [NEWS:k-2] [NEWS:k-3]`,
+        `- ${tags("Stance", "ESF")}[[kotek]], Dec. 5, 2026: Still backs it. [NEWS:k-4]`,
+        `- ${tags("Proposal", "ESF")}[[kotek]], Nov. 12, 2026: Backs the bridge. [NEWS:k-2] [NEWS:k-3]`,
         `- ${tags("Stance", "ESF")}Senate Republican Caucus, Nov. 12, 2026: Against the bridge. [NEWS:s-1]`,
-        `- ${tags("Proposal", "ESF", "PERS")}PPS, Nov. 2, 2026: Buy down PERS ($500M). [NEWS:o-1]`,
+        `- ${tags("Proposal", "ESF", "PERS")}PPS, [[lieber]], Nov. 2, 2026: Buy down PERS ($500M). [NEWS:o-1]`,
+        `- ${tags("Stance", "ESF")}[[lieber]], Nov. 2, 2026: Backs the buy-down. [NEWS:l-2]`,
         `- ${tags("Stance", "ESF", "RDF")}[[lieber]], May 7, 2026: No reason. [NEWS:n-1]`,
         `- ${tags("Stance", "ESF")}[[kotek]], April 2026: Open to it. [SRC:a.pdf p.2]`,
         `- ${tags("Stance", "RDF")}Oregon Business &#38; Industry, 2026: Against. [SRC:b.pdf]`,
         "",
       ].join("\n"),
     ));
+  it("puts the card before What the sources say, or at the end without it", () => {
+    assert.equal(
+      addPositionsMarkdown("# T\n\n## Analysis\n\nA\n\n## What the sources say\n\nB\n", "P\n"),
+      "# T\n\n## Analysis\n\nA\n\nP\n\n## What the sources say\n\nB\n",
+    );
+    assert.equal(addPositionsMarkdown("# T\n\nA\n", "P\n"), "# T\n\nA\n\nP\n");
+    assert.equal(addPositionsMarkdown("# T\n", ""), "# T\n");
+  });
   it("is empty for a page with no matching rows", () => assert.equal(renderPositionsMarkdown(ctx, ["qem"]), ""));
   it("is empty for a page with no mechanisms", () => assert.equal(renderPositionsMarkdown(ctx, []), ""));
 });
