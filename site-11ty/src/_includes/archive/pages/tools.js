@@ -2,6 +2,7 @@
 // The /tools/ pages: the formula calculator and the list.
 import path from "node:path";
 import { buildCsvFile } from "../../../assets/calculator-csv.js";
+import { CAP_VALUES } from "../../../assets/calculator-link.js";
 import {
   buildGroups,
   buildOutsideRow,
@@ -240,7 +241,7 @@ export function buildToolPages(ctx, pages) {
   const p = new Page(ctx, "tool:formula-calculator", URL_PATH, "State School Fund formula calculator");
   const smallField = `<div class="calc-field"><label for="w-small">${LABELS.small}</label><input id="w-small" name="small" type="number" min="${getWeightBounds("small")[0]}" max="${getWeightBounds("small")[1]}" step="0.1" value="1" inputmode="decimal" aria-describedby="w-small-hint w-small-error"><p id="w-small-hint" class="calc-hint">Scales the set amounts the law adds for remote small elementary schools and small high schools, from 0.5 to 2. Current law: 1.00, at which they add ${Math.round(students.small).toLocaleString("en-US")} weighted students to the 2026-27 count.</p><p id="w-small-diff" class="calc-delta"></p><p id="w-small-error" class="calc-error" aria-live="polite"></p></div>`;
   // the special education cap, from 11% to 20% or none (#396)
-  const capOptions = [...Array.from({ length: 10 }, (_, i) => [String(11 + i), `${11 + i}%`]), ["none", "No cap"]]
+  const capOptions = CAP_VALUES.map((v) => [v, v === "none" ? "No cap" : `${v}%`])
     .map(([v, label]) => `<option value="${v}"${v === formatCapValue(LAW_CAP) ? " selected" : ""}>${label}</option>`)
     .join("");
   const overCap = model.districts.filter((d) => d.iep.cur.child > d.counts.cur.sped).length;
@@ -262,7 +263,7 @@ export function buildToolPages(ctx, pages) {
 The results are our own illustrative calculation, not department figures. Student counts stay as the department counted them; only the weights and the special education cap change.`,
       "tools/formula-calculator",
     ) +
-    `<h2>Weights and cap to try</h2><div id="calc-form" class="calc-form">${form}<p class="calc-actions"><button type="button" id="calc-reset" class="btn btn-2">Back to current law</button></p></div>` +
+    `<h2>Weights and cap to try</h2><div id="calc-form" class="calc-form">${form}<p class="calc-actions"><button type="button" id="calc-reset" class="btn btn-2">Back to current law</button> <button type="button" id="calc-share" class="btn btn-2">Share this calculation</button> <span id="calc-share-status" class="calc-hint" role="status"></span></p></div>` +
     `<details class="calc-why"><summary>Why only these weights?</summary>${p.render(
       `These five are the only per-student weights the department prints with a student count for every district ${B}. Special education here includes students the department approved above the 11% cap, which has its own box. The law gives 0.25 to students in poverty, in foster care and in facilities for neglected and delinquent children in one term, but counts poverty from Census Bureau data and the other two from the Department of Human Services ${ORS}. The department prints poverty on its own line and the other two together ${B}, so each line has its own box.
 

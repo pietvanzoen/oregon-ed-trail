@@ -3,6 +3,7 @@
 // calculator-view.js, and writes the results back.
 
 import { buildCsvFile } from "./calculator-csv.js";
+import { encodeQuery, parseQuery } from "./calculator-link.js";
 import {
   buildGroups,
   buildOutsideRow,
@@ -52,6 +53,7 @@ const $ = (id) => document.getElementById(id);
 const heads = [...document.querySelectorAll(".calc-sort")];
 let sort = { key: "name", dir: 1 };
 let said;
+let linked;
 // current law's results, for the side-by-side figures, and each weight's students statewide (2026-27 count)
 const law = computeResults(model, model.weights);
 const bySize = model.districts.map((d) => getSizeGroup(d.admr.cur));
@@ -149,6 +151,10 @@ function update(shout = false) {
   $("calc-none").textContent = s.none;
   last = { r, s, weights, cap };
   drawChart();
+  $("calc-share-status").textContent = "";
+  // the address follows the form once typing pauses (Safari throws past 100 replaceState calls in 10 seconds)
+  clearTimeout(linked);
+  linked = setTimeout(() => history.replaceState(history.state, "", getLink() + location.hash), 600);
   // one spoken summary, once typing pauses, in place of three bare live numbers
   clearTimeout(said);
   said = setTimeout(() => {
@@ -185,6 +191,30 @@ function update(shout = false) {
   $("calc-sum").textContent = formatSumNote(all, r);
   $("calc-shown").textContent = query.trim() ? `${rows.length} of ${all.length} rows` : "";
 }
+
+// this page's address with the weights and cap in the boxes; without the hash, so a shared link opens at the top
+function getLink() {
+  return location.pathname + encodeQuery(location.search, last.weights, last.cap, model.weights);
+}
+// the device's share sheet where there is one, otherwise the clipboard
+$("calc-share").addEventListener("click", async () => {
+  const url = new URL(getLink(), location.href).href;
+  const status = $("calc-share-status");
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: document.title, url });
+      return;
+    } catch (e) {
+      if (e.name === "AbortError") return; // the reader closed the share sheet
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    status.textContent = "Link copied.";
+  } catch {
+    status.textContent = "Couldn't copy the link. Copy it from the address bar.";
+  }
+});
 
 // the CSV of every step at the weights and cap in the boxes, saved from the page; the status goes to the live region
 $("calc-csv").addEventListener("click", () => {
@@ -247,7 +277,13 @@ $("calc-reset").addEventListener("click", () => {
   $("w-cap").value = formatCapValue(LAW_CAP);
   update(true);
 });
-update(true); // a browser can restore changed weights on back or reload
+// a link's weights and cap fill the form; with no query, keep what the browser restored on back or reload
+if (location.search) {
+  const shared = parseQuery(location.search, model.weights);
+  for (const k of KEYS) $(`w-${k}`).value = shared.weights[k];
+  $("w-cap").value = formatCapValue(shared.cap);
+}
+update(true);
 // the chart is drawn to the box's width in pixels, so redraw only it, and only when that width changes
 let drawnAt = $("calc-scatter").clientWidth;
 const chartSize = new ResizeObserver(() => {
