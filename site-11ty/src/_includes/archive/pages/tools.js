@@ -263,7 +263,7 @@ export function buildToolPages(ctx, pages) {
 The results are our own illustrative calculation, not department figures. Student counts stay as the department counted them; only the weights and the special education cap change.`,
       "tools/formula-calculator",
     ) +
-    `<h2>Weights and cap to try</h2><div id="calc-form" class="calc-form">${form}<p class="calc-actions"><button type="button" id="calc-reset" class="btn btn-2">Back to current law</button> <button type="button" id="calc-share" class="btn btn-2">Share this calculation</button> <span id="calc-share-status" class="calc-hint" role="status"></span></p></div>` +
+    `<h2>Weights and cap to try</h2><div id="calc-form" class="calc-form">${form}<p class="calc-actions"><button type="button" id="calc-reset" class="btn btn-2">${renderIcon("reset")}Back to current law</button> <button type="button" id="calc-share" class="btn btn-2 btn-blue">${renderIcon("send")}Share this calculation</button> <span id="calc-share-status" class="calc-hint" role="status"></span></p></div>` +
     `<details class="calc-why"><summary>Why only these weights?</summary>${p.render(
       `These five are the only per-student weights the department prints with a student count for every district ${B}. Special education here includes students the department approved above the 11% cap, which has its own box. The law gives 0.25 to students in poverty, in foster care and in facilities for neglected and delinquent children in one term, but counts poverty from Census Bureau data and the other two from the Department of Human Services ${ORS}. The department prints poverty on its own line and the other two together ${B}, so each line has its own box.
 
@@ -342,7 +342,7 @@ The tables below show one district's students, the weight each group gets and th
         model.ratio,
       ),
     )}</tbody></table></section>` +
-    `<p class="calc-actions"><button type="button" id="calc-csv" class="btn btn-2">Download this calculation (CSV)</button></p>` +
+    `<p class="calc-actions"><button type="button" id="calc-csv" class="btn btn-2 btn-line">${renderIcon("download")}Download as CSV</button></p>` +
     `<p class="calc-hint">The file has a row for every district and a column for every step above, at the weights and cap you set. <a href="${URL_PATH}${current.name}" download>Download the current-law file</a>, which works without JavaScript. A spreadsheet set to use a comma for decimals may misread the numbers.</p>` +
     p.render(
       `## Method and data
@@ -370,7 +370,7 @@ The [method page](${METHOD_URL}) gives [every step as a spreadsheet formula](${M
   const capDock = `<p class="calc-dock-f"><label for="d-cap">Special education cap</label><select id="d-cap" data-k="cap">${capOptions}</select></p>`;
   const dock = dockField(DOCK[0]) + capDock + DOCK.slice(1).map(dockField).join("");
   Object.assign(p, {
-    sideEnd: `<section class="box side-box calc-dock" aria-labelledby="dock-h"><h2 class="side-title" id="dock-h">Change weights and cap</h2><div id="calc-dock">${dock}</div><p class="calc-dock-f"><button type="button" id="calc-dock-reset" class="btn btn-2">Back to current law</button></p></section>`,
+    sideEnd: `<section class="box side-box calc-dock" aria-labelledby="dock-h"><h2 class="side-title" id="dock-h">Change weights and cap</h2><div id="calc-dock">${dock}</div><p class="calc-dock-f"><button type="button" id="calc-dock-reset" class="btn btn-2">${renderIcon("reset")}Back to current law</button></p></section>`,
     sourceFile: [DATA, STATE, IDS, "site-11ty/src/assets/ssf-formula.js"],
     seo: "Oregon school funding formula calculator",
     description:

@@ -15,7 +15,7 @@ Work happens on `site-11ty/` (#155). Light only, no dark mode for now.
 | Deep blue | `#003087` | link hover, figures in number tiles, kind labels on cards |
 | Ink | `#212b32` | body text |
 | Muted | `#4c6272` | secondary text ("Our interpretation, not a source", dates) |
-| Ground | `#f0f4f5` | page background, number tiles, secondary buttons |
+| Ground | `#f0f4f5` | page background, number tiles, secondary buttons (a third level: white with a 2px Blue outline and Blue text, `.cta-2`, `.btn-line`) |
 | White | `#ffffff` | cards |
 | Analysis | `#fff4cc` | "Our analysis" card and inline "Our analysis:" highlight |
 | Accent | `#ffb81c` | the logo mark's dot only (decorative; never carries text) |
@@ -60,7 +60,8 @@ white rounded square with a dotted trail in blue ending in a gold dot (see the m
   timeline or What's new, keep the topic bookmark); the home page's four entry points decision, dollar,
   share and school; calendar (coming-up date); capitol (an act or vote of the Legislature), signed (an official's signed declaration
   or order) and trigger (an economic trigger), first on the Education Stability Fund diagram; up, down, diff and divide (calculator only, always with a signed
-  number and its word); search, chevron and close (controls).
+  number and its word); reset, send and download (the calculator's Back to current law, Share and CSV buttons, added at the
+  maintainer's request on one page); search, chevron and close (controls).
 - **No icon marks a stance, a rating or a judgement**: no ticks, crosses, warning signs, stars, scales or targets,
   and never red and green. Direction arrows are blue (more) and orange (less).
 - **Not icons:** navigation, units ($ and % are their own symbols), venues, stances and promise ratings stay text;
