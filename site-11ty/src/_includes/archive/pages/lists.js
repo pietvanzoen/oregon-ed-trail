@@ -5,7 +5,7 @@ import path from "node:path";
 import { escapeHtml } from "../../../assets/html.js";
 import { renderIcon } from "../../icons.js";
 import { BLOB, CONTACT, REPO, RESEARCH_ISSUES } from "../../site.js";
-import { formatApDate, formatApMonth } from "../format.js";
+import { formatApAnyDate, formatApDate, formatApMonth } from "../format.js";
 import { Page } from "../page.js";
 import { parseTimelineRows, renderFeedBox, renderTypeLabel, toIcsCalendar } from "../timeline.js";
 
@@ -213,7 +213,6 @@ function buildSourcesPage(ctx, pages) {
   // Newest first within each publisher; a document with no date goes last
   const date = (p) => srcInfo[p]?.date || ""; // the queue date wins: it corrects the manifest's
   const newest = (a, b) => date(b).localeCompare(date(a)) || a.localeCompare(b);
-  const when = (d) => (d.length === 10 ? formatApDate(d) : d.length === 7 ? formatApMonth(d) : d);
   const html = [
     `<p>Every document the analysis cites, by publisher: dated ones newest first, then the rest. <strong>Original</strong> opens the publisher's copy; <strong>Archived copy</strong> is the version saved in this repository, kept in case the original changes or disappears.</p>`,
     `<p class="list-filter" hidden><label for="list-filter">Filter documents and news</label><input id="list-filter" type="search" autocomplete="off" aria-describedby="list-filter-n"><span id="list-filter-n" class="list-filter-n" aria-live="polite"></span></p>`,
@@ -226,7 +225,7 @@ function buildSourcesPage(ctx, pages) {
         .map((p) => {
           const r = manifest[p];
           return li(
-            `<strong>${escapeHtml(srcInfo[p]?.title || path.basename(p))}</strong>${date(p) ? ` · ${when(date(p))}` : ""} · <a href="${escapeHtml(r.final_url || r.url)}">Original</a> · <a href="${escapeHtml(r.stored_at || `${BLOB}sources/${p}`)}">Archived copy</a> <span class="muted">${escapeHtml(p)}</span>`,
+            `<strong>${escapeHtml(srcInfo[p]?.title || path.basename(p))}</strong>${date(p) ? ` · ${formatApAnyDate(date(p))}` : ""} · <a href="${escapeHtml(r.final_url || r.url)}">Original</a> · <a href="${escapeHtml(r.stored_at || `${BLOB}sources/${p}`)}">Archived copy</a> <span class="muted">${escapeHtml(p)}</span>`,
           );
         })
         .join("")}</ul>`,
@@ -239,7 +238,7 @@ function buildSourcesPage(ctx, pages) {
       .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
       .map((r) =>
         li(
-          `<strong><a href="${escapeHtml(r.url)}">${escapeHtml(r.title || r.id)}</a></strong> · ${escapeHtml(r.outlet || "")}, ${when(r.date || "")}<br>${escapeHtml(r.summary || "")}`,
+          `<strong><a href="${escapeHtml(r.url)}">${escapeHtml(r.title || r.id)}</a></strong> · ${escapeHtml(r.outlet || "")}, ${formatApAnyDate(r.date || "")}<br>${escapeHtml(r.summary || "")}`,
         ),
       )
       .join("")}</ul>`,

@@ -5,6 +5,7 @@ import {
   computeNiceScale,
   escapeRegex,
   formatAmount,
+  formatApAnyDate,
   formatApDate,
   formatApMonth,
   formatMoney,
@@ -111,4 +112,9 @@ describe("patterns", () => {
     ]));
   it("escapes text to match it literally", () =>
     assert.ok(new RegExp(`^${escapeRegex("a.b (c)* $1")}$`).test("a.b (c)* $1")));
+});
+
+describe("formatApAnyDate", () => {
+  it("keeps the precision the data gives", () =>
+    assert.deepEqual(["2026-12-01", "2026-04", "2026"].map(formatApAnyDate), ["Dec. 1, 2026", "April 2026", "2026"]));
 });

@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import subprocess
 import unittest
 
@@ -713,6 +714,23 @@ class CheckCitations(ArchiveTest):
         assert not any("fine.md" in x and "words" in x for x in out.splitlines()), out
         out = self.run_tool("check_citations.py", "--lengths").stdout
         assert "over.md 760 610 " in out and "part.md 1350 700 " in out, out
+
+    def test_positions_heading_warns(self):
+        # STYLE.md "Positions": no section of positions anywhere on a topic page; the generated card lists them
+        self.topic_page(
+            "a",
+            "Text.\n\n### Positions on record\n\n- K said no.",
+            sources="#### Stances, 2026\n\n- F [SRC:gov/test_page.html].\n",
+        )
+        self.topic_page(
+            "b", "Text on the funding position of the state.\n\n### What the fund holds\n\n- **Balance.** B."
+        )
+        self.topic_page("c", "Text.\n\n- **Proposals.** P asked for $1.")
+        out = self.run_tool("check_citations.py").stdout
+        assert 'a.md:13: heading "Positions on record"' in out, out
+        assert 'a.md:19: heading "Stances, 2026"' in out, out
+        assert 'c.md:13: bullet "Proposals."' in out, out
+        assert not re.search(r"b\.md:\d+: (heading|bullet)", out), out
 
     def test_pr_keeps_citations(self):
         # --kept: a citation that leaves every topic page fails; moving it to another page passes

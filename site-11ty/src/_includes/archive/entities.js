@@ -86,6 +86,7 @@ function buildTopicEntity(f, { data, content: text }) {
     // An overview page covers a whole system; a part page names it in `parent` (adr/20261213-2348-overview-and-part-topic-pages.md)
     parent: data.parent ? `topic:${String(data.parent).trim()}` : "",
     order: data.order ?? "",
+    mechanisms: data.mechanisms || [],
   };
 }
 
