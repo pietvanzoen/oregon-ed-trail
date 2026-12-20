@@ -263,7 +263,7 @@ export function buildToolPages(ctx, pages) {
 The results are our own illustrative calculation, not department figures. Student counts stay as the department counted them; only the weights and the special education cap change.`,
       "tools/formula-calculator",
     ) +
-    `<h2>Weights and cap to try</h2><div id="calc-form" class="calc-form">${form}<p class="calc-actions"><button type="button" id="calc-reset" class="btn btn-2">${renderIcon("reset")}Back to current law</button> <button type="button" id="calc-share" class="btn btn-2 btn-blue">${renderIcon("send")}Share this calculation</button> <span id="calc-share-status" class="calc-hint" role="status"></span></p></div>` +
+    `<h2>Weights and cap to try</h2><div id="calc-form" class="calc-form">${form}<p class="calc-actions"><button type="button" id="calc-reset" class="btn btn-2">${renderIcon("reset")}Back to current law</button></p></div>` +
     `<details class="calc-why"><summary>Why only these weights?</summary>${p.render(
       `These five are the only per-student weights the department prints with a student count for every district ${B}. Special education here includes students the department approved above the 11% cap, which has its own box. The law gives 0.25 to students in poverty, in foster care and in facilities for neglected and delinquent children in one term, but counts poverty from Census Bureau data and the other two from the Department of Human Services ${ORS}. The department prints poverty on its own line and the other two together ${B}, so each line has its own box.
 
@@ -278,6 +278,8 @@ The results are our own illustrative calculation, not department figures. Studen
     `<div><dt>${renderIcon("up", "i calc-i-up")}Money shifted</dt><dd><span id="calc-gain">$0</span><span class="calc-hint"><span id="calc-gain-pct">0.00%</span> of the ${billions(model.pot)} the formula shares in 2026-27.</span></dd></div>` +
     `<div><dt>${renderIcon("down", "i calc-i-down")}Cost to hold every district harmless</dt><dd><span id="calc-hold">$0</span><span class="calc-hint">What the state would add, on top of the formula, so no district gets less than the department's estimate.</span></dd></div>` +
     `<div><dt>Districts</dt><dd><span id="calc-counts">0 more, 0 less</span><span class="calc-hint"><span id="calc-none">${base.rows.length}</span> with no change.</span></dd></div></dl><p id="calc-say" class="vh" aria-live="polite"></p>` +
+    `<p class="calc-actions"><button type="button" id="calc-share" class="btn btn-2 btn-blue">${renderIcon("send")}Share this calculation</button> <button type="button" id="calc-csv" class="btn btn-2 btn-line">${renderIcon("download")}Download as CSV</button> <span id="calc-share-status" class="calc-hint" role="status"></span></p>` +
+    `<p class="calc-hint">The file has a row for every district and a column for every step of the worked example further down, at the weights and cap you set. <a href="${URL_PATH}${current.name}" download>Download the current-law file</a>, which works without JavaScript. A spreadsheet set to use a comma for decimals may misread the numbers.</p>` +
     `<div class="calc-notes">${p.render(
       `**One school year.** These figures are for 2026-27, the second year of the 2025-27 budget. The Legislature sets the State School Fund for two years: ${billions(state.ssf_2025_27)} for school districts and education service districts in 2025-27, split 49/51 between the years, so ${billions(state.ssf_2026_27)} in 2026-27 ${E} [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.2]. The formula's total also counts local revenue, mostly property taxes.
 
@@ -342,8 +344,6 @@ The tables below show one district's students, the weight each group gets and th
         model.ratio,
       ),
     )}</tbody></table></section>` +
-    `<p class="calc-actions"><button type="button" id="calc-csv" class="btn btn-2 btn-line">${renderIcon("download")}Download as CSV</button></p>` +
-    `<p class="calc-hint">The file has a row for every district and a column for every step above, at the weights and cap you set. <a href="${URL_PATH}${current.name}" download>Download the current-law file</a>, which works without JavaScript. A spreadsheet set to use a comma for decimals may misread the numbers.</p>` +
     p.render(
       `## Method and data
 
