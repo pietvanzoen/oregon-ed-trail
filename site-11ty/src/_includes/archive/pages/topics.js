@@ -74,11 +74,7 @@ export function renderPositionsMarkdown({ people, positions, proposals, mechanis
     list(names)
       .map((n) => (ids.has(n) ? `[[${n}]]` : escapeHtml(n)))
       .join(", ");
-  // A sole proposer's stance on their proposal, the same day, is the same item: one row, worded as the stance
-  const props = proposals.filter(on).map((r) => ({
-    r,
-    own: positions.find((x) => x.about === r.id && x.actor === r.proposed_by && x.date === r.date),
-  }));
+  const props = proposals.filter(on).map((r) => ({ r, own: findOwnStance(positions, r) }));
   const merged = new Set(props.map((x) => x.own));
   const rows = [
     ...props.map(({ r, own }) => ({
@@ -86,8 +82,7 @@ export function renderPositionsMarkdown({ people, positions, proposals, mechanis
       r,
       who: r.proposed_by,
       text: own ? own.stance : r.proposal + (r.amount ? ` (${r.amount})` : ""),
-      // both rows' sources, each tag once
-      source: own ? [...new Set(`${r.source} ${own.source}`.match(/\[[^\]]+\]/g))].join(" ") : r.source,
+      source: own ? formatBothSources(r.source, own.source) : r.source,
     })),
     ...positions
       .filter((r) => on(r) && !merged.has(r))
@@ -103,6 +98,17 @@ export function renderPositionsMarkdown({ people, positions, proposals, mechanis
       .join(" ")}<span class="vh">: </span></span>`;
   const line = (x) => `- ${tags(x)}${who(x.who)}, ${formatApAnyDate(x.r.date)}: ${toSentence(x.text)} ${x.source}`;
   return `## Positions on record {#positions}\n\n${rows.map(line).join("\n")}\n`;
+}
+
+// A sole proposer's stance on their proposal, the same day, is the same item: topic cards and people pages show one
+// row, worded as the stance, with both rows' sources (adr/20261220-1241-topic-positions-from-the-csvs.md)
+export function findOwnStance(positions, r) {
+  return positions.find((x) => x.about === r.id && x.actor === r.proposed_by && x.date === r.date);
+}
+
+// Both rows' sources, each tag once
+export function formatBothSources(a, b) {
+  return [...new Set(`${a} ${b}`.match(/\[[^\]]+\]/g))].join(" ");
 }
 
 // The card goes before What the sources say, or at the end of a page without that section
