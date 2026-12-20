@@ -191,6 +191,18 @@ def check_length(rel, lines, part_page, warnings):
         warnings.append(f"{rel}:{n}: {text} pointer in Our analysis; name the fact or cite it inline")
 
 
+def check_positions_headings(rel, lines, warnings):
+    """STYLE.md "Positions": a topic page has no section of positions or stances, in any part; they are rows in
+    positions.csv and proposals.csv, which the page's generated card lists (#546)."""
+    for n, line in lines:
+        head = line.lstrip("#").strip()
+        if line.startswith("#") and re.search(r"\b(positions?|stances?)\b", head, re.IGNORECASE):
+            warnings.append(
+                f'{rel}:{n}: heading "{head}": positions get no section of their own; add rows to '
+                'analysis/positions.csv or proposals.csv, which the page lists (STYLE.md, "Positions")'
+            )
+
+
 def rounds_to(value, shown):
     """True if value, rounded to the precision shown ("22,100" -> hundreds, "4.0" -> tenths), equals shown."""
     d = Decimal(shown)
@@ -335,6 +347,7 @@ def main():
                         errors.append(f"{rel}: group {meta['group']} isn't one of {'; '.join(TOPIC_GROUPS)}")
                     check_sections(rel, body_lines, news_text, errors, warnings)
                     check_length(rel, body_lines, "parent" in meta, warnings)
+                    check_positions_headings(rel, body_lines, warnings)
                 elif os.path.dirname(full) == os.path.join(ANALYSIS, "people"):
                     check_front_matter(rel, meta, body, {"description"}, errors, warnings)
                 elif os.path.dirname(full) == os.path.join(ANALYSIS, "guides"):

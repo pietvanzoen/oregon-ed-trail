@@ -117,9 +117,6 @@ any district's page [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf].
   The department says that figure is the grant per extended weighted student
   [SRC:ode/correspondence/2026-11-24_ode-ssf-coordinator-reply_charter-schools-rate.txt]; see
   `topics/virtual-charters.md`.
-- At a Nov. 6, 2026, press conference Gov. Tina Kotek said, as quoted by KATU: "Maybe enrollment is the wrong
-  marker. That was established almost 30 years ago. Maybe it has to be student need." She called rethinking it "a
-  longer conversation than what is happening in districts right now" [NEWS:NEWS-2026-katu-kotek-pps-1].
 - **Enrollment as the basis.** The formula counts students by weighted average daily membership: the district's
   average enrollment plus extra weight for some students, such as 1.0 for each student in special education and 0.5
   for each English learner [SRC:legislature/ors/ors327.html].
