@@ -186,7 +186,8 @@ can be `none stated` when someone was asked and declined. Only stances on the re
   including letters filed as testimony in OLIS), `letter` (a formal letter to deciders not filed as testimony),
   `official document` (something an office publishes: FAQ, executive order, budget, report), `press release`,
   `remarks` (spoken: press conference, interview, forum, hearing remarks; usually known through a news record),
-  `commentary` (op-ed, column, newsletter) or `post` (social media). Every row has one.
+  `commentary` (op-ed, column, newsletter) or `post` (social media, only as a last resort: a post is a lead,
+  `.claude/rules/sources.md`, "Social media posts"). Every row has one.
 - **Which stances count.** Record a stance only if all three hold:
   - (a) it's on the record: in a primary document in the archive, or in a news record that quotes the actor or
     reports what they said, attributed to them (venue `remarks`, or whatever the record shows). A reporter's
