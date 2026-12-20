@@ -56,25 +56,38 @@ The archive has no source that says whether paying down districts' pension costs
 
 ### Whether an economic trigger is met
 
-The constitution sets three economic triggers: a quarterly forecast putting current-budget General Fund revenue at
-least 2% below the forecast the budget was built on (the 2% test); a decline in payroll jobs for two or more quarters
-in a row within the last 12 months (the jobs test); or the budget period's last forecast putting General Fund money for
-the next budget at least 3% below current appropriations (the 3% test)
-[SRC:legislature/constitution/oregon-constitution.html]. No 2025-27 forecast through December 2026 has met the 2% test:
-the largest drop from the forecast the budget was built on was 1.76%, in September 2025
-[SRC:fiscal/oea/2025-09_forecast.pdf p.27] [DER:reserves/esf_2pct_gross_max_decline]. The 3% test waits for the
-period's last forecast; the December 2026 forecast puts 2027-29 revenue about 13.5% above current appropriations, our
-estimate [DER:reserves/esf_3pct_2026-12].
+No forecast has met either revenue trigger, and the archive can't tell whether the jobs trigger is met. The
+constitution sets three economic triggers [SRC:legislature/constitution/oregon-constitution.html]:
 
-The jobs test is the open one. The forecasters' first estimates showed payroll jobs falling in January-March and
-April-June 2026 [SRC:fiscal/oea/2026-06_forecast.pdf p.48] [SRC:fiscal/oea/2026-09_forecast.pdf p.47], but the
-September 2026 forecast raised the January-March figure [SRC:fiscal/oea/2026-09_forecast.pdf p.49], and the archive
-can't say whether that quarter still shows a decline.
+- **The 2% test:** a quarterly forecast puts General Fund revenue for the current budget at least 2% below the
+  forecast the budget was built on.
+- **The jobs test:** payroll jobs decline for two or more quarters in a row within the last 12 months.
+- **The 3% test:** the budget period's last forecast puts General Fund money for the next budget at least 3% below
+  current appropriations.
 
-The last two 2025-27 forecasts are set for Feb. 24 and May 12, 2027, dates the forecasters call tentative
-[SRC:fiscal/oea/2027_forecast-calendar.pdf p.1]. The Legislature makes the finding, and no archived source from the
-Legislative Fiscal Office, the Legislative Revenue Office, the forecasters or Legislative Counsel (the Legislature's
-lawyers) says whether any trigger is met now.
+None of the six 2025-27 forecasts through the December 2026 forecast has met the 2% test. The largest decline in gross
+General Fund revenue from the forecast the budget was built on was 1.76%, in the September 2025 forecast
+[SRC:fiscal/oea/2025-09_forecast.pdf p.27] [DER:reserves/esf_2pct_gross_max_decline]. Available resources, which add
+the balance carried in from 2023-25, fell 2.24% that quarter [DER:reserves/esf_2pct_resources_2025-09], but the test
+is about revenue. In the December 2026 forecast, 2027-29 net General Fund revenue is about 13.5% more than 2025-27
+General Fund appropriations, by our estimate, which leaves out the beginning balance [DER:reserves/esf_3pct_2026-12].
+
+The state's forecasters, the Office of Economic Analysis, first estimated that payroll jobs fell in January-March and
+again in April-June 2026, two quarters in a row [SRC:fiscal/oea/2026-06_forecast.pdf p.48]
+[SRC:fiscal/oea/2026-09_forecast.pdf p.47]. The September 2026 forecast raised the January-March figure and has no
+figure for the quarter before it [SRC:fiscal/oea/2026-09_forecast.pdf p.49], so the archive can't say whether
+January-March still shows a decline. The test counts declines "in the last 12 months"
+[SRC:legislature/constitution/oregon-constitution.html], and January-March 2026 ended March 31, 2026; the archive has
+no source on how those months are counted for a finding in the 2027 session.
+
+The next forecasts can settle the revenue tests: either can meet the 2% test, and the May forecast, the period's last,
+decides the 3% test. They are set for Feb. 24 and May 12, 2027, dates the forecasters call tentative
+[SRC:fiscal/oea/2027_forecast-calendar.pdf p.1] [SRC:fiscal/oea/2026-12_forecast.pdf p.33]. The Legislature decides
+whether a trigger is met. No archived source from the Legislative Fiscal Office, the Legislative Revenue Office, the
+forecasters or Legislative Counsel (the Legislature's lawyers) says whether one is met now. The Oregon School Boards
+Association and the Coalition of Oregon School Administrators wrote in April 2026 that the triggers were met, without
+saying which, before the June 2026 forecast first showed the January-March decline
+[SRC:orgs/osba-cosa/2026-04-08_legislative-report.pdf p.4] [SRC:fiscal/oea/2026-06_forecast.pdf p.1].
 
 ### Past draws and the 2021 veto
 
@@ -233,7 +246,7 @@ million balance projected for the end of 2025-27 in the December 2026 forecast [
   [SRC:fiscal/oea/2026-06_forecast.pdf p.50], lower than the March 2026 forecast's 1,987.3 thousand
   [SRC:fiscal/oea/2026-03_forecast.pdf p.44]. The September
   2026 forecast put January-March 2026 at 1,976.0 thousand [SRC:fiscal/oea/2026-09_forecast.pdf p.49], higher than
-  the June forecast's 1,967.9 thousand [SRC:fiscal/oea/2026-06_forecast.pdf p.48], and the December 2026 forecast's table starts at April-June 2026
+  the June forecast's 1,967.9 thousand [SRC:fiscal/oea/2026-06_forecast.pdf p.48], the September 2026 forecast's table starts at January-March 2026 [SRC:fiscal/oea/2026-09_forecast.pdf p.49], and the December 2026 forecast's table starts at April-June 2026
   [SRC:fiscal/oea/2026-12_forecast.pdf p.54]. In June 2026 the office wrote that later Oregon Employment Department
   releases "will encompass revisions that may alter the magnitude of these trends"
   [SRC:fiscal/oea/2026-06_forecast.pdf p.12]. In September 2026 it wrote: "With recent revisions going back to April
