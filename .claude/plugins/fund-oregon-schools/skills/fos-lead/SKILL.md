@@ -26,6 +26,8 @@ Read the lead and list every item in it, each as one of:
   `blocked` issue (step 5).
 - **Question worth researching** → a research issue (step 5).
 - **Not a source**: an event, a call to action, someone's opinion → skip, with one line saying why.
+- **Social media post**: a lead to the hearing, release, letter or news report it points at → steps 2–4 for that
+  document; the post itself is archived only when nothing else records it (`.claude/rules/sources.md`, "Social media posts").
 
 Show the list to the maintainer as a short table (item, kind, plan) before going on, and adjust it to their answer.
 
