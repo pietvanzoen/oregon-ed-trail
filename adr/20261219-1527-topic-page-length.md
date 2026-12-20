@@ -1,6 +1,6 @@
 # Topic pages have a length limit, a test for what stays, and a page editor that reads the whole page
 
-Status: accepted (2026-12-19, PR for the topic page length issue)
+Status: accepted (2026-12-19, PR for the topic page length issue). Amended by [20261220-1403-split-lasting-sections-and-status-sections.md](20261220-1403-split-lasting-sections-and-status-sections.md)
 
 ## Context
 The maintainer found some topic pages too long and deep in detail. Measured on Dec 19, 2026, Our analysis ran from
