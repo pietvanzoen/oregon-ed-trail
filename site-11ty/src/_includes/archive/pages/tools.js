@@ -370,7 +370,7 @@ The [method page](${METHOD_URL}) gives [every step as a spreadsheet formula](${M
   const capDock = `<p class="calc-dock-f"><label for="d-cap">Special education cap</label><select id="d-cap" data-k="cap">${capOptions}</select></p>`;
   const dock = dockField(DOCK[0]) + capDock + DOCK.slice(1).map(dockField).join("");
   Object.assign(p, {
-    sideEnd: `<section class="box side-box calc-dock" aria-labelledby="dock-h"><h2 class="side-title" id="dock-h">Change weights and cap</h2><div id="calc-dock">${dock}</div><p class="calc-dock-f"><button type="button" id="calc-dock-reset" class="btn btn-2">${renderIcon("reset")}Back to current law</button></p></section>`,
+    sideEnd: `<section class="box side-box calc-dock" aria-labelledby="dock-h"><h2 class="side-title" id="dock-h">Change weights and cap</h2><div id="calc-dock">${dock}</div><p class="calc-actions calc-dock-a"><button type="button" id="calc-dock-reset" class="btn btn-2">${renderIcon("reset")}Back to current law</button><button type="button" id="calc-dock-share" class="btn btn-2 btn-blue">${renderIcon("send")}Share</button><button type="button" id="calc-dock-csv" class="btn btn-2 btn-line">${renderIcon("download")}Download CSV</button><span id="calc-dock-status" class="calc-hint" aria-hidden="true"></span></p></section>`,
     sourceFile: [DATA, STATE, IDS, "site-11ty/src/assets/ssf-formula.js"],
     seo: "Oregon school funding formula calculator",
     description:

@@ -151,7 +151,7 @@ function update(shout = false) {
   $("calc-none").textContent = s.none;
   last = { r, s, weights, cap };
   drawChart();
-  $("calc-share-status").textContent = "";
+  setShareStatus("");
   // the address follows the form once typing pauses (Safari throws past 100 replaceState calls in 10 seconds)
   clearTimeout(linkTimer);
   linkTimer = setTimeout(writeLink, 600);
@@ -202,11 +202,15 @@ function writeLink() {
 }
 // leaving within the 600 ms would otherwise keep the old address, which the next load would apply over the form
 addEventListener("pagehide", writeLink);
+// the side panel's copy is visual only (aria-hidden), so the message is announced once
+function setShareStatus(text) {
+  $("calc-share-status").textContent = text;
+  $("calc-dock-status").textContent = text;
+}
 // the device's share sheet where there is one, otherwise the clipboard
 $("calc-share").addEventListener("click", async () => {
   const url = new URL(getLink(), location.href).href;
-  const status = $("calc-share-status");
-  status.textContent = ""; // so a second click is announced again
+  setShareStatus(""); // so a second click is announced again
   if (navigator.share) {
     try {
       await navigator.share({ title: document.title, url });
@@ -217,9 +221,9 @@ $("calc-share").addEventListener("click", async () => {
   }
   try {
     await navigator.clipboard.writeText(url);
-    status.textContent = "Link copied.";
+    setShareStatus("Link copied.");
   } catch {
-    status.textContent = "Couldn't copy the link. Copy it from the address bar.";
+    setShareStatus("Couldn't copy the link. Copy it from the address bar.");
   }
 });
 
@@ -279,6 +283,8 @@ $("calc-dock").addEventListener("input", (e) => {
 });
 $("calc-dock").addEventListener("change", () => update(true));
 $("calc-dock-reset").addEventListener("click", () => $("calc-reset").click());
+$("calc-dock-share").addEventListener("click", () => $("calc-share").click());
+$("calc-dock-csv").addEventListener("click", () => $("calc-csv").click());
 $("calc-reset").addEventListener("click", () => {
   for (const k of KEYS) $(`w-${k}`).value = model.weights[k];
   $("w-cap").value = formatCapValue(LAW_CAP);
