@@ -484,14 +484,31 @@ describe("renderTimelineMarkdown", () => {
 
 describe("topic positions", () => {
   const people = [{ id: "kotek" }, { id: "lieber" }];
+  const mechanisms = [
+    { id: "esf", name: "ESF" },
+    { id: "rdf", name: "RDF" },
+    { id: "pers", name: "PERS" },
+    { id: "ssf", name: "SSF" },
+  ];
+  const pos = (actor, date, stance, source, mechs, about = "") => ({
+    actor,
+    date,
+    stance,
+    source,
+    mechanisms: mechs,
+    about,
+  });
   const positions = [
-    { actor: "kotek", date: "2026-04", stance: "Open to it", source: "[SRC:a.pdf p.2]", mechanisms: "esf" },
-    { actor: "lieber", date: "2026-05-07", stance: "No reason", source: "[NEWS:n-1]", mechanisms: "esf;rdf" },
-    { actor: "Oregon Business & Industry", date: "2026", stance: "Against", source: "[SRC:b.pdf]", mechanisms: "rdf" },
-    { actor: "kotek", date: "2026-12-01", stance: "Elsewhere", source: "[SRC:c.pdf]", mechanisms: "ssf" },
+    pos("kotek", "2026-04", "Open to it", "[SRC:a.pdf p.2]", "esf"),
+    pos("lieber", "2026-05-07", "No reason", "[NEWS:n-1]", "esf;rdf"),
+    pos("Oregon Business & Industry", "2026", "Against", "[SRC:b.pdf]", "rdf"),
+    pos("kotek", "2026-12-01", "Elsewhere", "[SRC:c.pdf]", "ssf"),
+    pos("kotek", "2026-11-12", "Backs the bridge", "[NEWS:k-3]", "esf", "bridge"),
+    pos("Senate Republican Caucus", "2026-11-12", "Against the bridge", "[NEWS:s-1]", "esf", "bridge"),
   ];
   const proposals = [
     {
+      id: "pers",
       proposal: "Buy down PERS",
       proposed_by: "PPS",
       date: "2026-11-02",
@@ -500,6 +517,7 @@ describe("topic positions", () => {
       source: "[NEWS:o-1]",
     },
     {
+      id: "bridge",
       proposal: "Use it as a bridge",
       proposed_by: "kotek; lieber",
       date: "2026-11-12",
@@ -508,18 +526,21 @@ describe("topic positions", () => {
       source: "[NEWS:k-2]",
     },
   ];
-  const ctx = { people, positions, proposals };
-  it("lists the rows whose mechanisms overlap the page's, newest first, people linked", () =>
+  const ctx = { people, positions, proposals, mechanisms };
+  const tags = (kind, ...ms) =>
+    `<span class="pos-tags"><span class="mk mk-${kind === "Proposal" ? "p" : "s"}">${kind}</span> ${ms.map((m) => `<span class="mk">${m}</span>`).join(" ")}<span class="vh">: </span></span>`;
+  it("lists the rows on the page's mechanisms, newest first, tagged with kind and mechanisms", () =>
     assert.equal(
       renderPositionsMarkdown(ctx, ["esf", "rdf"]),
       [
         "## Positions on record {#positions}",
         "",
-        "- [[kotek]], [[lieber]], Nov. 12, 2026, proposed: Use it as a bridge. [NEWS:k-2]",
-        "- PPS, Nov. 2, 2026, proposed: Buy down PERS ($500M). [NEWS:o-1]",
-        "- [[lieber]], May 7, 2026: No reason. [NEWS:n-1]",
-        "- [[kotek]], April 2026: Open to it. [SRC:a.pdf p.2]",
-        "- Oregon Business &#38; Industry, 2026: Against. [SRC:b.pdf]",
+        `- ${tags("Proposal", "ESF")}[[kotek]], [[lieber]], Nov. 12, 2026: Backs the bridge. [NEWS:k-2] [NEWS:k-3]`,
+        `- ${tags("Stance", "ESF")}Senate Republican Caucus, Nov. 12, 2026: Against the bridge. [NEWS:s-1]`,
+        `- ${tags("Proposal", "ESF", "PERS")}PPS, Nov. 2, 2026: Buy down PERS ($500M). [NEWS:o-1]`,
+        `- ${tags("Stance", "ESF", "RDF")}[[lieber]], May 7, 2026: No reason. [NEWS:n-1]`,
+        `- ${tags("Stance", "ESF")}[[kotek]], April 2026: Open to it. [SRC:a.pdf p.2]`,
+        `- ${tags("Stance", "RDF")}Oregon Business &#38; Industry, 2026: Against. [SRC:b.pdf]`,
         "",
       ].join("\n"),
     ));

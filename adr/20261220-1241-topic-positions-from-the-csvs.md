@@ -10,9 +10,11 @@ rows from the CSVs; topic pages listed none.
 
 ## Decision
 Each topic page gets a generated "Positions on record" card listing every `positions.csv` and `proposals.csv` row
-whose `mechanisms` overlap the page's `mechanisms:` front matter, newest first: who (linked to their people page
-when they have one), the date, the stance or proposal (with its amount) and its citation chip. A page with no
-matching rows gets no card. It sits after Our analysis, before What the documents say
+whose `mechanisms` overlap the page's `mechanisms:` front matter, newest first: a tag for its kind (Proposal or
+Stance) and one for each of its mechanisms, then who (linked to their people page when they have one), the date,
+the stance or proposal (with its amount) and its citation chip. A page with no matching rows gets no card. A
+proposer's own stance on their proposal (`about` = the proposal's id, actor among `proposed_by`) is the same item:
+it shows as one Proposal row, worded as the stance, with both sources. It sits after Our analysis, before What the documents say
 (`site-11ty/src/_includes/archive/pages/topics.js`, `renderPositionsMarkdown`).
 
 ## Options weighed
@@ -20,6 +22,11 @@ matching rows gets no card. It sits after Our analysis, before What the document
   citation chips, which need the column's width; it shows in "On this page"; on phones it comes before the documents.
 - **A side box with the other asides**: keeps the main column shorter, but long stances wrap to many short lines in
   the narrow column, and on phones the side boxes come after the whole page.
+- **One list with kind and mechanism tags** (chosen by the maintainer, Dec 20, from five mockups): keeps the time
+  order and shows both facts; costs one short line of tags per row.
+- **Proposals and stances as two lists**: clear, but loses the order of events.
+- **Grouped by mechanism, or by mechanism then kind**: a row on two mechanisms repeats or needs "also" tags, and most
+  pages have nearly every row on one mechanism today.
 - **A table like the people pages'**: five columns scroll sideways on phones; a list reads the same at every width.
 
 ## Revisit when

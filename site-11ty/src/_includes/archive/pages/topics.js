@@ -65,28 +65,45 @@ export function buildTopicsListPage(ctx, pages) {
   pages.push(topicsPage);
 }
 
-// "Positions on record": the positions.csv and proposals.csv rows on the page's mechanisms, newest first
-// (adr/20261220-1241-topic-positions-from-the-csvs.md)
-export function renderPositionsMarkdown({ people, positions, proposals }, mechIds) {
+// "Positions on record": the positions.csv and proposals.csv rows on the page's mechanisms, newest first, each tagged
+// with its kind and mechanisms (adr/20261220-1241-topic-positions-from-the-csvs.md)
+export function renderPositionsMarkdown({ people, positions, proposals, mechanisms }, mechIds) {
   const ids = new Set(people.map((r) => r.id));
-  const on = (r) => r.mechanisms.split(/;\s*/).some((m) => mechIds.includes(m));
+  const list = (v) => v.split(/;\s*/).filter(Boolean);
+  const on = (r) => list(r.mechanisms).some((m) => mechIds.includes(m));
   const who = (names) =>
-    names
-      .split(/;\s*/)
+    list(names)
       .map((n) => (ids.has(n) ? `[[${n}]]` : escapeHtml(n)))
       .join(", ");
+  const props = proposals.filter(on);
+  // A proposer's own stance on their proposal is the same item: one row, worded as the stance, with both sources
+  const ownStance = (pr) => positions.find((r) => r.about === pr.id && list(pr.proposed_by).includes(r.actor));
+  const merged = new Set(props.map(ownStance).filter(Boolean));
   const rows = [
-    ...positions.filter(on).map((r) => ({
-      date: r.date,
-      line: `${who(r.actor)}, ${formatApAnyDate(r.date)}: ${toSentence(r.stance)} ${r.source}`,
-    })),
-    ...proposals.filter(on).map((r) => ({
-      date: r.date,
-      line: `${who(r.proposed_by)}, ${formatApAnyDate(r.date)}, proposed: ${toSentence(r.proposal + (r.amount ? ` (${r.amount})` : ""))} ${r.source}`,
-    })),
-  ].sort((a, b) => b.date.localeCompare(a.date));
+    ...props.map((r) => {
+      const own = ownStance(r);
+      return {
+        kind: "Proposal",
+        r,
+        who: r.proposed_by,
+        text: own ? own.stance : r.proposal + (r.amount ? ` (${r.amount})` : ""),
+        source: own ? `${r.source} ${own.source}` : r.source,
+      };
+    }),
+    ...positions
+      .filter((r) => on(r) && !merged.has(r))
+      .map((r) => ({ kind: "Stance", r, who: r.actor, text: r.stance, source: r.source })),
+  ].sort((a, b) => b.r.date.localeCompare(a.r.date)); // a proposal before stances of the same day
   if (!rows.length) return "";
-  return `## Positions on record {#positions}\n\n${rows.map((r) => `- ${r.line}`).join("\n")}\n`;
+  const name = (m) => escapeHtml(mechanisms.find((x) => x.id === m)?.name || m);
+  const tags = (x) =>
+    `<span class="pos-tags"><span class="mk mk-${x.kind === "Proposal" ? "p" : "s"}">${x.kind}</span> ${list(
+      x.r.mechanisms,
+    )
+      .map((m) => `<span class="mk">${name(m)}</span>`)
+      .join(" ")}<span class="vh">: </span></span>`;
+  const line = (x) => `- ${tags(x)}${who(x.who)}, ${formatApAnyDate(x.r.date)}: ${toSentence(x.text)} ${x.source}`;
+  return `## Positions on record {#positions}\n\n${rows.map(line).join("\n")}\n`;
 }
 
 function toSentence(t) {
