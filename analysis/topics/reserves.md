@@ -80,8 +80,8 @@ January-March still shows a decline. The test counts declines "in the last 12 mo
 [SRC:legislature/constitution/oregon-constitution.html], and January-March 2026 ended March 31, 2026; the archive has
 no source on how those months are counted for a finding in the 2027 session.
 
-The next forecasts can settle the revenue tests: either can meet the 2% test, and the June 2027 forecast (the May 12 release), the period's last,
-decides the 3% test. They are set for Feb. 24 and May 12, 2027, dates the forecasters call tentative
+The next forecasts can settle the revenue tests: either can meet the 2% test, and the June 2027 forecast (the May 12
+release), the period's last, decides the 3% test. They are set for Feb. 24 and May 12, 2027, dates the forecasters call tentative
 [SRC:fiscal/oea/2027_forecast-calendar.pdf p.1] [SRC:fiscal/oea/2026-12_forecast.pdf p.33]. The Legislature decides
 whether a trigger is met. No archived source from the Legislative Fiscal Office, the Legislative Revenue Office, the
 forecasters or Legislative Counsel (the Legislature's lawyers) says whether one is met now. The Oregon School Boards
