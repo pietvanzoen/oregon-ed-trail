@@ -41,19 +41,21 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
     each added day statewide, by our estimate, if all of it pays for the days."
 - **Analysis sections a reader can scan.** Readers scan a page before they read it. A topic's `## Analysis` longer
   than about 250 words gets `###` subheadings, one per question it answers. A subheading says what that part covers
-  or finds ("What a draw needs", "Positions on record"), not a label ("Background", "Other issues"). Use `###`
+  or finds ("What a draw needs", "Whether a trigger is met"), not a label ("Background", "Other issues"). Use `###`
   only: never add a `##` (`.claude/rules/analysis.md` rule 4), and if two levels aren't enough, simplify the text.
   Each subsection opens with its answer, as above.
   - **Paragraphs** have no more than 5 sentences, one idea each (GOV.UK; Vale `FOS.ParagraphLength`).
   - **Subheadings** about every 3 to 5 paragraphs (GOV.UK); no tool checks this, so whoever writes the section
     places them.
-  - **Bullets** only for parallel items (positions, conditions, options, open questions): at least two, after a
-    lead-in sentence, and each bullet keeps its own citations. An argument or an if/then chain stays in prose. Don't
-    put several lists close together.
-  - Yes: "### Positions on record", a lead-in that says where the positions stand ("In May 2026 the two Ways and
-    Means co-chairs saw no reason for a 2025-27 draw; in November 2026 Kotek said…"), then one cited bullet per
-    person, each with its date, and the inference after the list in prose.
+  - **Bullets** only for parallel items (conditions, options, open questions): at least two, after a lead-in
+    sentence, and each bullet keeps its own citations. An argument or an if/then chain stays in prose. Don't put
+    several lists close together.
+  - Yes: "### What a draw needs", a lead-in that says what it takes ("Lawmakers can spend the fund's balance only
+    with a three-fifths vote and one of three conditions"), then one cited bullet per condition.
   - No: one 250-word paragraph that runs from the vote rule through a proposal to officials' objections.
+  - **Positions** get no section or list of their own. Our analysis gives at most one sentence on where officials'
+    stances stand, plus our own inference; each stance is a row in `analysis/positions.csv` or `proposals.csv`,
+    which the people pages (and, after #546, the topic pages) list.
   - Why: `adr/20261127-0051-analysis-subheadings-and-lists.md`.
   - **What stays in "Our analysis":** what a general reader needs to follow the decision. Side details go to "What
     the sources say": how an amount splits between the General Fund and Lottery Funds, two documents giving a share
@@ -95,7 +97,7 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
     | What the archive doesn't have yet | One closing list, a line each, or the research issue |
     | How we searched | The issue or the PR |
     | A side topic | The page that covers it, with a link |
-    | A list of officials' positions | `analysis/positions.csv` and `proposals.csv`; one sentence stays |
+    | Officials' positions, listed or summarized | `analysis/positions.csv` and `proposals.csv`; one sentence on where they stand stays (see "Positions") |
     | One district on a statewide page | A short example at most |
     | "(below)" and "(see … below)" pointers | Deleted |
 

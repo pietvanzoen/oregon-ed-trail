@@ -33,7 +33,9 @@ For each added file under `sources/` that isn't a `.txt` sidecar, with its manif
    text below a `--- OCR of this page` line, render the page and look at it. Read the title page, contents, method
    or summary, and the pages the PR body points at.
 2. **Suitable:** the official or primary copy (compare the manifest URL's host with the publisher); the document
-   the title says, complete (not a cover page, a login wall or an error page saved as HTML); readable.
+   the title says, complete (not a cover page, a login wall or an error page saved as HTML); readable. A social
+   media post is Drop if a hearing, release, letter or news record holds the same claim, and Question otherwise
+   (`.claude/rules/sources.md`, "Social media posts").
 3. **Valuable:** bears on a mechanism or topic; adds something the archive lacks
    (`python3 tools/search.py "<key terms>"`: a newer edition counts, a copy doesn't).
 4. **Verdict:** Pass, Drop or Question, with a one-line reason the maintainer can check. Anything you're unsure of

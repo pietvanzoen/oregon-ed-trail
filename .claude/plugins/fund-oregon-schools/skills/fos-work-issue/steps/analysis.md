@@ -77,10 +77,12 @@ Then, as the issue needs:
   that fails a citation leaving every topic page (`STYLE.md`, "Length"): only the maintainer adds it.
 
 **Give a proposal space in line with its formality** (`RESEARCH.md`, "The model": law, bill, budget line, formal
-request, statement, social post). A statement or social post with no amount and no bill gets a sentence in the
-topic's Analysis, not a bullet of its own, and never more space than the stated positions of the people who
-decide (committee chairs, leadership, the Governor). Its own framing goes in its source bullet once, not again in
-the analysis. On #221, review fixes grew one Instagram post about an "initial proposal" into a five-line Analysis
+request, statement, social post; a post is cited only when nothing else records the claim, `.claude/rules/sources.md`,
+"Social media posts"). A statement or social post with no amount and no bill gets a sentence in the
+topic's Analysis, not a bullet of its own, and never more space than the people who decide (committee chairs,
+leadership, the Governor) get. Their positions go in `positions.csv`, not the page: Our analysis gives at most one
+sentence on where stances stand (`STYLE.md`, "Positions"). Its own framing goes in its source bullet once, not again in
+the analysis. On #221, review fixes grew one Instagram post (since removed) about an "initial proposal" into a five-line Analysis
 bullet with a caveat and quotes; the maintainer had it cut to one sentence (#235). If a reviewer's finding on such
 a source asks for more context, answer it with a short clause or a pointer to the source bullet.
 

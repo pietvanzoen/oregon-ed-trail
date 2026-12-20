@@ -54,6 +54,9 @@ dismiss it over.
    in `.claude/rules/analysis.md` rule 4). Flag inference written as fact, and any **wrong section**: an inference among source facts, or a
    calculation shown as a source figure instead of a `[DER:...]` figure.
 7. **Fairness to named officials**: positions are described from what they said or did on the record, with dates.
+   Our analysis gives at most one sentence on where stances stand (`STYLE.md`, "Positions"); the dated stances are
+   rows in `positions.csv` and `proposals.csv`. Check balance in that sentence and in the rows; don't ask for a
+   positions section, a list or more positions text on the page.
    No loaded words (`STYLE.md`, verdict words), no motives imputed, no "refused" or "ignored" unless the source says so. The same care
    applies whichever party or side the official is on.
 8. **Counter-arguments**: where the change sets out a proposal or argument (e.g. using the Education Stability

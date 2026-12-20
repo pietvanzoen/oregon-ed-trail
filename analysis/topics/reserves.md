@@ -54,14 +54,6 @@ Withdrawals from the Education Stability Fund must go to public education [SRC:f
 which the Legislative Fiscal Office describes as K-12 and post-secondary education [SRC:fiscal/lfo/2020-09_budget-reserve-funds.pdf p.2].
 The archive has no source that says whether paying down districts' pension costs counts.
 
-In November 2026, Rep. Ricki Ruiz, D-District 50 (Gresham) [SRC:legislature/members/ruiz.html], described an initial
-proposal for targeted, one-time Public Employees Retirement System (PERS) relief from the fund. The archive's only
-record of it is one social media post, which names no amount or bill
-[SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt]. Sen. Kate Lieber, a Ways and Means co-chair, warned
-at a May 2026 forum that paying ongoing costs with one-time money leaves a cliff later [NEWS:NEWS-20260510-wweek-1]. PERS
-contributions are an ongoing cost, so that objection could also apply to Ruiz's proposal, though his post doesn't say
-what form the relief would take. What districts pay PERS in 2027-29 is on `topics/cost-drivers.md`.
-
 ### Whether an economic trigger is met
 
 So far no revenue forecast for 2025-27 has met a revenue trigger, so a draw on the principal rests on the jobs
@@ -222,10 +214,9 @@ million balance projected for the end of 2025-27 in the December 2026 forecast [
 - Portland Public Schools asked for $500 million of the Education Stability Fund to buy down Public Employees Retirement System (PERS) rates statewide [NEWS:NEWS-20261102-opb-1]. Michelle
   Morrison, the district's chief financial officer, said in an email shared with Willamette Week that the relief would shrink its 2027-28 gap from $65 million to $42.7 million
   [NEWS:NEWS-20261116-wweek-1].
-- Rep. Ricki Ruiz, D-District 50 (Gresham) [SRC:legislature/members/ruiz.html], co-chair of the Ways and Means
-  Education Subcommittee in the 2026 assignments [SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.3], discussed "an initial proposal to use one-time Education
-  Stability Fund dollars to provide targeted PERS relief to districts experiencing significant financial strain" [SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt].
-  No amount or bill is named [SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt].
+- Rep. Ricki Ruiz, D-District 50 (Gresham) [SRC:legislature/members/ruiz.html], told KGW he and other lawmakers are
+  open to using the fund for district retirement costs if districts agree to concessions (KGW paraphrase, no
+  amount), and is worried about "the use of one-time dollars for ongoing expenses" [NEWS:NEWS-20261116-kgw-1].
 - Tammy Carpenter, D-District 27 (Beaverton and Cedar Hills), who won the seat in the Nov. 3, 2026, election (unofficial results), suggested the fund as a bridge;
   Rep. Zach Hudson, D-District 49 (Troutdale, Fairview, Wood Village, Gresham, Portland), expects 2027 revenue bills
   [NEWS:NEWS-20261112-katu-2] [SRC:legislature/members/hudson.html] [SRC:legislature/members/2026-11-03_general-election-results_state-representative.html] [SRC:legislature/members/helm.html].

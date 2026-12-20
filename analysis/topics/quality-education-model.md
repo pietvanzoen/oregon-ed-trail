@@ -385,8 +385,6 @@ are on "Spending rose, results fell? Checking the spending and staffing figures"
 - The overhaul effort led by Ruiz and Sen. Janeen Sollman, D-District 15 (Forest Grove, Cornelius, Hillsboro, Rock
   Creek), was unsuccessful, and Sen. Lew Frederick, D-District 22 (N/NE Portland), said he expects significant changes
   in 2027 [NEWS:NEWS-20260617-occ-1] [SRC:legislature/members/sollman.html] [SRC:legislature/members/frederick.html].
-- In November 2026, Ruiz described a long-term vision of a new funding system with an adequate resource needs cost model
-  that increases the number of prototype school models [SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt].
 
 ### Senate Bill 1555 (2026): what the joint committee proposed in the model's place
 
