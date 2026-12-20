@@ -311,40 +311,11 @@ million balance projected for the end of 2025-27 in the December 2026 forecast [
   [SRC:legislature/olis/2023R1/276164_hb5029-revenue-allocations.pdf p.3], or in 2025-27 as of the March 2026
   allocation bill, Senate Bill 5703 [SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.3].
 
-### Proposals and positions, 2026
-- In an FAQ released with Executive Order 26-06 in April 2026 [NEWS:NEWS-20260416-ktvz-1], the Governor's office
-  said that "The Governor remains open to discussing all options to support districts" but that "at this time she does not plan to declare an economic emergency and call a special session" to access
-  the fund unless the presiding officers indicate that three-fifths of members serving in each house would approve
-  [SRC:gov/eo/eo-26-06_faq.pdf p.2] [SRC:gov/eo/eo-26-06_faq.pdf p.3].
-- At a May 7, 2026, school funding forum, as reported by Willamette Week, Ways and Means co-chairs Sen. Kate Lieber
-  and Rep. Tawna Sanchez said they saw no reason to tap the fund that year. Lieber said "If you use one-time money to
-  pay for ongoing expenses, then you're still going to have a cliff"; Sanchez said worse years are coming as federal
-  changes shift social-service costs to the state in 2027-29 and 2029-31 [NEWS:NEWS-20260510-wweek-1].
+### Portland Public Schools' 2026 request
+
 - Portland Public Schools asked for $500 million of the Education Stability Fund to buy down Public Employees Retirement System (PERS) rates statewide [NEWS:NEWS-20261102-opb-1]. Michelle
   Morrison, the district's chief financial officer, said in an email shared with Willamette Week that the relief would shrink its 2027-28 gap from $65 million to $42.7 million
   [NEWS:NEWS-20261116-wweek-1].
-- Rep. Ricki Ruiz, D-District 50 (Gresham) [SRC:legislature/members/ruiz.html], told KGW he and other lawmakers are
-  open to using the fund for district retirement costs if districts agree to concessions (KGW paraphrase, no
-  amount), and is worried about "the use of one-time dollars for ongoing expenses" [NEWS:NEWS-20261116-kgw-1].
-- Tammy Carpenter, D-District 27 (Beaverton and Cedar Hills), who won the seat in the Nov. 3, 2026, election (unofficial results), suggested the fund as a bridge;
-  Rep. Zach Hudson, D-District 49 (Troutdale, Fairview, Wood Village, Gresham, Portland), expects 2027 revenue bills
-  [NEWS:NEWS-20261112-katu-2] [SRC:legislature/members/hudson.html] [SRC:legislature/members/2026-11-03_general-election-results_state-representative.html] [SRC:legislature/members/helm.html].
-- Asked by OPB in October 2026 about past calls to use the fund for schools, Kotek said "That is up to the
-  legislature" and, of raising it with legislative leaders, "I would bring it up, and it was summarily dismissed".
-  She described their argument, which she said she could understand, that "if you use one-time dollars, which is
-  what a reserve fund is, that will have a greater cliff down the line" [NEWS:NEWS-20261102-opb-1].
-- At a Nov. 6, 2026, press conference Kotek said, as quoted by KATU, "To tap the one-time reserves for this particular
-  instance goes against what we are talking about around enrollment-driving state investment", about Portland Public
-  Schools' budget problems [NEWS:NEWS-2026-katu-kotek-pps-1].
-- Kotek's statement on the December 2026 forecast, and statements on it from three Republican legislators, don't mention the Education Stability Fund or other reserves
-  [SRC:gov/press/2026-11-18_kotek_revenue-forecast-statement.html]
-  [SRC:legislature/press/2026-11-18_house-republicans_revenue-forecast.pdf]
-  [SRC:legislature/press/2026-11-18_senate-republicans_revenue-forecast.pdf]
-  [SRC:legislature/press/2026-11_brock-smith_revenue-forecast.pdf].
-- "The Governor's Budget proposes a one-time transfer of $595.0 million from the Rainy Day Fund to make critical
-  investments for economic development priorities throughout the state." After deposits and that transfer, the Rainy
-  Day Fund is expected to end 2027-29 at $2,053.7 million, which with the forecasted Education Stability Fund ending
-  balance "equates to 8.4% of 2027-29 General Fund expenditures" [SRC:gov/budget/2027-29_gb_revenue.pdf p.2].
 
 ## Derived figures
 
