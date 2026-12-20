@@ -129,7 +129,8 @@ meeting's record), writes a row per meeting in `analysis/timeline.md` cited to i
   committed next to the path (`adr/20261208-0730-recordings-in-releases.md`). Run by hand, `fetch_sources.py` needs
   the `gh` CLI signed in to upload. The player's link isn't on any Legislature page the fetcher can read, so
   finding it is still a step for a person (watch digest, "New hearings").
-  For a recording on YouTube (State Board meetings, press conferences), the maintainer runs
+  For a recording on YouTube (State Board meetings, press conferences), first check whose channel it is: from a news
+  outlet's channel, keep only the transcript (`adr/20261219-2238-news-recordings-transcript-only.md`). The maintainer runs
   `python3 tools/save_youtube.py URL PATH TITLE DATE` on their Mac (needs `brew install yt-dlp ffmpeg deno` and
   `pipx install mlx-whisper`). It saves the audio as 32 kbps mono Opus (`PATH` ends in `.webm`), appends the
   manifest line and writes the transcript with mlx-whisper `whisper-large-v3-turbo`; it reports any stretch
