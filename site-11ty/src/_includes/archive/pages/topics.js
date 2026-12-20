@@ -3,7 +3,7 @@
 
 import { escapeHtml } from "../../../assets/html.js";
 import { TOPIC_GROUPS } from "../entities.js";
-import { formatApDate, formatApMonth } from "../format.js";
+import { formatApAnyDate } from "../format.js";
 import { Page, renderNumberTiles } from "../page.js";
 
 export function buildTopicPages(ctx, pages) {
@@ -14,8 +14,7 @@ export function buildTopicPages(ctx, pages) {
     p.summaryHtml = e.summary && p.render(e.summary, `topics/${f}`); // before the body: the summary comes first on the page
     // the generated positions go after Our analysis, as their own card
     const pos = renderPositionsMarkdown(ctx, e.mechanisms);
-    const at = e.text.search(/^## What the sources say/m);
-    const text = !pos ? e.text : at < 0 ? `${e.text}\n\n${pos}` : `${e.text.slice(0, at)}${pos}\n${e.text.slice(at)}`;
+    const text = e.text.replace(/^## What the sources say/m, (h) => (pos ? `${pos}\n${h}` : h));
     p.body = p.render(renderNumberTiles(text), `topics/${f}`);
     Object.assign(p, { summary: e.summary, line: e.summary, seo: e.seo, description: e.description });
     p.sourceFile = `analysis/topics/${f}`;
@@ -79,20 +78,15 @@ export function renderPositionsMarkdown({ people, positions, proposals }, mechId
   const rows = [
     ...positions.filter(on).map((r) => ({
       date: r.date,
-      line: `${who(r.actor)}, ${formatDate(r.date)}: ${toSentence(r.stance)} ${r.source}`,
+      line: `${who(r.actor)}, ${formatApAnyDate(r.date)}: ${toSentence(r.stance)} ${r.source}`,
     })),
     ...proposals.filter(on).map((r) => ({
       date: r.date,
-      line: `${who(r.proposed_by)}, ${formatDate(r.date)}, proposed: ${toSentence(r.proposal + (r.amount ? ` (${r.amount})` : ""))} ${r.source}`,
+      line: `${who(r.proposed_by)}, ${formatApAnyDate(r.date)}, proposed: ${toSentence(r.proposal + (r.amount ? ` (${r.amount})` : ""))} ${r.source}`,
     })),
   ].sort((a, b) => b.date.localeCompare(a.date));
   if (!rows.length) return "";
   return `## Positions on record {#positions}\n\n${rows.map((r) => `- ${r.line}`).join("\n")}\n`;
-}
-
-// A dated row's date as AP style: "Dec. 1, 2026", "April 2026" or "2026"
-function formatDate(d) {
-  return d.length === 10 ? formatApDate(d) : d.length === 7 ? formatApMonth(d) : d;
 }
 
 function toSentence(t) {

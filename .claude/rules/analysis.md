@@ -123,7 +123,10 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
 8\. Prefer structured outputs (CSV/JSONL) alongside readable Markdown. Every CSV row has a `source` column, except
    `analysis/derived/*.csv`, whose rows name their `inputs`, and `analysis/updates.csv`, whose rows name their PR. In `analysis/positions.csv` a new stance gets a new
    row; a wrong row is corrected in place, and the PR says what changed and why. Every row has a `venue`
-   (RESEARCH.md, `positions.csv`). Why: `adr/20261201-0646-positions-corrected-in-place.md`.
+   (RESEARCH.md, `positions.csv`). Why: `adr/20261201-0646-positions-corrected-in-place.md`. Stances and proposals go in
+   `positions.csv` and `proposals.csv`, never as a list in a topic's Our analysis (one sentence on where they stand at
+   most): each topic page lists the rows on its `mechanisms` in a generated "Positions on record" card
+   (`adr/20261220-1241-topic-positions-from-the-csvs.md`).
 10\. **Independent fact-check before a PR is ready.** When a session adds research (new or changed files in
     `analysis/`, new news records, new quotes), it starts a separate fact-checker agent before asking for a merge.
     The fact-checker starts fresh: it gets the branch, the rule files its prompt names and a neutral checklist, not the session's reasoning

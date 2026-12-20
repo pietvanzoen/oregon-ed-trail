@@ -282,7 +282,7 @@ issues to it in the order they should run, and agents take the first free one.
 |---|---|---|
 | Start here (the home page) | `analysis/START.md` | A landing page with no figures: the guides first, then the main topics and what's new |
 | Guides (`/guides/`) | `analysis/guides/*.md`, placing each linked topic's `summary` | Walk a new reader through how the parts fit, step by step, each step linked to the topic with its evidence |
-| Topics | `analysis/topics/*.md` | The evidence on one subject |
+| Topics | `analysis/topics/*.md`, plus the `positions.csv` and `proposals.csv` rows on each page's `mechanisms` | The evidence on one subject, and the dated stances and proposals on it |
 | Who decides, and each person's page | `people.csv`, `positions.csv`, `proposals.csv`, `analysis/people/*.md` | Roles, plus each person's dated stances and the proposals they made |
 | What they've said, The numbers, Timeline, Glossary, Sources | as named | Reference |
 | Charts and diagrams (`/visuals/`), each with its own page | `analysis/visuals/*.json` | Show a comparison or a flow at a glance, embedded in any page; each visual's page gives its text version, notes and sources |
