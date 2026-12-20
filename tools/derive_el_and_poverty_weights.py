@@ -11,6 +11,7 @@ Three groups of rows:
   calculator uses (site-11ty/src/assets/ssf-formula.js), written out here in Python; at today's weights they give back
   every district's printed grant (checked below)."""
 
+import collections
 import csv
 import os
 
@@ -44,9 +45,11 @@ total = lambda k: sum(f(r, k) for r in rows)
 out = []
 
 
+Row = collections.namedtuple("Row", "id value unit kind label method inputs assumptions", defaults=("",))
+
+
 def add(*row):
-    """One derived row: id, value, unit, kind, label, method, inputs and, optionally, assumptions."""
-    out.append(row if len(row) == 8 else (*row, ""))
+    out.append(Row(*row))
 
 
 # --- How much follows each weight, 2026-27 ---------------------------------------------------------------------
