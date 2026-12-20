@@ -133,7 +133,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
     or notes on what's uncertain. It reports only (no edits, pushes or GitHub comments). A second fresh reviewer checks consistency with the rest of the archive and
     fairness of framing, and a third checks clarity against `STYLE.md`
     (`.claude/plugins/fund-oregon-schools/skills/fos-work-issue/reviewers/`). When a topic's `## Analysis` changes,
-    a page editor reads the whole page against `STYLE.md`, "Length", once, before the three. Checklist: every quote verbatim,
+    a page editor reads the whole page against `STYLE.md`, "Length" and "Status sections", once, before the three. Checklist: every quote verbatim,
     correctly attributed and on the cited page; every factual sentence supported by its citation without
     overstatement; news summaries in own words, quotes under 25 words; nothing in the wrong section (an inference
     among source facts, or a calculation shown as a source figure instead of a DER row), "Analysis:" kept apart from
