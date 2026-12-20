@@ -1,6 +1,6 @@
 # Built pages and the calculator's states get an axe-core check in a browser in CI
 
-Status: accepted (2026-12-20, PR #N)
+Status: accepted (2026-12-20, PR #572)
 
 ## Context
 html-validate checks the built markup but can't see what needs rendering: contrast, target size, and the states page
