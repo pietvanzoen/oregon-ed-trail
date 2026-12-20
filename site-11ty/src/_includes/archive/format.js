@@ -8,6 +8,11 @@ export function escapeRegex(t) {
   return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+// Two rows' citation tags, each once
+export function formatBothSources(a, b) {
+  return [...new Set(`${a} ${b}`.match(TAG_RE))].join(" ");
+}
+
 export function toPlainText(s) {
   return s
     .replace(TAG_RE, "")

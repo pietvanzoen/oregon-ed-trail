@@ -200,6 +200,34 @@ describe("people's stances and proposals", () => {
     positions: [
       { actor: "jo", date: "2026-05", stance: "Jo's stance", venue: "remarks", mechanisms: "m1;m2", source: "" },
       { actor: "Some Org", date: "2026-06", stance: "Org stance", venue: "letter", mechanisms: "m1", source: "" },
+      // jo's same-day stance on her own p1 merges into it; a later one, and one on the joint p2, stay stances
+      {
+        actor: "jo",
+        date: "2026-11",
+        stance: "Backs it",
+        venue: "remarks",
+        mechanisms: "m2",
+        source: "[NEWS:b]",
+        about: "p1",
+      },
+      {
+        actor: "jo",
+        date: "2026-12",
+        stance: "Still backs it",
+        venue: "remarks",
+        mechanisms: "m2",
+        source: "",
+        about: "p1",
+      },
+      {
+        actor: "jo",
+        date: "2026-12",
+        stance: "Backs the joint",
+        venue: "remarks",
+        mechanisms: "m1",
+        source: "",
+        about: "p2",
+      },
     ],
     proposals: [
       {
@@ -209,7 +237,7 @@ describe("people's stances and proposals", () => {
         proposal: "Jo's idea",
         mechanisms: "m2",
         amount: "$5M",
-        source: "",
+        source: "[NEWS:a] [NEWS:b]",
       },
       {
         id: "p2",
@@ -240,9 +268,16 @@ describe("people's stances and proposals", () => {
     assert.ok(!body("jo").includes("Org stance") && !body("al").includes("Positions"));
   });
   it("lists the proposals whose proposed_by names the person, alone or among several", () => {
-    assert.ok(body("jo").includes("Jo's idea") || body("jo").includes("Jo&#39;s idea"));
+    assert.ok(body("jo").includes("$5M")); // p1, in its stance's words (below)
     assert.ok(body("jo").includes("Joint idea") && body("al").includes("Joint idea"));
     assert.ok(!body("jo").includes("Org idea") && !body("al").includes("Jo&#39;s idea"));
+  });
+  it("shows a sole proposer's same-day stance on their proposal once, as the proposal's row in the stance's words", () => {
+    const [stances, props] = body("jo").split("Proposals");
+    assert.ok(props.includes(">Backs it<") && !stances.includes(">Backs it<"));
+    assert.ok(props.includes('aria-label="2 sources: a; b"')); // p1's [NEWS:a] [NEWS:b] and the stance's [NEWS:b], each once
+    assert.ok(!props.includes("Jo's idea") && !props.includes("Jo&#39;s idea") && props.includes("$5M"));
+    assert.ok(stances.includes("Still backs it") && stances.includes("Backs the joint"));
   });
 });
 
