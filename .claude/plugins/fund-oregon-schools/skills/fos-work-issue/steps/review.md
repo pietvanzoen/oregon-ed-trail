@@ -8,7 +8,7 @@ When the branch changes a topic's `## Analysis` (`git diff --stat origin/main --
 **page editor**, `reviewers/page-editor.md`, as a fresh agent on the Fable model (the Agent tool's `model: fable`),
 filled in as below. If the session can't choose a model, run it on the session's model and name that model in the
 PR's Review section. It reads each changed page whole and says what to cut or move so the page meets `STYLE.md`,
-"Length". Its findings are all **should**: take the cuts you agree with (deletions and word-for-word moves only) and
+"Length", and that each status section has the parts "Status sections" lists. Its findings are all **should**: take the cuts you agree with (deletions and word-for-word moves only) and
 record why for each one you decline. It runs once, before the others, so they review the trimmed page; it doesn't
 rerun in rounds 2 and 3. A background worker that can't start agents hands it to its session with the others (below).
 

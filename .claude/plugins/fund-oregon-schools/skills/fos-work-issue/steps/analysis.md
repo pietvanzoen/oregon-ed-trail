@@ -24,7 +24,8 @@ Then, as the issue needs:
   topic list (`site-11ty/_site/topics/index.html` after a build) or by each topic's `group`, `parent` and H1. An
   overview page covers a whole system (the formula) in short sections; a part page covers one piece of it in depth
   (online charters) and names the overview in `parent`. Start a new part page only when the subject has its own derive
-  script or its section on the overview would pass about 600 words of analysis; then add a
+  script or its section on the overview would still pass about 600 words after a trim and is a lasting section
+  (`STYLE.md`, "Length"; a status section stays on the overview); then add a
   short section on the overview that links to it. Start a new overview page only when no page's H1 covers the subject.
   Write the detail on the part page first, then update the overview's section in the same PR. Don't explain again what
   another page explains (`STYLE.md`, "One explanation, one place"): one sentence and a link to its heading. Say in the
@@ -33,6 +34,8 @@ Then, as the issue needs:
   `## Analysis`, `## What the sources say` and `## Derived figures`. It is published on the website automatically,
   titled by its H1. When the research changes what the page found, update the summary and description in the same
   PR.
+- A status section follows `STYLE.md`, "Status sections". Its next dated event is a row in `analysis/timeline.md`,
+  and an issue rechecks the section after that event, with a matching `Waits for:` line; open one if none exists.
 - Structured data in `analysis/data/<name>.csv` with a `source` column on every row: values copied from sources
   only. A total the document prints is a source value; one we add up is derived.
 - Every calculated value (per-row and totals) goes in `analysis/derived/<topic>.csv`, written only by a plain

@@ -694,7 +694,8 @@ class CheckCitations(ArchiveTest):
         )
 
     def test_page_length(self):
-        # STYLE.md "Length": an overview section past 600 words warns (split), a page past 1,300 warns (trim);
+        # STYLE.md "Length": an overview section past 600 words warns (trim, then split only a lasting section), a page
+        # past 1,300 warns (trim);
         # tags, comments and link targets aren't words; "(below)" pointers warn
         words = lambda n: " ".join(["word"] * n)
         tags = " [SRC:gov/test_page.html]" * 50 + " <!-- " + words(900) + " -->"
@@ -705,9 +706,11 @@ class CheckCitations(ArchiveTest):
         self.topic_page("part", f"{words(700)}\n\n### Rest\n\n{words(650)}", "parent: over\n")
         self.topic_page("fine", f"[{words(5)}](topics/over.md){tags}\n\n{words(590)} (sources below).")
         out = self.run_tool("check_citations.py").stdout
-        assert 'over.md: section "Big part" has 610 words' in out, out
+        assert 'over.md: section "Big part" has 610 words' in out and "split it only if" in out, out
         assert "over.md: Our analysis has" not in out, out
-        assert "total.md: Our analysis has 1,400 words" in out and "or move a section to a part page" in out, out
+        assert (
+            "total.md: Our analysis has 1,400 words" in out and "move a lasting section to a part page only if" in out
+        ), out
         assert 'part.md: section "Rest"' not in out and "part.md: Our analysis has 1,350 words" in out, out
         assert "fine.md:" in out and "(sources below)" in out, out
         assert not any("fine.md" in x and "words" in x for x in out.splitlines()), out

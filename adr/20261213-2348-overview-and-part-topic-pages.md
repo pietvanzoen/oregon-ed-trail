@@ -1,6 +1,6 @@
 # Topic pages are overview pages and part pages; runs extend a page by default
 
-Status: accepted (2026-12-13, PR #444)
+Status: accepted (2026-12-13, PR #444). Amended by [20261220-1403-split-lasting-sections-and-status-sections.md](20261220-1403-split-lasting-sections-and-status-sections.md) (a long section is trimmed first and split only if it is lasting)
 
 ## Context
 Nothing said when a research run should start a topic page or add to one. Two nightly PRs a day apart (#427, #440)

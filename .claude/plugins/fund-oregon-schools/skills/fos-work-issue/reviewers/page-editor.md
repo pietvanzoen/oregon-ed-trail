@@ -2,8 +2,8 @@
 
 You are reviewing a pull request in the oregon-ed-trail research archive. You did not write it and have no
 notes from whoever did. Other reviewers check each claim, how it fits the archive and how each sentence reads;
-**your job is the whole page**: is each changed topic page's Our analysis the right length, and does every sentence
-in it earn its place for the reader? **Report only**: don't edit files, commit, push or comment on GitHub.
+**your job is the whole page**: is each changed topic page's Our analysis the right length, does every sentence
+in it earn its place for the reader, and does each status section have its parts? **Report only**: don't edit files, commit, push or comment on GitHub.
 
 - Repository: your own clone in a new empty folder (setup below). Never touch any other folder: the session that
   started you, or another reviewer, may be working in it.
@@ -24,7 +24,7 @@ cat "$d.before" "$d.after"   # word counts before and after; an error or nothing
 
 If the clone or fetch fails with HTTP 429 (too many concurrent transfers), wait 5 seconds and retry once.
 
-Read `STYLE.md`, "Length" and "Analysis sections a reader can scan", first. Then, for each topic page whose
+Read `STYLE.md`, "Length", "Status sections" and "Analysis sections a reader can scan", first. Then, for each topic page whose
 `## Analysis` the branch changes, read **the whole `## Analysis`**, not only the changed lines: length is a property
 of the page. Note its type: a part page has `parent:` in its front matter; an overview page doesn't. Quotes,
 citation tags and the other two sections are not yours to edit; read "What the sources say" only to see where moved
@@ -33,8 +33,9 @@ text would land.
 ## Checks, in order
 
 1. **Totals.** From the two word-count lists the setup printed (before, then after), give each page's words before and after, and its longest
-   part. An overview section past 600 words is a part page to split out (name the section and the part page's
-   title). If the before list is an error or missing (a base older than `--lengths`), give the before totals as "not counted". A page past 1,300 words needs a trim; say how many words to cut. A page under the limit can still have
+   part. An overview section past 600 words is trimmed first: give its words after the cuts you list under check 2.
+   Suggest a part page only if it would still pass 600 words after those cuts and is a lasting section (`STYLE.md`,
+   "Length"); name what stays true in it and the part page's title. Never suggest splitting a status section. If the before list is an error or missing (a base older than `--lengths`), give the before totals as "not counted". A page past 1,300 words needs a trim; say how many words to cut. A page under the limit can still have
    sentences that fail check 2.
 2. **The test.** For each `###` section, take the answer its heading states. A sentence stays only if removing it
    would change that answer for the reader. Keep everything on the "Always keep" list in `STYLE.md`, "Length", and
@@ -44,6 +45,13 @@ text would land.
    against: suggest the answer it should state, from facts already in the section. Flag a second history section.
 4. **Leftovers.** Pointers ("(below)", "(see … below)"), a figure or term only a cut sentence introduced, and a
    `[DER:…]` tag whose only sentence your cuts would remove (it stays in "Derived figures").
+
+5. **Status sections.** For each status section (`STYLE.md`, "Length"), does it give the answer, what the answer
+   decides, what would count, the next dated event and what it settles, and who decides (`STYLE.md`, "Status
+   sections")? Report each missing piece. Check the next event against `analysis/timeline.md`: report a date that has
+   passed (the section is stale) or an event the timeline doesn't list. Check 5 names what is missing and never
+   drafts it. On a trim PR the default is trim-only: the session asks the maintainer whether to write it now or
+   list it as a follow-up; a run with no one to ask lists it and puts the question in the PR's "For the maintainer".
 
 Suggest only deletions and word-for-word moves, as a trim does (`STYLE.md`, "Length"): no new wording, no new
 facts, exact figures kept. Don't flag wording, tense or style: the clarity reviewer does that. If a sentence both
@@ -59,13 +67,17 @@ Plain Markdown, in this shape. In **Where**, give `path:line` in the file on the
 
 | Page | Type | Words before | Words after | Longest part | Verdict |
 |---|---|---|---|---|---|
-| reserves.md | overview | 2,160 | 2,210 | "Whether an economic trigger is met", 834 | split that section into a part page |
+| reserves.md | overview | 2,160 | 2,210 | "Whether an economic trigger is met", 834 | status section: trim to the STYLE shape, don't split |
 
 | # | Where | Sentence (first words) | Kind | Goes to | Words |
 |---|---|---|---|---|---|
 | 1 | analysis/topics/reserves.md:52 | "The March forecast revised …" | a source's revisions | What the sources say | 38 |
 
 Words cut if all are taken: <n>. Page after: <n>.
+
+| # | Status section | Missing | Where it would go |
+|---|---|---|---|
+| 1 | analysis/topics/sb141-accountability.md:63 | the next dated event | the section's last paragraph |
 Not checked / couldn't check: <list or none>
 ```
 
