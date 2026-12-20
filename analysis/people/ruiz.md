@@ -51,6 +51,10 @@ co-chair is Sen. Kate Lieber, D-District 14 (Beaverton & Southwest Portland) [SR
 - February 2026: told KATU that discussions about possibly tapping reserves were ongoing and lawmakers would keep
   monitoring (KATU paraphrase, no direct quote) [NEWS:NEWS-20260217-katu-1]. The fund was not tapped in the 2026 session
   [NEWS:NEWS-20260510-wweek-1].
+- November 2026: told KGW he and other lawmakers are open to using the fund for district retirement costs if
+  districts agree to concessions (KGW paraphrase, no amount): "What worries me is the use of one-time dollars for
+  ongoing expenses." He wants the funding formula overhauled, and said lawmakers are considering a commission or
+  task force on it [NEWS:NEWS-20261116-kgw-1].
 
 ## Analysis
 - The joint committee's sufficiency report, under his co-chairmanship, says 2025-27 funding met the Quality Education
