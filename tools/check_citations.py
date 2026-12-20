@@ -45,7 +45,8 @@ column, each a row with a number in $M; a node with links in and out takes in wh
 Optional `streams` (at most five, each an id and a label) colour the bands by their source node's `stream`.
 A data file with an `id` column needs a unique id on every row.
 Length (STYLE.md, "Length"; prose words in ## Analysis, tags, comments and link targets left out) warns, for now: an
-overview page's section (or its text before the first ### subheading) past 600 words, a page past 1,300 words, and a
+overview page's section (or its text before the first ### subheading) past 600 words (trim it; split only a lasting
+section), a page past 1,300 words, and a
 "(below)" or "(see … below)" pointer in the analysis.
 
     python3 tools/check_citations.py --lengths  # each topic page's words: analysis, its longest part, sources
@@ -87,7 +88,7 @@ from common import (
 )
 
 SECTIONS = ["Analysis", "What the sources say", "Derived figures"]
-SECTION_WORDS, PAGE_WORDS = 600, 1300  # STYLE.md "Length": ~5 minutes at 238 words a minute, a part page at ~600
+SECTION_WORDS, PAGE_WORDS = 600, 1300  # STYLE.md "Length": ~5 min at 238 words a minute; long sections trim first
 WORD = re.compile(r"[A-Za-z0-9$%][\w'$%.,-]*")
 POINTER = re.compile(r"\([^()]*\bbelow\)")  # "(below)", "(sources below)", "(see … below)"
 DER_COLS = ["id", "value", "unit", "kind", "label", "method", "inputs", "assumptions"]
@@ -178,7 +179,8 @@ def analysis_lengths(lines):
 
 
 def check_length(rel, lines, part_page, warnings):
-    """STYLE.md "Length": an overview section past SECTION_WORDS is a part page; a page past PAGE_WORDS is trimmed.
+    """STYLE.md "Length": an overview section past SECTION_WORDS is trimmed, and split only if it is a lasting section;
+    a page past PAGE_WORDS is trimmed.
     Warnings until the trims land (adr/20261219-1527-topic-page-length.md)."""
     parts, _, pointers = analysis_lengths(lines)
     total = sum(n for _, n in parts)
@@ -186,10 +188,15 @@ def check_length(rel, lines, part_page, warnings):
         if n > SECTION_WORDS and not part_page:
             where = f'section "{head}"' if head else "the text before the first subheading"
             warnings.append(
-                f"{rel}: {where} has {n:,} words; an overview section past {SECTION_WORDS:,} becomes a part page"
+                f"{rel}: {where} has {n:,} words, past {SECTION_WORDS:,}; trim it, and split it only if it stays past "
+                f'{SECTION_WORDS:,} and is a lasting section (STYLE.md, "Length")'
             )
     if total > PAGE_WORDS:
-        how = "trim it" if part_page else "trim it, or move a section to a part page"
+        how = (
+            "trim it"
+            if part_page
+            else f"trim it; move a lasting section to a part page only if it stays past {SECTION_WORDS:,}"
+        )
         warnings.append(f'{rel}: Our analysis has {total:,} words, past {PAGE_WORDS:,}; {how} (STYLE.md, "Length")')
     for n, text in pointers:
         warnings.append(f"{rel}:{n}: {text} pointer in Our analysis; name the fact or cite it inline")
