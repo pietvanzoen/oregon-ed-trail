@@ -285,6 +285,13 @@ $("calc-dock").addEventListener("change", () => update(true));
 $("calc-dock-reset").addEventListener("click", () => $("calc-reset").click());
 $("calc-dock-share").addEventListener("click", () => $("calc-share").click());
 $("calc-dock-csv").addEventListener("click", () => $("calc-csv").click());
+// Escape hides the side panel's tooltips until the pointer or focus moves on (WCAG 1.4.13)
+const dockActions = $("calc-dock-share").parentElement;
+addEventListener("keydown", (e) => {
+  if (e.key === "Escape") dockActions.classList.add("tip-off");
+});
+for (const type of ["pointerleave", "focusout"])
+  dockActions.addEventListener(type, () => dockActions.classList.remove("tip-off"));
 $("calc-reset").addEventListener("click", () => {
   for (const k of KEYS) $(`w-${k}`).value = model.weights[k];
   $("w-cap").value = formatCapValue(LAW_CAP);
