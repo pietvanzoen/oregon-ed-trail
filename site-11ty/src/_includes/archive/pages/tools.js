@@ -2,11 +2,11 @@
 // The /tools/ pages: the formula calculator and the list.
 import path from "node:path";
 import { buildCsvFile } from "../../../assets/calculator-csv.js";
-import { CAP_VALUES } from "../../../assets/calculator-link.js";
 import {
   buildGroups,
   buildOutsideRow,
   buildShareGroups,
+  CAP_VALUES,
   computeCapCost,
   computeOnTopAdded,
   computeWeightEffects,

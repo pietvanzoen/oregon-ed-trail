@@ -1,7 +1,7 @@
 // The calculator's link (src/assets/calculator-link.js, #568): weights and cap to and from the query string
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { CAP_VALUES, encodeQuery, parseQuery } from "../src/assets/calculator-link.js";
+import { encodeQuery, parseQuery } from "../src/assets/calculator-link.js";
 
 const law = { sped: 1, el: 0.5, poverty: 0.25, foster_nd: 0.25, pregnant_parenting: 1, small: 1 };
 
@@ -26,8 +26,9 @@ describe("parseQuery", () => {
     });
     assert.equal(parseQuery("?cap=none", law).cap, Infinity);
   });
-  it("is current law with no query", () => {
-    assert.deepEqual(parseQuery("", law), { weights: law, cap: 0.11 });
+  it("is null with none of the calculator's parameters, so the form keeps what the browser restored", () => {
+    assert.equal(parseQuery("", law), null);
+    assert.equal(parseQuery("?utm_source=x", law), null);
   });
   it("ignores values the form wouldn't accept and parameters it doesn't know", () => {
     // small runs 0.5 to 2, the others 0 to 3; the cap is 11 to 20 or none
@@ -39,11 +40,5 @@ describe("parseQuery", () => {
   it("round-trips with encodeQuery", () => {
     const weights = { ...law, el: 0.75, poverty: 0 };
     assert.deepEqual(parseQuery(encodeQuery("", weights, 0.2, law), law), { weights, cap: 0.2 });
-  });
-});
-
-describe("CAP_VALUES", () => {
-  it("is 11 to 20 percent, then no cap", () => {
-    assert.deepEqual(CAP_VALUES, ["11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "none"]);
   });
 });

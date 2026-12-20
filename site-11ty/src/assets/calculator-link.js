@@ -3,11 +3,8 @@
 // shared or bookmarked. Only values that differ from current law are written; on reading, a value the form wouldn't
 // accept, or a parameter the calculator doesn't use, is ignored.
 
-import { formatCapValue, readCap, readWeights } from "./calculator-results.js";
+import { CAP_VALUES, formatCapValue, readCap, readWeights } from "./calculator-results.js";
 import { KEYS, LAW_CAP } from "./ssf-formula.js";
-
-// the cap box's choices: 11% to 20%, then no cap
-export const CAP_VALUES = [...Array.from({ length: 10 }, (_, i) => String(11 + i)), "none"];
 
 // search: location.search; the parameters the calculator doesn't use stay as they are
 /** @param {string} search @param {Record<string, number>} weights @param {number} cap @param {Record<string, number>} law */
@@ -23,9 +20,11 @@ export function encodeQuery(search, weights, cap, law) {
   return text ? `?${text}` : "";
 }
 
-/** @param {string} search @param {Record<string, number>} law @returns {{weights: Record<string, number>, cap: number}} */
+// null when the query has none of the calculator's parameters
+/** @param {string} search @param {Record<string, number>} law @returns {{weights: Record<string, number>, cap: number} | null} */
 export function parseQuery(search, law) {
   const query = new URLSearchParams(search);
+  if (![...KEYS, "cap"].some((k) => query.has(k))) return null;
   // an empty value would read as 0, so it counts as missing
   const values = Object.fromEntries(KEYS.map((k) => [k, query.get(k)?.trim() ? Number(query.get(k)) : Number.NaN]));
   const cap = query.get("cap") ?? "";
