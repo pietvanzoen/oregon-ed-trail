@@ -95,7 +95,7 @@ Least new code that fully does the job; adapted from the ponytail rules
 - **Linters (CI, blocking):** Ruff checks and formats `tools/` (`ruff.toml`), Biome lints and formats `site-11ty/`
   JS and lints its CSS (`site-11ty/biome.jsonc`), `site-11ty/unused-css.js` (PurgeCSS) fails on a selector no built
   page or site script uses, actionlint checks the workflows, html-validate checks the built pages' markup and
-  accessibility (`site-11ty/.htmlvalidate.mjs`), and `tsc -p jsconfig.json` type-checks the calculator's cores from their
+  accessibility (`site-11ty/.htmlvalidate.mjs`), `site-11ty/a11y.js` runs axe-core in Chromium on every built page and the page scripts' states and fails on a WCAG 2.2 A or AA violation (a new control, card or view adds its state to `STATES` there; `adr/20261220-1503-axe-in-a-browser-in-ci.md`), and `tsc -p jsconfig.json` type-checks the calculator's cores from their
   JSDoc types (`adr/20261218-0435-type-check-calculator-with-checkjs.md`). Fix the code, not the rule; turn a rule off only with a one-line
   why in its config. Why: `adr/20261124-2226-linters-in-ci.md`, `adr/20261217-1419-css-lint-and-unused-css-check.md`.
 - **Known limits** go in a comment: `shortcut: <the limit>, <when to upgrade>`.

@@ -43,6 +43,15 @@ jobs:
       - name: Validate built HTML (html-validate)
         working-directory: site-11ty
         run: npx html-validate _site
+      # Contrast, target size and the calculator's and cards' states, which need a browser (adr/20261220-1503-axe-in-a-browser-in-ci.md)
+      - name: Install Chromium for the accessibility check
+        if: ${{ !cancelled() }}
+        working-directory: site-11ty
+        run: npx playwright install --with-deps --only-shell chromium
+      - name: Accessibility (axe-core in Chromium)
+        if: ${{ !cancelled() }}
+        working-directory: site-11ty
+        run: node a11y.js
       - name: Unused CSS (PurgeCSS)
         if: ${{ !cancelled() }}
         working-directory: site-11ty

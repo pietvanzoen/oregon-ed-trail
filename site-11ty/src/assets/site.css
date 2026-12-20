@@ -643,7 +643,7 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 .calc-math .calc-total>*,.calc-students .calc-total>*{font-weight:700;border-top:2px solid var(--ink)}
 /* code names in the method tables stay whole; the global code rule breaks anywhere */
 .method-table code{overflow-wrap:normal}
-.calc-fn{text-decoration:none;font-weight:700;padding:0 4px}.calc-note{margin-top:12px}
+.calc-fn{display:inline-block;min-width:24px;min-height:24px;text-align:center;text-decoration:none;font-weight:700}.calc-note{margin-top:12px}
 .calc-filter,.list-filter{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:20px 0 24px}:is(.calc-filter,.list-filter) label{font-weight:600}
 .list-filter[hidden],.source-list li[hidden],section.box[hidden]{display:none}.list-filter-n{color:var(--muted);font-size:15px}
 :is(.calc-filter,.list-filter) input{font:inherit;width:min(18em,100%);min-height:44px;padding:4px 8px;border:2px solid var(--ink);border-radius:4px;background:var(--white);color:var(--ink)}
