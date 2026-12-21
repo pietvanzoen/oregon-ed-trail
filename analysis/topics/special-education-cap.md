@@ -30,9 +30,7 @@ education child count and each district's resident enrollment [SRC:ode/rules/oar
 
 Districts above 11% can get a waiver. The department says it grants them "automatic waivers based on a formula" on
 how many students it serves, how severe their needs are and how much it spends, compared with other districts, and
-that a waiver may cover only a portion of the students above 11% [SRC:ode/grants/sped-funding_page.html]. Waiver weight
-is paid a year late: both of the department's estimates for 2025-27 use the 2024-25 waiver basis
-[SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]. The High Cost Disabilities Grant is separate: $55 million a
+that a waiver may cover only a portion of the students above 11% [SRC:ode/grants/sped-funding_page.html]. The High Cost Disabilities Grant is separate: $55 million a
 year, prorated, for students whose services cost more than $30,000 [SRC:ode/grants/sped-funding_page.html].
 
 Legislative staff give the reason for the cap: the double weight dates from the formula's start in 1991, and the
@@ -47,15 +45,13 @@ students the cap is figured on [DER:special_education_cap/child_count] [DER:spec
 [DER:special_education_cap/districts_over_cap] [DER:special_education_cap/districts]. The formula weights 57,388
 students under the line and 8,818 more through waivers [DER:special_education_cap/weight_under_cap]
 [DER:special_education_cap/weight_waiver]. That leaves 26,193 counted students above 11%, of whom 17,527 get no weight
-[DER:special_education_cap/students_above_cap] [DER:special_education_cap/students_unweighted]. The count is a
+[DER:special_education_cap/students_above_cap] [DER:special_education_cap/students_unweighted]. The gap is a little
+more than the waiver weight because some districts' waivers exceed their own count above 11%. The count is a
 December headcount and the cap base is average enrollment, so these figures are close, not exact.
 
 Waivers cover 33.7% of the students above 11% statewide, but the median district's waiver covers 22.4% of its own
 [DER:special_education_cap/waiver_coverage_statewide] [DER:special_education_cap/waiver_coverage_median]. In 15
-districts above 11%, there is no waiver weight [DER:special_education_cap/districts_over_cap_no_waiver]. A 2025 review for
-the Legislature by the American Institutes for Research found the same spread for 2022-23: districts were funded for
-16.5% of their students above the cap on average, from 2.6% to 75.6%
-[SRC:legislature/olis/2025R1/291281_air-special-education-spending-and-funding-review.pdf p.22].
+districts above 11%, there is no waiver weight [DER:special_education_cap/districts_over_cap_no_waiver].
 
 ### At 2026-27 rates, the unweighted students' weight would be worth about $204 million a year
 
@@ -63,26 +59,21 @@ Each weighted student is worth $11,640 of General Purpose Grant in 2026-27, by o
 [DER:special_education_cap/gpg_per_ext_admw]. At that rate the waiver weight carries about $102.6 million a year,
 and weight for the 17,527 unweighted students would come to about $204.0 million [DER:special_education_cap/waiver_value_year]
 [DER:special_education_cap/unweighted_value_year]. The largest districts have the most unweighted students: Portland
-Public Schools 1,575 (about $18.3 million a year), Salem-Keizer 1,279 (about $14.9 million) and Beaverton 853 (about
-$10.0 million) [DER:special_education_cap/portland_unweighted] [DER:special_education_cap/portland_unweighted_value_year]
-[DER:special_education_cap/salem_keizer_unweighted] [DER:special_education_cap/salem_keizer_unweighted_value_year]
-[DER:special_education_cap/beaverton_unweighted] [DER:special_education_cap/beaverton_unweighted_value_year].
+Public Schools has 1,575, about $18.3 million a year [DER:special_education_cap/portland_unweighted]
+[DER:special_education_cap/portland_unweighted_value_year].
 
 These are not amounts the districts lose. The formula shares a fixed sum, so counting more students without more
 money would lower every district's grant per weighted student, and districts with fewer special education students
-would get less. The department's own 2024-25 figures put waiver weight at $92.6 million, and it told legislators that
-districts get about 66% of what they spend on special education from their general funds back through the State
+would get less. The department told legislators in 2026 that districts get about 66% of what they spend on special education from their general funds back through the State
 School Fund [SRC:legislature/olis/2025I1/316722_hed-high-cost-disability-fund-ode-presentation.pdf p.8].
 
-### Bills to remove the cap stopped in the House Revenue Committee; the Governor's budget would raise it to 12%
+### Bills to remove the cap stopped in House Revenue; the Governor's budget would raise it to 12%, a draft bill replace it
 
 House Bill 4079 (2024) would have removed the cap; the House Committee on Education passed it 7-0 to the Revenue
 Committee [SRC:legislature/olis/2024R1/81468_hb4079-staff-measure-summary.pdf p.1], where it stayed
 [SRC:legislature/bills/2024R1_HB4079_overview.html]. House Bill 2953 (2025) took the same path. The education committee
-passed it 6-1 on Feb. 19, 2025, adding a General Fund appropriation with the amount left blank and a department report
-on special education funding and spending due May 31, 2027
-[SRC:legislature/olis/2025R1/86397_hb2953-a-staff-measure-summary-house-education.pdf p.1]
-[SRC:legislature/bills/2025R1_HB2953_a-engrossed.pdf p.3]. It stayed in the House Committee on Revenue
+passed it 6-1 on Feb. 19, 2025 [SRC:legislature/olis/2025R1/86397_hb2953-a-staff-measure-summary-house-education.pdf p.1].
+It stayed in the House Committee on Revenue
 [SRC:legislature/bills/2025R1_HB2953_overview.html].
 
 Gov. Tina Kotek's 2027-29 budget "provides $27.0 million to increase the special education funding cap from 11% to
@@ -95,9 +86,11 @@ line. By our estimate, a 12% cap adds about 961 weights, worth about $22.4 milli
 A draft bill for the 2027 session, legislative concept (LC) 1002, would go further: it strikes the special education
 weight and its cap from the formula, pays special education grants by eight tiers of service intensity, and abolishes
 the High Cost Disabilities Account, from July 1, 2028 [SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.1]
-[SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.6]. The Joint Committee on Public Education
-Appropriations asked the Quality Education Commission to itemize any cost it assumes from raising the limit, because
-that can't be funded without a change in law [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.38].
+[SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.6].
+
+The Legislature decides: changing the cap takes a bill amending ORS 327.013 [SRC:legislature/ors/ors327.html], and
+paying for more weight without lowering every district's share takes more State School Fund money. The 2027 session
+begins Jan. 19, 2027 [SRC:legislature/ors/ors171.html].
 
 ### Still to find
 
@@ -159,6 +152,7 @@ that can't be funded without a change in law [SRC:legislature/olis/2025I1/310959
   and takes effect July 1, 2028 [SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.1]; its
   amendment to ORS 327.013 strikes the 1.0 weight and the 11% limit
   [SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.6].
+- **The 2027 session** begins Jan. 19, 2027 [SRC:legislature/ors/ors171.html].
 - **The Joint Committee on Public Education Appropriations (Nov. 19, 2025).** "Assumptions in the QEM related to
   increasing the weighting limit should be clearly itemized, as these assumptions cannot be funded without an
   accompanying policy measure" [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.38].
