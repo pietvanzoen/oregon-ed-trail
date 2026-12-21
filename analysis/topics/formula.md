@@ -99,8 +99,8 @@ at the same total, as our own illustrative calculation.
 The formula adds weight for each student in special education only up to 11% of a district's enrollment without the
 Department of Education's approval [SRC:legislature/ors/ors327.html]. By our count, 161 of 197 districts have more
 than 11% of their students in special education [DER:special_education_cap/districts_over_cap]
-[DER:special_education_cap/districts], and a waiver, the department's approval to weight some students above the
-line, may cover only part of the rest [SRC:ode/grants/sped-funding_page.html]. The [special education cap page](special-education-cap.md) gives the
+[DER:special_education_cap/districts]. A waiver, the department's approval to weight some students above 11%, may
+cover only some of a district's students above that line [SRC:ode/grants/sped-funding_page.html]. The [special education cap page](special-education-cap.md) gives the
 statewide figures, what the waivers cover and the bills to change the cap.
 
 ### Union high and elementary district weights
