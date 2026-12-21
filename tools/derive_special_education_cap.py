@@ -16,42 +16,47 @@ NAMED = {"2180": "portland", "2142": "salem_keizer", "2243": "beaverton"}  # the
 rows = list(csv.DictReader(open(os.path.join(ROOT, "analysis", DATA), newline="", encoding="utf-8")))
 
 
-def num(r, k):
-    return float(r[k + ("" if k in ("extended_admw", "general_purpose_grant") else "_2026_27")])
+def num(r, col):
+    return float(r[col])
 
 
 def above(r):
     """Counted students past the weight ODE gives under the 11% line."""
-    return max(0.0, num(r, "sped_child_count") - num(r, "sped"))
+    return max(0.0, num(r, "sped_child_count_2026_27") - num(r, "sped_2026_27"))
+
+
+def covered(r):
+    """Students above 11% that the district's waiver weight covers (a larger waiver covers no one else)."""
+    return min(above(r), num(r, "sped_above_cap_2026_27"))
 
 
 def unweighted(r):
     """Counted students that neither the 11% weight nor the waiver weight covers."""
-    return max(0.0, above(r) - num(r, "sped_above_cap"))
+    return above(r) - covered(r)
 
 
 def at_12(r):
-    return min(num(r, "sped_child_count"), CAP12 * num(r, "admr"))
+    return min(num(r, "sped_child_count_2026_27"), CAP12 * num(r, "admr_2026_27"))
 
 
 def total(k):
     return sum(num(r, k) for r in rows)
 
 
-over = [r for r in rows if above(r) > 0.005]
-count, admr = total("sped_child_count"), total("admr")
-under, waiver = total("sped"), total("sped_above_cap")
+over = [r for r in rows if above(r) > 0]
+count, admr = total("sped_child_count_2026_27"), total("admr_2026_27")
+under, waiver = total("sped_2026_27"), total("sped_above_cap_2026_27")
 over_cap, left_out = sum(above(r) for r in over), sum(unweighted(r) for r in rows)
 gpg = total("general_purpose_grant") / total("extended_admw")
-on_top = sum(at_12(r) - num(r, "sped") for r in rows)
-toward = sum(max(0.0, at_12(r) - num(r, "sped") - num(r, "sped_above_cap")) for r in rows)
+on_top = sum(max(0.0, at_12(r) - num(r, "sped_2026_27")) for r in rows)
+toward = sum(max(0.0, at_12(r) - num(r, "sped_2026_27") - num(r, "sped_above_cap_2026_27")) for r in rows)
 
 SHARED = (
     "the formula shares a fixed sum, so more weight lowers every district's grant per weighted student unless the "
     "Legislature adds money"
 )
 FIXED = SHARED + "; at the 2026-27 statewide General Purpose Grant per extended ADMw"
-HEADCOUNT = "child count is ODE's December headcount estimate and the cap base is average membership (ADMr)"
+HEADCOUNT = "child count is ODE's estimate of the Dec. 1 headcount and the cap base is average membership (ADMr)"
 out = [
     ("districts", len(rows), "districts", "derived", "School districts in ODE's 2026-27 estimate", "count of rows", ""),
     (
@@ -111,7 +116,7 @@ out = [
     ),
     (
         "districts_over_cap_no_waiver",
-        sum(num(r, "sped_above_cap") == 0 for r in over),
+        sum(num(r, "sped_above_cap_2026_27") == 0 for r in over),
         "districts",
         "derived",
         "Districts above 11% with no waiver weight",
@@ -120,7 +125,7 @@ out = [
     ),
     (
         "districts_with_waiver",
-        sum(num(r, "sped_above_cap") > 0 for r in rows),
+        sum(num(r, "sped_above_cap_2026_27") > 0 for r in rows),
         "districts",
         "derived",
         "Districts with waiver weight",
@@ -142,25 +147,25 @@ out = [
         "students",
         "derived",
         "Counted students above 11% that the waiver doesn't cover",
-        "sum over districts of max(0, students above 11% - waiver weight)",
+        "sum over districts of students above 11% - min(students above 11%, waiver weight)",
         HEADCOUNT + "; a waiver larger than a district's count above 11% covers no other district",
     ),
     (
         "waiver_coverage_statewide",
-        round(100 * waiver / over_cap, 1),
+        round(100 * sum(covered(r) for r in over) / over_cap, 1),
         "percent",
         "derived",
-        "Waiver weight as a share of students above 11%, statewide",
-        "weight_waiver / students_above_cap",
+        "Students above 11% that waiver weight covers, statewide",
+        "sum over districts of min(students above 11%, waiver weight) / students_above_cap",
         HEADCOUNT,
     ),
     (
         "waiver_coverage_median",
-        round(100 * statistics.median(num(r, "sped_above_cap") / above(r) for r in over), 1),
+        round(100 * statistics.median(covered(r) / above(r) for r in over), 1),
         "percent",
         "derived",
-        "Median district's waiver weight as a share of its students above 11%",
-        "median over districts_over_cap of sped_above_cap_2026_27 / students above 11%",
+        "Median district's share of its students above 11% that waiver weight covers",
+        "median over districts_over_cap of min(students above 11%, waiver weight) / students above 11%",
         HEADCOUNT,
     ),
     (
@@ -188,6 +193,15 @@ out = [
         "est",
         "What the unweighted students' weight would be worth a year",
         "students_unweighted x gpg_per_ext_admw",
+        FIXED,
+    ),
+    (
+        "unweighted_value_share",
+        round(100 * left_out * gpg / total("general_purpose_grant"), 1),
+        "percent",
+        "est",
+        "That weight as a share of all districts' General Purpose Grants, 2026-27",
+        "unweighted_value_year / sum of general_purpose_grant",
         FIXED,
     ),
     (

@@ -97,9 +97,11 @@ at the same total, as our own illustrative calculation.
 ### Special education weight stops at 11% of a district's students
 
 The formula adds weight for each student in special education only up to 11% of a district's enrollment without the
-Department of Education's approval [SRC:legislature/ors/ors327.html]. Most districts count more, and the department's
-waivers cover part of the rest. The [special education cap page](special-education-cap.md) gives the figures by
-district, what the waivers cover and the bills to change the cap.
+Department of Education's approval [SRC:legislature/ors/ors327.html]. By our count, 161 of 197 districts have more
+than 11% of their students in special education [DER:special_education_cap/districts_over_cap]
+[DER:special_education_cap/districts], and the department's waivers weight only part of the rest
+[SRC:ode/grants/sped-funding_page.html]. The [special education cap page](special-education-cap.md) gives the
+statewide figures, what the waivers cover and the bills to change the cap.
 
 ### Union high and elementary district weights
 
@@ -115,8 +117,8 @@ any district's page [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf].
 - The formula in chapter 327 of the Oregon Revised Statutes divides the State School Fund among districts [SRC:legislature/ors/ors327.html].
 - **Special education cap.** The formula adds weight for students eligible for special education only up to 11% of
   a district's enrollment without review and approval by the Department of Education [SRC:legislature/ors/ors327.html].
-- House Bill 2953 (2025) as introduced would remove the cap [SRC:legislature/bills/2025R1_HB2953_introduced.pdf p.1].
-  OLIS lists it in the House Committee on Revenue [SRC:legislature/bills/2025R1_HB2953_overview.html].
+  The department says it grants waivers that may let a district count "a portion of those students above its 11% cap"
+  [SRC:ode/grants/sped-funding_page.html].
 - **Transportation.** The state reimburses an approved share of district transportation costs
   [SRC:legislature/ors/ors327.html].
 - **Charters.** A sponsoring district must pass through at least 80% (K-8) or 95% (9-12) of its General Purpose

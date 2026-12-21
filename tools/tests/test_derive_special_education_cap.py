@@ -46,12 +46,13 @@ class DeriveSpecialEducationCap(ArchiveTest):
             "districts_with_waiver": 3,  # A, C, D
             "students_above_cap": 180,  # 90 + 80 + 10
             "students_unweighted": 140,  # 60 + 80 + 0 (D's waiver covers its 10 and more)
-            "waiver_coverage_statewide": 33.3,  # 60 / 180
-            "waiver_coverage_median": 33.3,  # A 30/90 = 33.3, B 0, D 20/10 = 200 -> median 33.3
+            "waiver_coverage_statewide": 22.2,  # covered: A 30, B 0, D min(10, 20) = 10 -> 40 / 180
+            "waiver_coverage_median": 33.3,  # A 30/90 = 33.3, B 0, D 10/10 = 100 -> median 33.3
             "gpg_per_ext_admw": 10400,
             "waiver_value_year": 0.6,  # 60 x 10,400 = 624,000
             "unweighted_value_year": 1.5,  # 140 x 10,400 = 1,456,000
             # 12% cap: A min(200, 120) = 120, B 240, C 100, D 120; under 11% today: 110, 220, 100, 110
+            "unweighted_value_share": 2.8,  # 1,456,000 / 52M
             "cap12_added_on_top": 40,  # 10 + 20 + 0 + 10
             # toward the cap: A max(0, 120 - 140) = 0, B 240 - 220 = 20, C 0, D max(0, 120 - 130) = 0
             "cap12_added_toward": 20,
