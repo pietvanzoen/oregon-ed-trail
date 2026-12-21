@@ -123,21 +123,28 @@ class Helpers(unittest.TestCase):
             video_items(b'<feed xmlns="http://www.w3.org/2005/Atom"><title>Gov A</title></feed>')
 
     def test_text_change(self):
-        # blank lines and spacing don't count; new lines come first, so a long replaced block can't push them out
-        assert text_change("a\n\nb  c\n", "a\nb c\n\n") == []
-        assert text_change("a\nb\nc\nd\n", "a\nB\nd\ne\n") == ["+ B", "+ e", "- b", "- c"]
-
-    def test_text_change_long_line(self):
-        # a long line is cut to the part that changed, not to its start, which would read the same on both sides
-        added, removed = text_change("a" * 300 + "$1" + "b" * 300, "a" * 300 + "$2" + "b" * 300)
-        assert added.startswith("+ …aaa") and "a$2b" in added and added.endswith("b…") and len(added) == 202
-        assert "a$1b" in removed
-        assert text_change("", "a" * 300) == ["+ " + "a" * 199 + "…"]
+        # blank lines and spacing don't count; each changed line comes with the lines it may have replaced
+        assert text_change("a\n\nb  c\n", "a\nb c\n\n") == ([], [])
+        added, removed = text_change("a\nb\nc\nd\n", "a\nB\nd\ne\n")
+        assert added == [("B", ["b", "c"]), ("e", [])] and removed == [("b", ["B"]), ("c", ["B"])]
 
     def test_change_lines(self):
-        # five lines at most, in code marks so page text can't mention or link anything
-        assert change_lines(["+ see `x` @someone"]) == ["  - `+ see 'x' @someone`"]
-        assert change_lines([f"+ {n}" for n in range(7)])[4:] == ["  - `+ 4`", "  - and 2 more"]
+        # five lines at most, added first, two kept for removed ones; code marks so page text can't mention or link anything
+        assert change_lines([("see `x` @someone", [])], []) == ["  - `+ see 'x' @someone`"]
+        new, old = [(f"n{i}", []) for i in range(7)], [(f"o{i}", []) for i in range(7)]
+        assert change_lines(new, old) == [f"  - `{x}`" for x in ("+ n0", "+ n1", "+ n2", "- o0", "- o1")] + [
+            "  - and 9 more"
+        ]
+        assert change_lines(new, old[:1])[3:] == ["  - `+ n3`", "  - `- o0`", "  - and 3 more"]
+        assert len(change_lines([], old)) == 6 and len(change_lines(new[:1], old)) == 6
+
+    def test_change_lines_long_line(self):
+        # a long line is cut to where it first differs, also when a new line above it shifts the block
+        old, new = "a" * 300 + "$1" + "b" * 300, "a" * 300 + "$2" + "b" * 300
+        heading, added, removed = change_lines(*text_change(old, "New heading\n" + new))
+        assert heading == "  - `+ New heading`" and "a$2b" in added and "a$1b" in removed, (added, removed)
+        assert added.startswith("  - `+ …aaa") and added.endswith("b…`") and len(added) == 208
+        assert change_lines([("a" * 300, [])], []) == ["  - `+ " + "a" * 199 + "…`"]
 
 
 class WatchSources(ArchiveTest):

@@ -20,7 +20,6 @@ import csv
 import datetime
 import difflib
 import html.parser
-import itertools
 import json
 import os
 import re
@@ -157,38 +156,38 @@ def video_items(data):
     return [i for i in items if "/shorts/" not in i[1]]
 
 
-CHANGE_LINES, CHANGE_WIDTH = 5, 200
-
-
-def _excerpt(line, start):
-    """At most CHANGE_WIDTH characters of a line, starting a little before `start`, where it differs from the other text."""
-    if len(line) <= CHANGE_WIDTH:
-        return line
-    cut = line[max(0, start - 40) :]
-    cut = "…" + cut if start > 40 else cut
-    return cut if len(cut) <= CHANGE_WIDTH else cut[: CHANGE_WIDTH - 1] + "…"
-
-
 def text_change(old, new):
-    """The changed lines between two extracted texts, "+ new line" first, then "- old line", ignoring blank lines and
-    spacing. shortcut: a changed line is paired with the one at the same place in its block, only to pick what to show."""
+    """(added, removed) lines between two extracted texts, ignoring blank lines and spacing. Each is (line, the lines on
+    the other side of its block), so the digest can show where a long line differs."""
     old, new = ([" ".join(x.split()) for x in t.splitlines() if x.strip()] for t in (old, new))
     added, removed = [], []
     for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, old, new).get_opcodes():
-        if op == "equal":
-            continue
-        for a, b in itertools.zip_longest(old[i1:i2], new[j1:j2]):
-            start = len(os.path.commonprefix([a or "", b or ""]))
-            added += [f"+ {_excerpt(b, start)}"] if b else []
-            removed += [f"- {_excerpt(a, start)}"] if a else []
-    return added + removed
+        if op != "equal":
+            added += [(x, old[i1:i2]) for x in new[j1:j2]]
+            removed += [(x, new[j1:j2]) for x in old[i1:i2]]
+    return added, removed
 
 
-def change_lines(lines):
+CHANGE_LINES, CHANGE_REMOVED, CHANGE_WIDTH = 5, 2, 200
+
+
+def _excerpt(line, others):
+    """At most CHANGE_WIDTH characters of a line, from a little before it first differs from the closest of `others`.
+    shortcut: a second change further along a long line isn't shown; triage compares the archived texts."""
+    if len(line) <= CHANGE_WIDTH:
+        return line
+    start = max((len(os.path.commonprefix([line, x])) for x in others), default=0)
+    cut = "…" + line[start - 40 :] if start > 40 else line
+    return cut if len(cut) <= CHANGE_WIDTH else cut[: CHANGE_WIDTH - 1] + "…"
+
+
+def change_lines(added, removed):
     """Digest sub-items showing the first changed lines, in code marks so page text can't mention or link anything."""
-    out = ["  - `" + line.replace("`", "'") + "`" for line in lines[:CHANGE_LINES]]
-    if len(lines) > CHANGE_LINES:
-        out.append(f"  - and {len(lines) - CHANGE_LINES} more")
+    shown = [("+", x) for x in added[: CHANGE_LINES - min(CHANGE_REMOVED, len(removed))]]
+    shown += [("-", x) for x in removed[: CHANGE_LINES - len(shown)]]
+    out = ["  - `{} {}`".format(mark, _excerpt(*x).replace("`", "'")) for mark, x in shown]
+    if more := len(added) + len(removed) - len(shown):
+        out.append(f"  - and {more} more")
     return out
 
 
@@ -210,12 +209,12 @@ def changed_docs(seen):
         old, new = _text(r["prior_copy"]), _text(r["path"])
         if old is None or new is None:
             found.append((key, f"- `{r['path']}`: changed {r['detected_at'][:10]}, no extracted text to compare"))
-        elif not (change := text_change(old, new)):
+        elif not any(change := text_change(old, new)):
             quiet.append(key)
         else:
-            plus = sum(x[0] == "+" for x in change)
-            head = f"- `{r['path']}`: changed {r['detected_at'][:10]}, +{plus}/-{len(change) - plus} text lines"
-            found.append((key, "\n".join([head, *change_lines(change)])))
+            added, removed = change
+            head = f"- `{r['path']}`: changed {r['detected_at'][:10]}, +{len(added)}/-{len(removed)} text lines"
+            found.append((key, "\n".join([head, *change_lines(added, removed)])))
     return found, quiet
 
 

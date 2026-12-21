@@ -87,8 +87,8 @@ open). Items it has looked at are listed in `watch/seen.txt`, so each one appear
   the channel from a link on the official's site). Every full-length video is listed with no keyword filter ("Holds Media
   Availability" says nothing about schools); Shorts are left out. A digest comment that lists videos also mentions the
   repo owner, who saves the ones worth keeping with `tools/save_youtube.py` (see "Hearing video" below).
-- **Changed documents:** each shows up to five changed lines, added (`+`) before removed (`-`); a long line is cut to the part
-  that changed.
+- **Changed documents:** each shows up to five changed lines, added (`+`) before removed (`-`); a long line is cut to
+  where it first differs. It's a hint: the archived texts show the whole change.
 - **Bills:** the `measures` row queries the API for every measure filed in one session and lists each one whose
   catch line or "relating to" clause matches a keyword, linked to its OLIS overview page. Presession-filed bills
   appear about two weeks before the session starts (the 2025 ones were posted Dec 31, 2024), so the first run lists
