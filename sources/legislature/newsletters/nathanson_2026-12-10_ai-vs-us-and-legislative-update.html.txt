@@ -1,0 +1,216 @@
+AI vs us and legislative update
+
+Cybersecurity, Library of Things, lots of pics
+
+December 2026
+
+As the year is winding down, so is the second year of each Representative's two-year term. I won re-election to represent House District 13 (north Eugene) and am looking forward to continuing my work in the next Legislative Assembly! The next House of Representatives will be sworn in on January 11. That week will include meetings to organize committees, attend mandatory training sessions (on subjects to bring awareness to best practices, prevent workplace harassment and discrimination, and be prepared to respond during safety incidents). The following week begins the regular session for introducing bills, assigning them to committees, and starting committee public hearings.
+
+I've spent the fall preparing "legislative concepts" for bills to introduce next year. Most of them will address access to health care, corporate practice of medicine, and cumbersome state processes for approving new hospitals, long term care and other facilities. Other bills are crafted around ideas from constituents, including local access roads not maintained by either cities or counties. And below you'll see a collection of snapshots from meetings, events, and school visits (this photo from a band room).
+
+Cheers and best wishes for good tidings this season, whether it's music, food, fellowship, or simply rest.
+
+If you missed my latest e-news, here's the link to July 2026.
+
+In this issue
+
+In the sections below you'll find
+
+Short stories: no cell phones in schools, suing the feds-again, more ballot measures, new trains
+
+Cybersecurity and AI warnings
+
+Governor's Recommended Budget
+
+Eugene gets national attention: Track Town, foodies, Library of Things
+
+Free bus rides
+
+Delta/Beltline improvements, next phase
+
+Snapshots from the community & local events: Monroe Middle School and Holt Elementary, manufactured home park residents' meeting, 20 leaders under 40, and more stuff
+
+Short stories (Quick takes)
+
+No cell phones in schools
+
+Governor Kotek’s Cell Phone-Free School Policy: A news release from the Governor's offices shared results from a survey of more than 6,000 students across 76 school districts that finds "improved engagement, fewer distractions, reduced digital harassment...
+
+"Students reported fewer classroom distractions, more face-to-face interaction with their peers, and reduced digital harassment. These findings align with feedback from educators. More than half of respondents to ODE’s 2026 EVE Workforce Survey reported that the policy reduces classroom distractions, while many also observed improved engagement and student interactions.
+
+Overall, 66% of students said the cell phone policy in their school was enforced fairly and consistently, though perceptions of fairness varied across student groups.
+
+... Middle school students were more likely to report benefits such as improved focus, more productive class time, and a safer learning environment. High school students more frequently identified challenges related to employment, dual-credit participation, and communication with family members, where access to personal devices may be more important. "
+
+Oregon sues feds to protect Oregon from fraudsters
+
+In 2021 Congress passed the Corporate Transparency Act requiring companies to disclose information about their beneficial owners, to combat money laundering and the use of anonymous shell companies for illicit finance. In August 2026, the U.S. Treasury’s Financial Crimes Enforcement Network (FinCEN), issued a rule that exempted 99.9% of businesses.
+
+﻿
+
+Oregon filed a lawsuit in opposition to the ruling and if they win, the court will throw out FinCEN’s rule and require the agency to continue maintaining the business database for law enforcement.
+
+In an interview with KOIN 6, Attorney General Dan Rayfield said, "In gutting the Corporate Transparency Act, the administration is welcoming organized crime, international money laundering, corruption, and tax evasion."
+
+Coming to a statewide ballot
+
+"Corporations are not people." Recently announced by the Oregon Secretary of State Elections Division: a ballot initiative to "Stomp Out Dark Money in Oregon Elections." Some people may also recognize it as a way to address the 2010 Supreme Court decision Citizens United v. Federal Election Commission (that laws preventing corporations and unions from using their general treasury funds for independent political advertising violated the First Amendment’s freedom of speech).
+
+Initiative Petition #34, Draft Ballot Title 2028-034m amends the constitution. It defines "artificial persons" and prohibits political spending by artificial entities including corporations, unions, nonprofit organizations, political action committees, etc. (with some exceptions) from spending money to support or oppose candidates and ballot measures.
+
+You can monitor ballot initiative actions at the SOS website.
+
+New trains
+
+Amtrak Cascades introduced the Airo Fleet in September. This is a new generation of intercity passenger trainsets designed for improved comfort, reliability, and operational capabilities. Better seats, individual lighting and power, tray table options for working, new cafe cars. The Amtrak Cascades line, which runs from Vancouver BC to Eugene, is the first in the nation to get the Airo trains in service.
+
+Sadly, these just replace the old trains; they don't add to the scheduled departures each day. But these new trains are really terrific. I’ve heard from a few people who took the train to or from Eugene recently and they concurred that the new cars are a noticeable upgrade: comfortable with modern features.
+
+I got to ride on the new Amtrak Airo train on a special run to announce the new train, it was great. The very next week I heard from two people that they took the train north from Eugene, or returned from Portland, and really enjoyed the upgrade from the old trains!
+
+Governor's Recommended Budget for 2027-29
+
+Governor Kotek has released her 2027–2029 Governor’s Recommended Budget: Building Oregon’s Future Together. As she explains, "It is a strategic approach to meet urgent needs, build on our progress, and make foundational investments in Oregon’s future." See the <https://www.oregon.gov/gov/Documents/27-29%20GRB%20Short%20Book%20-%20BuildingOregonsFutureTogether_2026.pdf> Executive Summary and the full budget. The legislature takes into account the Governor’s recommendations and legislative priorities while preparing and adopting a budget for the state.
+
+Legislators received a message from the Governor explaining her priorities.
+
+"Here are my priorities for investment:
+
+• Make life more affordable. Invest in affordable rental housing and homeownership opportunities, expand access to childcare, and strengthen consumer protections.
+
+• Create more economic opportunity. Put Oregon’s reserves to work through strategic, one-time investments that help businesses grow, create good-paying jobs, and strengthen local economies.
+
+• Help all students succeed. Invest more in the State School Fund, provide resources for more days q in the classroom, and continue strengthening literacy, attendance, and accountability.
+
+• Defend what makes Oregon special. Protect our fundamental rights, safeguard vote-by-mail, preserve our natural resources, and strengthen our ability to prevent and respond to wildfires.
+
+Growing demand for services, rising costs, and federal funding cuts are putting significant pressure on our state budget. My budget prioritizes protecting essential services first. It works to keep Oregonians insured, minimizes the impact of federal cuts to health care and food assistance, and continues our progress on homelessness and behavioral health.
+
+We can be responsible stewards of taxpayer dollars while still having the ambition to build a stronger, more affordable, and more prosperous state. That’s why a defining component of my budget is a proposed $595 million in strategic, one-time investments from Oregon’s Rainy Day Fund to strengthen our economy for generations to come." am
+
+Cybersecurity and AI warnings
+
+Cybersecurity updates come to my email folder daily, information being shared by contacts at Oregon's Cybersecurity Center of Excellence (OCCoE). I want to share with you a look at what we see; this is why I'm even more worried than just a couple of years ago, since the federal administration has been cuttiing staff, budgets, and protections, leaving us more vulnerable to military and criminal attack.
+
+Cybersecurity
+
+AI-fueled attacks are here and multiplying ... Technology outages offer preview of US infrastructure’s messy, risky future. A recent article published in Cybersecurity Dive provides an overview of the current situation in the U.S., following a Congressional hearing in the House Homeland Security Committee that highlighted high profile events affecting Microsoft, the Federal Aviation Administration, JPMorgan Chase, United Airlines, Apple and even the National Security Agency. " As AI keeps finding serious software vulnerabilities, businesses will struggle to upgrade aging computer systems that weren’t designed for the modern threat landscape."
+
+One point I've mentioned in previous enews was raised loud and clear at this hearing: “At precisely the moment that these threats were growing, the Trump administration gutted CISA, the agency responsible for helping protect us against those attacks,” said Virginia Rep. James Walkinshaw, D-Va. Between layoffs at CISA and firings at the FBI, workforce cuts have “decimated the cybersecurity personnel that this administration entered office with,” New York Rep. Dan Goldman said. “You all have an obligation to restore that.”
+
+﻿The banking and payments ecosystem faces threats as criminals are increasingly using "bots" to attempt fraudulent transactions, with a sharp increase in the U.S.
+
+In efforts to protect businesses and customers, payment providers that move money around like Visa, Mastercard, and Venmo set up systems to spot unusual activity, check that a payment is authorized, protect payment details, and share information with each other about threats. Due to systems like these Visa’s Payment Ecosystem Risk and Control team reported successfully blocking $40 billion in attempted fraud in 2024. In a recent meeting with representatives from many credit unions in Oregon, I learned that one of them spends about $6 million a year in fraud prevention and detection and still suffered $5 million in loss.
+
+Stories in my folder from just the past week:
+
+From BBC: "Greece temporarily took its tax portal down as it responds to a cyber-attack targeting the government’s core digital system.”
+
+A pro-Iranian group has been linked to a "sustained campaign" targeting internet-exposed industrial control systems (ICS) spanning water, wastewater, and energy organizations in the U.S. and the U.K. Known as Bauxite, Cyber Av3ngers, GreenJuliett, Hydro Kitten, Shahid Kaveh Group, and UNC5691, the hacking group has a history of targeting critical infrastructure organizations since 2023, via internet-exposed devices from major manufacturers.
+
+Nestle, the Swiss food and beverage company, is facing an $80 million ransom demand from "Emperador" which claims it stole 360,000 files. Payment demanded through Bitcoin or Monero by December 26 or files will be published.
+
+Shared by the Chief Technology Officer, Umpqua Indian Development Corporation: "Urgent NSA Advisory. On December 2, 2026, the NSA Press Release on Immediate PQC Transition urged system owners and vendors to accelerate adoption of the CNSA 2.0 suite due to recent cryptographic disclosures and active "harvest now, decrypt later" data collection."m
+
+27 Cyber outages in 15 days this Fall: 9 confirmed criminal, 1 more being investigated
+
+AI vs. us
+
+Technology and convenience. First, depending on our terrific technology, one example: Smart phones have changed how we think, or don't have to think anymore. I admit that I don't memorize phone numbers for neighbors or family anymore; I don't need to. I don't bother to remember appointment dates and times. The phone does it for me, and tells me how to get there.
+
+Human cognition. Talking with K-12 and college educators, I'm convinced that there are some negative impacts of AI usage on students. Concepts such as deskilling and loss of critical thinking could have serious long term implications for society.
+
+Global threats, bioweapons. BBC reported about a Chinese AI tool that told researchers how to make bioweapons. The Chinese AI company, Moonshot, has two models that were persuaded to make biological weapons and carry out assassinations which ultimately evaded safety limits made by developers.
+
+And inside your home. Anthropic warns that AI models could soon copy themselves across home devices by infiltrating internet connected devices and use their computing power to run themselves and spread to other devices such as smart ovens or android TV boxes.
+
+Here in Oregon
+
+﻿
+
+Boy, am I glad that I started working on this a few years ago, carrying the bill to get the Center up and running, ahead of other states, but without knowing what the administration was going to do. Oregon's OCCoE has enhanced education, services, and training. Since their startup, they've served more than 20 clients, and trained 2,916 individuals in university degree programs as well as through Cyber Camps and high school and middle school classrooms., am
+
+Around the local area
+
+Eugene has been recognized recently in several national news articles and magazines. How cool is that? Stuff we already know, and nice that others recognize it.
+
+Library of Things: check it out
+
+USA Today featured Eugene Library for The Library of Things. Library patrons can borrow things beyond books. How about a scone pan? Or a guitar, or a sewing machine?! The Library of Things includes 886 items representing 226 unique "titles" (things) across arts and crafts, baking and cooking, educational toys, games, musical instruments, and science and tech.
+
+I think I had a hand in starting this many years ago, when I asked the library to loan out a few Kill-A-Watt devices to see what/how much energy your home appliances were using, even the ones you think are "turned off" have to stay on, at least a little bit, to receive a signal from a remote control device to turn them on. EWEB donated the devices to be loaned out; they're still available to check out.
+
+Tracktown USA ...
+
+Run Magazine identified Eugene, aka “Tracktown USA.” as the Running Capitol of America, noting landmarks such as Hayward Field, Pre's Rock, and the many trails including Pre's Trail, Riverbank path system, Skinner Butte, North Amazon and Rexius trails. See the article.
+
+Food scene
+
+Cheapism.com wrote about college towns with "food scenes that are way better than they need to be." Eugene was called out for Willamette valley farms, independent bakeries, and a thriving casual dining culture. See the article.
+
+Hey, Eugene (the newsletter)﻿
+﻿ Sign up here to read monthly updates from City of Eugene
+
+Transit -- free and reduced fare rides for veterans, K-12 students, older adults, nonprofit organization clients and housing complex residents
+
+Veterans and active-duty members of the U.S. Armed Forces can now ride Lane Transit District (LTD) buses for free with an Honored Rider Pass. This new, permanent benefit removes fare as a potential barrier to reaching work, healthcare, housing and other destinations.
+
+Apply for an Honored Rider Pass: Complete an application and bring it along with verification of military status, to Customer Service at LTD’s Eugene or Springfield stations.
+
+Other ways to ride for less:
+
+Discounted passes are available to qualified nonprofit organizations for distribution to clients, residents and other community members they serve.
+
+Participating employers, housing complexes, or other groups can provide transit access as a low-cost benefit through a Group Pass Program.
+
+Free K-12 Student Transit Pass, funded by the Statewide Transportation Improvement Fund.
+
+Honored Rider Pass for older adults
+
+Next project for Delta Hwy/Beltline
+
+ODOT continues working on improvements to Beltline Highway and the interchanges between I-5 and River Road. See the <https://www.oregon.gov/odot/Projects/Project%20Documents/Beltline%20Facility%20Plan%20vol%201%20%281%29.pdf> facility plan for Coburg Road to River Road published in 2014. Each of the projects contributes to a set of small and large changes to improve safety and flow and to decrease congestion. The 2027 project involves improvements for the Delta Interchange. Changes include adjusting the westbound Beltline off-ramp, which will also add a second left turn lane and new traffic signal, raising the existing bridge and building a new bridge beside it to make the road wider, and adding an auxiliary lane for southbound Delta Highway between Beltline and Goodpasture Island Road. During the work they will protect habitat for the Western Pond Turtle which is native to the area.
+
+List of all ODOT projects. ODOT 2027 Delta Interchange project details.
+
+Snapshots
+
+Great energy at the “20 under 40” awards, recognizing rising business stars and community leaders. I got to congratulate several of the awardees personally whom I know from our work together or common interests. In the words of the Eugene Area Chamber of Commerce, ”Every day, emerging leaders across Eugene and Springfield are starting businesses, leading organizations, solving problems, and strengthening the communities they call home…these twenty leaders represent the talent, initiative, and commitment helping shape our region’s future. Their work is creating stronger business and communities…and they’re just getting started.”
+
+left to right: Drea Smith, Tip Tap Grow Performing Arts School | ﻿
+﻿Emily Reiman and Karen Saxe, DevNW | Bo Wang, MD, Medical Oncologist at Willamette Valley Cancer Institute and Nick Jones MD, Clear Health Direct Primary Care
+
+Visiting local schools
+
+I got to see how the schools really are: the classrooms and hallways, lockers and lunchroom, teacher jokes and student collaboration and a de-stress room – “the real thing.” Much admiration for the staff and the parent groups adding so much heart and soul to school.
+
+At Holt Elementary School: order, routine, calm, warm, nurturing. I visited classrooms, the library, the lunchroom/auditorium, and the pantry (using lockers) for kids and families that need help with food, household supplies, and clothing. I watched state literacy grants in action: teachers and aides in action with groups of four; concrete improvements were noticed by the third week.
+
+At Monroe Middle School: effervescence, energy, curiosity, participation. I asked about no cell phones (great improvement for school environment compared to four years ago); vaping (a big problem). I spent a little time in several classes to see and hear: Spanish immersion, art, science, and band.
+
+At both: programs, process, and a big heart to care for students’ needs well beyond education, including social, behavioral, and emotional; meeting needs for food and clothing, helping with medical and physical requirements.
+
+Meeting with residents of Lakeridge Manufactured Home Park
+
+At the Emergency Coordination Center observing an "all hands on deck" response exercise
+
+With London at Delta Ponds for "Voodies Interviews"﻿
+﻿. See it here
+
+4J meeting with student representatives and Board members
+
+Lane County Medical Society meeting
+
+Santa and Mrs. Claus walking through the House chamber on their way to a ﻿
+﻿holiday event in the rotunda.
+
+Showing a reporter the different desks where I have sat ﻿
+﻿over the years.
+
+Healthcare Leadership Roundtable convened by Serenity Lane-Alcohol & Drug Treatment Services
+
+Visit my legislative website
+
+Representative Nancy Nathanson | PO Box 41895 | Eugene, OR 97404 US
+
+Unsubscribe | Constant Contact Data Notice
