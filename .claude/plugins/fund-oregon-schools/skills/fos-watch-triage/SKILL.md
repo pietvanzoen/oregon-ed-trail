@@ -14,7 +14,7 @@ to answer a question.
 - **Never merge by hand. Label only on the vetting agent's word:** add `vetted` (it starts the automatic merge) when
   the vetting agent, not this run, passes every document (step 2). A document you'd mark **Question**
   stays in the PR with `needs-judgement` and a **Needs you** line.
-- **Issues are created without asking**, labelled `research` (plus `blocked` where `fos-lead` says so), never
+- **Issues are created without asking**, labelled `research` (plus `blocked` where `fos-lead` says so, and `manual` and `needs-human` for a video), never
   `next` or `auto`. The maintainer can close any of them; that's cheaper than a digest waiting a week.
 - **Ask nobody.** Anything you would ask the maintainer goes in the PR's **Needs you** line or the digest comment.
 
@@ -24,7 +24,7 @@ to answer a question.
 gh api "repos/pietvanzoen/oregon-ed-trail/issues?labels=watch-digest&state=open" --jq '.[] | .number'
 ```
 
-None open: stop. Say "no open digest" and change nothing. Otherwise read the issue body and every comment (each
+None open: do the rechecks (step 3), then stop and say "no open digest". Otherwise read the issue body and every comment (each
 run of the Action adds one). Then do `fos-lead` step 0 (clone, latest `main`, read the rules).
 
 ## 1. Sort each item
@@ -46,7 +46,7 @@ one action and a one-line reason:
   reserves, school funding or results, or that come from an education or budget chair during the session, path
   `legislature/newsletters/<member>_<YYYY-MM-DD>_<slug>.html`, and let the vetting agent read the fetched copy and
   drop what's off topic. A holiday note or an event invitation → **Drop** ("newsletter off topic").
-- **Changed archived document**: the digest shows the first five changed lines; compare the texts for the rest (`diff <dir>/_prior/<file>.txt <dir>/<file>.txt`, prior copy named
+- **Changed archived document**: the digest shows up to five changed lines, added ones first; compare the texts for the rest (`diff <dir>/_prior/<file>.txt <dir>/<file>.txt`, prior copy named
   in `sources/_versions_log.csv`). Navigation, dates on the page, vote tallies or a rename that changes no figure or
   statement → **Drop** ("page chrome"). A changed figure, date, rule or statement → check what cites it
   (`grep -rn "<path>" analysis/`) and open or add to an issue: "Re-check <topic> after <document> was revised on
@@ -57,7 +57,9 @@ one action and a one-line reason:
   ("agenda off topic").
 - **New video** (from "New videos"; every full-length video on a watched official's channel): → **Issue** if it could bear
   on a listed mechanism or a topic: a budget or forecast announcement, an education event, or a press conference
-  ("Media Availability"), where school questions come up unannounced. Search open and closed issues for the video's id first. Title
+  ("Media Availability"), where school questions come up unannounced. Search open and closed issues for the
+  video's id first, and `sources/_manifest.jsonl` for the id and for a `gov/video/<date>` recording of the same event: a
+  full recording already archived → **Drop**; only a news outlet's transcript → still an issue, naming it. Title
   "Archive the recording of <event>", labels `research`, `manual` and `needs-human`, assigned to `pietvanzoen`, with the
   `tools/save_youtube.py` command filled in (#578 is the model). Otherwise → **Drop** ("video off topic").
 - **New bill** (from "New bills"): → **Queue** its introduced text if the bill would change K-12 funding, the
@@ -93,9 +95,10 @@ Nothing to queue: no PR.
 to a matching one instead of opening a duplicate.
 
 **Rechecks.** List the open `blocked` issues whose body has a `Recheck: <date>` line dated today or earlier
-(`gh api "repos/pietvanzoen/oregon-ed-trail/issues?labels=blocked&state=open&per_page=100"`). For each, look again in
-every place the issue names. Found: comment with the link and leave `blocked` for the maintainer to remove. Not found:
-move the date two weeks on. Put each one in the digest table.
+(`gh api "repos/pietvanzoen/oregon-ed-trail/issues?labels=blocked&state=open&per_page=100"`), also in a week with no
+open digest. For each, look again in every place the issue names. Found: replace the line with `Found: <date>, <link>`,
+comment with the link and leave `blocked` for the maintainer to remove. Not found: move the date two weeks on. Put each
+one in the digest table; with no digest, comment on the issue instead.
 
 ## 4. Record and close
 

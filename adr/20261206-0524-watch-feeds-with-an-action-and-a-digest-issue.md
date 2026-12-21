@@ -31,7 +31,7 @@ Amended 2026-12-21: a `videos` kind reads an official's YouTube channel through 
 Governor's. Her Dec. 1 budget presentation was on her channel that day, but a one-time check on #252 found "none posted"
 and it surfaced only on Dec. 21. Full-length videos are listed unfiltered (her last 15 videos over ten weeks
 held 6) and Shorts are skipped. This is for recordings only; posts on social accounts stay out. A changed document now
-shows its first five changed lines, so a new link or figure is visible without opening the texts. Something not posted
+shows up to five changed lines, added ones first, so a new link or figure is more likely to be seen in triage. Something not posted
 yet gets a `blocked` issue with a `Recheck:` date, which the weekly triage works.
 
 ## Options weighed

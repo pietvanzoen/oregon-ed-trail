@@ -12,6 +12,9 @@ An issue whose checklist needs a document that isn't out yet doesn't get `next`.
 `Waits for: <document>, expected <date>` line in its body; runs skip `blocked` issues, and the maintainer removes the label
 once the document is archived (`RESEARCH.md` check 6; work-issue skill, steps 1 and 2).
 
+Amended 2026-12-21: with no known date the line says `expected unknown`, plus a `Recheck: <date>` line that the weekly
+watch triage works (`20261206-0524-watch-feeds-with-an-action-and-a-digest-issue.md`).
+
 ## Options weighed
 - **Reuse `later`**: already means "Backlog: after the next items", a priority. One label for both would blur the
   backlog.

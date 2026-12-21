@@ -123,18 +123,21 @@ class Helpers(unittest.TestCase):
             video_items(b'<feed xmlns="http://www.w3.org/2005/Atom"><title>Gov A</title></feed>')
 
     def test_text_change(self):
-        # blank lines and spacing don't count; lines come in page order, removed before added where one replaces another
+        # blank lines and spacing don't count; new lines come first, so a long replaced block can't push them out
         assert text_change("a\n\nb  c\n", "a\nb c\n\n") == []
-        assert text_change("a\nb\nc\nd\n", "a\nB\nd\ne\n") == ["- b", "- c", "+ B", "+ e"]
+        assert text_change("a\nb\nc\nd\n", "a\nB\nd\ne\n") == ["+ B", "+ e", "- b", "- c"]
+
+    def test_text_change_long_line(self):
+        # a long line is cut to the part that changed, not to its start, which would read the same on both sides
+        added, removed = text_change("a" * 300 + "$1" + "b" * 300, "a" * 300 + "$2" + "b" * 300)
+        assert added.startswith("+ …aaa") and "a$2b" in added and added.endswith("b…") and len(added) == 202
+        assert "a$1b" in removed
+        assert text_change("", "a" * 300) == ["+ " + "a" * 199 + "…"]
 
     def test_change_lines(self):
-        # five lines at most, each cut at 200 characters and in code marks, so page text can't mention or link anything
-        assert change_lines(["- Budget: $1", "+ see `x` @someone"]) == [
-            "  - `- Budget: $1`",
-            "  - `+ see 'x' @someone`",
-        ]
+        # five lines at most, in code marks so page text can't mention or link anything
+        assert change_lines(["+ see `x` @someone"]) == ["  - `+ see 'x' @someone`"]
         assert change_lines([f"+ {n}" for n in range(7)])[4:] == ["  - `+ 4`", "  - and 2 more"]
-        assert change_lines(["+ " + "a" * 300]) == ["  - `+ " + "a" * 197 + "…`"]
 
 
 class WatchSources(ArchiveTest):
@@ -171,7 +174,7 @@ class WatchSources(ArchiveTest):
         assert "[Statement on the Revenue Forecast](https://leg.x/a%20b.pdf): Senator A. Matched: forecast" in digest
         assert "Ribbon" not in digest and "Seen before" not in digest and "Already queued" not in digest
         assert (
-            "- `gov/a.html`: changed 2026-12-07, +1/-1 text lines\n  - `- Budget: $1`\n  - `+ Budget: $2`\n" in digest
+            "- `gov/a.html`: changed 2026-12-07, +1/-1 text lines\n  - `+ Budget: $2`\n  - `- Budget: $1`\n" in digest
         ), digest
         assert "- `gov/c.pdf`: changed 2026-12-07, +1/-1 text lines" in digest  # OCR text, not the empty .txt
         assert "gov/b.html" not in digest
@@ -234,6 +237,7 @@ class WatchSources(ArchiveTest):
     def test_videos(self):
         # listed whatever the title, Shorts left out; a channel whose recent videos are all Shorts isn't a failure
         PAGE["body"] = VIDEOS
+        self.write("sources/_versions_log.csv", "path,prior_copy,old_sha256,new_sha256,detected_at\n")  # videos only
         self.write("watch/feeds.csv", f"name,kind,url,match\nVideos: Gov. A,videos,{self.url},\n")
         r = self.run_tool("watch_sources.py", "--out", f"{self.root}/digest.md")
         assert r.returncode == 0, r.stderr

@@ -6,12 +6,13 @@
 Feeds are listed in watch/feeds.csv (kind `rss`; `links`: every <a> whose href contains `match`; `hearings`: the
 Legislature's OData CommitteeMeetings query, one item per held meeting; `measures`: its OData Measures query, one
 item per filed bill; `newsletters`: a legislator's "Newsletters" list feed, one item per newsletter; or `videos`: a
-YouTube channel's feed, one item per full-length video). A feed item is new if its URL isn't in watch/seen.txt or already queued; a press release goes in the digest only if its title or
-description matches a keyword (a bill: its catch line or relating-to clause); a hearing, a newsletter or a
-video always does (the feed's query picks the committees; the feeds.csv rows pick the members and channels).
-Changed documents come from sources/_versions_log.csv (the fetch-sources weekly refresh); a change whose extracted
-text is identical (markup only) is skipped. Every item looked at is added to watch/seen.txt. No file is written when
-nothing is new. Runs in the watch-sources GitHub Action; triage of the digest is a separate step (RUNBOOK).
+YouTube channel's feed, one item per full-length video). A feed item is new if its URL isn't in watch/seen.txt or
+already queued; a press release goes in the digest only if its title or description matches a keyword (a bill: its
+catch line or relating-to clause); a hearing, a newsletter or a video always does (the feed's query picks the
+committees; the feeds.csv rows pick the members and channels). Changed documents come from
+sources/_versions_log.csv (the fetch-sources weekly refresh); a change whose extracted text is identical (markup
+only) is skipped. Every item looked at is added to watch/seen.txt. No file is written when nothing is new. Runs in
+the watch-sources GitHub Action; triage of the digest is a separate step (RUNBOOK).
 """
 
 import argparse
@@ -19,6 +20,7 @@ import csv
 import datetime
 import difflib
 import html.parser
+import itertools
 import json
 import os
 import re
@@ -155,22 +157,36 @@ def video_items(data):
     return [i for i in items if "/shorts/" not in i[1]]
 
 
-def text_change(old, new):
-    """The changed lines between two extracted texts, as "- old line" and "+ new line", ignoring blank lines and spacing."""
-    old, new = ([" ".join(x.split()) for x in t.splitlines() if x.strip()] for t in (old, new))
-    diff = list(difflib.unified_diff(old, new, lineterm="", n=0))[2:]  # the first two lines are the file header
-    return [f"{x[0]} {x[1:]}" for x in diff if x[0] in "+-"]
-
-
 CHANGE_LINES, CHANGE_WIDTH = 5, 200
+
+
+def _excerpt(line, start):
+    """At most CHANGE_WIDTH characters of a line, starting a little before `start`, where it differs from the other text."""
+    if len(line) <= CHANGE_WIDTH:
+        return line
+    cut = line[max(0, start - 40) :]
+    cut = "…" + cut if start > 40 else cut
+    return cut if len(cut) <= CHANGE_WIDTH else cut[: CHANGE_WIDTH - 1] + "…"
+
+
+def text_change(old, new):
+    """The changed lines between two extracted texts, "+ new line" first, then "- old line", ignoring blank lines and
+    spacing. shortcut: a changed line is paired with the one at the same place in its block, only to pick what to show."""
+    old, new = ([" ".join(x.split()) for x in t.splitlines() if x.strip()] for t in (old, new))
+    added, removed = [], []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, old, new).get_opcodes():
+        if op == "equal":
+            continue
+        for a, b in itertools.zip_longest(old[i1:i2], new[j1:j2]):
+            start = len(os.path.commonprefix([a or "", b or ""]))
+            added += [f"+ {_excerpt(b, start)}"] if b else []
+            removed += [f"- {_excerpt(a, start)}"] if a else []
+    return added + removed
 
 
 def change_lines(lines):
     """Digest sub-items showing the first changed lines, in code marks so page text can't mention or link anything."""
-    out = []
-    for line in lines[:CHANGE_LINES]:
-        line = line.replace("`", "'")
-        out.append(f"  - `{line if len(line) <= CHANGE_WIDTH else line[: CHANGE_WIDTH - 1] + '…'}`")
+    out = ["  - `" + line.replace("`", "'") + "`" for line in lines[:CHANGE_LINES]]
     if len(lines) > CHANGE_LINES:
         out.append(f"  - and {len(lines) - CHANGE_LINES} more")
     return out
