@@ -211,9 +211,19 @@ visit the English Learners pages on the ODE website​.
 
 Attendance and Absenteeism
 
-Students are considered to be a Regular Attender if they attended more than 90 percent of their days enrolled in an academic year. Students are included in Regular Attenders rates if they were enrolled for at least 75 total days within their May snapshot attending institutions.
+Students are considered to be a Regular Attender if they attended more than 90 percent of their days enrolled in an academic year.
+
+Periodic Attendance Reports
+
+Required by House Bill 4154 (2026), new attendance reports will be published four times per year and provide statewide, district, and school data, including information for specific student groups and grade levels. As additional reports become available, the public will also be able to see how attendance patterns change throughout the school year. Periodic Attendance reports are not directly comparable to the annual Regular Attenders data ODE publishes each fall for the previous school year. The two reports are based on different enrollment periods and apply different student inclusion criteria. More information about the collections is available in <https://content.govdelivery.com/attachments/ORED/2026/12/17/file_attachments/3901774/ODE-Understanding-Periodic-Attendance-Reporting%20%281%29.pdf> ODE’s Understanding Periodic Attendance Reporting document​.
+
+Explore attendance data through interactive visualizations in this dashboard​.
+
+2026-27 Perio​d 1 Attendance Report Data
 
 Regular Attenders (formerly Not Chronically Absent) Report
+
+For this report, students are included in Regular Attenders rates if they were enrolled for at least 75 total days within their May snapshot attending institutions.​
 
 School Year ​2025-2026 (posted 11/19/2026)
 
@@ -527,14 +537,7 @@ School Year 2020-2021​
 
 ​School Year 2018-2019
 
-School Year 2017-2018
-​
-
-Periodic Attendance
-
-Producing and reporting Periodic Attendance is a new requirement under HB 4154. HB 4154 requires the Oregon Department of Education to report Periodic Attendance four times a year. Periodic Attendance includes all students enrolled at a school or district with at least 10 days of enrollment. Students who transfer between schools or districts are reported separately in each school or district of enrollment.
-
-Students are considered to be regular attenders if they attended more than 90% of their enrolled days. Students are considered to be chronically absent if they were absent 10% or more of their enrolled days.
+School Year ​2017-2018
 
 Special Education
 
@@ -855,13 +858,21 @@ Dental screenings (ORS 336.213)
 
 ORS 336.213 requires school districts to collect dental screening information for students 7 years of age or younger and who are beginning an educational program (includes prekindergarten) for the first time. school di​stricts must report the percentage of students who fail to​ submit a screening certificate to the Oregon Department of Education by October 1 of each year. No later than December 1 each year, the Oregon Department of Education must submit a summary to the Interim Legislative Committees on Education and to the Dental Director appointed by the Oregon Health Authority.
 
-</ode/students-and-family/healthsafety/Documents/2020%20Dental%20Screening%20Report.pdf> 2020 Dental Screening Report
-
 </ode/students-and-family/healthsafety/Documents/schoolhealth/DentalScreeningReport2020-2021.pdf> 2021 Dental Screening Report
 
 </ode/students-and-family/healthsafety/Documents/schoolhealth/DentalScreeningReport2021-2022.pdf> 2022 Dental Screening Report
 
 </ode/students-and-family/healthsafety/Documents/schoolhealth/DentalScreeningReport2023-2024.pdf> 2024 Dental Screening Report
+
+</ode/transparency/Shared%20Documents/Dental%20Report%202024-25.pdf> 2025 Dental Screening Report
+
+</ode/transparency/Shared%20Documents/Dental%20Report%202025-26.pdf> 2026 Dental Screening Report​
+
+Division 22 and 24 Educational Standards Review Pursuant to Senate Bill 141 (2025)
+
+Senate Bill 141 (2025) directed an external review of the State’s foundational educational framework, Divisions 22 and 24. Division 22 and 24 are the chapters of Oregon Administrative Rule that define standards for School Districts and Education Service Districts (ESDs), respectively, representing the singular most comprehensive capture of district and ESD requirements.
+
+</ode/transparency/Shared%20Documents/ODE%20Division%2022%2024%20Review%20December%202026.pdf> Division 22 and 24 Review Report​
 
 Early Intervention/Early Childhood Special Education Adequate Service Level Framework Report
 
@@ -976,6 +987,12 @@ Quality Education Committee Reports
 The
 biannual reports from the Quality Education Commission​ can be found on the ODE website.
 
+Reduction of Redundancies Report Pursuant to Senate Bill 141 (2025), Section 28
+
+In response to Senate Bill 141 (2025), Section 28, ODE reviewed state reporting, grant application, and planning requirements to identify opportunities to reduce administrative burden. This report presents ODE’s findings, recommendations, and progress toward implementing the Oregon Unified Grant Application (OUGA) to streamline processes and improve coordination across education programs.
+
+</ode/transparency/Shared%20Documents/SB%20141%20Report%20-%20Reduction%20of%20Redundancies.pdf> Reduction of Redundancies Report​
+
 School Based Health Services (Medicaid)
 
 SB 1557 directed ODE and OHA to develop strategies and recommendations to leverage federal Medicaid or CHIP funds to support the inclusion, academic success and well-being of all Oregon students under 21 years of age who are eligible for medical assistance and receiving school health services. ODE and OHA were required to submit a report to the Oregon Legislature outlining the strategies and recommendations developed no later than October 1, 2024.
@@ -1053,7 +1070,7 @@ Senate Bill 940 directed the Oregon Department of Education to conduct a study t
 </ode/reports-and-data/Documents/Transferring%20High%20School%20Credits%20Earned%20Outside%20of%20the%20United%20States%20Report%20to%20the%20Legislature.pdf> This report summarizes the study findings and recommendations​.
 
 For additional legislative reports submitted by ODE, see
-the Oregon State Legislature's Publications and Reports page​.​​​
+the Oregon State Legislature's Publications and Reports page​.​​​​
 
 ​
 
