@@ -51,8 +51,8 @@ class DeriveSpecialEducationCap(ArchiveTest):
             "gpg_per_ext_admw": 10400,
             "waiver_value_year": 0.6,  # 60 x 10,400 = 624,000
             "unweighted_value_year": 1.5,  # 140 x 10,400 = 1,456,000
-            # 12% cap: A min(200, 120) = 120, B 240, C 100, D 120; under 11% today: 110, 220, 100, 110
             "unweighted_value_share": 2.8,  # 1,456,000 / 52M
+            # 12% cap: A min(200, 120) = 120, B 240, C 100, D 120; under 11% today: 110, 220, 100, 110
             "cap12_added_on_top": 40,  # 10 + 20 + 0 + 10
             # toward the cap: A max(0, 120 - 140) = 0, B 240 - 220 = 20, C 0, D max(0, 120 - 130) = 0
             "cap12_added_toward": 20,

@@ -48,7 +48,7 @@ count, admr = total("sped_child_count_2026_27"), total("admr_2026_27")
 under, waiver = total("sped_2026_27"), total("sped_above_cap_2026_27")
 over_cap, left_out = sum(above(r) for r in over), sum(unweighted(r) for r in rows)
 gpg = total("general_purpose_grant") / total("extended_admw")
-on_top = sum(max(0.0, at_12(r) - num(r, "sped_2026_27")) for r in rows)
+on_top = sum(at_12(r) - num(r, "sped_2026_27") for r in rows)
 toward = sum(max(0.0, at_12(r) - num(r, "sped_2026_27") - num(r, "sped_above_cap_2026_27")) for r in rows)
 
 SHARED = (
@@ -200,7 +200,7 @@ out = [
         round(100 * left_out * gpg / total("general_purpose_grant"), 1),
         "percent",
         "est",
-        "That weight as a share of all districts' General Purpose Grants, 2026-27",
+        "Unweighted students' weight as a share of all districts' General Purpose Grants, 2026-27",
         "unweighted_value_year / sum of general_purpose_grant",
         FIXED,
     ),

@@ -2,11 +2,12 @@
 title: >
   The 11% special education cap in the school formula
 description: >
-  Oregon's school formula weights special education students up to 11% of a district's enrollment: how many
-  districts are over, what waivers cover, the bills.
+  Oregon's school formula weights special education students up to 11% of a district's enrollment; most
+  districts count more, and waivers cover only part.
 summary: >
   The State School Fund formula counts each special education student twice, but only up to 11% of a district's
-  students. Most districts serve more, and state waivers cover only part of the rest.
+  students. Most districts serve more, and state waivers, approval to count some extra students, cover only part of
+  the rest.
 group: How it's shared
 parent: formula
 mechanisms:
@@ -32,15 +33,14 @@ figures the share from its special education child count, taken on Dec. 1, and e
 Districts above 11% can get a waiver, the department's approval to weight some students above the line. The department
 says it grants "automatic waivers based on a formula" to districts with an above-average number of special education
 students and above-average special education costs, compared with the rest of the state, and that a waiver may cover
-only a portion of the students above 11% [SRC:ode/grants/sped-funding_page.html]. The High Cost Disabilities Grant is
-separate: $55 million a year, prorated, for students whose services cost more than $30,000
-[SRC:ode/grants/sped-funding_page.html].
+only a portion of the students above 11% [SRC:ode/grants/sped-funding_page.html]. High-cost disability grants are separate: $55 million a year, prorated, for students whose special education costs
+are more than $30,000 a year [SRC:ode/grants/sped-funding_page.html].
 
 Legislative staff give the reason for the cap: the double weight dates from the formula's start in 1991, and the
 Legislature set the limit "to discourage school districts from 'over identifying' special education students"
-[SRC:legislature/olis/2025R1/86397_hb2953-a-staff-measure-summary-house-education.pdf p.1]. School administrators, through
-their coalition, argue the other way: that the waiver "does not completely fill the gap" between the cap and full funding
-[SRC:legislature/olis/2023I1/287214_cosa-11pct-sped-cap-waiver.pdf p.1].
+[SRC:legislature/olis/2025R1/86397_hb2953-a-staff-measure-summary-house-education.pdf p.1]. The Coalition of Oregon
+School Administrators wrote in December 2024 that the waiver "does not completely fill the gap" between the cap and full
+funding [SRC:legislature/olis/2023I1/287214_cosa-11pct-sped-cap-waiver.pdf p.1].
 
 ### In 2026-27, 161 of 197 districts count more than 11%, and about 17,500 counted students carry no special education weight
 
@@ -49,15 +49,19 @@ students the cap is figured on [DER:special_education_cap/child_count] [DER:spec
 [DER:special_education_cap/child_count_share]. In 161 of 197 districts the count is above 11%
 [DER:special_education_cap/districts_over_cap] [DER:special_education_cap/districts]. In those districts, 26,193
 counted students are above the 11% line, and 17,527 of them get no special education weight
-[DER:special_education_cap/students_above_cap] [DER:special_education_cap/students_unweighted]. The count is a one-day
+[DER:special_education_cap/students_above_cap] [DER:special_education_cap/students_unweighted]. The count is the department's estimate of a one-day
 headcount and the cap base is average enrollment, so these figures are close, not exact.
 
-The estimate carries 8,818 waiver weights, the department's 2024-25 waivers paid again in 2026-27
+The estimate carries 8,818 waiver weights, based on the department's 2024-25 waivers
 [DER:special_education_cap/weight_waiver] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]. They cover 33.1% of
 the students above 11% statewide, and 22.4% of them in the median district above 11%
 [DER:special_education_cap/waiver_coverage_statewide] [DER:special_education_cap/waiver_coverage_median]. In 15
 districts above 11%, there is no waiver weight [DER:special_education_cap/districts_over_cap_no_waiver]. These shares
-count students; the department's own estimate of what waivers cover is of funding needs, and for an earlier year.
+count students. A 2025 review for the Legislature by the American Institutes for Research, which looked at 2022-23,
+found districts funded on average for 16.5% of their students above the cap
+[SRC:legislature/olis/2025R1/291281_air-special-education-spending-and-funding-review.pdf p.22]. The coalition
+reported a department estimate that waivers cover about 36.9% of funding needs, a different measure
+[SRC:legislature/olis/2023I1/287214_cosa-11pct-sped-cap-waiver.pdf p.1].
 
 The [formula calculator](/tools/formula-calculator/) lists each district's child count, its weight under 11% and its
 waiver weight.
@@ -68,9 +72,12 @@ Each weighted student is worth $11,640 of General Purpose Grant in 2026-27, by o
 [DER:special_education_cap/gpg_per_ext_admw]. At that rate, weight for the 17,527 unweighted students would come to
 about $204.0 million a year, 2.7% of all districts' General Purpose Grants [DER:special_education_cap/unweighted_value_year]
 [DER:special_education_cap/unweighted_value_share]. That is roughly what removing the cap would add, if the Legislature
-added the money. The three largest districts have the most unweighted students:
-Portland Public Schools has 1,575, about $18.3 million a year [DER:special_education_cap/portland_unweighted]
-[DER:special_education_cap/portland_unweighted_value_year].
+added the money. Portland Public Schools, the largest district, has 1,575
+unweighted students, about $18.3 million a year [DER:special_education_cap/portland_unweighted]
+[DER:special_education_cap/portland_unweighted_value_year]. Salem-Keizer has 1,279, about $14.9 million, and Beaverton
+853, about $10.0 million [DER:special_education_cap/salem_keizer_unweighted]
+[DER:special_education_cap/salem_keizer_unweighted_value_year] [DER:special_education_cap/beaverton_unweighted]
+[DER:special_education_cap/beaverton_unweighted_value_year].
 
 These are not amounts the districts lose. The formula divides "the total sum of money available"
 [SRC:legislature/ors/ors327.html], so counting more students without more money would lower every district's grant per
@@ -101,7 +108,7 @@ reading the formula calculator uses.
 A draft bill for the 2027 session, legislative concept 1002, would strike the special education weight and its cap from
 the formula, pay special education grants by eight tiers of service intensity and abolish the High Cost Disabilities
 Account, from July 1, 2028 [SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.1]
-[SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.6]. The draft doesn't name who asked for it.
+[SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.6].
 
 The Legislature decides. Changing the 11% line in ORS 327.013 [SRC:legislature/ors/ors327.html] takes a bill, and
 paying for more weight without lowering every district's grant per weighted student takes more State School Fund
@@ -110,7 +117,8 @@ money. The 2027 session begins Jan. 19, 2027 [SRC:legislature/ors/ors171.html].
 ### Still to find
 
 - How the department's waiver formula weighs severity and spending: it publishes each district's waiver weight but not
-  the formula, or whether districts still apply for the exceptions the rule describes.
+  the formula.
+- Whether districts still apply for the exceptions the rule describes, or get only the automatic waivers.
 - Bills on the cap filed for the 2027 session, once they are posted in January.
 
 ## What the sources say
