@@ -39,8 +39,9 @@ one action and a one-line reason:
 - **Press release off topic** (a keyword matched but it isn't about K-12 funding, the budget or results: a tribute,
   a campus policy, a federal health bill). → **Drop**.
 - **Newsletter** (from "New newsletters"; every new newsletter of the watched legislators, unfiltered): judge it
-  like a press release, by its text where you can open it. This sandbox usually can't reach the newsletter hosts
-  (GovDelivery, Mailchimp, Constant Contact): then queue the ones whose title points at the budget, the forecast,
+  like a press release, by its text: open the link first (`curl -sL`). The project's cloud environment allows the
+  newsletter hosts (`content.govdelivery.com`, `mailchi.mp`, `conta.cc`, `myemail.constantcontact.com`). If a link
+  won't open, name its host in the digest comment, then queue the ones whose title points at the budget, the forecast,
   reserves, school funding or results, or that come from an education or budget chair during the session, path
   `legislature/newsletters/<member>_<YYYY-MM-DD>_<slug>.html`, and let the vetting agent read the fetched copy and
   drop what's off topic. A holiday note or an event invitation → **Drop** ("newsletter off topic").
