@@ -262,7 +262,7 @@ A research issue gets `next` when it passes these checks:
    scope on the issue and moves on; it doesn't split it. Two issues naming the same topic get the overlap check.
 6. Every checklist item has a source that exists today. An item that waits for a future document (the Governor's
    budget, the next forecast, a session's adopted budget) goes in its own issue labelled `blocked`, with a
-   `Waits for: <document>, expected <date>` line; it gets `next` once the document is archived. The same check
+   `Waits for: <document>, expected <date>` line (with no known date, `expected unknown` and a `Recheck: <date>` line); it gets `next` once the document is archived. The same check
    applies to items added in comments after an issue is labelled `next`, and runs move such items out (skill step 2).
 
 **Standing research** bears on no single mechanism and has no due date: what the money bought (results, the Student

@@ -82,6 +82,12 @@ open). Items it has looked at are listed in `watch/seen.txt`, so each one appear
   Meeting Materials page (video, agenda, Recording Log). Add a committee by adding its code to the filter. The
   recording's download link has to be copied from the player by hand (see "Hearing video" below); a digest comment
   that lists new hearings starts by mentioning the repo owner, so GitHub emails them.
+- **Videos:** a `videos` row is an official's YouTube channel, read through YouTube's own feed:
+  `https://www.youtube.com/feeds/videos.xml?channel_id=<id>` (the id is `externalId` in the source of the channel's page; take
+  the channel from a link on the official's site). Every full-length video is listed with no keyword filter ("Holds Media
+  Availability" says nothing about schools); Shorts are left out. A digest comment that lists videos also mentions the
+  repo owner, who saves the ones worth keeping with `tools/save_youtube.py` (see "Hearing video" below).
+- **Changed documents:** each shows its first five changed lines, `-` for removed and `+` for added.
 - **Bills:** the `measures` row queries the API for every measure filed in one session and lists each one whose
   catch line or "relating to" clause matches a keyword, linked to its OLIS overview page. Presession-filed bills
   appear about two weeks before the session starts (the 2025 ones were posted Dec 31, 2024), so the first run lists
