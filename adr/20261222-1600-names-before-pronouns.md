@@ -1,6 +1,6 @@
 # Officials are named again in each paragraph, before a pronoun
 
-Status: accepted (2026-12-22, PR #PRNUM)
+Status: accepted (2026-12-22, PR #583)
 
 ## Context
 `STYLE.md` covered a person's first mention only. A paragraph on the formula page named Kotek only as a possessive
