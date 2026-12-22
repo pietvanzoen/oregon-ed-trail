@@ -27,6 +27,13 @@ the maintainer chose to see the content before adding a keyword filter. Members'
 added, because the Legislature's press release feed already carries every member's and caucus's releases. Social
 accounts stay out (`adr/20261219-2305-social-posts-are-leads.md`).
 
+Amended 2026-12-21: a `videos` kind reads an official's YouTube channel through YouTube's own feed, first the
+Governor's. Her Dec. 1 budget presentation was on her channel that day, but a one-time check on #252 found "none posted"
+and it surfaced only on Dec. 21. Full-length videos are listed unfiltered (her last 15 videos over ten weeks
+held 6) and Shorts are skipped. This is for recordings only; posts on social accounts stay out. A changed document now
+shows up to five changed lines, added ones first, so a new link or figure is more likely to be seen in triage. Something not posted
+yet gets a `blocked` issue with a `Recheck:` date, which the weekly triage works.
+
 ## Options weighed
 - **Daily Action, digest issue, seen-list in the repo** (chosen): no model, stdlib only, reaches the sites, and the
   issue is a queue a person or a scheduled session can work through. Costs a small commit on main when something new

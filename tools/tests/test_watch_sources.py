@@ -2,7 +2,17 @@ import os
 import unittest
 
 from helpers import PAGE, ArchiveTest
-from watch_sources import hearing_items, keywords, link_items, measure_items, newsletter_items, rss_items, text_change
+from watch_sources import (
+    change_lines,
+    hearing_items,
+    keywords,
+    link_items,
+    measure_items,
+    newsletter_items,
+    rss_items,
+    text_change,
+    video_items,
+)
 
 RSS = b"""<?xml version="1.0"?><rss version="2.0"><channel><title>Feed</title>
 <item><title>Statement on the Revenue Forecast</title><link>https://leg.x/a b.pdf</link>
@@ -27,6 +37,12 @@ NEWSLETTERS = b"""<?xml version="1.0"?><rss version="2.0"><channel><title>Newsle
 <item><title>(no title)</title><link>https://leg.x/m/Lists/newsletters/DispForm.aspx?ID=0</link>
 <description>&lt;div&gt;&lt;a name="top"&gt;&lt;/a&gt;no link yet&lt;/div&gt;</description></item>
 </channel></rss>"""
+
+VIDEOS = b"""<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"><title>Gov A</title>
+<entry><title>Gov A Unveils Budget 12.01.2026</title><link rel="alternate" href="https://www.youtube.com/watch?v=abc"/>
+<published>2026-12-02T03:08:00+00:00</published></entry>
+<entry><title>Gov A at a school</title><link rel="alternate" href="https://www.youtube.com/shorts/def"/>
+<published>2026-12-02T20:08:00+00:00</published></entry></feed>"""
 
 
 class Helpers(unittest.TestCase):
@@ -97,10 +113,38 @@ class Helpers(unittest.TestCase):
             ("Week 2", "https://n.x/two", ""),
         ]
 
+    def test_video_items(self):
+        # full-length videos only, with the upload date in Salem (7:08 p.m. on Dec. 1); a feed with no entries at all is an error, all Shorts isn't
+        assert video_items(VIDEOS) == [
+            ("Gov A Unveils Budget 12.01.2026", "https://www.youtube.com/watch?v=abc", "2026-12-01")
+        ]
+        assert video_items(VIDEOS.replace(b"watch?v=", b"shorts/")) == []
+        with self.assertRaises(ValueError):
+            video_items(b'<feed xmlns="http://www.w3.org/2005/Atom"><title>Gov A</title></feed>')
+
     def test_text_change(self):
-        # blank lines and spacing don't count; one line swapped is +1/-1, one line dropped is +0/-1
-        assert text_change("a\n\nb  c\n", "a\nb c\n\n") == (0, 0)
-        assert text_change("a\nb\nc\n", "a\nB\n") == (1, 2)
+        # blank lines and spacing don't count; each changed line comes with the lines it may have replaced
+        assert text_change("a\n\nb  c\n", "a\nb c\n\n") == ([], [])
+        added, removed = text_change("a\nb\nc\nd\n", "a\nB\nd\ne\n")
+        assert added == [("B", ["b", "c"]), ("e", [])] and removed == [("b", ["B"]), ("c", ["B"])]
+
+    def test_change_lines(self):
+        # five lines at most, added first, two kept for removed ones; code marks so page text can't mention or link anything
+        assert change_lines([("see `x` @someone", [])], []) == ["  - `+ see 'x' @someone`"]
+        new, old = [(f"n{i}", []) for i in range(7)], [(f"o{i}", []) for i in range(7)]
+        assert change_lines(new, old) == [f"  - `{x}`" for x in ("+ n0", "+ n1", "+ n2", "- o0", "- o1")] + [
+            "  - and 9 more"
+        ]
+        assert change_lines(new, old[:1])[3:] == ["  - `+ n3`", "  - `- o0`", "  - and 3 more"]
+        assert len(change_lines([], old)) == 6 and len(change_lines(new[:1], old)) == 6
+
+    def test_change_lines_long_line(self):
+        # a long line is cut to where it first differs, also when a new line above it shifts the block
+        old, new = "a" * 300 + "$1" + "b" * 300, "a" * 300 + "$2" + "b" * 300
+        heading, added, removed = change_lines(*text_change(old, "New heading\n" + new))
+        assert heading == "  - `+ New heading`" and "a$2b" in added and "a$1b" in removed, (added, removed)
+        assert added.startswith("  - `+ …aaa") and added.endswith("b…`") and len(added) == 208
+        assert change_lines([("a" * 300, [])], []) == ["  - `+ " + "a" * 199 + "…`"]
 
 
 class WatchSources(ArchiveTest):
@@ -136,7 +180,9 @@ class WatchSources(ArchiveTest):
         assert "### New press releases (1)" in digest, digest
         assert "[Statement on the Revenue Forecast](https://leg.x/a%20b.pdf): Senator A. Matched: forecast" in digest
         assert "Ribbon" not in digest and "Seen before" not in digest and "Already queued" not in digest
-        assert "- `gov/a.html`: changed 2026-12-07, +1/-1 text lines" in digest
+        assert (
+            "- `gov/a.html`: changed 2026-12-07, +1/-1 text lines\n  - `+ Budget: $2`\n  - `- Budget: $1`\n" in digest
+        ), digest
         assert "- `gov/c.pdf`: changed 2026-12-07, +1/-1 text lines" in digest  # OCR text, not the empty .txt
         assert "gov/b.html" not in digest
         seen = self.read("watch/seen.txt").splitlines()
@@ -194,6 +240,20 @@ class WatchSources(ArchiveTest):
         assert r.returncode == 1 and "Sen. A newsletters: ValueError: items with no newsletter link" in r.stderr, (
             r.stderr
         )
+
+    def test_videos(self):
+        # listed whatever the title, Shorts left out; a channel whose recent videos are all Shorts isn't a failure
+        PAGE["body"] = VIDEOS
+        self.write("sources/_versions_log.csv", "path,prior_copy,old_sha256,new_sha256,detected_at\n")  # videos only
+        self.write("watch/feeds.csv", f"name,kind,url,match\nVideos: Gov. A,videos,{self.url},\n")
+        r = self.run_tool("watch_sources.py", "--out", f"{self.root}/digest.md")
+        assert r.returncode == 0, r.stderr
+        digest = self.read("digest.md")
+        line = "- [Gov A Unveils Budget 12.01.2026](https://www.youtube.com/watch?v=abc): posted 2026-12-01. Videos: Gov. A"
+        assert "### New videos (1)" in digest and line in digest and "shorts" not in digest, digest
+        PAGE["body"] = VIDEOS.replace(b"watch?v=", b"shorts/")
+        r = self.run_tool("watch_sources.py", "--out", f"{self.root}/digest2.md")
+        assert r.returncode == 0 and not os.path.exists(f"{self.root}/digest2.md"), r.stderr
 
     def test_feed_failure(self):
         self.write("watch/feeds.csv", f"name,kind,url,match\nGone feed,rss,{self.url}/gone,\n")

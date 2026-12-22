@@ -119,9 +119,13 @@ a proposed narrower scope, `needs-judgement`, remove `in progress`); say in the 
 - the fetch failed twice, or needs a browser → a follow-up issue labelled `auto` with the URLs and what to retry;
 - needs audio you can't check → ask the maintainer to listen if they're in the session; otherwise a follow-up issue
   labelled `needs-human` with a link to each moment and what to confirm (RUNBOOK, "Checking a quote against a recording");
-- the source doesn't exist → no issue: tick the item with a note saying where you looked;
+- the source doesn't exist → no issue: tick the item with a note saying where you looked. "Not posted yet" isn't this
+  case: something an official did (a speech, a press conference, a release) may be posted later, so treat it as not out
+  yet, and look on the office's own YouTube channel as well as its pages first (on #252 a run ticked "none posted" while
+  the Governor's budget presentation was already on her channel);
 - the source isn't out yet → a follow-up issue labelled `blocked` (not `auto`), with a `Waits for: <document>,
-  expected <date>` line and what to do once it's archived. The maintainer removes `blocked` when it is.
+  expected <date>` line, or `expected unknown` plus a `Recheck: <date>` line two weeks out (the weekly watch triage looks
+  again on that date) and the places to look, and what to do once it's archived. The maintainer removes `blocked` when it is.
 In the original issue, tick the moved item and add "→ #<new issue>".
 
 **Work for the maintainer.** Each item that needs a person becomes its own issue, so it doesn't get lost in a PR
