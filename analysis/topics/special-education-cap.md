@@ -48,7 +48,9 @@ line and the 12% in the Governor's budget [DER:special_education_cap/child_count
 [SRC:gov/budget/2027-29_gb_education.pdf p.2]. By our sums from the department's November 2026 estimate, its child
 count is 83,581 students and resident enrollment is 526,947 [DER:special_education_cap/child_count]
 [DER:special_education_cap/cap_base_admr]. Counting waivers, the formula weights 12.6% of enrollment
-[DER:special_education_cap/weighted_share]. In 161 of 197 districts the count is above 11%
+[DER:special_education_cap/weighted_share].
+
+In 161 of 197 districts the count is above 11%
 [DER:special_education_cap/districts_over_cap] [DER:special_education_cap/districts]. In those districts, 26,193
 counted students are above the 11% line, and 17,527 of them get no special education weight
 [DER:special_education_cap/students_above_cap] [DER:special_education_cap/students_unweighted]. The count is the department's estimate of a one-day
