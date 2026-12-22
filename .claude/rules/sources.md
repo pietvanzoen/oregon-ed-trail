@@ -50,7 +50,8 @@ Archived files are cited as `[SRC:<path under sources/> p.<page>]` (`.claude/rul
 
 ## Social media posts
 A social media post is a lead, not a source: the archive doesn't monitor social media, so citing the posts someone
-happened to see would give a partial record. Find what the post points at (a hearing, a press release, a letter, a
+happened to see would give a partial record. (An official's YouTube channel of recordings is different: the watcher
+reads its feed, and a recording saved from it is a source like any other video.) Find what the post points at (a hearing, a press release, a letter, a
 news report quoting the person) and archive that, citing it instead of the post. Only an official's or
 organization's own post, and only when no other venue records the claim, may be archived (caption text, exact, saved
 by hand under `legislature/social/` or the poster's folder) and cited; once another venue records it, cite that and
