@@ -57,7 +57,7 @@ counted students are above the 11% line, and 17,527 of them get no special educa
 [DER:special_education_cap/students_above_cap] [DER:special_education_cap/students_unweighted]. The count is the department's estimate of a one-day
 headcount and the cap base is average enrollment, so these figures are close, not exact.
 
-<!-- site: visual special-education-above-cap -->
+<!-- site: visual special-education-weight-split -->
 
 The estimate carries 8,818 waiver weights, based on the department's 2024-25 waivers
 [DER:special_education_cap/weight_waiver] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]. They cover 33.1% of
@@ -216,7 +216,9 @@ Estimates ("est") rest on the assumptions listed there.
 | Counted students above 11% | 26,193 | derived | [DER:special_education_cap/students_above_cap] |
 | Counted students above 11% with no weight | 17,527 | derived | [DER:special_education_cap/students_unweighted] |
 | Counted students above 11% that waiver weight covers | 8,666 | derived | [DER:special_education_cap/students_waiver_covered] |
-| Share of students above 11% with no weight | 66.9% | derived | [DER:special_education_cap/unweighted_share_above] |
+| Share of the child count weighted under 11% | 68.7% | derived | [DER:special_education_cap/count_share_weighted_under] |
+| Share of the child count weighted through a waiver | 10.4% | derived | [DER:special_education_cap/count_share_waiver] |
+| Share of the child count with no weight | 21.0% | derived | [DER:special_education_cap/count_share_unweighted] |
 | Students above 11% that waiver weight covers, statewide | 33.1% | derived | [DER:special_education_cap/waiver_coverage_statewide] |
 | The same share in the median district above 11% | 22.4% | derived | [DER:special_education_cap/waiver_coverage_median] |
 | General Purpose Grant per extended weighted student, statewide | $11,640 | derived | [DER:special_education_cap/gpg_per_ext_admw] |

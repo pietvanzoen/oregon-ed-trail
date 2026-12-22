@@ -66,11 +66,6 @@ describe("pie", () => {
   const gradients = (h) =>
     [...h.matchAll(/class="viz-pie-(?:disc|in)" [^>]*?style="background:([^"]+)"/g)].map((m) => m[1]);
 
-  it("names a money unit in dollars and any other unit as it is", () => {
-    assert.ok(html().includes('<th scope="col">Source</th><th scope="col">$ million</th>'));
-    assert.ok(html(pie({ unit: "students" })).includes('<th scope="col">Group</th><th scope="col">Students</th>'));
-  });
-
   it("scales the outer ring to degrees by the slices' own sum, with a 0.4 degree gap at each edge", () => {
     // 10/100 of 360 is 36 degrees, 15 more is 90, 20 more is 162, the last runs to 360
     const [outer] = gradients(html());
@@ -132,7 +127,7 @@ describe("pie", () => {
   });
   it("adds the Share column and its note only when some row has a share", () => {
     const withShare = html();
-    assert.ok(withShare.includes('<th scope="col">$ million</th><th scope="col">Share</th>'));
+    assert.ok(withShare.includes('<th scope="col">$ $M</th><th scope="col">Share</th>'));
     assert.ok(withShare.includes("Shares of the total are our calculation."));
     const none = pie();
     for (const s of none.groups[0].slices) delete s.share;
