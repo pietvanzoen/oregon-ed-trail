@@ -43,8 +43,8 @@ funding [SRC:legislature/olis/2023I1/287214_cosa-11pct-sped-cap-waiver.pdf p.1].
 
 ### In 2026-27, 161 of 197 districts count more than 11%, and about 17,500 counted students carry no special education weight
 
-By our sums from the department's November 2026 estimate, its child count of 83,581 students is 15.9% of the 526,947
-students the cap is figured on [DER:special_education_cap/child_count] [DER:special_education_cap/cap_base_admr]
+By our sums from the department's November 2026 estimate, its child count of 83,581 students is 15.9% of resident
+enrollment, 526,947 students, which is what the 11% is measured against [DER:special_education_cap/child_count] [DER:special_education_cap/cap_base_admr]
 [DER:special_education_cap/child_count_share]. In 161 of 197 districts the count is above 11%
 [DER:special_education_cap/districts_over_cap] [DER:special_education_cap/districts]. In those districts, 26,193
 counted students are above the 11% line, and 17,527 of them get no special education weight
@@ -197,7 +197,7 @@ Estimates ("est") rest on the assumptions listed there.
 |---|---|---|---|
 | School districts | 197 | derived | [DER:special_education_cap/districts] |
 | Special education child count | 83,581 | derived | [DER:special_education_cap/child_count] |
-| Enrollment the cap is figured on (ADMr) | 526,947 | derived | [DER:special_education_cap/cap_base_admr] |
+| Resident enrollment the 11% is measured against (ADMr) | 526,947 | derived | [DER:special_education_cap/cap_base_admr] |
 | Child count as a share of that enrollment | 15.9% | derived | [DER:special_education_cap/child_count_share] |
 | Weight under the 11% line | 57,388 | derived | [DER:special_education_cap/weight_under_cap] |
 | Waiver weight above 11% | 8,818 | derived | [DER:special_education_cap/weight_waiver] |
