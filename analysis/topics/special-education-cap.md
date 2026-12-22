@@ -66,9 +66,9 @@ the students above 11% statewide, and 22.4% of them in the median district above
 districts above 11%, there is no waiver weight [DER:special_education_cap/districts_over_cap_no_waiver].
 
 Our 33.1% and 22.4% shares count students. A 2025 review for the Legislature by the American Institutes for Research found that in 2022-23
-districts with a waiver were funded on average for 16.5% of their students above the cap, an average over districts
-rather than a statewide share, for an earlier year
-[SRC:legislature/olis/2025R1/291281_air-special-education-spending-and-funding-review.pdf p.22]. The coalition
+districts with a waiver were funded on average for 16.5% of their students above the cap
+[SRC:legislature/olis/2025R1/291281_air-special-education-spending-and-funding-review.pdf p.22]. That is an average
+over districts, not a statewide share, and for an earlier year. The coalition
 reported a department estimate that waivers cover about 36.9% of funding needs, a different measure
 [SRC:legislature/olis/2023I1/287214_cosa-11pct-sped-cap-waiver.pdf p.1].
 
