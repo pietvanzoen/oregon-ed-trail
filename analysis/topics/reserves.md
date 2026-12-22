@@ -87,7 +87,8 @@ Legislature decides whether a trigger is met. No archived source from the Legisl
 Revenue Office, the forecasters or Legislative Counsel (the Legislature's lawyers) says whether one is met now. The
 Oregon School Boards Association and the Coalition of Oregon School Administrators wrote in April 2026 that the
 triggers were met, without saying which, before the June 2026 forecast first showed the January-March decline
-[SRC:orgs/osba-cosa/2026-04-08_legislative-report.pdf p.4] [SRC:fiscal/oea/2026-06_forecast.pdf p.1].
+[SRC:orgs/osba-cosa/2026-04-08_legislative-report.pdf p.4] [SRC:fiscal/oea/2026-06_forecast.pdf p.1]. Gov. Tina Kotek
+said on Dec. 1, 2026, that the fund's triggers "have not been met", also without naming them [VID:gov/video/2026-12-01_kotek-budget-presentation@0:30:22].
 
 ### Past draws and the 2021 veto
 
@@ -260,6 +261,8 @@ million balance projected for the end of 2025-27 in the December 2026 forecast [
   published April 8, 2026, and revised April 28, 2026 [SRC:orgs/osba-cosa/2026-04-08_legislative-report.pdf p.1], wrote that the Legislature did not use the Education Stability Fund or the Rainy Day Fund to
   balance the budget "despite meeting the economic triggers to access those funds"; the report doesn't say which
   trigger [SRC:orgs/osba-cosa/2026-04-08_legislative-report.pdf p.4].
+- Gov. Tina Kotek, presenting her 2027-29 budget on Dec. 1, 2026, said the triggers in the Education Stability Fund
+  "have not been met"; she didn't name them [VID:gov/video/2026-12-01_kotek-budget-presentation@0:30:22].
 
 ### Past allocations
 
