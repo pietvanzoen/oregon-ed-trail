@@ -43,9 +43,12 @@ funding [SRC:legislature/olis/2023I1/287214_cosa-11pct-sped-cap-waiver.pdf p.1].
 
 ### In 2026-27, 161 of 197 districts count more than 11%, and about 17,500 counted students carry no special education weight
 
-By our sums from the department's November 2026 estimate, its child count of 83,581 students is 15.9% of resident
-enrollment, 526,947 students, which is what the 11% is measured against [DER:special_education_cap/child_count] [DER:special_education_cap/cap_base_admr]
-[DER:special_education_cap/child_count_share]. In 161 of 197 districts the count is above 11%
+Statewide, special education students are 15.9% of the enrollment the cap is measured against, compared with the 11%
+line and the 12% in the Governor's budget [DER:special_education_cap/child_count_share]
+[SRC:gov/budget/2027-29_gb_education.pdf p.2]. By our sums from the department's November 2026 estimate, its child
+count is 83,581 students and resident enrollment is 526,947 [DER:special_education_cap/child_count]
+[DER:special_education_cap/cap_base_admr]. Counting waivers, the formula weights 12.6% of enrollment
+[DER:special_education_cap/weighted_share]. In 161 of 197 districts the count is above 11%
 [DER:special_education_cap/districts_over_cap] [DER:special_education_cap/districts]. In those districts, 26,193
 counted students are above the 11% line, and 17,527 of them get no special education weight
 [DER:special_education_cap/students_above_cap] [DER:special_education_cap/students_unweighted]. The count is the department's estimate of a one-day
