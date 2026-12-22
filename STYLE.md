@@ -204,6 +204,15 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   D-District 14 (Beaverton & Southwest Portland)" (or "and"). After that, "Doe" or "Sen. Doe, D-District 14" is
   enough. Add the role when it helps a reader place them: "…, who chairs the Senate Education Committee". Governors and other
   statewide officials need no district: "Gov. Tina Kotek".
+- **Later mentions:** use the last name ("Kotek"). Name the person at the first mention in each paragraph or bullet,
+  and again after another person, group or "the archive" has been the subject. A pronoun is fine while the sentences
+  stay on that one person. Why: `adr/20261222-1600-names-before-pronouns.md`.
+  - **Quotes and positions:** the sentence that introduces one names the speaker, unless the sentence before it
+    already quotes the same person.
+  - **No stand-ins:** don't write "the governor" or "the senator" to avoid repeating a name. "The governor" is for
+    the office: "appointed by the governor".
+  - Yes: "On Dec. 1 Kotek said she is 'supportive of revisiting the formula'."
+  - No: "The archive has no bill from her. On Dec. 1 she said …"
 - **A legislator's own page** in `analysis/people/` gives party, chamber, district number and the district's area,
   cited.
 - **Where these come from:** the `party`, `district` and `area` columns of `analysis/people/people.csv`, cited to the

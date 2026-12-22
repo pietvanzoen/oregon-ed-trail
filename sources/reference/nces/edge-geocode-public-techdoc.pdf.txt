@@ -48,7 +48,7 @@ variety of audiences. You, as our customer, are the best judge of our success in
 effectively. If you have any comments or suggestions about this or any other NCES product or report, we
 would like to hear from you. Please direct your comments to
 NCES, IES, U.S. Department of Education
-400 Maryland Ave SW
+500 D Street SW
 Washington, DC 20202
 The NCES Home Page address is https://nces.ed.gov.
 The NCES Publications and Products address is https://nces.ed.gov/pubsearch.
@@ -255,7 +255,7 @@ Length
 5
 2
 5
-100
+200
 2
 10.6
 11.6
@@ -356,7 +356,7 @@ Length
 5
 2
 5
-100
+200
 10.6
 11.6
 5
@@ -743,8 +743,8 @@ EDGE_GEOCODE_PUBLICLEA_YYYY.xlsx), while the SAS data files have a .sas7bdat ext
 
 YYYY represents the abbreviated academic year represented by the public school and agency locations
 (e.g., 2324).
-7.2
 Shapefiles
+7.2
 A shapefile is a geographic data format composed of multiple files that combine to define the geometry
 and characteristics of geographic features. All geographic files developed from Census TIGER are in
 Global Coordinate System North American Datum of 1983 (GCS NAD83).

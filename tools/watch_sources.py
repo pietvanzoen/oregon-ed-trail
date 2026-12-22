@@ -5,13 +5,14 @@
 
 Feeds are listed in watch/feeds.csv (kind `rss`; `links`: every <a> whose href contains `match`; `hearings`: the
 Legislature's OData CommitteeMeetings query, one item per held meeting; `measures`: its OData Measures query, one
-item per filed bill; or `newsletters`: a legislator's "Newsletters" list feed, one item per newsletter). A feed item is
-new if its URL isn't in watch/seen.txt or already queued; a press release goes in the digest only if its title or
-description matches a keyword (a bill: its catch line or relating-to clause); a hearing or a newsletter always does
-(the feed's query picks the committees; the feeds.csv rows pick the members).
-Changed documents come from sources/_versions_log.csv (the fetch-sources weekly refresh); a change whose extracted
-text is identical (markup only) is skipped. Every item looked at is added to watch/seen.txt. No file is written when
-nothing is new. Runs in the watch-sources GitHub Action; triage of the digest is a separate step (RUNBOOK).
+item per filed bill; `newsletters`: a legislator's "Newsletters" list feed, one item per newsletter; or `videos`: a
+YouTube channel's feed, one item per full-length video). A feed item is new if its URL isn't in watch/seen.txt or
+already queued; a press release goes in the digest only if its title or description matches a keyword (a bill: its
+catch line or relating-to clause); a hearing, a newsletter or a video always does (the feed's query picks the
+committees; the feeds.csv rows pick the members and channels). Changed documents come from
+sources/_versions_log.csv (the fetch-sources weekly refresh); a change whose extracted text is identical (markup
+only) is skipped. Every item looked at is added to watch/seen.txt. No file is written when nothing is new. Runs in
+the watch-sources GitHub Action; triage of the digest is a separate step (RUNBOOK).
 """
 
 import argparse
@@ -33,6 +34,7 @@ from fetch_sources import VERSIONS_LOG, _describe, download
 
 FEEDS = os.path.join(ROOT, "watch", "feeds.csv")
 SEEN = os.path.join(ROOT, "watch", "seen.txt")
+SALEM = zoneinfo.ZoneInfo("America/Los_Angeles")
 KEYWORDS = (
     "school",
     "education",
@@ -138,16 +140,55 @@ def newsletter_items(data, base):
     return [link for _, _, desc in rss_items(data) for link in link_items(desc.encode(), base, "http")[:1]]
 
 
+ATOM = "{http://www.w3.org/2005/Atom}"
+
+
+def video_items(data):
+    """(title, URL, upload date in Salem) per full-length video in a YouTube channel feed; Shorts are left out.
+    shortcut: the feed holds the channel's last 15 videos, enough for a daily run."""
+    entries = ET.fromstring(data).findall(f"{ATOM}entry")
+    if not entries:
+        raise ValueError("no videos in the channel feed (has its layout changed?)")
+    items = []
+    for e in entries:
+        posted = datetime.datetime.fromisoformat(e.findtext(f"{ATOM}published")).astimezone(SALEM)
+        items.append((e.findtext(f"{ATOM}title"), e.find(f"{ATOM}link").get("href"), posted.strftime("%Y-%m-%d")))
+    return [i for i in items if "/shorts/" not in i[1]]
+
+
 def text_change(old, new):
-    """(lines added, lines removed) between two extracted texts, ignoring blank lines and spacing."""
+    """(added, removed) lines between two extracted texts, ignoring blank lines and spacing. Each is (line, the lines on
+    the other side of its block), so the digest can show where a long line differs."""
     old, new = ([" ".join(x.split()) for x in t.splitlines() if x.strip()] for t in (old, new))
-    added = removed = 0
-    for line in difflib.unified_diff(old, new, lineterm="", n=0):
-        if line.startswith("+") and not line.startswith("+++"):
-            added += 1
-        elif line.startswith("-") and not line.startswith("---"):
-            removed += 1
+    added, removed = [], []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, old, new).get_opcodes():
+        if op != "equal":
+            added += [(x, old[i1:i2]) for x in new[j1:j2]]
+            removed += [(x, new[j1:j2]) for x in old[i1:i2]]
     return added, removed
+
+
+CHANGE_LINES, CHANGE_REMOVED, CHANGE_WIDTH = 5, 2, 200
+
+
+def _excerpt(line, others):
+    """At most CHANGE_WIDTH characters of a line, from a little before it first differs from the closest of `others`.
+    shortcut: a second change further along a long line isn't shown; triage compares the archived texts."""
+    if len(line) <= CHANGE_WIDTH:
+        return line
+    start = max((len(os.path.commonprefix([line, x])) for x in others), default=0)
+    cut = "…" + line[start - 40 :] if start > 40 else line
+    return cut if len(cut) <= CHANGE_WIDTH else cut[: CHANGE_WIDTH - 1] + "…"
+
+
+def change_lines(added, removed):
+    """Digest sub-items showing the first changed lines, in code marks so page text can't mention or link anything."""
+    shown = [("+", x) for x in added[: CHANGE_LINES - min(CHANGE_REMOVED, len(removed))]]
+    shown += [("-", x) for x in removed[: CHANGE_LINES - len(shown)]]
+    out = ["  - `{} {}`".format(mark, _excerpt(*x).replace("`", "'")) for mark, x in shown]
+    if more := len(added) + len(removed) - len(shown):
+        out.append(f"  - and {more} more")
+    return out
 
 
 def _text(rel):
@@ -156,7 +197,7 @@ def _text(rel):
 
 
 def changed_docs(seen):
-    """(key, digest line) for each versions-log row not yet seen whose extracted text changed."""
+    """(key, digest entry) for each versions-log row not yet seen whose extracted text changed."""
     if not os.path.exists(VERSIONS_LOG):
         return [], []
     found, quiet = [], []
@@ -168,11 +209,12 @@ def changed_docs(seen):
         old, new = _text(r["prior_copy"]), _text(r["path"])
         if old is None or new is None:
             found.append((key, f"- `{r['path']}`: changed {r['detected_at'][:10]}, no extracted text to compare"))
-        elif (change := text_change(old, new)) == (0, 0):
+        elif not any(change := text_change(old, new)):
             quiet.append(key)
         else:
-            plus, minus = change
-            found.append((key, f"- `{r['path']}`: changed {r['detected_at'][:10]}, +{plus}/-{minus} text lines"))
+            added, removed = change
+            head = f"- `{r['path']}`: changed {r['detected_at'][:10]}, +{len(added)}/-{len(removed)} text lines"
+            found.append((key, "\n".join([head, *change_lines(added, removed)])))
     return found, quiet
 
 
@@ -182,8 +224,8 @@ def main():
     args = ap.parse_args()
 
     seen = set(open(SEEN, encoding="utf-8").read().split("\n")) if os.path.exists(SEEN) else set()
-    new_keys, releases, bills, hearings, newsletters, failures = [], [], [], [], [], []
-    today = datetime.datetime.now(zoneinfo.ZoneInfo("America/Los_Angeles")).strftime("%Y-%m-%d")
+    new_keys, releases, bills, hearings, newsletters, videos, failures = [], [], [], [], [], [], []
+    today = datetime.datetime.now(SALEM).strftime("%Y-%m-%d")
     have = {urllib.parse.unquote(r["url"].strip()) for r in [*read_queue(), *manifest_by_path().values()]}
     for feed in csv.DictReader(open(FEEDS, newline="", encoding="utf-8")):
         try:
@@ -198,13 +240,15 @@ def main():
                 items = newsletter_items(data, final_url)
                 if len(rss_items(data)) > 1 and not items:  # one item with no link yet can be a draft
                     raise ValueError("items with no newsletter link (has the list's layout changed?)")
+            elif feed["kind"] == "videos":
+                items = video_items(data)
             else:
                 items = link_items(data, final_url, feed["match"])
         except Exception as e:  # noqa: BLE001
             failures.append(f"{feed['name']}: {_describe(e)}")
             continue
-        # no meeting held, bill filed or newsletter sent lately is normal
-        if not items and feed["kind"] not in ("hearings", "measures", "newsletters"):
+        # no meeting held, bill filed, newsletter sent or full-length video posted lately is normal
+        if not items and feed["kind"] not in ("hearings", "measures", "newsletters", "videos"):
             failures.append(f"{feed['name']}: no items found (has the page layout changed?)")
         for title, url, desc in items:
             key = f"item:{url}"
@@ -216,6 +260,8 @@ def main():
             link = urllib.parse.quote(url, safe=":/?&=%#,;+@!$'()*~")
             if feed["kind"] == "newsletters":  # titles are generic ("Happy Holidays!"), so every one is listed
                 newsletters.append(f"- [{title or url}]({link}): {feed['name']}")
+            elif feed["kind"] == "videos":  # "Holds Media Availability" matches no keyword, so every one is listed
+                videos.append(f"- [{title}]({link}): posted {desc}. {feed['name']}")
             elif feed["kind"] == "hearings":
                 hearings.append(f"- [{title}]({link}): recording, agenda and Recording Log")
             elif hits := keywords(f"{title} {desc}"):
@@ -225,7 +271,7 @@ def main():
     docs, quiet = changed_docs(seen)
     new_keys += [k for k, _ in docs] + quiet
 
-    if releases or bills or newsletters or hearings or docs:
+    if releases or bills or newsletters or hearings or videos or docs:
         parts = []
         if releases:
             parts += [f"### New press releases ({len(releases)})", "", *releases, ""]
@@ -235,6 +281,8 @@ def main():
             parts += [f"### New newsletters ({len(newsletters)})", "", *newsletters, ""]
         if hearings:
             parts += [f"### New hearings ({len(hearings)})", "", *hearings, ""]
+        if videos:
+            parts += [f"### New videos ({len(videos)})", "", *videos, ""]
         if docs:
             parts += [f"### Archived documents whose text changed ({len(docs)})", "", *(d for _, d in docs), ""]
         with open(args.out, "w", encoding="utf-8") as f:
@@ -244,7 +292,7 @@ def main():
             f.write("\n".join(sorted((seen | set(new_keys)) - {""})) + "\n")
     print(
         f"new press releases {len(releases)}, bills {len(bills)}, newsletters {len(newsletters)}, hearings {len(hearings)}, "
-        f"changed documents {len(docs)}, feeds failed {len(failures)}"
+        f"videos {len(videos)}, changed documents {len(docs)}, feeds failed {len(failures)}"
     )
     for msg in failures:
         print(f"  ! {msg}", file=sys.stderr)
