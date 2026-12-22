@@ -22,7 +22,7 @@ Open research: #17, #18, #19, #25.
 
 Gov. Tina Kotek's 2027-29 recommended budget, released Dec. 1, 2026, "provides $27.0 million to increase the special
 education funding cap from 11% to 12%" [SRC:gov/budget/2027-29_gb_education.pdf p.2]. As of that date the archive has
-no proposal from her to change the formula's basis. In November she floated "student need" as a possible basis [NEWS:NEWS-2026-katu-kotek-pps-1]. On Dec. 1 she said she
+no proposal from her to change the formula's basis. On Dec. 1 she said she
 is "supportive of revisiting the formula" [VID:gov/video/2026-12-01_kotek-budget-presentation@0:31:33] and called a change "probably a year to two year conversation"
 [VID:gov/video/2026-12-01_kotek-budget-presentation@0:40:55]. She has given no design or cost.
 
