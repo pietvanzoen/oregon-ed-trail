@@ -46,6 +46,8 @@ class DeriveSpecialEducationCap(ArchiveTest):
             "districts_with_waiver": 3,  # A, C, D
             "students_above_cap": 180,  # 90 + 80 + 10
             "students_unweighted": 140,  # 60 + 80 + 0 (D's waiver covers its 10 and more)
+            "students_waiver_covered": 40,  # A 30 + B 0 + D min(10, 20) = 10
+            "unweighted_share_above": 77.8,  # 140 / 180
             "waiver_coverage_statewide": 22.2,  # covered: A 30, B 0, D min(10, 20) = 10 -> 40 / 180
             "waiver_coverage_median": 33.3,  # A 30/90 = 33.3, B 0, D 10/10 = 100 -> median 33.3
             "gpg_per_ext_admw": 10400,

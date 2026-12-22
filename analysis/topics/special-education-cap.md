@@ -6,7 +6,7 @@ description: >
   districts are over, what waivers cover, the bills.
 summary: >
   The State School Fund formula counts each special education student twice, but only up to 11% of a district's
-  students. Most districts serve more. State waivers let some of those extra students count twice, but not all.
+  students. Most districts have more. State waivers let some of those extra students count twice, but not all.
 group: How it's shared
 parent: formula
 mechanisms:
@@ -43,12 +43,13 @@ funding [SRC:legislature/olis/2023I1/287214_cosa-11pct-sped-cap-waiver.pdf p.1].
 
 ### In 2026-27, 161 of 197 districts count more than 11%, and about 17,500 counted students carry no special education weight
 
-Statewide, special education students are 15.9% of the enrollment the cap is measured against, compared with the 11%
-line and the 12% in the Governor's budget [DER:special_education_cap/child_count_share]
+Statewide, the department's estimated special education child count is 15.9% of the enrollment the cap is measured
+against [DER:special_education_cap/child_count_share]. The cap applies to each district separately: 11% of its
+enrollment now, and 12% under the Governor's budget [SRC:legislature/ors/ors327.html]
 [SRC:gov/budget/2027-29_gb_education.pdf p.2]. By our sums from the department's November 2026 estimate, its child
 count is 83,581 students and resident enrollment is 526,947 [DER:special_education_cap/child_count]
-[DER:special_education_cap/cap_base_admr]. Counting waivers, the formula weights 12.6% of enrollment
-[DER:special_education_cap/weighted_share].
+[DER:special_education_cap/cap_base_admr]. Counting waivers, the formula weights special education students equal to
+12.6% of enrollment statewide [DER:special_education_cap/weighted_share].
 
 In 161 of 197 districts the count is above 11%
 [DER:special_education_cap/districts_over_cap] [DER:special_education_cap/districts]. In those districts, 26,193
@@ -56,15 +57,17 @@ counted students are above the 11% line, and 17,527 of them get no special educa
 [DER:special_education_cap/students_above_cap] [DER:special_education_cap/students_unweighted]. The count is the department's estimate of a one-day
 headcount and the cap base is average enrollment, so these figures are close, not exact.
 
+<!-- site: visual special-education-above-cap -->
+
 The estimate carries 8,818 waiver weights, based on the department's 2024-25 waivers
 [DER:special_education_cap/weight_waiver] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]. They cover 33.1% of
 the students above 11% statewide, and 22.4% of them in the median district above 11%
 [DER:special_education_cap/waiver_coverage_statewide] [DER:special_education_cap/waiver_coverage_median]. In 15
 districts above 11%, there is no waiver weight [DER:special_education_cap/districts_over_cap_no_waiver].
 
-These shares count students. A 2025 review for the Legislature by the American Institutes for Research found that in 2022-23 the
-average district was funded for 16.5% of its students above the cap, a per-district share like our median, for an
-earlier year
+Our 33.1% and 22.4% shares count students. A 2025 review for the Legislature by the American Institutes for Research found that in 2022-23
+districts with a waiver were funded on average for 16.5% of their students above the cap, an average over districts
+rather than a statewide share, for an earlier year
 [SRC:legislature/olis/2025R1/291281_air-special-education-spending-and-funding-review.pdf p.22]. The coalition
 reported a department estimate that waivers cover about 36.9% of funding needs, a different measure
 [SRC:legislature/olis/2023I1/287214_cosa-11pct-sped-cap-waiver.pdf p.1].
@@ -106,16 +109,15 @@ Gov. Tina Kotek's 2027-29 budget "provides $27.0 million to increase the special
 12%" [SRC:gov/budget/2027-29_gb_education.pdf p.2]. It doesn't say whether waiver weight would count toward the new
 line. By our estimate, a 12% cap would add about 961 weighted students, worth about $22.4 million over two years, if
 waiver weight counts toward the new line [DER:special_education_cap/cap12_added_toward]
-[DER:special_education_cap/cap12_toward_value_biennium]. If waivers stay on top, it would add about 4,936, worth about
-$114.9 million [DER:special_education_cap/cap12_added_on_top] [DER:special_education_cap/cap12_on_top_value_biennium].
-Both assume
-each year looks like 2026-27. By our reading, the $27.0 million is closer to the first estimate, which is also the
+[DER:special_education_cap/cap12_toward_value_biennium]. If waivers stay on top, a 12% cap would add about 4,936 weighted
+students, worth about $114.9 million over two years [DER:special_education_cap/cap12_added_on_top] [DER:special_education_cap/cap12_on_top_value_biennium].
+Both assume each year looks like 2026-27. By our reading, the $27.0 million is closer to the first estimate, which is also the
 reading the formula calculator uses.
 
 A draft bill for the 2027 session, legislative concept 1002, would strike the special education weight and its cap from
-the formula [SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.6]. From July 1, 2028, it would pay
-special education grants by eight tiers of service intensity and abolish the High Cost Disabilities Account
-[SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.1].
+the formula [SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.6]. In their place it would pay
+special education grants by eight tiers of service intensity, and it would abolish the High Cost Disabilities Account.
+All of it would take effect July 1, 2028 [SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.1].
 
 The Legislature decides. Changing the 11% line in ORS 327.013 [SRC:legislature/ors/ors327.html] takes a bill, and
 paying for more weight without lowering every district's grant per weighted student takes more State School Fund
@@ -164,6 +166,7 @@ money. The 2027 session begins Jan. 19, 2027 [SRC:legislature/ors/ors171.html].
   students in categories that generated more funds" [SRC:legislature/olis/2025R1/294514_hb2953-a-staff-measure-summary-house-revenue.pdf p.1].
 - **The American Institutes for Research review (Feb. 2025).** For 2022-23, the department granted 88% of districts a waiver; districts were funded
   on average for 16.5% of their students above the cap, from 2.6% to 75.6%
+  [SRC:legislature/olis/2025R1/291281_air-special-education-spending-and-funding-review.pdf p.1]
   [SRC:legislature/olis/2025R1/291281_air-special-education-spending-and-funding-review.pdf p.22].
 - **The Coalition of Oregon School Administrators (Dec. 10, 2024).** It wrote that the waiver "does not completely
   fill the gap between the 11% Special Education Cap and full funding ODE estimates it covers about 36.9% of funding
@@ -212,6 +215,8 @@ Estimates ("est") rest on the assumptions listed there.
 | Districts with waiver weight | 157 | derived | [DER:special_education_cap/districts_with_waiver] |
 | Counted students above 11% | 26,193 | derived | [DER:special_education_cap/students_above_cap] |
 | Counted students above 11% with no weight | 17,527 | derived | [DER:special_education_cap/students_unweighted] |
+| Counted students above 11% that waiver weight covers | 8,666 | derived | [DER:special_education_cap/students_waiver_covered] |
+| Share of students above 11% with no weight | 66.9% | derived | [DER:special_education_cap/unweighted_share_above] |
 | Students above 11% that waiver weight covers, statewide | 33.1% | derived | [DER:special_education_cap/waiver_coverage_statewide] |
 | The same share in the median district above 11% | 22.4% | derived | [DER:special_education_cap/waiver_coverage_median] |
 | General Purpose Grant per extended weighted student, statewide | $11,640 | derived | [DER:special_education_cap/gpg_per_ext_admw] |

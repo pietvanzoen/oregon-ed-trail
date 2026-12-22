@@ -57,9 +57,11 @@ export function renderPie(ctx, v, here) {
   const row = (cls, col, label, x) =>
     `<tr class="${cls}"><th scope="row"><span class="viz-pie-name">${col ? swatch(col) : ""}<span>${escapeHtml(label)}</span></span></th>` +
     `<td>${num(x.ref ?? x)}</td>${shared ? `<td>${pct(x)}</td>` : ""}</tr>`;
+  // a money pie names its rows' sources and its unit in dollars; any other unit (students) is named as it is
+  const money = { $M: "$ million", $B: "$ billion", million: "$ million", billion: "$ billion" }[v.unit];
   const key =
-    `<div class="viz-pie-key"><table class="viz-pie-table"><thead><tr><th scope="col">Source</th>` +
-    `<th scope="col">$ ${escapeHtml(v.unit)}</th>${shared ? `<th scope="col">Share</th>` : ""}</tr></thead>` +
+    `<div class="viz-pie-key"><table class="viz-pie-table"><thead><tr><th scope="col">${money ? "Source" : "Group"}</th>` +
+    `<th scope="col">${escapeHtml(money ?? v.unit)}</th>${shared ? `<th scope="col">Share</th>` : ""}</tr></thead>` +
     v.groups
       .map(
         (g, i) =>
