@@ -66,7 +66,8 @@ Governor's Recommended Budget for 2027-29 in December [NEWS:NEWS-2026-salemrepor
   share of a district's students [SRC:legislature/ors/ors327.html].
 - Analysis: Kotek has spoken about the formula, but as of Dec. 1, 2026, the archive has no bill, budget item or
   formula design from her that replaces or changes enrollment as its basis; the special education item above
-  changes a cap, not the basis. Her Nov. 6 and Dec. 1 remarks float student need as a possible basis, without a design.
+  changes a cap, not the basis. In her Nov. 6 and Dec. 1 remarks she raised student need as a possible
+  basis but gave no design.
 - At her Nov. 6, 2026, press conference, as quoted by KATU: "Maybe enrollment is the wrong marker. That was
   established almost 30 years ago. Maybe it has to be student need" [NEWS:NEWS-2026-katu-kotek-pps-1]. She added
   that rethinking it "is a longer conversation than what is happening in districts right now"
@@ -105,13 +106,14 @@ Governor's Recommended Budget for 2027-29 in December [NEWS:NEWS-2026-salemrepor
   this as openness to tapping the fund [NEWS:NEWS-20260416-ktvz-1]; the FAQ itself is more guarded.)
 - Nov. 6, 2026, press conference: KATU reports she does not support using one-time state reserves for Portland Public
   Schools' budget problems [NEWS:NEWS-2026-katu-kotek-pps-1].
-- Asked on Dec. 1, 2026, as she presented her budget, whether she still opposed using the state's education reserves to
-  keep schools from closing: "I do not support tapping the educational stability fund." She said its
+- At her Dec. 1, 2026, budget presentation, asked whether she still opposed using the state's education reserves to
+  keep schools from closing, she said: "I do not support tapping the educational stability fund." She said its
   triggers "have not been met", without naming them [VID:gov/video/2026-12-01_kotek-budget-presentation@0:30:22]. Asked again, she said using it "for ongoing cost is not good
   budgeting" [VID:gov/video/2026-12-01_kotek-budget-presentation@0:31:22].
 - Analysis: the April FAQ is conditional (no special session for the fund at that time unless a supermajority is
   lined up); the November statement, as KATU reported it, sets her against one-time reserves for Portland Public Schools'
-  budget problems; on Dec. 1 she opposed tapping the fund at all, giving districts' ongoing costs as a reason. In October 2026 she
+  budget problems; on Dec. 1, asked about keeping schools from closing, she said she does not support tapping the fund, citing
+  districts' ongoing costs and triggers she said have not been met. In October 2026 she
   described the objection to one-time money for ongoing costs as legislative leaders' argument, one she could
   understand; on Dec. 1 she made it herself.
 
@@ -130,9 +132,9 @@ Governor's Recommended Budget for 2027-29 in December [NEWS:NEWS-2026-salemrepor
     [NEWS:NEWS-20261014-opb-1] is consistent with the text.
 - "Portland needs to do everything it possibly can to cut administrative costs and other things" before it
   talks about closing schools (the end of the sentence is KATU's paraphrase) [NEWS:NEWS-2026-katu-kotek-pps-1]
-- Asked on Dec. 1, 2026, as she presented her budget, about using reserves to keep schools open, she said the situation in school districts "is not about resources, it's about
+- At her Dec. 1, 2026, budget presentation, asked about using reserves to keep schools open, she said the situation in school districts "is not about resources, it's about
   enrollment decline in certain districts" [VID:gov/video/2026-12-01_kotek-budget-presentation@0:31:22]. Asked for her message to families, she said "losing your
   neighborhood school has a lot of impact" and that districts "have to be as transparent as possible about the
-  decisions that are being made" [VID:gov/video/2026-12-01_kotek-budget-presentation@0:43:23]. She said the first place to look is administrative costs
-  [VID:gov/video/2026-12-01_kotek-budget-presentation@0:43:23], that "some districts are dealing with this differently, and not every district has a problem", and that this is
-  "not a state problem" but "an individual district by district leadership issue" [VID:gov/video/2026-12-01_kotek-budget-presentation@0:43:50].
+  decisions that are being made" [VID:gov/video/2026-12-01_kotek-budget-presentation@0:43:23]. She said districts should look first at cutting administrative
+  costs [VID:gov/video/2026-12-01_kotek-budget-presentation@0:43:23]. She also said "some districts are dealing with this differently, and not every district has a
+  problem", and called the situation "not a state problem" but "an individual district by district leadership issue" [VID:gov/video/2026-12-01_kotek-budget-presentation@0:43:50].
