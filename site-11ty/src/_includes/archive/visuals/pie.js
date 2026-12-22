@@ -2,7 +2,7 @@
 // The pie visual.
 
 import { escapeHtml } from "../../../assets/html.js";
-import { formatPlainNumber } from "../format.js";
+import { formatPlainNumber, isMoneyUnit } from "../format.js";
 import { computeRingAngles } from "./layout.js";
 import { computeHalfUnit, formatRefs, getRow, renderNotesBlock, renderVizLinks } from "./rows.js";
 
@@ -57,11 +57,12 @@ export function renderPie(ctx, v, here) {
   const row = (cls, col, label, x) =>
     `<tr class="${cls}"><th scope="row"><span class="viz-pie-name">${col ? swatch(col) : ""}<span>${escapeHtml(label)}</span></span></th>` +
     `<td>${num(x.ref ?? x)}</td>${shared ? `<td>${pct(x)}</td>` : ""}</tr>`;
-  // a money pie names its rows' sources and its unit in dollars; any other unit (students) is named as it is
-  const money = { $M: "$ million", $B: "$ billion", million: "$ million", billion: "$ billion" }[v.unit];
+  // a pie of students has groups, not sources, and its unit takes no $ (the "$ students" header it once printed)
+  const money = isMoneyUnit(v.unit);
+  const unitHead = money ? `$ ${v.unit.replace(/^\$M$/, "million")}` : v.unit[0].toUpperCase() + v.unit.slice(1);
   const key =
     `<div class="viz-pie-key"><table class="viz-pie-table"><thead><tr><th scope="col">${money ? "Source" : "Group"}</th>` +
-    `<th scope="col">${escapeHtml(money ?? v.unit)}</th>${shared ? `<th scope="col">Share</th>` : ""}</tr></thead>` +
+    `<th scope="col">${escapeHtml(unitHead)}</th>${shared ? `<th scope="col">Share</th>` : ""}</tr></thead>` +
     v.groups
       .map(
         (g, i) =>

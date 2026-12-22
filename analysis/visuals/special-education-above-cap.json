@@ -10,17 +10,17 @@
   "groups": [
     {
       "ref": "derived/special_education_cap/students_above_cap",
-      "label": "Above the 11% line",
+      "label": "Above 11%",
       "slices": [
-        {
-          "ref": "derived/special_education_cap/students_waiver_covered",
-          "label": "Weighted through a waiver",
-          "share": "derived/special_education_cap/waiver_coverage_statewide"
-        },
         {
           "ref": "derived/special_education_cap/students_unweighted",
           "label": "No special education weight",
           "share": "derived/special_education_cap/unweighted_share_above"
+        },
+        {
+          "ref": "derived/special_education_cap/students_waiver_covered",
+          "label": "Weighted through a waiver",
+          "share": "derived/special_education_cap/waiver_coverage_statewide"
         }
       ]
     }

@@ -68,7 +68,7 @@ describe("pie", () => {
 
   it("names a money unit in dollars and any other unit as it is", () => {
     assert.ok(html().includes('<th scope="col">Source</th><th scope="col">$ million</th>'));
-    assert.ok(html(pie({ unit: "students" })).includes('<th scope="col">Group</th><th scope="col">students</th>'));
+    assert.ok(html(pie({ unit: "students" })).includes('<th scope="col">Group</th><th scope="col">Students</th>'));
   });
 
   it("scales the outer ring to degrees by the slices' own sum, with a 0.4 degree gap at each edge", () => {

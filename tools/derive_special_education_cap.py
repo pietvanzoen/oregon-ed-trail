@@ -47,6 +47,7 @@ over = [r for r in rows if above(r) > 0]
 count, admr = total("sped_child_count_2026_27"), total("admr_2026_27")
 under, waiver = total("sped_2026_27"), total("sped_above_cap_2026_27")
 over_cap, left_out = sum(above(r) for r in over), sum(unweighted(r) for r in rows)
+waived = sum(covered(r) for r in over)
 gpg = total("general_purpose_grant") / total("extended_admw")
 on_top = sum(at_12(r) - num(r, "sped_2026_27") for r in rows)
 toward = sum(max(0.0, at_12(r) - num(r, "sped_2026_27") - num(r, "sped_above_cap_2026_27")) for r in rows)
@@ -152,7 +153,7 @@ out = [
     ),
     (
         "students_waiver_covered",
-        round(sum(covered(r) for r in over)),
+        round(waived),
         "students",
         "derived",
         "Counted students above 11% that waiver weight covers",
@@ -170,11 +171,11 @@ out = [
     ),
     (
         "waiver_coverage_statewide",
-        round(100 * sum(covered(r) for r in over) / over_cap, 1),
+        round(100 * waived / over_cap, 1),
         "percent",
         "derived",
         "Students above 11% that waiver weight covers, statewide",
-        "sum over districts of min(students above 11%, waiver weight) / students_above_cap",
+        "students_waiver_covered / students_above_cap",
         HEADCOUNT,
     ),
     (
