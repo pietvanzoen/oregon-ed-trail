@@ -114,6 +114,9 @@ export function formatAmount(value, unit, style = "exact") {
   if ((style === "bar" || style === "step") && unit === "$" && Math.abs(n) >= 1e6)
     return formatMinus(`$${formatThousands((n / 1e6).toFixed(style === "step" ? 0 : 1))} million`);
   if (unit === "%") return formatMinus(`${value}%`);
+  // a count (students, districts, FTE) is no money: no $ sign
+  if (!/\$|USD|%|percent|million|billion/.test(unit ?? "$"))
+    return formatMinus(`${formatThousands(String(value))} ${unit}`);
   return formatMinus(
     `$${formatThousands(String(value))}${{ $M: " million", $B: " billion", $: "" }[unit] ?? ` ${unit}`}`,
   );
