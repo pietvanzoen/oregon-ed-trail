@@ -393,6 +393,7 @@ changed:reference/oregon-encyclopedia_measure-5.html@2026-12-15T11:33:28+00:00
 changed:reference/oregon-encyclopedia_measure-5.html@2026-12-21T22:11:09+00:00
 item:http://content.govdelivery.com/accounts/ORLEG/bulletins/431b3b2
 item:http://content.govdelivery.com/accounts/ORLEG/bulletins/435ef68
+item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-announces-restructure-of-her-office-in-preparation-for-second-term
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-announces-10-million-in-infrastructure-funding-for-small-communities
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-announces-14-8-million-to-expand-oregons-industrial-site-readiness
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-announces-resignation-of-oregon-department-of-education-director
@@ -588,3 +589,9 @@ item:https://www.oregonlegislature.gov/smithd/Documents/November Revenue Forecas
 item:https://www.oregonlegislature.gov/starr/PressReleases/2026-11-18 Strong Stock Market Is No Substitute for a Strong Oregon Economy.pdf
 item:https://www.oregonlegislature.gov/starr/PressReleases/2026-12-1 Senate Republicans Elect Leadership Team Ahead of 2027 Legislative Session.pdf
 item:https://www.oregonlegislature.gov/wagner/Documents/News_release_OregonSenatePresidentRobWagner_StatementOnRevenueForecast_8_26_26.pdf
+item:https://www.youtube.com/watch?v=25vQd-8FFE0
+item:https://www.youtube.com/watch?v=HDJ3kphe14g
+item:https://www.youtube.com/watch?v=M0UpB9qGOIA
+item:https://www.youtube.com/watch?v=R4Hy5wrRbnQ
+item:https://www.youtube.com/watch?v=S6DD5ya-ugY
+item:https://www.youtube.com/watch?v=dgPL49J-fGU
