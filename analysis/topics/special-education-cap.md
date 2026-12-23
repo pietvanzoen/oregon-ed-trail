@@ -54,15 +54,14 @@ count is 83,581 students and resident enrollment is 526,947 [DER:special_educati
 In 161 of 197 districts the count is above 11%
 [DER:special_education_cap/districts_over_cap] [DER:special_education_cap/districts]. In those districts, 26,193
 counted students are above the 11% line, and 17,527 of them get no special education weight
-[DER:special_education_cap/students_above_cap] [DER:special_education_cap/students_unweighted]. That is 21.0% of the
-whole child count [DER:special_education_cap/count_share_unweighted]. The count is the department's estimate of a one-day
+[DER:special_education_cap/students_above_cap] [DER:special_education_cap/students_unweighted]. The count is the department's estimate of a one-day
 headcount and the cap base is average enrollment, so these figures are close, not exact.
 
 <!-- site: visual special-education-weight-split -->
 
 The estimate carries 8,818 waiver weights, based on the department's 2024-25 waivers
 [DER:special_education_cap/weight_waiver] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]. They cover 33.1% of
-the students above 11% statewide, or 10.4% of the whole child count [DER:special_education_cap/count_share_waiver], and 22.4% of them in the median district above 11%
+the students above 11% statewide, and 22.4% of them in the median district above 11%
 [DER:special_education_cap/waiver_coverage_statewide] [DER:special_education_cap/waiver_coverage_median]. In 15
 districts above 11%, there is no waiver weight [DER:special_education_cap/districts_over_cap_no_waiver].
 
