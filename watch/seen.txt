@@ -412,6 +412,7 @@ item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/student-feedback-
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/workgroup-delivers-recommendations-to-guide-transportation-solutions
 item:https://conta.cc/4CTpQwu
 item:https://mailchi.mp/oregonlegislature/august-18262287?e=25086868f6
+item:https://mailchi.mp/oregonlegislature/december-112026
 item:https://mailchi.mp/oregonlegislature/november-1162026
 item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/EB/2025-06-27-23-30/MeetingMaterials
 item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/EB/2025-11-18-17-30/MeetingMaterials
