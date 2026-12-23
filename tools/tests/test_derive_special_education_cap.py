@@ -47,6 +47,7 @@ class DeriveSpecialEducationCap(ArchiveTest):
             "students_above_cap": 180,  # 90 + 80 + 10
             "students_unweighted": 140,  # 60 + 80 + 0 (D's waiver covers its 10 and more)
             "students_waiver_covered": 40,  # A 30 + B 0 + D min(10, 20) = 10
+            "students_weighted_under": 540,  # A 110 + B 220 + C 100 + D 110
             "count_share_weighted_under": 75.0,  # 540 / 720
             "count_share_waiver": 5.6,  # 40 / 720
             "count_share_unweighted": 19.4,  # 140 / 720

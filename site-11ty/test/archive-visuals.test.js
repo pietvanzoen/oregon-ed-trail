@@ -36,6 +36,33 @@ describe("bars", () => {
     const sizes = [...renderVisual(fixture(v), "b", true).matchAll(/--size:([\d.]+)/g)].map((m) => m[1]);
     assert.deepEqual(sizes, ["1.0000", "0.6667"]);
   });
+  it("shows a part's share beside its value, and counts from 0, not $0", () => {
+    const fx = fixture({ id: "b", kind: "bars", title: "Bars", column: "value", unit: "students" });
+    fx.dataRows["data/c/all"] = { id: "all", value: "30", unit: "students", source: "[SRC:t.pdf p.9]" };
+    fx.dataRows["data/c/x"] = { id: "x", value: "10", unit: "students", source: "[SRC:t.pdf p.8]" };
+    fx.dataRows["data/c/y"] = { id: "y", value: "20", unit: "students", source: "[SRC:t.pdf p.7]" };
+    fx.dataRows["data/c/xs"] = { id: "xs", value: "33.3", unit: "percent", source: "[SRC:t.pdf p.6]" };
+    const v = {
+      ...fx.visuals.b,
+      bars: [
+        {
+          label: "All",
+          ref: "data/c/all",
+          parts: [
+            { label: "x", ref: "data/c/x", share: "data/c/xs" },
+            { label: "y", ref: "data/c/y" },
+          ],
+        },
+      ],
+    };
+    fx.visuals.b = v;
+    const html = renderVisual(fx, "b", true);
+    assert.match(html, /<span>x: 10 students \(33\.3%\)<\/span>/);
+    assert.match(html, /<span>y: 20 students<\/span>/);
+    assert.match(html, /Parts: x, 10 students \(33\.3%\); y, 20 students\./);
+    assert.match(html, /, from 0\.<\/p>/);
+    assert.ok(findVisualTags(fx, v).includes("[SRC:t.pdf p.6]")); // the share's row is a source too
+  });
   it("throws on a row that isn't there", () =>
     assert.throws(() => renderVisual(fixture(bars({ label: "A", ref: "data/t/9" })), "b", true), /no row data\/t\/9/));
 });

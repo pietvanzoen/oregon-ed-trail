@@ -217,6 +217,7 @@ Estimates ("est") rest on the assumptions listed there.
 | Counted students above 11% | 26,193 | derived | [DER:special_education_cap/students_above_cap] |
 | Counted students above 11% with no weight | 17,527 | derived | [DER:special_education_cap/students_unweighted] |
 | Counted students above 11% that waiver weight covers | 8,666 | derived | [DER:special_education_cap/students_waiver_covered] |
+| Counted students weighted under 11% | 57,388 | derived | [DER:special_education_cap/students_weighted_under] |
 | Share of the child count weighted under 11% | 68.7% | derived | [DER:special_education_cap/count_share_weighted_under] |
 | Share of the child count weighted through a waiver | 10.4% | derived | [DER:special_education_cap/count_share_waiver] |
 | Share of the child count with no weight | 21.0% | derived | [DER:special_education_cap/count_share_unweighted] |

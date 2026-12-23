@@ -161,12 +161,21 @@ out = [
         HEADCOUNT,
     ),
     (
+        "students_weighted_under",
+        round(under),
+        "students",
+        "derived",
+        "Counted students weighted under each district's 11% line",
+        "weight_under_cap: one weight for each counted student up to the line",
+        HEADCOUNT,
+    ),
+    (
         "count_share_weighted_under",
         round(100 * under / count, 1),
         "percent",
         "derived",
         "Share of the child count weighted under the 11% line",
-        "weight_under_cap / child_count",
+        "students_weighted_under / child_count",
         HEADCOUNT,
     ),
     (

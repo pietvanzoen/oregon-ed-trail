@@ -4,34 +4,38 @@
   "title": "About one in five counted special education students carries no special education weight",
   "description": "Stacked bar chart: Oregon's 2026-27 special education child count by weight: under the 11% line, waiver weight, and no weight.",
   "column": "value",
-  "unit": "%",
-  "subtitle": "Percent of the special education child count, all districts, from the Department of Education's November 2026 estimate for 2026-27. Left to right: weighted under each district's 11% line, then the students above it.",
+  "unit": "students",
+  "subtitle": "Department of Education estimate, November 2026, all districts. Left to right, the order the formula applies: each district's 11% line, then waivers.",
   "bars": [
     {
-      "label": "Child count, 2026-27 estimate",
+      "label": "Special education child count, 2026-27",
       "group": "Estimate",
       "parts": [
         {
-          "ref": "derived/special_education_cap/count_share_weighted_under",
+          "ref": "derived/special_education_cap/students_weighted_under",
           "label": "Weighted, under the 11% line",
-          "style": "part-1"
+          "style": "part-1",
+          "share": "derived/special_education_cap/count_share_weighted_under"
         },
         {
-          "ref": "derived/special_education_cap/count_share_waiver",
+          "ref": "derived/special_education_cap/students_waiver_covered",
           "label": "Above the line, weighted through a waiver",
-          "style": "part-2"
+          "style": "part-2",
+          "share": "derived/special_education_cap/count_share_waiver"
         },
         {
-          "ref": "derived/special_education_cap/count_share_unweighted",
+          "ref": "derived/special_education_cap/students_unweighted",
           "label": "Above the line, no special education weight",
-          "style": "part-3"
+          "style": "part-3",
+          "share": "derived/special_education_cap/count_share_unweighted"
         }
       ],
-      "note": "Our shares of the child count, {derived/special_education_cap/child_count}, by our sums from each district's breakout, which prints its child count, \"IEP Students capped at 11% of District ADMr\" and \"Students on IEP Above 11% of ADMr\" [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.165] [DER:special_education_cap/count_share_weighted_under] [DER:special_education_cap/count_share_waiver] [DER:special_education_cap/count_share_unweighted]."
+      "note": "Our sums from each district's breakout, which prints its child count, \"IEP Students capped at 11% of District ADMr\" and \"Students on IEP Above 11% of ADMr\" [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.165] [DER:special_education_cap/child_count] [DER:special_education_cap/count_share_weighted_under] [DER:special_education_cap/count_share_waiver] [DER:special_education_cap/count_share_unweighted].",
+      "ref": "derived/special_education_cap/child_count"
     }
   ],
   "notes": [
-    "Counts: {derived/special_education_cap/weight_under_cap} of weight under the line, one for each student up to the line, {derived/special_education_cap/students_waiver_covered} weighted through a waiver and {derived/special_education_cap/students_unweighted} with no special education weight [DER:special_education_cap/weight_under_cap] [DER:special_education_cap/students_waiver_covered] [DER:special_education_cap/students_unweighted]. Students with no special education weight still count once in the formula, like any other student [SRC:legislature/ors/ors327.html].",
+    "Weighted under the line: one weight for each student up to a district's 11% line, so the estimate's weight under the line counts students [DER:special_education_cap/students_weighted_under]. Students with no special education weight still count once in the formula, like any other student [SRC:legislature/ors/ors327.html].",
     "Waivers: the estimate's waiver weight is based on the department's 2024-25 waivers [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]. Where a district's waiver weight is larger than its count above the line, we count only the students above the line, so the waiver part counts {derived/special_education_cap/students_waiver_covered}, fewer than the estimate's waiver weight of {derived/special_education_cap/weight_waiver} [DER:special_education_cap/students_waiver_covered] [DER:special_education_cap/weight_waiver].",
     "Close, not exact: the child count is the department's estimate of a one-day headcount, and the 11% line is figured on average enrollment [DER:special_education_cap/students_unweighted]."
   ]
