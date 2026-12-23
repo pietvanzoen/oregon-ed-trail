@@ -37,7 +37,7 @@ Each check says what to look for and when it's fine. Flag only what you can poin
 
 1. **Kind fits the question.** Read the question the issue says the visual answers and the takeaway in its title.
    A comparison of a few values is `bars`; a trend over time is `line`; a share of one whole is `pie`, or 100%
-   stacked bars when compared across periods; dated steps are `calendar`; a rule's conditions are `conditions`;
+   stacked bars when compared across periods or when its parts follow an order (a threshold and what falls past it); dated steps are `calendar`; a rule's conditions are `conditions`;
    money between accounts is `sankey`. Flag a mismatch, for example a trend shown as bars across many periods, or
    two values per item (a need and a budget) shown as paired bars when the gap between them is the point (a dot plot
    would show the gap; no kind exists yet, so suggest it rather than require it). Fine when the issue chose the

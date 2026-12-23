@@ -15,9 +15,13 @@ export function renderBars(ctx, v, here) {
     `analysis/visuals/${v.id}.json`,
   );
   // a part's value, and its share of the bar when the part names one (a derived row, as a pie slice's share)
-  const partValue = (b, x) =>
-    formatMoney(getRow(ctx, v, x.ref, x.column ?? b.column)) +
-    (x.share ? ` (${formatMoney(getRow(ctx, v, x.share))})` : "");
+  // a share always prints as a percent, whatever its row's unit; under 0.1% it would read 0.0%, so it shows as <0.1%
+  const partValue = (b, x) => {
+    const r = getRow(ctx, v, x.ref, x.column ?? b.column);
+    if (!x.share) return formatMoney(r);
+    const s = getRow(ctx, v, x.share).value;
+    return `${formatMoney(r)} (${Number(s) || !Number(r.value) ? `${s}%` : "<0.1%"})`;
+  };
   const swatch = (style) => `<span class="viz-swatch viz-swatch--${style}" aria-hidden="true"></span>`;
   const row = (b) => {
     const r = getBarRow(ctx, v, b);
@@ -44,7 +48,7 @@ export function renderBars(ctx, v, here) {
       ? `<ul class="viz-notes">${v.notes.map((n) => `<li>${renderVizLinks(ctx, escapeHtml(formatRefs(ctx, v, n)))}</li>`).join("")}</ul>`
       : "");
   return (
-    `<p class="viz-sub">${v.subtitle ? `${escapeHtml(v.subtitle)} ` : ""}Gridlines every ${escapeHtml(formatAmount(step, v.unit, "step"))}, from ${v.unit === "%" ? "0%" : isMoneyUnit(v.unit) ? "$0" : "0"}.</p>` +
+    `<p class="viz-sub">${v.subtitle ? `${escapeHtml(v.subtitle)} ` : ""}Gridlines every ${escapeHtml(formatAmount(step, v.unit, "step"))}, from ${["%", "percent"].includes(v.unit) ? "0%" : isMoneyUnit(v.unit) ? "$0" : "0"}.</p>` +
     `<table class="viz-bars" style="--step:${(step / top).toFixed(4)}"><caption class="vh">${escapeHtml(v.title)}</caption><thead class="vh"><tr><th scope="col">Item</th><th scope="col">Amount</th></tr></thead>` +
     `<tbody>${v.bars.map(row).join("")}</tbody></table>` +
     renderNotesBlock(here, "Notes and text version", list)

@@ -1195,7 +1195,9 @@ class CheckCitations(ArchiveTest):
             dict(ok, id="share", total=None, groups=[dict(state, share="derived/z/s"), local])
         )  # nothing to divide by
         r = self.run_tool("check_citations.py")
-        assert r.returncode == 1 and "share.json: data/h/s: a share needs the pie's `total` or the bar's `ref`" in r.stdout, r.stdout
+        assert (
+            r.returncode == 1 and "share.json: data/h/s: a share needs the pie's `total` or the bar's `ref`" in r.stdout
+        ), r.stdout
         self.write("analysis/visuals/share.json", json.dumps(dict(ok, id="share")))
         wide = dict(local, slices=local["slices"] * 3)  # six slices
         short = dict(state, slices=[{"ref": "data/h/s1", "label": "A"}, {"ref": "data/h/l2"}])  # 5.6, not 7.0

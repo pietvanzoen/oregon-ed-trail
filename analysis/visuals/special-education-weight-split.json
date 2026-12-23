@@ -35,7 +35,7 @@
     }
   ],
   "notes": [
-    "Weighted under the line: one weight for each student up to a district's 11% line, so the estimate's weight under the line counts students [DER:special_education_cap/students_weighted_under]. Students with no special education weight still count once in the formula, like any other student [SRC:legislature/ors/ors327.html].",
+    "Weighted under the line: each student up to a district's 11% line carries one weight, so the weight there equals the number of students [DER:special_education_cap/students_weighted_under]. Students with no special education weight still count once in the formula, like any other student [SRC:legislature/ors/ors327.html].",
     "Waivers: the estimate's waiver weight is based on the department's 2024-25 waivers [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]. Where a district's waiver weight is larger than its count above the line, we count only the students above the line, so the waiver part counts {derived/special_education_cap/students_waiver_covered}, fewer than the estimate's waiver weight of {derived/special_education_cap/weight_waiver} [DER:special_education_cap/students_waiver_covered] [DER:special_education_cap/weight_waiver].",
     "Close, not exact: the child count is the department's estimate of a one-day headcount, and the 11% line is figured on average enrollment [DER:special_education_cap/students_unweighted]."
   ]

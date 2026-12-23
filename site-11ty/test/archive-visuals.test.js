@@ -63,6 +63,19 @@ describe("bars", () => {
     assert.match(html, /, from 0\.<\/p>/);
     assert.ok(findVisualTags(fx, v).includes("[SRC:t.pdf p.6]")); // the share's row is a source too
   });
+  it("prints a share as a percent whatever its row's unit, and a tiny one as <0.1%", () => {
+    const fx = fixture();
+    fx.dataRows["data/c/s"] = { id: "s", value: "80", unit: "", source: "[SRC:t.pdf p.5]" };
+    fx.dataRows["data/c/z"] = { id: "z", value: "0.0", unit: "percent", source: "[SRC:t.pdf p.4]" };
+    const parts = [
+      { label: "x", ref: "data/t/1", share: "data/c/s" },
+      { label: "y", ref: "data/t/2", share: "data/c/z" },
+    ];
+    fx.visuals.b = bars({ label: "All", ref: "data/t/3", parts });
+    const html = renderVisual(fx, "b", true);
+    assert.match(html, /x: \$10 million \(80%\)/);
+    assert.match(html, /y: \$20 million \(&#60;0\.1%\)/);
+  });
   it("throws on a row that isn't there", () =>
     assert.throws(() => renderVisual(fixture(bars({ label: "A", ref: "data/t/9" })), "b", true), /no row data\/t\/9/));
 });

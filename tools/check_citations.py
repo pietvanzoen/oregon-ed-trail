@@ -737,7 +737,7 @@ def check_line_views(rel, v, errors):
     return alt_series
 
 
-def share_error(rel, x, share, part, whole, errors):
+def check_share(rel, x, share, part, whole, errors):
     """A pie slice's or a bar part's `share` (a derived row) is its value over the whole, within its own rounding."""
     if whole is None:
         errors.append(f"{rel}: {x.get('ref')}: a share needs the pie's `total` or the bar's `ref`")
@@ -817,7 +817,7 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             adds_up(f"bar {ref or label}: its parts", total, parts)
             for x in [x for x in b.get("parts") or [] if x.get("share")]:  # a part's share, as a pie slice's
                 col = x.get("column") or b.get("column")
-                share_error(rel, x, value(x["share"], "share"), value(x.get("ref", ""), "part", col), total, errors)
+                check_share(rel, x, value(x["share"], "share"), value(x.get("ref", ""), "part", col), total, errors)
             if b.get("note"):
                 refs_in(b["note"])
                 cited.append((f"bar {ref} note", b["note"]))
@@ -839,7 +839,7 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
         if v.get("total"):
             adds_up("the groups", whole, sums)
         for x in [x for g in groups for x in [g, *(g.get("slices") or [])] if x.get("share")]:
-            share_error(rel, x, value(x["share"], "share"), value(x.get("ref", ""), "slice"), whole, errors)
+            check_share(rel, x, value(x["share"], "share"), value(x.get("ref", ""), "slice"), whole, errors)
     elif v.get("kind") == "flow":
         cols = v.get("columns")
         if not isinstance(cols, int) or cols < 1:
