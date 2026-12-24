@@ -2,7 +2,7 @@
 // The flow diagram.
 
 import { escapeHtml } from "../../../assets/html.js";
-import { getFlowBoxes, getFlowGroups, toSentence } from "./rows.js";
+import { getFlowBoxes, getFlowGroups, formatSentenceStart } from "./rows.js";
 
 // Each step with its citations, as a list under the diagram on its own page. An arrow reads in order: how the bill
 // gets there first, then "Next:" and the step it reaches, so the description never reads as the next step's
@@ -13,7 +13,7 @@ export function buildFlowSteps(v) {
       .filter((a) => a.from === b.id)
       .map(
         (a) =>
-          `<li${a.open ? ' class="open"' : ""}>${escapeHtml(toSentence(a.label))} ${a.cite || `<em>(${escapeHtml(a.open)})</em>`}. ` +
+          `<li${a.open ? ' class="open"' : ""}>${escapeHtml(formatSentenceStart(a.label))} ${a.cite || `<em>(${escapeHtml(a.open)})</em>`}. ` +
           `<span aria-hidden="true">→ </span>Next: <a href="#${v.id}-${a.to}">${escapeHtml(box[a.to].label)}</a></li>`,
       )
       .join("");

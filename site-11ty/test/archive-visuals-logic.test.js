@@ -8,6 +8,7 @@ import { renderPie } from "../src/_includes/archive/visuals/pie.js";
 import {
   formatFigure,
   formatRefs,
+  formatSentenceStart,
   formatStepRefs,
   getRow,
   renderVisualText,
@@ -422,6 +423,11 @@ describe("flow", () => {
     };
     // both boxes 59 tall (B's stop adds 10 + 16); the label area is 33, so the arrow runs at 34 + 33 / 2
     assert.ok(renderFlow(two).includes('<path class="fs-arrow" d="M375 50.5H382"'));
+  });
+  it("starts an arrow label as a sentence: capital first letter, closing punctuation dropped", () => {
+    assert.equal(formatSentenceStart("sends."), "Sends");
+    assert.equal(formatSentenceStart("funds;"), "Funds");
+    assert.equal(formatSentenceStart("Title I money"), "Title I money");
   });
   it("lists each step with its source, its open question and where its arrows go", () => {
     const h = buildFlowSteps(flow);
