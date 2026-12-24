@@ -48,12 +48,13 @@ the added or changed sentences in those files, in our own words: skip quotes, ci
    mismatched comparison.
 4. **Assumptions.** An estimate or forecast carries its main assumption in the same sentence or the next, or says it
    rests on assumptions and links to where they're listed.
-5. **Answer first.** The first sentence of each new or changed section says where things stand.
+5. **Answer first.** The first sentence of each new or changed section says where things stand. A topic page's
+   opening may start with what the thing is or the takeaway instead (`STYLE.md`, "A topic page's opening").
    A topic file's `## Analysis` comes first on the page, so it reads on its own: it cites source facts inline with chips (never "above", never "(see … below)"; flag a
    source chip on our own inference), and doesn't lean on a
    figure or term that only the sections under it introduce. Flag text that repeats a chart on the page, and an
    absence noted where none would be expected (`STYLE.md`).
-   When the change touches a topic page's opening (`STYLE.md`, "A topic page's opening"), read the whole opening as a
+   When the change touches a topic page's opening, read the whole opening as a
    parent who has never heard of the subject: flag a changed sentence that parent couldn't repeat in their own words,
    and a takeaway that says what to think or ask for. What stays in the analysis and what moves (side details, length),
    and what the opening lacks, is the page editor's call, not yours.

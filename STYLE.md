@@ -29,31 +29,31 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
 
 ## Structure
 
-- **Answer first.** The first sentence of a page or section says where things stand. Background follows.
+- **Answer first.** The first sentence of a page or section says where things stand. Background follows. A topic
+  page's first sentences follow "A topic page's opening", next.
   - Yes: "Kotek has not said how much her budget will give schools; it's due Dec. 1."
   - No: "In 2024, during her campaign, Kotek said… [three sentences later] She hasn't given a figure."
 - **A topic page's opening.** Every topic page has to work for a parent who has never heard of the subject. The
-  opening is the text from `## Analysis` to the end of its first `###` section (with no `###`, its first two
-  paragraphs). In plain words, before any technical detail, it says:
-  1. **What the thing is.** A part page says what its own subject is, with one sentence on the overview's.
-  2. **Where the money goes:** who pays, who gets it and what decides how much. A page that isn't about a payment (test
-     results, accountability) says instead what the thing measures or decides, and for whom.
-  3. **The takeaway:** the one finding a reader should be able to repeat to another parent. It says what happens or
-     what's known, never what to think or ask for.
-  - "Answer first" still holds for each section, but news about the subject (a proposal, a release, a statement) comes
-    after these three, unless the page is about that proposal.
-  - **After the opening,** sections go in the order a newcomer would ask: what the rules allow, how big it is, why it's
-    debated ("Positions", below, still applies), what isn't known. Leave out any the page has nothing on.
-  - **Technical detail waits.** Which base a rate uses, statute sections, how weighted enrollment is counted and how an
-    estimate was made go to "What the sources say" or "Derived figures" ("Length", below). Detail that a section's answer
-    depends on stays in that section, after the opening. The opening can carry a rounded figure or two for size.
-  - The opening doesn't lean on In short: it says these things itself, cited, and agrees with it. It counts toward the
-    page's 1,300 words.
-  - Yes: "An online charter is a public school run under an agreement with a sponsor, usually a school district. The
-    state counts its students in the sponsor's district and pays that district, which passes most of the money on and
-    can keep the rest."
-  - No: an Online charters page whose first two sections compare minimum payment rates and explain the "Charter Schools
-    Rate", and that never says what an online charter is.
+  opening is `## Analysis` up to the end of its first `###` section: a short lead before the first `###`, then that
+  section (with no `###`, the first two paragraphs). In plain words, in whatever order reads best, it says:
+  - **What the thing is.** A part page also gives one sentence on the overview's subject.
+  - **Where the money goes:** who pays, who gets it and what decides how much. A page that isn't about a payment (test
+    results, accountability) says what the thing measures or decides, and for whom.
+  - **The takeaway:** the one finding a reader should be able to repeat to another parent. It says what happens or
+    what's known, never what to think or ask for. It makes a good first sentence.
+  - **What waits until after the opening:** technical detail (which base a rate uses, statute mechanics, how an estimate
+    was made; "Length", below, says what leaves the analysis altogether) and news about the subject (a proposal, a
+    release, a statement), unless the page is about that proposal. A rounded figure or two for size is fine.
+  - **Sections after it** go by default in the order a newcomer would ask: how it works and what the rules allow, how big
+    it is, where a pending decision stands, how it got here and why it's debated ("Positions", below, still applies),
+    then the closing list of what isn't known.
+  - The opening says these things itself, cited, even where In short already does. It counts toward the page's 1,300
+    words.
+  - Yes, a lead: "When a student moves to an online charter school, most of the formula money for that student moves from
+    their home district to the district that sponsors the school. The sponsor must pass on most of it to the school and
+    can keep the rest." Its first section then says what an online charter and a sponsor are.
+  - No: an Online charters analysis whose first two sections compare minimum payment rates and explain the "Charter
+    Schools Rate", and that never says what an online charter is.
   - Why: `adr/20261224-1921-topic-pages-open-for-a-newcomer.md`.
 - **One idea per sentence** where you can. Active voice: say who did it. No colon set-ups.
   - Yes: "The Legislature will consider the proposal in the 2027 session."
@@ -104,7 +104,7 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
     chip on our own reading ("by our count", "most likely"), and no "Sources:" lines or "(see … below)" pointers.
     Rule 4 in `.claude/rules/analysis.md` covers the citations; why:
     `adr/20261205-2215-analysis-cites-sources-inline.md`.
-- **Length.** A topic's Our analysis is read by a parent or a legislative staffer who has read In short and wants
+- **Length.** A topic's Our analysis is read by a parent or a legislative staffer who wants
   to know how the thing works and how sure we are, not how we checked. It should take about 5 minutes: at most
   1,300 words (about 238 words a minute; Brysbaert 2019). On an overview page, a section past about 600 words
   is trimmed first. It becomes a part page (`adr/20261213-2348-overview-and-part-topic-pages.md`) only if it is
@@ -117,7 +117,7 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
     history. A section on what the archive doesn't have yet is neither: it goes to the page's closing list (below).
   - **The test:** a sentence stays only if removing it would change the answer to its section's question. Each
     `###` subheading states that answer, so the test has something to judge against.
-  - **Always keep:** what the thing is and how it works, including where its money comes from; the baseline a figure
+  - **Always keep:** the opening's three parts ("A topic page's opening"); what the thing is and how it works, including where its money comes from; the baseline a figure
     is compared with; one assumption sentence for each estimate; who said something and when, where the statement is
     the point; the steps of a mechanism (SB 141's ladder of consequences); a gap sentence that stops a comparison
     the reader would otherwise make.
@@ -146,7 +146,8 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
     (CI runs `check_citations.py --kept`, which fails a citation that leaves every topic page). After a cut, check for a reference
     left stranded: a pointer word, a figure used again later, a `[DER:…]` tag whose only sentence went. One exception: a
     trim may reorder sections, and write the sentences a page's opening lacks ("A topic page's opening"), from facts
-    already cited on the page. The PR lists those sentences apart from the cuts.
+    in documents already archived, each with its cited line under "What the sources say". The PR lists those sentences
+    apart from the cuts.
 - **In short.** Each topic file has a `summary` in its front matter, shown as "In short" at the top of the page and
   on the topic's card wherever the topic is linked. Write it for a parent with no budget background: two or three
   sentences of prose, about 35 words in all and no more than 25 words a sentence (`tools/check_citations.py`
