@@ -1,0 +1,407 @@
+Citizen Engagement
+
+Legislative Process
+
+Sign In
+
+Skip to main content
+
+Oregon State Legislature
+
+Legislative Process
+
+Navigation
+
+Search
+
+Senate
+
+Senate Information
+
+All Senators
+
+Senators by District
+
+Senators - Democrats
+
+Senators - Republicans
+
+Find Your Senator
+
+Find Your Senator and District
+
+Senate Leadership
+
+President Rob Wagner
+
+President Pro Tempore James I. Manning Jr.
+
+Democratic Leader Anthony Broadman
+
+Republican Leader Bruce Starr
+
+More
+
+Senate Offices
+
+Senate President
+
+Democratic Caucus
+
+Republican Caucus
+
+Secretary of the Senate
+
+More
+
+House
+
+House Information
+
+All Representatives
+
+Representatives by District
+
+Representatives - Democrats
+
+Representatives - Republicans
+
+Find Your Representative
+
+Find Your Representative and District
+
+House Leadership
+
+Speaker Julie Fahey
+
+Speaker Pro Tempore David Gomberg
+
+Democratic Leader Willy Chotzen
+
+Republican Leader Lucetta Elmer
+
+More
+
+House Offices
+
+House Speaker
+
+Democratic Caucus
+
+Republican Caucus
+
+Chief Clerk of the House
+
+More
+
+Bills and Laws
+
+Bills
+
+Find Bills or Votes
+
+2026 Regular Session
+
+2025 Regular Session
+
+2025 Special Session
+
+Previous Sessions
+
+Governor Signed Bills
+
+Open Data
+
+Session Information
+
+Current Session Details
+
+Previous Session Details
+
+Session Publications
+
+Oregon Laws
+
+1999-2026 Sessions
+
+Oregon Revised Statutes
+
+2025 Oregon Revised Statutes
+
+ORS Annotations
+
+ORS Archives
+
+Oregon Rules of Civil Procedure
+
+Oregon Admin. Rules (OARs)
+
+Oregon Constitution
+
+Purchase Publications
+
+Committees
+
+Committee Meetings
+
+Today's Meetings
+
+Agendas Online
+
+Committee Participation
+
+How to Testify
+
+How to Submit Testimony
+
+How to Register or Submit Testimony
+
+e-Subscribe to Agendas
+
+Committee Assignments
+
+Senate Committees
+
+House Committees
+
+Joint Committees
+
+Listed by Senator
+
+Listed by Representative
+
+Listed by Committee
+
+Publications and Reports
+
+Background Briefs
+
+Required by Statute
+
+Summary of Legislation
+
+More
+
+Get InvolvedCurrently selected
+
+Engage
+
+Visitor Information
+
+How to Testify
+
+How to Register or Submit Testimony
+
+Find Bills or Votes
+
+e-Subscribe to Alerts
+
+Floor Plans
+
+Language Access Services
+
+Find Your Legislators
+
+Find Your Legislators and District
+
+Learn
+
+How Ideas Become Law
+
+The Legislative Body
+
+Legislative Process
+
+Legislative Glossary
+
+Types of Measures
+
+Legislators through Time
+
+More
+
+Audio and Video
+
+Legislative Meetings
+
+News Conferences
+
+Informational Videos
+
+Publications and Reports
+
+Press Releases
+
+Redistricting Information
+
+More
+
+Capitol Offices
+
+Legislative Agencies
+
+Legislative Administration
+
+Legislative Comm. on Indian Srvs.
+
+Legislative Counsel
+
+Legislative Equity
+
+Legislative Fiscal
+
+Legislative Policy and Research
+
+Legislative Revenue
+
+Organizations
+
+Capitol Access., Maint. & Safety (CAMS)
+
+Capitol Master Plan
+
+Visitor Information
+
+Find Your Legislators
+
+Find Your Legislators and District
+
+Executive Branch
+
+Governor's Office
+
+Secretary of State
+
+State Treasurer
+
+List of State Agencies
+
+Engage
+
+How to Testify
+
+How to Submit Testimony
+
+How to Register to Testify
+
+Language Access Services
+
+Find Bills or Votes
+
+Subscribe to Email Alerts
+
+​Scheduling an Event
+
+</EnterpriseDocumentLibrary/lac_policies.pdf> Building Use Policy
+
+Floor Plans
+
+Honorary Page Program
+
+Public Records Request
+
+Open Data
+
+Learn
+
+How Ideas Become Law
+
+The Legislative Body
+
+Legislators through Time
+
+Legislative ProcessCurrently selected
+
+Legislative Glossary
+
+Types of Measures
+
+Lobbying and Lobbyists
+
+Audio and Video
+
+Legislative Meetings
+
+News Conferences
+
+Publications & Reports
+
+Redistricting Information
+
+View All
+
+Legislative Process
+
+For reference assistance or questions about the legislature, legislative process, or other government agencies, email
+help.leg@oregonlegislature.gov, or call 1-800-332-2313.
+
+The Oregon State Legislature convenes annually in January at the State Capitol in Salem, but sessions may not exceed 160 days in odd-numbered years and 35 days in even-numbered years. Five-day extensions are allowed by a two-thirds vote in each house.
+
+In odd-numbered years, the Legislative Assembly convenes on the second Monday in January to swear in newly elected officials, elect legislative leaders, adopt rules, organize and appoint committees, and begin introducing bills.
+
+If an emergency arises during the interim period when the legislature is not in session, the Governor or a majority of both houses of the legislature may call a special session. Special sessions have been called as recently as 2012.
+
+In 1976, a constitutional amendment was passed authorizing the legislature to call itself into special session.
+
+Effective Dates of Legislation
+
+In accordance with ORS 171.022, “Except as otherwise provided in the Act, an Act of the Legislative Assembly takes effect on January 1 of the year after passage of the Act.” Some bills contain a clause that specifies a particular effective date. Still others may have emergency, sunset, or referendum clauses attached.
+
+Executive Appointments
+
+The Oregon Constitution states that the Governor’s appointments may be subject to Senate confirmation and that appointees are not eligible to serve until confirmed in the manner required by law.
+
+The Senate convenes at the call of the Senate President to act on executive appointments made during legislative interim periods, generally on a quarterly basis.
+
+Gubernatorial appointments made during a regular or special session of the legislature are considered during that session by the Senate. Any appointments not acted upon prior to adjournment must be resubmitted for consideration by the interim committee on executive appointments.​
+
+Side Buttons
+
+Your Voice Matters
+
+Improve OLIS & the Legislative Website
+
+Find Your Legislator
+
+Identify your State and Congressional Legislators
+
+Video & Audio
+
+Live and Archived Video and Audio
+
+e-Subscribe
+
+Email News Alerts
+
+Language Services
+
+Request interpretation or translation
+
+Capitol Maps
+
+Rooms & Offices
+
+1841 to Present
+
+Chronological List of Legislators
+
+District Fast Facts
+
+Informative Overview of Legislative Districts
+
+x
+
+Oregon State Legislature
+
+You are now leaving the Oregon State Legislative Website.
+
+The Oregon State Legislature is not responsible for content, nor necessarily supports the site you are about to access.
+
+Thank you for visiting
+
+OregonLegislature.gov
+
+Cancel
+Continue
+
+<%@ Register Tagprefix="SharePoint" Namespace="Microsoft.SharePoint.WebControls" Assembly="Microsoft.SharePoint, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c" %>
