@@ -58,6 +58,14 @@ class Helpers(unittest.TestCase):
             "public employee retirement"
         ]
 
+    def test_keywords_match_session_deadline_resolutions(self):
+        # catch lines of 2025 HCR 15 and 2023 HCR 23, which set those sessions' deadlines
+        for title in (
+            "Establishes deadlines for the completion of legislative measures for the 2025 regular session",
+            "Establishes deadlines for completion of legislative measures for 2023 regular session",
+        ):
+            assert keywords(title) == ["legislative measure"], title
+
     def test_rss_items(self):
         items = rss_items(RSS)
         assert items[0] == ("Statement on the Revenue Forecast", "https://leg.x/a b.pdf", "Senator A")

@@ -93,7 +93,8 @@ open). Items it has looked at are listed in `watch/seen.txt`, so each one appear
   catch line or "relating to" clause matches a keyword, linked to its OLIS overview page. Presession-filed bills
   appear about two weeks before the session starts (the 2025 ones were posted Dec 31, 2024), so the first run lists
   a few hundred; the Action splits a long digest across comments. Change the `SessionKey` in the row for each new
-  session.
+  session. "legislative measure" is a keyword so the resolution that sets the session's deadlines is listed; its dates
+  go on the timeline by hand (below, "Not automated").
 - **Triage:** a scheduled session works the digest weekly by the `fos-watch-triage` skill and opens a sources PR that
   merges on its own once labelled `vetted` (above); by hand, the same rules apply. The digest is a list of leads, not sources. For each item: queue the document (Add a document, above),
   add a news record, draft an issue, or drop it with one line saying why. Then comment what was done and close the
