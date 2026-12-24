@@ -121,24 +121,28 @@ export function renderFlow(v) {
   }
   for (const id in ins) ins[id].sort((p, q) => at[p.from].x - at[q.from].x);
   const spread = (list, a, b0, len) => b0 + (len * (list.indexOf(a) + 1)) / (list.length + 1);
+  // each arrow as [the part under the container names, the part over them with the head]
   const paths = v.arrows.map((a) => {
     const s = at[a.from],
-      t = at[a.to];
-    let d;
+      t = at[a.to],
+      cls = `fs-arrow${a.open ? " open" : ""}`,
+      head = (d) => `<path class="${cls}" d="${d}" marker-end="url(#${v.id}-head)"/>`;
     if (s.y === t.y) {
       // same row: side to side, at the middle of the label area, so an arrow never meets stop text
       const [x1, x2] = s.x < t.x ? [s.x + s.w, t.x - 3] : [s.x, t.x + t.w + 3];
-      d = `M${x1} ${s.y + Math.min(s.labelH, t.labelH) / 2}H${x2}`;
-    } else {
-      const x1 = spread(outs[a.from], a, s.x, s.w),
-        y1 = s.y + s.h,
-        x2 = spread(ins[a.to], a, t.x, t.w),
-        y2 = t.y - 3,
-        y3 = t.y - TOP, // the curve ends at the top of the target's band, then runs straight down into the head
-        mid = (y1 + y3) / 2;
-      d = `M${x1.toFixed(1)} ${y1}C${x1.toFixed(1)} ${mid} ${x2.toFixed(1)} ${mid} ${x2.toFixed(1)} ${y3}V${y2}`;
+      return ["", head(`M${x1} ${s.y + Math.min(s.labelH, t.labelH) / 2}H${x2}`)];
     }
-    return `<path class="fs-arrow${a.open ? " open" : ""}" d="${d}" marker-end="url(#${v.id}-head)"/>`;
+    const x1 = spread(outs[a.from], a, s.x, s.w),
+      y1 = s.y + s.h,
+      x2 = spread(ins[a.to], a, t.x, t.w),
+      y2 = t.y - 3,
+      y3 = t.y - TOP, // the curve ends at the top of the target's band, then runs straight down into the head
+      mid = (y1 + y3) / 2,
+      [sx, tx] = [x1.toFixed(1), x2.toFixed(1)];
+    return [
+      `<path class="${cls}" d="M${sx} ${y1}C${sx} ${mid} ${tx} ${mid} ${tx} ${y3}"/>`,
+      head(`M${tx} ${y3}V${y2}`),
+    ];
   });
   const n = (x) => +x.toFixed(1);
   return (
@@ -147,10 +151,11 @@ export function renderFlow(v) {
     groups
       .map((g) => `<rect class="fs-group" x="${n(g.x)}" y="${n(g.y)}" width="${n(g.w)}" height="${n(g.h)}" rx="12"/>`)
       .join("") +
-    groups // container names sit on a halo that a crossing curve passes behind; a final straight stretch is drawn over them
+    paths.map((p) => p[0]).join("") + // curves go under the container names' halo, so a crossing curve never hides a name
+    groups
       .map((g) => `<text class="fs-group-name" x="${n(g.x + PAD)}" y="${n(g.y + 21)}">${escapeHtml(g.name)}</text>`)
       .join("") +
-    paths.join("") +
+    paths.map((p) => p[1]).join("") + // the straight stretch into each head goes over, so no arrow looks cut off
     Object.values(at)
       .map(
         (b) =>

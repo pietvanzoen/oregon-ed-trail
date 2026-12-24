@@ -338,11 +338,11 @@ describe("flow", () => {
     // same row: from the right edge of A (87 + 200) to 3px short of B (473), at mid height 34 + 16.5
     assert.ok(svg.includes('<path class="fs-arrow" d="M287 50.5H470" marker-end="url(#f-head)"/>'));
     // across rows, one arrow in and out: from the middle of B's bottom edge to the middle of C's top edge, curving to the top of C's band and then straight down
-    assert.ok(
-      svg.includes(
-        '<path class="fs-arrow open" d="M573.0 67C573.0 99 380.0 99 380.0 131V160" marker-end="url(#f-head)"/>',
-      ),
-    );
+    // the curve is drawn under the group names, the straight stretch with the head over them
+    const curve = '<path class="fs-arrow open" d="M573.0 67C573.0 99 380.0 99 380.0 131"/>';
+    const stretch = '<path class="fs-arrow open" d="M380.0 131V160" marker-end="url(#f-head)"/>';
+    assert.ok(svg.indexOf(curve) < svg.indexOf('class="fs-group-name"'));
+    assert.ok(svg.indexOf(stretch) > svg.lastIndexOf('class="fs-group-name"'));
   });
   it("spreads arrows that share a box along its edge", () => {
     // two arrows leave A for B and C: they start 1/3 and 2/3 along A's bottom edge
@@ -370,7 +370,7 @@ describe("flow", () => {
         { from: "a", to: "c", label: "y" },
       ],
     };
-    const starts = [...renderFlow(two).matchAll(/class="fs-arrow" d="M([\d.]+) /g)].map((m) => m[1]);
+    const starts = [...renderFlow(two).matchAll(/class="fs-arrow" d="M([\d.]+) [\d.]+C/g)].map((m) => m[1]);
     // A: colW 756, bw 200, x = 2 + 278 = 280: 280 + 200/3 = 346.7 and 280 + 400/3 = 413.3
     assert.deepEqual(starts, ["346.7", "413.3"]);
   });
