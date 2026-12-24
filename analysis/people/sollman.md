@@ -30,3 +30,8 @@ current debate over the Quality Education Model.
   (Gresham) [SRC:legislature/members/ruiz.html] (see `ruiz.md`).
 - June 2026: joined Republicans in voting against three of Gov. Tina Kotek's Quality Education Commission nominees:
   "The question before us isn't whether these are good people, it's about process." [NEWS:NEWS-20260617-occ-1]
+- Dec. 2, 2026: submitted LC 1002, a draft bill for the 2027 session, to the Senate Interim Committee on Education as
+  meeting material; the draft names no sponsor [SRC:legislature/olis/2025I1/2026-12-02_sed_meeting-documents.json]
+  [SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.1]. It would replace the special education weight
+  and its 11% cap with grants by tier of service intensity [SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.1]
+  [SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.6] (see [the special education cap page](/topics/special-education-cap/)).

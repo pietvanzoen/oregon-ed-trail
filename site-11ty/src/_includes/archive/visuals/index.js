@@ -30,7 +30,10 @@ export function findVisualTags(ctx, v) {
     ...new Set(
       [
         ...(v.bars || []).flatMap((b) =>
-          [...(b.ref ? [b] : []), ...(b.parts || [])].map((x) => getRow(ctx, v, x.ref, x.column ?? b.column).cite),
+          [...(b.ref ? [b] : []), ...(b.parts || [])].flatMap((x) => [
+            getRow(ctx, v, x.ref, x.column ?? b.column).cite,
+            ...(x.share ? [getRow(ctx, v, x.share).cite] : []),
+          ]),
         ),
         ...(v.bars || []).map((b) => b.note || ""),
         ...[...(v.series || []), ...(v.alt_view?.series || []), ...(v.table_columns || [])].flatMap((x) => [

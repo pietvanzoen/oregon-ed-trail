@@ -32,3 +32,17 @@ separate charts.
 
 ## Revisit when
 A stacked bar needs more than four parts, or a total that the source prints and the check should compare with.
+
+## Amended 2026-12-22 (#17, PR #574)
+The maintainer chose a single 100% stacked bar over a pie for the special education child count by weight: weighted
+under each district's 11% line, then weighted through a waiver, then no weight. The parts follow the order the formula
+applies them, which a bar reads left to right and a pie's angles don't, and the pie's one-group inner disc carried no
+information. Rule 4 now also allows a stacked bar for a split whose parts follow an order the reader needs. Options
+weighed: a pie of the students above the line (built, then replaced), a two-ring pie of the whole count, and a waffle
+chart (mocked; it needs a new chart type).
+
+## Amended 2026-12-23 (#17, PR #574)
+The maintainer then asked for the totals on that bar. Options weighed: counts with each part's share in brackets
+(chosen), counts only, or percentages with the total in the subtitle. The bar now has a `ref` (the child count) and
+each part may name a `share`, a derived row printed as "57,388 students (68.7%)" and checked like a pie slice's share
+(its value over the bar's `ref`). A bar chart in a count unit runs "from 0", not "$0".

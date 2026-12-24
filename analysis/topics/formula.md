@@ -16,7 +16,7 @@ mechanisms:
 ---
 # The funding formula: how the State School Fund is shared
 
-Open research: #17, #18, #19, #25.
+Open research: #18, #19, #25.
 
 ## Analysis
 
@@ -45,9 +45,8 @@ Washington County) [SRC:legislature/members/reynolds.html], and Rep. Sue Rieke S
 Senate President Rob Wagner's appointments, dated Dec. 18, 2026, take effect Jan. 11, 2027 [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.1]. Speaker nominee Ben
 Bowman's, dated the same day, take effect only once the House elects him speaker [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.1].
 
-Still to research: the final status of House Bill 2953 (2025), which as introduced would remove the cap on special
-education weight [SRC:legislature/bills/2025R1_HB2953_introduced.pdf p.1] (extra weight only up to 11% of a district's enrollment without state approval [SRC:legislature/ors/ors327.html]), how closures change transportation costs, the English learner
-and poverty weights, and the 2027 reform proposals.
+Still to research: how closures change transportation costs, the English learner and poverty weights, and the 2027
+reform proposals.
 
 ### How much money the formula counts
 
@@ -96,6 +95,15 @@ follows each step, from the district's weighted students to its State School Fun
 The [formula calculator](/tools/formula-calculator/) reruns the same estimate for every district with other weights,
 at the same total, as our own illustrative calculation.
 
+### Special education weight stops at 11% of a district's students
+
+The formula adds weight for each student in special education only up to 11% of a district's enrollment without the
+Department of Education's approval [SRC:legislature/ors/ors327.html]. By our count, 161 of 197 districts have more
+than 11% of their students in special education [DER:special_education_cap/districts_over_cap]
+[DER:special_education_cap/districts]. A waiver, the department's approval to weight some students above 11%, may
+cover only some of a district's students above that line [SRC:ode/grants/sped-funding_page.html]. The [special education cap page](special-education-cap.md) gives the
+statewide figures, what the waivers cover and the bills to change the cap.
+
 ### Union high and elementary district weights
 
 The archive doesn't yet show whether or how the Department of Education applies two weights in state law. The law
@@ -110,7 +118,8 @@ any district's page [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf].
 - The formula in chapter 327 of the Oregon Revised Statutes divides the State School Fund among districts [SRC:legislature/ors/ors327.html].
 - **Special education cap.** The formula adds weight for students eligible for special education only up to 11% of
   a district's enrollment without review and approval by the Department of Education [SRC:legislature/ors/ors327.html].
-- House Bill 2953 (2025) as introduced would remove the cap [SRC:legislature/bills/2025R1_HB2953_introduced.pdf p.1].
+  The department says it grants waivers that may let a district count "a portion of those students above its 11% cap"
+  [SRC:ode/grants/sped-funding_page.html].
 - **Transportation.** The state reimburses an approved share of district transportation costs
   [SRC:legislature/ors/ors327.html].
 - **Charters.** A sponsoring district must pass through at least 80% (K-8) or 95% (9-12) of its General Purpose
