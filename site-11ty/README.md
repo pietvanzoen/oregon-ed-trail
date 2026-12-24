@@ -47,8 +47,11 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
   (`npx html-validate _site` after a build) and `node unused-css.js` after a build, which fails on a selector in
   `site.css` that no page or script uses. Why: `adr/20261124-2226-linters-in-ci.md`,
   `adr/20261217-1419-css-lint-and-unused-css-check.md`.
-- Pinned: `@11ty/eleventy`, `@11ty/gray-matter`, `@biomejs/biome`, `csv-parse`, `html-validate`,
-  `markdown-it`, `pagefind` and `purgecss` (`package.json`).
+- `node a11y.js` (`make a11y`) after a build runs axe-core in Chromium on every page and on the states in its
+  `STATES` list (calculator, cards, filters, search, phone menu), and fails on a WCAG 2.2 A or AA violation; CI runs
+  it in `pages.yml`. Why: `adr/20261220-1503-axe-in-a-browser-in-ci.md`.
+- Pinned: `@11ty/eleventy`, `@11ty/gray-matter`, `@biomejs/biome`, `axe-core`, `csv-parse`, `html-validate`,
+  `markdown-it`, `pagefind`, `playwright` (the version cloud sessions have installed) and `purgecss` (`package.json`).
 
 ## Changing the formula calculator
 

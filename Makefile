@@ -2,10 +2,10 @@
 # locally means the check job will too. Why a Makefile: adr/20261126-2010-makefile-for-common-commands.md.
 PYTHON ?= python3
 .DEFAULT_GOAL := help
-.PHONY: help check citations sources test derive derive-check eval-search lint site serve adrs
+.PHONY: help check citations sources test derive derive-check eval-search lint site a11y serve adrs
 
 help: ## List the targets
-	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-13s %s\n", $$1, $$2}'
+	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-13s %s\n", $$1, $$2}'
 
 check: citations sources test derive-check ## Everything CI's check job runs (except the What's new row)
 
@@ -36,6 +36,9 @@ lint: ## Ruff on tools/ (CI pins its version in lint.yml; needs ruff installed)
 
 site: ## Build the site into site-11ty/_site and check it for unused CSS
 	cd site-11ty && npm ci && npx eleventy && node unused-css.js
+
+a11y: ## Accessibility check (axe-core in Chromium) on the built site and the calculator's states; after make site
+	cd site-11ty && node a11y.js
 
 serve: ## Build and serve the site at http://localhost:8080
 	cd site-11ty && npm ci && npx eleventy --serve

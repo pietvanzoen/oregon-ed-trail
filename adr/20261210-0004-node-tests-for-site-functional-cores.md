@@ -1,6 +1,6 @@
 # A page script's functional core gets node:test cases; the script itself stays a thin shell
 
-Status: accepted (2026-12-10, PR #389)
+Status: accepted (2026-12-10, PR #389). A browser runs accessibility checks, not tests, since [20261220-1503-axe-in-a-browser-in-ci.md](20261220-1503-axe-in-a-browser-in-ci.md)
 
 ## Context
 Site code had no tests: the site build covers templates and links. The formula calculator (#358) added real logic to
