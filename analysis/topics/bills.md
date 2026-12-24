@@ -15,10 +15,12 @@ Open research: #356, #589.
 ## Analysis
 
 A bill has to pass the House and the Senate in identical form before it goes to the Governor
-[SRC:legislature/process/how-an-idea-becomes-law_page.html]. On the way, committees in each chamber work on it. In 2025 a concurrent resolution set
-their deadlines, and Ways and Means was exempt from the committee cutoffs
-[SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1]. The Legislature is scheduled to meet to organize ahead of the 2027 session on Jan. 11,
-2027 [SRC:legislature/press/2026-11-13_senate-dems-2027-leadership.pdf p.1]. We expect a resolution then to set the 2027 deadlines.
+[SRC:legislature/process/how-an-idea-becomes-law_page.html]. On the way, committees in each chamber work on it, and
+most must vote a bill out by a deadline. The 2027 deadlines aren't set yet. In 2025 both chambers set theirs by a
+concurrent resolution, which exempted Ways and Means from the committee cutoffs
+[SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1]. The Legislature is scheduled to meet to organize ahead of the
+2027 session on Jan. 11, 2027 [SRC:legislature/press/2026-11-13_senate-dems-2027-leadership.pdf p.1]; until the 2027
+resolution is adopted, the stages below show the 2025 deadlines.
 
 ## What the sources say
 
