@@ -49,7 +49,7 @@ Reviewers:
   scale and baseline for numbers, answer first, clear references, house style (`STYLE.md`); what stays on the page
   is the page editor's
 - `visuals.md`, **only when the branch adds or changes a file in `analysis/visuals/`** — the rendered chart or
-  diagram at desktop and phone widths: right kind for the question, honest scale, takeaway title, order, labels,
+  diagram at desktop and phone widths: right kind for the question, honest scale, takeaway title (a process title for flow and steps), order, labels,
   colour, agreement with the page. It runs in every round with the others; the rounds below treat it the same way.
 
 If the branch also changes code (a derive script, a tool, the site; `CLAUDE.md` rule 14), also run the two code

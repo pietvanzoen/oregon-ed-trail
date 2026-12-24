@@ -414,7 +414,14 @@ class CheckCitations(ArchiveTest):
                         {
                             "name": "S",
                             "span": 2,
-                            "boxes": [{"id": "c", "label": "C", "cite": "[SRC:gov/test_page.html]"}],
+                            "boxes": [
+                                {
+                                    "id": "c",
+                                    "label": "C",
+                                    "cite": "[SRC:gov/test_page.html]",
+                                    "stop": {"label": "Stops", "cite": "[SRC:gov/test_page.html]"},
+                                }
+                            ],
                         }
                     ]
                 },
@@ -441,13 +448,39 @@ class CheckCitations(ArchiveTest):
             {"from": "a", "to": "c", "label": "y"},
         ]
         visual(dict(flow, id="bad-flow", arrows=bad_arrows))
+        stopless = json.loads(json.dumps(flow))
+        stopless["rows"][1]["groups"][0]["boxes"][0]["stop"] = {"label": "Ends"}
+        visual(dict(stopless, id="bad-stop"))
+        unlabelled = json.loads(json.dumps(flow))
+        unlabelled["rows"][1]["groups"][0]["boxes"][0]["stop"] = "Ends"
+        visual(dict(unlabelled, id="string-stop"))
+        iconless = json.loads(json.dumps(flow))
+        iconless["rows"][1]["groups"][0]["boxes"][0]["icon"] = "gavel"
+        visual(dict(iconless, id="bad-icon-flow"))
+        visual(
+            dict(
+                flow,
+                id="long-tag",
+                arrows=[dict(flow["arrows"][0], tag="if it passed without any change")] + flow["arrows"][1:],
+            )
+        )
+        side_tag = [*flow["arrows"], {"from": "a", "to": "b", "label": "z", "cite": "[NEWS:NEWS-1]", "tag": "if so"}]
+        visual(dict(flow, id="side-tag", arrows=side_tag))
         visual(dict(flow, kind="pie"), "renamed")
         visual(dict(flow, id="wide", columns=1))
         self.write("analysis/data/h.csv", "a,2029-31,13,[SRC:gov/test_page.html]\n", mode="a")
         self.write("analysis/m.md", "<!-- site: visual gone -->\n", mode="a")
         r = self.run_tool("check_citations.py")
         out = r.stdout
-        assert r.returncode == 1 and out.count("ERROR") == 13, out
+        assert r.returncode == 1 and out.count("ERROR") == 18, out
+        assert "side-tag.json: arrow a -> b: a tag goes only on an arrow into another row" in out, out
+        assert "side-tag.json: arrow a -> b: a tag goes only on an arrow into another row" in out, out
+        assert "long-tag.json: arrow " in out and "a tag is text of 20 characters at most" in out, out
+        assert "bad-icon-flow.json: box " in out and "icon 'gavel' isn't in site-11ty/src/_includes/icons.js" in out, (
+            out
+        )
+        assert "string-stop.json: a box's stop must be an object with a label" in out, out
+        assert "bad-stop.json: stop 'Ends' has no citation" in out, out
         assert "wide.json: row 1's groups span more than 1 columns" in out and "wide.json: row 2's" in out, out
         assert "h.csv:4: id 'a' is empty or used twice" in out and "m.md:2: no visual gone" in out, out
         assert "bad.json: note has no citation" in out and "bar 'data/h/b' doesn't point to a row with a number" in out
