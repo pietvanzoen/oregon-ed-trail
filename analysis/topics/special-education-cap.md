@@ -100,14 +100,14 @@ The department told legislators in June 2026 that in 2024-25, districts' State S
 education came to about 66% of the special education spending they reported in their general funds
 [SRC:legislature/olis/2025I1/316722_hed-high-cost-disability-fund-ode-presentation.pdf p.8].
 
-### Bills to remove the cap stopped in House Revenue; the Governor's budget would raise it to 12%, a draft bill replace it
+### Past bills to remove the cap died; 2027 proposals would raise or replace it
 
 House Bill 4079 (2024) would have removed the cap; the House Committee on Education passed it 7-0 to the Revenue
-Committee [SRC:legislature/olis/2024R1/81468_hb4079-staff-measure-summary.pdf p.1], where the Legislature's bill system
-still lists it [SRC:legislature/bills/2024R1_HB4079_overview.html]. House Bill 2953 (2025) took the same path. The
+Committee [SRC:legislature/olis/2024R1/81468_hb4079-staff-measure-summary.pdf p.1]. It was still there when the
+session adjourned on March 7, 2024, so it died [SRC:legislature/bills/2024R1_HB4079_history.json]. House Bill 2953 (2025) took the same path. The
 education committee passed it 6-1 on Feb. 19, 2025 [SRC:legislature/olis/2025R1/86397_hb2953-a-staff-measure-summary-house-education.pdf p.1],
-and it is still listed in the House Committee on Revenue [SRC:legislature/bills/2025R1_HB2953_overview.html]. Both
-sessions have ended.
+and it was still in the House Committee on Revenue when the session adjourned on June 27, 2025 [SRC:legislature/bills/2025R1_HB2953_history.json]. A bill that
+doesn't pass by the end of its session dies; a later session would need a new bill.
 
 Kotek's 2027-29 budget "provides $27.0 million to increase the special education funding cap from 11% to
 12%" [SRC:gov/budget/2027-29_gb_education.pdf p.2]. It doesn't say whether waiver weight would count toward the new
@@ -116,7 +116,7 @@ waiver weight counts toward the new cap [DER:special_education_cap/cap12_added_t
 [DER:special_education_cap/cap12_toward_value_biennium]. If waivers stay on top, a 12% cap would add about 4,936 weighted
 students, worth about $114.9 million over two years [DER:special_education_cap/cap12_added_on_top] [DER:special_education_cap/cap12_on_top_value_biennium].
 Both assume each year looks like 2026-27. By our reading, the $27.0 million is closer to the first estimate, which is also the
-reading the formula calculator uses.
+reading the [formula calculator](/tools/formula-calculator/) uses.
 
 A draft bill for the 2027 session, legislative concept 1002, would strike the special education weight and its cap from
 the formula [SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.6]. In their place it would pay
@@ -178,14 +178,14 @@ money. The 2027 session begins Jan. 19, 2027 [SRC:legislature/ors/ors171.html].
 - **House Bill 4079 (2024).** Removed the cap and added a weight for homeless students; House Education passed it 7-0
   on Feb. 7, 2024, to Revenue; issues discussed included the "Possibility of overidentification of students for special
   education if cap were removed" [SRC:legislature/olis/2024R1/81468_hb4079-staff-measure-summary.pdf p.1]. The Oregon
-  Legislative Information System lists it in the House Committee on Revenue [SRC:legislature/bills/2024R1_HB4079_overview.html].
+  Legislative Information System's last action for it is "In committee upon adjournment" [SRC:legislature/bills/2024R1_HB4079_history.json].
 - **House Bill 2953 (2025).** As introduced, it removed the cap [SRC:legislature/bills/2025R1_HB2953_introduced.pdf p.1].
   House Education voted 6-1 on Feb. 19, 2025, "Do pass with amendments and be referred to Revenue and then to Ways and
   Means"; the amendment added an unspecified General Fund appropriation and a department report comparing special
   education funding and spending in 2023-25 and 2025-27 [SRC:legislature/olis/2025R1/86397_hb2953-a-staff-measure-summary-house-education.pdf p.1].
   The A-engrossed text leaves the appropriation blank and sets the report's deadline at May 31, 2027
-  [SRC:legislature/bills/2025R1_HB2953_a-engrossed.pdf p.3]. The Oregon Legislative Information System lists it in the House Committee on Revenue, with
-  Ways and Means as a later referral [SRC:legislature/bills/2025R1_HB2953_overview.html].
+  [SRC:legislature/bills/2025R1_HB2953_a-engrossed.pdf p.3]. It was referred to Revenue and then Ways and Means; its last action is "In committee upon adjournment"
+  [SRC:legislature/bills/2025R1_HB2953_history.json].
 - **The Governor's budget (Dec. 1, 2026).** "The budget also provides $27.0 million to increase the special education
   funding cap from 11% to 12%, recognizing the costs of serving students with disabilities"
   [SRC:gov/budget/2027-29_gb_education.pdf p.2].
