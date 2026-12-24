@@ -301,62 +301,45 @@ export function computeWeightEffects(model, weights, cap = LAW_CAP) {
   return effects.sort((a, b) => (b.share ?? -1) - (a.share ?? -1));
 }
 
-// "Who gains and loses" by share of students: poverty, English learners and special education, each a district's 2026-27
-// count ÷ its ADMr (special education: the IEP child count, or the department's count where a district has none).
-// Districts are sorted by share, ties by id, and cut into four quarters of about equal resident students; a district
-// goes wholly into the quarter that holds the middle of its students. The quarters hold different numbers of districts.
-export const SHARE_KEYS = ["poverty", "el", "sped"];
-const QUARTER_NAMES = ["Lowest quarter", "Second quarter", "Third quarter", "Highest quarter"];
-function getShare(d, key) {
-  const count = key === "sped" ? (d.iep?.cur.child ?? d.counts.cur.sped) : d.counts.cur[key];
-  return d.admr.cur ? count / d.admr.cur : 0;
+// "Who gains and loses" by kind of student (#534): all resident students, then those counted in poverty, English
+// learners and special education (the IEP child count, or the department's count where a district has none)
+export const STUDENT_KEYS = ["poverty", "el", "sped"];
+function getStudentCount(d, key) {
+  if (key === "all") return d.admr.cur;
+  return key === "sped" ? (d.iep?.cur?.child ?? d.counts.cur.sped) : d.counts.cur[key];
 }
 /**
- * of: each district's quarter, in the districts' order (buildGroups()'s groupOf); quarters: the non-empty ones, lowest
- * share first, with their districts, share of the state's resident students and lowest and highest share.
- * @param {District[]} districts @param {string} key
+ * One row per kind: its students, their districts' change in formula funding per resident student (averaged over the
+ * students), and the students, and shares of them, in districts whose change counts as up or down (countMoves()).
+ * @param {Row[]} rows @param {District[]} districts
  */
-export function getShareGroups(districts, key) {
-  const shares = districts.map((d) => getShare(d, key));
-  const order = districts
-    .map((_d, i) => i)
-    .sort((a, b) => shares[a] - shares[b] || districts[a].id.localeCompare(districts[b].id, "en", { numeric: true }));
-  const total = computeSum(districts, (d) => d.admr.cur);
-  const of = /** @type {string[]} */ ([]);
-  let before = 0;
-  for (const i of order) {
-    const admr = districts[i].admr.cur;
-    of[i] = QUARTER_NAMES[Math.min(3, Math.floor((4 * (before + admr / 2)) / total))];
-    before += admr;
-  }
-  const quarters = QUARTER_NAMES.map((name) => {
-    const ids = districts.map((_d, i) => i).filter((i) => of[i] === name);
+export function buildStudentRows(rows, districts) {
+  const byId = new Map(rows.map((x) => [x.id, x]));
+  return ["all", ...STUDENT_KEYS].map((key) => {
+    const list = districts
+      .filter((d) => d.admr.cur > 0 && getStudentCount(d, key) > 0)
+      .map((d) => {
+        const x = /** @type {Row} */ (byId.get(d.id));
+        const change = x.total - x.odeTotal;
+        return { count: getStudentCount(d, key), change, each: change / d.admr.cur };
+      });
+    const students = computeSum(list, (x) => x.count);
+    const countIn = (way) =>
+      computeSum(
+        list.filter((x) => getDirection(x.change) === way),
+        (x) => x.count,
+      );
+    const [up, down, same] = [countIn(1), countIn(-1), countIn(0)];
+    const share = (v) => (students ? v / students : 0);
     return {
-      name,
-      n: ids.length,
-      students: computeSum(ids, (i) => districts[i].admr.cur) / total,
-      min: Math.min(...ids.map((i) => shares[i])),
-      max: Math.max(...ids.map((i) => shares[i])),
-    };
-  }).filter((q) => q.n);
-  return { of, quarters };
-}
-
-// buildGroups() for a share grouping, each row carrying its share of students and its cut points: from its own lowest
-// share (none for the first) to under the next quarter's lowest share (none for the last)
-/** @param {Row[]} rows @param {ReturnType<typeof getShareGroups>} shares */
-export function buildShareGroups(rows, shares) {
-  return buildGroups(
-    rows,
-    shares.of,
-    shares.quarters.map((q) => q.name),
-  ).map((g, i) => {
-    const next = shares.quarters[i + 1];
-    return {
-      ...g,
-      from: i ? shares.quarters[i].min : undefined,
-      below: next?.min,
-      students: shares.quarters[i].students,
+      key,
+      students,
+      perStudent: share(computeSum(list, (x) => x.count * x.each)),
+      up,
+      down,
+      same,
+      upPct: share(up) * 100,
+      downPct: share(down) * 100,
     };
   });
 }
@@ -365,14 +348,12 @@ export function buildShareGroups(rows, shares) {
 export const SPREAD_MIN = 0.2; // percentage points between a grouping's highest and lowest group
 export const END_MIN_DISTRICTS = 5; // a smaller group is never an end
 export const STILL_BELOW = 0.05; // a group whose percent is under this in size doesn't move
-const ORDER = ["size", "locale", ...SHARE_KEYS];
 
-// The groupings that can be named: size and locale always; a share grouping when its weight differs from current law's,
-// and special education's also when the cap does
+// The kinds of student that get a bullet: those whose weight differs from current law's, and special education also
+// when the cap does
 /** @param {Record<string, number>} weights @param {Record<string, number>} law @param {number} cap */
 export function getCandidates(weights, law, cap) {
-  const differs = (k) => Math.abs(weights[k] - law[k]) > 1e-9 || (k === "sped" && cap !== LAW_CAP);
-  return ["size", "locale", ...SHARE_KEYS.filter(differs)];
+  return STUDENT_KEYS.filter((k) => Math.abs(weights[k] - law[k]) > 1e-9 || (k === "sped" && cap !== LAW_CAP));
 }
 
 // an end's template: "still" doesn't move, "against" has most of its districts going against its total, else "normal"
@@ -394,10 +375,11 @@ function findEnds(rows) {
   return spread >= SPREAD_MIN - 1e-9 && (opposite || still) ? { spread, high, low } : undefined;
 }
 
-// the bullet after the comparisons: the 20,000-or-more group when it lies outside a shown size comparison, or what the
-// tables hold when no grouping qualifies
-function findContext(groupings, comparisons) {
+// the bullet after the district comparison: the 20,000-or-more group when it lies outside a size comparison, or, with
+// no bullet at all, what the tables hold
+function findContext(groupings, comparisons, students) {
   if (!comparisons.length) {
+    if (students.length) return undefined;
     const all = groupings.flatMap((g) => g.rows.map((x) => Math.abs(x.pct)));
     return { kind: "none", max: Math.max(0, ...all) };
   }
@@ -409,32 +391,30 @@ function findContext(groupings, comparisons) {
 }
 
 /**
- * What the summary names: up to two comparisons ranked by spread, then the context bullet.
- * @param {{key: string, rows: any[]}[]} groupings size, locale, then the shares, rows from buildGroups()
+ * What the summary names: the changed kinds of student with all students to compare, at most one district comparison
+ * (the wider spread; size on a tie), then the context bullet.
+ * @param {{key: string, rows: any[]}[]} groupings size, then locale, rows from buildGroups()
+ * @param {ReturnType<typeof buildStudentRows>} studentRows
  * @param {string[]} candidates getCandidates()
- * @returns {{moved: boolean, comparisons: any[], context: any}} moved: any change shows as $1 or more
+ * @returns {{moved: boolean, students: any[], comparisons: any[], context: any}} moved: any change shows as $1 or more
  */
-export function findComparisons(groupings, candidates) {
-  const ranked = groupings
-    .filter((g) => candidates.includes(g.key))
+export function findComparisons(groupings, studentRows, candidates) {
+  const students = candidates.length ? studentRows.filter((x) => candidates.includes(x.key)) : [];
+  if (students.length) students.push(...studentRows.filter((x) => x.key === "all"));
+  const comparisons = groupings
     .flatMap((g) => {
       const ends = findEnds(g.rows);
       return ends ? [{ key: g.key, ...ends }] : [];
     })
-    .sort((a, b) => b.spread - a.spread || ORDER.indexOf(a.key) - ORDER.indexOf(b.key));
-  // size and locale mostly name the same districts (94 of the 105 under 1,000 are rural), so a second one isn't both
-  const pair = new Set(["size", "locale"]);
-  const second = ranked.slice(1).find((c) => !(pair.has(ranked[0].key) && pair.has(c.key)));
-  const comparisons = [ranked[0], second]
-    .filter((c) => c !== undefined)
+    .sort((a, b) => b.spread - a.spread)
+    .slice(0, 1)
     .map((c) => ({
-      key: c.key,
-      spread: c.spread,
+      ...c,
       high: { ...c.high, mode: getEndMode(c.high) },
       low: { ...c.low, mode: getEndMode(c.low) },
     }));
   const moved = groupings.some((g) => g.rows.some((x) => x.up + x.down > 0));
-  return { moved, comparisons, context: findContext(groupings, comparisons) };
+  return { moved, students, comparisons, context: findContext(groupings, comparisons, students) };
 }
 
 // findComparisons() on computeResults()'s rows and the districts they came from (the tests and the review script)
@@ -457,7 +437,6 @@ export function getComparisons(rows, districts, weights, law, cap) {
         LOCALE_NAMES,
       ),
     },
-    ...SHARE_KEYS.map((key) => ({ key, rows: buildShareGroups(rows, getShareGroups(districts, key)) })),
   ];
-  return findComparisons(groupings, getCandidates(weights, law, cap));
+  return findComparisons(groupings, buildStudentRows(rows, districts), getCandidates(weights, law, cap));
 }

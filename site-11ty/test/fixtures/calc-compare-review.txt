@@ -1,58 +1,60 @@
 poverty 0.26
-No group in the tables below changes by more than 0.1% of its funding in all.
+Compared with current law:
+- Students counted in poverty (57,941): their districts get $2 more per student on average. 66% are in districts that get more.
+- All resident students (526,947): their districts get less than $1 change per student on average. 51% are in districts that get less.
 
 poverty 0.5
 Compared with current law:
-- Highest share of students in poverty (82 districts): 1.1% more funding in all. 68 get more, 11 get less, 3 don't change.
-- Lowest share of students in poverty (43 districts): 1.0% less funding in all. All 43 get less.
+- Students counted in poverty (57,941): their districts get $58 more per student on average. 66% are in districts that get more.
+- All resident students (526,947): their districts get $2 more per student on average. 51% are in districts that get less.
 - Town districts (50): 0.4% more funding in all. 38 get more, 12 get less.
 - Rural districts (114): 0.2% less funding in all. 35 get more, 75 get less, 4 don't change.
 
 poverty 1
 Compared with current law:
-- Highest share of students in poverty (82 districts): 3.1% more funding in all. 68 get more, 11 get less, 3 don't change.
-- Lowest share of students in poverty (43 districts): 2.8% less funding in all. All 43 get less.
+- Students counted in poverty (57,941): their districts get $167 more per student on average. 66% are in districts that get more.
+- All resident students (526,947): their districts get $6 more per student on average. 51% are in districts that get less.
 - Town districts (50): 1.2% more funding in all. 38 get more, 12 get less.
 - Rural districts (114): 0.7% less funding in all. 35 get more, 75 get less, 4 don't change.
 
 el 0
 Compared with current law:
-- Lowest share of English learners (120 districts): 3.7% more funding in all. 117 get more, 3 don't change.
-- Highest share of English learners (21 districts, 28% of students): 4.5% less funding in all. 1 gets more, 20 get less.
+- English learners (57,645): their districts get $450 less per student on average. 72% are in districts that get less.
+- All resident students (526,947): their districts get $6 less per student on average. 61% are in districts that get more.
 - Under 250 resident students (49 districts): 3.6% more funding in all. 46 get more, 3 don't change.
 - 5,000 to 19,999 resident students (25 districts): 0.3% less funding in all, but 15 of the 25 get more.
 - 20,000 or more resident students (3 districts): 2.1% less funding in all. 1 gets more, 2 get less.
 
 el 0.75
 Compared with current law:
-- Highest share of English learners (21 districts, 28% of students): 2.1% more funding in all. 20 get more, 1 gets less.
-- Lowest share of English learners (120 districts): 1.7% less funding in all. 117 get less, 3 don't change.
+- English learners (57,645): their districts get $212 more per student on average. 72% are in districts that get more.
+- All resident students (526,947): their districts get $3 more per student on average. 61% are in districts that get less.
 - 5,000 to 19,999 resident students (25 districts): 0.1% more funding in all, but 15 of the 25 get less.
 - Under 250 resident students (49 districts): 1.7% less funding in all. 46 get less, 3 don't change.
 - 20,000 or more resident students (3 districts): 1.0% more funding in all. 2 get more, 1 gets less.
 
 el 1
 Compared with current law:
-- Highest share of English learners (21 districts, 28% of students): 4.1% more funding in all. 20 get more, 1 gets less.
-- Lowest share of English learners (120 districts): 3.4% less funding in all. 117 get less, 3 don't change.
+- English learners (57,645): their districts get $414 more per student on average. 72% are in districts that get more.
+- All resident students (526,947): their districts get $6 more per student on average. 61% are in districts that get less.
 - 5,000 to 19,999 resident students (25 districts): 0.3% more funding in all, but 15 of the 25 get less.
 - Under 250 resident students (49 districts): 3.3% less funding in all. 46 get less, 3 don't change.
 - 20,000 or more resident students (3 districts): 1.9% more funding in all. 2 get more, 1 gets less.
 
 sped 0.5
 Compared with current law:
+- Special education students (83,581): their districts get $19 less per student on average. 55% are in districts that get less.
+- All resident students (526,947): their districts get $6 less per student on average. 50% are in districts that get more.
 - Under 250 resident students (49 districts): 1.7% more funding in all. 45 get more, 1 gets less, 3 don't change.
 - 1,000 to 4,999 resident students (64 districts): 0.1% less funding in all. 27 get more, 37 get less.
-- Lowest share of special education students (66 districts): 0.5% more funding in all. 62 get more, 3 get less, 1 doesn't change.
-- Highest share of special education students (49 districts): 0.7% less funding in all. 23 get more, 25 get less, 1 doesn't change.
 - 20,000 or more resident students (3 districts): 0.4% less funding in all. 1 gets more, 2 get less.
 
 sped 1.5
 Compared with current law:
+- Special education students (83,581): their districts get $17 more per student on average. 55% are in districts that get more.
+- All resident students (526,947): their districts get $6 more per student on average. 50% are in districts that get less.
 - 1,000 to 4,999 resident students (64 districts): less than 0.1% change in all. 37 get more, 27 get less.
 - Under 250 resident students (49 districts): 1.5% less funding in all. 1 gets more, 45 get less, 3 don't change.
-- Highest share of special education students (49 districts): 0.6% more funding in all. 25 get more, 23 get less, 1 doesn't change.
-- Lowest share of special education students (66 districts): 0.4% less funding in all. 3 get more, 62 get less, 1 doesn't change.
 - 20,000 or more resident students (3 districts): 0.4% more funding in all. 2 get more, 1 gets less.
 
 small 0.5
@@ -69,15 +71,16 @@ Compared with current law:
 
 cap none
 Compared with current law:
-- Highest share of special education students (49 districts): 0.8% more funding in all. 42 get more, 6 get less, 1 doesn't change.
-- Lowest share of special education students (66 districts): 1.0% less funding in all. 7 get more, 58 get less, 1 doesn't change.
+- Special education students (83,581): their districts get $24 more per student on average. 55% are in districts that get more.
+- All resident students (526,947): their districts get $3 more per student on average. 50% are in districts that get less.
 - 250 to 999 resident students (56 districts): 0.5% more funding in all. 34 get more, 21 get less, 1 doesn't change.
 - Under 250 resident students (49 districts): 0.6% less funding in all. 10 get more, 36 get less, 3 don't change.
 
 poverty 0.5, el 1
 Compared with current law:
-- Highest share of English learners (21 districts, 28% of students): 4.1% more funding in all. 20 get more, 1 gets less.
-- Lowest share of English learners (120 districts): 3.4% less funding in all. 117 get less, 3 don't change.
+- Students counted in poverty (57,941): their districts get $99 more per student on average. 56% are in districts that get less.
+- English learners (57,645): their districts get $425 more per student on average. 73% are in districts that get more.
+- All resident students (526,947): their districts get $7 more per student on average. 60% are in districts that get less.
 - 5,000 to 19,999 resident students (25 districts): 0.3% more funding in all, but 15 of the 25 get less.
 - Under 250 resident students (49 districts): 3.4% less funding in all. 1 gets more, 45 get less, 3 don't change.
 - 20,000 or more resident students (3 districts): 1.6% more funding in all. 2 get more, 1 gets less.

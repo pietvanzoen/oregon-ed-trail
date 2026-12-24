@@ -7,7 +7,7 @@ import {
   buildGroups,
   buildOutsideRow,
   buildScatterPoints,
-  buildShareGroups,
+  buildStudentRows,
   computeSummary,
   computeWeightEffects,
   countStudents,
@@ -16,13 +16,11 @@ import {
   formatCapValue,
   getCandidates,
   getLocaleName,
-  getShareGroups,
   getSizeGroup,
   getWeightBounds,
   LOCALE_NAMES,
   readCap,
   readWeights,
-  SHARE_KEYS,
   SIZE_NAMES,
 } from "./calculator-results.js";
 import {
@@ -41,6 +39,7 @@ import {
   renderExample,
   renderGroups,
   renderRow,
+  renderStudentRows,
   renderStudents,
   renderSwarm,
   renderTip,
@@ -59,7 +58,6 @@ let said;
 const law = computeResults(model, model.weights);
 const bySize = model.districts.map((d) => getSizeGroup(d.admr.cur));
 const byLocale = model.districts.map((d) => getLocaleName(d.locale));
-const shares = Object.fromEntries(SHARE_KEYS.map((k) => [k, getShareGroups(model.districts, k)]));
 function setTone(el, tone) {
   el.classList.remove("calc-up", "calc-down");
   if (tone) el.classList.add(tone);
@@ -163,10 +161,13 @@ function update(shout = false) {
   const groupings = [
     { key: "size", rows: buildGroups(r.rows, bySize, SIZE_NAMES) },
     { key: "locale", rows: buildGroups(r.rows, byLocale, LOCALE_NAMES) },
-    ...SHARE_KEYS.map((key) => ({ key, rows: buildShareGroups(r.rows, shares[key]) })),
   ];
   for (const g of groupings) $(`calc-by-${g.key}`).innerHTML = renderGroups(g.rows);
-  const compare = renderComparisons(findComparisons(groupings, getCandidates(weights, model.weights, cap)));
+  const studentRows = buildStudentRows(r.rows, model.districts);
+  $("calc-by-student").innerHTML = renderStudentRows(studentRows);
+  const compare = renderComparisons(
+    findComparisons(groupings, studentRows, getCandidates(weights, model.weights, cap)),
+  );
   $("calc-compare").innerHTML = compare;
   $("calc-compare").hidden = !compare;
   const id = $("calc-ex").value;

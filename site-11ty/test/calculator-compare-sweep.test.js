@@ -5,14 +5,13 @@ import fs from "node:fs";
 import { describe, it } from "node:test";
 import {
   buildGroups,
-  buildShareGroups,
+  buildStudentRows,
   countMoves,
   getLocaleName,
-  getShareGroups,
   getSizeGroup,
   LOCALE_NAMES,
-  SHARE_KEYS,
   SIZE_NAMES,
+  STUDENT_KEYS,
 } from "../src/assets/calculator-results.js";
 import { KEYS, LAW_CAP } from "../src/assets/ssf-formula.js";
 import { buildReview, model, REVIEW_FILE, run, toPlainText } from "./calc-compare-review.mjs";
@@ -30,7 +29,7 @@ const SETTINGS = [
   ...KEYS.flatMap((a, i) =>
     KEYS.slice(i + 1).flatMap((b) => THREE(a).flatMap((x) => THREE(b).map((y) => [{ [a]: x, [b]: y }, LAW_CAP]))),
   ),
-  ...SHARE_KEYS.flatMap((k) => RANGE(k).map((v) => [{ [k]: v }, Infinity])),
+  ...STUDENT_KEYS.flatMap((k) => RANGE(k).map((v) => [{ [k]: v }, Infinity])),
   ...KEYS.flatMap((k) => THREE(k).map((v) => [{ [k]: v }, 0.12])),
 ];
 
@@ -44,11 +43,44 @@ const words = (s) => s.split(/\s+/).filter(Boolean).length;
 // the groups as the tables build them, to check the picks against
 const bySize = districts.map((d) => getSizeGroup(d.admr.cur));
 const byLocale = districts.map((d) => getLocaleName(d.locale));
-const SHARES = Object.fromEntries(SHARE_KEYS.map((k) => [k, getShareGroups(districts, k)]));
 function buildTable(rows, key) {
   if (key === "size") return buildGroups(rows, bySize, SIZE_NAMES);
-  if (key === "locale") return buildGroups(rows, byLocale, LOCALE_NAMES);
-  return buildShareGroups(rows, SHARES[key]);
+  return buildGroups(rows, byLocale, LOCALE_NAMES);
+}
+const LABELS = {
+  poverty: "Students counted in poverty",
+  el: "English learners",
+  sped: "Special education students",
+  all: "All resident students",
+};
+
+// each student bullet is for a changed kind, in order, then all students; its figures are the table's row
+function checkStudents(picks, rows, items, changes, cap) {
+  const changed = STUDENT_KEYS.filter(
+    (k) => (k in changes && changes[k] !== model.weights[k]) || (k === "sped" && cap !== LAW_CAP),
+  );
+  const keys = changed.length ? [...changed, "all"] : [];
+  assert.deepEqual(
+    picks.students.map((x) => x.key),
+    keys,
+  );
+  const table = buildStudentRows(rows, districts);
+  for (const [i, x] of picks.students.entries()) {
+    assert.deepEqual(
+      x,
+      table.find((t) => t.key === x.key),
+    );
+    const item = items[i];
+    assert.ok(
+      item.startsWith(`<li><strong>${LABELS[x.key]}</strong> (${Math.round(x.students).toLocaleString("en-US")})`),
+      item,
+    );
+    assert.equal(item.includes('class="calc-up"'), x.perStudent >= 1, item);
+    assert.equal(item.includes('class="calc-down"'), x.perStudent <= -1, item);
+    const figure =
+      Math.abs(x.perStudent) < 1 ? "less than $1" : `$${Math.round(Math.abs(x.perStudent)).toLocaleString("en-US")}`;
+    assert.ok(item.includes(figure), item);
+  }
 }
 
 describe("the summary over the sweep", () => {
@@ -58,7 +90,7 @@ describe("the summary over the sweep", () => {
     const name = `${JSON.stringify(changes)}, cap ${cap}`;
     it(`holds the invariants at ${name}`, () => {
       const { rows, picks, text: html } = run(changes, cap);
-      assert.ok(picks.comparisons.length <= 2);
+      assert.ok(picks.comparisons.length <= 1);
       const ends = [
         ...picks.comparisons.flatMap((c) => [
           [c.key, c.high],
@@ -79,9 +111,11 @@ describe("the summary over the sweep", () => {
       const { up, down } = countMoves(rows);
       assert.equal(html !== "", up + down > 0);
       if (!html) return;
-      // one bullet for each end, in order, tinted as its total goes
-      const items = html.match(/<li>.*?<\/li>/g) ?? [];
-      assert.equal(items.length, ends.length);
+      // the student bullets first, then one for each end, in order, tinted as its total goes
+      const all = html.match(/<li>.*?<\/li>/g) ?? [];
+      assert.equal(all.length, picks.students.length + ends.length);
+      checkStudents(picks, rows, all, changes, cap);
+      const items = all.slice(picks.students.length);
       for (const [i, [, end]] of ends.entries()) {
         assert.equal(items[i].includes('class="calc-up"'), end.mode !== "still" && end.total > 0, items[i]);
         assert.equal(items[i].includes('class="calc-down"'), end.mode !== "still" && end.total < 0, items[i]);
@@ -89,8 +123,8 @@ describe("the summary over the sweep", () => {
       }
       const text = toPlainText(html);
       for (const line of text.split("\n")) assert.ok(words(line) <= 30, `${words(line)} words: ${line}`);
-      assert.ok(words(text.replaceAll("\n- ", "\n")) <= 120, `${words(text)} words`);
-      assert.ok(text.startsWith("Compared with current law:") || picks.comparisons.length === 0);
+      assert.ok(words(text.replaceAll("\n- ", "\n")) <= 140, `${words(text)} words`);
+      assert.ok(text.startsWith("Compared with current law:") || picks.context?.kind === "none");
       assert.doesNotMatch(text, BANNED_RE);
       // the same input gives the same text
       assert.equal(run(changes, cap).text, html);
@@ -99,16 +133,21 @@ describe("the summary over the sweep", () => {
 });
 
 describe("the acceptance picks", () => {
-  const first = (r) => r.picks.comparisons[0]?.key;
-  it("names no group for poverty at 0.26, only what the tables hold", () => {
+  const student = (r) => r.picks.students[0]?.key;
+  const district = (r) => r.picks.comparisons[0]?.key;
+  it("names poverty and all students at poverty 0.26, and no district group", () => {
     const r = run({ poverty: 0.26 });
+    assert.equal(student(r), "poverty");
     assert.equal(r.picks.comparisons.length, 0);
-    assert.equal(r.picks.context.kind, "none");
-    assert.match(r.text, /^<p>No group in the tables below changes by more than/);
+    assert.equal(r.picks.context, undefined);
   });
-  it("puts poverty share first at poverty 0.5", () => assert.equal(first(run({ poverty: 0.5 })), "poverty"));
-  it("puts size first at small school corrections 2", () => assert.equal(first(run({ small: 2 })), "size"));
-  it("puts special education share first for no cap alone", () => assert.equal(first(run({}, Infinity)), "sped"));
+  it("puts students in poverty first at poverty 0.5", () => assert.equal(student(run({ poverty: 0.5 })), "poverty"));
+  it("names size and no kind of student at small school corrections 2", () => {
+    const r = run({ small: 2 });
+    assert.equal(district(r), "size");
+    assert.equal(r.picks.students.length, 0);
+  });
+  it("puts special education students first for no cap alone", () => assert.equal(student(run({}, Infinity)), "sped"));
 });
 
 describe("the review set", () => {

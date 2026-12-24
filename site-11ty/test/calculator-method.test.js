@@ -190,10 +190,11 @@ describe("renderEffectsMarkdown", () => {
 
 describe("renderGroupsMarkdown", () => {
   const text = renderGroupsMarkdown({ B: "[B]" });
-  it("says how the quarters are cut, cited", () => {
+  it("says how the student table is computed, cited, and that the money goes to the district", () => {
     assert.match(text, /^## How districts are grouped/);
-    assert.match(text, /four quarters of about equal resident students/);
-    assert.match(text, /ADMr\) \[B\]/);
+    assert.match(text, /each counted for 2026-27 \[B\]/);
+    assert.match(text, /divided by its resident students/);
+    assert.match(text, /goes to the district, not to the student/);
   });
   it("states the thresholds the summary uses", () => {
     assert.match(text, /fewer than 5 districts is never an end/);

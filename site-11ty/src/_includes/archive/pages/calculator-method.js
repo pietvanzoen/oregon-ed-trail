@@ -264,28 +264,34 @@ ${renderWeightEffectsTable(f.effects, "method-effects")}`;
 }
 
 /**
- * "How districts are grouped": the share tables' quarters, and which groups the summary above the chart names.
+ * "How districts are grouped": the student table, and what the summary above the chart names.
  * @param {{B: string}} f
  */
 export function renderGroupsMarkdown(f) {
   return `## How districts are grouped
 
-The calculator adds up each district's change by size and by locale type. It also adds it up by each district's share of students in poverty, English learners and special education.
+The calculator adds up each district's change by size and by locale type. It also shows it by kind of student.
 
-A district's share is its 2026-27 count of those students divided by its resident students (ADMr) ${f.B}. Poverty is the department's Census-based estimate of students counted in poverty. Special education is the IEP child count before the cap, or the department's count for a district with no child count. Districts are sorted by share, ties by district number, and cut into four quarters of about equal resident students. A district stays whole: it goes in the quarter that holds the middle of its students, counted from the lowest share up. The quarters hold different numbers of districts and only about a quarter of students each, so each table shows its quarter's share range and share of students. The shares don't change with the weights or the cap, so the quarters stay the same.
+### By kind of student
+
+The table has a row for all resident students (ADMr), students counted in poverty, English learners and special education students, each counted for 2026-27 ${f.B}. Poverty is the department's Census-based estimate of students counted in poverty. Special education is the IEP child count before the cap, or the department's count for a district with no child count.
+
+A district's change per student is the change in its formula funding, the state grant plus local revenue, divided by its resident students. A row's average counts each district's figure once for every student of that kind in it. **In districts that get more** and **get less** are the shares of the row's students in districts whose change rounds to $1 or more, up or down.
+
+The money goes to the district, not to the student. The figures don't show what is spent on any student, or how a district uses its money.
 
 ### What the summary at the top of "Who gains and loses" names
 
-After you change a weight or the cap, a list of up to five bullets names which kinds of district get more and which get less, one bullet for each group. The bullets come from fixed templates filled with the tables' rows, so the same weights and cap always give the same text. Nothing in a bullet is missing from a table below it. The figures are each group's total change as a share of its formula funding, with counts of districts whose grant changes by $1 or more. The summary shows when any district changes by that much.
+After you change a weight or the cap, a list of bullets names what changes for students and for kinds of district. The bullets come from fixed templates filled with the tables' rows, so the same weights and cap always give the same text. The summary shows when any district's change rounds to $1 or more.
 
-Each kind of grouping is a candidate for the summary: size and locale always, and a share grouping when its weight differs from current law's. Special education share is also a candidate when the cap differs. Foster care and neglected and delinquent, pregnant and parenting, and the small school corrections have no share table, so they never get a bullet of their own.
-
-- **Ends.** A grouping's ends are its groups with the highest and lowest percent. A group of fewer than ${END_MIN_DISTRICTS} districts is never an end.
-- **Qualifying.** A grouping qualifies when the two ends are at least ${SPREAD_MIN} percentage points apart and point opposite ways, or one end changes by less than ${STILL_BELOW}% of its funding.
-- **Ranking.** Qualifying groupings are ranked by the gap between their ends, ties in the order size, locale, poverty share, English learner share, special education share. The first is named, then the next one that isn't size when the first is locale, or locale when the first is size, since most of the smallest districts are rural. At most two are named.
+- **Students.** Students counted in poverty, English learners and special education students each get a bullet when their weight differs from current law's, and special education students also when the cap differs. A bullet for all resident students follows, to compare with. It gives the average change per student and the share of those students in districts on the more common side, more or less.
+- **Kinds of district.** At most one grouping is named, size or locale type, with a bullet for each of its ends: the groups whose total change is the highest and lowest share of their formula funding. A group of fewer than ${END_MIN_DISTRICTS} districts is never an end.
+- **Qualifying.** A grouping qualifies when the two ends are at least ${SPREAD_MIN} percentage points apart and point opposite ways, or one end changes by less than ${STILL_BELOW}% of its funding. When both qualify, the one with the wider gap between its ends is named, and size on a tie.
 - **A group the total misleads about.** When most of an end's districts go the other way from its total, its bullet says so: "0.8% more funding in all, but 7 of the 10 get less".
-- **The 20,000-or-more group.** The three largest districts are too few to be an end, so when a size comparison is named and their percent lies outside its ends, a last bullet gives it.
-- **Nothing qualifies.** The summary is then one sentence that gives the largest percent change in any group in the tables, rounded up to one decimal.
+- **The 20,000-or-more group.** The three largest districts are too few to be an end, so when size is named and their percent lies outside its ends, a last bullet gives it.
+- **Nothing to name.** With no bullet for students or districts, the summary is one sentence that gives the largest percent change in any size or locale group, rounded up to one decimal.
+
+Foster care and neglected and delinquent students, pregnant and parenting students and the small school corrections have no row in the student table, so they never get a bullet of their own.
 
 These values were checked against about 270 settings of the weights and cap, and kept.`;
 }
