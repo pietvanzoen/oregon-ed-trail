@@ -163,7 +163,7 @@ function renderGroupTable(id, caption, head, body, note = "") {
   const cells = head.map((h) => `<th scope="col">${h}</th>`).join("");
   return `<details class="viz-fns calc-group"><summary id="${id}-h">${caption}</summary><section class="scroll" tabindex="0" aria-labelledby="${id}-h"><table class="calc-groups" aria-labelledby="${id}-h"><thead><tr>${cells}</tr></thead><tbody id="${id}">${body}</tbody></table></section>${note}</details>`;
 }
-const STUDENT_HEAD = ["Students", "Count", "Median per student", "Average per student", "More", "Less"];
+const STUDENT_HEAD = ["Students", "Count", "Median", "Average", "More", "Less"];
 // the size and locale tables' columns, after the first
 const GROUP_HEAD = ["Districts", "Get more", "Get less", "No change", "Total change", "Change, % of funding"];
 
@@ -185,7 +185,7 @@ function renderGroupDetails(p, B, districts, rows) {
       "By kind of student",
       STUDENT_HEAD,
       renderStudentRows(buildStudentRows(rows, districts)),
-      `<p class="calc-hint">The money goes to the district, not to the student: each figure is a district's change divided by its resident students (ADMr). The median is the change in the district of the middle student of that kind, so a few large changes can't pull it, and it often lands on one large district; the average counts every student. More and Less are the shares of those students in districts that get more or less.</p>`,
+      `<p class="calc-hint">The money goes to the district, not to the student: Median and Average are per student, from each district's change divided by its resident students (ADMr). The median is the change in the district of the middle student of that kind, so a few large changes can't pull it, and it often lands on one large district; the average counts every student. More and Less are the shares of those students in districts that get more or less.</p>`,
     ) +
     renderGroupTable(
       "calc-by-size",

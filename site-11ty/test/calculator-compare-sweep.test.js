@@ -83,7 +83,7 @@ function checkStudents(picks, rows, items, changes, cap) {
     const plain = item.replace(/<[^>]+>/g, "");
     const middle =
       getDirection(x.median) === 0
-        ? "district changes by less than $1 per student;"
+        ? "district changes by less than $1;"
         : `district gets ${said(x.median)} per student;`;
     const average = getDirection(x.perStudent) === 0 ? "less than $1" : said(x.perStudent);
     assert.ok(plain.includes(middle), item);
@@ -130,12 +130,7 @@ describe("the summary over the sweep", () => {
         assert.ok(items[i].includes(`${Math.abs(end.pct).toFixed(1)}%`) || end.mode === "still", items[i]);
       }
       const text = toPlainText(html);
-      // 30 words a bullet; the under-$1 median form runs to 31
-      for (const line of text.split("\n"))
-        assert.ok(
-          words(line) <= (line.includes("changes by less than $1 per student") ? 31 : 30),
-          `${words(line)} words: ${line}`,
-        );
+      for (const line of text.split("\n")) assert.ok(words(line) <= 30, `${words(line)} words: ${line}`);
       assert.ok(words(text.replaceAll("\n- ", "\n")) <= 150, `${words(text)} words`);
       assert.ok(text.startsWith("Compared with current law:") || picks.context?.kind === "none");
       assert.doesNotMatch(text, BANNED_RE);

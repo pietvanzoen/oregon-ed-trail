@@ -235,7 +235,7 @@ describe("the student bullets", () => {
     `${bold(name)} (${count}): ${share}. ${middle}; the average is ${average}.`;
   const gets = (tone, change) =>
     `The middle student's district gets <span class="calc-${tone}">${change} per student</span>`;
-  const STILL = "The middle student's district changes by less than $1 per student";
+  const STILL = "The middle student's district changes by less than $1";
   const POVERTY = item(
     "Students counted in poverty",
     "57,941",
