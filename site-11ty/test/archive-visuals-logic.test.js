@@ -337,10 +337,10 @@ describe("flow", () => {
     const svg = renderFlow(flow);
     // same row: from the right edge of A (87 + 200) to 3px short of B (473), at mid height 34 + 16.5
     assert.ok(svg.includes('<path class="fs-arrow" d="M287 50.5H470" marker-end="url(#f-head)"/>'));
-    // across rows, one arrow in and out: from the middle of B's bottom edge to the middle of C's top edge
+    // across rows, one arrow in and out: from the middle of B's bottom edge to the middle of C's top edge, curving to the top of C's band and then straight down
     assert.ok(
       svg.includes(
-        '<path class="fs-arrow open" d="M573.0 67C573.0 113.5 380.0 113.5 380.0 160" marker-end="url(#f-head)"/>',
+        '<path class="fs-arrow open" d="M573.0 67C573.0 99 380.0 99 380.0 131V160" marker-end="url(#f-head)"/>',
       ),
     );
   });
@@ -422,7 +422,7 @@ describe("flow", () => {
       arrows: [{ from: "a", to: "b", label: "x" }],
     };
     // both boxes 59 tall (B's stop adds 10 + 16); the label area is 33, so the arrow runs at 34 + 33 / 2
-    assert.ok(renderFlow(two).includes('<path class="fs-arrow" d="M375 50.5H382"'));
+    assert.ok(renderFlow(two).includes('<path class="fs-arrow" d="M368 50.5H389"'));
   });
   it("starts an arrow label as a sentence: capital first letter, closing punctuation dropped", () => {
     assert.equal(formatSentenceStart("sends."), "Sends");

@@ -51,6 +51,7 @@ export function renderFlow(v) {
     GUT = 16,
     PAD = 12,
     GAP = 10,
+    ARROW_GAP = 24, // in a group with an arrow between its own boxes, room for that arrow
     BAND = 52,
     FS = 15,
     LH = 19,
@@ -58,7 +59,8 @@ export function renderFlow(v) {
     SFS = 13, // stop line font size and line height
     SLH = 16,
     IC = 22, // an icon above the label, and the gap under it
-    ICG = 6;
+    ICG = 6,
+    HEAD = 9; // arrowhead length, in the drawing's units; its tip sits on the path's end
   const colW = (W - 2 * M - GUT * (v.columns - 1)) / v.columns;
   const wrap = (t, w) =>
     t.split(" ").reduce((out, word) => {
@@ -77,13 +79,15 @@ export function renderFlow(v) {
       const x = M + col * (colW + GUT),
         w = g.span * colW + (g.span - 1) * GUT;
       col += g.span;
-      const bw = Math.min(200, (w - 2 * PAD - GAP * (g.boxes.length - 1)) / g.boxes.length);
+      const own = new Set(g.boxes.map((b) => b.id));
+      const gap = v.arrows.some((a) => own.has(a.from) && own.has(a.to)) ? ARROW_GAP : GAP;
+      const bw = Math.min(200, (w - 2 * PAD - gap * (g.boxes.length - 1)) / g.boxes.length);
       const lines = g.boxes.map((b) => wrap(b.label, bw));
       const stops = g.boxes.map((b) => (b.stop ? wrap(b.stop.label, (bw * FS) / SFS) : []));
       const stopH = (i) => (stops[i].length ? 10 + SLH * stops[i].length : 0);
       const iconH = (i) => (g.boxes[i].icon ? IC + ICG : 0);
       const bh = Math.max(...g.boxes.map((_, i) => 14 + iconH(i) + LH * lines[i].length + stopH(i)));
-      let bx = x + (w - (g.boxes.length * bw + GAP * (g.boxes.length - 1))) / 2;
+      let bx = x + (w - (g.boxes.length * bw + gap * (g.boxes.length - 1))) / 2;
       g.boxes.forEach((b, i) => {
         at[b.id] = {
           x: bx,
@@ -97,7 +101,7 @@ export function renderFlow(v) {
           iconH: iconH(i),
           open: !!b.open,
         };
-        bx += bw + GAP;
+        bx += bw + gap;
       });
       bandH = Math.max(bandH, TOP + bh + PAD);
       return { name: g.name, x, w };
@@ -129,15 +133,16 @@ export function renderFlow(v) {
         y1 = s.y + s.h,
         x2 = spread(ins[a.to], a, t.x, t.w),
         y2 = t.y - 3,
-        mid = (y1 + y2) / 2;
-      d = `M${x1.toFixed(1)} ${y1}C${x1.toFixed(1)} ${mid} ${x2.toFixed(1)} ${mid} ${x2.toFixed(1)} ${y2}`;
+        y3 = t.y - TOP, // the curve ends at the top of the target's band, then runs straight down into the head
+        mid = (y1 + y3) / 2;
+      d = `M${x1.toFixed(1)} ${y1}C${x1.toFixed(1)} ${mid} ${x2.toFixed(1)} ${mid} ${x2.toFixed(1)} ${y3}V${y2}`;
     }
     return `<path class="fs-arrow${a.open ? " open" : ""}" d="${d}" marker-end="url(#${v.id}-head)"/>`;
   });
   const n = (x) => +x.toFixed(1);
   return (
     `<div class="flow-svg"><svg viewBox="0 0 ${W} ${n(H)}" role="img" aria-label="${escapeHtml(v.title)}. The text version follows." focusable="false">` +
-    `<defs><marker id="${v.id}-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fs-head"/></marker></defs>` +
+    `<defs><marker id="${v.id}-head" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="${HEAD}" markerHeight="${HEAD}" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fs-head"/></marker></defs>` +
     groups
       .map((g) => `<rect class="fs-group" x="${n(g.x)}" y="${n(g.y)}" width="${n(g.w)}" height="${n(g.h)}" rx="12"/>`)
       .join("") +
