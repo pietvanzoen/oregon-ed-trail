@@ -9,7 +9,7 @@ name: watch-sources
 on:
   workflow_dispatch:
   schedule:
-    - cron: "43 16 * * *"   # daily ~8-9am Pacific; on Mondays after fetch-sources' weekly refresh (14:17 UTC)
+    - cron: "7 2 * * *"    # daily ~6-7pm Pacific, inside the Legislature API's evening window for full refreshes (adr/20261224-0819); Monday evening's run follows fetch-sources' weekly refresh (Mon 14:17 UTC)
 
 permissions:
   contents: write
@@ -37,7 +37,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          printf '\n_Found %s by the watch-sources Action. Triage: RUNBOOK, "Watched feeds"._\n' "$(date -u +%F)" >> digest.md
+          printf '\n_Found %s by the watch-sources Action. Triage: RUNBOOK, "Watched feeds"._\n' "$(TZ=America/Los_Angeles date +%F)" >> digest.md
           # Hearing MP3 links are copied from the player by hand (adr/20261218-1506-hearing-audio-links-by-hand.md); the mention emails the owner.
           # Videos are saved on the owner's Mac (tools/save_youtube.py), so they get the mention too.
           if grep -q '^### New \(hearings\|videos\)' digest.md; then
@@ -53,7 +53,7 @@ jobs:
             if [ -n "$n" ]; then
               gh api "repos/${GITHUB_REPOSITORY}/issues/${n}/comments" -F "body=@${part}" --jq .html_url
             else
-              n=$(gh api "repos/${GITHUB_REPOSITORY}/issues" -f title="Watch digest from $(date -u +%F)" \
+              n=$(gh api "repos/${GITHUB_REPOSITORY}/issues" -f title="Watch digest from $(TZ=America/Los_Angeles date +%F)" \
                 -F "body=@${part}" -f "labels[]=watch-digest" --jq .number)
             fi
           done

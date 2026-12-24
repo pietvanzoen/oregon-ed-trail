@@ -11,6 +11,9 @@ Archived files are cited as `[SRC:<path under sources/> p.<page>]` (`.claude/rul
        `legislature/olis/<session>/agenda_<committee code>_<YYYY-MM-DD-HHMM>.pdf`, and before an agenda is posted the
        meeting's API record `legislature/olis/<session>/meeting_<committee code>_<YYYY-MM-DD-HHMM>.json` (both queued by
        `tools/olis_calendar.py`)
+     - `legislature/open-data/` the Legislature's open data (OData API) page, terms, data model, and API responses
+       that aren't about one session; a session's API responses are `legislature/olis/<session>/api_<name>.json`,
+       leaving fields that carry members of the public's names out of `$select` (`adr/` record on the OLIS API)
      - `legislature/bills/` measure text and staff measure summaries
      - `legislature/press/` caucus and committee press releases; `legislature/newsletters/` a legislator's email
        newsletter, as `<member>_<YYYY-MM-DD>_<slug>.html` (`<member>`: the member site's path, as in
