@@ -34,13 +34,17 @@ Then, as the issue needs:
   `## Analysis`, `## What the sources say` and `## Derived figures`. It is published on the website automatically,
   titled by its H1. When the research changes what the page found, update the summary and description in the same
   PR.
-- Plan the page from the issue's `Takeaway:` and `Page questions:`: the opening answers the takeaway, and each `###`
-  section answers one question, in that order (on an issue that adds to a page, the questions it marks). They're a plan, not a finding. If the evidence shows that something else
-  matters more to a reader, or that a question can't be answered or doesn't belong, follow the evidence and say what
-  changed and why in the PR.
-- Write the page's opening first (`STYLE.md`, "A topic page's opening"): what the thing is, where the money goes and
-  the takeaway, for a parent new to the subject. When you extend a page whose opening lacks one of these, add it in
-  the same PR.
+- Plan the page from the issue's `Takeaway:` and `Page questions:`, then write the opening first (`STYLE.md`, "A topic
+  page's opening"): what the thing is, where the money goes and the takeaway, for a parent new to the subject. When you
+  extend a page whose opening lacks one of these, add it in the same PR. Each page question (on an existing page, each one
+  the issue marks) gets a `###` section, in that order; the first one's section is part of the opening, and the closing
+  list of what isn't known needs no question.
+  - The plan is not a finding. If the evidence shows that something else matters more to a reader, or that a question
+    doesn't belong, follow the evidence and say what changed and why in the PR.
+  - A question you can't answer is treated like a checklist item you can't do: one of the reasons in `SKILL.md` step 2,
+    and the follow-up issue that reason calls for.
+  - On a trim, the plan only orders the sections already there: write nothing new except what the opening lacks. A
+    question no section answers goes to a follow-up issue.
 - A status section follows `STYLE.md`, "Status sections". Its next dated event is a row in `analysis/timeline.md`,
   and an issue labelled `blocked` rechecks the section after that event, with a matching `Waits for:` line; open
   one if none exists.

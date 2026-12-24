@@ -72,9 +72,10 @@ say" only to see where moved text would land.
    sources say", if one does. Also flag technical detail or news in the opening, and a later section that a newcomer
    needs earlier: say where it should move. `STYLE.md`'s section order is a default, so flag a section only when its
    place makes the page harder to follow. Never draft the missing sentences.
-   Then compare with the issue, if it has a `Takeaway:` and `Page questions:`: does your cold-read takeaway answer the
-   issue's, and does a section answer each question the issue marks? Report each one not answered. The plan can be
-   wrong: when the page's evidence points to a different takeaway, say so instead of asking for the planned one.
+   Then, for the page the issue's `Topic:` names, compare with its `Takeaway:` and `Page questions:`, if it has them:
+   does your cold-read takeaway answer the issue's, and does a section answer each question (on an existing page, each
+   one the issue marks; on a trim, each one)? The plan can be wrong: when the page's evidence points to a different
+   takeaway, say so instead of asking for the planned one.
 
 Suggest only deletions and word-for-word moves, as a trim does (`STYLE.md`, "Length"): no new wording, no new
 facts, exact figures kept. Don't flag wording, tense or style: the clarity reviewer does that. If a sentence both
@@ -105,6 +106,10 @@ Words cut if all are taken: <n>. Page after: <n>.
 | Page | What it is | Where the money goes, or what it decides | Takeaway | Missing or out of order |
 |---|---|---|---|---|
 | <page>.md | can't tell | "from the state to districts" | "a rate changed in 2025" | what it is (stated at :88); "How the rate is set" comes before it: move after "Who gets it" |
+
+| Planned takeaway or page question | Answered? | Where |
+|---|---|---|
+| "Who gets it?" | no | no section; one sentence at :61 |
 
 Not checked / couldn't check: <list or none>
 ```

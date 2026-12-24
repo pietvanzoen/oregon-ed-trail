@@ -237,11 +237,14 @@ A research issue is the one place a question lives until its answer lands in a t
 - **Question:** one sentence a reader could ask.
 - **Topic:** the page the answer lands on (`Topic: <slug>`, or `new: <slug>` with the reason under the extend-by-default rule). Required for new issues. Skills still accept a legacy `Serves: <id>` line on issues written before `Topic:` existed.
 - **Takeaway:** what a parent new to the subject most needs to understand from the page, written as a question ("When a
-  student moves to an online charter, where does the money go?"). Never write it as a finding: a stated answer steers
-  the research toward it.
-- **Page questions:** the three to six questions the page answers, in the order a newcomer would ask them (`STYLE.md`, "A
-  topic page's opening"). They become its sections. An issue that adds to a page lists the page's questions as they
-  stand, marks the ones it answers or adds, and says whether the takeaway could change.
+  student moves to an online charter, where does the money go?"). Never a finding, and no answer built into the
+  question: either would steer the research. The page's opening answers it (`STYLE.md`, "A topic page's opening").
+- **Page questions:** the questions the page's sections answer, in the order a newcomer would ask them. A new page has
+  three to six. For an existing page, turn its section headings into questions and mark the ones this issue answers or
+  adds. They outline the page; they don't widen the issue's scope (check 5 below).
+  - Takeaway and page questions are only for an issue that writes, extends or reorders a topic page's analysis. Others
+    (archiving, a recording, a records request, a guide) leave them out. A `blocked` issue needs them when it's
+    unblocked: whoever proposes `next` for it drafts them.
 - **Mechanisms:** the mechanism ids it bears on, if any; none for standing research. A run starts at each mechanism's `page`.
 - **Proposals or bills:** the ids it helps compare, if any.
 - **Needed by:** a date, only when a budget or session step makes the answer matter by then.
@@ -249,11 +252,11 @@ A research issue is the one place a question lives until its answer lands in a t
 - **Expected answers:** the range of answers and what would differ across it.
 - **Sources to find,** and **done when:** the topic section or data table that will hold the answer.
 
-**The `next` check** for an issue in the new model: it names its topic, its takeaway and its page questions; it bears on a listed mechanism or is standing
+**The `next` check** for an issue in the new model: it names its topic; it bears on a listed mechanism or is standing
 research; it helps a reader compare proposals on any criterion that matters, not only the deciders'; it can land
 before its `Needed by` date; it isn't waiting on a document that doesn't exist yet (the `blocked` label and "Waits
 for"); and it is one PR a reviewer can check. Two issues naming the same topic get the overlap check. Checks 3 and 4
-in "Choosing what to work on" (answer not settled, nobody official answers it) still apply.
+in "Choosing what to work on" (answer not settled, nobody official answers it) and check 7 (takeaway and page questions) still apply.
 
 ## Choosing what to work on
 
@@ -273,10 +276,9 @@ A research issue gets `next` when it passes these checks:
    budget, the next forecast, a session's adopted budget) goes in its own issue labelled `blocked`, with a
    `Waits for: <document>, expected <date>` line (with no known date, `expected unknown` and a `Recheck: <date>` line); it gets `next` once the document is archived. The same check
    applies to items added in comments after an issue is labelled `next`, and runs move such items out (skill step 2).
-7. It says what a reader should take away and which questions the page answers (`Takeaway:` and `Page questions:`,
-   above). Whoever opens the issue drafts them; the maintainer confirms them by adding `next`. Issues labelled `next`
-   before Dec. 25, 2026, may lack them: a run drafts them and lists them in its PR. Why:
-   `adr/20261224-1943-issues-plan-the-takeaway-and-questions.md`.
+7. If it's about a topic page, it has a takeaway and page questions (above). Whoever opens the issue drafts them, and
+   the maintainer confirms them by adding `next`; without `next` they're a draft. An issue that reaches a run without them
+   can still run (`fos-work-issue` step 2). Why: `adr/20261224-1943-issues-plan-the-takeaway-and-questions.md`.
 
 **Standing research** bears on no single mechanism and has no due date: what the money bought (results, the Student
 Investment Account, SB 141 accountability), how the formula works, and history such as Measures 5 and 50. It's

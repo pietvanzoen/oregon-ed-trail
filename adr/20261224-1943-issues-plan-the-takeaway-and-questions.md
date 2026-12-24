@@ -9,8 +9,8 @@ issue already held one question, the expected answers and when it's done. The ma
 for a reader, and the page's structure, known when the issue is created.
 
 ## Decision
-A research issue has a `Takeaway:`, written as a question, and `Page questions:`, the three to six questions the page
-answers in a newcomer's order (`RESEARCH.md`, "An issue body holds"). Whoever opens the issue drafts them and the
+A research issue about a topic page has a `Takeaway:`, written as a question, and `Page questions:`, the questions the
+page answers in a newcomer's order (`RESEARCH.md`, "An issue body holds"). Whoever opens the issue drafts them and the
 maintainer confirms them by adding `next`. The run plans the page from them, and the page editor compares the finished
 page with them after its cold read. The evidence wins: a run that finds the plan wrong changes it and says why in the PR.
 
@@ -22,7 +22,9 @@ page with them after its cold read. The evidence wins: a run that finds the plan
 - **A separate label for a confirmed plan**: explicit; one more state for the maintainer to set, when `next` already
   means the maintainer has set the scope. Not chosen.
 - **Block older `next` issues until they have a plan**: consistent at once; stops nightly runs. Not chosen: a run drafts
-  the plan and shows it in the PR.
+  the plan in the issue, marked as unconfirmed, and says so in the PR.
+- **Have `tools/next_issue.py` require `next`**: it picks on `auto` today, so a run can start on an unconfirmed plan. A
+  code change to how the queue works; left for a separate decision.
 
 ## Revisit when
 Runs often change the plan, pages answer the planned questions but the maintainer still finds the takeaway wrong, or
