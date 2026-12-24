@@ -76,7 +76,7 @@ Baker Early College, at an estimated cost of $3,435,625. The agreement doesn't s
 of that is for the academy or which money pays for it, apart from up to $56,100 the academy was to cover for a new position
 [SRC:districts/baker-5j/2025-26_service-agreement_baker-charter-schools.pdf p.1].
 
-### Online charters had about 4% of Oregon's public school students in 2025-26 and brought sponsors about $257 million, by our estimate
+### Online charters had about 4% of Oregon's public school students in 2025-26 and about $257 million in formula money, by our estimate
 
 In 2025-26 the 20 online charters in the department's report had about 4.2% of the statewide student count
 [DER:virtual_charters/admr_share_2025_26]. About $257 million of state and local formula money was attributable to
@@ -123,7 +123,8 @@ District officials told the auditors the fees also benefit students who don't at
 [SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.37]. One sponsor used the money to add district staff,
 in part for oversight [SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.37].
 
-Some parents told the Oregon Journalism Project that online school works for their families [NEWS:NEWS-20261103-wweek-1].
+Some parents say online school works for their families, the Oregon Journalism Project reported
+[NEWS:NEWS-20261103-wweek-1].
 
 The audit recommended that the department work with the Legislature to raise standards for sponsors
 [SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.40]. A March 2019 follow-up found that hadn't been done
@@ -141,11 +142,12 @@ is administered [SRC:legislature/bills/2025R1_HB2144_introduced.pdf p.1]. The fi
   [SRC:legislature/bills/2025R1_SB647_introduced.pdf p.1].
 - Two proposed amendments to House Bill 3444 would have raised the minimum through grade 8 from 80% to 95%, the high
   school rate, and opened Student Investment Account grants, state money for students' mental health and
-  academic outcomes, to online charters
+  academic outcomes [SRC:legislature/ors/ors327.html] (ORS 327.180(2)), to online charters
   [SRC:legislature/olis/2025R1/294106_hb3444-staff-measure-summary.pdf p.1]
   [SRC:legislature/olis/2025R1/294106_hb3444-staff-measure-summary.pdf p.2].
-- House Bill 2583 would have opened those grants to online charters that meet its student demographic tests
-  [SRC:legislature/bills/2025R1_HB2583_introduced.pdf p.1] [SRC:legislature/bills/2025R1_HB2583_introduced.pdf p.3]
+- House Bill 2583 would have opened those grants to online charters that meet existing student demographic tests and
+  have no for-profit manager. A proposed amendment dropped the manager limit
+  [SRC:legislature/bills/2025R1_HB2583_introduced.pdf p.1]
   [SRC:legislature/olis/2025R1/297340_hb2583-staff-measure-summary.pdf p.1]. They can't apply now
   [SRC:ode/charter/2027-29_sia-virtual-charter-list.pdf p.1].
 
@@ -218,8 +220,8 @@ names no online charter item in its education section or summary book [SRC:gov/b
   the Student Success Act, and the department removes their weighted counts from their sponsors' allocations; its
   September 2026 list for 2027-29 names the virtual charters and their sponsors
   [SRC:ode/charter/2027-29_sia-virtual-charter-list.pdf p.1]. The grants are to meet students'
-  mental and behavioral health needs and increase academic achievement
-  [SRC:legislature/bills/2025R1_HB2583_introduced.pdf p.3].
+  mental or behavioral health needs and increase academic achievement
+  [SRC:legislature/ors/ors327.html] (ORS 327.180(2)).
 - The history note for ORS 338.155 lists its 1999 enactment and amendments through 2025, the three most recent being
   2021 c.494, 2023 c.571 and 2025 c.386 [SRC:legislature/ors/ors338.html].
 - **2021 (Senate Bill 743, chapter 494).** Added the separate weighted-count calculation for a virtual charter when
