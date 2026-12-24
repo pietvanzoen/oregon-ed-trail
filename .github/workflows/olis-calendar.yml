@@ -71,7 +71,7 @@ jobs:
           git add analysis/timeline.md sources
           # the open PR already shows these rows: no push, so no daily commit or check run when nothing changed
           if [ -n "$n" ] && git diff --cached --quiet FETCH_HEAD -- analysis/timeline.md sources; then echo "PR #${n} already current"; exit 0; fi
-          git commit -q --allow-empty -m "timeline: upcoming committee meetings from OLIS, $(date -u +%F)"
+          git commit -q --allow-empty -m "timeline: upcoming committee meetings from OLIS, $(TZ=America/Los_Angeles date +%F)"
           # The branch is the bot's own: each run rebuilds it from main, so an open PR shows the latest rows.
           git push -q --force origin "$BRANCH"
           if [ -z "$n" ]; then
