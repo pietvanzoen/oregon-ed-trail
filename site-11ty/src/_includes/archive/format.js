@@ -104,6 +104,9 @@ function formatMinus(s) {
 // One money formatter, so every chart writes money the same way. Styles: exact ($1,234.5 million), bar ($184.9 million
 // for whole dollars), step ($185 million), node ($9.9 billion) and table ($43.6 million).
 // shortcut: node and table take $M only (the sankey checks its rows), until another chart uses them
+export function isMoneyUnit(unit) {
+  return /\$|USD|million|billion/.test(unit);
+}
 export function formatAmount(value, unit, style = "exact") {
   const n = Number(value);
   if (style === "node")
@@ -113,7 +116,9 @@ export function formatAmount(value, unit, style = "exact") {
   if (style === "table") return `$${formatThousands(n.toFixed(1))} million`;
   if ((style === "bar" || style === "step") && unit === "$" && Math.abs(n) >= 1e6)
     return formatMinus(`$${formatThousands((n / 1e6).toFixed(style === "step" ? 0 : 1))} million`);
-  if (unit === "%") return formatMinus(`${value}%`);
+  if (unit === "%" || unit === "percent") return formatMinus(`${value}%`);
+  // a {derived/...} ref to a count in a note would otherwise print with a $ ("$8,666 students")
+  if (!isMoneyUnit(unit ?? "$")) return formatMinus(`${formatThousands(String(value))} ${unit}`);
   return formatMinus(
     `$${formatThousands(String(value))}${{ $M: " million", $B: " billion", $: "" }[unit] ?? ` ${unit}`}`,
   );

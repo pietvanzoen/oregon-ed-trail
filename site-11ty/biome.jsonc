@@ -1,7 +1,17 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
-  "files": { "includes": ["src/**/*.js", "src/**/*.css", "test/**/*.js", "eleventy.config.js", "unused-css.js"] },
+  "files": {
+    "includes": [
+      "src/**/*.js",
+      "src/**/*.css",
+      "test/**/*.js",
+      "eleventy.config.js",
+      "unused-css.js",
+      "a11y.js",
+      "a11y-core.js"
+    ]
+  },
   "formatter": { "indentStyle": "space", "lineWidth": 120 },
   // site.css keeps one rule per line, grouped by component; the formatter would spread it over thousands of lines
   "css": { "formatter": { "enabled": false } },
@@ -25,7 +35,7 @@
   "overrides": [
     {
       // module-level functions start with a verb from the list in .claude/rules/code.md ("Names")
-      "includes": ["src/**/*.js", "eleventy.config.js", "unused-css.js"],
+      "includes": ["src/**/*.js", "eleventy.config.js", "unused-css.js", "a11y.js", "a11y-core.js"],
       "linter": {
         "rules": {
           "style": {

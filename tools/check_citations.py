@@ -737,6 +737,16 @@ def check_line_views(rel, v, errors):
     return alt_series
 
 
+def check_share(rel, x, share, part, whole, errors):
+    """A pie slice's or a bar part's `share` (a derived row) is its value over the whole, within its own rounding."""
+    if whole is None:
+        errors.append(f"{rel}: {x.get('ref')}: a share needs the pie's `total` or the bar's `ref`")
+    elif None not in (share, part) and abs(share - 100 * part / whole) > Decimal("0.5").scaleb(
+        share.as_tuple().exponent
+    ):
+        errors.append(f"{rel}: {x.get('ref')}: share {share}% isn't its value over the total")
+
+
 def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
     """A visual holds no numbers of its own: bars point to rows, and every text in it is cited (.claude/rules/analysis.md, Key files)."""
     if not isinstance(v, dict) or v.get("id") != name:
@@ -805,6 +815,9 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             if any(not x.get("label") for x in b.get("parts") or []):
                 errors.append(f"{rel}: bar {ref or label}: every part needs a label")
             adds_up(f"bar {ref or label}: its parts", total, parts)
+            for x in [x for x in b.get("parts") or [] if x.get("share")]:  # a part's share, as a pie slice's
+                col = x.get("column") or b.get("column")
+                check_share(rel, x, value(x["share"], "share"), value(x.get("ref", ""), "part", col), total, errors)
             if b.get("note"):
                 refs_in(b["note"])
                 cited.append((f"bar {ref} note", b["note"]))
@@ -825,16 +838,8 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
         whole = value(v["total"], "total") if v.get("total") else None
         if v.get("total"):
             adds_up("the groups", whole, sums)
-        for x in groups + [x for g in groups for x in g.get("slices") or []]:
-            if not x.get("share"):
-                continue
-            share, part = value(x["share"], "share"), value(x.get("ref", ""), "slice")
-            if whole is None:
-                errors.append(f"{rel}: {x.get('ref')}: a share needs the pie's `total`")
-            elif None not in (share, part) and abs(share - 100 * part / whole) > Decimal("0.5").scaleb(
-                share.as_tuple().exponent
-            ):
-                errors.append(f"{rel}: {x.get('ref')}: share {share}% isn't its value over the total")
+        for x in [x for g in groups for x in [g, *(g.get("slices") or [])] if x.get("share")]:
+            check_share(rel, x, value(x["share"], "share"), value(x.get("ref", ""), "slice"), whole, errors)
     elif v.get("kind") == "flow":
         cols = v.get("columns")
         if not isinstance(cols, int) or cols < 1:

@@ -787,7 +787,7 @@ class CheckCitations(ArchiveTest):
         self.write(
             "analysis/data/h.csv",
             "id,amount_billion,source\nt,1.5,[SRC:gov/test_page.html]\np1,1.2,[SRC:gov/test_page.html]\n"
-            "p2,0.3,[SRC:gov/test_page.html]\nlow,1.0,[SRC:gov/test_page.html]\n",
+            "p2,0.3,[SRC:gov/test_page.html]\nlow,1.0,[SRC:gov/test_page.html]\ns80,80,[SRC:gov/test_page.html]\n",
         )
         self.write(
             "analysis/topics/t.md",
@@ -811,7 +811,7 @@ class CheckCitations(ArchiveTest):
                     "style": "broad",
                     "note": "Noted [SRC:gov/test_page.html]; see [why](topics/t.md#whether-grants-fill-the-12-billion).",
                     "parts": [
-                        {"ref": "data/h/p1", "label": "P1", "style": "estimate"},
+                        {"ref": "data/h/p1", "label": "P1", "style": "estimate", "share": "data/h/s80"},  # 1.2 / 1.5
                         {"ref": "data/h/p2", "label": "P2", "style": "added"},
                     ],
                 },
@@ -837,9 +837,10 @@ class CheckCitations(ArchiveTest):
                 "group": "G",
                 "note": "Uncited, with [a](topics/t.md#nope) and [b](data/h.md).",
                 "annotation": "{data/h/p2} more",
-                "parts": [{"ref": "data/h/low", "label": "L"}, {"ref": "data/h/p2"}],
+                "parts": [{"ref": "data/h/low", "label": "L", "share": "data/h/s80"}, {"ref": "data/h/p2"}],
             },
             {"label": "C", "group": "G"},
+            {"label": "D", "group": "G", "parts": [{"ref": "data/h/p1", "label": "P", "share": "data/h/s80"}]},
         ]
         bad = dict(
             ok, id="bad", bars=bad_bars, notes=["Has {data/h/gone} and {derived/t/x:unit} [SRC:gov/test_page.html]."]
@@ -847,7 +848,7 @@ class CheckCitations(ArchiveTest):
         visual(dict(bad, panels=[]))
         r = self.run_tool("check_citations.py")
         out = r.stdout
-        assert r.returncode == 1 and out.count("ERROR") == 12, out
+        assert r.returncode == 1 and out.count("ERROR") == 14, out
         assert "bad.json: bar charts have no panels; put the bars in `bars`" in out, out
         assert "bar data/h/p1: no `line`" in out and "bar data/h/t: no `annotation`" in out, out
         assert "links to topics/t.md#nope; that file has no heading with that id" in out, out
@@ -860,6 +861,8 @@ class CheckCitations(ArchiveTest):
         assert "a bar with no `ref` needs `parts`" in out, out
         assert "derived rows only have `value`; drop the `:column`" in out, out
         assert "bar data/h/t: its parts add up to 1.3, not 1.5" in out, out  # 1.0 + 0.3, off by 0.2
+        assert "data/h/low: share 80% isn't its value over the total" in out, out  # 1.0 / 1.5 is 66.7%
+        assert "data/h/p1: a share needs the pie's `total` or the bar's `ref`" in out, out
         assert "bar data/h/t: every part needs a label" in out and "bar data/h/t note has no citation" in out, out
 
     def test_visual_bar_own_column(self):
@@ -1192,7 +1195,9 @@ class CheckCitations(ArchiveTest):
             dict(ok, id="share", total=None, groups=[dict(state, share="derived/z/s"), local])
         )  # nothing to divide by
         r = self.run_tool("check_citations.py")
-        assert r.returncode == 1 and "share.json: data/h/s: a share needs the pie's `total`" in r.stdout, r.stdout
+        assert (
+            r.returncode == 1 and "share.json: data/h/s: a share needs the pie's `total` or the bar's `ref`" in r.stdout
+        ), r.stdout
         self.write("analysis/visuals/share.json", json.dumps(dict(ok, id="share")))
         wide = dict(local, slices=local["slices"] * 3)  # six slices
         short = dict(state, slices=[{"ref": "data/h/s1", "label": "A"}, {"ref": "data/h/l2"}])  # 5.6, not 7.0

@@ -57,6 +57,11 @@ describe("numbers", () => {
     assert.equal(formatAmount("184900000", "$", "step"), "$185 million");
     assert.equal(formatAmount("999999", "$", "bar"), "$999,999");
   });
+  it("writes a count with its unit and no $ sign", () => {
+    assert.equal(formatMoney({ value: "8666", unit: "students" }), "8,666 students");
+    assert.equal(formatMoney({ value: "8818", unit: "ADMw" }), "8,818 ADMw");
+    assert.equal(formatMoney({ value: "12.6", unit: "percent" }), "12.6%");
+  });
   it("keeps a value's own decimals", () => assert.equal(formatPlainNumber("1234.50"), "1,234.50"));
   it("puts thousands separators in millions on a bar", () =>
     assert.equal(formatAmount("1500000000", "$", "bar"), "$1,500.0 million"));

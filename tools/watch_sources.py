@@ -50,6 +50,7 @@ KEYWORDS = (
     "public employee retirement",  # bills say "Relating to public employee retirement"
     "QEM",
     "kicker",
+    "legislative measure",  # the resolution setting a session's deadlines, which go on the timeline by hand
 )
 # longest first, so "Education Stability Fund" wins over "education"
 KEYWORD_RE = re.compile(
