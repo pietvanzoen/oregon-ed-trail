@@ -1,0 +1,157 @@
+{
+  "id": "how-a-bill-moves",
+  "kind": "flow",
+  "title": "A bill must pass both chambers in the same form before the Governor acts on it",
+  "description": "Diagram of the steps an Oregon bill takes through both chambers' committees and floor votes to the Governor and a chapter number, with a source for each step.",
+  "columns": 3,
+  "rows": [
+    {
+      "groups": [
+        {
+          "name": "The chamber where the bill starts",
+          "span": 3,
+          "boxes": [
+            {
+              "id": "intro",
+              "label": "Introduced and read a first time",
+              "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_1.json]"
+            },
+            {
+              "id": "committee-1",
+              "label": "Committee hearing and work session",
+              "cite": "[SRC:legislature/process/legislative-glossary_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_1.json]"
+            },
+            {
+              "id": "floor-1",
+              "label": "Floor vote",
+              "cite": "[SRC:legislature/olis/2025R1/api_2025r1_history_bills_2.json] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_4.json]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "name": "The other chamber",
+          "span": 3,
+          "boxes": [
+            {
+              "id": "intro-2",
+              "label": "Read a first time",
+              "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html]"
+            },
+            {
+              "id": "committee-2",
+              "label": "Committee hearing and work session",
+              "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html]"
+            },
+            {
+              "id": "floor-2",
+              "label": "Floor vote",
+              "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "name": "Both chambers, then the Governor",
+          "span": 3,
+          "boxes": [
+            {
+              "id": "concurrence",
+              "label": "Concurrence or a conference committee",
+              "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_3.json]"
+            },
+            {
+              "id": "signed",
+              "label": "Signed by the presiding officers",
+              "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_4.json]"
+            },
+            {
+              "id": "governor",
+              "label": "Governor signs, vetoes or lets it become law",
+              "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/constitution/oregon-constitution.html]"
+            },
+            {
+              "id": "chapter",
+              "label": "Oregon Laws chapter number",
+              "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_6.json]"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "arrows": [
+    {
+      "from": "intro",
+      "to": "committee-1",
+      "label": "the presiding officer refers it to a committee; it can go on to a second one, such as Ways and Means for a bill that spends money",
+      "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/process/legislative-glossary_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_3.json]"
+    },
+    {
+      "from": "committee-1",
+      "to": "floor-1",
+      "label": "the committee reports it out, with or without amendments; amendments are printed into a new version, an engrossed bill",
+      "cite": "[SRC:legislature/olis/2025R1/api_2025r1_history_bills_2.json] [SRC:legislature/process/legislative-glossary_page.html]"
+    },
+    {
+      "from": "floor-1",
+      "to": "intro-2",
+      "label": "if it passes, by a majority of the chamber's members unless the bill needs more",
+      "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/constitution/oregon-constitution.html]"
+    },
+    {
+      "from": "intro-2",
+      "to": "committee-2",
+      "label": "referred to a committee, as in the first chamber",
+      "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html]"
+    },
+    {
+      "from": "committee-2",
+      "to": "floor-2",
+      "label": "reported out",
+      "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html]"
+    },
+    {
+      "from": "floor-2",
+      "to": "concurrence",
+      "label": "if the second chamber changed it, the first chamber must agree; if it doesn't, a conference committee of both chambers works out one version",
+      "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html]"
+    },
+    {
+      "from": "floor-2",
+      "to": "signed",
+      "label": "if it passed unchanged",
+      "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html]"
+    },
+    {
+      "from": "concurrence",
+      "to": "signed",
+      "label": "once both chambers have passed the same version",
+      "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html]"
+    },
+    {
+      "from": "signed",
+      "to": "governor",
+      "label": "the enrolled bill goes to the Governor",
+      "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html]"
+    },
+    {
+      "from": "governor",
+      "to": "chapter",
+      "label": "the act is filed with the Secretary of State, who assigns the chapter number",
+      "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html]"
+    }
+  ],
+  "notes": [
+    "A bill can start in either chamber, except that a bill raising revenue must start in the House [SRC:legislature/constitution/oregon-constitution.html].",
+    "Committee deadlines in the draft 2027 calendar: committees must vote bills out by April 7 in the first chamber and May 21 in the second. Ways and Means and other joint committees, and the Conduct, Rules and Revenue committees, aren't bound by them; the Joint Committee on Transportation keeps the second-chamber deadline. The calendar says its dates are subject to adoption of a concurrent resolution [SRC:legislature/calendar/2027_session-calendar.pdf p.1]. In 2025, both chambers adopted theirs by House Concurrent Resolution 15 [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1].",
+    "During the session the Governor has five weekdays to act, and a bill not returned in time becomes law without a signature; after the session adjourns, the Governor has 30 weekdays [SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/constitution/oregon-constitution.html]. Two-thirds of each chamber can override a veto [SRC:legislature/process/how-an-idea-becomes-law_page.html].",
+    "Not drawn: a bill still in committee when the session ends goes no further, marked \"In committee upon adjournment.\" in its history [SRC:legislature/olis/2025R1/api_2025r1_history_bills_5.json]."
+  ]
+}
