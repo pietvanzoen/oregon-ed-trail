@@ -2,7 +2,7 @@
 // The flow diagram.
 
 import { escapeHtml } from "../../../assets/html.js";
-import { getFlowBoxes, getFlowGroups, formatSentenceStart } from "./rows.js";
+import { formatSentenceStart, getFlowBoxes, getFlowGroups } from "./rows.js";
 
 // Each step with its citations, as a list under the diagram on its own page. An arrow reads in order: how the bill
 // gets there first, then "Next:" and the step it reaches, so the description never reads as the next step's
