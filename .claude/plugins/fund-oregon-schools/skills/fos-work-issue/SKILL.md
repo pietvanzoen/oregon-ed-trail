@@ -75,7 +75,11 @@ git checkout -b claude/issue-<n>-<short-slug>
 
 Read the issue and its comments, then `RESEARCH.md` and the model's files (`mechanisms.csv`, `proposals.csv`,
 `bills.csv`, `positions.csv`). Note the topic the issue names (its `Topic: <slug>` line) or that it's `standing`
-research; if neither is clear, say so in the PR. An issue may name `Mechanisms: <ids>` (read their rows in
+research; if neither is clear, say so in the PR. Note its `Takeaway:` and `Page questions:` (`RESEARCH.md`, "An issue
+body holds"): they plan the page. If an issue that needs them (same section) has none, draft them
+before you research and add them to the issue body with a `Topic:` line if it lacks one, marked "drafted by the run, not
+confirmed", so the page editor can see them. Draft only questions the issue's own question and checklist cover. On a trim, don't draft any.
+An issue may name `Mechanisms: <ids>` (read their rows in
 `mechanisms.csv`, with their baselines, and the proposals and bills that change them) and `Needed by: <date>`. An
 older issue with a `Serves: <id>` line and no `Topic:` still works: take the topic that decision's subject lives on
 (`page` in `mechanisms.csv` for a related mechanism). Then read any topic, people or data files the issue names.
