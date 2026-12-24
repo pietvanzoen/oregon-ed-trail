@@ -310,9 +310,21 @@ function getStudentCount(d, key) {
   const child = d.iep?.cur?.child;
   return Number.isFinite(child) ? child : d.counts.cur.sped;
 }
+// the change in the district of the middle student: the first, from the lowest, to reach half the students
+/** @param {{id: string, count: number, each: number}[]} list @param {number} students */
+function computeStudentMedian(list, students) {
+  let counted = 0;
+  const sorted = [...list].sort((a, b) => a.each - b.each || a.id.localeCompare(b.id));
+  const middle = sorted.find((x) => {
+    counted += x.count;
+    return counted >= students / 2;
+  });
+  return middle?.each ?? 0;
+}
 /**
- * One row per kind: its students, their districts' change in formula funding per resident student (averaged over the
- * students), and the students, and shares of them, in districts whose change counts as up or down (countMoves()).
+ * One row per kind: its students, their districts' change in formula funding per resident student (the middle
+ * student's and the average over the students), and the students, and shares of them, in districts whose change counts
+ * as up or down (countMoves()).
  * @param {Row[]} rows @param {District[]} districts
  */
 export function buildStudentRows(rows, districts) {
@@ -323,7 +335,7 @@ export function buildStudentRows(rows, districts) {
       .map((d) => {
         const x = /** @type {Row} */ (byId.get(d.id));
         const change = x.total - x.odeTotal;
-        return { count: getStudentCount(d, key), change, each: change / d.admr.cur };
+        return { id: d.id, count: getStudentCount(d, key), change, each: change / d.admr.cur };
       });
     const students = computeSum(list, (x) => x.count);
     const countIn = (way) =>
@@ -336,6 +348,7 @@ export function buildStudentRows(rows, districts) {
     return {
       key,
       students,
+      median: computeStudentMedian(list, students),
       perStudent: share(computeSum(list, (x) => x.count * x.each)),
       up,
       down,

@@ -210,9 +210,10 @@ describe("findComparisons: which grouping of districts", () => {
 });
 
 // a kind of student's row, worked by hand: up and down are students, of 100
-const student = (key, perStudent, up, down, students = 100) => ({
+const student = (key, median, perStudent, up, down, students = 100) => ({
   key,
   students,
+  median,
   perStudent,
   up,
   down,
@@ -222,61 +223,70 @@ const student = (key, perStudent, up, down, students = 100) => ({
 });
 
 describe("the student bullets", () => {
+  // the average differs from the median, so the two can't be swapped unnoticed
   const STUDENTS = [
-    student("all", 2.4, 49, 51, 526947),
-    student("poverty", 57.6, 66, 34, 57941),
-    student("el", -12, 30, 61),
-    student("sped", -0.4, 50, 50),
+    student("all", 1.6, 2.4, 49, 51, 526947),
+    student("poverty", 56.4, 57.6, 66, 34, 57941),
+    student("el", -12, -7.6, 30, 61),
+    student("sped", -0.4, 3, 50, 50),
   ];
   const split = [sized({ "Under 250": ["Under 250", 10, 5, 5, 1], "250 to 999": ["250 to 999", 10, 5, 5, -1] })];
-  const item = (name, count, change, share) =>
-    `${bold(name)} (${count}): their districts get ${change} on average. ${share}.`;
+  const item = (name, count, share, middle, average) =>
+    `${bold(name)} (${count}): ${share}. ${middle}; the average is ${average}.`;
+  const gets = (tone, change) =>
+    `The middle student's district gets <span class="calc-${tone}">${change} per student</span>`;
+  const STILL = "The middle student's district changes by less than $1 per student";
   const POVERTY = item(
     "Students counted in poverty",
     "57,941",
-    '<span class="calc-up">$58 more per student</span>',
     "66% are in districts that get more, 34% less",
+    gets("up", "$56 more"),
+    "$58 more",
   );
   const ALL = item(
     "All resident students",
     "526,947",
-    '<span class="calc-up">$2 more per student</span>',
     "49% are in districts that get more, 51% less",
+    gets("up", "$2 more"),
+    "$2 more",
   );
-  it("states one side alone, or none, and rounds the change to the dollar like the table", () => {
-    const only = (x) => text({ moved: true, students: [x], comparisons: [], context: null });
+  const only = (x) => text({ moved: true, students: [x], comparisons: [], context: null });
+  it("leads with the shares, then the median, tinted, and the average", () => {
+    assert.equal(only(STUDENTS[1]), list(POVERTY));
+    // a median that falls beside an average that rises
     assert.equal(
-      only(student("el", -12, 0, 99)),
-      list(
-        item(
-          "English learners",
-          "100",
-          '<span class="calc-down">$12 less per student</span>',
-          "99% are in districts that get less",
-        ),
-      ),
-    );
-    assert.equal(
-      only(student("sped", 0.2, 0, 0)),
-      list(
-        item(
-          "Special education students",
-          "100",
-          "less than $1 change per student",
-          "None are in districts that change",
-        ),
-      ),
-    );
-    assert.equal(
-      only(student("poverty", 0.6, 60, 40)),
+      only(student("poverty", -53.2, 99.4, 44, 56, 57941)),
       list(
         item(
           "Students counted in poverty",
-          "100",
-          '<span class="calc-up">$1 more per student</span>',
-          "60% are in districts that get more, 40% less",
+          "57,941",
+          "44% are in districts that get more, 56% less",
+          gets("down", "$53 less"),
+          "$99 more",
         ),
       ),
+    );
+  });
+  it("states one side alone, and rounds both figures to the dollar like the table", () => {
+    assert.equal(
+      only(student("el", -12, -8.4, 0, 99)),
+      list(item("English learners", "100", "99% are in districts that get less", gets("down", "$12 less"), "$8 less")),
+    );
+    assert.equal(
+      only(student("el", 7, 0.3, 99.6, 0.4)),
+      list(
+        item("English learners", "100", "100% are in districts that get more", gets("up", "$7 more"), "less than $1"),
+      ),
+    );
+  });
+  it("says less than $1, untinted, for a median or an average under a dollar, and none when no share rounds up", () => {
+    assert.equal(
+      only(student("sped", 0.2, -0.3, 0, 0)),
+      list(item("Special education students", "100", "None are in districts that change", STILL, "less than $1")),
+    );
+    assert.equal(
+      only(student("sped", -0.4, 3, 50, 50)),
+      list(item("Special education students", "100", "50% are in districts that get more, 50% less", STILL, "$3 more")),
     );
   });
   it("puts the changed kinds first, all students after them, then the district bullets", () => {
@@ -289,15 +299,11 @@ describe("the student bullets", () => {
         item(
           "English learners",
           "100",
-          '<span class="calc-down">$12 less per student</span>',
           "30% are in districts that get more, 61% less",
+          gets("down", "$12 less"),
+          "$8 less",
         ),
-        item(
-          "Special education students",
-          "100",
-          "less than $1 change per student",
-          "50% are in districts that get more, 50% less",
-        ),
+        item("Special education students", "100", "50% are in districts that get more, 50% less", STILL, "$3 more"),
         ALL,
         `${bold("Under 250 resident students")} (10 districts): ${up("1.0")}. 5 get more, 5 get less.`,
         `${bold("250 to 999 resident students")} (10 districts): ${down("1.0")}. 5 get more, 5 get less.`,
@@ -422,18 +428,52 @@ describe("buildStudentRows", () => {
     assert.deepEqual([el.up, el.down, el.same], [0, 30, 10]);
     assert.deepEqual([poverty.upPct, sped.up], [(40 / 60) * 100, 10]);
   });
+  it("takes the middle student's district: the first from the lowest change to reach half the students", () => {
+    // b −$2, c $0.04, a +$10 (z has no students). all: half of 410 is 205, passed in b (300). poverty: half of 60
+    // is 30, b has 20, so a. el: half of 40 is 20, b (30). sped: half of 57 is 28.5, b (45).
+    assert.deepEqual(
+      [all, poverty, el, sped].map((x) => x.median),
+      [-2, 10, -2, -2],
+    );
+  });
+  it("takes the lower of two middle students on an even split, and either district of a tie", () => {
+    // each district: [id, students counted in poverty, change in dollars], on 100 resident students
+    const median = (list) => {
+      const made = list.map(([id, students]) => d(id, 100, students, 0, 0));
+      const changed = list.map(([id, , change]) => ({ id, total: 1000 + change, odeTotal: 1000 }));
+      return buildStudentRows(changed, made)[1].median;
+    };
+    // +$7 and −$3 per student, listed high first
+    const even = [
+      ["a", 10, 700],
+      ["b", 10, -300],
+    ];
+    const odd = [
+      ["a", 11, 700],
+      ["b", 10, -300],
+    ];
+    const tie = [
+      ["b", 10, 700],
+      ["a", 10, 700],
+      ["c", 19, -300],
+    ];
+    assert.deepEqual([even, odd, tie].map(median), [-3, 7, 7]);
+  });
   it("gives zeros for a kind no district has", () => {
     const [, none] = buildStudentRows(result, [d("a", 100, 0, 0, 0)]);
-    assert.deepEqual([none.students, none.perStudent, none.upPct, none.downPct], [0, 0, 0, 0]);
+    assert.deepEqual([none.students, none.median, none.perStudent, none.upPct, none.downPct], [0, 0, 0, 0, 0]);
   });
 });
 
 describe("renderStudentRows", () => {
-  it("writes a row per kind: count, signed and tinted change, whole percents", () => {
+  it("writes a row per kind: count, median and average signed and tinted, whole percents", () => {
     assert.equal(
-      renderStudentRows([student("all", 0.2, 49.4, 50.6, 526947.4), student("poverty", -12.4, 34, 66, 57941)]),
-      '<tr><th scope="row">All resident students</th><td>526,947</td><td>$0</td><td>49%</td><td>51%</td></tr>' +
-        '<tr><th scope="row">Counted in poverty</th><td>57,941</td><td class="calc-down">−$12</td><td>34%</td><td>66%</td></tr>',
+      renderStudentRows([
+        student("all", -0.3, 7.2, 49.4, 50.6, 526947.4),
+        student("poverty", 56.4, -12.4, 34, 66, 57941),
+      ]),
+      '<tr><th scope="row">All resident students</th><td>526,947</td><td>$0</td><td class="calc-up">+$7</td><td>49%</td><td>51%</td></tr>' +
+        '<tr><th scope="row">Counted in poverty</th><td>57,941</td><td class="calc-up">+$56</td><td class="calc-down">−$12</td><td>34%</td><td>66%</td></tr>',
     );
   });
 });

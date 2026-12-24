@@ -76,13 +76,18 @@ function checkStudents(picks, rows, items, changes, cap) {
       item.startsWith(`<li><strong>${LABELS[x.key]}</strong> (${Math.round(x.students).toLocaleString("en-US")})`),
       item,
     );
-    assert.equal(item.includes('class="calc-up"'), getDirection(x.perStudent) > 0, item);
-    assert.equal(item.includes('class="calc-down"'), getDirection(x.perStudent) < 0, item);
-    const figure =
-      getDirection(x.perStudent) === 0
-        ? "less than $1"
-        : `$${Math.round(Math.abs(x.perStudent)).toLocaleString("en-US")}`;
-    assert.ok(item.includes(figure), item);
+    // the median alone is tinted
+    assert.equal(item.includes('class="calc-up"'), getDirection(x.median) > 0, item);
+    assert.equal(item.includes('class="calc-down"'), getDirection(x.median) < 0, item);
+    const said = (v) => `$${Math.round(Math.abs(v)).toLocaleString("en-US")} ${v > 0 ? "more" : "less"}`;
+    const plain = item.replace(/<[^>]+>/g, "");
+    const middle =
+      getDirection(x.median) === 0
+        ? "district changes by less than $1 per student;"
+        : `district gets ${said(x.median)} per student;`;
+    const average = getDirection(x.perStudent) === 0 ? "less than $1" : said(x.perStudent);
+    assert.ok(plain.includes(middle), item);
+    assert.ok(plain.endsWith(`the average is ${average}.`), item);
   }
 }
 
@@ -125,8 +130,13 @@ describe("the summary over the sweep", () => {
         assert.ok(items[i].includes(`${Math.abs(end.pct).toFixed(1)}%`) || end.mode === "still", items[i]);
       }
       const text = toPlainText(html);
-      for (const line of text.split("\n")) assert.ok(words(line) <= 30, `${words(line)} words: ${line}`);
-      assert.ok(words(text.replaceAll("\n- ", "\n")) <= 160, `${words(text)} words`);
+      // 30 words a bullet; the under-$1 median form runs to 31
+      for (const line of text.split("\n"))
+        assert.ok(
+          words(line) <= (line.includes("changes by less than $1 per student") ? 31 : 30),
+          `${words(line)} words: ${line}`,
+        );
+      assert.ok(words(text.replaceAll("\n- ", "\n")) <= 150, `${words(text)} words`);
       assert.ok(text.startsWith("Compared with current law:") || picks.context?.kind === "none");
       assert.doesNotMatch(text, BANNED_RE);
       // the same input gives the same text

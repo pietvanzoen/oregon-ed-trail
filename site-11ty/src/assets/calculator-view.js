@@ -414,7 +414,7 @@ export function renderStudentRows(list) {
   return list
     .map(
       (x) =>
-        `<tr><th scope="row">${STUDENT_NAMES[x.key].row}</th><td>${formatCount(x.students)}</td><td${renderToneAttr(x.perStudent)}>${formatSignedUsd(x.perStudent)}</td><td>${Math.round(x.upPct)}%</td><td>${Math.round(x.downPct)}%</td></tr>`,
+        `<tr><th scope="row">${STUDENT_NAMES[x.key].row}</th><td>${formatCount(x.students)}</td><td${renderToneAttr(x.median)}>${formatSignedUsd(x.median)}</td><td${renderToneAttr(x.perStudent)}>${formatSignedUsd(x.perStudent)}</td><td>${Math.round(x.upPct)}%</td><td>${Math.round(x.downPct)}%</td></tr>`,
     )
     .join("");
 }
@@ -528,13 +528,13 @@ function renderGroupItem(key, g) {
   return `<li>${label}: ${total}, but ${count} of the ${g.n} ${formatGet(count)} ${way}.</li>`;
 }
 
-// one kind of student's bullet: the change per student, then the shares of them in districts that get more and less
+// a change as the bullets say it: "$12 less", or "less than $1"
+function formatMoreLess(v) {
+  return getDirection(v) === 0 ? "less than $1" : `${formatUsd(v)} ${v > 0 ? "more" : "less"}`;
+}
+// one kind of student's bullet: the shares of them in districts that get more and less, then the change per student in
+// the middle student's district and on average
 function renderStudentItem(x) {
-  const size = Math.abs(x.perStudent);
-  const change =
-    getDirection(x.perStudent) === 0
-      ? "less than $1 change per student"
-      : `<span${renderToneAttr(x.perStudent)}>${formatUsd(size)} ${x.perStudent > 0 ? "more" : "less"} per student</span>`;
   const shares = [
     [x.upPct, "more"],
     [x.downPct, "less"],
@@ -542,7 +542,11 @@ function renderStudentItem(x) {
   const where = shares.length
     ? shares.map(([pct, way], i) => `${Math.round(pct)}% ${i ? "" : "are in districts that get "}${way}`).join(", ")
     : "none are in districts that change";
-  return `<li><strong>${STUDENT_NAMES[x.key].bullet}</strong> (${formatCount(x.students)}): their districts get ${change} on average. ${where[0].toUpperCase()}${where.slice(1)}.</li>`;
+  const middle =
+    getDirection(x.median) === 0
+      ? "changes by less than $1 per student"
+      : `gets <span${renderToneAttr(x.median)}>${formatMoreLess(x.median)} per student</span>`;
+  return `<li><strong>${STUDENT_NAMES[x.key].bullet}</strong> (${formatCount(x.students)}): ${where[0].toUpperCase()}${where.slice(1)}. The middle student's district ${middle}; the average is ${formatMoreLess(x.perStudent)}.</li>`;
 }
 
 // the list, or what the tables hold when there's nothing to name; "" when no district moves

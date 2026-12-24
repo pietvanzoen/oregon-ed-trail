@@ -276,7 +276,12 @@ The calculator adds up each district's change by size and by locale type. It als
 
 The table has a row for all resident students (ADMr), students counted in poverty, English learners and special education students, each counted for 2026-27 ${f.B}. Poverty is the department's Census-based estimate of students counted in poverty. Special education is the IEP child count before the cap, or the department's count for a district with no child count.
 
-A district's change per student is the change in its formula funding, the state grant plus local revenue, divided by its resident students. A row's average counts each district's figure once for every student of that kind in it. **More** and **Less** are the shares of the row's students in districts whose change rounds to $1 or more, up or down.
+A district's change per student is the change in its formula funding, the state grant plus local revenue, divided by its resident students. A row gives two figures from it, each counting a district once for every student of that kind in it:
+
+- **Median:** the change in the district of the middle student. Line the students up from the lowest change in their district to the highest and take the one halfway. A few large changes can't pull it. It often lands on one large district, because that district's students sit together in the line.
+- **Average:** every student's figure added up and divided by the number of students. A few large changes can pull it up or down, so it can rise while most of the students are in districts that get less.
+
+**More** and **Less** are the shares of the row's students in districts whose change rounds to $1 or more, up or down.
 
 The money goes to the district, not to the student. The figures don't show what is spent on any student, or how a district uses its money.
 
@@ -284,7 +289,7 @@ The money goes to the district, not to the student. The figures don't show what 
 
 After you change a weight or the cap, a list of bullets names what changes for students and for kinds of district. The bullets come from fixed templates filled with the tables' rows, so the same weights and cap always give the same text. The summary shows when any district's change rounds to $1 or more.
 
-- **Students.** Students counted in poverty, English learners and special education students each get a bullet when their weight differs from current law's, and special education students also when the cap differs. A bullet for all resident students follows, to compare with. Each of these bullets gives the average change per student and the shares of those students in districts that get more and that get less.
+- **Students.** Students counted in poverty, English learners and special education students each get a bullet when their weight differs from current law's, and special education students also when the cap differs. A bullet for all resident students follows, to compare with. Each of these bullets gives the shares of those students in districts that get more and that get less, then the median and the average change per student.
 - **Kinds of district.** At most one grouping is named, size or locale type, with a bullet for each of its ends: the groups whose total change is the highest and lowest share of their formula funding. A group of fewer than ${END_MIN_DISTRICTS} districts is never an end.
 - **Qualifying.** A grouping qualifies when the two ends are at least ${SPREAD_MIN} percentage points apart and point opposite ways, or one end changes by less than ${STILL_BELOW}% of its funding. When both qualify, the one with the wider gap between its ends is named, and size on a tie.
 - **A group the total misleads about.** When most of an end's districts go the other way from its total, its bullet says so: "0.8% more funding in all, but 7 of the 10 get less".
