@@ -31,7 +31,7 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
   `src/_includes/formula-check.js` both import, so the build fails if it stops giving back ODE's printed grants, General Purpose Grants, ADMw and transportation
   total, or a model number is missing (`test/formula-check.test.js`; golden cases in `test/golden-cases.test.js`).
   What the page shows comes from `src/assets/calculator-results.js` (input checks, and totals, groups and the chart's
-  layout from `computeResults()`'s results, `getShareGroups()`, the quarters of districts by share of students for the poverty, English learner and special education tables, and `computeWeightEffects()`, each weight raised by 0.1 for the "which weight moves the most money" table on the calculator and the method page: data in, data out) and `src/assets/calculator-view.js` (text and HTML from
+  layout from `computeResults()`'s results, `buildStudentRows()`, the table by kind of student, and `computeWeightEffects()`, each weight raised by 0.1 for the "which weight moves the most money" table on the calculator and the method page: data in, data out) and `src/assets/calculator-view.js` (text and HTML from
   those, and the table's filter, sort and columns); `calculator.js`
   only reads and writes the page. Both modules have `node:test` cases in `test/` (`make test`,
   `adr/20261210-0004-node-tests-for-site-functional-cores.md`). The method page
@@ -76,6 +76,8 @@ Where a key `k` must reach, in order:
 6. `src/assets/calculator-csv.js`: `SHORT` if the file name needs a short form; the columns come from `KEYS`.
 7. `src/assets/calculator-results.js`: `getWeightBounds` if the weight's range isn't 0 to 3 (a negative weight needs a
    negative lower bound); the page's boxes and `readWeights` take their range from it.
+
+The bullet summary at the top of "Who gains and loses" (`getComparisons()` in `calculator-results.js`, `renderComparisons()` in `calculator-view.js`) names kinds of student by their `buildStudentRows()` rows (each with the shares in districts that get more and less, and the median and average change per student: the average alone can be pulled by a few large changes) and groups of districts by their `buildGroups()` rows. A new kind of student needs its key in `STUDENT_KEYS`, its count in `getStudentCount()` and its names in `STUDENT_NAMES`; a new grouping of districts needs its rows in `getComparisons()`'s `groupings` and its label in `renderGroupLabel()`. A new weight with neither gets no bullet. After changing the selection, the thresholds or the wording, run `node test/calc-compare-review.mjs` to rewrite `test/fixtures/calc-compare-review.txt`, read it, and commit it; `test/calculator-compare-sweep.test.js` fails while it is stale.
 
 The test can't check these: the method page's step text (`calculator-method.js`), the worked example's and students
 table's wording, the golden fixtures in `test/fixtures/golden/` (a frozen copy of the data; re-freeze it and its

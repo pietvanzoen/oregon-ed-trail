@@ -5,7 +5,7 @@ import { buildCsvFile } from "../../../assets/calculator-csv.js";
 import {
   buildGroups,
   buildOutsideRow,
-  buildShareGroups,
+  buildStudentRows,
   CAP_VALUES,
   computeCapCost,
   computeOnTopAdded,
@@ -13,11 +13,9 @@ import {
   countStudents,
   formatCapValue,
   getLocaleName,
-  getShareGroups,
   getSizeGroup,
   getWeightBounds,
   LOCALE_NAMES,
-  SHARE_KEYS,
   SIZE_NAMES,
 } from "../../../assets/calculator-results.js";
 import {
@@ -31,9 +29,9 @@ import {
   renderExample,
   renderGroups,
   renderRow,
+  renderStudentRows,
   renderStudents,
   renderWeightEffectsTable,
-  SHARE_NAMES,
 } from "../../../assets/calculator-view.js";
 import { escapeHtml } from "../../../assets/html.js";
 import { computeSum, KEYS, LAW_CAP } from "../../../assets/ssf-formula.js";
@@ -161,56 +159,51 @@ function renderEffectsPanel(p, model) {
   )}${renderWeightEffectsTable(effects, "calc-effects")}</details>`;
 }
 
-// a group table in its own details, closed until opened; withStudents adds the share tables' column of each group's
-// share of the state's students; note goes under the table
-function renderGroupTable(id, caption, first, rows, withStudents = false, note = "") {
-  return `<details class="viz-fns calc-group"><summary id="${id}-h">${caption}</summary><section class="scroll" tabindex="0" aria-labelledby="${id}-h"><table class="calc-groups" aria-labelledby="${id}-h"><thead><tr><th scope="col">${first}</th><th scope="col">Districts</th>${withStudents ? '<th scope="col">Share of state\'s students</th>' : ""}<th scope="col">Get more</th><th scope="col">Get less</th><th scope="col">No change</th><th scope="col">Total change</th><th scope="col">Change, % of funding</th></tr></thead><tbody id="${id}">${renderGroups(rows)}</tbody></table></section>${note}</details>`;
+// a table under its own heading; head: its column names; body: its rows; note goes under the table
+function renderGroupTable(id, caption, head, body, note = "") {
+  const cells = head.map((h) => `<th scope="col">${h}</th>`).join("");
+  return `<h3 id="${id}-h">${caption}</h3><section class="scroll" tabindex="0" aria-labelledby="${id}-h"><table class="calc-groups" aria-labelledby="${id}-h"><thead><tr>${cells}</tr></thead><tbody id="${id}">${body}</tbody></table></section>${note}`;
 }
+const STUDENT_HEAD = ["Students", "Count", "Median", "Average", "More", "Less"];
+// the size and locale tables' columns, after the first
+const GROUP_HEAD = ["Districts", "Get more", "Get less", "No change", "Total change", "Change, % of funding"];
 
-// a table per share grouping: poverty, English learners, special education
-function renderShareTables(districts, rows) {
-  return SHARE_KEYS.map((k) => {
-    const { column, short, about } = SHARE_NAMES[k];
-    const note = `<p class="calc-hint">${about}; a district's share is that count divided by its resident students (ADMr), both for 2026-27. Cut points are rounded to two decimals. Districts are sorted by that share and cut into four quarters of about equal resident students; a district goes wholly into the quarter that holds the middle of its students.</p>`;
-    return renderGroupTable(
-      `calc-by-${k}`,
-      `By ${short}`,
-      column,
-      buildShareGroups(rows, getShareGroups(districts, k)),
-      true,
-      note,
-    );
-  }).join("");
-}
-
-// "Who gains and loses" under the chart: the tables by kind of district, in one details, closed until opened
+// "Who gains and loses" under the chart: the tables by kind of student and of district
 function renderGroupDetails(p, B, districts, rows) {
   const bySize = districts.map((d) => getSizeGroup(d.admr.cur));
   const byLocale = districts.map((d) => getLocaleName(d.locale));
   const unplaced = districts.filter((_d, i) => !byLocale[i] || !bySize[i]).map((d) => d.name);
   if (unplaced.length) throw new Error(`formula calculator: no size or locale for ${unplaced.join(", ")}`);
   return (
-    `<div id="calc-tables">` +
     p.render(
-      `Each district's change, added up by kind of district: by size, in resident students (ADMr) in 2026-27 ${B}, and by the locale type the National Center for Education Statistics gives each district [SRC:reference/nces/2024-25_edge-geocode-public-lea.zip]. The last three tables add it up by each district's share of students in poverty, English learners and special education (see the note under each table). Change, % of funding is the group's total change as a share of its formula funding, the state grant plus local revenue. Counts include changes that round to $1 or more.`,
+      `The first table follows students: the change in their districts, per student (see the note under it). The other two add each district's change up by kind of district: by size, in resident students (ADMr) in 2026-27 ${B}, and by the locale type the National Center for Education Statistics gives each district [SRC:reference/nces/2024-25_edge-geocode-public-lea.zip]. Change, % of funding is the group's total change as a share of its formula funding, the state grant plus local revenue.`,
       "tools/formula-calculator",
     ) +
-    `<p hidden><button type="button" id="calc-open-all" class="btn btn-2" aria-controls="calc-tables">Open all tables</button></p>` +
-    renderGroupTable("calc-by-size", "By size", "Resident students", buildGroups(rows, bySize, SIZE_NAMES)) +
+    renderGroupTable(
+      "calc-by-student",
+      "By kind of student",
+      STUDENT_HEAD,
+      renderStudentRows(buildStudentRows(rows, districts)),
+      `<p class="calc-hint">The money goes to the district, not to the student: Median and Average are per student, from each district's change divided by its resident students (ADMr). The median is the change in the district of the middle student of that kind, so a few large changes can't pull it, and it often lands on one large district; the average counts every student. More and Less are the shares of those students in districts that get more or less.</p>`,
+    ) +
+    renderGroupTable(
+      "calc-by-size",
+      "By district size",
+      ["Resident students", ...GROUP_HEAD],
+      renderGroups(buildGroups(rows, bySize, SIZE_NAMES)),
+    ) +
     renderGroupTable(
       "calc-by-locale",
-      "By locale type",
-      "Locale type",
-      buildGroups(rows, byLocale, LOCALE_NAMES),
-      false,
+      "By district locale type",
+      ["Locale type", ...GROUP_HEAD],
+      renderGroups(buildGroups(rows, byLocale, LOCALE_NAMES)),
       p
         .render(
           `NCES sorts schools into 12 locales, such as large city or rural fringe, in four types: city, suburb, town and rural [SRC:reference/nces/edge-geocode-public-techdoc.pdf p.10]. A district gets the locale of the schools that enroll a majority of its students, not of where the district sits. If no single locale has a majority but one type does, such as rural, the district gets that type's locale with the most students, such as rural fringe. Otherwise it gets the locale with the largest share of its schools, weighted by enrollment [SRC:reference/nces/edge-geocode-public-techdoc.pdf p.10]. This table groups districts by locale type. A large district can span several types [SRC:reference/nces/edge-geocode-public-techdoc.pdf p.10].`,
           "tools/formula-calculator",
         )
         .replace("<p>", '<p class="calc-hint">'),
-    ) +
-    `${renderShareTables(districts, rows)}</div>`
+    )
   );
 }
 
@@ -287,6 +280,8 @@ Weights don't change the formula's total, ${formatUsd(model.pot)} (<a href="#the
       "tools/formula-calculator",
     )}</div>` +
     `<h2>Who gains and loses</h2>` +
+    // the summary isn't a live region: calc-say stays the one spoken summary
+    `<div id="calc-compare" hidden></div><p class="calc-hint">Counts include changes that round to $1 or more.</p>` +
     `<figure class="calc-fig"><figcaption><strong>Each district's change, as a share of its funding.</strong><span class="calc-hint">One dot per district with a grant, sized by resident students; dots stack where they would overlap. Funding is the state grant plus local revenue. Blue gets more and orange less: a district gets more when your weights raise its weighted student count faster than the state average. The table further down lists every district.</span></figcaption><div id="calc-scatter"></div></figure>` +
     renderGroupDetails(p, B, model.districts, base.rows) +
     `<h2>District by district</h2>` +

@@ -35,9 +35,8 @@ const STATES = [
   ],
   [
     "/tools/formula-calculator/",
-    "calculator, tables open, formula view, filtered and sorted",
+    "calculator, formula view, filtered and sorted",
     async (p) => {
-      await p.click("#calc-open-all");
       await p.check("input[name=calc-view][value=formula]", { force: true }); // the radio is styled as a button
       await p.fill("#calc-filter", "port");
       await p.click("button.calc-sort[data-sort=change]");

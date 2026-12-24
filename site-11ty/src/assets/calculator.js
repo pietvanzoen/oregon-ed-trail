@@ -8,20 +8,20 @@ import {
   buildGroups,
   buildOutsideRow,
   buildScatterPoints,
-  buildShareGroups,
+  buildStudentRows,
   computeSummary,
   computeWeightEffects,
   countStudents,
+  findComparisons,
   findNearestDot,
   formatCapValue,
+  getCandidates,
   getLocaleName,
-  getShareGroups,
   getSizeGroup,
   getWeightBounds,
   LOCALE_NAMES,
   readCap,
   readWeights,
-  SHARE_KEYS,
   SIZE_NAMES,
 } from "./calculator-results.js";
 import {
@@ -29,16 +29,17 @@ import {
   buildWorkedExample,
   filterVisibleRows,
   formatCapNote,
-  formatOpenAll,
   formatShare,
   formatSpokenSummary,
   formatSumNote,
   formatUsd,
   formatWeightNote,
   getNextSort,
+  renderComparisons,
   renderExample,
   renderGroups,
   renderRow,
+  renderStudentRows,
   renderStudents,
   renderSwarm,
   renderTip,
@@ -58,7 +59,6 @@ let linkTimer;
 const law = computeResults(model, model.weights);
 const bySize = model.districts.map((d) => getSizeGroup(d.admr.cur));
 const byLocale = model.districts.map((d) => getLocaleName(d.locale));
-const shares = Object.fromEntries(SHARE_KEYS.map((k) => [k, getShareGroups(model.districts, k)]));
 function setTone(el, tone) {
   el.classList.remove("calc-up", "calc-down");
   if (tone) el.classList.add(tone);
@@ -163,9 +163,18 @@ function update(shout = false) {
   // six more runs of the formula, so only while the panel is open; opening it reruns update()
   if ($("calc-effects-box").open)
     $("calc-effects").innerHTML = renderWeightEffects(computeWeightEffects(model, weights, cap));
-  $("calc-by-size").innerHTML = renderGroups(buildGroups(r.rows, bySize, SIZE_NAMES));
-  $("calc-by-locale").innerHTML = renderGroups(buildGroups(r.rows, byLocale, LOCALE_NAMES));
-  for (const k of SHARE_KEYS) $(`calc-by-${k}`).innerHTML = renderGroups(buildShareGroups(r.rows, shares[k]));
+  const groupings = [
+    { key: "size", rows: buildGroups(r.rows, bySize, SIZE_NAMES) },
+    { key: "locale", rows: buildGroups(r.rows, byLocale, LOCALE_NAMES) },
+  ];
+  for (const g of groupings) $(`calc-by-${g.key}`).innerHTML = renderGroups(g.rows);
+  const studentRows = buildStudentRows(r.rows, model.districts);
+  $("calc-by-student").innerHTML = renderStudentRows(studentRows);
+  const compare = renderComparisons(
+    findComparisons(groupings, studentRows, getCandidates(weights, model.weights, cap)),
+  );
+  $("calc-compare").innerHTML = compare;
+  $("calc-compare").hidden = !compare;
   const id = $("calc-ex").value;
   $("calc-ex-students").innerHTML = renderStudents(
     model.districts.find((d) => d.id === id),
@@ -238,23 +247,6 @@ $("calc-csv").addEventListener("click", () => {
   clearTimeout(said); // a pending summary would replace the status
   $("calc-say").textContent = `Downloaded ${name}, ${model.districts.length + 1} rows.`;
 });
-
-// "Open all tables": one button for the group tables' details, its label kept in step as each opens or closes
-const groupBoxes = [...document.querySelectorAll("#calc-tables details")];
-const openAll = $("calc-open-all");
-function updateOpenAll() {
-  const { label, expanded } = formatOpenAll(groupBoxes.map((d) => d.open));
-  openAll.textContent = label;
-  openAll.setAttribute("aria-expanded", String(expanded));
-}
-openAll.addEventListener("click", () => {
-  const { next } = formatOpenAll(groupBoxes.map((d) => d.open));
-  for (const d of groupBoxes) d.open = next;
-  updateOpenAll();
-});
-for (const d of groupBoxes) d.addEventListener("toggle", updateOpenAll);
-openAll.parentElement.hidden = false;
-updateOpenAll();
 
 for (const b of heads)
   b.addEventListener("click", () => {
