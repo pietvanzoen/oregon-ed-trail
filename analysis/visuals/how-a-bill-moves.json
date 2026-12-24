@@ -43,7 +43,7 @@
             },
             {
               "id": "committee-2",
-              "label": "Committee hearing and work session",
+              "label": "Committee",
               "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html]"
             },
             {
@@ -58,7 +58,7 @@
     {
       "groups": [
         {
-          "name": "Both chambers, then the Governor",
+          "name": "Both chambers",
           "span": 3,
           "boxes": [
             {
@@ -73,9 +73,19 @@
             },
             {
               "id": "governor",
-              "label": "Governor signs, vetoes or lets it become law",
+              "label": "Governor signs, vetoes or lets it become law without signing",
               "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/constitution/oregon-constitution.html]"
-            },
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "name": "If it becomes law",
+          "span": 3,
+          "boxes": [
             {
               "id": "chapter",
               "label": "Oregon Laws chapter number",
@@ -90,7 +100,7 @@
     {
       "from": "intro",
       "to": "committee-1",
-      "label": "the presiding officer refers it to a committee; it can go on to a second one, such as Ways and Means for a bill that spends money",
+      "label": "the presiding officer refers it to a committee; it can go on to a second one, such as Ways and Means",
       "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/process/legislative-glossary_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_3.json]"
     },
     {
@@ -108,13 +118,13 @@
     {
       "from": "intro-2",
       "to": "committee-2",
-      "label": "referred to a committee, as in the first chamber",
+      "label": "the presiding officer assigns it to a committee",
       "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html]"
     },
     {
       "from": "committee-2",
       "to": "floor-2",
-      "label": "reported out",
+      "label": "the committee reports it back",
       "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html]"
     },
     {
@@ -144,14 +154,14 @@
     {
       "from": "governor",
       "to": "chapter",
-      "label": "the act is filed with the Secretary of State, who assigns the chapter number",
-      "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html]"
+      "label": "if the Governor signs it, doesn't return it in time, or a veto is overridden, the act is filed with the Secretary of State, who assigns the chapter number",
+      "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/constitution/oregon-constitution.html]"
     }
   ],
   "notes": [
     "A bill can start in either chamber, except that a bill raising revenue must start in the House [SRC:legislature/constitution/oregon-constitution.html].",
-    "Committee deadlines in the draft 2027 calendar: committees must vote bills out by April 7 in the first chamber and May 21 in the second. Ways and Means and other joint committees, and the Conduct, Rules and Revenue committees, aren't bound by them; the Joint Committee on Transportation keeps the second-chamber deadline. The calendar says its dates are subject to adoption of a concurrent resolution [SRC:legislature/calendar/2027_session-calendar.pdf p.1]. In 2025, both chambers adopted theirs by House Concurrent Resolution 15 [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1].",
-    "During the session the Governor has five weekdays to act, and a bill not returned in time becomes law without a signature; after the session adjourns, the Governor has 30 weekdays [SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/constitution/oregon-constitution.html]. Two-thirds of each chamber can override a veto [SRC:legislature/process/how-an-idea-becomes-law_page.html].",
+    "Committee deadlines in the Legislature's 2027 session calendar: committees must vote bills out by April 7 in the first chamber and May 21 in the second. Ways and Means and other joint committees, and the Conduct, Rules and Revenue committees, aren't bound by them; the Joint Committee on Transportation keeps the second-chamber deadline. The calendar says its dates are subject to adoption of a concurrent resolution [SRC:legislature/calendar/2027_session-calendar.pdf p.1]. In 2025, both chambers adopted theirs by House Concurrent Resolution 15 [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1].",
+    "During the session the Governor has five weekdays to act, and a bill not returned in time becomes law without a signature; after the session adjourns, the Governor has 30 weekdays [SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/constitution/oregon-constitution.html]. Two-thirds of the members present in each chamber can override a veto [SRC:legislature/constitution/oregon-constitution.html].",
     "Not drawn: a bill still in committee when the session ends goes no further, marked \"In committee upon adjournment.\" in its history [SRC:legislature/olis/2025R1/api_2025r1_history_bills_5.json]."
   ]
 }

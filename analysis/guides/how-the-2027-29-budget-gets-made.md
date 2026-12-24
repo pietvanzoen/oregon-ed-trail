@@ -77,8 +77,8 @@ seven subcommittees [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.
   General Fund and Lottery amounts in the final bill are the ones staff recommended in May
   [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.3] [SRC:legislature/bills/2025R1_SB5516_enrolled.pdf p.1].
 
-The Legislature's draft 2027 session calendar sets a target end of June 17; its dates are subject to adoption of a
-concurrent resolution, and its committee deadlines don't apply to Ways and Means
+The Legislature's 2027 session calendar sets a target end of June 17. Its dates aren't final until both chambers
+adopt a resolution setting them, and its committee deadlines don't apply to Ways and Means
 [SRC:legislature/calendar/2027_session-calendar.pdf p.1]. Based on 2025, an explainer by the Oregon Public Defense
 Commission expects fiscal decisions in April and May and final votes in June
 [SRC:reference/2026-09-30_opdc-navigating-2027-session.pdf p.4].
@@ -88,9 +88,10 @@ the State School Fund, and the Legislature adopted $11.36 billion
 [SRC:gov/press/2024-12-02_releases-2025-27-budget.html] [SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1].
 
 The State School Fund bill takes the same path as any other bill: it has to pass both chambers in the same form
-before the Governor acts on it [SRC:legislature/process/how-an-idea-becomes-law_page.html]. Most bills don't get that
-far: of the 3,304 House and Senate bills with a history entry in 2025, 2,663 were still in committee or at a desk
-when the session adjourned (our estimate) [DER:bill_stages/bills_2025] [DER:bill_stages/bills_ended_2025].
+before the Governor acts on it [SRC:legislature/process/how-an-idea-becomes-law_page.html]. Many bills never reach
+the Governor. Our estimate from the Legislature's 2025 bill histories: of 3,304 House and Senate bills, 2,663 were
+still in committee, or waiting at a chamber's desk, when the session adjourned [DER:bill_stages/bills_2025]
+[DER:bill_stages/bills_ended_2025].
 
 <!-- site: visual how-a-bill-moves -->
 
