@@ -45,9 +45,8 @@ does, therefore pays at least the statutory minimum rate per weighted student.
 
 In 2025-26 the 20 virtual charters in the department's transparency report were about 4.2% of the statewide student
 count [DER:virtual_charters/admr_share_2025_26] and 3.4% of the weighted count
-[DER:virtual_charters/admw_share_2025_26]. Their weighted count is close to their raw count. That says little about
-the students themselves: a charter's poverty weight is copied from its sponsor [SRC:legislature/ors/ors338.html] (ORS
-338.157).
+[DER:virtual_charters/admw_share_2025_26]. The weighted count says little about how many of their students are in
+poverty: a charter's poverty weight is copied from its sponsor [SRC:legislature/ors/ors338.html] (ORS 338.157).
 
 Baker Web Academy, Fossil Charter School and Oregon Charter Academy are the three largest virtual charters by student
 count [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.1]
@@ -76,16 +75,16 @@ charter, Baker Web Academy, from the Baker School District 5J's 2025-26 service 
 does not pass through.
 
 In fall 2025, 61.6% of the 20 report charters' students were in K-8 [DER:virtual_charters/k8_share_fall_2025]. Using
-each school's own split, sponsors would keep about $36 million at the general minimums, by our estimate
-[DER:virtual_charters/sponsor_keep_gradesplit_2025_26]. Contracts may pay more than the minimum, which would lower
-that; the lower special-education minimums mean sponsors could keep more [SRC:legislature/ors/ors338.html] (ORS
-338.165).
+each school's own split, sponsors would keep about $36 million at the general minimums (80% for K-8, 95% for high
+school), by our estimate [DER:virtual_charters/sponsor_keep_gradesplit_2025_26]. Contracts may pay more than the
+minimum, which would lower that; the lower special-education minimums mean sponsors could keep more, though that part
+comes with the sponsor's duty to identify and serve those students [SRC:legislature/ors/ors338.html] (ORS 338.165).
 
 At the general minimums, with Oregon Charter Academy's grade split, Santiam Canyon, its sponsor, would keep about $3.9
 million a year, by our estimate [DER:virtual_charters/orca_keep_at_minimum_2025_26]. S&P Global Ratings' April 2026
 rating update on the district says it has received "about $1.5 million for sponsoring the virtual charter school" in
 recent years [SRC:districts/santiam-canyon/audit_santiam-canyon-sd-129j.pdf p.1], well below that; S&P doesn't say
-whether that is a yearly or a cumulative figure, so the contract is still needed to settle it.
+whether that is a yearly or a cumulative figure, so the contract is still needed to settle what Santiam Canyon keeps.
 
 ### Baker's agreement pays the general minimums on the Charter Schools Rate
 
@@ -106,7 +105,7 @@ College, another of its charters, estimated at $3,435,625 for 2025-26
 [SRC:districts/baker-5j/2025-26_service-agreement_baker-charter-schools.pdf p.1]
 [SRC:districts/baker-5j/2025-26_service-agreement_baker-charter-schools.pdf p.2]. The agreement doesn't split those
 costs between the two charters or say which money pays for them. It had the academy cover up to $56,100 of payroll for
-one new special-education position [SRC:districts/baker-5j/2025-26_service-agreement_baker-charter-schools.pdf p.1].
+a new special-education position [SRC:districts/baker-5j/2025-26_service-agreement_baker-charter-schools.pdf p.1].
 
 ### What the state audits found
 
@@ -121,7 +120,8 @@ follow-up found sponsor standards had not been raised
 
 The Oregon Journalism Project's figures (about 31,000 students in "online programs", 76 virtual schools) are as of the
 article (November 2026) and use its own definitions [NEWS:NEWS-20261103-wweek-1], so they are not comparable
-one-for-one with the charter student count.
+one-for-one with the charter student count. The Quality Education Model report doesn't say how it defines a virtual
+school, so its count of 52 [SRC:ode/qec/2026_qem_report.pdf p.16] isn't either.
 
 Nyssa's online program, the Oregon Journalism Project's main example, is set up by the district with a for-profit
 company [NEWS:NEWS-20261103-wweek-1] and isn't in the department's virtual charter report
@@ -176,16 +176,14 @@ None of these can be sized from the archived documents.
 
 ### Still to find
 
-- The actual pass-through percentages for Fossil Charter School and Oregon Charter Academy. Public records requests
+- What the sponsoring districts keep for Fossil Charter School and Oregon Charter Academy. Public records requests
   have been made.
-- A written 2026-27 agreement for Baker: the archived one runs through June 30, 2026
+- A 2026-27 agreement for Baker: the archived one runs through June 30, 2026
   [SRC:districts/baker-5j/2025-26_service-agreement_baker-charter-schools.pdf p.2].
 - An official dollar total for State School Fund money paid for virtual charter students: the department says it
   doesn't publish one [SRC:ode/correspondence/2026-11-24_ode-ssf-coordinator-reply_charter-schools-rate.txt].
 - A status report on the Secretary of State's audit later than the 2019 follow-up.
-- Any proposal on virtual schools from Gov. Tina Kotek: as of Dec. 1, 2026, none is in the archive. Her 2027-29
-  recommended budget, released that day, names no virtual or online charter item in its education section or summary
-  book [SRC:gov/budget/2027-29_gb_education.pdf] [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf].
+- Any proposal on virtual schools from Gov. Tina Kotek: as of Dec. 1, 2026, none is in the archive.
 - What the charters' operators spend the money on, and outcomes.
 
 ## What the sources say
@@ -421,7 +419,11 @@ None of these can be sized from the archived documents.
 - The article also reports families who say online school works for them [NEWS:NEWS-20261103-wweek-1].
 - Gov. Tina Kotek's statement to the Oregon Journalism Project said she "is actively reviewing the state's current
   approach to virtual education" [NEWS:NEWS-20261103-wweek-1].
-- Kotek's 2027-29 recommended budget, released Dec. 1, 2026, names no virtual or online charter item in its education
+
+### The governor's 2027-29 recommended budget
+
+- Gov. Tina Kotek's 2027-29 recommended budget, released Dec. 1, 2026
+  [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html], names no virtual or online charter item in its education
   section or summary book [SRC:gov/budget/2027-29_gb_education.pdf]
   [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf].
 
