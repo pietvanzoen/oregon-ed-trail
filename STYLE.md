@@ -36,7 +36,8 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
 - **A topic page's opening.** Every topic page has to work for a parent who has never heard of the subject. The
   opening is `## Analysis` up to the end of its first `###` section: a short lead before the first `###`, then that
   section (with no `###`, the first two paragraphs). In plain words, in whatever order reads best, it says:
-  - **What the thing is.** A part page also gives one sentence on the overview's subject.
+  - **What the thing is.** A part page also says in a few words what the overview's subject is ("the formula that shares
+    state school money among districts").
   - **Where the money goes:** who pays, who gets it and what decides how much. A page that isn't about a payment (test
     results, accountability) says what the thing measures or decides, and for whom.
   - **The takeaway:** the one finding a reader should be able to repeat to another parent. It says what happens or

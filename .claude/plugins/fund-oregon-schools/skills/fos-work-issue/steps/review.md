@@ -13,9 +13,10 @@ PR's Review section. It reads each changed page whole and says what to cut or mo
 word-for-word moves only) and record why for each one you decline. A missing part is new text, not a cut:
 
 - **The opening lacks a part:** write it in this PR, a trim included. On a trim, use only documents already archived,
-  and list the new sentences apart from the cuts (`steps/pr.md`); if none states it, list it under **Moved out** with a
-  follow-up issue. Then start a fresh page editor for the cold read and check 6 only, so someone new to the page
-  confirms the opening now works.
+  and list the new sentences apart from the cuts (`steps/pr.md`). If no source states it, list it under **Moved out**
+  with a follow-up issue. If you wrote sentences, start one fresh page editor before the three reviewers, with this line
+  added to its prompt: "Do only the cold read and check 6, and report only the opening table." If it still can't tell,
+  fix the opening once more, don't start a third, and say so in the PR's Review section.
 - **A status section lacks a part:** on a research PR, write it. On a trim PR, ask the maintainer whether to write it
   now or later; with no one to ask, list it under **Moved out** with a follow-up issue and in the **Needs you** line
   (`steps/pr.md`).

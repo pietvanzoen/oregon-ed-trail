@@ -27,13 +27,13 @@ cat "$d.before" "$d.after"   # word counts before and after; an error or nothing
 If the clone or fetch fails with HTTP 429 (too many concurrent transfers), wait 5 seconds and retry once.
 
 **Before anything else, the cold read.** Don't open the issue, `STYLE.md` or the page itself yet. For each topic page
-whose `## Analysis` the branch changes, print only its H1 and its opening (the lead and the first `###` section):
+in the `--stat` list, print only its H1 and its opening (the lead and the first `###` section):
 
 ```bash
 awk '/^# /{print} /^## Analysis/{p=1;next} /^## /{p=0} p&&/^### /&&++n==2{exit} p' analysis/topics/<page>.md
 ```
 
-If the page has no `###`, stop after two paragraphs. Read as a parent who has never heard of the subject, and use
+The page's `summary` doesn't count. If the page has no `###`, stop after two paragraphs. Read as a parent who has never heard of the subject, and use
 nothing you know from elsewhere. Write down, in one plain sentence each, or "can't tell": what is this thing? Where
 does the money go (or, if the page isn't about a payment, what does it measure or decide, and for whom)? What would
 you tell another parent? Keep these answers as written for check 6.
@@ -68,7 +68,7 @@ say" only to see where moved text would land.
    event the timeline doesn't list.
 6. **Opening.** Report your three cold-read answers for each page. A "can't tell", or an answer the rest of the page
    contradicts, is a finding: name the missing piece (what it is, where the money goes, the takeaway; on a part page,
-   also the sentence on the overview's subject) and the line that already states it, in Our analysis or "What the
+   also a few words on what the overview's subject is) and the line that already states it, in Our analysis or "What the
    sources say", if one does. Also flag technical detail or news in the opening, and a later section that a newcomer
    needs earlier: say where it should move. `STYLE.md`'s section order is a default, so flag a section only when its
    place makes the page harder to follow. Never draft the missing sentences.
