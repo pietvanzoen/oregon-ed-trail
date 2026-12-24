@@ -163,13 +163,7 @@ function renderGroupTable(id, caption, head, body, note = "") {
   const cells = head.map((h) => `<th scope="col">${h}</th>`).join("");
   return `<details class="viz-fns calc-group"><summary id="${id}-h">${caption}</summary><section class="scroll" tabindex="0" aria-labelledby="${id}-h"><table class="calc-groups" aria-labelledby="${id}-h"><thead><tr>${cells}</tr></thead><tbody id="${id}">${body}</tbody></table></section>${note}</details>`;
 }
-const STUDENT_HEAD = [
-  "Students",
-  "Count",
-  "Change per student",
-  "More",
-  "Less",
-];
+const STUDENT_HEAD = ["Students", "Count", "Change per student", "More", "Less"];
 // the size and locale tables' columns, after the first
 const GROUP_HEAD = ["Districts", "Get more", "Get less", "No change", "Total change", "Change, % of funding"];
 
