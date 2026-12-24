@@ -39,9 +39,8 @@ General Purpose Grant divided by the current-year weighted count, $11,514
 [DER:virtual_charters/north_bend_gpg_per_current_admw], rather than the extended count. The department has since
 confirmed that calculation [SRC:ode/correspondence/2026-11-24_ode-ssf-coordinator-reply_charter-schools-rate.txt].
 Because the extended count is the greater of the two years' counts, a rate on the current-year count can't be lower
-than the grant rate. In our analysis, a contract
-that pays 80% and 95% of the Charter Schools Rate, as Baker's does, therefore pays at least the statutory minimum rate
-per weighted student.
+than the grant rate. In our analysis, a contract that pays 80% and 95% of the Charter Schools Rate, as Baker's does,
+therefore pays at least the statutory minimum rate per weighted student.
 
 ### Online charters were about 4% of the statewide student count in 2025-26
 
@@ -74,10 +73,10 @@ charter, Baker Web Academy, from the Baker School District 5J's 2025-26 service 
 [SRC:districts/baker-5j/2025-26_service-agreement_baker-charter-schools.pdf p.1]. A district sponsor keeps whatever it
 does not pass through.
 
-In fall 2025, 61.6% of the students of the 20 charters in the department's virtual charter report were in K-8 [DER:virtual_charters/k8_share_fall_2025]. Using
-each school's own split, sponsors would keep about $36 million at the statutory minimum
-[DER:virtual_charters/sponsor_keep_gradesplit_2025_26]. Contracts may pay more than the minimum, which would lower
-that.
+In fall 2025, 61.6% of the students of the 20 charters in the department's virtual charter report were in K-8
+[DER:virtual_charters/k8_share_fall_2025]. Using each school's own split, sponsors would keep about $36 million at the
+statutory minimum [DER:virtual_charters/sponsor_keep_gradesplit_2025_26]. Contracts may pay more than the minimum,
+which would lower that.
 
 At the statutory minimum, with Oregon Charter Academy's grade split, Santiam Canyon would keep about $3.9 million a
 year [DER:virtual_charters/orca_keep_at_minimum_2025_26]. S&P Global Ratings' April 2026 rating update on the district
@@ -128,8 +127,8 @@ pass-through minimums would not govern that arrangement.
 The Oregon Journalism Project's figure, that each student who leaves a brick-and-mortar school for a virtual one costs
 that school more than $11,000 [NEWS:NEWS-20261103-wweek-1], is in line with the 2025-26 General Purpose Grant per
 weighted student ($10,801-$11,397 among virtual charter sponsors
-[SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.191] [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.93]). It is mostly revenue that moves with the student
-between districts rather than a net cost to the system.
+[SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.191] [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.93]). It
+is mostly revenue that moves with the student between districts rather than a net cost to the system.
 
 ### None of the six 2025 bills that would have changed online charters' rules or funding left committee
 
@@ -141,14 +140,14 @@ widened access to or funding for virtual charters.
 
 Under the 3% rule, a district may refuse a student's move to a virtual charter it doesn't sponsor once more than 3% of
 its resident students attend one [SRC:legislature/ors/ors338.html]; HB 2144 would have changed how the rule is
-administered and had the department collect the enrollment data [SRC:legislature/bills/2025R1_HB2144_introduced.pdf p.1].
-Three would have loosened the 3% rule [SRC:legislature/bills/2025R1_SB562_introduced.pdf p.1]
-[SRC:legislature/bills/2025R1_SB633_introduced.pdf p.1] [SRC:legislature/bills/2025R1_SB647_introduced.pdf p.1].
-HB 2583 would have opened Student Investment Account grants to some or all virtual charters
-[SRC:legislature/bills/2025R1_HB2583_introduced.pdf p.1]
+administered and had the department collect the enrollment data
+[SRC:legislature/bills/2025R1_HB2144_introduced.pdf p.1]. Three would have loosened the 3% rule
+[SRC:legislature/bills/2025R1_SB562_introduced.pdf p.1] [SRC:legislature/bills/2025R1_SB633_introduced.pdf p.1]
+[SRC:legislature/bills/2025R1_SB647_introduced.pdf p.1]. HB 2583 would have opened Student Investment Account grants
+to some or all virtual charters [SRC:legislature/bills/2025R1_HB2583_introduced.pdf p.1]
 [SRC:legislature/olis/2025R1/297340_hb2583-staff-measure-summary.pdf p.1]. HB 3444 as introduced was about
-brick-and-mortar charters; its -1 and -2 amendments would have raised the virtual charter minimum to 95% and opened the
-account's grants to virtual charters [SRC:legislature/bills/2025R1_HB3444_introduced.pdf p.1]
+brick-and-mortar charters; its -1 and -2 amendments would have raised the virtual charter minimum to 95% and opened
+the account's grants to virtual charters [SRC:legislature/bills/2025R1_HB3444_introduced.pdf p.1]
 [SRC:legislature/olis/2025R1/294106_hb3444-staff-measure-summary.pdf p.1].
 
 ### What moving to an online charter does to other districts' shares
