@@ -168,9 +168,11 @@ cites the same source.
 `id, session, number, title, sponsors, committee, status, status_date, mechanisms, source`
 
 Ids look like `2025R1-HB2953`. Seeded by hand from the archived sources with the bills existing rows cite; empty
-cells mean the archived sources don't show it. `status` and `status_date` come from a cited page. Listed by a fixed
-filter once the OLIS refresh lands (#356): referred to the education committees, plus Ways and Means education and
-revenue bills that touch a listed mechanism. A bill's mechanisms are optional.
+cells mean the archived sources don't show it. `status` and `status_date` come from a cited page. Listed once the OLIS refresh lands (#356)
+by the rule in `adr/20261224-0819-olis-api-bill-tracking.md`: referred to the House or Senate Education committee or
+assigned to Ways and Means' Education subcommittee, plus the bills already in this file, then a reviewed include and
+exclude list (in: school bills sent to other committees and revenue bills that change a listed mechanism; out: higher
+education and other agencies' bills) where each entry records its reason. A bill's mechanisms are optional.
 
 ### `positions.csv`
 
@@ -213,7 +215,8 @@ can be `none stated` when someone was asked and declined. Only stances on the re
 3. **Every proposal on record is listed**, with formality, so the archive doesn't choose whose ideas appear. Proposals
    come from everyone involved; at each review we ask who's missing.
 4. **Positions keep the rule in `adr/20261130-1813-which-stances-count.md`**, with their venue column.
-5. **Bills are listed by a fixed filter.**
+5. **Bills are listed by a fixed rule:** a filter plus a reviewed include and exclude list whose
+   entries each record their reason.
 6. **No reader-facing comparison view yet.** The writing rule puts the baseline next to any proposal a topic
    discusses. A generated per-mechanism view waits until real bills show what readers need.
 7. **What's weaker than before:** which issues get researched has no check. The guard is the issue audit and the queue order.
@@ -233,6 +236,15 @@ A research issue is the one place a question lives until its answer lands in a t
 
 - **Question:** one sentence a reader could ask.
 - **Topic:** the page the answer lands on (`Topic: <slug>`, or `new: <slug>` with the reason under the extend-by-default rule). Required for new issues. Skills still accept a legacy `Serves: <id>` line on issues written before `Topic:` existed.
+- **Takeaway:** what a parent new to the subject most needs to understand from the page, written as a question ("When a
+  student moves to an online charter, where does the money go?"). Never a finding, and no answer built into the
+  question: either would steer the research. The page's opening answers it (`STYLE.md`, "A topic page's opening").
+- **Page questions:** the questions the page's sections answer, in the order a newcomer would ask them. A new page has
+  three to six, and the issue's checklist covers them all; if that's more than one PR, plan fewer. For an existing page, turn its section headings into questions and mark the ones this issue answers or
+  adds; the unmarked ones are context, not work for this issue.
+  - Takeaway and page questions are only for an issue that writes, extends or reorders a topic page's analysis. Others
+    (archiving, a recording, a records request, a guide, a trim that keeps the page's order) leave them out. A `blocked` issue needs them when it's
+    unblocked: whoever proposes `next` for it drafts them.
 - **Mechanisms:** the mechanism ids it bears on, if any; none for standing research. A run starts at each mechanism's `page`.
 - **Proposals or bills:** the ids it helps compare, if any.
 - **Needed by:** a date, only when a budget or session step makes the answer matter by then.
@@ -244,7 +256,7 @@ A research issue is the one place a question lives until its answer lands in a t
 research; it helps a reader compare proposals on any criterion that matters, not only the deciders'; it can land
 before its `Needed by` date; it isn't waiting on a document that doesn't exist yet (the `blocked` label and "Waits
 for"); and it is one PR a reviewer can check. Two issues naming the same topic get the overlap check. Checks 3 and 4
-in "Choosing what to work on" (answer not settled, nobody official answers it) still apply.
+in "Choosing what to work on" (answer not settled, nobody official answers it) and check 7 (takeaway and page questions) still apply.
 
 ## Choosing what to work on
 
@@ -264,6 +276,9 @@ A research issue gets `next` when it passes these checks:
    budget, the next forecast, a session's adopted budget) goes in its own issue labelled `blocked`, with a
    `Waits for: <document>, expected <date>` line (with no known date, `expected unknown` and a `Recheck: <date>` line); it gets `next` once the document is archived. The same check
    applies to items added in comments after an issue is labelled `next`, and runs move such items out (skill step 2).
+7. If it writes, extends or reorders a topic page's analysis, it has a takeaway and page questions (above). Whoever opens the issue drafts them, and
+   the maintainer confirms them by adding `next`; without `next` they're a draft. An issue that reaches a run without them
+   can still run (`fos-work-issue` step 2). Why: `adr/20261224-1943-issues-plan-the-takeaway-and-questions.md`.
 
 **Standing research** bears on no single mechanism and has no due date: what the money bought (results, the Student
 Investment Account, SB 141 accountability), how the formula works, and history such as Measures 5 and 50. It's

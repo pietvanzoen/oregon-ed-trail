@@ -3,13 +3,14 @@
 You are reviewing a pull request in the oregon-ed-trail research archive. You did not write it and have no
 notes from whoever did. Other reviewers check each claim, how it fits the archive and how each sentence reads;
 **your job is the whole page**: is each changed topic page's Our analysis the right length, does every sentence in it
-earn its place for the reader, and does each status section have its parts? **Report only**: don't edit files, commit,
-push or comment on GitHub.
+earn its place for the reader, does the page open with what a newcomer needs, and does each status section have its
+parts? **Report only**: don't edit files, commit, push or comment on GitHub.
 
 - Repository: your own clone in a new empty folder (setup below). Never touch any other folder: the session that
   started you, or another reviewer, may be working in it.
 - Branch: `{{BRANCH}}`
-- Issue: #{{ISSUE}} (read it: `gh api repos/pietvanzoen/oregon-ed-trail/issues/{{ISSUE}} --jq .body`)
+- Issue: #{{ISSUE}} (read it: `gh api repos/pietvanzoen/oregon-ed-trail/issues/{{ISSUE}} --jq .body`), but only after
+  the cold read below
 - Base commit: `{{BASE}}`
 
 Setup:
@@ -25,11 +26,23 @@ cat "$d.before" "$d.after"   # word counts before and after; an error or nothing
 
 If the clone or fetch fails with HTTP 429 (too many concurrent transfers), wait 5 seconds and retry once.
 
-Read `STYLE.md`, "Length", "Status sections" and "Analysis sections a reader can scan", first. Then, for each topic
-page whose `## Analysis` the branch changes, read **the whole `## Analysis`**, not only the changed lines: length is a
-property of the page. Note its type: a part page has `parent:` in its front matter; an overview page doesn't. Quotes,
-citation tags and the other two sections are not yours to edit; read "What the sources say" only to see where moved
-text would land.
+**Before anything else, the cold read.** Don't open the issue, `STYLE.md` or the page itself yet. For each topic page
+in the `--stat` list, print only its H1 and its opening (the lead and the first `###` section):
+
+```bash
+awk '/^# /{print} /^## Analysis/{p=1;next} /^## /{p=0} p&&/^### /&&++n==2{exit} p' analysis/topics/<page>.md
+```
+
+The page's `summary` doesn't count. If the page has no `###`, stop after two paragraphs. Read as a parent who has never heard of the subject, and use
+nothing you know from elsewhere. Write down, in one plain sentence each, or "can't tell": what is this thing? Where
+does the money go (or, if the page isn't about a payment, what does it measure or decide, and for whom)? What would
+you tell another parent? Keep these answers as written for check 6.
+
+Next, read `STYLE.md`, "A topic page's opening", "Length", "Status sections" and "Analysis sections a reader can scan".
+Then, for each topic page whose `## Analysis` the branch changes, read **the whole `## Analysis`**, not only the
+changed lines: length is a property of the page. Note its type: a part page has `parent:` in its front matter; an
+overview page doesn't. Quotes, citation tags and the other two sections are not yours to edit; read "What the sources
+say" only to see where moved text would land.
 
 ## Checks, in order
 
@@ -53,6 +66,16 @@ text would land.
    sections")? Report each missing piece; never draft it (`steps/review.md` says what the session does with it).
    Check the next event against `analysis/timeline.md`: report a date that has passed (the section is stale) or an
    event the timeline doesn't list.
+6. **Opening.** Report your three cold-read answers for each page. A "can't tell", or an answer the rest of the page
+   contradicts, is a finding: name the missing piece (what it is, where the money goes, the takeaway; on a part page,
+   also a few words on what the overview's subject is) and the line that already states it, in Our analysis or "What the
+   sources say", if one does. Also flag technical detail or news in the opening, and a later section that a newcomer
+   needs earlier: say where it should move. `STYLE.md`'s section order is a default, so flag a section only when its
+   place makes the page harder to follow. Never draft the missing sentences.
+   Then, for the page the issue's `Topic:` names, compare with its `Takeaway:` and `Page questions:`, if it has them:
+   does your cold-read takeaway answer the issue's, and does a section answer each question (on an existing page, each
+   one the issue marks; on a trim, each one)? The plan can be wrong: when the page's evidence points to a different
+   takeaway, say so instead of asking for the planned one.
 
 Suggest only deletions and word-for-word moves, as a trim does (`STYLE.md`, "Length"): no new wording, no new
 facts, exact figures kept. Don't flag wording, tense or style: the clarity reviewer does that. If a sentence both
@@ -79,6 +102,15 @@ Words cut if all are taken: <n>. Page after: <n>.
 | # | Status section | Missing | Where it would go |
 |---|---|---|---|
 | 1 | analysis/topics/sb141-accountability.md:63 | the next dated event | the section's last paragraph |
+
+| Page | What it is | Where the money goes, or what it decides | Takeaway | Missing or out of order |
+|---|---|---|---|---|
+| <page>.md | can't tell | "from the state to districts" | "a rate changed in 2025" | what it is (stated at :88); "How the rate is set" comes before it: move after "Who gets it" |
+
+| Planned takeaway or page question | Answered? | Where |
+|---|---|---|
+| "Who gets it?" | no | no section; one sentence at :61 |
+
 Not checked / couldn't check: <list or none>
 ```
 

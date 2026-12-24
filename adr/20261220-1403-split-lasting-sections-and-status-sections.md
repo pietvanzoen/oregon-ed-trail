@@ -1,6 +1,6 @@
 # Split only lasting sections; status sections keep a set shape on their overview
 
-Status: accepted (2026-12-20, PR #567). Amends [20261213-2348-overview-and-part-topic-pages.md](20261213-2348-overview-and-part-topic-pages.md) and [20261219-1527-topic-page-length.md](20261219-1527-topic-page-length.md)
+Status: accepted (2026-12-20, PR #567). Amends [20261213-2348-overview-and-part-topic-pages.md](20261213-2348-overview-and-part-topic-pages.md) and [20261219-1527-topic-page-length.md](20261219-1527-topic-page-length.md). Amended by [20261224-1921-topic-pages-open-for-a-newcomer.md](20261224-1921-topic-pages-open-for-a-newcomer.md) (a trim may write a missing opening)
 
 ## Context
 `STYLE.md`, "Length" said an overview section past about 600 words becomes a part page, and the page editor's worked
