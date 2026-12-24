@@ -361,7 +361,7 @@ export function buildShareGroups(rows, shares) {
   });
 }
 
-// "Who gains and loses" sentences (#534): thresholds checked by the sweep test and stated on the method page
+// "Who gains and loses" summary (#534): thresholds checked by the sweep test and stated on the method page
 export const SPREAD_MIN = 0.2; // percentage points between a grouping's highest and lowest group
 export const END_MIN_DISTRICTS = 5; // a smaller group is never an end
 export const STILL_BELOW = 0.05; // a group whose percent is under this in size doesn't move
@@ -381,7 +381,7 @@ function getEndMode(g) {
   return (g.total > 0 && g.down > g.up) || (g.total < 0 && g.up > g.down) ? "against" : "normal";
 }
 
-// a grouping's highest and lowest eligible groups and whether they are worth a sentence: a spread of SPREAD_MIN with the
+// a grouping's highest and lowest eligible groups and whether they are worth naming: a spread of SPREAD_MIN with the
 // ends pointing opposite ways, or one that doesn't move
 function findEnds(rows) {
   const eligible = rows.filter((g) => g.n >= END_MIN_DISTRICTS);
@@ -394,7 +394,7 @@ function findEnds(rows) {
   return spread >= SPREAD_MIN - 1e-9 && (opposite || still) ? { spread, high, low } : undefined;
 }
 
-// the sentence after the comparisons: the 20,000-or-more group when it lies outside a shown size comparison, or what the
+// the bullet after the comparisons: the 20,000-or-more group when it lies outside a shown size comparison, or what the
 // tables hold when no grouping qualifies
 function findContext(groupings, comparisons) {
   if (!comparisons.length) {
@@ -409,7 +409,7 @@ function findContext(groupings, comparisons) {
 }
 
 /**
- * What the paragraph names: up to two comparisons ranked by spread, then the context sentence.
+ * What the summary names: up to two comparisons ranked by spread, then the context bullet.
  * @param {{key: string, rows: any[]}[]} groupings size, locale, then the shares, rows from buildGroups()
  * @param {string[]} candidates getCandidates()
  * @returns {{moved: boolean, comparisons: any[], context: any}} moved: any change shows as $1 or more

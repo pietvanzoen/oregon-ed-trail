@@ -499,8 +499,7 @@ export function renderWeightEffectsTable(effects, id) {
   return `<section class="scroll" tabindex="0" aria-labelledby="${id}-cap"><table class="calc-groups"><caption id="${id}-cap" class="vh">Each weight raised by 0.1: weighted students added, money moved and share moved</caption><thead><tr><th scope="col">Weight raised by 0.1</th><th scope="col">Weighted students added</th><th scope="col">Money moved</th><th scope="col">Share moved</th><th scope="col">Get more</th><th scope="col">Get less</th></tr></thead><tbody id="${id}">${renderWeightEffects(effects)}</tbody></table></section>`;
 }
 
-// "Who gains and loses" summary (#534): the picks from calculator-results.js's findComparisons() as a fixed list, one
-// bullet for each group, no model and nothing random.
+// "Who gains and loses" summary (#534): findComparisons() picks as fixed bullets, one per group, nothing random.
 const SHARE_RANKS = {
   "Lowest quarter": "Lowest",
   "Second quarter": "Second-lowest",
