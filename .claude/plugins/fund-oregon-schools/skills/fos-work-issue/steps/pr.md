@@ -7,6 +7,8 @@ pull picks up a merge of main the `merge-main-into-prs` Action may have pushed t
 the branch is already pushed and the fetch bot pushes to it too). `analysis/updates.csv`, `analysis/glossary.csv`,
 `sources/_queue.csv`, `sources/_manifest.jsonl` and `sources/_versions_log.csv` merge on their own, keeping both
 sides' lines (`merge=union` in `.gitattributes`); if `make check` then reports a row twice, keep the right version.
+Two bumps of the plugin's version (`plugin.json`) also merge on their own, to the higher one plus one patch step, once
+you've run `make merge-driver` in the clone; run it before the merge if your branch changes the plugin.
 Other conflicts are nearly always in files both sides add rows or sections to: `analysis/positions.csv`,
 `analysis/proposals.csv`, and the folder list in `.claude/rules/sources.md`. Keep both sides' lines, drop only exact
 duplicates, and keep the CSV header once. Then run `make derive`, commit any change in `analysis/derived/`, and run

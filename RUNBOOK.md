@@ -46,10 +46,11 @@ account's token, pull requests: write on this repo only); a `vetted` label. The 
 GitHub won't merge a PR with a conflict, and its merge button ignores `merge=union` (`.gitattributes`), so two PRs
 that each add a row to `analysis/updates.csv`, the glossary, the queue or the manifest would block each other. After
 each push to `main`, and hourly, the `merge-main-into-prs` Action merges `main` into every open PR GitHub marks as
-conflicting, with git (where union applies), reruns `make derive`, and pushes with `FETCH_DEPLOY_KEY` so the PR's
+conflicting, with git (where union applies, and two bumps of the plugin's version become the higher one plus one patch step:
+`make merge-driver`, `tools/merge_plugin_version.py`), reruns `make derive`, and pushes with `FETCH_DEPLOY_KEY` so the PR's
 checks rerun. Run it by hand from the Actions tab (`workflow_dispatch`). A conflict git can't resolve gets the
 `merge-conflict` label, which the next run removes once the PR merges cleanly: merge `main` into the branch
-yourself. The push, like any, removes a `vetted` label and dismisses an approval. Why: `adr/20261219-1305-union-merge-for-append-only-files.md`.
+yourself. The push, like any, removes a `vetted` label and dismisses an approval. Why: `adr/20261219-1305-union-merge-for-append-only-files.md`, `adr/20261224-2100-merge-driver-for-plugin-version.md`.
 
 ## Weekly refresh
 The Action re-fetches everything on Monday mornings. A changed document keeps its old copy in `<dir>/_prior/`
