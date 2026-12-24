@@ -5,8 +5,7 @@ import { escapeHtml } from "../../../assets/html.js";
 import { renderIcon } from "../../icons.js";
 import { formatSentenceStart, getFlowBoxes, getFlowGroups } from "./rows.js";
 
-// Each step with its citations, as a list under the diagram on its own page. An arrow reads in order: how the bill
-// gets there first, then "Next:" and the step it reaches, so the description never reads as the next step's
+// Each step with its citations, as a list under the diagram; an arrow's description comes before "Next:" so it never reads as the next step's
 export function buildFlowSteps(v) {
   const box = Object.fromEntries(getFlowBoxes(v).map((b) => [b.id, b]));
   const goes = (b) =>
@@ -87,6 +86,7 @@ export function renderFlow(v) {
       const stopH = (i) => (stops[i].length ? 10 + SLH * stops[i].length : 0);
       const iconH = (i) => (g.boxes[i].icon ? IC + ICG : 0);
       const bh = Math.max(...g.boxes.map((_, i) => 14 + iconH(i) + LH * lines[i].length + stopH(i)));
+      const arrowY = Math.min(...g.boxes.map((_, i) => bh - stopH(i))) / 2;
       let bx = x + (w - (g.boxes.length * bw + gap * (g.boxes.length - 1))) / 2;
       g.boxes.forEach((b, i) => {
         at[b.id] = {
@@ -99,6 +99,7 @@ export function renderFlow(v) {
           stopH: stopH(i),
           icon: b.icon,
           iconH: iconH(i),
+          arrowY,
           open: !!b.open,
         };
         bx += bw + gap;
@@ -124,10 +125,9 @@ export function renderFlow(v) {
       t = at[a.to];
     let d;
     if (s.y === t.y) {
-      // same row: side to side
-      // at the middle of the label area, above any stop line, so a bill that moves on doesn't leave from "Stops if"
+      // same row: side to side, at one height per group, above every stop line, so an arrow never leaves from stop text
       const [x1, x2] = s.x < t.x ? [s.x + s.w, t.x - 3] : [s.x, t.x + t.w + 3];
-      d = `M${x1} ${s.y + Math.min(s.h - s.stopH, t.h - t.stopH) / 2}H${x2}`;
+      d = `M${x1} ${s.y + s.arrowY}H${x2}`;
     } else {
       const x1 = spread(outs[a.from], a, s.x, s.w),
         y1 = s.y + s.h,

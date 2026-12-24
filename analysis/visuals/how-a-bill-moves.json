@@ -2,7 +2,7 @@
   "id": "how-a-bill-moves",
   "kind": "flow",
   "title": "How a bill becomes law",
-  "description": "Diagram of the steps an Oregon bill takes through both chambers' committees and floor votes to the Governor and a chapter number, with a source for each step.",
+  "description": "Diagram of the steps an Oregon bill takes to become law, through both chambers' committees and floor votes to the Governor, with a source for each step.",
   "columns": 3,
   "rows": [
     {
@@ -28,7 +28,7 @@
               "label": "Work session and committee vote",
               "cite": "[SRC:legislature/process/legislative-glossary_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_1.json]",
               "stop": {
-                "label": "Stops if not voted out before the session ends; most committees face an earlier deadline",
+                "label": "Stops if not voted out before the session ends; policy committees face an earlier deadline",
                 "cite": "[SRC:legislature/olis/2025R1/api_2025r1_history_bills_5.json] [SRC:legislature/calendar/2027_session-calendar.pdf p.1] [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1]"
               },
               "icon": "committee"
@@ -70,7 +70,7 @@
               "label": "Work session and committee vote",
               "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_4.json]",
               "stop": {
-                "label": "Stops if not voted out before the session ends; most committees face an earlier deadline",
+                "label": "Stops if not voted out before the session ends; policy committees face an earlier deadline",
                 "cite": "[SRC:legislature/olis/2025R1/api_2025r1_history_bills_5.json] [SRC:legislature/calendar/2027_session-calendar.pdf p.1] [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1]"
               },
               "icon": "committee"
@@ -97,13 +97,13 @@
           "boxes": [
             {
               "id": "concurrence",
-              "label": "If amended: the first chamber agrees, or a conference committee settles it",
+              "label": "If amended: the first chamber agrees, or a conference committee works out one version",
               "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_3.json]",
               "icon": "capitol"
             },
             {
               "id": "signed",
-              "label": "Signed by the presiding officers",
+              "label": "Signed by the House Speaker and Senate President",
               "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_4.json]",
               "icon": "signed"
             },
@@ -142,7 +142,7 @@
     {
       "from": "intro",
       "to": "hearing-1",
-      "label": "the presiding officer refers it to a committee; it can go on to a second one, such as Ways and Means",
+      "label": "the House Speaker or Senate President refers it to a committee; it can go on to a second one, such as Ways and Means",
       "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/process/legislative-glossary_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_3.json]"
     },
     {
@@ -154,7 +154,7 @@
     {
       "from": "committee-1",
       "to": "floor-1",
-      "label": "the committee reports it out, with or without amendments; amendments are printed into a new version, an engrossed bill",
+      "label": "the committee reports it out, with or without amendments; the amendments are printed, and the bill may be reprinted with them as an engrossed bill",
       "cite": "[SRC:legislature/olis/2025R1/api_2025r1_history_bills_2.json] [SRC:legislature/process/legislative-glossary_page.html]"
     },
     {
@@ -166,7 +166,7 @@
     {
       "from": "intro-2",
       "to": "hearing-2",
-      "label": "the presiding officer assigns it to a committee",
+      "label": "the Senate President or House Speaker assigns it to a committee",
       "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html]"
     },
     {
@@ -190,13 +190,13 @@
     {
       "from": "floor-2",
       "to": "signed",
-      "label": "if it passed unchanged",
+      "label": "if it passed unchanged; the Chief Clerk of the House or Secretary of the Senate also signs",
       "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html]"
     },
     {
       "from": "concurrence",
       "to": "signed",
-      "label": "once both chambers have passed the same version",
+      "label": "once both chambers have passed the same version; the Chief Clerk of the House or Secretary of the Senate also signs",
       "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html]"
     },
     {
@@ -208,14 +208,14 @@
     {
       "from": "governor",
       "to": "chapter",
-      "label": "if the Governor signs it, doesn't return it in time, or a veto is overridden, the act is filed with the Secretary of State, who assigns the chapter number",
-      "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/constitution/oregon-constitution.html]"
+      "label": "once signed, the act is filed with the Secretary of State, who assigns it an Oregon Laws chapter number",
+      "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html]"
     }
   ],
   "notes": [
     "A bill can start in either chamber, except that a bill raising revenue must start in the House [SRC:legislature/constitution/oregon-constitution.html].",
-    "Committee deadlines in the Legislature's 2027 session calendar: committees must vote bills out by April 7 in the first chamber and May 21 in the second. Ways and Means and other joint committees, and the Conduct, Rules and Revenue committees, aren't bound by them; the Joint Committee on Transportation keeps the second-chamber deadline. The calendar says its dates are subject to adoption of a concurrent resolution [SRC:legislature/calendar/2027_session-calendar.pdf p.1]. In 2025, both chambers adopted theirs by House Concurrent Resolution 15, which also let each chamber's rules set other timelines for priority measures and some others [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1] [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.2].",
-    "During the session the Governor has five weekdays to act, and a bill not returned in time becomes law without a signature; after the session adjourns, the Governor has 30 weekdays [SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/constitution/oregon-constitution.html].",
+    "Committee deadlines in the Legislature's 2027 session calendar: committees must vote bills out by April 7 in the first chamber and May 21 in the second. Ways and Means and other joint committees, and the Conduct, Rules and Revenue committees, aren't bound by them; the Joint Committee on Transportation keeps the second-chamber deadline. The calendar says its dates are subject to adoption of a concurrent resolution [SRC:legislature/calendar/2027_session-calendar.pdf p.1]. In 2025, both chambers adopted theirs by House Concurrent Resolution 15, which also let each chamber's rules set other timelines for priority measures, measures approved by the presiding officers or by joint committees, and budget measures approved by Ways and Means [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1] [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.2].",
+    "During the session the Governor has five full weekdays to act, and a bill not returned in time becomes law without a signature; after the session adjourns, the Governor has 30 full weekdays [SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/constitution/oregon-constitution.html].",
     "A committee can recommend a bill without holding its own hearing: in 2025 the House sent Senate Bill 5516, the State School Fund bill, to Ways and Means, a joint committee that had already heard it, and the committee recommended it the next day [SRC:legislature/olis/2025R1/api_2025r1_history_bills_3.json] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_4.json]."
   ]
 }

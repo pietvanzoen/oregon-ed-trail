@@ -421,7 +421,7 @@ describe("flow", () => {
       ],
       arrows: [{ from: "a", to: "b", label: "x" }],
     };
-    // both boxes 59 tall (B's stop adds 10 + 16); the label area is 33, so the arrow runs at 34 + 33 / 2
+    // both boxes 59 tall (B's stop adds 10 + 16); the label area is 33, so the arrow runs at 34 + 33 / 2; boxes 24 apart (ARROW_GAP): 168 + 200 = 368, 392 - 3 = 389
     assert.ok(renderFlow(two).includes('<path class="fs-arrow" d="M368 50.5H389"'));
   });
   it("starts an arrow label as a sentence: capital first letter, closing punctuation dropped", () => {
