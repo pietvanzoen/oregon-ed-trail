@@ -8,6 +8,11 @@ export function escapeRegex(t) {
   return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+// Two rows' citation tags, each once
+export function formatBothSources(a, b) {
+  return [...new Set(`${a} ${b}`.match(TAG_RE))].join(" ");
+}
+
 export function toPlainText(s) {
   return s
     .replace(TAG_RE, "")
@@ -61,6 +66,10 @@ export function formatApMonth(iso) {
   const [y, m] = iso.split("-").map(Number);
   return `${MONTH[m - 1]} ${y}`;
 }
+// A date as precise as the data gives it: "Dec. 1, 2026", "April 2026" or "2026"
+export function formatApAnyDate(d) {
+  return d.length === 10 ? formatApDate(d) : d.length === 7 ? formatApMonth(d) : d;
+}
 // Python-Markdown's toc slugify: drop tags and punctuation, spaces to hyphens
 export function toSlug(h) {
   return h
@@ -95,6 +104,9 @@ function formatMinus(s) {
 // One money formatter, so every chart writes money the same way. Styles: exact ($1,234.5 million), bar ($184.9 million
 // for whole dollars), step ($185 million), node ($9.9 billion) and table ($43.6 million).
 // shortcut: node and table take $M only (the sankey checks its rows), until another chart uses them
+export function isMoneyUnit(unit) {
+  return /\$|USD|million|billion/.test(unit);
+}
 export function formatAmount(value, unit, style = "exact") {
   const n = Number(value);
   if (style === "node")
@@ -104,7 +116,9 @@ export function formatAmount(value, unit, style = "exact") {
   if (style === "table") return `$${formatThousands(n.toFixed(1))} million`;
   if ((style === "bar" || style === "step") && unit === "$" && Math.abs(n) >= 1e6)
     return formatMinus(`$${formatThousands((n / 1e6).toFixed(style === "step" ? 0 : 1))} million`);
-  if (unit === "%") return formatMinus(`${value}%`);
+  if (unit === "%" || unit === "percent") return formatMinus(`${value}%`);
+  // a {derived/...} ref to a count in a note would otherwise print with a $ ("$8,666 students")
+  if (!isMoneyUnit(unit ?? "$")) return formatMinus(`${formatThousands(String(value))} ${unit}`);
   return formatMinus(
     `$${formatThousands(String(value))}${{ $M: " million", $B: " billion", $: "" }[unit] ?? ` ${unit}`}`,
   );

@@ -54,6 +54,7 @@ export function computeSummary({ rows, holdHarmless, ratio }, pot) {
 }
 
 // The special education cap box: a percent of ADMr, or "none"
+export const CAP_VALUES = [...Array.from({ length: 10 }, (_, i) => String(11 + i)), "none"];
 export function formatCapValue(cap) {
   return cap === Infinity ? "none" : String(Math.round(cap * 100));
 }

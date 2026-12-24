@@ -1,6 +1,6 @@
 name: watch-sources
 
-# Finds new school-funding press releases and bills, and education committee hearings, on the feeds in
+# Finds new school-funding press releases, newsletters, bills and officials' videos, and education and budget committee hearings, on the feeds in
 # watch/feeds.csv and archived documents whose text changed in the weekly refresh (tools/watch_sources.py), adds them to the open
 # `watch-digest` issue (or opens one), and commits watch/seen.txt. Triage of the digest happens in a separate
 # session (RUNBOOK, "Watched feeds"). Runs on GitHub's runners because cloud sandboxes usually can't reach
@@ -9,7 +9,7 @@ name: watch-sources
 on:
   workflow_dispatch:
   schedule:
-    - cron: "43 16 * * *"   # daily ~8-9am Pacific; on Mondays after fetch-sources' weekly refresh (14:17 UTC)
+    - cron: "7 2 * * *"    # daily ~6-7pm Pacific, inside the Legislature API's evening window for full refreshes (adr/20261224-0819); Monday evening's run follows fetch-sources' weekly refresh (Mon 14:17 UTC)
 
 permissions:
   contents: write
@@ -37,10 +37,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          printf '\n_Found %s by the watch-sources Action. Triage: RUNBOOK, "Watched feeds"._\n' "$(date -u +%F)" >> digest.md
+          printf '\n_Found %s by the watch-sources Action. Triage: RUNBOOK, "Watched feeds"._\n' "$(TZ=America/Los_Angeles date +%F)" >> digest.md
           # Hearing MP3 links are copied from the player by hand (adr/20261218-1506-hearing-audio-links-by-hand.md); the mention emails the owner.
-          if grep -q '^### New hearings' digest.md; then
-            sed -i "1i @${GITHUB_REPOSITORY_OWNER}: new hearings listed (copy the MP3 link of any worth keeping from its player into the queue).\n" digest.md
+          # Videos are saved on the owner's Mac (tools/save_youtube.py), so they get the mention too.
+          if grep -q '^### New \(hearings\|videos\)' digest.md; then
+            sed -i "1i @${GITHUB_REPOSITORY_OWNER}: new hearings or videos listed. For any worth keeping, copy a hearing's MP3 link from its player into the queue, or save a video with tools/save_youtube.py (RUNBOOK, \"Hearing video\").\n" digest.md
           fi
           # GitHub caps a comment at 65,536 characters; the first run on a session's filed bills can pass that
           split -C 59000 -d digest.md digest-part-
@@ -52,7 +53,7 @@ jobs:
             if [ -n "$n" ]; then
               gh api "repos/${GITHUB_REPOSITORY}/issues/${n}/comments" -F "body=@${part}" --jq .html_url
             else
-              n=$(gh api "repos/${GITHUB_REPOSITORY}/issues" -f title="Watch digest from $(date -u +%F)" \
+              n=$(gh api "repos/${GITHUB_REPOSITORY}/issues" -f title="Watch digest from $(TZ=America/Los_Angeles date +%F)" \
                 -F "body=@${part}" -f "labels[]=watch-digest" --jq .number)
             fi
           done

@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import subprocess
 import unittest
 
@@ -413,7 +414,14 @@ class CheckCitations(ArchiveTest):
                         {
                             "name": "S",
                             "span": 2,
-                            "boxes": [{"id": "c", "label": "C", "cite": "[SRC:gov/test_page.html]"}],
+                            "boxes": [
+                                {
+                                    "id": "c",
+                                    "label": "C",
+                                    "cite": "[SRC:gov/test_page.html]",
+                                    "stop": {"label": "Stops", "cite": "[SRC:gov/test_page.html]"},
+                                }
+                            ],
                         }
                     ]
                 },
@@ -440,13 +448,39 @@ class CheckCitations(ArchiveTest):
             {"from": "a", "to": "c", "label": "y"},
         ]
         visual(dict(flow, id="bad-flow", arrows=bad_arrows))
+        stopless = json.loads(json.dumps(flow))
+        stopless["rows"][1]["groups"][0]["boxes"][0]["stop"] = {"label": "Ends"}
+        visual(dict(stopless, id="bad-stop"))
+        unlabelled = json.loads(json.dumps(flow))
+        unlabelled["rows"][1]["groups"][0]["boxes"][0]["stop"] = "Ends"
+        visual(dict(unlabelled, id="string-stop"))
+        iconless = json.loads(json.dumps(flow))
+        iconless["rows"][1]["groups"][0]["boxes"][0]["icon"] = "gavel"
+        visual(dict(iconless, id="bad-icon-flow"))
+        visual(
+            dict(
+                flow,
+                id="long-tag",
+                arrows=[dict(flow["arrows"][0], tag="if it passed without any change")] + flow["arrows"][1:],
+            )
+        )
+        side_tag = [*flow["arrows"], {"from": "a", "to": "b", "label": "z", "cite": "[NEWS:NEWS-1]", "tag": "if so"}]
+        visual(dict(flow, id="side-tag", arrows=side_tag))
         visual(dict(flow, kind="pie"), "renamed")
         visual(dict(flow, id="wide", columns=1))
         self.write("analysis/data/h.csv", "a,2029-31,13,[SRC:gov/test_page.html]\n", mode="a")
         self.write("analysis/m.md", "<!-- site: visual gone -->\n", mode="a")
         r = self.run_tool("check_citations.py")
         out = r.stdout
-        assert r.returncode == 1 and out.count("ERROR") == 13, out
+        assert r.returncode == 1 and out.count("ERROR") == 18, out
+        assert "side-tag.json: arrow a -> b: a tag goes only on an arrow into another row" in out, out
+        assert "side-tag.json: arrow a -> b: a tag goes only on an arrow into another row" in out, out
+        assert "long-tag.json: arrow " in out and "a tag is text of 20 characters at most" in out, out
+        assert "bad-icon-flow.json: box " in out and "icon 'gavel' isn't in site-11ty/src/_includes/icons.js" in out, (
+            out
+        )
+        assert "string-stop.json: a box's stop must be an object with a label" in out, out
+        assert "bad-stop.json: stop 'Ends' has no citation" in out, out
         assert "wide.json: row 1's groups span more than 1 columns" in out and "wide.json: row 2's" in out, out
         assert "h.csv:4: id 'a' is empty or used twice" in out and "m.md:2: no visual gone" in out, out
         assert "bad.json: note has no citation" in out and "bar 'data/h/b' doesn't point to a row with a number" in out
@@ -694,7 +728,8 @@ class CheckCitations(ArchiveTest):
         )
 
     def test_page_length(self):
-        # STYLE.md "Length": an overview section past 600 words warns (split), a page past 1,300 warns (trim);
+        # STYLE.md "Length": an overview section past 600 words warns (trim, then split only a lasting section),
+        # a page past 1,300 warns (trim);
         # tags, comments and link targets aren't words; "(below)" pointers warn
         words = lambda n: " ".join(["word"] * n)
         tags = " [SRC:gov/test_page.html]" * 50 + " <!-- " + words(900) + " -->"
@@ -705,14 +740,33 @@ class CheckCitations(ArchiveTest):
         self.topic_page("part", f"{words(700)}\n\n### Rest\n\n{words(650)}", "parent: over\n")
         self.topic_page("fine", f"[{words(5)}](topics/over.md){tags}\n\n{words(590)} (sources below).")
         out = self.run_tool("check_citations.py").stdout
-        assert 'over.md: section "Big part" has 610 words' in out, out
+        assert 'over.md: section "Big part" has 610 words' in out and "split it only if" in out, out
         assert "over.md: Our analysis has" not in out, out
-        assert "total.md: Our analysis has 1,400 words" in out and "or move a section to a part page" in out, out
+        assert (
+            "total.md: Our analysis has 1,400 words" in out and "move a lasting section to a part page only if" in out
+        ), out
         assert 'part.md: section "Rest"' not in out and "part.md: Our analysis has 1,350 words" in out, out
         assert "fine.md:" in out and "(sources below)" in out, out
         assert not any("fine.md" in x and "words" in x for x in out.splitlines()), out
         out = self.run_tool("check_citations.py", "--lengths").stdout
         assert "over.md 760 610 " in out and "part.md 1350 700 " in out, out
+
+    def test_positions_heading_warns(self):
+        # STYLE.md "Positions": no section of positions anywhere on a topic page; the generated card lists them
+        self.topic_page(
+            "a",
+            "Text.\n\n### Positions on record\n\n- K said no.",
+            sources="#### Stances, 2026\n\n- F [SRC:gov/test_page.html].\n",
+        )
+        self.topic_page(
+            "b", "Text on the funding position of the state.\n\n### What the fund holds\n\n- **Balance.** B."
+        )
+        self.topic_page("c", "Text.\n\n- **Proposals.** P asked for $1.")
+        out = self.run_tool("check_citations.py").stdout
+        assert 'a.md:13: heading "Positions on record"' in out, out
+        assert 'a.md:19: heading "Stances, 2026"' in out, out
+        assert 'c.md:13: bullet "Proposals."' in out, out
+        assert not re.search(r"b\.md:\d+: (heading|bullet)", out), out
 
     def test_pr_keeps_citations(self):
         # --kept: a citation that leaves every topic page fails; moving it to another page passes
@@ -766,7 +820,7 @@ class CheckCitations(ArchiveTest):
         self.write(
             "analysis/data/h.csv",
             "id,amount_billion,source\nt,1.5,[SRC:gov/test_page.html]\np1,1.2,[SRC:gov/test_page.html]\n"
-            "p2,0.3,[SRC:gov/test_page.html]\nlow,1.0,[SRC:gov/test_page.html]\n",
+            "p2,0.3,[SRC:gov/test_page.html]\nlow,1.0,[SRC:gov/test_page.html]\ns80,80,[SRC:gov/test_page.html]\n",
         )
         self.write(
             "analysis/topics/t.md",
@@ -790,7 +844,7 @@ class CheckCitations(ArchiveTest):
                     "style": "broad",
                     "note": "Noted [SRC:gov/test_page.html]; see [why](topics/t.md#whether-grants-fill-the-12-billion).",
                     "parts": [
-                        {"ref": "data/h/p1", "label": "P1", "style": "estimate"},
+                        {"ref": "data/h/p1", "label": "P1", "style": "estimate", "share": "data/h/s80"},  # 1.2 / 1.5
                         {"ref": "data/h/p2", "label": "P2", "style": "added"},
                     ],
                 },
@@ -816,9 +870,10 @@ class CheckCitations(ArchiveTest):
                 "group": "G",
                 "note": "Uncited, with [a](topics/t.md#nope) and [b](data/h.md).",
                 "annotation": "{data/h/p2} more",
-                "parts": [{"ref": "data/h/low", "label": "L"}, {"ref": "data/h/p2"}],
+                "parts": [{"ref": "data/h/low", "label": "L", "share": "data/h/s80"}, {"ref": "data/h/p2"}],
             },
             {"label": "C", "group": "G"},
+            {"label": "D", "group": "G", "parts": [{"ref": "data/h/p1", "label": "P", "share": "data/h/s80"}]},
         ]
         bad = dict(
             ok, id="bad", bars=bad_bars, notes=["Has {data/h/gone} and {derived/t/x:unit} [SRC:gov/test_page.html]."]
@@ -826,7 +881,7 @@ class CheckCitations(ArchiveTest):
         visual(dict(bad, panels=[]))
         r = self.run_tool("check_citations.py")
         out = r.stdout
-        assert r.returncode == 1 and out.count("ERROR") == 12, out
+        assert r.returncode == 1 and out.count("ERROR") == 14, out
         assert "bad.json: bar charts have no panels; put the bars in `bars`" in out, out
         assert "bar data/h/p1: no `line`" in out and "bar data/h/t: no `annotation`" in out, out
         assert "links to topics/t.md#nope; that file has no heading with that id" in out, out
@@ -839,6 +894,8 @@ class CheckCitations(ArchiveTest):
         assert "a bar with no `ref` needs `parts`" in out, out
         assert "derived rows only have `value`; drop the `:column`" in out, out
         assert "bar data/h/t: its parts add up to 1.3, not 1.5" in out, out  # 1.0 + 0.3, off by 0.2
+        assert "data/h/low: share 80% isn't its value over the total" in out, out  # 1.0 / 1.5 is 66.7%
+        assert "data/h/p1: a share needs the pie's `total` or the bar's `ref`" in out, out
         assert "bar data/h/t: every part needs a label" in out and "bar data/h/t note has no citation" in out, out
 
     def test_visual_bar_own_column(self):
@@ -1171,7 +1228,9 @@ class CheckCitations(ArchiveTest):
             dict(ok, id="share", total=None, groups=[dict(state, share="derived/z/s"), local])
         )  # nothing to divide by
         r = self.run_tool("check_citations.py")
-        assert r.returncode == 1 and "share.json: data/h/s: a share needs the pie's `total`" in r.stdout, r.stdout
+        assert (
+            r.returncode == 1 and "share.json: data/h/s: a share needs the pie's `total` or the bar's `ref`" in r.stdout
+        ), r.stdout
         self.write("analysis/visuals/share.json", json.dumps(dict(ok, id="share")))
         wide = dict(local, slices=local["slices"] * 3)  # six slices
         short = dict(state, slices=[{"ref": "data/h/s1", "label": "A"}, {"ref": "data/h/l2"}])  # 5.6, not 7.0

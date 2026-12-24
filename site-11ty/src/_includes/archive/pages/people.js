@@ -2,7 +2,8 @@
 // The person pages and the Who decides page.
 
 import { escapeHtml, STACK } from "../../../assets/html.js";
-import { truncate } from "../format.js";
+import { findOwnStance } from "../data.js";
+import { formatBothSources, truncate } from "../format.js";
 import { Page, renderTable } from "../page.js";
 
 const PARTY = { D: "Democrat", R: "Republican", I: "Independent" };
@@ -29,8 +30,12 @@ export function buildPeoplePages(ctx, pages) {
     const { data: fm, content } = has ? profiles[person.id] : { data: {}, content: `# ${e.title}\n` };
     const text = content.replace(/^Official page: .*\n/m, "");
     const [h1, ...rest] = text.split("\n");
-    const pos = positions.filter((r) => r.actor === person.id);
-    const props = proposals.filter((r) => r.proposed_by.split(/;\s*/).includes(person.id));
+    // A proposal's own same-day stance shows once, in the proposal's row (findOwnStance)
+    const props = proposals
+      .filter((r) => r.proposed_by.split(/;\s*/).includes(person.id))
+      .map((r) => ({ r, own: findOwnStance(positions, r) }));
+    const merged = new Set(props.map((x) => x.own));
+    const pos = positions.filter((r) => r.actor === person.id && !merged.has(r));
     let gen = "";
     if (pos.length)
       gen +=
@@ -44,12 +49,12 @@ export function buildPeoplePages(ctx, pages) {
         `\n\n## Proposals\n\n${STACK}\n` +
         renderTable(
           ["Changes", "Date", "Proposal", "Amount", "Source"],
-          props.map((r) => [
+          props.map(({ r, own }) => [
             mechLinks(r.mechanisms),
             escapeHtml(r.date),
-            escapeHtml(r.proposal),
+            escapeHtml(own ? own.stance : r.proposal),
             escapeHtml(r.amount),
-            r.source,
+            own ? formatBothSources(r.source, own.source) : r.source,
           ]),
         );
     p.body = p.render(

@@ -2,9 +2,9 @@ name: merge-main-into-prs
 
 # GitHub's merge button ignores `merge=union` (.gitattributes), so two PRs that each add a row to analysis/updates.csv
 # conflict there even though git would merge them. This merges main into every open PR that GitHub marks as
-# conflicting, with git, where merge=union applies, reruns the derive scripts, and pushes. A conflict git can't
-# resolve gets the `merge-conflict` label for a person or thread to fix.
-# Why: adr/20261219-1305-union-merge-for-append-only-files.md
+# conflicting, with git, where merge=union and the plugin version driver apply, reruns the derive scripts, and pushes.
+# A conflict git can't resolve gets the `merge-conflict` label for a person or thread to fix.
+# Why: adr/20261219-1305-union-merge-for-append-only-files.md, adr/20261224-2100-merge-driver-for-plugin-version.md
 
 on:
   push:
@@ -40,6 +40,7 @@ jobs:
         run: |
           git config user.name "merge-main bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          make merge-driver
           note() { echo "$1"; echo "- $1" >> "$GITHUB_STEP_SUMMARY"; }
           unlabel() { gh api -X DELETE "repos/$REPO/issues/$1/labels/merge-conflict" >/dev/null 2>&1 || true; }
           # Same-repo PRs into main only: a fork's branch can't be pushed from here.

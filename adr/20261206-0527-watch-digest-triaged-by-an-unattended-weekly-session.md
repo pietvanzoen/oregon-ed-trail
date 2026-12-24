@@ -1,6 +1,6 @@
 # The watch digest is triaged by an unattended weekly session that never merges
 
-Status: accepted (2026-12-06, PR #333)
+Status: accepted (2026-12-06, PR #333). "Never merges" superseded by [20261221-2300-watch-triage-prs-merge-when-vetted.md](20261221-2300-watch-triage-prs-merge-when-vetted.md)
 
 ## Context
 The `watch-sources` Action fills a `watch-digest` issue with leads (`20261206-0524-watch-feeds-with-an-action-and-a-digest-issue.md`).

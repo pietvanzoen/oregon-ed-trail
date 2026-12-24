@@ -39,7 +39,9 @@ the added or changed sentences in those files, in our own words: skip quotes, ci
 2. **Weight.** Tense and mood match the record (dead bill "would have", proposal "would", law "does"). No hedge
    words where the record is plain, and no plain statement where the record is uncertain. No verdict words in our
    own sentences ("cut", "shortfall", "record", "historic", "underfunded", "windfall"); they're fine attributed,
-   with a citation.
+   with a citation. In a topic page's Our analysis, flag as `should` a
+   sentence that says where a live bill is (`STYLE.md`, "Bills and proposals", which defines live). `bills.csv` can
+   lag, so check whether the session has ended too.
 3. **Scale and baseline.** Every number says compared with what, for what period and as of when. Percentage
    changes give the starting value. A large figure with no sense of scale gets a note suggesting a share or
    per-student `[DER:…]` row. Don't do the arithmetic yourself in a suggested rewrite. Compare only figures on a
@@ -48,12 +50,16 @@ the added or changed sentences in those files, in our own words: skip quotes, ci
    mismatched comparison.
 4. **Assumptions.** An estimate or forecast carries its main assumption in the same sentence or the next, or says it
    rests on assumptions and links to where they're listed.
-5. **Answer first.** The first sentence of each new or changed section says where things stand.
+5. **Answer first.** The first sentence of each new or changed section says where things stand. A topic page's
+   opening may start with what the thing is or the takeaway instead (`STYLE.md`, "A topic page's opening").
    A topic file's `## Analysis` comes first on the page, so it reads on its own: it cites source facts inline with chips (never "above", never "(see … below)"; flag a
    source chip on our own inference), and doesn't lean on a
    figure or term that only the sections under it introduce. Flag text that repeats a chart on the page, and an
-   absence noted where none would be expected (`STYLE.md`). What stays in the analysis and what moves (side details,
-   length) is the page editor's call, not yours.
+   absence noted where none would be expected (`STYLE.md`).
+   When the change touches a topic page's opening, read the whole opening as a
+   parent who has never heard of the subject: flag a changed sentence that parent couldn't repeat in their own words,
+   and a takeaway that says what to think or ask for. What stays in the analysis and what moves (side details, length),
+   and what the opening lacks, is the page editor's call, not yours.
 6. **References and terms.** Every "it", "this", "they" and "the fund" has one clear referent. Abbreviations and
    terms of art are spelled out or described as `STYLE.md` says, and defined in a few words on first use on the
    page. A term with an `analysis/glossary.csv` row is written as the row's term or full name, so the site links it;

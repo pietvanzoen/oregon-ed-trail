@@ -19,6 +19,8 @@ const files = [
     .map((f) => join("src", f)),
   "eleventy.config.js",
   "unused-css.js",
+  "a11y.js",
+  "a11y-core.js",
 ];
 
 test("every site file names its pattern on line 1", () => {

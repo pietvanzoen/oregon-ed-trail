@@ -262,8 +262,6 @@ budget gap comes from pensions, health care or pay.
   81% excluding side accounts and 87% including them [SRC:fiscal/pers/2026-07-24_valuation-2025-12-31.pdf p.23].
 - **Returns.** The pension fund gained 5.71% in 2024 and 9.68% in 2025, against an assumed 6.9% a year
   [SRC:fiscal/pers/employer-rate-summary_page.html].
-- **Proposals.** Portland Public Schools asked the state, as reported in November 2026, for $500 million from the Education
-  Stability Fund to lower PERS rates for all districts [NEWS:NEWS-20261102-opb-1].
 
 ### Pensions in the state's budget method
 

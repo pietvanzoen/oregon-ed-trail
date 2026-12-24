@@ -5,8 +5,10 @@ import {
   computeNiceScale,
   escapeRegex,
   formatAmount,
+  formatApAnyDate,
   formatApDate,
   formatApMonth,
+  formatBothSources,
   formatMoney,
   formatPlainNumber,
   formatThousands,
@@ -54,6 +56,11 @@ describe("numbers", () => {
     assert.equal(formatAmount("184900000", "$", "bar"), "$184.9 million");
     assert.equal(formatAmount("184900000", "$", "step"), "$185 million");
     assert.equal(formatAmount("999999", "$", "bar"), "$999,999");
+  });
+  it("writes a count with its unit and no $ sign", () => {
+    assert.equal(formatMoney({ value: "8666", unit: "students" }), "8,666 students");
+    assert.equal(formatMoney({ value: "8818", unit: "ADMw" }), "8,818 ADMw");
+    assert.equal(formatMoney({ value: "12.6", unit: "percent" }), "12.6%");
   });
   it("keeps a value's own decimals", () => assert.equal(formatPlainNumber("1234.50"), "1,234.50"));
   it("puts thousands separators in millions on a bar", () =>
@@ -111,4 +118,18 @@ describe("patterns", () => {
     ]));
   it("escapes text to match it literally", () =>
     assert.ok(new RegExp(`^${escapeRegex("a.b (c)* $1")}$`).test("a.b (c)* $1")));
+});
+
+describe("formatBothSources", () => {
+  it("keeps each tag once, in order of first use", () =>
+    assert.equal(
+      formatBothSources("[NEWS:a] [SRC:x.pdf p.2]", "[NEWS:b] [NEWS:a]"),
+      "[NEWS:a] [SRC:x.pdf p.2] [NEWS:b]",
+    ));
+  it("is empty when neither row has a tag", () => assert.equal(formatBothSources("", ""), ""));
+});
+
+describe("formatApAnyDate", () => {
+  it("keeps the precision the data gives", () =>
+    assert.deepEqual(["2026-12-01", "2026-04", "2026"].map(formatApAnyDate), ["Dec. 1, 2026", "April 2026", "2026"]));
 });

@@ -17,7 +17,7 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
   of visual (`visuals/layout.js` places the marks and labels as toPlainText numbers; the renderers turn them into markup), `page.js` is the `Page` class and its Markdown rendering, `pages/*.js` build each kind of page,
   `finish.js` adds backlinks, side boxes and "Last updated", and `build.js` runs them in order. A page builder that needs a file that isn't a page (the calculator's CSV, the timeline's `/timeline.ics` and `/meetings.ics`) pushes `{ path, text }` onto `ctx.files` (set up in `data.js`, passed on by `build.js`), and `src/files.11ty.js` writes each one (`adr/20261218-0636-build-written-files.md`).
   `src/assets/html.js` holds the HTML escaping and table wrappers, which page scripts import too (`search.js` and
-  `calculator.js` load as modules). The page scripts that hold logic load as modules and are thin shells over tested cores: `card.js` over `card-core.js`, `search.js` over `search-core.js` (which also holds the search kinds the build uses) and `list-filter.js` and `quotes.js` over `list-core.js`, each tested in `test/<core>.test.js`, and `calculator.js` over `calculator-results.js`, `calculator-view.js` (tested in `test/calculator-core.test.js`) and `calculator-csv.js` (the calculation's CSV, tested in `test/calculator-csv.test.js`). `jsconfig.json` type-checks the calculator's cores from their JSDoc types
+  `calculator.js` load as modules). The page scripts that hold logic load as modules and are thin shells over tested cores: `card.js` over `card-core.js`, `search.js` over `search-core.js` (which also holds the search kinds the build uses) and `list-filter.js` and `quotes.js` over `list-core.js`, each tested in `test/<core>.test.js`, and `calculator.js` over `calculator-results.js`, `calculator-view.js` (tested in `test/calculator-core.test.js`), `calculator-csv.js` (the calculation's CSV, tested in `test/calculator-csv.test.js`) and `calculator-link.js` (the weights and cap in the page's query string, for a shared link, tested in `test/calculator-link.test.js`). `jsconfig.json` type-checks the calculator's cores from their JSDoc types
   (`npx tsc -p jsconfig.json`, run in CI). `src/_includes/site.js` holds the site's addresses and tagline. They are a tested functional core behind
   `load.js` (`test/archive-*.test.js`, `adr/20261212-2130-site-build-functional-core.md`).
 - `test/build-smoke.test.js` builds the real archive and names every page builder or visual that throws and every
@@ -47,8 +47,11 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
   (`npx html-validate _site` after a build) and `node unused-css.js` after a build, which fails on a selector in
   `site.css` that no page or script uses. Why: `adr/20261124-2226-linters-in-ci.md`,
   `adr/20261217-1419-css-lint-and-unused-css-check.md`.
-- Pinned: `@11ty/eleventy`, `@11ty/gray-matter`, `@biomejs/biome`, `csv-parse`, `html-validate`,
-  `markdown-it`, `pagefind` and `purgecss` (`package.json`).
+- `node a11y.js` (`make a11y`) after a build runs axe-core in Chromium on every page and on the states in its
+  `STATES` list (calculator, cards, filters, search, phone menu), and fails on a WCAG 2.2 A or AA violation; CI runs
+  it in `pages.yml`. Why: `adr/20261220-1503-axe-in-a-browser-in-ci.md`.
+- Pinned: `@11ty/eleventy`, `@11ty/gray-matter`, `@biomejs/biome`, `axe-core`, `csv-parse`, `html-validate`,
+  `markdown-it`, `pagefind`, `playwright` (the version cloud sessions have installed) and `purgecss` (`package.json`).
 
 ## Changing the formula calculator
 

@@ -27,7 +27,7 @@ legislature/members/ page its row cites, and a district label in analysis text (
 must match some people.csv row's party, district and area or the district line of a legislature/members/ page cited in its
 paragraph (not checked: that the row is the named person, or the chamber). Tags in any *source column are checked.
 Visuals (analysis/visuals/<id>.json; adr/20261125-0411-visuals-as-derived-entities.md): the id matches the file name,
-a known kind, a title and a description; a flow's rows hold groups (containers) whose spans fit its `columns`; every bar points to a data row by id (data/<file>/<id>, the file's `id`
+a known kind, a title and a description; a flow's rows hold groups (containers) whose spans fit its `columns`, a box's `icon` is in icons.js and its `stop` has a label and a cite, an arrow's `tag` is short and only on an arrow into another row; every bar points to a data row by id (data/<file>/<id>, the file's `id`
 column) or a derived row (derived/<topic>/<id>) with a number; bars sit in `bars` (no panels, lines or annotations),
 with a known style, in the visual's `column` or its own; a bar's `parts` add up to it (a stacked bar without a `ref` shows its parts and no total); a pie's slices add up to their group and its groups to its `total`, and a `share` is its value over the total; {data/...} and {derived/...} in text point to
 rows with numbers; a link in a note goes to a heading in a topics/ or people/ file; every note, box and arrow is cited (or, for a box or
@@ -45,7 +45,8 @@ column, each a row with a number in $M; a node with links in and out takes in wh
 Optional `streams` (at most five, each an id and a label) colour the bands by their source node's `stream`.
 A data file with an `id` column needs a unique id on every row.
 Length (STYLE.md, "Length"; prose words in ## Analysis, tags, comments and link targets left out) warns, for now: an
-overview page's section (or its text before the first ### subheading) past 600 words, a page past 1,300 words, and a
+overview page's section (or its text before the first ### subheading) past 600 words (trim it; split only a lasting
+section), a page past 1,300 words, and a
 "(below)" or "(see … below)" pointer in the analysis.
 
     python3 tools/check_citations.py --lengths  # each topic page's words: analysis, its longest part, sources
@@ -87,7 +88,7 @@ from common import (
 )
 
 SECTIONS = ["Analysis", "What the sources say", "Derived figures"]
-SECTION_WORDS, PAGE_WORDS = 600, 1300  # STYLE.md "Length": ~5 minutes at 238 words a minute, a part page at ~600
+SECTION_WORDS, PAGE_WORDS = 600, 1300  # STYLE.md "Length": ~5 min at 238 words a minute; long sections trim first
 WORD = re.compile(r"[A-Za-z0-9$%][\w'$%.,-]*")
 POINTER = re.compile(r"\([^()]*\bbelow\)")  # "(below)", "(sources below)", "(see … below)"
 DER_COLS = ["id", "value", "unit", "kind", "label", "method", "inputs", "assumptions"]
@@ -156,6 +157,10 @@ def words(text):
     return len(WORD.findall(re.sub(r"\]\([^)]*\)", " ", text)))
 
 
+POSITIONS_HEAD = re.compile(r"\b(positions?|stances?)\b", re.IGNORECASE)
+POSITIONS_BULLET = re.compile(r"\s*- \*\*((?:Positions?|Stances?|Proposals?)\b[^*]*)\*\*")
+
+
 def analysis_lengths(lines):
     """Words per part of ## Analysis, in order: the text before the first ### subheading, then each subsection;
     the words under ## What the sources say; and the "(below)" pointers in ## Analysis, as (line number, text)."""
@@ -174,7 +179,8 @@ def analysis_lengths(lines):
 
 
 def check_length(rel, lines, part_page, warnings):
-    """STYLE.md "Length": an overview section past SECTION_WORDS is a part page; a page past PAGE_WORDS is trimmed.
+    """STYLE.md "Length": an overview section past SECTION_WORDS is trimmed, and split only if it is a lasting section;
+    a page past PAGE_WORDS is trimmed.
     Warnings until the trims land (adr/20261219-1527-topic-page-length.md)."""
     parts, _, pointers = analysis_lengths(lines)
     total = sum(n for _, n in parts)
@@ -182,13 +188,35 @@ def check_length(rel, lines, part_page, warnings):
         if n > SECTION_WORDS and not part_page:
             where = f'section "{head}"' if head else "the text before the first subheading"
             warnings.append(
-                f"{rel}: {where} has {n:,} words; an overview section past {SECTION_WORDS:,} becomes a part page"
+                f"{rel}: {where} has {n:,} words, past {SECTION_WORDS:,}; trim it, and split it only if it stays past "
+                f'{SECTION_WORDS:,} and is a lasting section (STYLE.md, "Length")'
             )
     if total > PAGE_WORDS:
-        how = "trim it" if part_page else "trim it, or move a section to a part page"
+        how = (
+            "trim it"
+            if part_page
+            else f"trim it; move a lasting section to a part page only if it stays past {SECTION_WORDS:,}"
+        )
         warnings.append(f'{rel}: Our analysis has {total:,} words, past {PAGE_WORDS:,}; {how} (STYLE.md, "Length")')
     for n, text in pointers:
         warnings.append(f"{rel}:{n}: {text} pointer in Our analysis; name the fact or cite it inline")
+
+
+def check_positions_headings(rel, lines, warnings):
+    """STYLE.md "Positions": a topic page has no section of positions or stances, in any part; they are rows in
+    positions.csv and proposals.csv, which the page's generated card lists (#546).
+    shortcut: headings and bold-lead bullets only; an unheaded run of stance bullets is left to the reviewers."""
+    for n, line in lines:
+        if line.startswith("#") and POSITIONS_HEAD.search(line):
+            what = f'heading "{line.lstrip("#").strip()}"'
+        elif m := POSITIONS_BULLET.match(line):
+            what = f'bullet "{m.group(1)}"'
+        else:
+            continue
+        warnings.append(
+            f"{rel}:{n}: {what}: positions get no section or list of their own; add rows to "
+            'analysis/positions.csv or proposals.csv, which the page lists (STYLE.md, "Positions")'
+        )
 
 
 def rounds_to(value, shown):
@@ -335,6 +363,7 @@ def main():
                         errors.append(f"{rel}: group {meta['group']} isn't one of {'; '.join(TOPIC_GROUPS)}")
                     check_sections(rel, body_lines, news_text, errors, warnings)
                     check_length(rel, body_lines, "parent" in meta, warnings)
+                    check_positions_headings(rel, body_lines, warnings)
                 elif os.path.dirname(full) == os.path.join(ANALYSIS, "people"):
                     check_front_matter(rel, meta, body, {"description"}, errors, warnings)
                 elif os.path.dirname(full) == os.path.join(ANALYSIS, "guides"):
@@ -708,6 +737,46 @@ def check_line_views(rel, v, errors):
     return alt_series
 
 
+def check_share(rel, x, share, part, whole, errors):
+    """A pie slice's or a bar part's `share` (a derived row) is its value over the whole, within its own rounding."""
+    if whole is None:
+        errors.append(f"{rel}: {x.get('ref')}: a share needs the pie's `total` or the bar's `ref`")
+    elif None not in (share, part) and abs(share - 100 * part / whole) > Decimal("0.5").scaleb(
+        share.as_tuple().exponent
+    ):
+        errors.append(f"{rel}: {x.get('ref')}: share {share}% isn't its value over the total")
+
+
+def check_flow_tags(rel, rows, arrows, errors):
+    """An arrow's optional `tag`, drawn beside its head, is at most 20 characters and only on an arrow into another row:
+    between boxes side by side it would cover them (adr/20261224-1741-flow-stop-lines.md)."""
+    row_of = {b.get("id"): n for n, r in enumerate(rows) for g in r.get("groups", []) for b in g.get("boxes", [])}
+    for a in arrows:
+        if "tag" not in a:
+            continue
+        if not (isinstance(a["tag"], str) and 0 < len(a["tag"]) <= 20):
+            errors.append(f"{rel}: arrow {a.get('from')} -> {a.get('to')}: a tag is text of 20 characters at most")
+        elif row_of.get(a.get("from")) == row_of.get(a.get("to")):
+            errors.append(
+                f"{rel}: arrow {a.get('from')} -> {a.get('to')}: a tag goes only on an arrow into another row"
+            )
+
+
+def check_flow_boxes(rel, boxes, errors):
+    """A flow box's optional `icon` is a name in icons.js, and its `stop` (where a path can end) is an object with a
+    label, always cited, never open (adr/20261224-1741-flow-stop-lines.md). Returns (what, cite) pairs for the
+    citation check."""
+    for b in boxes:
+        if b.get("icon") is not None and b["icon"] not in icon_names():
+            errors.append(
+                f"{rel}: box {b.get('label')!r}: icon {b['icon']!r} isn't in site-11ty/src/_includes/icons.js"
+            )
+    stops = [b["stop"] for b in boxes if "stop" in b]
+    if not all(isinstance(st, dict) and st.get("label") for st in stops):
+        errors.append(f"{rel}: a box's stop must be an object with a label")
+    return [(f"stop {st.get('label')!r}", st.get("cite", "")) for st in stops if isinstance(st, dict)]
+
+
 def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
     """A visual holds no numbers of its own: bars point to rows, and every text in it is cited (.claude/rules/analysis.md, Key files)."""
     if not isinstance(v, dict) or v.get("id") != name:
@@ -776,6 +845,9 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             if any(not x.get("label") for x in b.get("parts") or []):
                 errors.append(f"{rel}: bar {ref or label}: every part needs a label")
             adds_up(f"bar {ref or label}: its parts", total, parts)
+            for x in [x for x in b.get("parts") or [] if x.get("share")]:  # a part's share, as a pie slice's
+                col = x.get("column") or b.get("column")
+                check_share(rel, x, value(x["share"], "share"), value(x.get("ref", ""), "part", col), total, errors)
             if b.get("note"):
                 refs_in(b["note"])
                 cited.append((f"bar {ref} note", b["note"]))
@@ -796,16 +868,8 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
         whole = value(v["total"], "total") if v.get("total") else None
         if v.get("total"):
             adds_up("the groups", whole, sums)
-        for x in groups + [x for g in groups for x in g.get("slices") or []]:
-            if not x.get("share"):
-                continue
-            share, part = value(x["share"], "share"), value(x.get("ref", ""), "slice")
-            if whole is None:
-                errors.append(f"{rel}: {x.get('ref')}: a share needs the pie's `total`")
-            elif None not in (share, part) and abs(share - 100 * part / whole) > Decimal("0.5").scaleb(
-                share.as_tuple().exponent
-            ):
-                errors.append(f"{rel}: {x.get('ref')}: share {share}% isn't its value over the total")
+        for x in [x for g in groups for x in [g, *(g.get("slices") or [])] if x.get("share")]:
+            check_share(rel, x, value(x["share"], "share"), value(x.get("ref", ""), "slice"), whole, errors)
     elif v.get("kind") == "flow":
         cols = v.get("columns")
         if not isinstance(cols, int) or cols < 1:
@@ -828,6 +892,8 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             for end in (a.get("from"), a.get("to")):
                 if end not in ids:
                     errors.append(f"{rel}: arrow {a.get('from')} -> {a.get('to')}: no box {end}")
+        check_flow_tags(rel, v.get("rows", []), v.get("arrows", []), errors)
+        cited += check_flow_boxes(rel, boxes, errors)
         for what, x in [("box", b) for b in boxes] + [("arrow", a) for a in v.get("arrows", [])]:
             if not x.get("label"):
                 errors.append(f"{rel}: a {what} has no label")

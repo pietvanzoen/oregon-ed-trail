@@ -11,8 +11,14 @@ Archived files are cited as `[SRC:<path under sources/> p.<page>]` (`.claude/rul
        `legislature/olis/<session>/agenda_<committee code>_<YYYY-MM-DD-HHMM>.pdf`, and before an agenda is posted the
        meeting's API record `legislature/olis/<session>/meeting_<committee code>_<YYYY-MM-DD-HHMM>.json` (both queued by
        `tools/olis_calendar.py`)
+     - `legislature/open-data/` the Legislature's open data (OData API) page, terms, data model, and API responses
+       that aren't about one session; a session's API responses are `legislature/olis/<session>/api_<name>.json`,
+       leaving fields that carry members of the public's names out of `$select` (`adr/` record on the OLIS API)
      - `legislature/bills/` measure text and staff measure summaries
-     - `legislature/press/` caucus and committee press releases; `legislature/appointments/` committee assignment memos;
+     - `legislature/press/` caucus and committee press releases; `legislature/newsletters/` a legislator's email
+       newsletter, as `<member>_<YYYY-MM-DD>_<slug>.html` (`<member>`: the member site's path, as in
+       `oregonlegislature.gov/<member>`, which is also the id in `analysis/people/people.csv`);
+       `legislature/appointments/` committee assignment memos;
        `legislature/social/` an official's own social media post, caption text saved by hand, only as a last resort
        (see "Social media posts" below);
        `legislature/members/` legislators' official member pages and the member listings that link to them, and
@@ -20,7 +26,8 @@ Archived files are cited as `[SRC:<path under sources/> p.<page>]` (`.claude/rul
      - `legislature/lpro/` Legislative Policy and Research Office reports (e.g. session summaries)
      - `legislature/laws/` Oregon Laws (session laws) chapters, as `<year>orlaw<NNNN>.pdf`
      - `legislature/ors/` Oregon Revised Statutes chapters; `legislature/constitution/` the Oregon Constitution;
-       `legislature/calendar/` the Legislature's session and interim calendars
+       `legislature/calendar/` the Legislature's session and interim calendars;
+       `legislature/process/` the Legislature's process pages, glossary and chamber rules
      - `ode/` Oregon Department of Education, incl. `ode/qec/` Quality Education Commission reports and minutes,
        `ode/ssf/` State School Fund estimates and transparency reports, `ode/charter/` charter school lists and
        guidance, `ode/correspondence/` ODE staff's email answers to questions sent for the archive (reply text
@@ -47,7 +54,8 @@ Archived files are cited as `[SRC:<path under sources/> p.<page>]` (`.claude/rul
 
 ## Social media posts
 A social media post is a lead, not a source: the archive doesn't monitor social media, so citing the posts someone
-happened to see would give a partial record. Find what the post points at (a hearing, a press release, a letter, a
+happened to see would give a partial record. (An official's YouTube channel of recordings is different: the watcher
+reads its feed, and a recording saved from it is a source like any other video.) Find what the post points at (a hearing, a press release, a letter, a
 news report quoting the person) and archive that, citing it instead of the post. Only an official's or
 organization's own post, and only when no other venue records the claim, may be archived (caption text, exact, saved
 by hand under `legislature/social/` or the poster's folder) and cited; once another venue records it, cite that and
