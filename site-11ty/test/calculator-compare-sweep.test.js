@@ -123,7 +123,7 @@ describe("the summary over the sweep", () => {
       }
       const text = toPlainText(html);
       for (const line of text.split("\n")) assert.ok(words(line) <= 30, `${words(line)} words: ${line}`);
-      assert.ok(words(text.replaceAll("\n- ", "\n")) <= 140, `${words(text)} words`);
+      assert.ok(words(text.replaceAll("\n- ", "\n")) <= 160, `${words(text)} words`);
       assert.ok(text.startsWith("Compared with current law:") || picks.context?.kind === "none");
       assert.doesNotMatch(text, BANNED_RE);
       // the same input gives the same text

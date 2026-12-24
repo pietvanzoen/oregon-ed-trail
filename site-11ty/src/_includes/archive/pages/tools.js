@@ -166,9 +166,9 @@ function renderGroupTable(id, caption, head, body, note = "") {
 const STUDENT_HEAD = [
   "Students",
   "Count",
-  "Average change per student in their district",
-  "In districts that get more",
-  "In districts that get less",
+  "Change per student",
+  "More",
+  "Less",
 ];
 // the size and locale tables' columns, after the first
 const GROUP_HEAD = ["Districts", "Get more", "Get less", "No change", "Total change", "Change, % of funding"];
@@ -191,7 +191,7 @@ function renderGroupDetails(p, B, districts, rows) {
       "By kind of student",
       STUDENT_HEAD,
       renderStudentRows(buildStudentRows(rows, districts)),
-      `<p class="calc-hint">The money goes to the district, not to the student: each figure is a district's change divided by its resident students (ADMr), averaged over the students in that row.</p>`,
+      `<p class="calc-hint">The money goes to the district, not to the student: each figure is a district's change divided by its resident students (ADMr), averaged over the students in that row. More and Less are the shares of those students in districts that get more or less.</p>`,
     ) +
     renderGroupTable(
       "calc-by-size",

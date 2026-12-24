@@ -276,7 +276,7 @@ The calculator adds up each district's change by size and by locale type. It als
 
 The table has a row for all resident students (ADMr), students counted in poverty, English learners and special education students, each counted for 2026-27 ${f.B}. Poverty is the department's Census-based estimate of students counted in poverty. Special education is the IEP child count before the cap, or the department's count for a district with no child count.
 
-A district's change per student is the change in its formula funding, the state grant plus local revenue, divided by its resident students. A row's average counts each district's figure once for every student of that kind in it. **In districts that get more** and **get less** are the shares of the row's students in districts whose change rounds to $1 or more, up or down.
+A district's change per student is the change in its formula funding, the state grant plus local revenue, divided by its resident students. A row's average counts each district's figure once for every student of that kind in it. **More** and **Less** are the shares of the row's students in districts whose change rounds to $1 or more, up or down.
 
 The money goes to the district, not to the student. The figures don't show what is spent on any student, or how a district uses its money.
 

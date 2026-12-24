@@ -528,16 +528,21 @@ function renderGroupItem(key, g) {
   return `<li>${label}: ${total}, but ${count} of the ${g.n} ${formatGet(count)} ${way}.</li>`;
 }
 
-// one kind of student's bullet: the change per student, then the share of them on the more common side
+// one kind of student's bullet: the change per student, then the shares of them in districts that get more and less
 function renderStudentItem(x) {
   const size = Math.abs(x.perStudent);
   const change =
     size < 1
       ? "less than $1 change per student"
       : `<span${renderToneAttr(x.perStudent)}>${formatUsd(size)} ${x.perStudent > 0 ? "more" : "less"} per student</span>`;
-  const [pct, way] = x.up >= x.down ? [x.upPct, "more"] : [x.downPct, "less"];
-  const share = Math.abs(pct - 50) < 1e-9 ? "half" : `${Math.round(pct)}%`;
-  return `<li><strong>${STUDENT_NAMES[x.key].bullet}</strong> (${formatCount(x.students)}): their districts get ${change} on average. ${share} are in districts that get ${way}.</li>`;
+  const shares = [
+    [x.upPct, "more"],
+    [x.downPct, "less"],
+  ].filter(([pct]) => Math.round(pct) > 0);
+  const where = shares.length
+    ? shares.map(([pct, way], i) => `${Math.round(pct)}% ${i ? "" : "are in districts that get "}${way}`).join(", ")
+    : "none are in districts that change";
+  return `<li><strong>${STUDENT_NAMES[x.key].bullet}</strong> (${formatCount(x.students)}): their districts get ${change} on average. ${where[0].toUpperCase()}${where.slice(1)}.</li>`;
 }
 
 // the list, or what the tables hold when there's nothing to name; "" when no district moves

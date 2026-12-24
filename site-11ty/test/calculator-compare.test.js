@@ -235,13 +235,13 @@ describe("the student bullets", () => {
     "Students counted in poverty",
     "57,941",
     '<span class="calc-up">$58 more per student</span>',
-    "66% are in districts that get more",
+    "66% are in districts that get more, 34% less",
   );
   const ALL = item(
     "All resident students",
     "526,947",
     '<span class="calc-up">$2 more per student</span>',
-    "51% are in districts that get less",
+    "49% are in districts that get more, 51% less",
   );
   it("puts the changed kinds first, all students after them, then the district bullets", () => {
     // el falls; sped is under $1, with half each way
@@ -254,13 +254,13 @@ describe("the student bullets", () => {
           "English learners",
           "100",
           '<span class="calc-down">$12 less per student</span>',
-          "61% are in districts that get less",
+          "30% are in districts that get more, 61% less",
         ),
         item(
           "Special education students",
           "100",
           "less than $1 change per student",
-          "half are in districts that get more",
+          "50% are in districts that get more, 50% less",
         ),
         ALL,
         `${bold("Under 250 resident students")} (10 districts): ${up("1.0")}. 5 get more, 5 get less.`,
