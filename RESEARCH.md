@@ -169,9 +169,10 @@ cites the same source.
 
 Ids look like `2025R1-HB2953`. Seeded by hand from the archived sources with the bills existing rows cite; empty
 cells mean the archived sources don't show it. `status` and `status_date` come from a cited page. Listed once the OLIS refresh lands (#356)
-by the rule in `adr/20261224-0819-olis-api-bill-tracking.md`: referred to an education committee or assigned to Ways
-and Means' Education subcommittee, plus a reviewed list (school and revenue bills sent elsewhere that touch a listed
-mechanism) where each entry records its reason. A bill's mechanisms are optional.
+by the rule in `adr/20261224-0819-olis-api-bill-tracking.md`: referred to the House or Senate Education committee or
+assigned to Ways and Means' Education subcommittee, plus the bills already in this file, then a reviewed include and
+exclude list (in: school bills sent to other committees and revenue bills that change a listed mechanism; out: higher
+education and other agencies' bills) where each entry records its reason. A bill's mechanisms are optional.
 
 ### `positions.csv`
 
@@ -214,7 +215,8 @@ can be `none stated` when someone was asked and declined. Only stances on the re
 3. **Every proposal on record is listed**, with formality, so the archive doesn't choose whose ideas appear. Proposals
    come from everyone involved; at each review we ask who's missing.
 4. **Positions keep the rule in `adr/20261130-1813-which-stances-count.md`**, with their venue column.
-5. **Bills are listed by a fixed rule:** a filter plus a reviewed list whose entries each record their reason.
+5. **Bills are listed by a fixed rule:** a filter plus a reviewed include and exclude list whose
+   entries each record their reason.
 6. **No reader-facing comparison view yet.** The writing rule puts the baseline next to any proposal a topic
    discusses. A generated per-mechanism view waits until real bills show what readers need.
 7. **What's weaker than before:** which issues get researched has no check. The guard is the issue audit and the queue order.
