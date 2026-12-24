@@ -34,6 +34,10 @@ Then, as the issue needs:
   `## Analysis`, `## What the sources say` and `## Derived figures`. It is published on the website automatically,
   titled by its H1. When the research changes what the page found, update the summary and description in the same
   PR.
+- Plan the page from the issue's `Takeaway:` and `Page questions:`: the opening answers the takeaway, and each `###`
+  section answers one question, in that order (on an issue that adds to a page, the questions it marks). They're a plan, not a finding. If the evidence shows that something else
+  matters more to a reader, or that a question can't be answered or doesn't belong, follow the evidence and say what
+  changed and why in the PR.
 - Write the page's opening first (`STYLE.md`, "A topic page's opening"): what the thing is, where the money goes and
   the takeaway, for a parent new to the subject. When you extend a page whose opening lacks one of these, add it in
   the same PR.
@@ -62,7 +66,8 @@ Then, as the issue needs:
   "Closes #<n>". Facts land in a topic, profile or data table first; the model's files cite the same source. For #57
   (split before runs stopped splitting), only the last open sub-issue writes the question's answer.
 - Swap NEWS citations for SRC ones wherever the new primary document supports the same claim.
-- New questions you hit become research issues (`research` label, a `Topic: <slug>` line, the asker described, never
+- New questions you hit become research issues (`research` label; `Topic: <slug>`,
+  `Takeaway:` and `Page questions:` lines; the asker described, never
   a member of the public named; never `next` or `auto`), not research you chase in this PR.
 - Add a row to `analysis/glossary.csv` for every abbreviation or term of art you use that isn't there yet
   (`.claude/rules/analysis.md` rule 11): cited, with a short `tooltip` that says what the term is without opening with its name (every row; it's

@@ -72,6 +72,9 @@ say" only to see where moved text would land.
    sources say", if one does. Also flag technical detail or news in the opening, and a later section that a newcomer
    needs earlier: say where it should move. `STYLE.md`'s section order is a default, so flag a section only when its
    place makes the page harder to follow. Never draft the missing sentences.
+   Then compare with the issue, if it has a `Takeaway:` and `Page questions:`: does your cold-read takeaway answer the
+   issue's, and does a section answer each question the issue marks? Report each one not answered. The plan can be
+   wrong: when the page's evidence points to a different takeaway, say so instead of asking for the planned one.
 
 Suggest only deletions and word-for-word moves, as a trim does (`STYLE.md`, "Length"): no new wording, no new
 facts, exact figures kept. Don't flag wording, tense or style: the clarity reviewer does that. If a sentence both

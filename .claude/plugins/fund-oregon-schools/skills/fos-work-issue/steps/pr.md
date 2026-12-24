@@ -76,7 +76,8 @@ PR body, in this order:
 3. **Sources added**: each document, its path, and whether it fetched cleanly.
 4. **Analysis changed**: files touched; call out any change to `START.md` explicitly, and name
    the topic it serves (`Topic: <slug>`; a legacy issue's `Serves: <id>`) or `standing`. On a trim, list any sentences you
-   wrote for a page's opening, apart from the cuts.
+   wrote for a page's opening, apart from the cuts. Say whether the page answers the issue's takeaway and each of its
+   page questions, and what you changed from that plan and why. If you drafted the plan yourself, give it here.
 5. **Review**: a table per reviewer: finding, verdict (fixed / disputed, with the reason / verify after fetch).
 6. **Moved out**: each item that went to a follow-up issue or to the maintainer, with its reason from step 2 and the new
    issue number. An item that's neither done nor moved means the PR isn't ready.
