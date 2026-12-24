@@ -21,7 +21,7 @@ filter or count over the 2025 session's records (`olis/2025R1/api_2025r1_history
   we were asked to accept nothing to use the API.
 - **Rate limits:** the agreement gives no number. Queries can run on demand, a full refresh once a day between 5 p.m.
   and 6 a.m. Pacific time, and incremental refreshes as often as needed
-  [SRC:legislature/open-data/acceptable_use_agreement.pdf p.1]. The watch-sources `measures` feed and the `olis-calendar` Action run in the morning, Pacific time, outside that window; whether a whole-session `measures` query counts as a full refresh is asked in #586. We found no other limit on the open data page or in
+  [SRC:legislature/open-data/acceptable_use_agreement.pdf p.1]. The watch-sources `measures` feed and the `olis-calendar` Action ran in the morning, Pacific time; both now run at about 6 p.m. Pacific, inside that window. We found no other limit on the open data page or in
   the agreement.
 - **Speed:** the agreement says the data is updated about every five minutes
   [SRC:legislature/open-data/acceptable_use_agreement.pdf p.1]. No session was running to test that. In the four 2025
