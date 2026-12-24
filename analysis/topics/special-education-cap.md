@@ -27,9 +27,11 @@ The funding formula adds 1.0 to a district's weighted student count for each stu
 [SRC:legislature/ors/ors327.html]. So a district's special education students count extra only up to 11% of its
 students; this page calls that limit the 11% line. Each weighted student brings the district a share of the General
 Purpose Grant, the main part of its formula money, so a special education student under the line counts twice and one
-above it counts once. To find where the line falls, the department compares two numbers: its special education child
-count, the students receiving special education services on Dec. 1, and the district's resident enrollment, the
-students who live in the district, averaged over the school year
+above it counts once.
+
+To find where the line falls, the department compares two numbers. One is its special education child count: the
+students receiving special education services on Dec. 1. The other is the district's resident enrollment: the students
+who live in the district, averaged over the school year
 [SRC:ode/rules/oar-581-023-0100.html] [SRC:ode/accountability/statewide-annual-report-card_page.html].
 
 Districts whose special education students are more than 11% of their resident enrollment can get a waiver, the department's approval to weight some students above the line. The department
