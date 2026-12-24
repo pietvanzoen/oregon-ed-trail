@@ -1,0 +1,1 @@
+{"odata.metadata":"https://api.oregonlegislature.gov/odata/ODataService.svc/$metadata#CommitteePublicTestimonies&$select=SessionKey,SubmitDate","value":[{"SubmitDate":"2021-01-15T19:44:46.447","SessionKey":"2020M1"}]}

@@ -1,0 +1,427 @@
+Citizen Engagement
+
+Oregon Legislative Data
+
+Sign In
+
+Skip to main content
+
+Oregon State Legislature
+
+Oregon Legislative Data
+
+Navigation
+
+Search
+
+Senate
+
+Senate Information
+
+All Senators
+
+Senators by District
+
+Senators - Democrats
+
+Senators - Republicans
+
+Find Your Senator
+
+Find Your Senator and District
+
+Senate Leadership
+
+President Rob Wagner
+
+President Pro Tempore James I. Manning Jr.
+
+Democratic Leader Anthony Broadman
+
+Republican Leader Bruce Starr
+
+More
+
+Senate Offices
+
+Senate President
+
+Democratic Caucus
+
+Republican Caucus
+
+Secretary of the Senate
+
+More
+
+House
+
+House Information
+
+All Representatives
+
+Representatives by District
+
+Representatives - Democrats
+
+Representatives - Republicans
+
+Find Your Representative
+
+Find Your Representative and District
+
+House Leadership
+
+Speaker Julie Fahey
+
+Speaker Pro Tempore David Gomberg
+
+Democratic Leader Willy Chotzen
+
+Republican Leader Lucetta Elmer
+
+More
+
+House Offices
+
+House Speaker
+
+Democratic Caucus
+
+Republican Caucus
+
+Chief Clerk of the House
+
+More
+
+Bills and LawsCurrently selected
+
+Bills
+
+Find Bills or Votes
+
+2026 Regular Session
+
+2025 Regular Session
+
+2025 Special Session
+
+Previous Sessions
+
+Governor Signed Bills
+
+Open Data
+
+Session Information
+
+Current Session Details
+
+Previous Session Details
+
+Session Publications
+
+Oregon Laws
+
+1999-2026 Sessions
+
+Oregon Revised Statutes
+
+2025 Oregon Revised Statutes
+
+ORS Annotations
+
+ORS Archives
+
+Oregon Rules of Civil Procedure
+
+Oregon Admin. Rules (OARs)
+
+Oregon Constitution
+
+Purchase Publications
+
+Committees
+
+Committee Meetings
+
+Today's Meetings
+
+Agendas Online
+
+Committee Participation
+
+How to Testify
+
+How to Submit Testimony
+
+How to Register or Submit Testimony
+
+e-Subscribe to Agendas
+
+Committee Assignments
+
+Senate Committees
+
+House Committees
+
+Joint Committees
+
+Listed by Senator
+
+Listed by Representative
+
+Listed by Committee
+
+Publications and Reports
+
+Background Briefs
+
+Required by Statute
+
+Summary of Legislation
+
+More
+
+Get Involved
+
+Engage
+
+Visitor Information
+
+How to Testify
+
+How to Register or Submit Testimony
+
+Find Bills or Votes
+
+e-Subscribe to Alerts
+
+Floor Plans
+
+Language Access Services
+
+Find Your Legislators
+
+Find Your Legislators and District
+
+Learn
+
+How Ideas Become Law
+
+The Legislative Body
+
+Legislative Process
+
+Legislative Glossary
+
+Types of Measures
+
+Legislators through Time
+
+More
+
+Audio and Video
+
+Legislative Meetings
+
+News Conferences
+
+Informational Videos
+
+Publications and Reports
+
+Press Releases
+
+Redistricting Information
+
+More
+
+Capitol Offices
+
+Legislative Agencies
+
+Legislative Administration
+
+Legislative Comm. on Indian Srvs.
+
+Legislative Counsel
+
+Legislative Equity
+
+Legislative Fiscal
+
+Legislative Policy and Research
+
+Legislative Revenue
+
+Organizations
+
+Capitol Access., Maint. & Safety (CAMS)
+
+Capitol Master Plan
+
+Visitor Information
+
+Find Your Legislators
+
+Find Your Legislators and District
+
+Executive Branch
+
+Governor's Office
+
+Secretary of State
+
+State Treasurer
+
+List of State Agencies
+
+Engage
+
+How to Testify
+
+How to Submit Testimony
+
+How to Register to Testify
+
+Language Access Services
+
+Find Bills or Votes
+
+Subscribe to Email Alerts
+
+​Scheduling an Event
+
+</EnterpriseDocumentLibrary/lac_policies.pdf> Building Use Policy
+
+Floor Plans
+
+Honorary Page Program
+
+Public Records Request
+
+Open DataCurrently selected
+
+Learn
+
+How Ideas Become Law
+
+The Legislative Body
+
+Legislators through Time
+
+Legislative Process
+
+Legislative Glossary
+
+Types of Measures
+
+Lobbying and Lobbyists
+
+Audio and Video
+
+Legislative Meetings
+
+News Conferences
+
+Publications & Reports
+
+Redistricting Information
+
+View All
+
+Open Data - Measure, Committee, District, and Legislator Information Available to the Public
+
+For reference assistance or questions about the legislature, legislative process, or other government agencies, please email
+Leg.Helpdesk@oregonlegislature.gov or call 1-800-332-2313.
+
+The Oregon Legislature freely provides the legislative measure, committee, district, and legislative member data used in legislative systems. Below is a list of data types and access points.
+
+Measure, Committee and Legislator Information​
+
+Oregon's Legislative
+Open Data Protocol (OData) API provides complete and up-to-date session information. OData is an open protocol that allows the creation and consumption of que​ryable and interoperable RESTful APIs in a simple and standard way. The legislature's data model outlining exactly what data is available can be
+</citizen_engagement/Documents/OLOData-Model.pdf> found here (opens in a new tab).
+
+Access the Legislative OData API - Base Endpoint
+
+Access the Legislative OData API Metadata
+
+</citizen_engagement/Documents/OLODataAcceptableUseAgreement.pdf> Read the Legislative OData API Acceptable Use Agreement
+
+</citizen_engagement/Documents/OLOData-Model.pdf> View the Legislative OData data model
+
+Learn more about using the OData protocol
+
+GIS Data for Oregon Legislative and Congressional Elected Officials​
+
+Oregon Legislative and Congressional GIS Information​​​
+
+This dataset provides Oregon’s legislative (Senate and House) and congressional district boundaries with the associated elected officials’ contact information. It is used in the
+Find Your Legislator tool, which supports address-based lookup, and the dataset can be programmatically queried using the
+REST endpoint (REST documentation).
+
+This spatial dataset has three layers senate districts, house districts, and congres​sional districts. Each layer contains the district number and the associated legislator’s contact details, including their party affiliation, address, phone number, email, website, and photo. All district boundaries were created using 2020 census blocks as specified in
+Senate Bill 882 (2021) and
+Senate Bill 881 (2021)
+
+RSS Feeds for Legislative News and Press Releases
+
+News and Press Releases are published by Legislative Members, Caucus and Leadership Offices, as well as Legislative Departments.​ RSS (Really Simple Syndication) is a widespread XML-based format used to distribute headlines and content. ​
+
+Senate Press Release RSS​
+
+House Press Release RSS​
+
+All Press Releases RSS​
+
+Side Buttons
+
+Your Voice Matters
+
+Improve OLIS & the Legislative Website
+
+Find Your Legislator
+
+Identify your State and Congressional Legislators
+
+Video & Audio
+
+Live and Archived Video and Audio
+
+e-Subscribe
+
+Email News Alerts
+
+Language Services
+
+Request interpretation or translation
+
+Capitol Maps
+
+Rooms & Offices
+
+1841 to Present
+
+Chronological List of Legislators
+
+District Fast Facts
+
+Informative Overview of Legislative Districts
+
+x
+
+Oregon State Legislature
+
+You are now leaving the Oregon State Legislative Website.
+
+The Oregon State Legislature is not responsible for content, nor necessarily supports the site you are about to access.
+
+Thank you for visiting
+
+OregonLegislature.gov
+
+Cancel
+Continue
+
+<%@ Register Tagprefix="SharePoint" Namespace="Microsoft.SharePoint.WebControls" Assembly="Microsoft.SharePoint, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c" %>

@@ -1,0 +1,1 @@
+{"odata.metadata":"https://api.oregonlegislature.gov/odata/ODataService.svc/$metadata#Measures&$select=MeasurePrefix,MeasureNumber,CreatedDate","value":[{"MeasurePrefix":"HCR","MeasureNumber":1,"CreatedDate":"2024-12-31T13:18:07"}]}
