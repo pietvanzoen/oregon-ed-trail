@@ -428,7 +428,9 @@ describe("flow", () => {
     assert.ok(
       h.includes('<li class="flow-box" id="f-a"><p class="flow-label"><strong>Propose</strong> [SRC:t.pdf p.1]</p>'),
     );
-    assert.ok(h.includes('<li><span aria-hidden="true">→ </span><a href="#f-b">Adopt</a>: sends [SRC:t.pdf p.2]</li>'));
+    assert.ok(
+      h.includes('<li>Sends [SRC:t.pdf p.2]. <span aria-hidden="true">→ </span>Next: <a href="#f-b">Adopt</a></li>'),
+    );
     assert.ok(
       h.includes(
         '<li class="flow-box open" id="f-b"><p class="flow-label"><strong>Adopt</strong> </p><p class="flow-open">Not yet confirmed: date unknown</p>',
@@ -436,7 +438,7 @@ describe("flow", () => {
     );
     assert.ok(
       h.includes(
-        '<li class="open"><span aria-hidden="true">→ </span><a href="#f-c">Spend</a>: funds <em>(amount)</em></li>',
+        '<li class="open">Funds <em>(amount)</em>. <span aria-hidden="true">→ </span>Next: <a href="#f-c">Spend</a></li>',
       ),
     );
     // a box with no arrows out has no list of them
@@ -444,8 +446,10 @@ describe("flow", () => {
   });
   it("writes the text version from the same file, with open questions", () => {
     const t = renderVisualText(ctxOf({}), flow);
-    assert.ok(t.includes("<li><strong>Gov</strong><ul><li>Propose<ul><li>to Adopt: sends</li></ul></li></ul></li>"));
-    assert.ok(t.includes("<li>Adopt (not yet confirmed: date unknown)<ul><li>to Spend: funds (amount)</li></ul></li>"));
+    assert.ok(t.includes("<li><strong>Gov</strong><ul><li>Propose<ul><li>Sends. Next: Adopt</li></ul></li></ul></li>"));
+    assert.ok(
+      t.includes("<li>Adopt (not yet confirmed: date unknown)<ul><li>Funds (amount). Next: Spend</li></ul></li>"),
+    );
     assert.ok(!t.includes("<p>Notes:</p>"));
     assert.ok(
       renderVisualText(ctxOf({}), { ...flow, notes: ["A {note}."] }).endsWith(

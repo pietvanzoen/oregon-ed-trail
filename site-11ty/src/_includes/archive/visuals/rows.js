@@ -81,6 +81,11 @@ export function getStepTexts(st) {
     st.bar?.label || "",
   ];
 }
+// An arrow label as the start of a sentence: first letter capitalized, no closing full stop (the caller adds one)
+export function toSentence(t) {
+  const s = t.replace(/\.$/, "");
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
 // A flow's groups (containers) and boxes, in reading order: rows top to bottom, groups left to right
 export function getFlowGroups(v) {
   return (v.rows || []).flatMap((r) => r.groups);
@@ -128,7 +133,7 @@ export function renderVisualText(ctx, v) {
                 .filter((a) => a.from === b.id)
                 .map(
                   (a) =>
-                    `to ${escapeHtml(box[a.to].label)}: ${escapeHtml(a.label)}${a.open ? ` (${escapeHtml(a.open)})` : ""}`,
+                    `${escapeHtml(toSentence(a.label))}${a.open ? ` (${escapeHtml(a.open)})` : ""}. Next: ${escapeHtml(box[a.to].label)}`,
                 );
               return `${escapeHtml(b.label)}${b.open ? ` (not yet confirmed: ${escapeHtml(b.open)})` : ""}${b.stop ? `. ${escapeHtml(b.stop.label)}` : ""}${to.length ? li(to) : ""}`;
             }),
