@@ -69,11 +69,12 @@ one action and a one-line reason:
   page. Otherwise → **Drop** ("bill off topic"). The first run of a session lists a few hundred bills, many off topic
   (higher education, honorary resolutions): sort them by catch line in bulk, and drop them in one line of bill
   numbers. A long digest is split across comments; a part that starts "continued" belongs to the heading above it.
-- **Resolution setting a session's deadlines** (from "New bills": "Establishes deadlines for the completion of
-  legislative measures …"; matched by "legislative measure"): → **Issue** (step 3), "Add the <year> session deadlines
-  to the timeline": archive the enrolled text once both chambers adopt it (in 2023 and 2025, on organizing day in
-  January), then add its dates by hand. Label it `blocked` with a `Recheck:` line until then. Other bills matching only
-  that phrase (rules on amendments, bill limits) → **Drop** ("bill off topic").
+- **Resolution setting a session's deadlines** (from "New bills", matched by "legislative measure": "Establishes
+  deadlines for the completion of legislative measures …", or for the next even-year session "Establishes limitations
+  and deadlines for legislative measures …"): → **Issue** (step 3), "Add the <year> session deadlines to the
+  timeline": archive the enrolled text, then add its dates by hand. If both chambers haven't adopted it yet, label the
+  issue `blocked` with `Waits for:` and `Recheck:` lines (`fos-lead` step 5). Other bills matching only that phrase
+  (rules on amendments, limits on how many bills a member may request) → **Drop** ("bill off topic").
 - **A document the release points at** (a report, a bill, a forecast) → queue that document too, by `fos-work-issue`
   step 3's rules.
 
