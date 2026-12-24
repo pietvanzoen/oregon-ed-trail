@@ -226,7 +226,7 @@ describe("the student bullets", () => {
     student("all", 2.4, 49, 51, 526947),
     student("poverty", 57.6, 66, 34, 57941),
     student("el", -12, 30, 61),
-    student("sped", -0.7, 50, 50),
+    student("sped", -0.4, 50, 50),
   ];
   const split = [sized({ "Under 250": ["Under 250", 10, 5, 5, 1], "250 to 999": ["250 to 999", 10, 5, 5, -1] })];
   const item = (name, count, change, share) =>
@@ -243,6 +243,42 @@ describe("the student bullets", () => {
     '<span class="calc-up">$2 more per student</span>',
     "49% are in districts that get more, 51% less",
   );
+  it("states one side alone, or none, and rounds the change to the dollar like the table", () => {
+    const only = (x) => text({ moved: true, students: [x], comparisons: [], context: null });
+    assert.equal(
+      only(student("el", -12, 0, 99)),
+      list(
+        item(
+          "English learners",
+          "100",
+          '<span class="calc-down">$12 less per student</span>',
+          "99% are in districts that get less",
+        ),
+      ),
+    );
+    assert.equal(
+      only(student("sped", 0.2, 0, 0)),
+      list(
+        item(
+          "Special education students",
+          "100",
+          "less than $1 change per student",
+          "None are in districts that change",
+        ),
+      ),
+    );
+    assert.equal(
+      only(student("poverty", 0.6, 60, 40)),
+      list(
+        item(
+          "Students counted in poverty",
+          "100",
+          '<span class="calc-up">$1 more per student</span>',
+          "60% are in districts that get more, 40% less",
+        ),
+      ),
+    );
+  });
   it("puts the changed kinds first, all students after them, then the district bullets", () => {
     // el falls; sped is under $1, with half each way
     const found = find(split, ["poverty", "el", "sped"], STUDENTS);
@@ -324,10 +360,10 @@ describe("findComparisons: the context bullet", () => {
     ];
     const f = find(g);
     assert.deepEqual(f.context, { kind: "none", max: 0.35 });
-    assert.equal(text(f), "<p>No group in the tables below changes by more than 0.4% of its funding in all.</p>");
+    assert.equal(text(f), "<p>No size or locale group changes by more than 0.4% of its funding in all.</p>");
     // 0.3 stays 0.3, not 0.4
     const e = find([{ key: "size", rows: rows([["Under 250", 10, 5, 5, -0.3]]) }]);
-    assert.equal(text(e), "<p>No group in the tables below changes by more than 0.3% of its funding in all.</p>");
+    assert.equal(text(e), "<p>No size or locale group changes by more than 0.3% of its funding in all.</p>");
   });
 });
 

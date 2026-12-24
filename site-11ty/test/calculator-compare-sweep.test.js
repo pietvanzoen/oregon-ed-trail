@@ -6,6 +6,7 @@ import { describe, it } from "node:test";
 import {
   buildGroups,
   buildStudentRows,
+  getDirection,
   countMoves,
   getLocaleName,
   getSizeGroup,
@@ -75,10 +76,10 @@ function checkStudents(picks, rows, items, changes, cap) {
       item.startsWith(`<li><strong>${LABELS[x.key]}</strong> (${Math.round(x.students).toLocaleString("en-US")})`),
       item,
     );
-    assert.equal(item.includes('class="calc-up"'), x.perStudent >= 1, item);
-    assert.equal(item.includes('class="calc-down"'), x.perStudent <= -1, item);
+    assert.equal(item.includes('class="calc-up"'), getDirection(x.perStudent) > 0, item);
+    assert.equal(item.includes('class="calc-down"'), getDirection(x.perStudent) < 0, item);
     const figure =
-      Math.abs(x.perStudent) < 1 ? "less than $1" : `$${Math.round(Math.abs(x.perStudent)).toLocaleString("en-US")}`;
+      getDirection(x.perStudent) === 0 ? "less than $1" : `$${Math.round(Math.abs(x.perStudent)).toLocaleString("en-US")}`;
     assert.ok(item.includes(figure), item);
   }
 }

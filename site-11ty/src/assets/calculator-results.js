@@ -306,7 +306,9 @@ export function computeWeightEffects(model, weights, cap = LAW_CAP) {
 export const STUDENT_KEYS = ["poverty", "el", "sped"];
 function getStudentCount(d, key) {
   if (key === "all") return d.admr.cur;
-  return key === "sped" ? (d.iep?.cur?.child ?? d.counts.cur.sped) : d.counts.cur[key];
+  if (key !== "sped") return d.counts.cur[key];
+  const child = d.iep?.cur?.child;
+  return Number.isFinite(child) ? child : d.counts.cur.sped;
 }
 /**
  * One row per kind: its students, their districts' change in formula funding per resident student (averaged over the

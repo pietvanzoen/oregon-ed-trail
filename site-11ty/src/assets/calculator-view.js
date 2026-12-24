@@ -532,7 +532,7 @@ function renderGroupItem(key, g) {
 function renderStudentItem(x) {
   const size = Math.abs(x.perStudent);
   const change =
-    size < 1
+    getDirection(x.perStudent) === 0
       ? "less than $1 change per student"
       : `<span${renderToneAttr(x.perStudent)}>${formatUsd(size)} ${x.perStudent > 0 ? "more" : "less"} per student</span>`;
   const shares = [
@@ -550,7 +550,7 @@ export function renderComparisons({ moved, students, comparisons, context }) {
   if (!moved) return "";
   if (context?.kind === "none") {
     const max = Math.max(0.1, Math.ceil(context.max * 10 - 1e-9) / 10).toFixed(1);
-    return `<p>No group in the tables below changes by more than ${max}% of its funding in all.</p>`;
+    return `<p>No size or locale group changes by more than ${max}% of its funding in all.</p>`;
   }
   const items = [
     ...students.map(renderStudentItem),
