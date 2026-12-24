@@ -121,8 +121,9 @@ warnings that this may dissuade districts from holding the schools accountable f
 District officials told the auditors the fees also benefit students who don't attend the online schools
 [SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.36]
 [SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.37]. One sponsor used the money to add district staff,
-in part for oversight [SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.37]. The Oregon Journalism
-Project also reports families who say online school works for them [NEWS:NEWS-20261103-wweek-1].
+in part for oversight [SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.37].
+
+Some parents told the Oregon Journalism Project that online school works for their families [NEWS:NEWS-20261103-wweek-1].
 
 The audit recommended that the department work with the Legislature to raise standards for sponsors
 [SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.40]. A March 2019 follow-up found that hadn't been done
@@ -406,7 +407,8 @@ names no online charter item in its education section or summary book [SRC:gov/b
   [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.2].
 - The article says each student who leaves a brick-and-mortar school for a virtual one costs that school more than
   $11,000 [NEWS:NEWS-20261103-wweek-1].
-- The article also reports families who say online school works for them [NEWS:NEWS-20261103-wweek-1].
+- The article also covers parents who say online school works for their families
+  [NEWS:NEWS-20261103-wweek-1].
 - Gov. Tina Kotek's statement to the Oregon Journalism Project said she "is actively reviewing the state's current
   approach to virtual education" [NEWS:NEWS-20261103-wweek-1].
 
