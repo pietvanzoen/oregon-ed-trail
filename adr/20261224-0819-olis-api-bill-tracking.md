@@ -13,20 +13,23 @@ filter or count over the 2025 session's records (`olis/2025R1/api_2025r1_history
 - **Where it's documented:** the Legislature's open data page links the endpoint, its metadata, a data model and an
   acceptable use agreement [SRC:legislature/open-data/open_data_page.html]. The endpoint is
   `https://api.oregonlegislature.gov/odata/odataservice.svc`, with JSON on `$format=json` and no login. Cloud
-  sandboxes and the fetch Action both reach it.
+  sandboxes and the fetch Action both reached it on Dec. 24, 2026; the calendar record's caution that cloud sessions can't count on reaching it still applies.
 - **Terms:** the agreement asks clients to use the service rather than scrape the website, to take the metadata with
   the data and to report problems. It says the data has not been reviewed for accuracy and is not an official record,
-  and that the service can be suspended if use slows OLIS [SRC:legislature/open-data/acceptable_use_agreement.pdf p.2].
+  and that the service can be suspended if use significantly slows OLIS [SRC:legislature/open-data/acceptable_use_agreement.pdf p.2].
   It also says clients must accept it electronically [SRC:legislature/open-data/acceptable_use_agreement.pdf p.3];
   we were asked to accept nothing to use the API.
 - **Rate limits:** the agreement gives no number. Queries can run on demand, a full refresh once a day between 5 p.m.
   and 6 a.m. Pacific time, and incremental refreshes as often as needed
-  [SRC:legislature/open-data/acceptable_use_agreement.pdf p.1]. We found no other limit on the open data page or in
+  [SRC:legislature/open-data/acceptable_use_agreement.pdf p.1]. The watch-sources `measures` feed and the `olis-calendar` Action run in the morning, Pacific time, outside that window; whether a whole-session `measures` query counts as a full refresh is asked in #586. We found no other limit on the open data page or in
   the agreement.
 - **Speed:** the agreement says the data is updated about every five minutes
   [SRC:legislature/open-data/acceptable_use_agreement.pdf p.1]. No session was running to test that. In SB 141's
-  history, `CreatedDate` is usually the day of the action, but some entries were made days later, such as a May 24,
-  2025, subcommittee assignment entered May 28 [SRC:legislature/olis/2025R1/api_sb141_history.json]. The first 2025
+  history, `CreatedDate` is usually the day of the action, but some entries were made days or months later and backdated: a May 24, 2025, subcommittee assignment was entered May 28
+  [SRC:legislature/olis/2025R1/api_sb141_history.json], and SB 5515's and SB 5516's assignments to the Ways and Means
+  Education subcommittee carry an action date of Jan. 18, 2025, but were entered June 11 and May 28
+  [SRC:legislature/olis/2025R1/api_2025r1_history_budget_bills.json]. Within one day, action dates and history ids
+  can also be in different orders (HB 5047, same file). The first 2025
   session measure record was created Dec. 31, 2024
   [SRC:legislature/olis/2025R1/api_2025r1_first_created.json].
 
@@ -37,11 +40,12 @@ are listed from 2007 [SRC:legislature/open-data/sessions.json]. Samples are SB 1
 
 | Entity | Holds | From | Sample | Missing or limited |
 |---|---|---|---|---|
-| `Measures` | catch line, relating-to clause, current location and committee, chapter number, fiscal and revenue flags | 2007 | `api_2025r1_measures.json` | no subject or topic field |
+| `Measures` | catch line, relating-to clause, current location and committee, chapter number, fiscal and revenue impact fields | 2007 | `api_2025r1_measures.json` | no subject or topic field |
 | `MeasureHistoryActions` | dated action text by chamber, including referrals and floor vote tallies | 2007 | `history` | stages are free text |
-| `MeasureSponsors` | sponsor, level | 2007 | `sponsors` | |
+| `MeasureSponsors` | sponsor, level | 2007 | | SB 141's only row has no sponsor code |
 | `CommitteeMeetings`, `CommitteeAgendaItems` | meetings, agendas, what happened to each item | 2007 | `agenda_items` | |
 | `CommitteeMembers` | members by session | 2007 | | |
+| `Legislators` | one row per member per session: code, name, chamber, party, district | | | votes carry a name, not this code |
 | `CommitteeVotes` | each member's vote | 2007 | `committee_votes` | a name such as "Sen Frederick", no member code |
 | `MeasureVotes` | each member's floor vote | 2007 | `floor_votes` | a name, no member code |
 | `MeasureDocuments` | bill text by version | 2007 | | links only |
@@ -63,16 +67,17 @@ Committee codes are `HED` and `SED`; House higher education bills go to a separa
 - **Current committee is the wrong test:** `CurrentCommitteeCode` is `HED` or `SED` for 192 of them. It misses 106,
   including all 52 that became law, because a bill's code changes or empties as it moves.
 - **Sent elsewhere:** the State School Fund bill (SB 5516), the Department of Education's budget (SB 5515) and HB 5047
-  went to Ways and Means and never to an education committee
+  went to Ways and Means and its Education subcommittee (`JWMED`), never to the House or Senate Education committee
   [SRC:legislature/olis/2025R1/api_2025r1_history_budget_bills.json].
 - **Misses:** a word screen of catch lines and relating-to clauses (school, teacher, kindergarten, Department of
-  Education, State School Fund and similar) finds 64 bills never referred to `HED` or `SED`. Many are child care or
+  Education, State School Fund, student, K-12 and similar) finds about 64 bills (the count moves with the word list) never referred to `HED` or `SED`. Many are child care or
   higher education. By our reading of the catch lines, at least 25 are about K-12 schools: HB 2502, 2945, 2948, 3006,
   3012, 3061, 3130, 3274, 3403, 3404, 3445, 3446, 3707, 3881, 3953, 5037, 5043 and 5047, and SB 1, 701, 804, 849, 904,
   5515 and 5516 [SRC:legislature/olis/2025R1/api_2025r1_measures.json]. A revenue bill that changes school money
   without those words would not show up, so 25 is a floor.
-- **Wrongly included, for a K-12 list:** 37 of the 298 mention higher education terms (university, community college,
-  tuition and similar), 34 of them referred in the Senate. That's a word screen too: a few also touch K-12.
+- **Wrongly included, for a K-12 list:** about 37 of the 298 mention higher education terms
+  (university, community college, tuition, higher education, postsecondary and similar), most of them referred in the
+  Senate. That's a word screen too: a few also touch K-12.
 - **Ways and Means Education:** adding actions beginning "Assigned to Subcommittee On Education" brings in 16 more
   bills, five of them from the 25 (HB 5037, 5043 and 5047, SB 5515 and 5516). The rest include other agencies'
   budgets and fees.
@@ -82,9 +87,10 @@ Use the API for #356, not the OLIS web pages.
 
 - **Which bills:** those with a "Referred to Education" action or an "Assigned to Subcommittee On Education" action,
   plus bills named in `analysis/bills.csv`. Then a reviewed include and exclude list, for school bills sent to other
-  committees and for higher education and other agencies' bills.
+  committees, for revenue bills that change a listed mechanism (no filter catches those, `RESEARCH.md`), and for
+  higher education and other agencies' bills.
 - **Stage:** `MeasureHistoryActions` is the record. The latest action (by `ActionDate`, then `MeasureHistoryId`) says
-  what last happened; `Measures.CurrentLocation` and `CurrentCommitteeCode` say where the bill sits now. Mapping action
+  what last happened, though backdated entries (above) mean a refresh can change an older day's history; `Measures.CurrentLocation` and `CurrentCommitteeCode` say where the bill sits now. Mapping action
   text to named stages is #349's work.
 - **Refresh:** once a day in the evening, Pacific time, during session, pulling the session's measures and history in
   full. Weekly is enough outside session.
