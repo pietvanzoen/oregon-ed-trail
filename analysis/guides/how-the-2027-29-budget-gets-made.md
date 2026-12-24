@@ -113,7 +113,7 @@ Senate's calendar and aren't final until the Legislature adopts them [SRC:legisl
 5. **Ways and Means,** for bills sent there. "Assigned to Subcommittee On Education." and "Returned to Full
    Committee." [SRC:legislature/olis/2025R1/api_2025r1_history_bills_3.json]
 6. **Floor vote.** "Second reading." then "Third reading." with the legislator who carried the bill and "Passed." or
-   "Failed." [SRC:legislature/olis/2025R1/api_2025r1_history_bills_2.json] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_4.json] [Section 4](#floor-votes) gives the votes needed.
+   "Failed." [SRC:legislature/olis/2025R1/api_2025r1_history_bills_2.json] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_4.json] Passing takes a majority of members, 16 in the Senate and 31 in the House [SRC:legislature/process/how-an-idea-becomes-law_page.html]; [section 4](#floor-votes) covers bills that need more.
 7. **The other chamber** repeats the steps [SRC:legislature/process/how-an-idea-becomes-law_page.html]. Its committee deadlines are May 7 to post the work session and May 21
    to vote the bill out [SRC:legislature/calendar/2027_session-calendar.pdf p.1]. Ways and Means is exempt from these
    too; the Joint Committee on Transportation isn't [SRC:legislature/calendar/2027_session-calendar.pdf p.1].
@@ -127,7 +127,7 @@ Senate's calendar and aren't final until the Legislature adopts them [SRC:legisl
 10. **Chapter number.** The law gets an Oregon Laws chapter number [SRC:legislature/process/how-an-idea-becomes-law_page.html], as in "Chapter 422, 2025 Laws." [SRC:legislature/olis/2025R1/api_2025r1_history_bills_6.json]
 
 A bill still in committee when the session adjourns is marked "In committee upon adjournment." [SRC:legislature/olis/2025R1/api_2025r1_history_bills_5.json] In 2025 the
-same deadlines fell on April 9 for the first chamber and May 23 for the second
+matching committee deadlines were April 9 for the first chamber and May 23 for the second
 [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1].
 
 ## 4. Both chambers vote, and the Governor signs {#floor-votes}

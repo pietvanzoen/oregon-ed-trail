@@ -14,7 +14,8 @@ import sys
 
 from common import ROOT
 
-# shortcut: the file's example and source columns are for readers; check_citations.py doesn't check them
+# shortcut: olis_action_stages.csv's example and source columns aren't checked by check_citations.py; check them
+# if a page starts citing the file
 STAGES = "tools/olis_action_stages.csv"
 HISTORY = "sources/legislature/olis/2025R1/api_2025r1_history_bills_*.json"
 OUT = os.path.join(ROOT, "analysis", "derived", "bill_stages.csv")
@@ -29,14 +30,15 @@ def main():
     for path in sorted(glob.glob(os.path.join(ROOT, HISTORY))):
         with open(path, encoding="utf-8") as f:
             actions += json.load(f)["value"]
-    counts = dict.fromkeys([s for s, _, _ in stages] + ["unmatched"], 0)
+    counts = dict.fromkeys([s for s, _, _ in stages], 0)
     ended = set()
     unmatched = set()
     for a in actions:
-        stage = next((s for s, _, p in stages if p.search(a["ActionText"])), "unmatched")
-        counts[stage] += 1
-        if stage == "unmatched":
+        stage = next((s for s, _, p in stages if p.search(a["ActionText"])), None)
+        if stage is None:
             unmatched.add(a["ActionText"])
+            continue
+        counts[stage] += 1
         if stage == "ended":
             ended.add((a["MeasurePrefix"], a["MeasureNumber"]))
     if unmatched:
@@ -67,7 +69,7 @@ def main():
             ORDER,
         ),
     ]
-    labels = {s: label for s, label, _ in stages} | {"unmatched": "No pattern matched"}
+    labels = {s: label for s, label, _ in stages}
     out += [
         row(
             f"stage_{s.replace('-', '_')}_2025",

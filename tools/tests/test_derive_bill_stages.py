@@ -66,7 +66,6 @@ class DeriveBillStages(ArchiveTest):
             "third_reading",
         ):
             assert got[f"stage_{stage}_2025"] == 1, (stage, got)
-        assert got["stage_unmatched_2025"] == 0, got
         assert sum(v for k, v in got.items() if k.startswith("stage_")) == got["actions_2025"], got
 
     def test_unmatched_fails(self):
