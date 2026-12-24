@@ -1,20 +1,23 @@
 #!/usr/bin/env python3
-"""Write analysis/derived/bills.csv: how the stage patterns in tools/olis_action_stages.csv cover the 2025
+"""Write analysis/derived/bill_stages.csv: how the stage patterns in tools/olis_action_stages.csv cover the 2025
 session's House and Senate bill history (OLIS MeasureHistoryActions, archived under sources/).
 
-The patterns are our reading of free-text action names, tried in file order; the first match wins."""
+The patterns are our reading of free-text action names, tried in file order; the first match wins. Exits non-zero,
+writing nothing, when an action text matches none, so new OLIS wording fails CI."""
 
 import csv
 import glob
 import json
 import os
 import re
+import sys
 
 from common import ROOT
 
+# shortcut: the file's example and source columns are for readers; check_citations.py doesn't check them
 STAGES = "tools/olis_action_stages.csv"
 HISTORY = "sources/legislature/olis/2025R1/api_2025r1_history_bills_*.json"
-OUT = os.path.join(ROOT, "analysis", "derived", "bills.csv")
+OUT = os.path.join(ROOT, "analysis", "derived", "bill_stages.csv")
 INPUTS = f"{HISTORY}; {STAGES}"
 ORDER = "each entry counts once, under the first pattern in the file that matches it"
 
@@ -28,11 +31,16 @@ def main():
             actions += json.load(f)["value"]
     counts = dict.fromkeys([s for s, _, _ in stages] + ["unmatched"], 0)
     ended = set()
+    unmatched = set()
     for a in actions:
         stage = next((s for s, _, p in stages if p.search(a["ActionText"])), "unmatched")
         counts[stage] += 1
+        if stage == "unmatched":
+            unmatched.add(a["ActionText"])
         if stage == "ended":
             ended.add((a["MeasurePrefix"], a["MeasureNumber"]))
+    if unmatched:
+        sys.exit(f"no pattern in {STAGES} matches: " + "; ".join(sorted(unmatched)))
     bills = {(a["MeasurePrefix"], a["MeasureNumber"]) for a in actions}
     session = "2025 House and Senate bills"
 

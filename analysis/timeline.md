@@ -43,7 +43,7 @@
 | 2027-03-01 | Money | The Oregon Department of Education's estimate of each district's 2027-28 State School Fund amount is due (the first Monday in March) | [SRC:legislature/ors/ors327.html] |
 | 2027-04-07 | Key dates | Deadline for committees to vote bills out in their first chamber; joint, Rules, Revenue and Conduct committees are exempt (not final until adopted) | [SRC:legislature/calendar/2027_session-calendar.pdf p.1] |
 | 2027-05-12 | Money | Revenue forecast (tentative date) | [SRC:fiscal/oea/2027_forecast-calendar.pdf] |
-| 2027-05-21 | Key dates | Deadline for committees to vote bills out in their second chamber, with the same kinds of committee exempt (not final until adopted) | [SRC:legislature/calendar/2027_session-calendar.pdf p.1] |
+| 2027-05-21 | Key dates | Deadline for committees to vote bills out in their second chamber; Conduct, Rules, Revenue and joint committees other than Transportation are exempt (not final until adopted) | [SRC:legislature/calendar/2027_session-calendar.pdf p.1] |
 | 2027-06-17 | Key dates | The 2027 session's target date to adjourn (not final until adopted) | [SRC:legislature/calendar/2027_session-calendar.pdf p.1] |
 | 2027-06-27 | Key dates | Day 160: the latest the 2027 session can run unless two-thirds of each chamber extend it | [SRC:legislature/constitution/oregon-constitution.html] [SRC:reference/2026-09-30_opdc-navigating-2027-session.pdf] |
 | 2027-07-01 | Key dates | 2027-29 budget period begins | [SRC:legislature/ors/ors291.html] |

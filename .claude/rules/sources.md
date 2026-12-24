@@ -23,7 +23,8 @@ Archived files are cited as `[SRC:<path under sources/> p.<page>]` (`.claude/rul
      - `legislature/lpro/` Legislative Policy and Research Office reports (e.g. session summaries)
      - `legislature/laws/` Oregon Laws (session laws) chapters, as `<year>orlaw<NNNN>.pdf`
      - `legislature/ors/` Oregon Revised Statutes chapters; `legislature/constitution/` the Oregon Constitution;
-       `legislature/calendar/` the Legislature's session and interim calendars
+       `legislature/calendar/` the Legislature's session and interim calendars;
+       `legislature/process/` the Legislature's process pages, glossary and chamber rules
      - `ode/` Oregon Department of Education, incl. `ode/qec/` Quality Education Commission reports and minutes,
        `ode/ssf/` State School Fund estimates and transparency reports, `ode/charter/` charter school lists and
        guidance, `ode/correspondence/` ODE staff's email answers to questions sent for the archive (reply text

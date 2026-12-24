@@ -20,22 +20,30 @@ TEXTS = [
     ("SB", 1, "Senate refused to concur in House amendments."),
     ("SB", 1, "Motion to withdraw from Rules failed."),
     ("SB", 1, "Governor signed."),
-    ("SB", 1, "Something new."),
+    ("SB", 1, "Chapter 422, 2025 Laws."),
+    ("SB", 1, "Speaker signed."),
+    ("SB", 1, "Representatives Lively, Harbick, Hudson appointed House conferees."),
+    ("SB", 1, "Assigned to Subcommittee On Education."),
+    ("SB", 1, "Second reading."),
+    ("SB", 1, "Third reading."),
 ]
 
 
-class DeriveBills(ArchiveTest):
+class DeriveBillStages(ArchiveTest):
     fetch = False
 
-    def test_values(self):
+    def history(self, texts):
         os.makedirs(f"{self.root}/tools")
         shutil.copy(os.path.join(TOOLS, "olis_action_stages.csv"), f"{self.root}/tools/")
-        rows = [{"MeasurePrefix": p, "MeasureNumber": n, "ActionText": t} for p, n, t in TEXTS]
+        rows = [{"MeasurePrefix": p, "MeasureNumber": n, "ActionText": t} for p, n, t in texts]
         self.write("sources/legislature/olis/2025R1/api_2025r1_history_bills_1.json", json.dumps({"value": rows}))
-        got = {k: r["value"] for k, r in self.derive("bills").items()}
+
+    def test_values(self):
+        self.history(TEXTS)
+        got = {k: r["value"] for k, r in self.derive("bill_stages").items()}
         assert (got["actions_2025"], got["action_texts_2025"], got["bills_2025"], got["bills_ended_2025"]) == (
-            13,
-            13,
+            18,
+            18,
             2,
             1,
         ), got
@@ -50,9 +58,21 @@ class DeriveBills(ArchiveTest):
             "concurrence",
             "procedural",
             "governor",
-            "unmatched",
+            "law",
+            "signed_by_officers",
+            "conference",
+            "subcommittee",
+            "second_reading",
+            "third_reading",
         ):
             assert got[f"stage_{stage}_2025"] == 1, (stage, got)
+        assert got["stage_unmatched_2025"] == 0, got
+        assert sum(v for k, v in got.items() if k.startswith("stage_")) == got["actions_2025"], got
+
+    def test_unmatched_fails(self):
+        self.history([("SB", 1, "Something new.")])
+        r = self.run_tool("derive_bill_stages.py")
+        assert r.returncode != 0 and "Something new." in r.stderr, r.stderr
 
 
 if __name__ == "__main__":
