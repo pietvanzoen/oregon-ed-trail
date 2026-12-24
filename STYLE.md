@@ -46,8 +46,10 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
     was made; "Length", below, says what leaves the analysis altogether) and news about the subject (a proposal, a
     release, a statement), unless the page is about that proposal. A rounded figure or two for size is fine.
   - **Sections after it** go by default in the order a newcomer would ask: how it works and what the rules allow, how big
-    it is, where a pending decision stands, how it got here and why it's debated ("Positions", below, still applies),
-    then the closing list of what isn't known.
+    it is and who else it affects, then the debate and the bills that would change it ("Bills and proposals", below),
+    then the closing list of what isn't known. History goes where it explains one of these. A status section ("Status
+    sections", below) goes earlier when the page turns on it, as on Reserves. Pages with this shape: Online charters
+    and the special education cap.
   - The opening says these things itself, cited, even where In short already does. It counts toward the page's 1,300
     words.
   - Yes, a lead: "When a student moves to an online charter school, most of the formula money for that student moves from
@@ -63,6 +65,18 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   figure from a `[DER:…]` row where it helps a reader picture the size (per added school day, per student).
   - Yes: "The budget aims for districts to add four instructional days in the 2028-29 school year … $68.8 million for
     each added day statewide, by our estimate, if all of it pays for the days."
+- **Bills and proposals.** A topic page's section on them explains; it isn't a tracker or a list. It says what the bills
+  and proposals would change, what happened to earlier ones and why the subject is debated ("Positions", below, still
+  applies).
+  - **Don't state where a live bill is:** no committee, hearing, vote or "as of" stage. That goes in
+    `analysis/bills.csv`, and the bill tracker will show it (#356). A final outcome (became law, died, vetoed) belongs in
+    the text.
+  - **When to edit it:** a bill that matters to the page is filed, is amended to do something different, becomes law or
+    dies. A committee move needs no edit.
+  - Yes: "Senate Bill 1555 (2026) would have moved the cost estimate to the Legislature's research office. It didn't
+    pass."
+  - No: "Senate Bill 1555 is in the Senate Education Committee, with a hearing set for Feb. 10."
+  - Why: `adr/20261224-2023-bill-status-lives-in-data-not-text.md`.
 - **Status sections.** A status section ("Length" defines it) gives, in order: the answer in plain words, including
   what isn't known and why; one clause on what the answer decides, unless the section before it says so, or a link to
   the section that does; what would count (the tests or steps, as a list when there are several); the next dated

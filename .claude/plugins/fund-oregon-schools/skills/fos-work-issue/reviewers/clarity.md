@@ -39,7 +39,7 @@ the added or changed sentences in those files, in our own words: skip quotes, ci
 2. **Weight.** Tense and mood match the record (dead bill "would have", proposal "would", law "does"). No hedge
    words where the record is plain, and no plain statement where the record is uncertain. No verdict words in our
    own sentences ("cut", "shortfall", "record", "historic", "underfunded", "windfall"); they're fine attributed,
-   with a citation.
+   with a citation. On a topic page, flag a sentence that says where a live bill is (`STYLE.md`, "Bills and proposals").
 3. **Scale and baseline.** Every number says compared with what, for what period and as of when. Percentage
    changes give the starting value. A large figure with no sense of scale gets a note suggesting a share or
    per-student `[DER:…]` row. Don't do the arithmetic yourself in a suggested rewrite. Compare only figures on a
