@@ -72,12 +72,11 @@ about $5.6 million, or 12.7%, of the grant money for the academy's students that
 school's fall 2025 enrollment by grade.
 
 Under the same agreement the district was to provide special-education services to the academy and a second charter,
-Baker Early College, at an estimated cost of $3,435,625
-[SRC:districts/baker-5j/2025-26_service-agreement_baker-charter-schools.pdf p.1]. The agreement doesn't say how much
-of that is for the academy or which money pays for it, apart from up to $56,100 the academy was to cover for a new
-position.
+Baker Early College, at an estimated cost of $3,435,625. The agreement doesn't say how much
+of that is for the academy or which money pays for it, apart from up to $56,100 the academy was to cover for a new position
+[SRC:districts/baker-5j/2025-26_service-agreement_baker-charter-schools.pdf p.1].
 
-### Online charters had about 4% of Oregon's public school students in 2025-26, and about $257 million by our estimate
+### Online charters had about 4% of Oregon's public school students in 2025-26 and brought sponsors about $257 million, by our estimate
 
 In 2025-26 the 20 online charters in the department's report had about 4.2% of the statewide student count
 [DER:virtual_charters/admr_share_2025_26]. About $257 million of state and local formula money was attributable to
@@ -90,8 +89,8 @@ A sponsor can be smaller than its online charter. Baker Web Academy had a weight
 against 2,241.97 for the Baker School District 5J without its charters
 [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.1].
 
-Other reports give larger numbers because they count more than online charters. In November 2026 the Oregon Journalism
-Project reported about 31,000 students, roughly 6%, in all of the state's online programs
+Other reports give larger numbers. In November 2026 the Oregon Journalism
+Project reported about 31,000 students, roughly 6%, in all of the state's online programs, not only charters
 [NEWS:NEWS-20261103-wweek-1]. The 2026 Quality Education Model report counts 27,978 students, or 5.2%, in virtual
 schools in 2024-25 [SRC:ode/qec/2026_qem_report.pdf p.16] and doesn't say how it defines one.
 
@@ -103,17 +102,15 @@ happen in at least three ways:
 
 - A student who was homeschooled or in private school is new to the count.
 - A district's weighted count for the formula is the higher of this year's and last year's
-  [SRC:legislature/ors/ors327.html] (ORS 327.013(1)) [SRC:ode/qec/2026_qem_report.pdf p.114]. So a student can still
-  count at home while the sponsor counts them this year. For sponsors whose own enrollment is falling, the online
-  charter's count is calculated separately, which limits this [SRC:legislature/ors/ors338.html] (ORS
-  338.155(1)(c)(C)).
+  [SRC:legislature/ors/ors327.html] (ORS 327.013(1)) [SRC:ode/qec/2026_qem_report.pdf p.114]. So a student can
+  still count at home while the sponsor counts them this year.
 - An online charter is assumed to have the same poverty rate as its sponsor [SRC:legislature/ors/ors338.html] (ORS
   338.157). If that is higher than in the students' home districts, the statewide count rises; if it is lower, the
   count falls.
 
 The archived documents don't show how large any of these is.
 
-### The debate is about sponsors' incentives, and most 2025 bills would have widened access
+### The debate is about sponsors' incentives, and most 2025 bills would have widened access or funding
 
 A 2017 audit by the Secretary of State looked at three statewide online charters that contracted with for-profit firms
 [SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.36]. It found that the oversight fees, the share
@@ -142,11 +139,12 @@ is administered [SRC:legislature/bills/2025R1_HB2144_introduced.pdf p.1]. The fi
   [SRC:legislature/bills/2025R1_SB633_introduced.pdf p.1], and Senate Bill 647 would have raised it to 5%
   [SRC:legislature/bills/2025R1_SB647_introduced.pdf p.1].
 - Two proposed amendments to House Bill 3444 would have raised the minimum through grade 8 from 80% to 95%, the high
-  school rate, and opened Student Investment Account grants to online charters
+  school rate, and opened Student Investment Account grants, state money for students' mental health and
+  academic outcomes, to online charters
   [SRC:legislature/olis/2025R1/294106_hb3444-staff-measure-summary.pdf p.1]
   [SRC:legislature/olis/2025R1/294106_hb3444-staff-measure-summary.pdf p.2].
-- House Bill 2583 would have opened those grants, state money for students' mental health and academic outcomes, to
-  some or all online charters [SRC:legislature/bills/2025R1_HB2583_introduced.pdf p.1]
+- House Bill 2583 would have opened those grants to online charters that meet its student demographic tests
+  [SRC:legislature/bills/2025R1_HB2583_introduced.pdf p.1] [SRC:legislature/bills/2025R1_HB2583_introduced.pdf p.3]
   [SRC:legislature/olis/2025R1/297340_hb2583-staff-measure-summary.pdf p.1]. They can't apply now
   [SRC:ode/charter/2027-29_sia-virtual-charter-list.pdf p.1].
 
@@ -159,8 +157,8 @@ names no online charter item in its education section or summary book [SRC:gov/b
 ### Still to find
 
 - What the charters' operators spend the money on, and how their students do.
-- What the sponsoring districts keep for Fossil Charter School and Oregon Charter Academy. Public records requests are
-  open.
+- What the sponsoring districts keep for Fossil Charter School and Oregon Charter Academy. Public records requests or
+  follow-ups are open.
 - A 2026-27 agreement for Baker, if there is one: the archived one runs through June 30, 2026
   [SRC:districts/baker-5j/2025-26_service-agreement_baker-charter-schools.pdf p.2].
 - A status report on the Secretary of State's audit later than the 2019 follow-up.
@@ -218,7 +216,9 @@ names no online charter item in its education section or summary book [SRC:gov/b
 - **No Student Investment Account money.** Virtual charters cannot apply for Student Investment Account grants under
   the Student Success Act, and the department removes their weighted counts from their sponsors' allocations; its
   September 2026 list for 2027-29 names the virtual charters and their sponsors
-  [SRC:ode/charter/2027-29_sia-virtual-charter-list.pdf p.1].
+  [SRC:ode/charter/2027-29_sia-virtual-charter-list.pdf p.1]. The grants are to meet students'
+  mental and behavioral health needs and increase academic achievement
+  [SRC:legislature/bills/2025R1_HB2583_introduced.pdf p.3].
 - The history note for ORS 338.155 lists its 1999 enactment and amendments through 2025, the three most recent being
   2021 c.494, 2023 c.571 and 2025 c.386 [SRC:legislature/ors/ors338.html].
 - **2021 (Senate Bill 743, chapter 494).** Added the separate weighted-count calculation for a virtual charter when
