@@ -344,6 +344,13 @@ describe("flow", () => {
     assert.ok(svg.indexOf(curve) < svg.indexOf('class="fs-group-name"'));
     assert.ok(svg.indexOf(stretch) > svg.lastIndexOf('class="fs-group-name"'));
   });
+  it("draws an arrow's tag beside its head", () => {
+    const tagged = { ...flow, arrows: flow.arrows.map((a) => ({ ...a, tag: "if amended" })) };
+    const svg = renderFlow(tagged);
+    // same row: centred above the line, (287 + 470) / 2, 50.5 - 6; across rows: right of the straight stretch, on the group name's line
+    assert.ok(svg.includes('<text class="fs-tag" x="378.5" y="44.5" text-anchor="middle">if amended</text>'));
+    assert.ok(svg.includes('<text class="fs-tag" x="386" y="152" text-anchor="start">if amended</text>'));
+  });
   it("spreads arrows that share a box along its edge", () => {
     // two arrows leave A for B and C: they start 1/3 and 2/3 along A's bottom edge
     const two = {

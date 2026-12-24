@@ -457,13 +457,21 @@ class CheckCitations(ArchiveTest):
         iconless = json.loads(json.dumps(flow))
         iconless["rows"][1]["groups"][0]["boxes"][0]["icon"] = "gavel"
         visual(dict(iconless, id="bad-icon-flow"))
+        visual(
+            dict(
+                flow,
+                id="long-tag",
+                arrows=[dict(flow["arrows"][0], tag="if it passed without any change")] + flow["arrows"][1:],
+            )
+        )
         visual(dict(flow, kind="pie"), "renamed")
         visual(dict(flow, id="wide", columns=1))
         self.write("analysis/data/h.csv", "a,2029-31,13,[SRC:gov/test_page.html]\n", mode="a")
         self.write("analysis/m.md", "<!-- site: visual gone -->\n", mode="a")
         r = self.run_tool("check_citations.py")
         out = r.stdout
-        assert r.returncode == 1 and out.count("ERROR") == 16, out
+        assert r.returncode == 1 and out.count("ERROR") == 17, out
+        assert "long-tag.json: arrow " in out and "a tag is text of 20 characters at most" in out, out
         assert "bad-icon-flow.json: box " in out and "icon 'gavel' isn't in site-11ty/src/_includes/icons.js" in out, (
             out
         )

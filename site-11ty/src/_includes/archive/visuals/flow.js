@@ -126,11 +126,15 @@ export function renderFlow(v) {
     const s = at[a.from],
       t = at[a.to],
       cls = `fs-arrow${a.open ? " open" : ""}`,
-      head = (d) => `<path class="${cls}" d="${d}" marker-end="url(#${v.id}-head)"/>`;
+      head = (d) => `<path class="${cls}" d="${d}" marker-end="url(#${v.id}-head)"/>`,
+      // an optional short `tag` names the branch on the arrow itself, beside its head
+      tag = (x, y, anchor) =>
+        a.tag ? `<text class="fs-tag" x="${x}" y="${y}" text-anchor="${anchor}">${escapeHtml(a.tag)}</text>` : "";
     if (s.y === t.y) {
       // same row: side to side, at the middle of the label area, so an arrow never meets stop text
       const [x1, x2] = s.x < t.x ? [s.x + s.w, t.x - 3] : [s.x, t.x + t.w + 3];
-      return ["", head(`M${x1} ${s.y + Math.min(s.labelH, t.labelH) / 2}H${x2}`)];
+      const y = s.y + Math.min(s.labelH, t.labelH) / 2;
+      return ["", head(`M${x1} ${y}H${x2}`) + tag((x1 + x2) / 2, y - 6, "middle")];
     }
     const x1 = spread(outs[a.from], a, s.x, s.w),
       y1 = s.y + s.h,
@@ -141,7 +145,7 @@ export function renderFlow(v) {
       [sx, tx] = [x1.toFixed(1), x2.toFixed(1)];
     return [
       `<path class="${cls}" d="M${sx} ${y1}C${sx} ${mid} ${tx} ${mid} ${tx} ${y3}"/>`,
-      head(`M${tx} ${y3}V${y2}`),
+      head(`M${tx} ${y3}V${y2}`) + tag(+tx + 6, y3 + 21, "start"),
     ];
   });
   const n = (x) => +x.toFixed(1);

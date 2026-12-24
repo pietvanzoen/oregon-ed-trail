@@ -97,9 +97,13 @@
           "boxes": [
             {
               "id": "concurrence",
-              "label": "If amended: the first chamber agrees, or a conference committee works out one version",
+              "label": "The first chamber agrees, or a conference committee works out one version",
               "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_3.json]",
-              "icon": "capitol"
+              "icon": "capitol",
+              "stop": {
+                "label": "Stops if both chambers don't pass the same version",
+                "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/process/2025-26_house-rules_page.html] [SRC:legislature/process/2026_senate-rules.pdf p.21]"
+              }
             },
             {
               "id": "signed",
@@ -185,13 +189,15 @@
       "from": "floor-2",
       "to": "concurrence",
       "label": "if the second chamber changed it, the first chamber must agree; if it doesn't, a conference committee of both chambers works out one version",
-      "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html]"
+      "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html]",
+      "tag": "if amended"
     },
     {
       "from": "floor-2",
       "to": "signed",
       "label": "if it passed unchanged; the Chief Clerk of the House or Secretary of the Senate also signs",
-      "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html]"
+      "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html]",
+      "tag": "if unchanged"
     },
     {
       "from": "concurrence",
