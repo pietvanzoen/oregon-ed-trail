@@ -22,8 +22,9 @@ Open research: #17, #18, #19, #25.
 
 Gov. Tina Kotek's 2027-29 recommended budget, released Dec. 1, 2026, "provides $27.0 million to increase the special
 education funding cap from 11% to 12%" [SRC:gov/budget/2027-29_gb_education.pdf p.2]. As of that date the archive has
-no proposal from her to change the formula's basis. Her Nov. 6 remarks float "student need" as a possible basis [NEWS:NEWS-2026-katu-kotek-pps-1], with
-no design, cost or timeline, and she framed it as a longer conversation [NEWS:NEWS-2026-katu-kotek-pps-1].
+no bill, budget item or design from Kotek that would replace or change enrollment as the formula's basis. On Dec. 1 Kotek said she
+is "supportive of revisiting the formula" [VID:gov/video/2026-12-01_kotek-budget-presentation@0:31:33] and called a change "probably a year to two year conversation"
+[VID:gov/video/2026-12-01_kotek-budget-presentation@0:40:55].
 
 By our reading, a formula change proposed in 2027 would start in the House or Senate education committee. In 2024,
 the House Committee on Education heard House Bill 4079, which proposed removing the special education cap, and referred
@@ -117,12 +118,16 @@ any district's page [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf].
   The department says that figure is the grant per extended weighted student
   [SRC:ode/correspondence/2026-11-24_ode-ssf-coordinator-reply_charter-schools-rate.txt]; see
   `topics/virtual-charters.md`.
-- At a Nov. 6, 2026, press conference Gov. Tina Kotek said, as quoted by KATU: "Maybe enrollment is the wrong
-  marker. That was established almost 30 years ago. Maybe it has to be student need." She called rethinking it "a
-  longer conversation than what is happening in districts right now" [NEWS:NEWS-2026-katu-kotek-pps-1].
 - **Enrollment as the basis.** The formula counts students by weighted average daily membership: the district's
   average enrollment plus extra weight for some students, such as 1.0 for each student in special education and 0.5
   for each English learner [SRC:legislature/ors/ors327.html].
+- At her Nov. 6, 2026, press conference, as quoted by KATU, Gov. Tina Kotek said: "Maybe enrollment is the wrong marker" and
+  "Maybe it has to be student need" [NEWS:NEWS-2026-katu-kotek-pps-1].
+- Presenting her budget on Dec. 1, 2026, Kotek said: "Now I'm supportive of revisiting the formula and seeing if we
+  could do it differently" [VID:gov/video/2026-12-01_kotek-budget-presentation@0:31:33]. Asked how the formula should change, she said: "We could look at a formula that
+  follows the need of the child", rather than just the number of children in the school. "That will have
+  implications for students and for school districts. But that is probably a year to two year conversation"
+  [VID:gov/video/2026-12-01_kotek-budget-presentation@0:40:55].
 
 ### Formula revenue: state and local
 

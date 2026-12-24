@@ -8,6 +8,11 @@ export function escapeRegex(t) {
   return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+// Two rows' citation tags, each once
+export function formatBothSources(a, b) {
+  return [...new Set(`${a} ${b}`.match(TAG_RE))].join(" ");
+}
+
 export function toPlainText(s) {
   return s
     .replace(TAG_RE, "")
@@ -60,6 +65,10 @@ export function formatApDate(iso, end) {
 export function formatApMonth(iso) {
   const [y, m] = iso.split("-").map(Number);
   return `${MONTH[m - 1]} ${y}`;
+}
+// A date as precise as the data gives it: "Dec. 1, 2026", "April 2026" or "2026"
+export function formatApAnyDate(d) {
+  return d.length === 10 ? formatApDate(d) : d.length === 7 ? formatApMonth(d) : d;
 }
 // Python-Markdown's toc slugify: drop tags and punctuation, spaces to hyphens
 export function toSlug(h) {

@@ -1,0 +1,628 @@
+# Machine transcript (mlx-whisper whisper-large-v3-turbo), not checked by a person. Listen to the recording to verify any quote before citing it.
+0:00:04 Good morning everyone. Good morning. Good morning. I'm sure you're all there. Good to see you.
+0:00:11 We are talking budget today. It's good to see you all. First of all, I want to thank
+0:00:19 the hundreds of state employees who helped put this budget together. I think when people understand
+0:00:24 the challenges of the budget that we are facing here in the state, the months of work that went
+0:00:30 into putting this budget together. I just want to thank everyone, not just people in my office here,
+0:00:34 but across state agencies who were given the directive. Let's make sure we can do the best
+0:00:38 we can for Oregonians within the budget constraints we have. And that is the budget that I want to talk
+0:00:43 about today. Because we know when we put a budget out, it should reflect the needs of the state
+0:00:49 and the goals that we have together to make sure people have what they need. Because I believe that
+0:00:54 deserves the opportunity to build a good life in our state to afford a home have a good paying job
+0:01:02 access to health care they need and know that their children are getting a quality education
+0:01:08 in the first four years on this job we have made progress here in the state but we also
+0:01:14 know that oregonians are still facing significant challenges and those are compounded by federal
+0:01:20 funding cuts and the rising costs that we're seeing across the state and country.
+0:01:25 My recommended budget focuses on four key areas. Making life more affordable, creating more
+0:01:32 economic opportunity, helping all of our students succeed in school, and defending what makes Oregon
+0:01:38 special. My recommended budget is about protecting essential services, building on our progress,
+0:01:44 and making foundational investments in Oregon's future.
+0:01:49 I believe we can be responsible stewards of taxpayer dollars without sacrificing our ambition for Oregon.
+0:01:58 So I'm going to talk about the four priorities that are explained in my budget.
+0:02:03 I'm going to start off by the topic of affordability.
+0:02:06 When we talk about affordability, I will put it in several categories.
+0:02:10 One, protecting access to health care and the Oregon health plan.
+0:02:14 making sure housing is more affordable.
+0:02:16 Three, trying to make sure that families who need early childhood care and child care across
+0:02:21 the state that they can afford it and focusing on consumer protection.
+0:02:25 I want to start off by talking about the Oregon Health Plan and Medicaid cuts.
+0:02:29 We know that that has been a large topic of concern and what you see in my budget
+0:02:36 is the ability to maintain coverage for Oregonians on the Oregon Health Plan
+0:02:40 and the benefits that I believe that they deserve to have.
+0:02:45 My budget focuses on the coming biennium, which is 2729, even though we know there's a larger clip potentially around Medicaid in the 2931 biennium.
+0:02:57 But I'm only focusing on this birth biennium because we've seen some changes in Congress.
+0:03:01 Maybe we're going to get help from the new Congress, but let's focus on the next two years.
+0:03:06 Eligibility and benefits are maintained in my budget.
+0:03:09 And so you're like, well, how do you make that happen?
+0:03:11 I am focusing on things like managing those benefits differently, focusing on saving costs
+0:03:18 around prescription drug purchasing, and also reducing some of the inflationary increases
+0:03:25 that a lot of our healthcare providers would be counting on.
+0:03:28 So there will be impact on the healthcare system.
+0:03:30 But my goal is to protect people on the health plan to stay eligible and to continue to have
+0:03:36 benefits.
+0:03:37 That is really important for the affordability here in our state.
+0:03:42 We're seeing the need to continue to build more housing to reduce the cost out there.
+0:03:47 And in my budget, you will see a billion dollars dedicated in bonding and other resources for
+0:03:55 new rental home development and home ownership.
+0:03:59 More development of home ownership units is going to be important.
+0:04:03 To help with that, in my budget, I'm doubling the amount of down payment assistance that
+0:04:08 is available for families who are trying to get into their first-time home.
+0:04:11 to be really important. As it relates to early childhood education and child care in general,
+0:04:18 you know that I have a goal by the end of my second term to make sure we can have universal
+0:04:23 preschool across the state. We are starting that discussion this year. What that looks like is
+0:04:30 making sure we can do more for infant and toddler care. We have a program in our state called Baby
+0:04:35 Promise. It's not in every county, but it provides more infant and toddler affordable slots for
+0:04:42 My budget would expand to every county by the end of this biennium.
+0:04:46 So all 36 counties would have access to baby promise slots so we can have more affordable childcare for families across the state.
+0:04:54 My budget also includes a $50 million infrastructure grant similar to what I've done in the last budget to help childcare providers expand and innovate so they can have more physical space and better facilities to serve families across the state.
+0:05:07 the state. So that's an $86 million investment in early childhood in my budget.
+0:05:13 For affordability, you also see some call out on consumer protection, making sure our agencies
+0:05:18 that look at how companies work with consumers, particularly around how they're using AI to set
+0:05:24 insurance rates, we are directing the Department of Consumer and Business Services to work more
+0:05:29 on that. And there are resources in my budget more on consumer protection. So affordability is a very
+0:05:35 top issue for the entire state and there are other ways we're dealing with that but those are the top
+0:05:39 goals there another way to deal with affordability is making sure people have the best jobs that
+0:05:46 they possibly have so that means creating more economic opportunity around our state we have to
+0:05:52 invest in our state we have to invest in our future so one of the major pieces of my budget on the last
+0:06:00 board here, I am calling for a $595 million investment from the Oregon Rainy Day Fund
+0:06:08 to invest in things that we know will help us create jobs and expand economic opportunity
+0:06:14 across the state. That includes $250 million to prepare industrial sites for economic growth,
+0:06:22 $100 million in targeted economic development investments across Oregon,
+0:06:26 $75 million for regional catalytic dollars and a $25 million pot for Portland specifically.
+0:06:33 So we can see projects that the major city in our state needs to see, and that is going to help them move forward.
+0:06:40 I also call for $100 million in establishing an arts and culture endowment fund in one-time dollars
+0:06:47 so we can invest in arts and culture around the state because that is an economic engine for us.
+0:06:52 There's $75 million for clean energy development, and I talked about the $50 million for childcare infrastructure.
+0:07:00 And then there's also a $20 million proposal to support small businesses in disaster recovery.
+0:07:07 When you look at the dollars that I'm proposing out of the rainy day fund, this still keeps our reserves in the state at about 8.5% of general funds.
+0:07:18 This is a smart way to use existing reserves to move our state forward economically.
+0:07:24 And I think the legislature has to do it.
+0:07:26 They have the ability to do it.
+0:07:27 And I'm going to work really hard to make sure that happens.
+0:07:30 One of the other things that's really important for the economic growth of our state is what
+0:07:34 we're doing around transportation.
+0:07:36 This will be a topic of conversation in the session.
+0:07:39 The way my budget works, that there is no new revenue here for the Oregon Department
+0:07:45 of Transportation.
+0:07:47 this for months. The Department of Transportation needs to be functioning and it will have to take
+0:07:54 money from other programs to make sure that happens because Oregonians deserve to have safe,
+0:07:58 reliable roads. So my recommended budget keeps ODOT functioning for another two years without
+0:08:04 new revenue, but there are cuts there. The legislature has to grapple with finding a way
+0:08:09 to fund growth in our transportation system over the next decade and my transportation work group
+0:08:17 a set of recommendations that would prioritize affordability and long-term stability.
+0:08:21 And I look forward to working with legislators to figure that out. But in my budget, ODOT is
+0:08:26 funded by cutting programs to make sure we can fund basic operations and maintenance.
+0:08:32 Moving on to education. There's been a lot of conversation about where we are in funding
+0:08:37 education. In my budget, you will see the largest state school fund number ever in our state at $12.6
+0:08:44 billion dollars those are the operational dollars that our districts need to keep the doors open
+0:08:49 pay the staff and do the best they can for our students but what i want to see in the next two
+0:08:56 years is an effort by school districts to add instructional hours to their school year and
+0:09:02 with that i am dedicating in my budget 275 million dollars to send a message to our districts that
+0:09:10 they need to get four more instructional days by the end of this biennial. There's money to do it.
+0:09:15 I need them to do that. We're going to work together to make that happen. I think they can
+0:09:19 do that. And if students have more instructional time, they are going to see improvements in their
+0:09:24 scores. The other thing I wanted to mention is we are going to continue, I will continue to invest
+0:09:30 in things like summer learning programs this summer, next summer, focusing on high need districts
+0:09:35 who also need more resources. I'm also proposing a 1% increase in raising the special education cap
+0:09:41 from 11% to 12% that will also help districts meet their current needs. These investments are
+0:09:48 about education producing better outcomes for our students. So I'm going to continue to push
+0:09:53 on accountability and results. It's not just about more money, but these are resources that
+0:09:58 will allow districts to do the job they need to do, and I'm going to keep pushing them to make
+0:10:02 that happen lastly um the other priority in my budget is talking about what makes oregon special
+0:10:09 i talked a lot about this on the campaign trail this is about our natural resources this is about
+0:10:13 investing in the environment it's also about investing in protecting our communities around
+0:10:19 voter integrity and helping our immigrant and refugee communities to be supported so you'll
+0:10:25 see that also in my budget book. There's a lot in here. You're going to see new investments in
+0:10:35 disaster resilience, housing insecurity. I'm not letting up on making sure that we're continuing
+0:10:41 to fund our homeless shelters across the state, sustaining the shelter capacity that we've
+0:10:45 committed to. There are resources in there to fight hunger. I'm frustrated and worried about
+0:10:50 too many Oregon families who are having to go to our food pantries because snap cuts from the
+0:10:55 federal government are impacting their ability to put food on the table. So you'll see $10 million
+0:11:00 for the Oregon Hunger Response Fund. You'll see $2 million to continue to fund the Double Up Food
+0:11:06 Bucks program. So focusing on hunger, focusing on security for folks in housing is going to be in
+0:11:12 my budget as well. There's just a lot in there, but as it relates to the priorities, we can invest in
+0:11:20 state. We can, with this budget, meet the priorities that people are asking us to focus on.
+0:11:27 Their security, their affordability, their ability to put food on the table.
+0:11:30 This budget reflects strategic choices. It reflects fiscal discipline and a commitment
+0:11:36 from my office and from me to make sure every tax dollar counts, that we're using it well,
+0:11:43 and people are getting what they need. This is a challenging budget environment. I hope we're
+0:11:46 to get more help from the federal government with the change in congress but in the meantime
+0:11:51 we have to build on the progress we have begun these investments across the board will create
+0:11:56 opportunity for generations to come and i look forward to working with our lawmakers in the
+0:12:01 upcoming session the governor's recommended budget is a starting point i think this is a really
+0:12:07 strong budget i would argue they could pass it in the first month of session and it would be good
+0:12:11 for oregonians that's not how that works it's gonna be a long conversation about this budget
+0:12:16 I hope that they see the priorities that are here and what it means for Oregonians and to be bold, to be willing to invest in the future of economic opportunity by getting money from the Rainy Day Fund that we can access this coming session to create more jobs and more economic opportunity across our state.
+0:12:37 And I look forward to your questions, and I look forward to spending a lot of time with you in the coming months to make sure we can put this budget into action.
+0:12:47 So thank you.
+0:12:48 So questions.
+0:12:52 Excuse me, Governor McColl.
+0:13:01 And state funding just to maintain paid school educational services, you're recommending
+0:13:06 $12.6 billion for the state school fund.
+0:13:08 Does your budget make up that difference under other funding sources, or are you proposing
+0:13:13 funding schools full over the state's analysis that is necessary?
+0:13:17 Well, I know that analysis is in reconsideration, first of all, because I think it's been
+0:13:23 outdated, but the $12.6 billion is only the state school fund number.
+0:13:26 It does not include the SIA dollars, which is the student investment account dollars, which comes from the corporate activities tax.
+0:13:35 So we are way past the number that is coming out of it.
+0:13:38 What would that number be?
+0:13:40 I can get you that number.
+0:13:42 It's probably over $13 billion.
+0:13:50 going by for 0.6 governor on the subject of education we're hearing from parents that are
+0:13:55 extremely concerned want immediate relief so what can you do to offer some relief that we're seeing
+0:14:00 some of the state's biggest school districts prepare to close before the life of close schools
+0:14:06 well i have heard from some districts that they don't know what the legislature is going to do
+0:14:11 the 12.6 billion dollar state school fund that is in my budget is based on long-standing
+0:14:16 with districts about what they need to run their schools.
+0:14:21 Those resources are coming if the legislature supports my budget.
+0:14:25 I think we can get to that number.
+0:14:26 It adds more than $25 million to districts to increase access to the special ed resources
+0:14:35 that they need from 11% cap to a 12% cap.
+0:14:37 So if the districts are saying they don't have the resources, I would argue they are
+0:14:41 coming.
+0:14:42 Now that does not keep them from having to make hard choices because they have enrollment
+0:14:49 decline in some of these districts.
+0:14:51 Enrollment is attached to the funding.
+0:14:53 If your enrollment is going down, you have to make decisions.
+0:14:56 Those are up to local school districts.
+0:14:57 But it shouldn't be about the fact that resources are not coming from the state because these
+0:15:01 are very, very large numbers.
+0:15:04 Quickly to that point, we have from the question for smaller class sizes, is there anything
+0:15:09 in the way of immediate relief that can happen before july 1st for instance if they just
+0:15:13 districts can close in school before next school well they have to hope that and be committed to
+0:15:19 working with the legislature to get these state school fund numbers that i have in my budget
+0:15:22 i believe they can make choices by reducing their administrative costs they have to focus on the
+0:15:28 student this is about what school districts need to do to meet their current enrollment
+0:15:33 this is not about whether or not the state is investing up
+0:15:39 Hi, Governor.
+0:15:40 Carlos, what is your sense of how the lawmakers are to maybe a six-month time?
+0:15:48 Well, we've only just started the conversations.
+0:15:51 We meet the criteria of the Rain and Date Fund.
+0:15:53 We're seeing some very anemic job creation numbers.
+0:15:58 We're worried about our unemployment numbers.
+0:16:00 This is the time to invest.
+0:16:02 And I would say to them, these are one-time dollars.
+0:16:06 we're not using these for ongoing program which is smart you don't want to do that with one-time
+0:16:11 dollars this is a great way to spend reserves right now that will have the impact we need over
+0:16:16 time um i think they're just hearing about it in the last you know 24 hours so i don't know where
+0:16:22 they're going to be but um i'm going to push them hard because i think this is the thing we should
+0:16:26 do you're saying we do need the economic it's not so much about the triggers it's about the fact
+0:16:31 that we have economic challenges and that's what the rainy day fund is for and they have the
+0:16:36 authority the legislature has the authority to access these dollars and i think they should
+0:16:40 you got a virtual question
+0:17:17 Thank you for the question. Well, my budget does include a $20 million investment in universal
+0:17:22 work presentation, which is our effort to make sure that our immigrant and refugee communities
+0:17:27 have access to legal representation when they are facing deportation or detention.
+0:17:32 So I'm going to continue to make that commitment.
+0:17:34 I think maintaining coverage for essential services around food and health care and housing
+0:17:42 is also going to help those communities.
+0:17:44 And I will stay committed to supporting all Oregonians because our communities need to
+0:17:48 be supported because it keeps our state strong.
+0:17:57 look at the criteria for having a rate of data
+0:18:03 well there's several criteria in the rainy day fund and we could look just at the employment numbers
+0:18:10 and the legislature has the authority to tap those dollars and i would argue they should
+0:18:17 okay
+0:18:33 I'm curious, the decision to find IVR
+0:18:38 and funding for a senator
+0:18:42 Well, there's two different things.
+0:18:45 Let's talk about ODOT first.
+0:18:47 My budget does not have layoffs in ODOT.
+0:18:51 We are taking some vacancy savings,
+0:18:53 which continues to put stress on the existing employees to do the work.
+0:18:57 It takes resources from certain funding streams to pay for operations and maintenance.
+0:19:02 It's a bare-bones budget.
+0:19:04 It still makes things difficult, but it does not have any layoffs contemplated in my budget.
+0:19:08 As it relates to interstate bridge replacement project, what you see in my budget is another
+0:19:14 $250 million commitment on general obligation bonds, which meets our ongoing commitment
+0:19:20 to get the IBR project done.
+0:19:22 and that is important.
+0:19:25 That is a safety and economic need for the region
+0:19:28 and we're going to continue to support the project.
+0:19:30 I've got a virtual question.
+0:19:33 Yeah, Dirk Vander Hart with OPB.
+0:19:36 Is the governor confident that the statutory conditions
+0:19:39 will be met to take money from the Rainy Day Fund
+0:19:41 or is she calling on lawmakers to change those requirements
+0:19:44 to access the money she is proposing?
+0:19:46 The legislature has the authority to access the Rainy Day Fund
+0:19:49 and I'm arguing they should do it in this way.
+0:19:52 conversation.
+0:19:54 I think this is a one-time investment.
+0:19:58 How do you ensure that you do?
+0:20:02 Well, to say again, even with this allocation on the rainy day fund, we would still have
+0:20:08 8.5% of general fund, if you take 8.5% of what general fund is currently being spent,
+0:20:14 we'd still have that much left in reserve.
+0:20:15 That would be the educational disability fund, which has different triggers, and the rainy
+0:20:19 day fund.
+0:20:19 So from a fiscal proven standpoint, we will still have substantial reserve.
+0:20:26 These are one time allocations.
+0:20:29 They would go to funds and say, if we want to do industrial site readiness,
+0:20:32 we're ready to do it.
+0:20:33 It would be a project by project type of thing.
+0:20:36 Set up $100 million in a cultural endowment
+0:20:39 would have ongoing benefit for the state.
+0:20:42 This is not ongoing operating dollars.
+0:20:45 These are one time project related things.
+0:20:47 And I think that is a pretty way to spend it.
+0:20:52 Yes. This is from Julia Lopez with KPTV. The governor just spoke about ODOT funding.
+0:21:00 How much is allocated to fund ODOT for two years without revenue?
+0:21:04 She mentioned cutting programs. What programs are facing cuts?
+0:21:07 I'll have to get you the overall number and I'll go off the top of my head, but there are dollars that have been dedicated to certain programs that will have to be reduced to pay for operations and maintenance.
+0:21:19 in ODOT and we can get you more details on that.
+0:21:22 It would be in the larger book that's available online right now.
+0:21:26 So you can go see what those reductions have to be,
+0:21:29 the operations and maintenance and not layoff.
+0:21:33 Question for you?
+0:21:35 Oh, Alex.
+0:21:37 I'm curious, I'm from Dr. Markel.
+0:21:40 Is one of your money to do data and regulation?
+0:21:44 I know that's been sort of a say.
+0:21:45 A lot of you talked about going into this session.
+0:21:47 So now we'll get more details.
+0:21:49 But there's nothing in here that sort of prescribes more taxes, more fees, or rather
+0:21:55 forcing existing taxes on data centers.
+0:21:57 Just wondering if there's anything here that, A, since we don't have them yet, speaks to
+0:22:02 the recommendation of your data center advisory council, which still does not have a recommendation
+0:22:06 card right now.
+0:22:07 B, if there is any plan to move data center tax revenue with any of your programs.
+0:22:13 Okay.
+0:22:15 Thank you for asking.
+0:22:16 I should have brought that up earlier.
+0:22:18 The data center advisory committee, I believe, is presenting in one of the committees this week.
+0:22:25 The report will be out when they're ready to present.
+0:22:28 So whenever that is, Wednesday, Thursday, tomorrow, Thursday.
+0:22:30 So you will see that this week.
+0:22:32 So that is coming.
+0:22:34 I will be releasing more details about my bill.
+0:22:36 We had to get through the budget first.
+0:22:38 But I know people are anxious to see what is in my bill that we'll be introducing on day one.
+0:22:42 We'll get that out to folks soon.
+0:22:46 My budget is a commitment to set up a regulatory framework through the Department of Energy
+0:22:52 to make sure that there are higher standards for data center development across the state.
+0:22:56 So there is money in my budget in the agency that I believe under my bill will be regulating
+0:23:01 that type of development.
+0:23:03 And so stay tuned on the details.
+0:23:05 As what, in regard to taxing data centers or other things, I know that those ideas are
+0:23:09 out there.
+0:23:10 My budget does not anticipate that.
+0:23:12 That is up to the legislature if they want to figure that out.
+0:23:16 We can do what we need to do on data centers under my budget without new taxes.
+0:23:21 Speaker 1 So one of the bills I will introduce on day
+0:23:36 one is to move the state hospital into its own agency.
+0:23:39 And if you look at the larger budget document, you will see a new agency created in the last six months of the biennium.
+0:23:46 The $10 million will help the transition to make sure we do it well.
+0:23:50 Even though we'll be taking positions from the Oregon Health Authority, so their budget will be reduced.
+0:23:55 We can't do it 100% by doing it that way because they will need additional HR staff and additional administrative staff.
+0:24:02 But I think for $10 million, it's a good investment because we will have higher accountability, more flexibility and adaptability if the state hospital is its own agency.
+0:24:13 I will be very clear about that.
+0:24:15 I've watched this for years.
+0:24:16 I'm tired of watching that institution struggle.
+0:24:19 We need it as a separate agency so they can operate.
+0:24:22 It's a 24-7 set of facilities to meet the needs of our state.
+0:24:26 And that is a very good investment for an agency that needs to have.
+0:24:33 Does that include savings?
+0:24:36 We anticipate FTE and physician savings coming out of OHA to help support setting up a new agency.
+0:25:05 Yeah, so in my budget, you will see and ask to keep moving forward on the staffing needs
+0:25:12 hospital. That would be in addition to the cost of setting up the new agency, because I want to
+0:25:17 keep them moving forward and the improvements they've been making. The $10 million that's in
+0:25:22 my budget for the behavioral health workforce, we'll be giving more details out soon, making
+0:25:28 sure that that is separate from the state hospital that is saying we have to take the recommendations
+0:25:32 from the behavioral health talent council, make sure we're investing dollars wisely. I wanted to
+0:25:37 make sure we had a little bit more time before I identified how we were doing that, but that $10
+0:25:42 create the workforce we need that not only supports the state hospital but our community providers
+0:26:01 the dollars in my budget for our schools i want to say again state school fund number 12.6 billion
+0:26:08 is the largest state school fund dollars operational that we've ever had.
+0:26:12 Plus, that does not include the billion-plus dollars in student investment account dollars
+0:26:19 that is also going to our schools.
+0:26:21 What I want to see from our districts is that I need you to use those dollars to improve instructional.
+0:26:27 I need you to reduce your administrative costs.
+0:26:29 I need you to make the right choices for your enrollment declines so you can serve students well.
+0:26:34 Our districts need to do their job.
+0:26:38 need to do their job in making the choices that work for them.
+0:26:41 Got a virtual question? Yes, we do have a virtual question. Amelia Templeton, OPB.
+0:26:49 Your budget quotes the general fund gap due to HR1 as 833 million. Can you explain more clearly
+0:26:57 how you're closing that gap? How many position cuts at OHA? More explanation of the rate freeze
+0:27:03 for long-term care?
+0:27:08 So there's a lot in that question.
+0:27:10 So if we have been anticipating a gap
+0:27:14 for the Oregon health plan based on HR1 cuts,
+0:27:16 a couple of things happened in the fall.
+0:27:19 We had a stronger match rate from the federal government
+0:27:22 than we anticipated.
+0:27:23 So that helped us with the whole.
+0:27:27 I also made the decision to not have
+0:27:30 the inflationary adjustment that all the providers
+0:27:34 anticipating so there is an inflationary adjustment it's just not as much as they had hoped for
+0:27:38 so there will be impact from the provider level but those two things helped us substantially deal
+0:27:44 with the budget hole under hr1 but again my goal is to keep people covered make sure the benefits
+0:27:50 they have are good we're going to be looking at utilization management because one of the things
+0:27:56 that came out of my medicaid advisory group was we have a strong benefit package on the oregon
+0:28:00 health plan and perhaps we have to put a little bit more work into how it's being utilized by the
+0:28:05 folks on the health plan to make sure we get the best outcomes possible i did do an emergency order
+0:28:10 a couple months ago focusing on primary care prescription drug purchasing that will also
+0:28:15 help us reduce costs so it's a combination of things it's not just one thing but a higher
+0:28:20 match rate from the federal government and not doing the total inflationary adjustments providers
+0:28:25 is a thriving cause for our ability to meet the budget gap for the next year.
+0:28:55 So the vision work group that I put together was charged with helping us understand what
+0:29:00 what it is we need to buy and what we need as a state and then gave some options on how to pay for
+0:29:05 it. I have not taken a position on particular ways to fund the next iteration of a transportation
+0:29:11 package, but I am not going to be positively inclined to things that aren't connected
+0:29:18 to transportation because there were a lot of things in there that have no nexus of transportation.
+0:29:22 So I will be asking like, well, what's the nexus to what it takes to pay for our roads and bridges
+0:29:27 if we're looking at different ways to pay for things.
+0:29:29 So that's all I can say right now.
+0:29:31 It is going to be up to the legislature to look at that list, look at the options.
+0:29:36 And I want to thank my vision work group.
+0:29:38 I think it's been very clear that having a bare-bones ODOT budget is not good enough for our state.
+0:29:44 Now the legislature, with my help, is going to figure out where we get to the next step
+0:29:48 and figure out how to pay for it.
+0:29:50 But that is a longer conversation.
+0:29:52 Is it clear to say that in this next question,
+0:30:00 I think legislators are going to have to grapple with if we want a stronger transportation system
+0:30:06 we're going to have to put new dollars there they are going to have to figure out how to find those
+0:30:10 dollars on education you mentioned the money's coming but before we get there are you still
+0:30:16 opposed to accessing the state education reserves to prevent schools from closing before next
+0:30:20 school. I do not support tapping the educational stability fund. Unlike what I'm doing with the
+0:30:27 rainy day fund and asking for one-time dollars for economic investment, it would be improved
+0:30:34 to tap the rainy day fund for ongoing costs for our school districts. And the triggers in the
+0:30:41 rainy day fund, or excuse me, the educational stability fund have not been met. I know people
+0:30:47 think that is the answer the answer is resources are coming from the state make better choices in
+0:30:52 just to piggyback off of that so groups like families united for public school have been
+0:31:00 calling on you guys to appropriate from that rainy day funding for keeping schools open um can you
+0:31:06 clarify about um whether this was would be something that you guys would be going to do
+0:31:12 well the legislation funding formula they're saying that funding formula is needs some work
+0:31:22 again i think tapping the educational stability fund for ongoing cost is not good budgeting
+0:31:27 um and i understand the situation in our school districts is not about resources
+0:31:33 it's about enrollment in certain districts that is how our formula is structured now i'm supportive of
+0:31:42 and seeing if we could do it differently.
+0:31:44 But in the meantime, there are resources from the state school fund
+0:31:48 and from the student investment account that are coming to our districts.
+0:31:51 They have to anticipate those dollars and make the choices they need
+0:31:54 with their enrollment decline.
+0:31:56 It's not fair to say, well, you're getting less students,
+0:31:59 so therefore you need more money.
+0:32:01 You have to live within your means unless the legislature wants to
+0:32:04 figure out a different way to find more money.
+0:32:07 You have a virtual question.
+0:32:08 Yes. Virtual question from Julia Silverman with The Oregonian. You've said you're interested in moving Oregon towards universal preschool in your second term. What funding mechanism do you propose for this purpose?
+0:32:21 So the report for my roundtable will be out before the end of the year. This upcoming biennium was
+0:32:28 always seen as a building for the second biennium. That's why I'm focusing on one of the things coming
+0:32:33 out of the roundtable, which is increasing access to infant toddler care, which is why you see the
+0:32:38 expansion in Baby Promise in my budget. We have to start there. We have existing programs, we have
+0:32:43 to maintain them, that is happening in my budget. We should add to infant and toddler care, that's
+0:32:47 why you're seeing the expansion of baby promise in my budget for the next two years.
+0:32:51 Over the next year and a half, we're going to have the conversation of how do you get
+0:32:55 to the final stage, which is universal preschool.
+0:32:58 And we're not ready to talk about that because we're still working on the early stages on
+0:33:02 independent college.
+0:33:05 Diane, the State General.
+0:33:07 I just want to speak further about education.
+0:33:10 I know you're also a director for a successful director for five million help fund.
+0:33:17 It sounds like you're aiming to be 12-week class.
+0:33:20 I'm getting right now.
+0:33:21 So we want to talk a little bit more about what you're really doing.
+0:33:26 What does it mean that the additional investment?
+0:33:30 That's not a biennial for what you want to do.
+0:33:35 At 12-week class.
+0:33:40 This is going to be a really important legislative session for K-12.
+0:33:43 I think you're going to see some very specific proposals that I want to support from legislators
+0:33:48 around increased instructional time, redefining what the school year looks like for our students,
+0:33:53 because we have some of the shortest school years in the country. And even across the state,
+0:33:58 as you know, some districts have longer school years than others. That has to stop. So with the
+0:34:04 $275 million, that is a directive to our districts to use their student investment account dollars.
+0:34:11 So let me remind you, in 2019 when we passed the Student Success Act, the first time we
+0:34:17 created a new funding stream to overcome three decades of under-investment in our schools.
+0:34:24 That added new dollars into our districts and then the pandemic happened and we haven't tracked it
+0:34:29 as well. Districts right now are getting millions of dollars more from student investment account
+0:34:34 borrowers. That can go for things like instructional time. So what my budget says, and I'm going to
+0:34:41 districts do not get that 275 million dollars if they can't show how they're increasing
+0:34:47 instructional time so this is going to be a challenge for our districts to say you should
+0:34:52 be using your student investment account dollars to the tune of 275 million dollars across our
+0:34:57 state to add four instructional days before um the end of the biennium they can do that
+0:35:03 and i'm going to help work with them to do that and i can tell you legislators are interested in
+0:35:07 more instructional time on the books in every district.
+0:35:11 First of all question.
+0:35:13 Yes, this is from Jim Neff at the Oregon Journalism Project.
+0:35:18 Oregon homeschool students altogether would be the second largest school district in the state,
+0:35:23 but the state has no idea how well these students are doing academically
+0:35:26 because they don't have to take required tests or submit them to their educational districts.
+0:35:31 Unlike most states, they do not have to register each year to let education leaders know who and where they are.
+0:35:37 what do you think of this situation and what would you do what would you change if anything
+0:35:41 was the stat about homeschooling or online students um homeschool students what we do
+0:35:50 have students which i think is um are getting virtual education as well as being homeschooled
+0:35:55 i do support stronger requirements to track how those students are doing i've been consistent on
+0:36:01 that for my entire public service career i think that's really important i also think we should ask
+0:36:07 there's a new study out saying that we don't have as much accountability as we need and i would
+0:36:11 anticipate we'll see some legislation around that that i could uh what about is the request for
+0:36:23 many schools that the state brings back its sort of penalties for parents who are not
+0:36:31 i think i'll approach a presentation
+0:36:37 Yes. So in my budget, and then I'll answer the other question, in my budget, you see a couple things. We currently do have dollars going to districts that are available for early warning systems. And that's basically a tracking system to know which students are not showing up so you can get ahead of that issue with individual families.
+0:36:56 So in my budget, we're maintaining those dollars, but also going to redirect our districts to take advantage of it.
+0:37:02 Not every district is using their tracking dollars the same way.
+0:37:05 So I want to make sure we have consistency with the tracking dollars.
+0:37:08 That's where you see the six million plus in there for the early warning systems.
+0:37:12 The other thing that's in my budget is I think it's important to do more as a state to engage with students who have been disengaged in their educational endeavors.
+0:37:24 a program called youth development re-engagement opportunity programs focus on re-engagement do
+0:37:30 you have students particularly high school students who have dropped out aren't going to school they're
+0:37:34 part of the attendance challenge we have in our high schools um i am asking to add another eight
+0:37:39 million dollars into that program for a total of 17 and a half million dollars that would go out to
+0:37:44 community-based groups to work with disengaged students to get them back into school i think
+0:37:48 that's really really important and one of the things that's important for me is the student
+0:37:54 around the 16 year old was not in school he was not engaged he wasn't you know going to school on
+0:38:02 a regular basis we have to do that differently so this is my way of saying it's tracking but it's
+0:38:06 also new engagement particularly with our older students to get them back in school so they can
+0:38:11 they can show up and they can graduate and i think that's really important um in terms of the question
+0:38:17 about right so i've heard this right like well we should just you know penalize the parents more to
+0:38:24 it existed prior to COVID,
+0:38:28 both transgender housing persons out there
+0:38:30 with children.
+0:38:32 So the majority of the administration
+0:38:34 is fine.
+0:38:35 And so I think we have to figure this out.
+0:38:38 I will support evidence-based practice.
+0:38:41 If there's a practice that we know
+0:38:42 works to get students engaged,
+0:38:44 I will support that.
+0:38:45 The bill in question was about
+0:38:48 finding parents for the activities of their kids.
+0:38:51 It wasn't just specific to schools.
+0:38:52 So if legislators want to take that topic up as a way to give districts another tool to get their kids engaged, let's have the conversation.
+0:39:01 But it should be based on best practice, not what we think could work.
+0:39:05 I don't think that's the issue of why students aren't sure.
+0:39:09 Another virtual question?
+0:39:11 Yes.
+0:39:13 This one is from Julia Silverman.
+0:39:15 Thank you for taking our questions.
+0:39:16 Can you please say more about your budget proposals around higher education, given that the Oregon University system is also facing declining enrollment and conversations about consolidations?
+0:39:28 So the way the budget was put together, just to give you a snapshot, is agencies were asked to make reductions to meet budget goals.
+0:39:37 And then I was able to add back certain things to make sure we could make certain investments with the resources we have.
+0:39:43 One of those is making sure the current service funding for both the university-based funding and community college-based funding is meeting what would be current service level.
+0:39:52 Now, universities and community colleges are going to say it's still not enough, but I'm committed to getting their base funding through as much as we can so they can continue to operate.
+0:40:02 We're also increasing student assistance grants in my budget.
+0:40:06 Those are the financial aid for eligible needy students.
+0:40:10 That is also important to help ensure access to higher ed.
+0:40:14 I'm maintaining the tribal grants in my budget because that has been a really successful
+0:40:20 program with our nine federally recognized tribes to guarantee access to higher education.
+0:40:26 Higher education is going to continue to be a challenge, but my budget is doing the best
+0:40:30 it can to provide at least baseline funding while we have to have a longer conversation
+0:40:35 in the state of how we potentially increase funding for higher education, but that is
+0:40:39 not in my budget.
+0:40:43 So districts and families agree with you that enrollment is a big problem and a big funding
+0:40:47 challenge.
+0:40:48 How do you think that the funding formula should change so that schools don't have to
+0:40:52 take a cut?
+0:40:55 Well, every change in formula has trade-offs.
+0:40:58 We could look at a formula that follows the need of the child, not the fact that just
+0:41:03 the number of children in the school.
+0:41:04 That will have implications for students and for school districts.
+0:41:07 But that is probably a year to two year conversation.
+0:41:11 Right now, based on the current way we distribute dollars based on enrollment, districts are
+0:41:15 going to have to work within the means that are coming from the state and local dollars
+0:41:19 today.
+0:41:21 Can you tell me a mission to the Cat-Legist?
+0:41:25 Sure.
+0:41:25 So in the Rain Day Fund is a total of $100 million, $25 million for Portland specifically.
+0:41:31 So what I'd like to see is the legislature committing $25 million to the city of Portland
+0:41:37 projects that will help them grow in a way that they need to right now. So for example, the city
+0:41:44 would like to see $3 million for storefront improvements around the gene-peared market.
+0:41:48 That could come out of the $25 million. There's some housing projects. There are other things like
+0:41:53 the performing arts centers in Portland that could use some of these dollars. There's improvements
+0:41:57 on the waterfront. I think if Portland knew that they had $25 million coming, we would see more
+0:42:02 activity coming out of the city from an economic perspective. The other 75 million is for regional
+0:42:08 catalytic projects, whether that's like a minor league baseball stadium in Eugene that would create
+0:42:15 jobs and new opportunity in Eugene to projects like airports or ports that might need more help.
+0:42:25 That's what that 75 million would be for. I think it's a new way of approaching this. We should be
+0:42:30 talking about projects specific to regions that will actually improve job
+0:42:35 creation. I just, as you know, we announced dollars for the Regional
+0:42:39 Infrastructure Fund from this past session. So there are dollars going out
+0:42:43 around the state, but this would be more than we've had in the past. The 250
+0:42:47 million in industrial site readiness is huge. If you recall, we only had like 12
+0:42:53 million in this past legislative session. 250 million dollars is what the
+0:42:57 the Prosperity Council has been asking for.
+0:43:00 This is money that's going to say we're open for business.
+0:43:02 We're ready to create the land readiness
+0:43:04 that we need to expand.
+0:43:05 We need to do this.
+0:43:08 You said that you don't want to tap the education reserves.
+0:43:10 You've made your message to the districts clear.
+0:43:12 Money's coming to use it wisely.
+0:43:14 What is your message to parents, to families,
+0:43:17 to young children who are concerned about the real impact
+0:43:21 that school voters will have on them as soon as next fall?
+0:43:24 Yeah, losing your neighborhood school
+0:43:27 has a lot of impact. And so the districts themselves have to be as transparent as possible
+0:43:32 about the decisions that are being made and why they're doing that. And I'm going to say it again,
+0:43:37 the first place to look is administrative.
+0:43:41 You should focus on the teacher in the classroom and the schools that are needed. And if you can't
+0:43:46 say to the parents in your district that you have done everything you can to cut administrative
+0:43:50 costs, then you've got a problem. And as you will see, some districts are dealing with this
+0:43:57 has a problem so this is not a state problem this is an individual district by district leadership
+0:44:08 yes there's a virtual question follow-up question on oregon state hospital this is amelia templeton
+0:44:16 opb she asks 10 million seems like an unrealistic or small amount to facilitate transitioning
+0:44:23 oregon state hospital to a standalone state agency is that amount symbolic or a first step
+0:44:30 it is an additive number that would be added to the dollars that would be coming from the
+0:44:35 oregon health authority that currently is where that the state hospital facilities sit so there
+0:44:41 are resources in the oregon health authority that would transfer to the new agency and in addition
+0:44:46 to that we would need the 10 million dollars to complete the transition appropriately and some of
+0:44:53 for the transition itself and some additional HR and facility positions that do not come along from the Oregon Health Authority.
+0:45:02 It's a real number, but you should add that to what is coming from the Oregon Health Authority instead of the community.
+0:45:08 And we can get you more details, and there are probably more details in the longer narrative.
+0:45:14 that's
+0:45:34 a lot of these are federal um and you know i've heard that center widen um in his you know his
+0:45:41 committee role. He's going to look at the subsidies for the exchange because that has
+0:45:46 really increased insurance costs for a lot of folks who depend on the exchange for their
+0:45:50 coverage. So we're going to need help from the federal government and Congress. So I'm optimistic.
+0:45:55 We've had a significant change in Congress in this past election. So perhaps we're going to
+0:45:59 get more help there. We have had a successful rollout of our own state-based exchange here
+0:46:05 just this fall. That's going to give us more flexibility to manage costs. We're going to
+0:46:11 to see if we can buy down rates we're going to do everything we can that's why um the proposal
+0:46:17 to encourage the insurance division to look at how ai is being used on insurance rate setting
+0:46:22 is also important i feel like it's a little bit whack-a-mole here you know costs are going up but
+0:46:27 i think private companies are also driving up costs we have to work at it from various angles
+0:46:31 to reduce premium costs and out-of-populate costs on the private side for people who need care
+0:46:39 Yes, this is a follow-up question from Jim Neff, confirming that the stat was about homeschooled students specifically.
+0:46:46 And so his question is, homeschool students aren't required to take tests at 3, 5, 8, and 10th grades, but parents can opt out, and most do, to make sure all students in Oregon succeed.
+0:46:57 For those students who do test, should their results be required to be shared with their education service districts?
+0:47:03 Yes, we should stop the opt-out.
+0:47:06 All right, we got time for a few more questions.
+0:47:08 Alex.
+0:47:11 There's going to be two proposals that have to do with the right side of the transportation.
+0:47:14 We've talked pretty bluntly about the transportation department,
+0:47:17 having people who are not paying much.
+0:47:19 Did you say the same with the transportation given these investments?
+0:47:22 They came to you and said you need 30, 40, 100 more people.
+0:47:26 They're lying to you, given the agency that's grown so much and the staff and the property.
+0:47:31 I'll have to double check, but I think while we did have proposals from the agency to grow
+0:47:37 positions, I don't believe we have growth in the Oregon Department of Education.
+0:47:40 I want to make sure the current positions are doing everything we can to support our
+0:47:45 districts and have a more of a stronger relationship role with our districts.
+0:47:51 It's not just about filling reports.
+0:47:53 So that is a work in progress, but I don't think we have new positions in the Department
+0:47:57 of Ed.
+0:47:58 be a little bit more lengthy. The current interim director has made a commitment to stick with us
+0:48:04 through the session so it might take the entire session before we have a new person there.
+0:48:09 The ODOT search, my hope is to have someone on board by game.
+0:48:14 We have time for one more.
+0:48:40 Well, you see my calendar gets posted every week, you know, hard I work.
+0:48:44 But I think what I would say is I'm going to be communicating very clearly with legislative
+0:48:53 of leaderships, that this session has to see success every month of the session.
+0:49:00 It's not sit on things, wait on things, talk about things, wait to the very end of session.
+0:49:04 I would like to see a regulatory bill around data centers passing the first 60 days of
+0:49:10 session.
+0:49:11 And here's why.
+0:49:12 I think we can do it.
+0:49:13 I think we'd be very clear.
+0:49:14 We need to set up the rules and the oversight that's necessary, pay for that oversight so
+0:49:19 we can answer the question, will we have this type of development in our state?
+0:49:23 If we do it right, we will have the right parameters
+0:49:26 to make sure communities are protected
+0:49:29 and that data centers, if they want to be built
+0:49:31 in the state, have to be built by new standards.
+0:49:33 We can do that in the first 60 days.
+0:49:35 And I will be working on that.
+0:49:37 We'll get information about my bill
+0:49:39 and I'll be working with legislators to say,
+0:49:40 what are you waiting for?
+0:49:41 Let's get it done.
+0:49:42 I think they shouldn't wait on the rainy day fund.
+0:49:44 Now they might because it's the end of the session,
+0:49:46 but there's nothing keeping them from passing a bill
+0:49:49 by middle of session that says,
+0:49:53 to pay for our investments, we can say we are open for business and we're moving forward.
+0:49:58 This is about urgency and I need legislators to be focused. I know they're going to work hard.
+0:50:02 I was a legislator. It's hot. It's a lot of work. It's very intense.
+0:50:07 My job is to help set priorities and keep them at it all the way through session. So you're going
+0:50:12 to see me a lot more often. We'll have a lot more media avails. It's going to be fun. You're going
+0:50:16 to be here a lot. We're going to be talking about things. And the question you should have for
+0:50:23 getting on that? What's the hold up? We can get things done throughout the session every month
+0:50:29 that will make sure Oregonians know we are meeting the priorities of the state.
+0:50:39 I think I would just say when you look at a budget, it's about setting the priorities for
+0:50:44 the state. All of the things in my budget are achievable today. I look forward to the
+0:50:50 conversation with legislators to make this happen. Look, it's their job to allocate. My budget starts
+0:50:55 the discussion, but there's been a lot of work put into saying within the existing resources that we
+0:51:00 have, what can we do for the state? It's in my budget. I ask them to look at it. I ask them to
+0:51:06 do it. I think it will be good for the state because we need to make sure we can make things
+0:51:10 more affordable. We have to create more economic opportunity. We have to support our students,
+0:51:14 and we have to do those basic things that say this is what Oregon means for Oregon,
+0:51:20 and I look forward to working with them to support it.
+0:51:23 So thanks very much.

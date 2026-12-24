@@ -3,7 +3,7 @@ title: >
   Gov. Tina Kotek on school funding
 description: >
   Gov. Tina Kotek's record and statements on Oregon K-12 funding, outcome goals, the Education Stability Fund and
-  Portland school closures, cited.
+  school closures, cited.
 ---
 # Gov. Tina Kotek
 
@@ -42,6 +42,10 @@ Governor's Recommended Budget for 2027-29 in December [NEWS:NEWS-2026-salemrepor
   commitment to making every public dollar count". It lists State School Fund operational support, literacy,
   attendance and student well-being among her school priorities, plus targeting a portion of Student Success Act
   money to help schools add four instructional days by the end of the 2027-29 budget period, all without dollar amounts [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html].
+- Presenting the budget on Dec. 1, 2026, Kotek said its State School Fund amount "is based on long-standing
+  conversations with districts about what they need to run their schools" and "Those resources are coming if the
+  legislature supports my budget" [VID:gov/video/2026-12-01_kotek-budget-presentation@0:14:06]. Of the $275 million for added school days: "districts do not get that 275 million
+  dollars if they can't show how they're increasing instructional time" [VID:gov/video/2026-12-01_kotek-budget-presentation@0:34:30].
 
 ## On school outcomes (2026 platform and actions)
 - Her September 2026 platform: instructional time at the national average by the end of a second term; fewer student
@@ -62,19 +66,24 @@ Governor's Recommended Budget for 2027-29 in December [NEWS:NEWS-2026-salemrepor
   share of a district's students [SRC:legislature/ors/ors327.html].
 - Analysis: Kotek has spoken about the formula, but as of Dec. 1, 2026, the archive has no bill, budget item or
   formula design from her that replaces or changes enrollment as its basis; the special education item above
-  changes a cap, not the basis. Her Nov. 6 remarks float "student need"
-  as a possible basis; they are not a proposal.
+  changes a cap, not the basis. In her Nov. 6 and Dec. 1 remarks Kotek raised student need as a possible
+  basis but gave no design.
 - At her Nov. 6, 2026, press conference, as quoted by KATU: "Maybe enrollment is the wrong marker. That was
   established almost 30 years ago. Maybe it has to be student need" [NEWS:NEWS-2026-katu-kotek-pps-1]. She added
   that rethinking it "is a longer conversation than what is happening in districts right now"
   [NEWS:NEWS-2026-katu-kotek-pps-1].
 - At the same press conference, The Bulletin asked about special education funding after the Oct. 15 shooting at
-  Silver Rail Elementary in Bend [NEWS:NEWS-20261023-opb-1]. Kotek said there was no connection between the two, then, on the special education
-  cap (then 11%): "We need to have a conversation: Can we get that cap higher? And I'm open to that conversation. I am
-  looking at it in my budget" [NEWS:NEWS-20261110-bulletin-1]. The recording's machine transcript, not yet checked
-  against the audio, has the "no connection" answer and adds that she did not know if the state could do as much as
-  people are asking for [VID:gov/video/2026-11-06_kotek-press-conference@0:23:19]. Her Dec. 1 recommended budget
+  Silver Rail Elementary in Bend [NEWS:NEWS-20261023-opb-1]. Kotek said "there's no connection between special
+  education funding and what happened in Silver Rail" [VID:gov/video/2026-11-06_kotek-press-conference@0:23:19].
+  On the special education cap (then 11%): "We need to have a conversation: Can we get that cap higher? And I'm open
+  to that conversation. I am looking at it in my budget" [NEWS:NEWS-20261110-bulletin-1]. She added: "I don't know
+  if we can do as much as people are asking for, but we need to look at it"
+  [VID:gov/video/2026-11-06_kotek-press-conference@0:23:51]. Her Dec. 1 recommended budget
   then included the $27.0 million to raise the cap to 12% (above).
+- Presenting her budget on Dec. 1, 2026, Kotek said she is "supportive of revisiting the formula and seeing if we could
+  do it differently" [VID:gov/video/2026-12-01_kotek-budget-presentation@0:31:33]. Asked how it should change, she said "every change in formula has trade-offs" and "We could look
+  at a formula that follows the need of the child", which she called "probably a year to two year conversation"
+  [VID:gov/video/2026-12-01_kotek-budget-presentation@0:40:55].
 
 ## On online schools
 - In a statement to the Oregon Journalism Project, published Nov. 3, 2026, Kotek said she "is actively reviewing the
@@ -105,12 +114,18 @@ Governor's Recommended Budget for 2027-29 in December [NEWS:NEWS-2026-salemrepor
   this as openness to tapping the fund [NEWS:NEWS-20260416-ktvz-1]; the FAQ itself is more guarded.)
 - Nov. 6, 2026, press conference: KATU reports she does not support using one-time state reserves for Portland Public
   Schools' budget problems [NEWS:NEWS-2026-katu-kotek-pps-1].
+- At her Dec. 1, 2026, budget presentation, asked whether she still opposed using the state's education reserves to
+  keep schools from closing, Kotek said: "I do not support tapping the educational stability fund." She said its
+  triggers "have not been met", without naming them [VID:gov/video/2026-12-01_kotek-budget-presentation@0:30:22]. Asked again, she said using it "for ongoing cost is not good
+  budgeting" [VID:gov/video/2026-12-01_kotek-budget-presentation@0:31:22].
 - Analysis: the April FAQ is conditional (no special session for the fund at that time unless a supermajority is
   lined up); the November statement, as KATU reported it, sets her against one-time reserves for Portland Public Schools'
-  budget problems. On one-time money for ongoing costs, the archive has her describing unnamed legislative leaders'
-  objection as one she could understand (October 2026), framed as their argument.
+  budget problems; on Dec. 1, asked about keeping schools from closing, Kotek said she does not support tapping the fund, citing
+  districts' ongoing costs and triggers she said have not been met. In October 2026 she
+  described the objection to one-time money for ongoing costs as legislative leaders' argument, one she could
+  understand; on Dec. 1 Kotek made it herself.
 
-## On Portland Public Schools closures
+## On school closures
 - Oct. 13, 2026, letter to Portland Public Schools Superintendent Kimberlee Armstrong and School Board Chair Eddie Wang [SRC:gov/letters/2026-10-13_kotek-letter-to-pps-school-closures.pdf p.1]:
   - Said her office had heard from parents, students and neighbors expressing shock and disappointment, and
     confusion about the timeline and why schools were picked [SRC:gov/letters/2026-10-13_kotek-letter-to-pps-school-closures.pdf p.1].
@@ -125,3 +140,9 @@ Governor's Recommended Budget for 2027-29 in December [NEWS:NEWS-2026-salemrepor
     [NEWS:NEWS-20261014-opb-1] is consistent with the text.
 - "Portland needs to do everything it possibly can to cut administrative costs and other things" before it
   talks about closing schools (the end of the sentence is KATU's paraphrase) [NEWS:NEWS-2026-katu-kotek-pps-1]
+- At her Dec. 1, 2026, budget presentation, asked about using reserves to keep schools open, Kotek said the situation in school districts "is not about resources, it's about
+  enrollment decline in certain districts" [VID:gov/video/2026-12-01_kotek-budget-presentation@0:31:22]. Asked for her message to families, she said "losing your
+  neighborhood school has a lot of impact" and that districts "have to be as transparent as possible about the
+  decisions that are being made" [VID:gov/video/2026-12-01_kotek-budget-presentation@0:43:23]. She said districts should look first at cutting administrative
+  costs [VID:gov/video/2026-12-01_kotek-budget-presentation@0:43:23]. She also said "some districts are dealing with this differently, and not every district has a
+  problem", and called the situation "not a state problem" but "an individual district by district leadership issue" [VID:gov/video/2026-12-01_kotek-budget-presentation@0:43:50].

@@ -2,7 +2,9 @@
 // The topic pages and the /topics/ list.
 
 import { escapeHtml } from "../../../assets/html.js";
+import { findOwnStance } from "../data.js";
 import { TOPIC_GROUPS } from "../entities.js";
+import { formatApAnyDate, formatBothSources } from "../format.js";
 import { Page, renderNumberTiles } from "../page.js";
 
 export function buildTopicPages(ctx, pages) {
@@ -11,7 +13,9 @@ export function buildTopicPages(ctx, pages) {
     const e = entities[`topic:${f.slice(0, -3)}`];
     const p = new Page(ctx, `topic:${f.slice(0, -3)}`, e.url, e.title);
     p.summaryHtml = e.summary && p.render(e.summary, `topics/${f}`); // before the body: the summary comes first on the page
-    p.body = p.render(renderNumberTiles(e.text), `topics/${f}`);
+    // the generated positions go after Our analysis, as their own card
+    const pos = renderPositionsMarkdown(ctx, e.mechanisms);
+    p.body = p.render(renderNumberTiles(addPositionsMarkdown(e.text, pos)), `topics/${f}`);
     Object.assign(p, { summary: e.summary, line: e.summary, seo: e.seo, description: e.description });
     p.sourceFile = `analysis/topics/${f}`;
     const up = entities[e.parent];
@@ -59,4 +63,51 @@ export function buildTopicsListPage(ctx, pages) {
       "Cited explainers on Oregon school funding: the State School Fund formula, the Quality Education Model, the school reserve, online charters, results and more.",
   });
   pages.push(topicsPage);
+}
+
+// "Positions on record": the positions.csv and proposals.csv rows on the page's mechanisms, newest first, each tagged
+// with its kind and mechanisms (adr/20261220-1241-topic-positions-from-the-csvs.md)
+export function renderPositionsMarkdown({ people, positions, proposals, mechanisms }, mechIds) {
+  const ids = new Set(people.map((r) => r.id));
+  const list = (v) => v.split(/;\s*/).filter(Boolean);
+  const on = (r) => list(r.mechanisms).some((m) => mechIds.includes(m));
+  const who = (names) =>
+    list(names)
+      .map((n) => (ids.has(n) ? `[[${n}]]` : escapeHtml(n)))
+      .join(", ");
+  const props = proposals.filter(on).map((r) => ({ r, own: findOwnStance(positions, r) }));
+  const merged = new Set(props.map((x) => x.own));
+  const rows = [
+    ...props.map(({ r, own }) => ({
+      kind: "Proposal",
+      r,
+      who: r.proposed_by,
+      text: own ? own.stance : r.proposal + (r.amount ? ` (${r.amount})` : ""),
+      source: own ? formatBothSources(r.source, own.source) : r.source,
+    })),
+    ...positions
+      .filter((r) => on(r) && !merged.has(r))
+      .map((r) => ({ kind: "Stance", r, who: r.actor, text: r.stance, source: r.source })),
+  ].sort((a, b) => b.r.date.localeCompare(a.r.date)); // a proposal before stances of the same day
+  if (!rows.length) return "";
+  const name = (m) => escapeHtml(mechanisms.find((x) => x.id === m)?.name || m);
+  const tags = (x) =>
+    `<span class="pos-tags"><span class="pos-tag pos-tag-${x.kind.toLowerCase()}">${x.kind}</span> ${list(
+      x.r.mechanisms,
+    )
+      .map((m) => `<span class="pos-tag">${name(m)}</span>`)
+      .join(" ")}<span class="vh">: </span></span>`;
+  const line = (x) => `- ${tags(x)}${who(x.who)}, ${formatApAnyDate(x.r.date)}: ${toSentence(x.text)} ${x.source}`;
+  return `## Positions on record {#positions}\n\n${rows.map(line).join("\n")}\n`;
+}
+
+// The card goes before What the sources say, or at the end of a page without that section
+export function addPositionsMarkdown(text, pos) {
+  if (!pos) return text;
+  const at = text.search(/^## What the sources say/m);
+  return at < 0 ? `${text}\n${pos}` : `${text.slice(0, at)}${pos}\n${text.slice(at)}`;
+}
+
+function toSentence(t) {
+  return escapeHtml(/[.!?]$/.test(t) ? t : `${t}.`);
 }

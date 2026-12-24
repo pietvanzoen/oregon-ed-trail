@@ -5,6 +5,7 @@ import { buildGlossaryPages } from "../src/_includes/archive/pages/glossary.js";
 import { buildHome } from "../src/_includes/archive/pages/home.js";
 import { buildListPages, renderTimelineMarkdown } from "../src/_includes/archive/pages/lists.js";
 import { buildPeoplePages } from "../src/_includes/archive/pages/people.js";
+import { addPositionsMarkdown, renderPositionsMarkdown } from "../src/_includes/archive/pages/topics.js";
 
 const base = {
   srcInfo: {},
@@ -199,6 +200,34 @@ describe("people's stances and proposals", () => {
     positions: [
       { actor: "jo", date: "2026-05", stance: "Jo's stance", venue: "remarks", mechanisms: "m1;m2", source: "" },
       { actor: "Some Org", date: "2026-06", stance: "Org stance", venue: "letter", mechanisms: "m1", source: "" },
+      // jo's same-day stance on her own p1 merges into it; a later one, and one on the joint p2, stay stances
+      {
+        actor: "jo",
+        date: "2026-11",
+        stance: "Backs it",
+        venue: "remarks",
+        mechanisms: "m2",
+        source: "[NEWS:b]",
+        about: "p1",
+      },
+      {
+        actor: "jo",
+        date: "2026-12",
+        stance: "Still backs it",
+        venue: "remarks",
+        mechanisms: "m2",
+        source: "",
+        about: "p1",
+      },
+      {
+        actor: "jo",
+        date: "2026-12",
+        stance: "Backs the joint",
+        venue: "remarks",
+        mechanisms: "m1",
+        source: "",
+        about: "p2",
+      },
     ],
     proposals: [
       {
@@ -208,7 +237,7 @@ describe("people's stances and proposals", () => {
         proposal: "Jo's idea",
         mechanisms: "m2",
         amount: "$5M",
-        source: "",
+        source: "[NEWS:a] [NEWS:b]",
       },
       {
         id: "p2",
@@ -239,9 +268,16 @@ describe("people's stances and proposals", () => {
     assert.ok(!body("jo").includes("Org stance") && !body("al").includes("Positions"));
   });
   it("lists the proposals whose proposed_by names the person, alone or among several", () => {
-    assert.ok(body("jo").includes("Jo's idea") || body("jo").includes("Jo&#39;s idea"));
+    assert.ok(body("jo").includes("$5M")); // p1, in its stance's words (below)
     assert.ok(body("jo").includes("Joint idea") && body("al").includes("Joint idea"));
     assert.ok(!body("jo").includes("Org idea") && !body("al").includes("Jo&#39;s idea"));
+  });
+  it("shows a sole proposer's same-day stance on their proposal once, as the proposal's row in the stance's words", () => {
+    const [stances, props] = body("jo").split("Proposals");
+    assert.ok(props.includes(">Backs it<") && !stances.includes(">Backs it<"));
+    assert.ok(props.includes('aria-label="2 sources: a; b"')); // p1's [NEWS:a] [NEWS:b] and the stance's [NEWS:b], each once
+    assert.ok(!props.includes("Jo's idea") && !props.includes("Jo&#39;s idea") && props.includes("$5M"));
+    assert.ok(stances.includes("Still backs it") && stances.includes("Backs the joint"));
   });
 });
 
@@ -479,4 +515,82 @@ describe("renderTimelineMarkdown", () => {
     ));
   it("leaves out Coming up when nothing is ahead", () =>
     assert.ok(!renderTimelineMarkdown(text, "2027-01-01").includes("Coming up")));
+});
+
+describe("topic positions", () => {
+  const people = [{ id: "kotek" }, { id: "lieber" }];
+  const mechanisms = [
+    { id: "esf", name: "ESF" },
+    { id: "rdf", name: "RDF" },
+    { id: "pers", name: "PERS" },
+    { id: "ssf", name: "SSF" },
+  ];
+  const pos = (actor, date, stance, source, mechs, about = "") => ({
+    actor,
+    date,
+    stance,
+    source,
+    mechanisms: mechs,
+    about,
+  });
+  const positions = [
+    pos("kotek", "2026-04", "Open to it", "[SRC:a.pdf p.2]", "esf"),
+    pos("lieber", "2026-05-07", "No reason", "[NEWS:n-1]", "esf;rdf"),
+    pos("Oregon Business & Industry", "2026", "Against", "[SRC:b.pdf]", "rdf"),
+    pos("kotek", "2026-12-01", "Elsewhere", "[SRC:c.pdf]", "ssf"),
+    pos("kotek", "2026-11-12", "Backs the bridge", "[NEWS:k-2] [NEWS:k-3]", "esf", "bridge"),
+    pos("kotek", "2026-12-05", "Still backs it", "[NEWS:k-4]", "esf", "bridge"),
+    pos("lieber", "2026-11-02", "Backs the buy-down", "[NEWS:l-2]", "esf", "pers"),
+    pos("Senate Republican Caucus", "2026-11-12", "Against the bridge", "[NEWS:s-1]", "esf", "bridge"),
+  ];
+  const proposals = [
+    {
+      id: "pers",
+      proposal: "Buy down PERS",
+      proposed_by: "PPS; lieber",
+      date: "2026-11-02",
+      mechanisms: "esf;pers",
+      amount: "$500M",
+      source: "[NEWS:o-1]",
+    },
+    {
+      id: "bridge",
+      proposal: "Use it as a bridge",
+      proposed_by: "kotek",
+      date: "2026-11-12",
+      mechanisms: "esf",
+      amount: "",
+      source: "[NEWS:k-2]",
+    },
+  ];
+  const ctx = { people, positions, proposals, mechanisms };
+  const tags = (kind, ...ms) =>
+    `<span class="pos-tags"><span class="pos-tag pos-tag-${kind.toLowerCase()}">${kind}</span> ${ms.map((m) => `<span class="pos-tag">${m}</span>`).join(" ")}<span class="vh">: </span></span>`;
+  it("lists the rows on the page's mechanisms, newest first, tagged; a sole proposer's same-day stance merges into the proposal", () =>
+    assert.equal(
+      renderPositionsMarkdown(ctx, ["esf", "rdf"]),
+      [
+        "## Positions on record {#positions}",
+        "",
+        `- ${tags("Stance", "ESF")}[[kotek]], Dec. 5, 2026: Still backs it. [NEWS:k-4]`,
+        `- ${tags("Proposal", "ESF")}[[kotek]], Nov. 12, 2026: Backs the bridge. [NEWS:k-2] [NEWS:k-3]`,
+        `- ${tags("Stance", "ESF")}Senate Republican Caucus, Nov. 12, 2026: Against the bridge. [NEWS:s-1]`,
+        `- ${tags("Proposal", "ESF", "PERS")}PPS, [[lieber]], Nov. 2, 2026: Buy down PERS ($500M). [NEWS:o-1]`,
+        `- ${tags("Stance", "ESF")}[[lieber]], Nov. 2, 2026: Backs the buy-down. [NEWS:l-2]`,
+        `- ${tags("Stance", "ESF", "RDF")}[[lieber]], May 7, 2026: No reason. [NEWS:n-1]`,
+        `- ${tags("Stance", "ESF")}[[kotek]], April 2026: Open to it. [SRC:a.pdf p.2]`,
+        `- ${tags("Stance", "RDF")}Oregon Business &#38; Industry, 2026: Against. [SRC:b.pdf]`,
+        "",
+      ].join("\n"),
+    ));
+  it("puts the card before What the sources say, or at the end without it", () => {
+    assert.equal(
+      addPositionsMarkdown("# T\n\n## Analysis\n\nA\n\n## What the sources say\n\nB\n", "P\n"),
+      "# T\n\n## Analysis\n\nA\n\nP\n\n## What the sources say\n\nB\n",
+    );
+    assert.equal(addPositionsMarkdown("# T\n\nA\n", "P\n"), "# T\n\nA\n\nP\n");
+    assert.equal(addPositionsMarkdown("# T\n", ""), "# T\n");
+  });
+  it("is empty for a page with no matching rows", () => assert.equal(renderPositionsMarkdown(ctx, ["qem"]), ""));
+  it("is empty for a page with no mechanisms", () => assert.equal(renderPositionsMarkdown(ctx, []), ""));
 });

@@ -26,6 +26,8 @@ Read the lead and list every item in it, each as one of:
   `blocked` issue (step 5).
 - **Question worth researching** → a research issue (step 5).
 - **Not a source**: an event, a call to action, someone's opinion → skip, with one line saying why.
+- **Social media post**: a lead to the hearing, release, letter or news report it points at → steps 2–4 for that
+  document; the post itself is archived only when nothing else records it (`.claude/rules/sources.md`, "Social media posts").
 
 Show the list to the maintainer as a short table (item, kind, plan) before going on, and adjust it to their answer.
 
@@ -120,7 +122,7 @@ Search open issues first (`gh api "search/issues?q=repo:pietvanzoen/oregon-ed-tr
 and add to an existing issue rather than opening a duplicate.
 
 - **Document not out yet**: title says what to archive and analyse; body has `Waits for: <document>, expected <date>`
-  (a date from an official page, or "unknown" with where you looked), where it will appear, and what to do once
+  (a date from an official page, or "unknown" with where you looked and a `Recheck: <date>` line two weeks out), where it will appear, and what to do once
   it's out. Labels `research` and `blocked`.
 - **Question worth researching**: write the body so the issue can pass `RESEARCH.md`'s `next` checks:
   `Question:` (one sentence a reader could ask), `Topic: <slug>` (required for a new issue; an older issue's `Serves: <id>`

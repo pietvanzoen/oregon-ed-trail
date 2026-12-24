@@ -48,7 +48,8 @@ points. Campaigns can use it to check facts and build their own materials.
   Label them that way if you reuse them.
 - **Reusing our work:** the analysis and site text are under
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): copy or adapt them for any purpose, with credit to
-  Oregon Ed Trail, oregonedtrail.org. Archived documents belong to their publishers.
+  Oregon Ed Trail, oregonedtrail.org. The site's code, the calculator included, is under the MIT License. Archived
+  documents belong to their publishers. Details: [licenses](https://github.com/pietvanzoen/oregon-ed-trail/blob/main/LICENSE-content.md).
 - **Check the date:** forecasts and budgets change (the Governor's budget is due Dec. 1, 2026). Each page shows when
   it was last updated.
 - **Ask in plain language:** paste this into a new Claude chat, and Claude will set itself up to answer your

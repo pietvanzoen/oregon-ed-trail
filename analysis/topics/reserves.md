@@ -36,45 +36,19 @@ Legislature found a revenue-forecast or payroll-jobs trigger met, so no draw so 
 
 <!-- site: visual esf-draw-conditions -->
 
-State law pays all of the fund's declared earnings out, 75% to
-the Oregon Education Fund, for public education and payments on education lottery bonds, and 25% to the Oregon
-Opportunity Grant, financial aid for college students; any part of the Education Fund's share that the director of the
-Department of Administrative Services finds is more than needed goes to the grant as well
-[SRC:legislature/ors/ors348.html]. The Legislative Fiscal Office says the bond payments were for schools approved in
-the 1997 and 1999 sessions [SRC:fiscal/lfo/2020-09_budget-reserve-funds.pdf p.2]. In November 2015 it said the debt on
-those bonds had been paid off, and in 2020 it still expected any financial obligation relating to lottery bonds to end
-after 2019-21; the archive doesn't show what obligation remained between those dates
-[SRC:fiscal/lfo/2015-11_stabilization-funds.pdf p.2] [SRC:fiscal/lfo/2020-09_budget-reserve-funds.pdf p.3].
-
-The Legislative Fiscal Office's lottery tables for Senate Bill 5703 (March 2026) send all of the fund's distributions
-to the grant, with nothing for bond payments: $97,197,652 in the 2023-25 approved budget and $98,481,347 in the 2025-27
-budget as of March 2026 [SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.3]. The December 2026
-revenue forecast, released Nov. 18, 2026, projects $116.1 million in interest earnings for the 2027-29 budget, all of it
-going to the grant [SRC:fiscal/oea/2026-12_forecast.pdf p.1] [SRC:fiscal/oea/2026-12_forecast.pdf p.73]. The archive
+State law pays all of the fund's declared earnings out, 75% to the Oregon Education Fund, for public education and
+payments on education lottery bonds, and 25% to the Oregon Opportunity Grant, financial aid for college students; any
+part of the Education Fund's share that the director of the Department of Administrative Services finds is more than
+needed goes to the grant as well [SRC:legislature/ors/ors348.html]. The December 2026 revenue forecast projects $116.1
+million in interest earnings for the 2027-29 budget, all of it going to the grant [SRC:fiscal/oea/2026-12_forecast.pdf p.1] [SRC:fiscal/oea/2026-12_forecast.pdf p.73]. The archive
 has no proposal on record to redirect the earnings.
 
 The December 2026 forecast projects the balance a draw would come from at $1,273.3 million for the end of 2025-27
-(its text on p.41 still gives September's $1,271 million; below) [SRC:fiscal/oea/2026-12_forecast.pdf p.73]. In its
-reserve table, which starts with 2021-23, the fund pays out about what it earns in each budget period
+[SRC:fiscal/oea/2026-12_forecast.pdf p.73]. In its reserve table, which starts with 2021-23, the fund pays out about
+what it earns in each budget period
 [SRC:fiscal/oea/2026-12_forecast.pdf p.73]. So almost all of the balance's growth since then comes from lottery
 deposits, set at 18% of net lottery proceeds until the fund reaches its cap [SRC:fiscal/oea/2026-12_forecast.pdf p.73]
-[SRC:fiscal/oea/2026-12_forecast.pdf p.72] [SRC:legislature/constitution/oregon-constitution.html]. If a law kept earnings in the
-fund, the archive can't say whether spending them later would need the vote and a trigger. The constitution, the
-statutes, the Legislative Fiscal Office's briefs and the Legislative Revenue Office's reserve table in the archive
-don't say whether kept earnings become principal, and no archived source says how earnings are declared.
-
-For a 2025-27 draw, Gov. Tina Kotek's office said in April 2026 that she remained open to
-discussing all options to support districts. It said she did not plan at that time to declare an economic emergency and call a
-special session unless the presiding officers indicated three-fifths of each chamber would approve [SRC:gov/eo/eo-26-06_faq.pdf p.2] [SRC:gov/eo/eo-26-06_faq.pdf p.3]
-[NEWS:NEWS-20260416-ktvz-1]. Revenue the forecast already expects needs neither, though a tax increase
-also needs three-fifths of each chamber [SRC:legislature/constitution/oregon-constitution.html]. That holds for a
-large, general draw.
-
-In November 2026, Rep. Ricki Ruiz, D-District 50 (Gresham) [SRC:legislature/members/ruiz.html], a co-chair of the Ways and Means
-Education Subcommittee in 2026 [SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.3], described an initial proposal for targeted, one-time Public Employees Retirement System (PERS) relief from
-the fund. It suggests a narrower draw is being discussed, though it rests on one social media post with no amount or
-bill. It still needs the same vote and trigger. Ruiz describes his proposal as relief while longer-term reform is developed
-[SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt].
+[SRC:fiscal/oea/2026-12_forecast.pdf p.72] [SRC:legislature/constitution/oregon-constitution.html].
 
 Withdrawals from the Education Stability Fund must go to public education [SRC:fiscal/lro/2025-11_reserve-funds.pdf p.1],
 which the Legislative Fiscal Office describes as K-12 and post-secondary education [SRC:fiscal/lfo/2020-09_budget-reserve-funds.pdf p.2].
@@ -82,112 +56,46 @@ The archive has no source that says whether paying down districts' pension costs
 
 ### Whether an economic trigger is met
 
-So far no revenue forecast for 2025-27 has met a revenue trigger, so a draw on the principal rests on the jobs
-trigger or the Governor's emergency declaration, unless a 2027 forecast is low enough to meet one (below). The
-constitution sets three triggers: a quarterly forecast putting current-budget General Fund revenue at least 2% below
-the forecast the budget was built on (the 2% test); a decline in payroll jobs for two or more quarters in a row within
-the last 12 months (the jobs test); or the budget period's last forecast putting General Fund money for the next budget
-at least 3% below current appropriations (the 3% test) [SRC:legislature/constitution/oregon-constitution.html].
+No forecast has met either revenue trigger, and the archive can't tell whether the jobs trigger is met. The
+constitution sets three economic triggers [SRC:legislature/constitution/oregon-constitution.html]:
 
-The jobs test is the open one. The state's forecasters, the Office of Economic Analysis, first estimated that Oregon
-payroll jobs fell in January-March and again in April-June 2026, which would be two quarters in a row. But the
-September 2026 forecast raised the January-March figure, and the archive has no figure from that forecast for the
-quarter before it, so it can't say whether January-March still shows a decline (below). The forecasters wrote only
-that revisions back to April 2025 changed little in the direction or magnitude of Oregon's job market overall
-[SRC:fiscal/oea/2026-09_forecast.pdf p.13].
+- **The 2% test:** a quarterly forecast puts General Fund revenue for the current budget at least 2% below the
+  forecast the budget was built on.
+- **The jobs test:** payroll jobs decline for two or more quarters in a row within the last 12 months.
+- **The 3% test:** the budget period's last forecast puts General Fund money for the next budget at least 3% below
+  current appropriations.
 
-The 2% test hasn't been met by any of the six 2025-27 forecasts through the December 2026 revenue forecast, released
-Nov. 18, 2026. The largest decline in gross General Fund revenue (all General Fund tax and other revenue, before
-transfers out) from the close-of-session forecast (the forecast the 2025-27 budget was built on, $35,759.8 million)
-was 1.76%, in the September 2025 forecast, released Aug. 27, 2025 [SRC:fiscal/oea/2025-09_forecast.pdf p.27]
-[DER:reserves/esf_2pct_gross_max_decline]. The forecasters put that drop down mostly to the federal tax law H.R. 1,
-with economic revisions and a changed kicker credit also playing a part [SRC:fiscal/oea/2025-09_forecast.pdf p.6]
-[SRC:fiscal/oea/2025-09_forecast.pdf p.27]. Every forecast since June 2026 has put revenue above the close-of-session
-forecast. Available resources, which add the balance carried in from 2023-25, fell 2.24% in September 2025
-[DER:reserves/esf_2pct_resources_2025-09], but the constitution's test is about revenue.
+None of the six 2025-27 forecasts through the December 2026 forecast has met the 2% test. The largest decline in gross
+General Fund revenue from the forecast the budget was built on was 1.76%, in the September 2025 forecast
+[SRC:fiscal/oea/2025-09_forecast.pdf p.27] [DER:reserves/esf_2pct_gross_max_decline]. Available resources, which add
+the balance carried in from 2023-25, fell 2.24% that quarter [DER:reserves/esf_2pct_resources_2025-09], but the test
+is about revenue. In the December 2026 forecast, 2027-29 net General Fund revenue is about 13.5% more than 2025-27
+General Fund appropriations, by our estimate, which leaves out the beginning balance [DER:reserves/esf_3pct_2026-12].
 
-The 3% test uses the last forecast of the budget period, which the forecasters' tentative calendar puts on May 12,
-2027 [SRC:fiscal/oea/2027_forecast-calendar.pdf p.1] [SRC:fiscal/oea/2026-12_forecast.pdf p.33]. In the December
-2026 forecast, 2027-29 net General Fund revenue (gross revenue less transfers out), $42,592.8 million, is about 13.5%
-more than the 2025-27 General Fund appropriations of $37,513.1 million, our estimate, which leaves out the beginning
-balance [SRC:fiscal/oea/2026-12_forecast.pdf p.33] [SRC:fiscal/oea/2026-12_forecast.pdf p.29]
-[DER:reserves/esf_3pct_2026-12]. Meeting the test would take the May 2027 forecast of 2027-29 revenue to fall about
-14.6% below the December 2026 figure, our estimate, assuming appropriations stay as they are
-[DER:reserves/esf_3pct_drop_needed_2026-12]. For 2027-29 itself, the 2% test can't be applied until the 2027-29
-close-of-session forecast exists, after the 2027 session.
+The state's forecasters, the Office of Economic Analysis, first estimated that payroll jobs fell in January-March and
+again in April-June 2026, two quarters in a row [SRC:fiscal/oea/2026-06_forecast.pdf p.48]
+[SRC:fiscal/oea/2026-09_forecast.pdf p.47]. The September 2026 forecast raised the January-March figure and has no
+figure for the quarter before it [SRC:fiscal/oea/2026-09_forecast.pdf p.49], so the archive can't say whether
+January-March still shows a decline. The test counts declines "in the last 12 months"
+[SRC:legislature/constitution/oregon-constitution.html], and January-March 2026 ended March 31, 2026; the archive has
+no source on how those months are counted for a finding in the 2027 session.
 
-If the Legislature finds the jobs test met, a draw on the principal needs the three-fifths votes but no emergency
-declaration. The Governor can still veto single items in an appropriation bill
-[SRC:legislature/constitution/oregon-constitution.html], as Gov. Kate Brown did with spending from the fund in 2021
-(below). If the Legislature
-doesn't find a trigger met, a draw also needs an emergency declaration. In April 2026, asked about a draw in the
-middle of the 2025-27 budget, Kotek's office said she did not then plan to declare one and call a special session
-unless the presiding officers indicated three-fifths support in each chamber (see "What a draw needs"). The archive has
-no statement from her on a declaration during the 2027 session.
+The next forecasts can settle the revenue tests: either can meet the 2% test, and the June 2027 forecast (the May 12
+release), the period's last, decides the 3% test. They are set for Feb. 24 and May 12, 2027, dates the forecasters
+call tentative [SRC:fiscal/oea/2027_forecast-calendar.pdf p.1] [SRC:fiscal/oea/2026-12_forecast.pdf p.33]. The
+Legislature decides whether a trigger is met. No archived source from the Legislative Fiscal Office, the Legislative
+Revenue Office, the forecasters or Legislative Counsel (the Legislature's lawyers) says whether one is met now.
 
-The Legislature makes the finding, and no archived source from the Legislative Fiscal Office, the Legislative
-Revenue Office, the forecasters or Legislative Counsel (the Legislature's lawyers) says whether any trigger is met
-now. The Oregon School Boards Association and the Coalition of Oregon School Administrators, in an April 2026 report,
-said the 2026 Legislature used neither the Education Stability Fund nor the Rainy Day Fund to balance the budget
-"despite meeting the economic triggers to access those funds"; they didn't say which triggers
-[SRC:orgs/osba-cosa/2026-04-08_legislative-report.pdf p.4]. Their report came out before the June 2026 forecast,
-released May 20, 2026, the first to show the January-March 2026 decline [SRC:fiscal/oea/2026-06_forecast.pdf p.1].
-Before then the archive has two figures that come closest: the 2.24% fall in available resources from the close-of-session
-forecast in September 2025, a measure the 2% test doesn't use (above), and a 1.5% drop, at an annual rate, in payroll
-jobs in April-June 2025. The archive lacks the quarter before it, January-March 2025; if that quarter also fell, the
-two would make two quarters in a row, though it ended more than 12 months before their report
-[SRC:fiscal/oea/2025-09_forecast.pdf p.44] [SRC:fiscal/oea/2025-09_forecast.pdf p.46]. The archive can't tell what
-they relied on.
-
-Timing is the other open point. The jobs test counts declines "in the last 12 months"
-[SRC:legislature/constitution/oregon-constitution.html], and January-March 2026 ended March 31, 2026; the archive
-has no source on how those 12 months are counted for a finding in the 2027 session. In 2021 a Legislative Counsel
-opinion argued that a trigger met earlier in the budget period left the fund available, and Gov. Kate Brown vetoed
-the draw anyway (below). Nor does the archive say whether a trigger found in 2025-27 would support spending in the
-2027-29 budget.
-
-### Positions on record
-
-In May 2026 the two Ways and Means co-chairs saw no reason to tap the fund that year [NEWS:NEWS-20260510-wweek-1].
-In November 2026 Kotek said tapping one-time reserves for Portland Public Schools' budget problems goes against
-enrollment-driven state investment [NEWS:NEWS-2026-katu-kotek-pps-1]. A newly elected House member suggested
-drawing on the fund to help schools while lawmakers work on a longer-term plan [NEWS:NEWS-20261112-katu-2]. The
-positions on record, each with when it was stated and which draw it was about:
-
-- Sen. Kate Lieber, D-District 14 (Beaverton & Southwest Portland) [SRC:legislature/members/lieber.html], at a May
-  7, 2026, school funding forum, about a 2025-27 draw, objected to one-time money for ongoing costs; she said the
-  Legislature might have looked to the fund in the 2026 session had it been forced to cut school funding below the
-  current service level (what it costs to keep existing programs going for the next two years) [NEWS:NEWS-20260510-wweek-1].
-- Rep. Tawna Sanchez, D-District 43 (North and Northeast Portland) [SRC:legislature/members/sanchez.html], at the
-  same forum, objected on timing, saying worse years are coming, and cautioned against relying on one-time dollars
-  [NEWS:NEWS-20260510-wweek-1].
-- Kotek said in November 2026 that tapping one-time reserves for Portland Public Schools' budget problems goes
-  against enrollment-driven state investment [NEWS:NEWS-2026-katu-kotek-pps-1]. In October 2026 she described
-  unnamed legislative leaders' objection to filling an ongoing budget hole with one-time money as one she could
-  understand, framing it as their argument; she said they dismissed using the fund when she raised it [NEWS:NEWS-20261102-opb-1].
-- Tammy Carpenter, D-District 27 (Beaverton and Cedar Hills), who won the seat in the Nov. 3, 2026, election
-  (unofficial results), suggested in November 2026, in the debate over Portland Public Schools' 2027-28 gap, drawing
-  on the fund to help schools while lawmakers work on a longer-term plan, with no amount, as KATU paraphrased her
-  [NEWS:NEWS-20261112-katu-2]
-  [SRC:legislature/members/2026-11-03_general-election-results_state-representative.html]
-  [SRC:legislature/members/helm.html].
-- Kotek's 2027-29 recommended budget, released Dec. 1, 2026, describes no draw on the fund's balance and counts its
-  forecasted ending balance toward the state's reserves; it proposes a one-time $595.0 million transfer
-  from the Rainy Day Fund for economic development [SRC:gov/budget/2027-29_gb_revenue.pdf p.2]
-  [SRC:gov/budget/2027-29_gb_revenue.pdf p.9]. See `topics/grb-2027-29.md`.
-
-PERS contributions are an ongoing cost, so the objections on record to one-time money for ongoing costs (Lieber's and
-the leaders' objection Kotek described) could also apply to Ruiz's proposal, as could Sanchez's caution against
-relying on one-time dollars, though his post doesn't say what form the relief would take
-[SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt]. The archive has no
-statement on the fund from Lieber or Sanchez since May 2026. What districts pay PERS in 2027-29, and why the rate rises for
-districts whose prepaid pension accounts run out, is on `topics/cost-drivers.md`.
+The Oregon School Boards Association and the Coalition of Oregon School Administrators wrote in April 2026 that the
+triggers were met, without saying which, before the June 2026 forecast first showed the January-March decline
+[SRC:orgs/osba-cosa/2026-04-08_legislative-report.pdf p.4] [SRC:fiscal/oea/2026-06_forecast.pdf p.1]. Gov. Tina Kotek
+said on Dec. 1, 2026, that the fund's triggers "have not been met", also without naming them [VID:gov/video/2026-12-01_kotek-budget-presentation@0:30:22].
 
 ### Past draws and the 2021 veto
 
-No money has been taken from the fund since the 2020 transfer, and none of its past uses paid for pension costs
-(below). The Legislative Fiscal Office lists nine allocations, which total $1,540.6 million, not adjusted for
-inflation [DER:reserves/esf_withdrawals_total]. They went to the State School Fund or other education programs,
+No withdrawal has been made from the fund since the 2020 transfer [SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.3]
+[SRC:fiscal/oea/2026-12_forecast.pdf p.73], and none of its past uses paid for pension costs. The
+Legislative Fiscal Office lists nine allocations, which total $1,540.6 million, not adjusted for inflation [DER:reserves/esf_withdrawals_total]. They went to the State School Fund or other education programs,
 mostly to balance or rebalance the state budget in the downturns of 2001-03, 2007-11 and 2020.
 
 The last draw the Legislature wrote into a budget bill, $200 million for the 2021-23 State School Fund, did not take
@@ -196,8 +104,7 @@ another emergency affecting school budgets, were not met. A Legislative Counsel 
 met earlier in the budget period left the fund available. Lawmakers kept the State School Fund at $9.3 billion
 mainly with lottery money instead.
 
-The Legislative Fiscal Office's lottery tables show no withdrawal in 2021-23, 2023-25 or 2025-27, as of March 2026.
-If the Legislature draws on the fund in 2027-29, then it would be the first withdrawal since 2020. A draw for pension
+A draw for pension
 costs would be the first in the record. The 2021 veto shows that a governor's reading of the conditions can stop
 spending the Legislature has budgeted from the fund.
 
@@ -341,7 +248,7 @@ million balance projected for the end of 2025-27 in the December 2026 forecast [
   [SRC:fiscal/oea/2026-06_forecast.pdf p.50], lower than the March 2026 forecast's 1,987.3 thousand
   [SRC:fiscal/oea/2026-03_forecast.pdf p.44]. The September
   2026 forecast put January-March 2026 at 1,976.0 thousand [SRC:fiscal/oea/2026-09_forecast.pdf p.49], higher than
-  the June forecast's 1,967.9 thousand [SRC:fiscal/oea/2026-06_forecast.pdf p.48], and the December 2026 forecast's table starts at April-June 2026
+  the June forecast's 1,967.9 thousand [SRC:fiscal/oea/2026-06_forecast.pdf p.48], the September 2026 forecast's table starts at January-March 2026 [SRC:fiscal/oea/2026-09_forecast.pdf p.49], and the December 2026 forecast's table starts at April-June 2026
   [SRC:fiscal/oea/2026-12_forecast.pdf p.54]. In June 2026 the office wrote that later Oregon Employment Department
   releases "will encompass revisions that may alter the magnitude of these trends"
   [SRC:fiscal/oea/2026-06_forecast.pdf p.12]. In September 2026 it wrote: "With recent revisions going back to April
@@ -355,6 +262,8 @@ million balance projected for the end of 2025-27 in the December 2026 forecast [
   published April 8, 2026, and revised April 28, 2026 [SRC:orgs/osba-cosa/2026-04-08_legislative-report.pdf p.1], wrote that the Legislature did not use the Education Stability Fund or the Rainy Day Fund to
   balance the budget "despite meeting the economic triggers to access those funds"; the report doesn't say which
   trigger [SRC:orgs/osba-cosa/2026-04-08_legislative-report.pdf p.4].
+- Gov. Tina Kotek, presenting her 2027-29 budget on Dec. 1, 2026, said the Education Stability Fund's triggers
+  "have not been met"; she didn't name them [VID:gov/video/2026-12-01_kotek-budget-presentation@0:30:22].
 
 ### Past allocations
 
@@ -406,37 +315,11 @@ million balance projected for the end of 2025-27 in the December 2026 forecast [
   [SRC:legislature/olis/2023R1/276164_hb5029-revenue-allocations.pdf p.3], or in 2025-27 as of the March 2026
   allocation bill, Senate Bill 5703 [SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.3].
 
-### Proposals and positions, 2026
-- In an FAQ released with Executive Order 26-06 in April 2026 [NEWS:NEWS-20260416-ktvz-1], the Governor's office
-  said that "The Governor remains open to discussing all options to support districts" but that "at this time she does not plan to declare an economic emergency and call a special session" to access
-  the fund unless the presiding officers indicate that three-fifths of members serving in each house would approve
-  [SRC:gov/eo/eo-26-06_faq.pdf p.2] [SRC:gov/eo/eo-26-06_faq.pdf p.3].
-- At a May 7, 2026, school funding forum, as reported by Willamette Week, Ways and Means co-chairs Sen. Kate Lieber
-  and Rep. Tawna Sanchez said they saw no reason to tap the fund that year. Lieber said "If you use one-time money to
-  pay for ongoing expenses, then you're still going to have a cliff"; Sanchez said worse years are coming as federal
-  changes shift social-service costs to the state in 2027-29 and 2029-31 [NEWS:NEWS-20260510-wweek-1].
+### Portland Public Schools' 2026 request
+
 - Portland Public Schools asked for $500 million of the Education Stability Fund to buy down Public Employees Retirement System (PERS) rates statewide [NEWS:NEWS-20261102-opb-1]. Michelle
   Morrison, the district's chief financial officer, said in an email shared with Willamette Week that the relief would shrink its 2027-28 gap from $65 million to $42.7 million
   [NEWS:NEWS-20261116-wweek-1].
-- Rep. Ricki Ruiz, D-District 50 (Gresham) [SRC:legislature/members/ruiz.html], co-chair of the Ways and Means
-  Education Subcommittee in the 2026 assignments [SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.3], discussed "an initial proposal to use one-time Education
-  Stability Fund dollars to provide targeted PERS relief to districts experiencing significant financial strain" [SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt].
-  No amount or bill is named [SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt].
-- Tammy Carpenter, D-District 27 (Beaverton and Cedar Hills), who won the seat in the Nov. 3, 2026, election (unofficial results), suggested the fund as a bridge;
-  Rep. Zach Hudson, D-District 49 (Troutdale, Fairview, Wood Village, Gresham, Portland), expects 2027 revenue bills
-  [NEWS:NEWS-20261112-katu-2] [SRC:legislature/members/hudson.html] [SRC:legislature/members/2026-11-03_general-election-results_state-representative.html] [SRC:legislature/members/helm.html].
-- Asked by OPB in October 2026 about past calls to use the fund for schools, Kotek said "That is up to the
-  legislature" and, of raising it with legislative leaders, "I would bring it up, and it was summarily dismissed".
-  She described their argument, which she said she could understand, that "if you use one-time dollars, which is
-  what a reserve fund is, that will have a greater cliff down the line" [NEWS:NEWS-20261102-opb-1].
-- At a Nov. 6, 2026, press conference Kotek said, as quoted by KATU, "To tap the one-time reserves for this particular
-  instance goes against what we are talking about around enrollment-driving state investment", about Portland Public
-  Schools' budget problems [NEWS:NEWS-2026-katu-kotek-pps-1].
-- Kotek's statement on the December 2026 forecast, and statements on it from three Republican legislators, don't mention the Education Stability Fund or other reserves
-  [SRC:gov/press/2026-11-18_kotek_revenue-forecast-statement.html]
-  [SRC:legislature/press/2026-11-18_house-republicans_revenue-forecast.pdf]
-  [SRC:legislature/press/2026-11-18_senate-republicans_revenue-forecast.pdf]
-  [SRC:legislature/press/2026-11_brock-smith_revenue-forecast.pdf].
 
 ## Derived figures
 
@@ -444,9 +327,9 @@ million balance projected for the end of 2025-27 in the December 2026 forecast [
 |---|---|---|
 | Total of the nine allocations listed for 2001-03 to 2019-21, not adjusted for inflation | $1,540.6 million | [DER:reserves/esf_withdrawals_total] |
 | Portland Public Schools' $500 million request as a share of the fund's projected balance at the end of 2025-27 | 39% | [DER:reserves/pps_ask_share_of_esf] |
+| Three-fifths of the House's seats, rounded up (our sum; seats, not members serving) | 36 seats | [DER:reserves/house_three_fifths] |
+| Three-fifths of the Senate's seats, rounded up (our sum; seats, not members serving) | 18 seats | [DER:reserves/senate_three_fifths] |
 | Largest decline in 2025-27 gross General Fund revenue from the close-of-session forecast (September 2025 forecast) | 1.76% | [DER:reserves/esf_2pct_gross_max_decline] |
 | September 2025 forecast: decline in 2025-27 net available resources from the close-of-session forecast | 2.24% | [DER:reserves/esf_2pct_resources_2025-09] |
 | December 2026 forecast: 2027-29 net General Fund revenue compared with 2025-27 General Fund appropriations (our estimate; leaves out the beginning balance) | 13.5% | [DER:reserves/esf_3pct_2026-12] |
 | How far 2027-29 net General Fund revenue would have to fall from the December 2026 forecast to meet the 3% test (our estimate; appropriations unchanged) | 14.6% | [DER:reserves/esf_3pct_drop_needed_2026-12] |
-| Three-fifths of the House's seats, rounded up (our sum; seats, not members serving) | 36 seats | [DER:reserves/house_three_fifths] |
-| Three-fifths of the Senate's seats, rounded up (our sum; seats, not members serving) | 18 seats | [DER:reserves/senate_three_fifths] |

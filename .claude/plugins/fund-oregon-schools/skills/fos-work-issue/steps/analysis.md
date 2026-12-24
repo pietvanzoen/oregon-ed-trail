@@ -24,7 +24,8 @@ Then, as the issue needs:
   topic list (`site-11ty/_site/topics/index.html` after a build) or by each topic's `group`, `parent` and H1. An
   overview page covers a whole system (the formula) in short sections; a part page covers one piece of it in depth
   (online charters) and names the overview in `parent`. Start a new part page only when the subject has its own derive
-  script or its section on the overview would pass about 600 words of analysis; then add a
+  script or its section on the overview would still pass about 600 words after a trim and is a lasting section
+  (`STYLE.md`, "Length"; a status section stays on the overview); then add a
   short section on the overview that links to it. Start a new overview page only when no page's H1 covers the subject.
   Write the detail on the part page first, then update the overview's section in the same PR. Don't explain again what
   another page explains (`STYLE.md`, "One explanation, one place"): one sentence and a link to its heading. Say in the
@@ -33,6 +34,9 @@ Then, as the issue needs:
   `## Analysis`, `## What the sources say` and `## Derived figures`. It is published on the website automatically,
   titled by its H1. When the research changes what the page found, update the summary and description in the same
   PR.
+- A status section follows `STYLE.md`, "Status sections". Its next dated event is a row in `analysis/timeline.md`,
+  and an issue labelled `blocked` rechecks the section after that event, with a matching `Waits for:` line; open
+  one if none exists.
 - Structured data in `analysis/data/<name>.csv` with a `source` column on every row: values copied from sources
   only. A total the document prints is a source value; one we add up is derived.
 - Every calculated value (per-row and totals) goes in `analysis/derived/<topic>.csv`, written only by a plain
@@ -73,13 +77,16 @@ Then, as the issue needs:
   or are found; `site` rows stay off the overview). Append it at the end; the site sorts. CI fails
   a PR that changes reader-facing files (anything in `analysis/` except `updates.csv`, or the news index) without a
   row for its number. The PR description is the maintainers' record; this is for readers. For a PR readers don't need to hear about (a typo, a citation page fix), the maintainer labels it
-  `no-update` instead; don't add that label yourself.
+  `no-update` instead; don't add that label yourself. The same goes for `drops-citation`, which waives the CI check
+  that fails a citation leaving every topic page (`STYLE.md`, "Length"): only the maintainer adds it.
 
 **Give a proposal space in line with its formality** (`RESEARCH.md`, "The model": law, bill, budget line, formal
-request, statement, social post). A statement or social post with no amount and no bill gets a sentence in the
-topic's Analysis, not a bullet of its own, and never more space than the stated positions of the people who
-decide (committee chairs, leadership, the Governor). Its own framing goes in its source bullet once, not again in
-the analysis. On #221, review fixes grew one Instagram post about an "initial proposal" into a five-line Analysis
+request, statement, social post; a post is cited only when nothing else records the claim, `.claude/rules/sources.md`,
+"Social media posts"). A statement or social post with no amount and no bill gets a sentence in the
+topic's Analysis, not a bullet of its own, and never more space than the people who decide (committee chairs,
+leadership, the Governor) get. Their positions go in `positions.csv`, not the page: Our analysis gives at most one
+sentence on where stances stand (`STYLE.md`, "Positions"). Its own framing goes in its source bullet once, not again in
+the analysis. On #221, review fixes grew one Instagram post (since removed) about an "initial proposal" into a five-line Analysis
 bullet with a caveat and quotes; the maintainer had it cut to one sentence (#235). If a reviewer's finding on such
 a source asks for more context, answer it with a short clause or a pointer to the source bullet.
 

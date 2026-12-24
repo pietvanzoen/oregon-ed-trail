@@ -44,9 +44,16 @@ A sankey has a `column` and a `unit`, nodes with a label (no digits) and a `col`
 column, each a row with a number in $M; a node with links in and out takes in what it sends out, give or take rounding.
 Optional `streams` (at most five, each an id and a label) colour the bands by their source node's `stream`.
 A data file with an `id` column needs a unique id on every row.
+Length (STYLE.md, "Length"; prose words in ## Analysis, tags, comments and link targets left out) warns, for now: an
+overview page's section (or its text before the first ### subheading) past 600 words (trim it; split only a lasting
+section), a page past 1,300 words, and a
+"(below)" or "(see … below)" pointer in the analysis.
+
+    python3 tools/check_citations.py --lengths  # each topic page's words: analysis, its longest part, sources
 
     python3 tools/check_citations.py --pr 64 --base origin/main  # also: a PR that changes reader-facing files
                                                                 # must add an updates.csv row with its number
+    python3 tools/check_citations.py --kept --base origin/main  # fail a citation that leaves every topic page
 """
 
 import argparse
@@ -59,6 +66,7 @@ import re
 import subprocess
 import sys
 from decimal import ROUND_HALF_UP, Decimal
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import (
@@ -80,6 +88,9 @@ from common import (
 )
 
 SECTIONS = ["Analysis", "What the sources say", "Derived figures"]
+SECTION_WORDS, PAGE_WORDS = 600, 1300  # STYLE.md "Length": ~5 min at 238 words a minute; long sections trim first
+WORD = re.compile(r"[A-Za-z0-9$%][\w'$%.,-]*")
+POINTER = re.compile(r"\([^()]*\bbelow\)")  # "(below)", "(sources below)", "(see … below)"
 DER_COLS = ["id", "value", "unit", "kind", "label", "method", "inputs", "assumptions"]
 UPDATE_COLS = ["date", "text", "page", "pr", "kind"]
 CALENDAR_STATUSES = ("happened", "set by law", "tentative", "expected")  # how a calendar event is drawn
@@ -140,6 +151,74 @@ def numbers(text):
     return [x.replace(",", "") for x in NUM_RE.findall(TAG_RE.sub(" ", text))]
 
 
+def words(text):
+    """Prose words: citation tags, HTML comments and link targets don't count."""
+    text = re.sub(r"<!--.*?-->", " ", TAG_RE.sub(" ", text), flags=re.DOTALL)
+    return len(WORD.findall(re.sub(r"\]\([^)]*\)", " ", text)))
+
+
+POSITIONS_HEAD = re.compile(r"\b(positions?|stances?)\b", re.IGNORECASE)
+POSITIONS_BULLET = re.compile(r"\s*- \*\*((?:Positions?|Stances?|Proposals?)\b[^*]*)\*\*")
+
+
+def analysis_lengths(lines):
+    """Words per part of ## Analysis, in order: the text before the first ### subheading, then each subsection;
+    the words under ## What the sources say; and the "(below)" pointers in ## Analysis, as (line number, text)."""
+    parts, sec, src, pointers = [["", ""]], None, "", []
+    for n, line in lines:
+        if line.startswith("## "):
+            sec = line[3:].strip()
+        elif sec == SECTIONS[0] and line.startswith("### "):
+            parts.append([line[4:].strip(), ""])
+        elif sec == SECTIONS[0]:
+            parts[-1][1] += line + "\n"
+            pointers += [(n, m.group()) for m in POINTER.finditer(line)]
+        elif sec == SECTIONS[1]:
+            src += line + "\n"
+    return [(head, words(text)) for head, text in parts], words(src), pointers
+
+
+def check_length(rel, lines, part_page, warnings):
+    """STYLE.md "Length": an overview section past SECTION_WORDS is trimmed, and split only if it is a lasting section;
+    a page past PAGE_WORDS is trimmed.
+    Warnings until the trims land (adr/20261219-1527-topic-page-length.md)."""
+    parts, _, pointers = analysis_lengths(lines)
+    total = sum(n for _, n in parts)
+    for head, n in parts:
+        if n > SECTION_WORDS and not part_page:
+            where = f'section "{head}"' if head else "the text before the first subheading"
+            warnings.append(
+                f"{rel}: {where} has {n:,} words, past {SECTION_WORDS:,}; trim it, and split it only if it stays past "
+                f'{SECTION_WORDS:,} and is a lasting section (STYLE.md, "Length")'
+            )
+    if total > PAGE_WORDS:
+        how = (
+            "trim it"
+            if part_page
+            else f"trim it; move a lasting section to a part page only if it stays past {SECTION_WORDS:,}"
+        )
+        warnings.append(f'{rel}: Our analysis has {total:,} words, past {PAGE_WORDS:,}; {how} (STYLE.md, "Length")')
+    for n, text in pointers:
+        warnings.append(f"{rel}:{n}: {text} pointer in Our analysis; name the fact or cite it inline")
+
+
+def check_positions_headings(rel, lines, warnings):
+    """STYLE.md "Positions": a topic page has no section of positions or stances, in any part; they are rows in
+    positions.csv and proposals.csv, which the page's generated card lists (#546).
+    shortcut: headings and bold-lead bullets only; an unheaded run of stance bullets is left to the reviewers."""
+    for n, line in lines:
+        if line.startswith("#") and POSITIONS_HEAD.search(line):
+            what = f'heading "{line.lstrip("#").strip()}"'
+        elif m := POSITIONS_BULLET.match(line):
+            what = f'bullet "{m.group(1)}"'
+        else:
+            continue
+        warnings.append(
+            f"{rel}:{n}: {what}: positions get no section or list of their own; add rows to "
+            'analysis/positions.csv or proposals.csv, which the page lists (STYLE.md, "Positions")'
+        )
+
+
 def rounds_to(value, shown):
     """True if value, rounded to the precision shown ("22,100" -> hundreds, "4.0" -> tenths), equals shown."""
     d = Decimal(shown)
@@ -151,7 +230,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pending", action="store_true")
     ap.add_argument("--pr", type=int, help="pull request number: require an updates.csv row for it")
-    ap.add_argument("--base", default="origin/main", help="branch the PR merges into, for --pr")
+    ap.add_argument("--base", default="origin/main", help="branch the PR merges into, for --pr and --kept")
+    ap.add_argument("--kept", action="store_true", help="fail a citation that leaves every topic page since --base")
+    ap.add_argument("--lengths", action="store_true", help='list each topic page\'s words (STYLE.md, "Length")')
     a = ap.parse_args()
     errors, warnings = [], []
     guide_steps = {}  # guide path -> {topic: heading of the step that first links it}
@@ -163,6 +244,9 @@ def main():
     pending = [p for p in qpaths if not archived(p, manifest)]
     if a.pending:
         print("\n".join(pending) or "nothing pending")
+        return 0
+    if a.lengths:
+        print_lengths()
         return 0
 
     news = read_jsonl(NEWS_INDEX)
@@ -278,6 +362,8 @@ def main():
                     if meta.get("group", TOPIC_GROUPS[0]) not in TOPIC_GROUPS:
                         errors.append(f"{rel}: group {meta['group']} isn't one of {'; '.join(TOPIC_GROUPS)}")
                     check_sections(rel, body_lines, news_text, errors, warnings)
+                    check_length(rel, body_lines, "parent" in meta, warnings)
+                    check_positions_headings(rel, body_lines, warnings)
                 elif os.path.dirname(full) == os.path.join(ANALYSIS, "people"):
                     check_front_matter(rel, meta, body, {"description"}, errors, warnings)
                 elif os.path.dirname(full) == os.path.join(ANALYSIS, "guides"):
@@ -354,6 +440,8 @@ def main():
                 errors.append(f"analysis/glossary.csv:{n}: topic {t} isn't a topic (analysis/topics/{t}.md)")
     if a.pr:
         check_pr_update(a.pr, a.base, errors, warnings, guide_steps)
+    if a.kept:
+        check_pr_citations(a.base, errors)
 
     for w in sorted(set(warnings)):
         print("warn ", w)
@@ -583,6 +671,43 @@ def check_pr_update(pr, base, errors, warnings=None, guide_steps=None):
             f"analysis/updates.csv has no row with pr {pr}. Add one (date, text for readers, page, {pr}, kind), "
             "or label the PR no-update if readers don't need to know."
         )
+
+
+def topic_tags(texts):
+    return {m.group() for t in texts for m in TAG_RE.finditer(t)}
+
+
+def check_pr_citations(base, errors):
+    """A trim deletes or moves text, and a moved fact keeps its citation: so a citation on some topic page before the
+    PR is on some topic page after it (adr/20261219-1527-topic-page-length.md)."""
+
+    def git(*args):
+        out = subprocess.run(["git", "-C", ROOT, *args], capture_output=True, text=True, check=False)
+        if out.returncode:
+            errors.append(f"--kept: git {args[0]} failed: {out.stderr.strip()}")
+        return out.stdout
+
+    fork = git("merge-base", base, "HEAD").strip()
+    names = (
+        [n for n in git("ls-tree", "--name-only", fork, "analysis/topics/").split() if n.endswith(".md")]
+        if fork
+        else []
+    )
+    before = topic_tags([git("show", *(f"{fork}:{n}" for n in names))] if names else [])
+    now = topic_tags(Path(f).read_text(encoding="utf-8") for f in glob.glob(os.path.join(ANALYSIS, "topics", "*.md")))
+    for tag in sorted(before - now):
+        errors.append(
+            f"--kept: this PR drops {tag} from every topic page; a trim moves a cited fact with its tag "
+            "(if the citation was wrong, ask the maintainer to label the PR drops-citation)"
+        )
+
+
+def print_lengths():
+    """page, words in Our analysis, its longest part, words under What the sources say."""
+    print("page analysis longest sources")
+    for f in sorted(glob.glob(os.path.join(ANALYSIS, "topics", "*.md"))):
+        parts, src, _ = analysis_lengths(enumerate(Path(f).read_text(encoding="utf-8").split("\n"), 1))
+        print(os.path.basename(f), sum(n for _, n in parts), max(n for _, n in parts), src)
 
 
 def icon_names():

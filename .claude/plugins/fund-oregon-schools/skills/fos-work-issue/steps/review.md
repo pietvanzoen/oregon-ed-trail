@@ -2,6 +2,21 @@
 
 ## 6. Independent review
 
+### First: the page editor
+
+When the branch changes a topic's `## Analysis` (`git diff --stat origin/main -- analysis/topics/`), first start the
+**page editor**, `reviewers/page-editor.md`, as a fresh agent on the Fable model (the Agent tool's `model: fable`),
+filled in as below. If the session can't choose a model, run it on the session's model and name that model in the
+PR's Review section. It reads each changed page whole and says what to cut or move so the page meets `STYLE.md`,
+"Length", and names any part a status section lacks (`STYLE.md`, "Status sections"). Its findings are all
+**should**: take the cuts you agree with (deletions and word-for-word moves only) and record why for each one you
+decline. A missing part of a status section is new text, not a cut. On a research PR, write it and the three
+reviewers check it. On a trim PR (deletions and moves only), ask the maintainer whether to write it now or later;
+with no one to ask, list it under **Moved out** with a follow-up issue and in the **Needs you** line (`steps/pr.md`). It runs once, before the others, so they review the trimmed page; it doesn't
+rerun in rounds 2 and 3. A background worker that can't start agents hands it to its session with the others (below).
+
+### Then: the three reviewers
+
 Start **all three** reviewers (four when a visual changed) at the same time as fresh agents (not forks: they mustn't see your reasoning). Give each
 one only:
 
@@ -16,7 +31,8 @@ Reviewers:
   labelling of estimates and advocacy numbers, wrong-section findings, fairness to named officials, copyright,
   privacy
 - `clarity.md` — how the changed reader-facing text reads: paraphrase test against the source, weight and tense,
-  scale and baseline for numbers, answer first, clear references, house style (`STYLE.md`)
+  scale and baseline for numbers, answer first, clear references, house style (`STYLE.md`); what stays on the page
+  is the page editor's
 - `visuals.md`, **only when the branch adds or changes a file in `analysis/visuals/`** — the rendered chart or
   diagram at desktop and phone widths: right kind for the question, honest scale, takeaway title, order, labels,
   colour, agreement with the page. It runs in every round with the others; the rounds below treat it the same way.
@@ -58,7 +74,7 @@ They report only. For each finding:
 
 ## The reviewers' smoke test
 
-The three text reviewers (fact-check, consistency-fairness, clarity) have a smoke test; the visuals and code reviewers have none yet. It uses a fictional source and topic pages with planted errors and clean controls,
+The three text reviewers (fact-check, consistency-fairness, clarity) have a smoke test; the page editor, visuals and code reviewers have none yet. It uses a fictional source and topic pages with planted errors and clean controls,
 scored against an answer key. It lives in the maintainer's Claude Project "Oregon Ed Trail", under
 `claude/reviewer-smoke-test/`, not in this repo, because the reviewers read the repo. Rerun it after any change to
 the reviewer prompts, the rules they check against (`.claude/rules/`, `STYLE.md`) or the model they run on. Its
