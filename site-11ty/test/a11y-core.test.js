@@ -9,7 +9,7 @@ describe("formatReport", () => {
   it("passes with no findings", () =>
     assert.deepEqual(formatReport([{ name: "/", violations: [], incomplete: [] }]), {
       failed: 0,
-      lines: ["1 scans: 0 WCAG violations, 0 best-practice findings"],
+      lines: ["1 scans: 0 WCAG violations, 0 best-practice rules"],
     }));
 
   it("fails on a WCAG violation and only lists a best-practice one", () => {
@@ -17,8 +17,8 @@ describe("formatReport", () => {
     assert.equal(report.failed, 1);
     assert.deepEqual(report.lines, [
       "FAIL /a/: color-contrast (serious) Contrast: p",
-      "best practice /a/: region (moderate) Landmarks: .hero",
-      "1 scans: 1 WCAG violations, 1 best-practice findings",
+      "best practice: region (moderate) Landmarks, in 1 scans: /a/",
+      "1 scans: 1 WCAG violations, 1 best-practice rules",
     ]);
   });
 
@@ -26,6 +26,14 @@ describe("formatReport", () => {
     const many = { ...contrast, targets: ["a", "b", "c", "d", "e"] };
     const [line] = formatReport([{ name: "/", violations: [many], incomplete: [] }]).lines;
     assert.equal(line, "FAIL /: color-contrast (serious) Contrast: a, b, c and 2 more");
+  });
+
+  it("lists a best-practice rule once, with its first three scans", () => {
+    const scans = ["/a/", "/b/", "/c/", "/d/"].map((name) => ({ name, violations: [region], incomplete: [] }));
+    assert.deepEqual(formatReport(scans).lines, [
+      "best practice: region (moderate) Landmarks, in 4 scans: /a/, /b/, /c/ and 1 more",
+      "4 scans: 0 WCAG violations, 1 best-practice rules",
+    ]);
   });
 
   it("sums what axe can't decide by rule across scans", () => {

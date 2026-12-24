@@ -15,7 +15,8 @@ the 200 built pages, and one in the calculator at phone width: the "Why $0" link
 width, in Playwright's Chromium, runs axe-core with the WCAG 2.0-2.2 A/AA and best-practice tags, and fails on any
 WCAG violation (`a11y-core.js`, tested). Best-practice findings and what axe can't decide are listed, not failed.
 No baseline file: the site starts at zero. It runs in `pages.yml` after html-validate (about 80 seconds plus the
-browser install) and as `make a11y`. Automated checks miss many problems, so a change to an interactive part also
+browser install) and as `make a11y`. Sessions run it only when they change `site-11ty/src/`; the code reviewer agent
+leaves it to CI, and best-practice findings print one line per rule, to save session time and tokens. Automated checks miss many problems, so a change to an interactive part also
 gets the hand checks in `fos-work-enhancement` step 4.
 
 ## Options weighed

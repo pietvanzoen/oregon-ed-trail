@@ -54,7 +54,9 @@ one; there is no index table to update (`make adrs` lists them).
 Run what CI runs, and fix failures in the code, not the rule:
 - `make check`, and `make derive` if you touched data or a derive script (commit `analysis/derived/`).
 - `ruff check tools/ && ruff format --check tools/` if you touched `tools/`.
-- Site changes: `cd site-11ty && npm ci && npx eleventy && npx html-validate _site && node unused-css.js && node a11y.js && npx biome ci && npx tsc -p jsconfig.json`.
+- Site changes: `cd site-11ty && npm ci && npx eleventy && npx html-validate _site && node unused-css.js && npx biome ci && npx tsc -p jsconfig.json`.
+  A change under `site-11ty/src/` (templates, page scripts, CSS) also runs `node a11y.js` after the build (about 80
+  seconds); content-only changes leave it to CI.
 - A new or changed control, card, filter or view: add its state to `STATES` in `site-11ty/a11y.js`, then check by
   hand what axe can't (`adr/20261220-1503-axe-in-a-browser-in-ci.md`), and list in the PR what you checked:
   - keyboard only: every control reachable in order, focus visible, Escape closes a card and focus goes back;

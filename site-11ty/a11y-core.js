@@ -34,33 +34,43 @@ function isWcag(finding) {
   return finding.tags.some((tag) => WCAG_TAGS.includes(tag));
 }
 
-/** @param {string} label @param {string} name @param {Finding} f */
-function formatFinding(label, name, f) {
-  const shown = f.targets.slice(0, 3).join(", ");
-  const more = f.targets.length > 3 ? ` and ${f.targets.length - 3} more` : "";
-  return `${label} ${name}: ${f.id} (${f.impact}) ${f.help}: ${shown}${more}`;
+/** @param {string[]} items Up to three of the items, then how many more. */
+function formatFirstThree(items) {
+  return items.slice(0, 3).join(", ") + (items.length > 3 ? ` and ${items.length - 3} more` : "");
 }
 
 /**
- * The report for a run: one line per violation, then one line per rule axe couldn't decide, with how many elements
- * and pages it covers. `failed` counts the WCAG violations.
+ * The report for a run: one line per WCAG violation, one per best-practice rule with the scans it fired in, and one
+ * per rule axe couldn't decide, with how many elements and scans it covers. `failed` counts the WCAG violations.
  * @param {Scan[]} scans
  */
 export function formatReport(scans) {
-  const fails = scans.flatMap((s) => s.violations.filter(isWcag).map((f) => formatFinding("FAIL", s.name, f)));
-  const notes = scans.flatMap((s) =>
-    s.violations.filter((f) => !isWcag(f)).map((f) => formatFinding("best practice", s.name, f)),
+  const fails = scans.flatMap((s) =>
+    s.violations
+      .filter(isWcag)
+      .map((f) => `FAIL ${s.name}: ${f.id} (${f.impact}) ${f.help}: ${formatFirstThree(f.targets)}`),
   );
-  /** @type {Map<string, { elements: number, pages: number }>} */
+  /** @type {Map<string, { finding: Finding, names: string[] }>} */
+  const practice = new Map();
+  /** @type {Map<string, { elements: number, scans: number }>} */
   const review = new Map();
-  for (const s of scans)
-    for (const f of s.incomplete) {
-      const r = review.get(f.id) ?? { elements: 0, pages: 0 };
-      review.set(f.id, { elements: r.elements + f.targets.length, pages: r.pages + 1 });
+  for (const s of scans) {
+    for (const f of s.violations.filter((v) => !isWcag(v))) {
+      const p = practice.get(f.id) ?? { finding: f, names: [] };
+      practice.set(f.id, { ...p, names: [...p.names, s.name] });
     }
-  const reviews = [...review].map(
-    ([id, r]) => `needs review: ${id} on ${r.elements} elements in ${r.pages} scans (axe can't decide; check by eye)`,
+    for (const f of s.incomplete) {
+      const r = review.get(f.id) ?? { elements: 0, scans: 0 };
+      review.set(f.id, { elements: r.elements + f.targets.length, scans: r.scans + 1 });
+    }
+  }
+  const notes = [...practice.values()].map(
+    ({ finding: f, names }) =>
+      `best practice: ${f.id} (${f.impact}) ${f.help}, in ${names.length} scans: ${formatFirstThree(names)}`,
   );
-  const summary = `${scans.length} scans: ${fails.length} WCAG violations, ${notes.length} best-practice findings`;
+  const reviews = [...review].map(
+    ([id, r]) => `needs review: ${id} on ${r.elements} elements in ${r.scans} scans (axe can't decide; check by eye)`,
+  );
+  const summary = `${scans.length} scans: ${fails.length} WCAG violations, ${notes.length} best-practice rules`;
   return { failed: fails.length, lines: [...fails, ...notes, ...reviews, summary] };
 }
