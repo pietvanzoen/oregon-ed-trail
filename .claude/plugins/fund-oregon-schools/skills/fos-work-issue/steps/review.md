@@ -8,9 +8,12 @@ When the branch changes a topic's `## Analysis` (`git diff --stat origin/main --
 **page editor**, `reviewers/page-editor.md`, as a fresh agent on the Fable model (the Agent tool's `model: fable`),
 filled in as below. If the session can't choose a model, run it on the session's model and name that model in the
 PR's Review section. It reads each changed page whole and says what to cut or move so the page meets `STYLE.md`,
-"Length", and names any part a status section lacks (`STYLE.md`, "Status sections"). Its findings are all
+"Length", and names anything the opening lacks (`STYLE.md`, "A topic page's opening") or a status section lacks
+(`STYLE.md`, "Status sections"). Its findings are all
 **should**: take the cuts you agree with (deletions and word-for-word moves only) and record why for each one you
-decline. A missing part of a status section is new text, not a cut. On a research PR, write it and the three
+decline. Write a missing part of the opening on any PR, a trim included, from facts already cited on the page; if the
+page has no cited fact for it, list it under **Moved out** with a follow-up issue. The three reviewers check the new
+sentences. A missing part of a status section is new text, not a cut. On a research PR, write it and the three
 reviewers check it. On a trim PR (deletions and moves only), ask the maintainer whether to write it now or later;
 with no one to ask, list it under **Moved out** with a follow-up issue and in the **Needs you** line (`steps/pr.md`). It runs once, before the others, so they review the trimmed page; it doesn't
 rerun in rounds 2 and 3. A background worker that can't start agents hands it to its session with the others (below).

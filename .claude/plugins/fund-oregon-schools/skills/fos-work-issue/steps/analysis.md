@@ -34,6 +34,9 @@ Then, as the issue needs:
   `## Analysis`, `## What the sources say` and `## Derived figures`. It is published on the website automatically,
   titled by its H1. When the research changes what the page found, update the summary and description in the same
   PR.
+- Write the page's opening first (`STYLE.md`, "A topic page's opening"): what the thing is, where the money goes and
+  the takeaway, for a parent new to the subject. When you extend a page whose opening lacks one of these, add it in
+  the same PR.
 - A status section follows `STYLE.md`, "Status sections". Its next dated event is a row in `analysis/timeline.md`,
   and an issue labelled `blocked` rechecks the section after that event, with a matching `Waits for:` line; open
   one if none exists.

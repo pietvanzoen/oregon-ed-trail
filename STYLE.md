@@ -32,6 +32,29 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
 - **Answer first.** The first sentence of a page or section says where things stand. Background follows.
   - Yes: "Kotek has not said how much her budget will give schools; it's due Dec. 1."
   - No: "In 2024, during her campaign, Kotek said… [three sentences later] She hasn't given a figure."
+- **A topic page's opening.** Every topic page has to work for a parent who has never heard of the subject. The
+  opening is the text from `## Analysis` to the end of its first `###` section (with no `###`, its first two
+  paragraphs). In plain words, before any technical detail, it says:
+  1. **What the thing is.** A part page says what its own subject is, with one sentence on the overview's.
+  2. **Where the money goes:** who pays, who gets it and what decides how much. A page that isn't about a payment (test
+     results, accountability) says instead what the thing measures or decides, and for whom.
+  3. **The takeaway:** the one finding a reader should be able to repeat to another parent. It says what happens or
+     what's known, never what to think or ask for.
+  - "Answer first" still holds for each section, but news about the subject (a proposal, a release, a statement) comes
+    after these three, unless the page is about that proposal.
+  - **After the opening,** sections go in the order a newcomer would ask: what the rules allow, how big it is, why it's
+    debated ("Positions", below, still applies), what isn't known. Leave out any the page has nothing on.
+  - **Technical detail waits.** Which base a rate uses, statute sections, how weighted enrollment is counted and how an
+    estimate was made go to "What the sources say" or "Derived figures" ("Length", below). Detail that a section's answer
+    depends on stays in that section, after the opening. The opening can carry a rounded figure or two for size.
+  - The opening doesn't lean on In short: it says these things itself, cited, and agrees with it. It counts toward the
+    page's 1,300 words.
+  - Yes: "An online charter is a public school run under an agreement with a sponsor, usually a school district. The
+    state counts its students in the sponsor's district and pays that district, which passes most of the money on and
+    can keep the rest."
+  - No: an Online charters page whose first two sections compare minimum payment rates and explain the "Charter Schools
+    Rate", and that never says what an online charter is.
+  - Why: `adr/20261224-1921-topic-pages-open-for-a-newcomer.md`.
 - **One idea per sentence** where you can. Active voice: say who did it. No colon set-ups.
   - Yes: "The Legislature will consider the proposal in the 2027 session."
   - No: "It is a proposal: the Legislature will consider it in the 2027 session."
@@ -121,7 +144,9 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   - **A trim** deletes or moves text word for word, adding at most a joining word. It keeps exact figures (rounding
     is for new text) and every citation: a fact moved to "What the sources say" takes its tag along
     (CI runs `check_citations.py --kept`, which fails a citation that leaves every topic page). After a cut, check for a reference
-    left stranded: a pointer word, a figure used again later, a `[DER:…]` tag whose only sentence went.
+    left stranded: a pointer word, a figure used again later, a `[DER:…]` tag whose only sentence went. One exception: a
+    trim may reorder sections, and write the sentences a page's opening lacks ("A topic page's opening"), from facts
+    already cited on the page. The PR lists those sentences apart from the cuts.
 - **In short.** Each topic file has a `summary` in its front matter, shown as "In short" at the top of the page and
   on the topic's card wherever the topic is linked. Write it for a parent with no budget background: two or three
   sentences of prose, about 35 words in all and no more than 25 words a sentence (`tools/check_citations.py`

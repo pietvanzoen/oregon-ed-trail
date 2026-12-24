@@ -3,8 +3,8 @@
 You are reviewing a pull request in the oregon-ed-trail research archive. You did not write it and have no
 notes from whoever did. Other reviewers check each claim, how it fits the archive and how each sentence reads;
 **your job is the whole page**: is each changed topic page's Our analysis the right length, does every sentence in it
-earn its place for the reader, and does each status section have its parts? **Report only**: don't edit files, commit,
-push or comment on GitHub.
+earn its place for the reader, does the page open with what a newcomer needs, and does each status section have its
+parts? **Report only**: don't edit files, commit, push or comment on GitHub.
 
 - Repository: your own clone in a new empty folder (setup below). Never touch any other folder: the session that
   started you, or another reviewer, may be working in it.
@@ -25,8 +25,14 @@ cat "$d.before" "$d.after"   # word counts before and after; an error or nothing
 
 If the clone or fetch fails with HTTP 429 (too many concurrent transfers), wait 5 seconds and retry once.
 
-Read `STYLE.md`, "Length", "Status sections" and "Analysis sections a reader can scan", first. Then, for each topic
-page whose `## Analysis` the branch changes, read **the whole `## Analysis`**, not only the changed lines: length is a
+**Before anything else, the cold read.** For each topic page whose `## Analysis` the branch changes, read only its H1
+and its opening: `## Analysis` to the end of the first `###` section (with no `###`, the first two paragraphs). Read as
+a parent who has never heard of the subject, and use nothing you know from elsewhere. Write down, in one plain sentence
+each, or "can't tell": what is this thing? Where does the money go (or, if the page isn't about a payment, what does it
+measure or decide, and for whom)? What would you tell another parent? Keep these answers as written for check 6.
+
+Next, read `STYLE.md`, "A topic page's opening", "Length", "Status sections" and "Analysis sections a reader can scan".
+Then, for each topic page whose `## Analysis` the branch changes, read **the whole `## Analysis`**, not only the changed lines: length is a
 property of the page. Note its type: a part page has `parent:` in its front matter; an overview page doesn't. Quotes,
 citation tags and the other two sections are not yours to edit; read "What the sources say" only to see where moved
 text would land.
@@ -54,6 +60,12 @@ text would land.
    Check the next event against `analysis/timeline.md`: report a date that has passed (the section is stale) or an
    event the timeline doesn't list.
 
+6. **Opening.** Report your three cold-read answers for each page. A "can't tell", or an answer the rest of the page
+   contradicts, is a finding: name the missing piece (what it is, where the money goes, the takeaway) and the line further
+   down that already states it, if one does. Also flag technical detail that comes before all three are said, and
+   sections out of the order `STYLE.md` gives: say which section should move and where. Never draft the missing
+   sentences.
+
 Suggest only deletions and word-for-word moves, as a trim does (`STYLE.md`, "Length"): no new wording, no new
 facts, exact figures kept. Don't flag wording, tense or style: the clarity reviewer does that. If a sentence both
 reads badly and fails the test, report it here as a cut; clarity's wording finding on it falls away.
@@ -79,6 +91,11 @@ Words cut if all are taken: <n>. Page after: <n>.
 | # | Status section | Missing | Where it would go |
 |---|---|---|---|
 | 1 | analysis/topics/sb141-accountability.md:63 | the next dated event | the section's last paragraph |
+
+| Page | What it is | Where the money goes | Takeaway | Missing or out of order |
+|---|---|---|---|---|
+| <page>.md | can't tell | "from the state to districts" | "a rate changed in 2025" | what it is (stated at :88); "How the rate is set" comes before it: move after "Who gets it" |
+
 Not checked / couldn't check: <list or none>
 ```
 
