@@ -44,8 +44,8 @@ formula money for that student moves to the sponsoring district.
 
 In 2025-26 the main grant ran from $10,801 [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.191] to $11,397
 [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.93] per weighted student among districts that sponsor online
-charters. A weighted count gives extra weight to students who cost more to serve [SRC:legislature/ors/ors327.html]. It
-is mostly money that moves between districts rather than a new cost to the state.
+charters. A weighted count gives extra weight to students who cost more to serve [SRC:legislature/ors/ors327.html]. The
+grant is mostly money that moves between districts rather than a new cost to the state.
 
 ### For most students, a sponsor can keep up to 20% through grade 8 and 5% in high school
 
@@ -126,7 +126,7 @@ In 2025, six bills would have changed online charters' rules or funding. None le
 [SRC:legislature/bills/2025R1_HB2144_overview.html] [SRC:legislature/bills/2025R1_SB562_overview.html]
 [SRC:legislature/bills/2025R1_SB633_overview.html] [SRC:legislature/bills/2025R1_SB647_overview.html]. Counting
 amendments, five would have widened access or funding, and House Bill 2144 would have changed how the 3% rule is
-administered [SRC:legislature/bills/2025R1_HB2144_introduced.pdf p.1]. Among the five:
+administered [SRC:legislature/bills/2025R1_HB2144_introduced.pdf p.1]. The five:
 
 - Senate Bills 562 and 633 would have removed the 3% rule [SRC:legislature/bills/2025R1_SB562_introduced.pdf p.1]
   [SRC:legislature/bills/2025R1_SB633_introduced.pdf p.1], and Senate Bill 647 would have raised it to 5%
