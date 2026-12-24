@@ -399,6 +399,30 @@ describe("flow", () => {
     assert.ok(svg.includes('<text class="fs-stop" x="380" y="84"><tspan x="380">Stops if it fails</tspan></text>'));
     assert.ok(buildFlowSteps(one).includes('<p class="flow-stop">Stops if it fails [SRC:t.pdf p.3]</p>'));
   });
+  it("runs a same-row arrow at the middle of the label area, above a stop line", () => {
+    const two = {
+      id: "s",
+      title: "S",
+      columns: 1,
+      rows: [
+        {
+          groups: [
+            {
+              name: "N",
+              span: 1,
+              boxes: [
+                { id: "a", label: "A" },
+                { id: "b", label: "B", stop: { label: "Stops", cite: "[SRC:t.pdf p.3]" } },
+              ],
+            },
+          ],
+        },
+      ],
+      arrows: [{ from: "a", to: "b", label: "x" }],
+    };
+    // both boxes 59 tall (B's stop adds 10 + 16); the label area is 33, so the arrow runs at 34 + 33 / 2
+    assert.ok(renderFlow(two).includes('<path class="fs-arrow" d="M375 50.5H382"'));
+  });
   it("lists each step with its source, its open question and where its arrows go", () => {
     const h = buildFlowSteps(flow);
     assert.ok(

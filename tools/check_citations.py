@@ -752,7 +752,7 @@ def flow_stops(rel, boxes, errors):
     (adr/20261224-1741-flow-stop-lines.md). Returns (what, cite) pairs for the citation check."""
     stops = [b["stop"] for b in boxes if "stop" in b]
     if not all(isinstance(st, dict) and st.get("label") for st in stops):
-        errors.append(f"{rel}: a box's stop must be an object with a label and a cite")
+        errors.append(f"{rel}: a box's stop must be an object with a label")
     return [(f"stop {st.get('label')!r}", st.get("cite", "")) for st in stops if isinstance(st, dict)]
 
 

@@ -115,7 +115,7 @@ export function renderFlow(v) {
       // same row: side to side
       // at the middle of the label area, above any stop line, so a bill that moves on doesn't leave from "Stops if"
       const [x1, x2] = s.x < t.x ? [s.x + s.w, t.x - 3] : [s.x, t.x + t.w + 3];
-      d = `M${x1} ${s.y + (s.h - Math.max(s.stopH, t.stopH)) / 2}H${x2}`;
+      d = `M${x1} ${s.y + Math.min(s.h - s.stopH, t.h - t.stopH) / 2}H${x2}`;
     } else {
       const x1 = spread(outs[a.from], a, s.x, s.w),
         y1 = s.y + s.h,
