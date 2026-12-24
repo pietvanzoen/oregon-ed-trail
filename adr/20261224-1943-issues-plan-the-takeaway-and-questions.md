@@ -1,6 +1,6 @@
 # A research issue plans the page: the takeaway and the questions it answers, before research starts
 
-Status: accepted (2026-12-24, PR #TBD)
+Status: accepted (2026-12-24, PR #593)
 
 ## Context
 [20261224-1921-topic-pages-open-for-a-newcomer.md](20261224-1921-topic-pages-open-for-a-newcomer.md) makes a page open
