@@ -400,13 +400,13 @@ describe("flow", () => {
       arrows: [],
     };
     const svg = renderFlow(one);
-    // box: 14 + one label line (19) + stop (10 + the 14px end mark and its 4px gap + one 16px line) = 77 tall; the label centres in the 33 above the stop
-    assert.ok(svg.includes('<rect class="fs-box" x="280" y="34" width="200" height="77" rx="8"/>'));
+    // box: 14 + one label line (19) + stop (10 + one 16px line) = 59 tall; the label centres in the 33 above the stop
+    assert.ok(svg.includes('<rect class="fs-box" x="280" y="34" width="200" height="59" rx="8"/>'));
     assert.ok(svg.includes('<text class="fs-label" x="380" y="56">'));
     assert.ok(svg.includes('<path class="fs-stop-rule" d="M288 67H472"/>'));
-    // the end mark is centred under the rule (380 - 7, 67 + 5), the text under it at 67 + 4 + 14 + 4 + 13
-    assert.ok(svg.includes('<use href="#i-end" class="fs-end" x="373" y="72" width="14" height="14"/>'));
-    assert.ok(svg.includes('<text class="fs-stop" x="380" y="102"><tspan x="380">Stops if it fails</tspan></text>'));
+    // the stop mark hangs at the box's left (280 + 10), the text starts after it and its 4px gap (290 + 18)
+    assert.ok(svg.includes('<use href="#i-stop" class="fs-mark" x="290" y="72" width="14" height="14"/>'));
+    assert.ok(svg.includes('<text class="fs-stop" x="308" y="84"><tspan x="308">Stops if it fails</tspan></text>'));
     assert.ok(buildFlowSteps(one).includes('<p class="flow-stop">Stops if it fails [SRC:t.pdf p.3]</p>'));
   });
   it("gives the boxes in a group one label area above the tallest stop, so labels and arrows line up", () => {
@@ -431,8 +431,8 @@ describe("flow", () => {
       arrows: [{ from: "a", to: "b", label: "x" }],
     };
     const svg = renderFlow(mixed);
-    // A's three lines make the label area 14 + 3 * 19 = 71; B's stop adds 10 + 14 + 4 + 16, so both boxes are 115 tall
-    assert.ok(svg.includes('<rect class="fs-box" x="392" y="34" width="200" height="115" rx="8"/>'));
+    // A's three lines make the label area 14 + 3 * 19 = 71; B's stop adds 10 + 16, so both boxes are 97 tall
+    assert.ok(svg.includes('<rect class="fs-box" x="392" y="34" width="200" height="97" rx="8"/>'));
     // the arrow runs at 34 + 71 / 2, and B's one line is centred in the same area: 34 + (71 - 19) / 2 + 15
     assert.ok(svg.includes('<path class="fs-arrow" d="M368 69.5H389"'));
     assert.ok(svg.includes('<text class="fs-label" x="492" y="75">'));
@@ -458,7 +458,7 @@ describe("flow", () => {
       ],
       arrows: [{ from: "a", to: "b", label: "x" }],
     };
-    // both boxes 77 tall (B's stop adds 10 + 14 + 4 + 16); the label area is 33, so the arrow runs at 34 + 33 / 2; boxes 24 apart (ARROW_GAP): 168 + 200 = 368, 392 - 3 = 389
+    // both boxes 59 tall (B's stop adds 10 + 16); the label area is 33, so the arrow runs at 34 + 33 / 2; boxes 24 apart (ARROW_GAP): 168 + 200 = 368, 392 - 3 = 389
     assert.ok(renderFlow(two).includes('<path class="fs-arrow" d="M368 50.5H389"'));
   });
   it("starts an arrow label as a sentence: capital first letter, closing punctuation dropped", () => {

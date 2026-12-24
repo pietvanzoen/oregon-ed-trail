@@ -59,7 +59,7 @@ export function renderFlow(v) {
     SLH = 16,
     IC = 22, // an icon above the label, and the gap under it
     ICG = 6,
-    SI = 14, // the end mark above a stop line, and the gap under it
+    SI = 14, // the stop mark hanging left of a stop line, and the gap after it
     SIG = 4,
     HEAD = 9; // arrowhead length, in the drawing's units; its tip sits on the path's end
   const colW = (W - 2 * M - GUT * (v.columns - 1)) / v.columns;
@@ -84,8 +84,8 @@ export function renderFlow(v) {
       const gap = v.arrows.some((a) => own.has(a.from) && own.has(a.to)) ? ARROW_GAP : GAP;
       const bw = Math.min(200, (w - 2 * PAD - gap * (g.boxes.length - 1)) / g.boxes.length);
       const lines = g.boxes.map((b) => wrap(b.label, bw));
-      const stops = g.boxes.map((b) => (b.stop ? wrap(b.stop.label, (bw * FS) / SFS) : []));
-      const stopH = (i) => (stops[i].length ? 10 + SI + SIG + SLH * stops[i].length : 0);
+      const stops = g.boxes.map((b) => (b.stop ? wrap(b.stop.label, ((bw - 8 - SI - SIG) * FS) / SFS) : []));
+      const stopH = (i) => (stops[i].length ? 10 + SLH * stops[i].length : 0);
       const iconH = (i) => (g.boxes[i].icon ? IC + ICG : 0);
       // every box in a group shares one label area above the tallest stop, so labels and same-row arrows line up
       const labelH = Math.max(...g.boxes.map((_, i) => 14 + iconH(i) + LH * lines[i].length));
@@ -172,8 +172,9 @@ export function renderFlow(v) {
           `<text class="fs-label" x="${n(b.x + b.w / 2)}" y="${n(b.y + (b.labelH - b.iconH - LH * b.lines.length) / 2 + b.iconH + FS)}">${b.lines.map((line, i) => `<tspan x="${n(b.x + b.w / 2)}"${i ? ` dy="${LH}"` : ""}>${escapeHtml(line)}</tspan>`).join("")}</text>` +
           (b.stop.length
             ? `<path class="fs-stop-rule" d="M${n(b.x + 8)} ${n(b.y + b.h - b.stopH)}H${n(b.x + b.w - 8)}"/>` +
-              `<use href="#i-end" class="fs-end" x="${n(b.x + (b.w - SI) / 2)}" y="${n(b.y + b.h - b.stopH + 5)}" width="${SI}" height="${SI}"/>` +
-              `<text class="fs-stop" x="${n(b.x + b.w / 2)}" y="${n(b.y + b.h - b.stopH + 4 + SI + SIG + SFS)}">${b.stop.map((line, i) => `<tspan x="${n(b.x + b.w / 2)}"${i ? ` dy="${SLH}"` : ""}>${escapeHtml(line)}</tspan>`).join("")}</text>`
+              // the stop mark hangs at the left, the stop text lines up after it (no width estimate needed)
+              `<use href="#i-stop" class="fs-mark" x="${n(b.x + 10)}" y="${n(b.y + b.h - b.stopH + 4 + SFS - SI + 2)}" width="${SI}" height="${SI}"/>` +
+              `<text class="fs-stop" x="${n(b.x + 10 + SI + SIG)}" y="${n(b.y + b.h - b.stopH + 4 + SFS)}">${b.stop.map((line, i) => `<tspan x="${n(b.x + 10 + SI + SIG)}"${i ? ` dy="${SLH}"` : ""}>${escapeHtml(line)}</tspan>`).join("")}</text>`
             : ""),
       )
       .join("") +
