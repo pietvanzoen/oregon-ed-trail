@@ -8,12 +8,22 @@ When the branch changes a topic's `## Analysis` (`git diff --stat origin/main --
 **page editor**, `reviewers/page-editor.md`, as a fresh agent on the Fable model (the Agent tool's `model: fable`),
 filled in as below. If the session can't choose a model, run it on the session's model and name that model in the
 PR's Review section. It reads each changed page whole and says what to cut or move so the page meets `STYLE.md`,
-"Length", and names any part a status section lacks (`STYLE.md`, "Status sections"). Its findings are all
-**should**: take the cuts you agree with (deletions and word-for-word moves only) and record why for each one you
-decline. A missing part of a status section is new text, not a cut. On a research PR, write it and the three
-reviewers check it. On a trim PR (deletions and moves only), ask the maintainer whether to write it now or later;
-with no one to ask, list it under **Moved out** with a follow-up issue and in the **Needs you** line (`steps/pr.md`). It runs once, before the others, so they review the trimmed page; it doesn't
-rerun in rounds 2 and 3. A background worker that can't start agents hands it to its session with the others (below).
+"Length", and names anything the opening lacks (`STYLE.md`, "A topic page's opening") or a status section lacks
+(`STYLE.md`, "Status sections"). Its findings are all **should**: take the cuts you agree with (deletions and
+word-for-word moves only) and record why for each one you decline. A missing part is new text, not a cut:
+
+- **The opening lacks a part:** write it in this PR, a trim included. On a trim, use only documents already archived,
+  and list the new sentences apart from the cuts (`steps/pr.md`). If no source states it, list it under **Moved out**
+  with a follow-up issue. If you wrote sentences, start one fresh page editor before the three reviewers, with this line
+  added to its prompt: "Do only the cold read and check 6, and report only the opening table." If it still can't tell,
+  fix the opening once more, don't start a third, and say so in the PR's Review section.
+- **A status section lacks a part:** on a research PR, write it. On a trim PR, ask the maintainer whether to write it
+  now or later; with no one to ask, list it under **Moved out** with a follow-up issue and in the **Needs you** line
+  (`steps/pr.md`).
+
+The three reviewers check any new text. The page editor otherwise runs once, before the others, so they review the
+trimmed page; it doesn't rerun in rounds 2 and 3. A background worker that can't start agents hands it to its session
+with the others (below).
 
 ### Then: the three reviewers
 
