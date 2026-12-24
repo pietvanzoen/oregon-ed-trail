@@ -122,6 +122,9 @@ A draft bill for the 2027 session, legislative concept 1002, would strike the sp
 the formula [SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.6]. In their place it would pay
 special education grants by eight tiers of service intensity, and it would abolish the High Cost Disabilities Account.
 All of it would take effect July 1, 2028 [SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.1].
+Sen. Janeen Sollman presented it to the Senate Interim Committee on Education on Dec. 2, 2026; the draft itself names
+no sponsor [SRC:legislature/olis/2025I1/2026-12-02_sed_meeting-documents.json]
+[SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.1].
 
 The Legislature decides. Changing the 11% cap in ORS 327.013 [SRC:legislature/ors/ors327.html] takes a bill, and
 paying for more weight without lowering every district's grant per weighted student takes more State School Fund
