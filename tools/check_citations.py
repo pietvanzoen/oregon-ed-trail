@@ -747,6 +747,15 @@ def check_share(rel, x, share, part, whole, errors):
         errors.append(f"{rel}: {x.get('ref')}: share {share}% isn't its value over the total")
 
 
+def flow_stops(rel, boxes, errors):
+    """A flow box's `stop` (where a path can end): an object with a label, always cited, never open
+    (adr/20261224-1741-flow-stop-lines.md). Returns (what, cite) pairs for the citation check."""
+    stops = [b["stop"] for b in boxes if "stop" in b]
+    if not all(isinstance(st, dict) and st.get("label") for st in stops):
+        errors.append(f"{rel}: a box's stop must be an object with a label and a cite")
+    return [(f"stop {st.get('label')!r}", st.get("cite", "")) for st in stops if isinstance(st, dict)]
+
+
 def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
     """A visual holds no numbers of its own: bars point to rows, and every text in it is cited (.claude/rules/analysis.md, Key files)."""
     if not isinstance(v, dict) or v.get("id") != name:
@@ -862,12 +871,8 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             for end in (a.get("from"), a.get("to")):
                 if end not in ids:
                     errors.append(f"{rel}: arrow {a.get('from')} -> {a.get('to')}: no box {end}")
-        stops = [b["stop"] for b in boxes if "stop" in b]
-        for st in stops:
-            if not isinstance(st, dict) or not st.get("label") or not st.get("cite"):
-                errors.append(f"{rel}: a box's stop needs a label and a cite")
-        stops = [st for st in stops if isinstance(st, dict)]
-        for what, x in [("box", b) for b in boxes] + [("stop", st) for st in stops] + [("arrow", a) for a in v.get("arrows", [])]:
+        cited += flow_stops(rel, boxes, errors)
+        for what, x in [("box", b) for b in boxes] + [("arrow", a) for a in v.get("arrows", [])]:
             if not x.get("label"):
                 errors.append(f"{rel}: a {what} has no label")
             if x.get("open"):

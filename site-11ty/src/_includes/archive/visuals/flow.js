@@ -79,7 +79,16 @@ export function renderFlow(v) {
       const bh = Math.max(...g.boxes.map((_, i) => 14 + LH * lines[i].length + stopH(i)));
       let bx = x + (w - (g.boxes.length * bw + GAP * (g.boxes.length - 1))) / 2;
       g.boxes.forEach((b, i) => {
-        at[b.id] = { x: bx, y: y + TOP, w: bw, h: bh, lines: lines[i], stop: stops[i], stopH: stopH(i), open: !!b.open };
+        at[b.id] = {
+          x: bx,
+          y: y + TOP,
+          w: bw,
+          h: bh,
+          lines: lines[i],
+          stop: stops[i],
+          stopH: stopH(i),
+          open: !!b.open,
+        };
         bx += bw + GAP;
       });
       bandH = Math.max(bandH, TOP + bh + PAD);
@@ -104,8 +113,9 @@ export function renderFlow(v) {
     let d;
     if (s.y === t.y) {
       // same row: side to side
+      // at the middle of the label area, above any stop line, so a bill that moves on doesn't leave from "Stops if"
       const [x1, x2] = s.x < t.x ? [s.x + s.w, t.x - 3] : [s.x, t.x + t.w + 3];
-      d = `M${x1} ${s.y + s.h / 2}H${x2}`;
+      d = `M${x1} ${s.y + (s.h - Math.max(s.stopH, t.stopH)) / 2}H${x2}`;
     } else {
       const x1 = spread(outs[a.from], a, s.x, s.w),
         y1 = s.y + s.h,

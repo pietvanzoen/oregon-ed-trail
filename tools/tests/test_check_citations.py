@@ -457,8 +457,8 @@ class CheckCitations(ArchiveTest):
         self.write("analysis/m.md", "<!-- site: visual gone -->\n", mode="a")
         r = self.run_tool("check_citations.py")
         out = r.stdout
-        assert r.returncode == 1 and out.count("ERROR") == 15, out
-        assert "bad-stop.json: a box's stop needs a label and a cite" in out, out
+        assert r.returncode == 1 and out.count("ERROR") == 14, out
+        assert "bad-stop.json: stop 'Ends' has no citation" in out, out
         assert "wide.json: row 1's groups span more than 1 columns" in out and "wide.json: row 2's" in out, out
         assert "h.csv:4: id 'a' is empty or used twice" in out and "m.md:2: no visual gone" in out, out
         assert "bad.json: note has no citation" in out and "bar 'data/h/b' doesn't point to a row with a number" in out

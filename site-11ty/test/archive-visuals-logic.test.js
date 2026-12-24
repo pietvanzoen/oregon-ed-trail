@@ -381,7 +381,11 @@ describe("flow", () => {
       rows: [
         {
           groups: [
-            { name: "N", span: 1, boxes: [{ id: "x", label: "Vote", stop: { label: "Stops if it fails", cite: "[SRC:t.pdf p.3]" } }] },
+            {
+              name: "N",
+              span: 1,
+              boxes: [{ id: "x", label: "Vote", stop: { label: "Stops if it fails", cite: "[SRC:t.pdf p.3]" } }],
+            },
           ],
         },
       ],

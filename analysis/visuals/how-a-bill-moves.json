@@ -26,8 +26,8 @@
               "label": "Work session and committee vote",
               "cite": "[SRC:legislature/process/legislative-glossary_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_1.json]",
               "stop": {
-                "label": "Stops if not voted out by the committee deadline, in most committees",
-                "cite": "[SRC:legislature/calendar/2027_session-calendar.pdf p.1] [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_5.json]"
+                "label": "Stops if not voted out before the session ends; most committees face an earlier deadline",
+                "cite": "[SRC:legislature/olis/2025R1/api_2025r1_history_bills_5.json] [SRC:legislature/calendar/2027_session-calendar.pdf p.1] [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1]"
               }
             },
             {
@@ -35,8 +35,8 @@
               "label": "Floor vote",
               "cite": "[SRC:legislature/olis/2025R1/api_2025r1_history_bills_2.json] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_4.json]",
               "stop": {
-                "label": "Stops if it fails, or gets no vote before the session ends",
-                "cite": "[SRC:legislature/olis/2025R1/api_2025r1_history_bills_3.json] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_5.json]"
+                "label": "Stops if it fails and isn't reconsidered, or gets no vote before the session ends",
+                "cite": "[SRC:legislature/olis/2025R1/api_2025r1_history_bills_4.json] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_5.json]"
               }
             }
           ]
@@ -64,8 +64,8 @@
               "label": "Work session and committee vote",
               "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_4.json]",
               "stop": {
-                "label": "Stops if not voted out by the committee deadline, in most committees",
-                "cite": "[SRC:legislature/calendar/2027_session-calendar.pdf p.1] [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_5.json]"
+                "label": "Stops if not voted out before the session ends; most committees face an earlier deadline",
+                "cite": "[SRC:legislature/olis/2025R1/api_2025r1_history_bills_5.json] [SRC:legislature/calendar/2027_session-calendar.pdf p.1] [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1]"
               }
             },
             {
@@ -73,8 +73,8 @@
               "label": "Floor vote",
               "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html]",
               "stop": {
-                "label": "Stops if it fails, or gets no vote before the session ends",
-                "cite": "[SRC:legislature/olis/2025R1/api_2025r1_history_bills_3.json] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_5.json]"
+                "label": "Stops if it fails and isn't reconsidered, or gets no vote before the session ends",
+                "cite": "[SRC:legislature/olis/2025R1/api_2025r1_history_bills_4.json] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_5.json]"
               }
             }
           ]
@@ -84,7 +84,7 @@
     {
       "groups": [
         {
-          "name": "Both chambers",
+          "name": "Final steps",
           "span": 3,
           "boxes": [
             {
@@ -102,7 +102,7 @@
               "label": "Governor signs, vetoes or lets it become law without signing",
               "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/constitution/oregon-constitution.html]",
               "stop": {
-                "label": "Stops if vetoed, unless two-thirds of each chamber override",
+                "label": "Stops if vetoed, unless two-thirds of the members present in each chamber override",
                 "cite": "[SRC:legislature/olis/2025R1/api_2025r1_history_bills_4.json] [SRC:legislature/constitution/oregon-constitution.html]"
               }
             }
@@ -203,7 +203,6 @@
   "notes": [
     "A bill can start in either chamber, except that a bill raising revenue must start in the House [SRC:legislature/constitution/oregon-constitution.html].",
     "Committee deadlines in the Legislature's 2027 session calendar: committees must vote bills out by April 7 in the first chamber and May 21 in the second. Ways and Means and other joint committees, and the Conduct, Rules and Revenue committees, aren't bound by them; the Joint Committee on Transportation keeps the second-chamber deadline. The calendar says its dates are subject to adoption of a concurrent resolution [SRC:legislature/calendar/2027_session-calendar.pdf p.1]. In 2025, both chambers adopted theirs by House Concurrent Resolution 15, which also let each chamber's rules set other timelines for priority measures and some others [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1] [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.2].",
-    "During the session the Governor has five weekdays to act, and a bill not returned in time becomes law without a signature; after the session adjourns, the Governor has 30 weekdays [SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/constitution/oregon-constitution.html].",
-    "A committee doesn't always hold its own public hearing first: in 2025 the House sent the State School Fund bill, Senate Bill 5516, to Ways and Means, which recommended it the next day with no House hearing [SRC:legislature/olis/2025R1/api_2025r1_history_bills_4.json]."
+    "During the session the Governor has five weekdays to act, and a bill not returned in time becomes law without a signature; after the session adjourns, the Governor has 30 weekdays [SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/constitution/oregon-constitution.html]."
   ]
 }
