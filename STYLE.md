@@ -46,8 +46,11 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
     was made; "Length", below, says what leaves the analysis altogether) and news about the subject (a proposal, a
     release, a statement), unless the page is about that proposal. A rounded figure or two for size is fine.
   - **Sections after it** go by default in the order a newcomer would ask: how it works and what the rules allow, how big
-    it is, where a pending decision stands, how it got here and why it's debated ("Positions", below, still applies),
-    then the closing list of what isn't known.
+    it is and who else it affects, then the debate and the bills that would change it ("Bills and proposals", below),
+    then the closing list of what isn't known. History goes where it explains one of these. A status section ("Status
+    sections", below) goes earlier when the page turns on it, as on Reserves. A page about a proposal or a law (the
+    Governor's budget, SB 141) is ordered around it instead. Both the Online charters and special education cap pages
+    close this way.
   - The opening says these things itself, cited, even where In short already does. It counts toward the page's 1,300
     words.
   - Yes, a lead: "When a student moves to an online charter school, most of the formula money for that student moves from
@@ -63,6 +66,25 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   figure from a `[DER:…]` row where it helps a reader picture the size (per added school day, per student).
   - Yes: "The budget aims for districts to add four instructional days in the 2028-29 school year … $68.8 million for
     each added day statewide, by our estimate, if all of it pays for the days."
+- **Bills and proposals.** A topic page's section on them explains; it isn't a tracker or a list of every bill. It opens
+  with what they would change, or whether any has passed, then says what happened to earlier ones and why the subject is
+  debated ("Positions", below, still applies). "Proposals", above, covers how to write about each one; for a bill, "when"
+  is the session. Leave the section out when the archive has no bills or debate on the subject.
+  - **Don't state where a live bill is** in Our analysis: that it was filed, and for which session, is fine, but no
+    committee, hearing or vote. The stage goes in `analysis/bills.csv`, where the bill tracker will read it (#356), and a
+    hearing in `analysis/timeline.md`. A final outcome (became law, vetoed, died) belongs in the text.
+  - **Live** means until it becomes law, is vetoed, or dies (voted down for good, or not passed when its session ends). A
+    passed bill waiting for the governor is still live. So is a draft bill, which has no number yet: it's a row in
+    `proposals.csv` until it's filed.
+  - **When to edit it:** a bill that matters to the page is filed, is amended to do something different, becomes law, is
+    vetoed or dies. A committee move changes only the `bills.csv` row. Until the tracker exists, whoever works on the
+    page or the bill makes the edit and updates the row.
+  - The section isn't a status section, even with a vote coming. A status section elsewhere on the page can name a
+    session deadline as its next dated event, not a bill's hearing or vote.
+  - Yes: "Senate Bill 1555 (2026) would have moved the cost estimate to the Legislature's research office. It didn't
+    pass."
+  - No: "Senate Bill 1555 is in the Senate Education Committee, with a hearing set for Feb. 10."
+  - Why: `adr/20261224-2023-bill-status-lives-in-data-not-text.md`.
 - **Status sections.** A status section ("Length" defines it) gives, in order: the answer in plain words, including
   what isn't known and why; one clause on what the answer decides, unless the section before it says so, or a link to
   the section that does; what would count (the tests or steps, as a list when there are several); the next dated
@@ -130,7 +152,7 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
 
     | Kind of text | Where it goes |
     |---|---|
-    | Statute subsections, formula mechanics, a bill's procedural steps | "What the sources say", as cited lines |
+    | Statute subsections, formula mechanics, a bill's procedural steps | "What the sources say", as cited and dated lines; a live bill's current stage also goes in `analysis/bills.csv` |
     | A source's revisions, release dates and own caveats | "What the sources say" |
     | Our reconciliation of two sources or two figures | Deleted, unless it changes the answer (then one clause) |
     | Method checks, cross-checks, exact values | "Derived figures" (usually there already); the text keeps the rounded figure |

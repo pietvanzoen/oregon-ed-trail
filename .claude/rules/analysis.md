@@ -127,8 +127,10 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
    `analysis/derived/*.csv`, whose rows name their `inputs`, and `analysis/updates.csv`, whose rows name their PR. In `analysis/positions.csv` a new stance gets a new
    row; a wrong row is corrected in place, and the PR says what changed and why. Every row has a `venue`
    (RESEARCH.md, `positions.csv`). Why: `adr/20261201-0646-positions-corrected-in-place.md`. Stances and proposals go in
-   `positions.csv` and `proposals.csv`, never as a section or list anywhere on a topic page (Our analysis gives one
-   sentence on where they stand at most; `make check` warns on a heading or bold-lead bullet that names them): each topic page lists the rows on its `mechanisms` in a generated "Positions on record" card
+   `positions.csv` and `proposals.csv`. A topic page never has a section or list of who holds which stance (Our analysis
+   gives one sentence on where they stand at most; `make check` warns on a heading or bold-lead bullet that names
+   positions or stances). It may have a section that explains what bills and proposals would change (`STYLE.md`, "Bills
+   and proposals"). Each topic page lists the rows on its `mechanisms` in a generated "Positions on record" card
    (`adr/20261220-1241-topic-positions-from-the-csvs.md`).
 10\. **Independent fact-check before a PR is ready.** When a session adds research (new or changed files in
     `analysis/`, new news records, new quotes), it starts a separate fact-checker agent before asking for a merge.
@@ -136,7 +138,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
     or notes on what's uncertain. It reports only (no edits, pushes or GitHub comments). A second fresh reviewer checks consistency with the rest of the archive and
     fairness of framing, and a third checks clarity against `STYLE.md`
     (`.claude/plugins/fund-oregon-schools/skills/fos-work-issue/reviewers/`). When a topic's `## Analysis` changes,
-    a page editor reads the whole page against `STYLE.md`, "A topic page's opening", "Length" and "Status sections", before the three (how often: `steps/review.md`). Checklist: every quote verbatim,
+    a page editor reads the whole page against `STYLE.md`, "A topic page's opening", "Length", "Bills and proposals" and "Status sections", before the three (how often: `steps/review.md`). Checklist: every quote verbatim,
     correctly attributed and on the cited page; every factual sentence supported by its citation without
     overstatement; news summaries in own words, quotes under 25 words; nothing in the wrong section (an inference
     among source facts, or a calculation shown as a source figure instead of a DER row), "Analysis:" kept apart from

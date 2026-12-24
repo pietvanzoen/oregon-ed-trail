@@ -63,7 +63,7 @@ Then, as the issue needs:
 - Quotes in `analysis/people/quotes_all.jsonl` and the person's `analysis/people/<slug>.md`.
 - Dates in `analysis/timeline.md`.
 - Model files (`RESEARCH.md`, "The model"): each new proposal on record as a row in `proposals.csv` with its
-  formality and the mechanisms it changes (a bill goes in `bills.csv`); each stance stated
+  formality and the mechanisms it changes (a filed bill goes in `bills.csv`; when you work on a bill already there, update its `status` and `status_date` from a cited page); each stance stated
   on the record as a new row in `positions.csv`, keyed to a mechanism (to correct a wrong row, edit it in place and say in the PR what
   changed and why, as `.claude/rules/analysis.md` rule 8 says; that's a `correction` row in What's new); each new row needs a `venue` and must pass the inclusion rule in `RESEARCH.md`
   (`positions.csv`). An answered question's answer lands in its topic, and the PR says

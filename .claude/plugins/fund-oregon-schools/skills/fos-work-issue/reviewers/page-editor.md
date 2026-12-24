@@ -38,7 +38,7 @@ nothing you know from elsewhere. Write down, in one plain sentence each, or "can
 does the money go (or, if the page isn't about a payment, what does it measure or decide, and for whom)? What would
 you tell another parent? Keep these answers as written for check 6.
 
-Next, read `STYLE.md`, "A topic page's opening", "Length", "Status sections" and "Analysis sections a reader can scan".
+Next, read `STYLE.md`, "A topic page's opening", "Length", "Bills and proposals", "Status sections" and "Analysis sections a reader can scan".
 Then, for each topic page whose `## Analysis` the branch changes, read **the whole `## Analysis`**, not only the
 changed lines: length is a property of the page. Note its type: a part page has `parent:` in its front matter; an
 overview page doesn't. Quotes, citation tags and the other two sections are not yours to edit; read "What the sources
@@ -58,7 +58,8 @@ say" only to see where moved text would land.
    history that passes its rule there. Flag each sentence that fails, with its kind from the "Move or delete" table
    and where it goes.
 3. **Headings.** A `###` heading that names a topic instead of stating its answer leaves the test nothing to judge
-   against: suggest the answer it should state, from facts already in the section. Flag a second history section.
+   against: suggest the answer it should state, from facts already in the section. Flag a second history section; what happened
+   to earlier bills, in the section on bills, doesn't count as one.
 4. **Leftovers.** Pointers ("(below)", "(see … below)"), a figure or term only a cut sentence introduced, and a
    `[DER:…]` tag whose only sentence your cuts would remove (it stays in "Derived figures").
 5. **Status sections.** For each status section (`STYLE.md`, "Length"), does it give the answer, what the answer
