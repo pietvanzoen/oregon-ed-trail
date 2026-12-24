@@ -24,8 +24,9 @@ filter or count over the 2025 session's records (`olis/2025R1/api_2025r1_history
   [SRC:legislature/open-data/acceptable_use_agreement.pdf p.1]. The watch-sources `measures` feed and the `olis-calendar` Action run in the morning, Pacific time, outside that window; whether a whole-session `measures` query counts as a full refresh is asked in #586. We found no other limit on the open data page or in
   the agreement.
 - **Speed:** the agreement says the data is updated about every five minutes
-  [SRC:legislature/open-data/acceptable_use_agreement.pdf p.1]. No session was running to test that. In SB 141's
-  history, `CreatedDate` is usually the day of the action, but some entries were made days or months later and backdated: a May 24, 2025, subcommittee assignment was entered May 28
+  [SRC:legislature/open-data/acceptable_use_agreement.pdf p.1]. No session was running to test that. In 2025
+  histories, `CreatedDate` is usually the day of the action, but some entries were made days or months later and
+  backdated: SB 141's May 24, 2025, subcommittee assignment was entered May 28
   [SRC:legislature/olis/2025R1/api_sb141_history.json], and SB 5515's and SB 5516's assignments to the Ways and Means
   Education subcommittee carry an action date of Jan. 18, 2025, but were entered June 11 and May 28
   [SRC:legislature/olis/2025R1/api_2025r1_history_budget_bills.json]. Within one day, action dates and history ids
@@ -42,10 +43,10 @@ are listed from 2007 [SRC:legislature/open-data/sessions.json]. Samples are SB 1
 |---|---|---|---|---|
 | `Measures` | catch line, relating-to clause, current location and committee, chapter number, fiscal and revenue impact fields | 2007 | `api_2025r1_measures.json` | no subject or topic field |
 | `MeasureHistoryActions` | dated action text by chamber, including referrals and floor vote tallies | 2007 | `history` | stages are free text |
-| `MeasureSponsors` | sponsor, level | 2007 | | SB 141's only row has no sponsor code |
+| `MeasureSponsors` | sponsor, level | 2007 | `sponsors` | SB 141's only row has no sponsor code |
 | `CommitteeMeetings`, `CommitteeAgendaItems` | meetings, agendas, what happened to each item | 2007 | `agenda_items` | |
 | `CommitteeMembers` | members by session | 2007 | | |
-| `Legislators` | one row per member per session: code, name, chamber, party, district | | | votes carry a name, not this code |
+| `Legislators` | one row per member per session: code, name, chamber, party, district | | not sampled | votes carry a name, not this code |
 | `CommitteeVotes` | each member's vote | 2007 | `committee_votes` | a name such as "Sen Frederick", no member code |
 | `MeasureVotes` | each member's floor vote | 2007 | `floor_votes` | a name, no member code |
 | `MeasureDocuments` | bill text by version | 2007 | | links only |
@@ -67,7 +68,7 @@ Committee codes are `HED` and `SED`; House higher education bills go to a separa
 - **Current committee is the wrong test:** `CurrentCommitteeCode` is `HED` or `SED` for 192 of them. It misses 106,
   including all 52 that became law, because a bill's code changes or empties as it moves.
 - **Sent elsewhere:** the State School Fund bill (SB 5516), the Department of Education's budget (SB 5515) and HB 5047
-  went to Ways and Means and its Education subcommittee (`JWMED`), never to the House or Senate Education committee
+  went to Ways and Means and its Education subcommittee (`JWMED`) [SRC:legislature/olis/2025R1/api_2025r1_committees.json], never to the House or Senate Education committee
   [SRC:legislature/olis/2025R1/api_2025r1_history_budget_bills.json].
 - **Misses:** a word screen of catch lines and relating-to clauses (school, teacher, kindergarten, Department of
   Education, State School Fund, student, K-12 and similar) finds about 64 bills (the count moves with the word list) never referred to `HED` or `SED`. Many are child care or
@@ -87,8 +88,9 @@ Use the API for #356, not the OLIS web pages.
 
 - **Which bills:** those with a "Referred to Education" action or an "Assigned to Subcommittee On Education" action,
   plus bills named in `analysis/bills.csv`. Then a reviewed include and exclude list, for school bills sent to other
-  committees, for revenue bills that change a listed mechanism (no filter catches those, `RESEARCH.md`), and for
-  higher education and other agencies' bills.
+  committees, for revenue bills that change a listed mechanism (no automatic filter catches those), and for
+  higher education and other agencies' bills. Each entry on that list records its reason, so the list stays a rule
+  anyone can check rather than a pick.
 - **Stage:** `MeasureHistoryActions` is the record. The latest action (by `ActionDate`, then `MeasureHistoryId`) says
   what last happened, though backdated entries (above) mean a refresh can change an older day's history; `Measures.CurrentLocation` and `CurrentCommitteeCode` say where the bill sits now. Mapping action
   text to named stages is #349's work.
