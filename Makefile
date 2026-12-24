@@ -2,7 +2,7 @@
 # locally means the check job will too. Why a Makefile: adr/20261126-2010-makefile-for-common-commands.md.
 PYTHON ?= python3
 .DEFAULT_GOAL := help
-.PHONY: help check citations sources test derive derive-check eval-search lint site a11y serve adrs
+.PHONY: help check citations sources test derive derive-check eval-search lint site a11y serve adrs merge-driver
 
 help: ## List the targets
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-13s %s\n", $$1, $$2}'
@@ -45,3 +45,6 @@ serve: ## Build and serve the site at http://localhost:8080
 
 adrs: ## List the decision records: file, decision (its heading) and whether it's superseded
 	@awk 'FNR == 1 { t = substr($$0, 3) } /^Status:/ { s = /^Status: superseded|Superseded by/ ? "  (superseded)" : ""; print FILENAME "  " t s; nextfile }' adr/2*.md
+
+merge-driver: ## Set up this clone to merge plugin version bumps on its own (.gitattributes; tools/merge_plugin_version.py)
+	@git config merge.plugin-version.driver "python3 tools/merge_plugin_version.py %O %A %B %P"

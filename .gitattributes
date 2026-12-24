@@ -1,8 +1,10 @@
 # Our own CSVs are stored with LF endings, so a script that writes CRLF can't make untouched rows look edited.
-# Archived documents under sources/ are left byte-for-byte as fetched (CLAUDE.md rule 1), so only sources/_*.csv here.
+# Archived documents under sources/ are left byte-for-byte as fetched (CLAUDE.md rule 1), so only sources/_*.csv
+# there. tools/*.csv are our own too.
 # Why: adr/20261123-2131-csv-line-endings-via-gitattributes.md
 analysis/**/*.csv text eol=lf
 sources/_*.csv text eol=lf
+tools/*.csv text eol=lf
 
 # Files that branches add lines to, merged by keeping both sides' lines (merge=union) instead of stopping on a
 # conflict. Only a local `git merge` or `git rebase` uses it; GitHub's merge button, "Update branch" and its conflict
@@ -16,3 +18,8 @@ analysis/glossary.csv merge=union
 sources/_queue.csv merge=union
 sources/_manifest.jsonl merge=union
 sources/_versions_log.csv merge=union
+
+# Two branches that both bump the plugin's version: the merge sets a new one, a patch step above both. Needs
+# `make merge-driver` in the clone (the merge-main-into-prs Action runs it); without it git stops on the conflict as before.
+# Why: adr/20261224-2100-merge-driver-for-plugin-version.md
+.claude/plugins/fund-oregon-schools/.claude-plugin/plugin.json merge=plugin-version

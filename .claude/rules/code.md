@@ -106,14 +106,16 @@ Least new code that fully does the job; adapted from the ponytail rules
 - **PR description ends with** one or two lines: what was skipped or left unchecked, and any risk to know about.
 
 ## Key files
-- `.gitattributes` — our CSVs (`analysis/**/*.csv`, `sources/_*.csv`) are stored with LF endings; archived files
+- `.gitattributes` — our CSVs (`analysis/**/*.csv`, `sources/_*.csv`, `tools/*.csv`) are stored with LF endings; archived files
   aren't touched (`adr/20261123-2131-csv-line-endings-via-gitattributes.md`); the files branches add rows to merge
   with `merge=union`, and the checks catch rows it keeps twice; the `merge-main-into-prs` Action applies it to PRs GitHub marks as conflicting
-  (`adr/20261219-1305-union-merge-for-append-only-files.md`)
+  (`adr/20261219-1305-union-merge-for-append-only-files.md`); two bumps of the plugin's version merge through
+  `tools/merge_plugin_version.py`, set up in a clone by `make merge-driver` (`adr/20261224-2100-merge-driver-for-plugin-version.md`)
 - `adr/YYYYMMDD-HHMM-<slug>.md` — architecture decision records, named by the UTC time they're created: context,
   decision, options weighed, when to revisit
 - Tools: `tools/search.py` (scored by `tools/eval_search.py` on the frozen sets in `tools/tests/search_eval/`;
-  `tools/search_misses.py` collects the misses research PRs report), `tools/doc.py`, `tools/linkify.py`, `tools/check_citations.py`, `tools/check_sources.py`, `tools/source_pr_gate.py` (which sources PRs merge without the maintainer), `tools/fetch_sources.py`, `tools/ocr_pdfs.py`, `tools/save_youtube.py`, `tools/next_issue.py`, `tools/watch_sources.py` (with `watch/`: the feeds and the seen-list), `tools/olis_calendar.py` (timeline rows for upcoming committee meetings, run daily by the `olis-calendar` Action), `tools/hearing_prompt.py` (spelling hints for hearing transcripts), `tools/parse_ssf_districts.py` (the formula calculator's district data from ODE's estimate pages and ADMw breakouts), `tools/parse_district_ids.py` (each district's NCES number and Census boundary, for a map), `tools/derive_<topic>.py`,
+  `tools/search_misses.py` collects the misses research PRs report), `tools/doc.py`, `tools/linkify.py`, `tools/check_citations.py`, `tools/check_sources.py`, `tools/source_pr_gate.py` (which sources PRs merge without the maintainer), `tools/fetch_sources.py`, `tools/ocr_pdfs.py`, `tools/save_youtube.py`, `tools/next_issue.py`, `tools/watch_sources.py` (with `watch/`: the feeds and the seen-list), `tools/olis_calendar.py` (timeline rows for upcoming committee meetings, run daily by the `olis-calendar` Action), `tools/hearing_prompt.py` (spelling hints for hearing transcripts), `tools/parse_ssf_districts.py` (the formula calculator's district data from ODE's estimate pages and ADMw breakouts), `tools/parse_district_ids.py` (each district's NCES number and Census boundary, for a map), `tools/merge_plugin_version.py` (git merge driver for the plugin's version), `tools/derive_<topic>.py`,
+  `tools/olis_action_stages.csv` (bill-history stage patterns, read by `tools/derive_bill_stages.py`),
   `tools/tests/` (one `test_<tool>.py` per tool, `helpers.py`)
 - `Makefile` — the common commands (`make` lists them); CI's check job runs `make citations sources test derive-check`.
   Why: `adr/20261126-2010-makefile-for-common-commands.md`

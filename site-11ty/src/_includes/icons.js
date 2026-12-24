@@ -36,9 +36,17 @@ const ICONS = {
   // declaration or order, an economic trigger (a trend falling through a threshold; not `down`, which means less)
   capitol: '<path d="M3 21h18M4 21v-6h16v6M8 15v-4h8v4M9.5 11V6h5v5M12 6V2.5M7.5 18v3M12 18v3M16.5 18v3"/>',
   signed:
-    '<path d="M13 21H6V3h8l4 4v3"/><path d="M14 3v4h4"/><path d="M8.5 16c.8-1.5 1.6-1.5 2 0s1.2 1.5 2 0"/><path d="M14.5 21l.7-2.8 5-5a1.4 1.4 0 0 1 2 2l-5 5z"/>',
+    '<path d="M14 21H5V3h9l4 4v3"/><path d="M14 3v4h4"/><path d="M7.5 15c.8-1.6 1.7-1.6 2.1 0s1.3 1.6 2.1 0"/><path d="M14 21l.6-2.6 5.2-5.2a1.3 1.3 0 0 1 1.9 1.9l-5.2 5.2z"/>',
   trigger:
     '<path d="M3 13h2M8 13h2M13 13h2M19 13h2"/><path d="M3 5l5 2 4-1 3.5 9L21 19"/><circle cx="14.3" cy="13" r="1.6"/>',
+  // where a path stops, before a flow stop line; grey, one page: the maintainer's exception (design/README.md)
+  stop: '<path d="M8.3 3h7.4L21 8.3v7.4L15.7 21H8.3L3 15.7V8.3z" fill="currentColor"/><path d="M7.5 12h9" stroke="#fff" stroke-width="2.5"/>',
+  // a bill, a public hearing, a committee's work session and vote, an Oregon Laws chapter (adr/20261210-1924-one-icon-per-meaning.md)
+  bill: '<path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4"/><path d="M10.5 10l-1 7M14.5 10l-1 7M8.5 12h7M8 15h7"/>',
+  hearing: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
+  committee:
+    '<circle cx="5" cy="7" r="1.8"/><circle cx="12" cy="7" r="1.8"/><circle cx="19" cy="7" r="1.8"/><path d="M3 14.5v-1a2 2 0 0 1 4 0v1M10 14.5v-1a2 2 0 0 1 4 0v1M17 14.5v-1a2 2 0 0 1 4 0v1"/><path d="M2 14.5h20M5 14.5V21M19 14.5V21"/>',
+  law: '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v14H7.5A2.5 2.5 0 0 0 5 19.5z"/><path d="M5 19.5A2.5 2.5 0 0 0 7.5 22H19v-5"/><path d="M13.6 6.3c-.5-.6-3.1-.8-3.1.6 0 1.6 3.2 1.1 3.2 2.7 0 .9-1 1.3-1.9 1.3"/><path d="M10.4 13.7c.5.6 3.1.8 3.1-.6 0-1.6-3.2-1.1-3.2-2.7 0-.9 1-1.3 1.9-1.3"/>',
 };
 export const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${Object.entries(ICONS)
   .map(
