@@ -1,18 +1,19 @@
 # A bill's status lives in the bill data; topic pages explain what bills would change
 
-Status: accepted (2026-12-24, PR #TBD)
+Status: accepted (2026-12-24, PR #TBD). Amends [20261224-1921-topic-pages-open-for-a-newcomer.md](20261224-1921-topic-pages-open-for-a-newcomer.md) (the default section order)
 
 ## Context
-Topic pages end well with the debate and the bills that would change the subject, then what isn't known (Online charters,
-the special education cap). During a session a bill's stage changes often, and nothing updates topic pages when it does.
+Topic pages end well with the debate and the bills that would change the subject, then what isn't known (Online charters
+as reworked in PR #588, the special education cap). During a session a bill's stage changes often, and nothing updates topic pages when it does.
 A bill tracker is planned (#356).
 
 ## Decision
 A topic page's section on bills says what they would change, what happened to earlier ones and why it's debated. It
 doesn't say where a live bill is. That is kept in `analysis/bills.csv`, and the tracker will show it in two places on a
 topic page: a bills card and a hover card on the bill's name. The text changes when a bill is filed, is amended to do
-something different, becomes law or dies. The default section order in `STYLE.md` now ends with this section and the
-closing list.
+something different, becomes law, is vetoed or dies; #356 has the weekly watch triage open an issue for that, and until
+then whoever works on the page or the bill does it. The default section order in `STYLE.md` now ends with this section
+and the closing list, in place of a slot for a pending decision, which would have invited a live bill's status.
 
 ## Options weighed
 - **Status in the data, context in the text (chosen)**: each fact has one home. A reader has to look at the card for the

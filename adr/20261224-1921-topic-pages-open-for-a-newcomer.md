@@ -1,6 +1,6 @@
 # Topic pages open with what the thing is, where the money goes and the takeaway
 
-Status: accepted (2026-12-24, PR #592). Amends [20261219-1527-topic-page-length.md](20261219-1527-topic-page-length.md) and [20261220-1403-split-lasting-sections-and-status-sections.md](20261220-1403-split-lasting-sections-and-status-sections.md) (a trim may write a missing opening)
+Status: accepted (2026-12-24, PR #592). Amends [20261219-1527-topic-page-length.md](20261219-1527-topic-page-length.md) and [20261220-1403-split-lasting-sections-and-status-sections.md](20261220-1403-split-lasting-sections-and-status-sections.md) (a trim may write a missing opening). Amended by [20261224-2023-bill-status-lives-in-data-not-text.md](20261224-2023-bill-status-lives-in-data-not-text.md) (the default section order)
 
 ## Context
 The trimmed Online charters page (PR #588 at commit 0004206) met every length rule, but its analysis opened with two
