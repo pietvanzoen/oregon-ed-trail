@@ -1,9 +1,9 @@
-// The sentences at the top of "Who gains and loses" (#534): which groupings the formula calculator names and how the
-// text reads. Fixtures are buildGroups()-style rows worked by hand; the figures in each expected sentence follow from them.
+// The summary at the top of "Who gains and loses" (#534): which groupings the formula calculator names and how the
+// text reads. Fixtures are buildGroups()-style rows worked by hand; the figures in each expected bullet follow from them.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { findComparisons, getCandidates, getComparisons, getShareGroups } from "../src/assets/calculator-results.js";
-import { formatComparisons } from "../src/assets/calculator-view.js";
+import { renderComparisons } from "../src/assets/calculator-view.js";
 import { LAW_CAP } from "../src/assets/ssf-formula.js";
 
 // a group: [name, districts, get more, get less, percent]; the total takes the percent's sign, the rest don't change
@@ -31,7 +31,12 @@ const NONE = [
   { key: "size", rows: flat(SIZES, 10) },
   { key: "locale", rows: flat(LOCALES, 10) },
 ];
-const text = (found) => formatComparisons(found);
+const text = (found) => renderComparisons(found);
+const list = (...items) =>
+  `<p class="calc-compare-lead">Compared with current law:</p><ul class="calc-compare-list">${items.map((x) => `<li>${x}</li>`).join("")}</ul>`;
+const bold = (s) => `<strong>${s}</strong>`;
+const up = (pct) => `<span class="calc-up">${pct}% more funding in all</span>`;
+const down = (pct) => `<span class="calc-down">${pct}% less funding in all</span>`;
 
 describe("findComparisons: the template for each end", () => {
   it("names the groups at both ends, with each one's counts", () => {
@@ -54,7 +59,10 @@ describe("findComparisons: the template for each end", () => {
     assert.equal(f.context, undefined);
     assert.equal(
       text(f),
-      "Compared with current law, districts with under 250 resident students get 1.2% more funding in all (8 get more, 2 less), and districts with 1,000 to 4,999 resident students get 0.6% less (all 30 get less).",
+      list(
+        `${bold("Under 250 resident students")} (10 districts): ${up("1.2")}. 8 get more, 2 get less.`,
+        `${bold("1,000 to 4,999 resident students")} (30 districts): ${down("0.6")}. All 30 get less.`,
+      ),
     );
   });
   it("leads with the count when most of an end's districts move against its total, at each end", () => {
@@ -73,7 +81,10 @@ describe("findComparisons: the template for each end", () => {
     assert.equal(f.comparisons[0].low.mode, "against");
     assert.equal(
       text(f),
-      "Compared with current law, seven of the 10 city districts get less, while the group gets 0.8% more funding in all, and six of the eight rural districts get more, while the group gets 0.5% less funding in all.",
+      list(
+        `${bold("City districts")} (10): ${up("0.8")}, but 7 of the 10 get less.`,
+        `${bold("Rural districts")} (8): ${down("0.5")}, but 6 of the 8 get more.`,
+      ),
     );
   });
   it("says a group that doesn't move changes by less than 0.1%, at either end", () => {
@@ -86,9 +97,13 @@ describe("findComparisons: the template for each end", () => {
         ["Rural", 40, 10, 25, -0.03],
       ]),
     };
+    // still ends keep their counts: Rural has 40 − 10 − 25 = 5 that don't change
     assert.equal(
       text(findComparisons([low], ["locale"])),
-      "Compared with current law, town districts get 0.5% more funding in all (9 get more, 6 less), and rural districts change by less than 0.1%.",
+      list(
+        `${bold("Town districts")} (15): ${up("0.5")}. 9 get more, 6 get less.`,
+        `${bold("Rural districts")} (40): less than 0.1% change in all. 10 get more, 25 get less, 5 don't change.`,
+      ),
     );
     const high = {
       key: "locale",
@@ -101,7 +116,10 @@ describe("findComparisons: the template for each end", () => {
     };
     assert.equal(
       text(findComparisons([high], ["locale"])),
-      "Compared with current law, city districts change by less than 0.1%, and rural districts get 0.4% less (5 get more, 30 less).",
+      list(
+        `${bold("City districts")} (10): less than 0.1% change in all. 5 get more, 5 get less.`,
+        `${bold("Rural districts")} (40): ${down("0.4")}. 5 get more, 30 get less, 5 don't change.`,
+      ),
     );
   });
   it("names a share group with its district count, and its share of students when that isn't 24 to 26%", () => {
@@ -114,14 +132,40 @@ describe("findComparisons: the template for each end", () => {
         ["Highest quarter", 82, 68, 11, 1.14, hi],
       ]),
     });
+    const highest = bold("Highest share of students in poverty");
+    const lowest = bold("Lowest share of students in poverty");
+    // Highest: 82 − 68 − 11 = 3 don't change
+    const moves = "68 get more, 11 get less, 3 don't change.";
     assert.equal(
       text(findComparisons([share(0.25, 0.25)], ["poverty"])),
-      "Compared with current law, the 82 districts with the highest share of students counted in poverty get 1.1% more funding in all (68 get more, 11 less), and the 43 with the lowest share get 1.0% less (all 43 get less).",
+      list(
+        `${highest} (82 districts): ${up("1.1")}. ${moves}`,
+        `${lowest} (43 districts): ${down("1.0")}. All 43 get less.`,
+      ),
     );
     assert.equal(
       text(findComparisons([share(0.28, 0.22)], ["poverty"])),
-      "Compared with current law, the 82 districts with the highest share of students counted in poverty (28% of students) get 1.1% more funding in all (68 get more, 11 less), and the 43 with the lowest share (22% of students) get 1.0% less (all 43 get less).",
+      list(
+        `${highest} (82 districts, 28% of students): ${up("1.1")}. ${moves}`,
+        `${lowest} (43 districts, 22% of students): ${down("1.0")}. All 43 get less.`,
+      ),
     );
+  });
+  it("labels the other share groupings and ranks, and the suburban group, and escapes a group's name", () => {
+    const end = (name) => ({ name, n: 5, up: 5, down: 0, none: 0, pct: 1, students: 0.25, mode: "normal" });
+    const found = (key, high, low) => ({ moved: true, comparisons: [{ key, high: end(high), low: end(low) }] });
+    assert.ok(
+      text(found("el", "Third quarter", "Second quarter")).includes(
+        `${bold("Second-highest share of English learners")} (5 districts)`,
+      ),
+    );
+    assert.ok(
+      text(found("sped", "Third quarter", "Second quarter")).includes(
+        `${bold("Second-lowest share of special education students")} (5 districts)`,
+      ),
+    );
+    assert.ok(text(found("locale", "Suburb", "Town")).includes(`${bold("Suburban districts")} (5)`));
+    assert.ok(text(found("size", "<b>", "Under 250")).includes(bold("&#60;b&#62; resident students")));
   });
   it("hides the text when no district moves", () => {
     const f = findComparisons(
@@ -133,8 +177,8 @@ describe("findComparisons: the template for each end", () => {
   });
 });
 
-describe("findComparisons: two sentences", () => {
-  it('opens the second with "Of the" when its high end leads with a count, as a figure doesn\'t open a sentence', () => {
+describe("findComparisons: two comparisons", () => {
+  it("lists each comparison's high end then its low end", () => {
     const loc = {
       key: "locale",
       rows: rows([
@@ -153,18 +197,25 @@ describe("findComparisons: two sentences", () => {
     };
     assert.equal(
       text(findComparisons([loc, pov], ["locale", "poverty"])),
-      "Compared with current law, rural districts get 2.0% more funding in all (all 10 get more), and city districts get 1.0% less (all 10 get less). Of the 20 districts with the highest share of students counted in poverty, 14 get less, while the group gets 0.5% more funding in all, and the 30 with the lowest share get 0.5% less (all 30 get less).",
+      list(
+        `${bold("Rural districts")} (10): ${up("2.0")}. All 10 get more.`,
+        `${bold("City districts")} (10): ${down("1.0")}. All 10 get less.`,
+        `${bold("Highest share of students in poverty")} (20 districts): ${up("0.5")}, but 14 of the 20 get less.`,
+        `${bold("Lowest share of students in poverty")} (30 districts): ${down("0.5")}. All 30 get less.`,
+      ),
     );
   });
-  it("leaves a zero count out of the parentheses", () => {
+  it("leaves a zero count out, and says 1 doesn't change", () => {
     const g = {
       key: "locale",
       rows: rows([
         ["Rural", 50, 46, 0, 2],
-        ["City", 120, 0, 117, -1],
+        ["City", 118, 0, 117, -1],
       ]),
     };
-    assert.match(text(findComparisons([g], ["locale"])), /\(46 get more\).*\(117 get less\)\.$/);
+    const out = text(findComparisons([g], ["locale"]));
+    assert.ok(out.includes("46 get more, 4 don't change."), out);
+    assert.ok(out.includes("117 get less, 1 doesn't change."), out);
   });
 });
 
@@ -263,7 +314,7 @@ describe("findComparisons: which groupings qualify", () => {
   });
 });
 
-describe("findComparisons: the context sentence", () => {
+describe("findComparisons: the context bullet", () => {
   const big = (pct, up, down) =>
     sized({
       "Under 250": ["Under 250", 10, 5, 5, 1],
@@ -271,13 +322,19 @@ describe("findComparisons: the context sentence", () => {
       "20,000 or more": ["20,000 or more", 3, up, down, pct],
     });
   it("adds the 20,000-or-more group when its percent lies outside a size comparison's ends", () => {
+    const big3 = `${bold("20,000 or more resident students")} (3 districts)`;
     assert.equal(
       text(findComparisons([big(1.9, 3, 0)], ["size"])),
-      "Compared with current law, districts with under 250 resident students get 1.0% more funding in all (5 get more, 5 less), and districts with 250 to 999 resident students get 0.5% less (5 get more, 5 less). The three districts with 20,000 or more resident students get 1.9% more in all (all 3 get more).",
+      list(
+        `${bold("Under 250 resident students")} (10 districts): ${up("1.0")}. 5 get more, 5 get less.`,
+        `${bold("250 to 999 resident students")} (10 districts): ${down("0.5")}. 5 get more, 5 get less.`,
+        `${big3}: ${up("1.9")}. All 3 get more.`,
+      ),
     );
-    assert.match(
-      text(findComparisons([big(-0.9, 1, 2)], ["size"])),
-      /The three districts with 20,000 or more resident students get 0\.9% less in all \(1 gets more, 2 less\)\.$/,
+    assert.ok(
+      text(findComparisons([big(-0.9, 1, 2)], ["size"])).endsWith(
+        `<li>${big3}: ${down("0.9")}. 1 gets more, 2 get less.</li></ul>`,
+      ),
     );
     // a group that doesn't move: Under 250 at −0.01% is the high end, and 0.02% is above it
     const still = sized({
@@ -285,9 +342,10 @@ describe("findComparisons: the context sentence", () => {
       "250 to 999": ["250 to 999", 10, 5, 5, -0.5],
       "20,000 or more": ["20,000 or more", 3, 0, 0, 0.02],
     });
-    assert.match(
-      text(findComparisons([still], ["size"])),
-      /The three districts with 20,000 or more resident students change by less than 0\.1%\.$/,
+    assert.ok(
+      text(findComparisons([still], ["size"])).endsWith(
+        `<li>${big3}: less than 0.1% change in all. 3 don't change.</li></ul>`,
+      ),
     );
   });
   it("leaves it out when the group sits inside the ends, or no size comparison is shown", () => {
@@ -310,10 +368,10 @@ describe("findComparisons: the context sentence", () => {
     ];
     const f = findComparisons(g, ["size"]);
     assert.deepEqual(f.context, { kind: "none", max: 0.35 });
-    assert.equal(text(f), "No group in the tables below changes by more than 0.4% of its funding in all.");
+    assert.equal(text(f), "<p>No group in the tables below changes by more than 0.4% of its funding in all.</p>");
     // 0.3 stays 0.3, not 0.4
     const e = findComparisons([{ key: "size", rows: rows([["Under 250", 10, 5, 5, -0.3]]) }], ["size"]);
-    assert.equal(text(e), "No group in the tables below changes by more than 0.3% of its funding in all.");
+    assert.equal(text(e), "<p>No group in the tables below changes by more than 0.3% of its funding in all.</p>");
   });
 });
 
@@ -378,13 +436,17 @@ describe("getShareGroups: ties at a quarter's edge", () => {
   });
 });
 
-describe("formatComparisons verb after a count of one", () => {
-  it("says 1 gets, not 1 get", () => {
-    const end = (pct, up, down) => ({ name: "Rural", n: 5, up, down, none: 0, pct, mode: "normal" });
-    const text = formatComparisons({
+describe("renderComparisons verb after a count of one", () => {
+  it("says 1 gets, not 1 get, in the counts and in the against wording", () => {
+    const end = (pct, up, down, mode = "normal") => ({ name: "Rural", n: 5, up, down, none: 5 - up - down, pct, mode });
+    const out = renderComparisons({
       moved: true,
-      comparisons: [{ key: "locale", high: end(0.4, 4, 1), low: end(-0.3, 1, 4) }],
+      comparisons: [
+        { key: "locale", high: end(0.4, 4, 1), low: end(-0.3, 1, 4) },
+        { key: "locale", high: end(0.4, 0, 1, "against"), low: end(-0.3, 1, 0, "against") },
+      ],
     });
-    assert.match(text, /\(4 get more, 1 less\).*\(1 gets more, 4 less\)/);
+    assert.match(out, /4 get more, 1 gets less\..*1 gets more, 4 get less\./);
+    assert.match(out, /but 1 of the 5 gets less\..*but 1 of the 5 gets more\./);
   });
 });

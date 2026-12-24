@@ -1,4 +1,4 @@
-// The "Who gains and loses" sentences (#534) on the real 2026-27 data, over about 270 settings: the invariants that must
+// The "Who gains and loses" summary (#534) on the real 2026-27 data, over about 270 settings: the invariants that must
 // hold whatever the weights are, and the four picks the thresholds are tuned to keep. The unit cases are in calculator-compare.test.js.
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -15,7 +15,7 @@ import {
   SIZE_NAMES,
 } from "../src/assets/calculator-results.js";
 import { KEYS, LAW_CAP } from "../src/assets/ssf-formula.js";
-import { buildReview, model, REVIEW_FILE, run } from "./calc-compare-review.mjs";
+import { buildReview, model, REVIEW_FILE, run, toPlainText } from "./calc-compare-review.mjs";
 
 const { districts } = model;
 
@@ -51,13 +51,13 @@ function buildTable(rows, key) {
   return buildShareGroups(rows, SHARES[key]);
 }
 
-describe("the sentences over the sweep", () => {
+describe("the summary over the sweep", () => {
   it("covers about 270 settings", () =>
     assert.ok(SETTINGS.length >= 250 && SETTINGS.length <= 350, String(SETTINGS.length)));
   for (const [changes, cap] of SETTINGS) {
     const name = `${JSON.stringify(changes)}, cap ${cap}`;
     it(`holds the invariants at ${name}`, () => {
-      const { rows, picks, text } = run(changes, cap);
+      const { rows, picks, text: html } = run(changes, cap);
       assert.ok(picks.comparisons.length <= 2);
       const ends = [
         ...picks.comparisons.flatMap((c) => [
@@ -75,20 +75,25 @@ describe("the sentences over the sweep", () => {
       }
       for (const c of picks.comparisons)
         for (const end of [c.high, c.low]) assert.ok(end.n >= 5, "an end under five districts");
-      // the paragraph shows when a district moves, and then says something
+      // the summary shows when a district moves, and then says something
       const { up, down } = countMoves(rows);
-      assert.equal(text !== "", up + down > 0);
-      if (!text) return;
-      const sentences = text.split(/\.\s+/);
-      assert.ok(sentences.length <= 3);
-      for (const s of sentences) assert.doesNotMatch(s, /^\d/);
-      for (const s of sentences) assert.ok(words(s) <= 45, `${words(s)} words: ${s}`);
-      assert.ok(words(text) <= 110, `${words(text)} words`);
-      assert.ok(text.startsWith("Compared with current law,") || picks.comparisons.length === 0);
+      assert.equal(html !== "", up + down > 0);
+      if (!html) return;
+      // one bullet for each end, in order, tinted as its total goes
+      const items = html.match(/<li>.*?<\/li>/g) ?? [];
+      assert.equal(items.length, ends.length);
+      for (const [i, [, end]] of ends.entries()) {
+        assert.equal(items[i].includes('class="calc-up"'), end.mode !== "still" && end.total > 0, items[i]);
+        assert.equal(items[i].includes('class="calc-down"'), end.mode !== "still" && end.total < 0, items[i]);
+        assert.ok(items[i].includes(`${Math.abs(end.pct).toFixed(1)}%`) || end.mode === "still", items[i]);
+      }
+      const text = toPlainText(html);
+      for (const line of text.split("\n")) assert.ok(words(line) <= 30, `${words(line)} words: ${line}`);
+      assert.ok(words(text.replaceAll("\n- ", "\n")) <= 120, `${words(text)} words`);
+      assert.ok(text.startsWith("Compared with current law:") || picks.comparisons.length === 0);
       assert.doesNotMatch(text, BANNED_RE);
-      for (const [, end] of ends) assert.ok(text.includes(`${Math.abs(end.pct).toFixed(1)}%`) || end.mode === "still");
       // the same input gives the same text
-      assert.equal(run(changes, cap).text, text);
+      assert.equal(run(changes, cap).text, html);
     });
   }
 });
@@ -99,7 +104,7 @@ describe("the acceptance picks", () => {
     const r = run({ poverty: 0.26 });
     assert.equal(r.picks.comparisons.length, 0);
     assert.equal(r.picks.context.kind, "none");
-    assert.match(r.text, /^No group in the tables below changes by more than/);
+    assert.match(r.text, /^<p>No group in the tables below changes by more than/);
   });
   it("puts poverty share first at poverty 0.5", () => assert.equal(first(run({ poverty: 0.5 })), "poverty"));
   it("puts size first at small school corrections 2", () => assert.equal(first(run({ small: 2 })), "size"));
@@ -107,7 +112,7 @@ describe("the acceptance picks", () => {
 });
 
 describe("the review set", () => {
-  // the stated exception to code.md's "never copied from the code's output": this file records the sentences for the
+  // the stated exception to code.md's "never copied from the code's output": this file records the summary for the
   // maintainer to read before merge; the sweep above is what tests them
   it("is what node test/calc-compare-review.mjs writes now", () =>
     assert.equal(fs.readFileSync(REVIEW_FILE, "utf8"), buildReview()));

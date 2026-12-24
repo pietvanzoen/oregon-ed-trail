@@ -30,7 +30,6 @@ import {
   buildWorkedExample,
   filterVisibleRows,
   formatCapNote,
-  formatComparisons,
   formatOpenAll,
   formatShare,
   formatSpokenSummary,
@@ -38,6 +37,7 @@ import {
   formatUsd,
   formatWeightNote,
   getNextSort,
+  renderComparisons,
   renderExample,
   renderGroups,
   renderRow,
@@ -166,8 +166,8 @@ function update(shout = false) {
     ...SHARE_KEYS.map((key) => ({ key, rows: buildShareGroups(r.rows, shares[key]) })),
   ];
   for (const g of groupings) $(`calc-by-${g.key}`).innerHTML = renderGroups(g.rows);
-  const compare = formatComparisons(findComparisons(groupings, getCandidates(weights, model.weights, cap)));
-  $("calc-compare").textContent = compare;
+  const compare = renderComparisons(findComparisons(groupings, getCandidates(weights, model.weights, cap)));
+  $("calc-compare").innerHTML = compare;
   $("calc-compare").hidden = !compare;
   const id = $("calc-ex").value;
   $("calc-ex-students").innerHTML = renderStudents(

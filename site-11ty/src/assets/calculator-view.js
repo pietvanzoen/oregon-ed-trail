@@ -499,81 +499,65 @@ export function renderWeightEffectsTable(effects, id) {
   return `<section class="scroll" tabindex="0" aria-labelledby="${id}-cap"><table class="calc-groups"><caption id="${id}-cap" class="vh">Each weight raised by 0.1: weighted students added, money moved and share moved</caption><thead><tr><th scope="col">Weight raised by 0.1</th><th scope="col">Weighted students added</th><th scope="col">Money moved</th><th scope="col">Share moved</th><th scope="col">Get more</th><th scope="col">Get less</th></tr></thead><tbody id="${id}">${renderWeightEffects(effects)}</tbody></table></section>`;
 }
 
-// "Who gains and loses" sentences (#534): the picks from calculator-results.js's findComparisons() as fixed templates, no
-// model and nothing random. Counts in words from one to nine outside the parentheses, as STYLE.md has it.
-const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
-function formatNumber(n) {
-  return NUMBER_WORDS[n] ?? String(n);
-}
-const LOCALE_PHRASES = { City: "city", Suburb: "suburban", Town: "town", Rural: "rural" };
+// "Who gains and loses" summary (#534): the picks from calculator-results.js's findComparisons() as a fixed list, one
+// bullet for each group, no model and nothing random.
 const SHARE_RANKS = {
-  "Lowest quarter": "lowest",
-  "Second quarter": "second-lowest",
-  "Third quarter": "second-highest",
-  "Highest quarter": "highest",
+  "Lowest quarter": "Lowest",
+  "Second quarter": "Second-lowest",
+  "Third quarter": "Second-highest",
+  "Highest quarter": "Highest",
 };
-const SHARE_OF = {
-  poverty: "of students counted in poverty",
-  el: "of English learner students",
-  sped: "of special education students",
-};
+const SHARE_OF = { poverty: "students in poverty", el: "English learners", sped: "special education students" };
 
-// a group's name as the sentence says it; later: the grouping's second end, which drops what the first already said
-function formatGroupName(key, g, later) {
-  if (key === "size") return `districts with ${g.name.replace(/^U/, "u")} resident students`;
-  if (key === "locale") return `${LOCALE_PHRASES[g.name]} districts`;
+// a bullet's label: the group's name in bold, then its number of districts
+function renderGroupLabel(key, g) {
+  const count = `${g.n} districts`;
+  if (key === "size") return `<strong>${escapeHtml(g.name)} resident students</strong> (${count})`;
+  if (key === "locale") {
+    const name = g.name === "Suburb" ? "Suburban" : g.name;
+    return `<strong>${escapeHtml(name)} districts</strong> (${g.n})`;
+  }
+  // a quarter of the students, unless keeping districts whole moved its share
   const share = Math.round(g.students * 100);
-  const quarter = share >= 24 && share <= 26 ? "" : ` (${share}% of students)`;
-  const rank = `with the ${SHARE_RANKS[g.name]} share`;
-  return `${later ? "" : "districts "}${rank}${later ? "" : ` ${SHARE_OF[key]}`}${quarter}`;
+  const quarter = share >= 24 && share <= 26 ? "" : `, ${share}% of students`;
+  return `<strong>${escapeHtml(SHARE_RANKS[g.name])} share of ${SHARE_OF[key]}</strong> (${count}${quarter})`;
 }
 // the verb after a count: "1 gets", "2 get"
 function formatGet(count) {
   return count === 1 ? "gets" : "get";
 }
-function formatMoves({ up, down, n }) {
-  if (up === n || down === n) return `all ${n} get ${up === n ? "more" : "less"}`;
-  // a zero count is left out, as the other count then says it all
-  if (!up) return `${down} ${formatGet(down)} less`;
-  return !down ? `${up} ${formatGet(up)} more` : `${up} ${formatGet(up)} more, ${down} less`;
+// "68 get more, 11 get less, 3 don't change", a zero count left out; "All 43 get less" when they all move one way
+function formatMoves({ up, down, none, n }) {
+  if (up === n || down === n) return `All ${n} get ${up === n ? "more" : "less"}`;
+  return [
+    up ? `${up} ${formatGet(up)} more` : "",
+    down ? `${down} ${formatGet(down)} less` : "",
+    none ? `${none} ${none === 1 ? "doesn't" : "don't"} change` : "",
+  ]
+    .filter(Boolean)
+    .join(", ");
 }
 
-// one end's clause: "[group] get 1.1% more funding in all (68 get more, 11 less)"
-function formatEnd(key, g, later, opens = false) {
-  const name = formatGroupName(key, g, later);
-  const counted = key === "size" || key === "locale" ? name : `the ${formatNumber(g.n)} ${name}`;
-  const pct = Math.abs(g.pct).toFixed(1);
-  if (g.mode === "still") return `${counted} change by less than 0.1%`;
-  if (g.mode === "against") {
-    // the end's total goes one way and most of its districts the other
-    const [count, own, group] = g.pct > 0 ? [g.down, "less", "more"] : [g.up, "more", "less"];
-    const tail = `while the group gets ${pct}% ${group} funding in all`;
-    // a figure doesn't open a sentence (AP), so the count moves behind "Of the"
-    if (opens) return `Of the ${formatNumber(g.n)} ${name}, ${formatNumber(count)} ${formatGet(count)} ${own}, ${tail}`;
-    return `${formatNumber(count)} of the ${formatNumber(g.n)} ${name} ${formatGet(count)} ${own}, ${tail}`;
-  }
-  return g.pct > 0
-    ? `${counted} get ${pct}% more funding in all (${formatMoves(g)})`
-    : `${counted} get ${pct}% less (${formatMoves(g)})`;
+function renderGroupItem(key, g) {
+  const label = renderGroupLabel(key, g);
+  if (g.mode === "still") return `<li>${label}: less than 0.1% change in all. ${formatMoves(g)}.</li>`;
+  const total = `<span${renderToneAttr(g.total)}>${Math.abs(g.pct).toFixed(1)}% ${g.pct > 0 ? "more" : "less"} funding in all</span>`;
+  if (g.mode !== "against") return `<li>${label}: ${total}. ${formatMoves(g)}.</li>`;
+  // the group's total goes one way and most of its districts the other
+  const [count, way] = g.pct > 0 ? [g.down, "less"] : [g.up, "more"];
+  return `<li>${label}: ${total}, but ${count} of the ${g.n} ${formatGet(count)} ${way}.</li>`;
 }
 
-function formatContext(context) {
-  if (context.kind === "none")
-    return `No group in the tables below changes by more than ${Math.max(0.1, Math.ceil(context.max * 10 - 1e-9) / 10).toFixed(1)}% of its funding in all.`;
-  const g = context.end;
-  const who = `The ${formatNumber(g.n)} districts with 20,000 or more resident students`;
-  return g.mode === "still"
-    ? `${who} change by less than 0.1%.`
-    : `${who} get ${Math.abs(g.pct).toFixed(1)}% ${g.pct > 0 ? "more" : "less"} in all (${formatMoves(g)}).`;
-}
-
-// the paragraph: "" when no district moves
-export function formatComparisons({ moved, comparisons, context }) {
+// the list, or what the tables hold when no grouping qualifies; "" when no district moves
+export function renderComparisons({ moved, comparisons, context }) {
   if (!moved) return "";
-  const sentences = comparisons.map(
-    (c, i) =>
-      `${i ? "" : "Compared with current law, "}${formatEnd(c.key, c.high, false, i > 0)}, and ${formatEnd(c.key, c.low, true)}.`,
-  );
-  const first = sentences.map((x, i) => (i ? x.charAt(0).toUpperCase() + x.slice(1) : x));
-  return [...first, ...(context ? [formatContext(context)] : [])].join(" ");
+  if (context?.kind === "none") {
+    const max = Math.max(0.1, Math.ceil(context.max * 10 - 1e-9) / 10).toFixed(1);
+    return `<p>No group in the tables below changes by more than ${max}% of its funding in all.</p>`;
+  }
+  const items = [
+    ...comparisons.flatMap((c) => [renderGroupItem(c.key, c.high), renderGroupItem(c.key, c.low)]),
+    ...(context ? [renderGroupItem("size", context.end)] : []),
+  ];
+  return `<p class="calc-compare-lead">Compared with current law:</p><ul class="calc-compare-list">${items.join("")}</ul>`;
 }

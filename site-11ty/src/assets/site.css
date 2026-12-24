@@ -633,8 +633,9 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 :is(.calc-table,.calc-groups) :is(th,td):nth-child(2){padding-left:12px} /* clear of the pinned column's line */
 [aria-sort=ascending] .calc-sort::after{content:" ▲"/""}
 [aria-sort=descending] .calc-sort::after{content:" ▼"/""}
-:is(#calc-rows,.calc-groups) .calc-up{background:#e8f1fa;color:var(--deep)}
-:is(#calc-rows,.calc-groups) .calc-down{background:#fdebdc;color:#7a3300}
+:is(#calc-rows,.calc-groups,.calc-compare-list) .calc-up{background:#e8f1fa;color:var(--deep)}
+:is(#calc-rows,.calc-groups,.calc-compare-list) .calc-down{background:#fdebdc;color:#7a3300}
+.calc-compare-lead{margin:0 0 8px}.calc-compare-list li{margin-bottom:12px}.calc-compare-list span{padding:1px 3px;border-radius:4px;white-space:nowrap}
 .calc-math td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.calc-math th{font-weight:400}
 .calc-math .calc-total>*,.calc-students .calc-total>*{font-weight:700;border-top:2px solid var(--ink)}
 /* code names in the method tables stay whole; the global code rule breaks anywhere */
