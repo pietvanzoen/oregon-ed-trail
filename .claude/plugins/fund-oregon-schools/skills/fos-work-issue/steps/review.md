@@ -19,6 +19,9 @@ word-for-word moves only) and record why for each one you decline. A missing par
   fix the opening once more, don't start a third, and say so in the PR's Review section.
 - **A page question from the issue isn't answered:** handle it as `steps/analysis.md` says for a question that doesn't
   belong or can't be answered; otherwise write the section. On a trim, it goes to a follow-up issue.
+- **The opening gives a different takeaway from the issue's:** if the evidence supports the planned one, rewrite the
+  opening; on a trim, count it as a part the opening lacks (above). If the evidence points elsewhere, keep the page's
+  takeaway and say why in the PR.
 - **A status section lacks a part:** on a research PR, write it. On a trim PR, ask the maintainer whether to write it
   now or later; with no one to ask, list it under **Moved out** with a follow-up issue and in the **Needs you** line
   (`steps/pr.md`).

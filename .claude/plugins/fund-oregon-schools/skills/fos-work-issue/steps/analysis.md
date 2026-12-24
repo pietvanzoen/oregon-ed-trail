@@ -37,8 +37,8 @@ Then, as the issue needs:
 - Plan the page from the issue's `Takeaway:` and `Page questions:`, then write the opening first (`STYLE.md`, "A topic
   page's opening"): what the thing is, where the money goes and the takeaway, for a parent new to the subject. When you
   extend a page whose opening lacks one of these, add it in the same PR. Each page question (on an existing page, each one
-  the issue marks) gets a `###` section, in that order; the first one's section is part of the opening, and the closing
-  list of what isn't known needs no question.
+  the issue marks) gets a `###` section, placed where the question falls in the issue's full list. The closing list of
+  what isn't known needs no question.
   - The plan is not a finding. If the evidence shows that something else matters more to a reader, or that a question
     doesn't belong, follow the evidence and say what changed and why in the PR.
   - A question you can't answer is treated like a checklist item you can't do: one of the reasons in `SKILL.md` step 2,
@@ -70,9 +70,8 @@ Then, as the issue needs:
   "Closes #<n>". Facts land in a topic, profile or data table first; the model's files cite the same source. For #57
   (split before runs stopped splitting), only the last open sub-issue writes the question's answer.
 - Swap NEWS citations for SRC ones wherever the new primary document supports the same claim.
-- New questions you hit become research issues (`research` label; `Topic: <slug>`,
-  `Takeaway:` and `Page questions:` lines; the asker described, never
-  a member of the public named; never `next` or `auto`), not research you chase in this PR.
+- New questions you hit become research issues (`research` label; a `Topic: <slug>` line, and a takeaway and
+  page questions when `RESEARCH.md` asks for them; the asker described, never a member of the public named; never `next` or `auto`), not research you chase in this PR.
 - Add a row to `analysis/glossary.csv` for every abbreviation or term of art you use that isn't there yet
   (`.claude/rules/analysis.md` rule 11): cited, with a short `tooltip` that says what the term is without opening with its name (every row; it's
   also the search snippet), and `topics` naming the topic page that explains it. `check_citations.py` warns on ones it finds.

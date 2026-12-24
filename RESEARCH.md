@@ -240,10 +240,10 @@ A research issue is the one place a question lives until its answer lands in a t
   student moves to an online charter, where does the money go?"). Never a finding, and no answer built into the
   question: either would steer the research. The page's opening answers it (`STYLE.md`, "A topic page's opening").
 - **Page questions:** the questions the page's sections answer, in the order a newcomer would ask them. A new page has
-  three to six. For an existing page, turn its section headings into questions and mark the ones this issue answers or
-  adds. They outline the page; they don't widen the issue's scope (check 5 below).
+  three to six, and the issue's checklist covers them all; if that's more than one PR, plan fewer. For an existing page, turn its section headings into questions and mark the ones this issue answers or
+  adds; the unmarked ones are context, not work for this issue.
   - Takeaway and page questions are only for an issue that writes, extends or reorders a topic page's analysis. Others
-    (archiving, a recording, a records request, a guide) leave them out. A `blocked` issue needs them when it's
+    (archiving, a recording, a records request, a guide, a trim that keeps the page's order) leave them out. A `blocked` issue needs them when it's
     unblocked: whoever proposes `next` for it drafts them.
 - **Mechanisms:** the mechanism ids it bears on, if any; none for standing research. A run starts at each mechanism's `page`.
 - **Proposals or bills:** the ids it helps compare, if any.
@@ -276,7 +276,7 @@ A research issue gets `next` when it passes these checks:
    budget, the next forecast, a session's adopted budget) goes in its own issue labelled `blocked`, with a
    `Waits for: <document>, expected <date>` line (with no known date, `expected unknown` and a `Recheck: <date>` line); it gets `next` once the document is archived. The same check
    applies to items added in comments after an issue is labelled `next`, and runs move such items out (skill step 2).
-7. If it's about a topic page, it has a takeaway and page questions (above). Whoever opens the issue drafts them, and
+7. If it writes, extends or reorders a topic page's analysis, it has a takeaway and page questions (above). Whoever opens the issue drafts them, and
    the maintainer confirms them by adding `next`; without `next` they're a draft. An issue that reaches a run without them
    can still run (`fos-work-issue` step 2). Why: `adr/20261224-1943-issues-plan-the-takeaway-and-questions.md`.
 

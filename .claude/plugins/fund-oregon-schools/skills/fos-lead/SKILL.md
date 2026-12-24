@@ -126,8 +126,8 @@ and add to an existing issue rather than opening a duplicate.
   it's out. Labels `research` and `blocked`.
 - **Question worth researching**: write the body so the issue can pass `RESEARCH.md`'s `next` checks:
   `Question:` (one sentence a reader could ask), `Topic: <slug>` (required for a new issue; an older issue's `Serves: <id>`
-  line is still accepted when you read one), `Takeaway:` (a question, never a finding) and `Page questions:` (both as
-  `RESEARCH.md`, "An issue body holds", says; read the topic page first), optional `Mechanisms: <ids>` and `Needed by: <date>`, or `standing`; `Asked by:` (the asker described, never named; label `reader-question` for a reader's emailed question); the range of answers expected and what would differ across it; a checklist
+  line is still accepted when you read one), `Takeaway:` (a question, never a finding) and `Page questions:` (both when
+  and as `RESEARCH.md`, "An issue body holds", says; read the topic page first), optional `Mechanisms: <ids>` and `Needed by: <date>`, or `standing`; `Asked by:` (the asker described, never named; label `reader-question` for a reader's emailed question); the range of answers expected and what would differ across it; a checklist
   where each item names its source, citing the paths just archived; scope that fits one PR. Label `research`.
 
 Show each draft to the maintainer and create it after their yes. Never add `next` or `auto` and never edit the
