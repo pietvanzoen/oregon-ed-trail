@@ -278,10 +278,10 @@ The table has a row for all resident students (ADMr), students counted in povert
 
 A district's change per student is the change in its formula funding, the state grant plus local revenue, divided by its resident students. A row gives two figures from it, each counting a district once for every student of that kind in it:
 
-- **Median:** the change in the district of the middle student. Line the students up from the lowest change in their district to the highest and take the one halfway. A few large changes can't pull it. It often lands on one large district, because that district's students sit together in the line.
+- **Median:** the change in the district of the middle student. Line the students up from the lowest change in their district to the highest and take the one halfway (on an exact even split, the lower of the two). A few large changes can't pull it. It often lands on one large district, because that district's students sit together in the line.
 - **Average:** every student's figure added up and divided by the number of students. A few large changes can pull it up or down, so it can rise while most of the students are in districts that get less.
 
-**More** and **Less** are the shares of the row's students in districts whose change rounds to $1 or more, up or down.
+**More** and **Less** are the shares of the row's students in districts whose total change rounds to $1 or more, up or down.
 
 The money goes to the district, not to the student. The figures don't show what is spent on any student, or how a district uses its money.
 

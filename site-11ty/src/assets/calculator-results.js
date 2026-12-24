@@ -311,10 +311,10 @@ function getStudentCount(d, key) {
   return Number.isFinite(child) ? child : d.counts.cur.sped;
 }
 // the change in the district of the middle student: the first, from the lowest, to reach half the students
-/** @param {{id: string, count: number, each: number}[]} list @param {number} students */
+/** @param {{count: number, each: number}[]} list @param {number} students */
 function computeStudentMedian(list, students) {
   let counted = 0;
-  const sorted = [...list].sort((a, b) => a.each - b.each || a.id.localeCompare(b.id));
+  const sorted = [...list].sort((a, b) => a.each - b.each);
   const middle = sorted.find((x) => {
     counted += x.count;
     return counted >= students / 2;
@@ -335,7 +335,7 @@ export function buildStudentRows(rows, districts) {
       .map((d) => {
         const x = /** @type {Row} */ (byId.get(d.id));
         const change = x.total - x.odeTotal;
-        return { id: d.id, count: getStudentCount(d, key), change, each: change / d.admr.cur };
+        return { count: getStudentCount(d, key), change, each: change / d.admr.cur };
       });
     const students = computeSum(list, (x) => x.count);
     const countIn = (way) =>

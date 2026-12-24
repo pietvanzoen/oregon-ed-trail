@@ -83,7 +83,7 @@ function checkStudents(picks, rows, items, changes, cap) {
     const plain = item.replace(/<[^>]+>/g, "");
     const middle =
       getDirection(x.median) === 0
-        ? "district changes by less than $1;"
+        ? "district changes under $1 per student;"
         : `district gets ${said(x.median)} per student;`;
     const average = getDirection(x.perStudent) === 0 ? "less than $1" : said(x.perStudent);
     assert.ok(plain.includes(middle), item);

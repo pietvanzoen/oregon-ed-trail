@@ -544,7 +544,7 @@ function renderStudentItem(x) {
     : "none are in districts that change";
   const middle =
     getDirection(x.median) === 0
-      ? "changes by less than $1"
+      ? "changes under $1 per student"
       : `gets <span${renderToneAttr(x.median)}>${formatMoreLess(x.median)} per student</span>`;
   return `<li><strong>${STUDENT_NAMES[x.key].bullet}</strong> (${formatCount(x.students)}): ${where[0].toUpperCase()}${where.slice(1)}. The middle student's district ${middle}; the average is ${formatMoreLess(x.perStudent)}.</li>`;
 }
