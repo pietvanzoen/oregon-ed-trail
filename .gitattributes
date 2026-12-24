@@ -19,7 +19,7 @@ sources/_queue.csv merge=union
 sources/_manifest.jsonl merge=union
 sources/_versions_log.csv merge=union
 
-# Two branches that both bump the plugin's version: the merge takes the higher one plus one patch step. Needs `make
-# merge-driver` in the clone (the merge-main-into-prs Action runs it); without it git stops on the conflict as before.
+# Two branches that both bump the plugin's version: the merge sets a new one, a patch step above both. Needs
+# `make merge-driver` in the clone (the merge-main-into-prs Action runs it); without it git stops on the conflict as before.
 # Why: adr/20261224-2100-merge-driver-for-plugin-version.md
 .claude/plugins/fund-oregon-schools/.claude-plugin/plugin.json merge=plugin-version

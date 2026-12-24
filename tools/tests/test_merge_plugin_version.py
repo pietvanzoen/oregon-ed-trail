@@ -8,16 +8,18 @@ from helpers import TOOLS
 from merge_plugin_version import set_next_version
 
 ROOT = os.path.dirname(TOOLS)
+# No GIT_* from a hook (GIT_DIR would point these commands at the real repo) and no personal git settings.
+ENV = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")} | {"GIT_CONFIG_GLOBAL": os.devnull}
 PLUGIN = ".claude/plugins/fund-oregon-schools/.claude-plugin/plugin.json"
 
 
-def plugin(version, description="Skills", name="fos"):
-    return f'{{\n  "name": "{name}",\n  "version": "{version}",\n  "description": "{description}"\n}}\n'
+def plugin(version, description="Skills"):
+    return f'{{\n  "name": "fos",\n  "version": "{version}",\n  "description": "{description}"\n}}\n'
 
 
 class SetNextVersion(unittest.TestCase):
-    def check(self, base, ours, theirs, want):
-        assert set_next_version([plugin(v) for v in (base, ours, theirs)]) == [plugin(v) for v in want]
+    def check(self, base, ours, theirs, want, taken=()):
+        assert set_next_version([plugin(v) for v in (base, ours, theirs)], taken) == [plugin(v) for v in want]
 
     def test_both_sides_bumped(self):
         self.check("0.8.3", "0.8.4", "0.8.5", ["0.8.6"] * 3)
@@ -26,10 +28,13 @@ class SetNextVersion(unittest.TestCase):
         self.check("0.8.8", "0.8.9", "0.8.10", ["0.8.11"] * 3)  # numbers, not text: 10 is higher than 9
         self.check("0.8.3", "0.9.0", "0.8.7", ["0.9.1"] * 3)
 
+    def test_skips_versions_on_other_branches(self):
+        self.check("0.8.3", "0.8.4", "0.8.5", ["0.8.8"] * 3, taken=[(0, 8, 2), (0, 8, 7)])
+
     def test_left_alone(self):
         self.check("0.8.3", "0.8.3", "0.8.4", ["0.8.3", "0.8.3", "0.8.4"])  # one side bumped: git takes the bump
         self.check("0.8.3", "0.8.4-beta", "0.8.5", ["0.8.3", "0.8.4-beta", "0.8.5"])  # not a plain x.y.z
-        assert set_next_version(["", plugin("0.8.4"), plugin("0.8.5")]) == ["", plugin("0.8.4"), plugin("0.8.5")]
+        assert set_next_version(["", plugin("0.8.4"), plugin("0.8.5")], []) == ["", plugin("0.8.4"), plugin("0.8.5")]
 
 
 class GitMerge(unittest.TestCase):
@@ -45,10 +50,11 @@ class GitMerge(unittest.TestCase):
         self.git("init", "-q", "-b", "main")
         self.git("config", "user.name", "t")
         self.git("config", "user.email", "t@example.com")
-        subprocess.run(["make", "-s", "merge-driver"], cwd=self.root, check=True)
+        subprocess.run(["make", "-s", "merge-driver"], cwd=self.root, env=ENV, check=True)
 
     def git(self, *args, check=True):
-        return subprocess.run(["git", *args], cwd=self.root, check=check, capture_output=True, text=True).returncode
+        r = subprocess.run(["git", *args], cwd=self.root, env=ENV, check=check, capture_output=True, text=True)
+        return r.returncode
 
     def commit(self, text):
         with open(os.path.join(self.root, PLUGIN), "w", encoding="utf-8") as f:
@@ -65,12 +71,31 @@ class GitMerge(unittest.TestCase):
         self.commit(theirs)
         self.git("checkout", "-q", "pr")
         code = self.git("merge", "-q", "--no-edit", "main", check=False)
+        return code, self.read()
+
+    def read(self):
         with open(os.path.join(self.root, PLUGIN), encoding="utf-8") as f:
-            return code, f.read()
+            return f.read()
 
     def test_version_conflict_resolves(self):
         got = self.merge(plugin("0.8.3"), plugin("0.8.4"), plugin("0.8.5", "New skills"))
         assert got == (0, plugin("0.8.6", "New skills")), got
+
+    def test_two_waiting_prs_get_different_versions(self):
+        self.commit(plugin("0.8.3"))
+        for pr in ("a", "b"):
+            self.git("checkout", "-q", "-b", pr, "main")
+            self.commit(plugin("0.8.4"))
+            self.git("update-ref", f"refs/remotes/origin/{pr}", pr)
+        self.git("checkout", "-q", "main")
+        self.commit(plugin("0.8.5"))
+        got = []
+        for pr in ("a", "b"):  # what the merge-main-into-prs Action does; its push updates origin/<branch>
+            self.git("checkout", "-q", pr)
+            self.git("merge", "-q", "--no-edit", "main")
+            self.git("update-ref", f"refs/remotes/origin/{pr}", pr)
+            got.append(self.read())
+        assert got == [plugin("0.8.6"), plugin("0.8.7")], got
 
     def test_other_conflict_stays(self):
         code, text = self.merge(plugin("0.8.3"), plugin("0.8.4", "Mine"), plugin("0.8.5", "Theirs"))

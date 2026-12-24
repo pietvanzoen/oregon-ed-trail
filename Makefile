@@ -47,4 +47,4 @@ adrs: ## List the decision records: file, decision (its heading) and whether it'
 	@awk 'FNR == 1 { t = substr($$0, 3) } /^Status:/ { s = /^Status: superseded|Superseded by/ ? "  (superseded)" : ""; print FILENAME "  " t s; nextfile }' adr/2*.md
 
 merge-driver: ## Set up this clone to merge plugin version bumps on its own (.gitattributes; tools/merge_plugin_version.py)
-	@git config merge.plugin-version.driver "python3 tools/merge_plugin_version.py %O %A %B"
+	@git config merge.plugin-version.driver "python3 tools/merge_plugin_version.py %O %A %B %P"

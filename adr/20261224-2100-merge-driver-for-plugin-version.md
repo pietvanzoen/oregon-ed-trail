@@ -11,7 +11,9 @@ version lines, which breaks the JSON.
 ## Decision
 `.gitattributes` sends `plugin.json` to `tools/merge_plugin_version.py`. When both sides changed the version, it takes
 the higher one plus one patch step (0.8.4 and 0.8.5 give 0.8.6); main's own version would leave claude.ai on the copy it
-already has, without the PR's skill changes. git's normal merge does the rest of the file, so any other conflict still
+already has, without the PR's skill changes. It steps from the highest version on any origin branch, so two PRs waiting
+at once get different versions (0.8.6 and 0.8.7): with the same one, the second would merge cleanly and never reload.
+Version numbers can therefore skip. git's normal merge does the rest of the file, so any other conflict still
 stops. `make merge-driver` writes the one line of `git config` a driver needs. The `merge-main-into-prs` Action runs it,
 and so do sessions, before merging main (`fos-work-issue` `steps/pr.md`).
 
@@ -22,9 +24,9 @@ Limits:
 - GitHub's merge button, "Update branch" and conflict check ignore the driver, as they ignore union, so a PR shows as
   conflicting until the Action runs.
 - git reads the attribute from the branch being merged into, so a PR branch cut before this needs one more merge by hand.
-- git calls a driver only when both sides' files differ from the base and from each other. Two PRs that make the same
-  bump and no other change to the file merge cleanly with no new version, so the second PR's skill changes don't reload
-  until the next bump. That was already so.
+- git calls a driver only when both sides' files differ from the base and from each other. Two PRs whose authors pick the
+  same version by hand merge cleanly with no new version, so the second PR's skill changes don't reload until the next
+  bump. That was already so.
 
 ## Options weighed
 - **Merge driver** (chosen): a short script, and a clone without it is no worse off.
