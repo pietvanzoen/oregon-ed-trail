@@ -5,8 +5,8 @@ description: >
   State money for online charter school students goes through sponsoring districts, which generally pass on
   at least 80% through grade 8 and 95% in high school.
 summary: >
-  Online charter schools are public schools, usually sponsored by a school district. State money for their students goes
-  to the sponsoring district, which must pass on a minimum share and can keep the rest.
+  Online charter schools are public schools run under an agreement with a sponsor, usually a school district. State
+  money for their students goes first to that district, which must pass on a minimum share and can keep the rest.
 group: How it's shared
 parent: formula
 ---
@@ -19,11 +19,11 @@ from the district in reply to a public records request (issue #46).
 
 ## Analysis
 
-When a student moves to an online charter school, most of the formula money for that student moves from their home
-district to the district that sponsors the school. The sponsor must pass on most of it to the school and can keep the
-rest. The archive shows how much is kept for only one school.
+When a student moves to an online charter school that another district sponsors, most of the formula money for that
+student moves from the home district to the sponsoring district. The sponsor must pass on most of it to the school and
+can keep the rest. The archive has the payment terms for only one school.
 
-### An online charter is a public school that a school district sponsors
+### An online charter is a public school, usually sponsored by a school district
 
 A charter school is a public school run under a written agreement with a sponsor [SRC:legislature/ors/ors338.html]
 (ORS 338.005), generally a school district [SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.33]. An
@@ -31,9 +31,9 @@ online charter, which the law calls a virtual public charter school, is one that
 primarily serve students in a physical location [SRC:legislature/ors/ors338.html] (ORS 338.005(5)). Families choose to
 enroll, and students from other districts can attend if there's space [SRC:legislature/ors/ors338.html] (ORS 338.125).
 
-A family doesn't need its own district's approval unless more than 3% of the students who live there already attend
-online charters the district doesn't sponsor. Then the district may say no, and the family can appeal to the State
-Board of Education [SRC:legislature/ors/ors338.html] (ORS 338.125).
+A family must notify its own district but doesn't need its approval, unless more than 3% of the students who live
+there already attend online charters the district doesn't sponsor. Then the district may say no, and the family can
+appeal to the State Board of Education [SRC:legislature/ors/ors338.html] (ORS 338.125). This is known as the 3% rule.
 
 ### The state money goes to the sponsoring district, not the one where the student lives
 
@@ -42,114 +42,126 @@ charter is located, and the money for them goes to that district first [SRC:legi
 338.155(1)). So when a student leaves a neighborhood school for an online charter sponsored elsewhere, most of the
 formula money for that student moves to the sponsoring district.
 
-In 2025-26 the main grant ran from $10,801 [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.191] to $11,397
-[SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.93] per weighted student among districts that sponsor online
-charters. A weighted count gives extra weight to students who cost more to serve [SRC:legislature/ors/ors327.html]. The
-grant is mostly money that moves between districts rather than a new cost to the state.
+The amount depends on the district. The General Purpose Grant, the main part of a district's formula money, ran from
+$10,801 [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.191] to $11,397
+[SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.93] per weighted student in 2025-26 among districts that sponsor
+online charters, the Oregon Department of Education estimated in May 2026. A weighted count gives extra weight to
+students who cost more to serve [SRC:legislature/ors/ors327.html].
 
-### For most students, a sponsor can keep up to 20% through grade 8 and 5% in high school
+### Outside special education, a sponsor can keep up to 20% through grade 8 and 5% in high school
 
-By law a sponsoring district must pass on at least 80% of its grant per weighted student for kindergarten through
-grade 8, and 95% for high school [SRC:legislature/ors/ors338.html] (ORS 338.155(2)). The same minimums apply to
-charters that teach in person. For students in special education the minimums are lower, at 40% and 47.5%
-[SRC:legislature/ors/ors338.html] (ORS 338.165), so a sponsor can keep more of that money.
+By law a sponsoring district must pass on at least 80% of its General Purpose Grant per weighted student for
+kindergarten through grade 8, and 95% for high school. The same minimums apply to charters that teach in person
+[SRC:legislature/ors/ors338.html] (ORS 338.155(2)). For students in special education the minimums are lower, at 40%
+and 47.5%, unless the two sides negotiate a different split. The district must identify and evaluate those students
+[SRC:legislature/ors/ors338.html] (ORS 338.165).
 
-Each school's contract sets the actual split, and it can be more generous to the school. If every contract paid
-exactly the general minimums, sponsors would have kept about $36 million in 2025-26, by our estimate
-[DER:virtual_charters/sponsor_keep_gradesplit_2025_26]. That uses each school's enrollment by grade and leaves out the
-lower special-education minimums.
+Each school's contract sets the actual split, and it can be more generous to the school
+[SRC:legislature/ors/ors338.html] (ORS 338.155(2), (7)). If every contract paid exactly the general minimums, sponsors
+would have kept about $36 million in 2025-26, by our estimate [DER:virtual_charters/sponsor_keep_gradesplit_2025_26].
+That uses each school's enrollment by grade. It leaves out the lower special-education minimums, which could let
+sponsors keep more.
 
-The archive has payment terms for one school, Baker Web Academy, the largest online charter by student count
-[SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.1]
+The archive has payment terms for one school, Baker Web Academy, the largest online charter by student count in
+2025-26 [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.1]
 [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.2]. The Baker School District 5J's 2025-26
-agreement pays it the general minimums, 80% and 95%
+agreement set its pay at the general minimums, 80% and 95%
 [SRC:districts/baker-5j/2025-26_service-agreement_baker-charter-schools.pdf p.1]. By our estimate the district kept
-about $5.6 million, or 12.7% [DER:virtual_charters/bwa_keep_under_agreement_2025_26]
-[DER:virtual_charters/bwa_keep_share_2025_26], and passed on about $38.3 million
-[DER:virtual_charters/bwa_passed_through_2025_26]. That uses the school's fall 2025 enrollment by grade.
+about $5.6 million, or 12.7%, of the grant money for the academy's students that year
+[DER:virtual_charters/bwa_keep_under_agreement_2025_26] [DER:virtual_charters/bwa_keep_share_2025_26]. That uses the
+school's fall 2025 enrollment by grade.
 
-Under the same agreement the district provides special-education services to the academy and a second charter, Baker
-Early College, at an estimated cost of $3,435,625
+Under the same agreement the district was to provide special-education services to the academy and a second charter,
+Baker Early College, at an estimated cost of $3,435,625
 [SRC:districts/baker-5j/2025-26_service-agreement_baker-charter-schools.pdf p.1]. The agreement doesn't say how much
-of that cost is the academy's.
+of that is for the academy or which money pays for it, apart from up to $56,100 the academy was to cover for a new
+position.
 
-### Online charters have about 4% of Oregon's students and $257 million a year
+### Online charters had about 4% of Oregon's public school students in 2025-26, and about $257 million by our estimate
 
-In 2025-26 the 20 online charters in the Oregon Department of Education's report had about 4.2% of the statewide
-student count [DER:virtual_charters/admr_share_2025_26]. About $257 million of state and local formula money was
-attributable to their students, by our estimate [DER:virtual_charters/gpg_attributable_2025_26]. That multiplies each
-school's weighted count by its sponsor's grant. The department says it doesn't publish a figure of its own, because
-the money flows through the sponsoring districts
+In 2025-26 the 20 online charters in the department's report had about 4.2% of the statewide student count
+[DER:virtual_charters/admr_share_2025_26]. About $257 million of state and local formula money was attributable to
+their students, by our estimate, before sponsors kept a share [DER:virtual_charters/gpg_attributable_2025_26]. That
+multiplies each school's weighted count by its sponsor's grant. The department says it doesn't publish a figure of its
+own, because the money flows through the sponsoring districts
 [SRC:ode/correspondence/2026-11-24_ode-ssf-coordinator-reply_charter-schools-rate.txt].
 
-Some small districts sponsor schools larger than themselves. Fossil's online charter has a weighted count of 3,347.06,
-against 193.00 for the district's own [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.1]
-[SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.2].
+A sponsor can be smaller than its online charter. Baker Web Academy had a weighted count of 3,915.32 in 2025-26,
+against 2,241.97 for the Baker School District 5J without its charters
+[SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.1].
 
-News reports may give larger numbers. The Oregon Journalism Project counts about 31,000 students, roughly 6%, in all
-of the state's online programs, not only charters [NEWS:NEWS-20261103-wweek-1]. Its main example, Nyssa's program, is
-run by the district with a for-profit company [NEWS:NEWS-20261103-wweek-1] and isn't in the department's report
-[SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.1]
-[SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.2].
+Other reports give larger numbers because they count more than online charters. In November 2026 the Oregon Journalism
+Project reported about 31,000 students, roughly 6%, in all of the state's online programs
+[NEWS:NEWS-20261103-wweek-1]. The 2026 Quality Education Model report counts 27,978 students, or 5.2%, in virtual
+schools in 2024-25 [SRC:ode/qec/2026_qem_report.pdf p.16] and doesn't say how it defines one.
 
 ### A move can also change what other districts get
 
-Moving a student mostly shifts money from one district to another, but three things can change every district's share:
+Moving a student mostly shifts money from one district to another. But every district's share can change if the
+statewide weighted count does, because the same money is then divided by more or fewer weighted students. That can
+happen in at least three ways:
 
-- A student who was homeschooled or in private school is new to the state count, so the same money is spread over more
-  students.
-- A district's formula count is the higher of this year's and last year's [SRC:legislature/ors/ors327.html] (ORS
-  327.013(1)) [SRC:ode/qec/2026_qem_report.pdf p.114]. So a student can still count at home while the sponsor counts
-  them this year.
+- A student who was homeschooled or in private school is new to the count.
+- A district's weighted count for the formula is the higher of this year's and last year's
+  [SRC:legislature/ors/ors327.html] (ORS 327.013(1)) [SRC:ode/qec/2026_qem_report.pdf p.114]. So a student can still
+  count at home while the sponsor counts them this year. For sponsors whose own enrollment is falling, the online
+  charter's count is calculated separately, which limits this [SRC:legislature/ors/ors338.html] (ORS
+  338.155(1)(c)(C)).
 - An online charter is assumed to have the same poverty rate as its sponsor [SRC:legislature/ors/ors338.html] (ORS
-  338.157). If that is higher than in the students' home districts, the statewide weighted count rises; if it is
-  lower, the count falls.
+  338.157). If that is higher than in the students' home districts, the statewide count rises; if it is lower, the
+  count falls.
 
 The archived documents don't show how large any of these is.
 
-### The debate is about sponsors' incentives and how easy it should be to enroll
+### The debate is about sponsors' incentives, and most 2025 bills would have widened access
 
 A 2017 audit by the Secretary of State looked at three statewide online charters that contracted with for-profit firms
-[SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.36]. It found that sponsors' fees rise with enrollment,
-"providing an incentive for districts to allow the schools to grow"
-[SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.37]. District officials told the auditors the fees also
-benefit students who don't attend the online schools
-[SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.36]. One sponsor used the money to add district staff,
-in part for oversight [SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.37].
+[SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.36]. It found that the oversight fees, the share
+sponsors keep, rise with enrollment, "providing an incentive for districts to allow the schools to grow". It cited
+warnings that this may dissuade districts from holding the schools accountable for low performance
+[SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.37].
 
-The audit recommended higher standards for sponsors
-[SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.40]. A 2019 follow-up found that hadn't been done
+District officials told the auditors the fees also benefit students who don't attend the online schools
+[SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.36]
+[SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.37]. One sponsor used the money to add district staff,
+in part for oversight [SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.37]. The Oregon Journalism
+Project also reports families who say online school works for them [NEWS:NEWS-20261103-wweek-1].
+
+The audit recommended that the department work with the Legislature to raise standards for sponsors
+[SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.40]. A March 2019 follow-up found that hadn't been done
 [SRC:fiscal/sos/2019-12_alternative-and-online-education-follow-up.pdf p.8].
 
 In 2025, six bills would have changed online charters' rules or funding. None left committee
 [SRC:legislature/bills/2025R1_HB3444_overview.html] [SRC:legislature/bills/2025R1_HB2583_overview.html]
 [SRC:legislature/bills/2025R1_HB2144_overview.html] [SRC:legislature/bills/2025R1_SB562_overview.html]
 [SRC:legislature/bills/2025R1_SB633_overview.html] [SRC:legislature/bills/2025R1_SB647_overview.html]. Counting
-amendments, five would have widened access or funding, and House Bill 2144 would have changed how the 3% rule is
-administered [SRC:legislature/bills/2025R1_HB2144_introduced.pdf p.1]. The five:
+proposed amendments, five would have widened access or funding, and House Bill 2144 would have changed how the 3% rule
+is administered [SRC:legislature/bills/2025R1_HB2144_introduced.pdf p.1]. The five:
 
 - Senate Bills 562 and 633 would have removed the 3% rule [SRC:legislature/bills/2025R1_SB562_introduced.pdf p.1]
   [SRC:legislature/bills/2025R1_SB633_introduced.pdf p.1], and Senate Bill 647 would have raised it to 5%
   [SRC:legislature/bills/2025R1_SB647_introduced.pdf p.1].
-- House Bill 3444, as amended, would have made sponsors pass on 95% in every grade
+- Two proposed amendments to House Bill 3444 would have raised the minimum through grade 8 from 80% to 95%, the high
+  school rate, and opened Student Investment Account grants to online charters
   [SRC:legislature/olis/2025R1/294106_hb3444-staff-measure-summary.pdf p.1]
   [SRC:legislature/olis/2025R1/294106_hb3444-staff-measure-summary.pdf p.2].
-- House Bill 2583 would have let some online charters apply for Student Investment Account grants
-  [SRC:legislature/bills/2025R1_HB2583_introduced.pdf p.1], which they can't now
+- House Bill 2583 would have opened those grants, state money for students' mental health and academic outcomes, to
+  some or all online charters [SRC:legislature/bills/2025R1_HB2583_introduced.pdf p.1]
+  [SRC:legislature/olis/2025R1/297340_hb2583-staff-measure-summary.pdf p.1]. They can't apply now
   [SRC:ode/charter/2027-29_sia-virtual-charter-list.pdf p.1].
 
-Gov. Tina Kotek told the Oregon Journalism Project she "is actively reviewing the state's current approach to virtual
-education" [NEWS:NEWS-20261103-wweek-1]. Her 2027-29 budget, released Dec. 1, 2026
-[SRC:gov/press/2026-12-01_unveils-2027-29-budget.html], names no online charter item in its education section or
-summary book [SRC:gov/budget/2027-29_gb_education.pdf]
+In a statement published Nov. 3, 2026, Gov. Tina Kotek said she "is actively reviewing the state's current approach to
+virtual education" [NEWS:NEWS-20261103-wweek-1]. As of Dec. 1, 2026, the archive has no proposal from Kotek on online
+charters. Her recommended 2027-29 budget, released that day [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html],
+names no online charter item in its education section or summary book [SRC:gov/budget/2027-29_gb_education.pdf]
 [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf].
 
 ### Still to find
 
 - What the charters' operators spend the money on, and how their students do.
-- What the sponsoring districts keep for Fossil Charter School and Oregon Charter Academy. Public records requests
-  have been made.
-- A 2026-27 agreement for Baker: the archived one runs through June 30, 2026
+- What the sponsoring districts keep for Fossil Charter School and Oregon Charter Academy. Public records requests are
+  open.
+- A 2026-27 agreement for Baker, if there is one: the archived one runs through June 30, 2026
   [SRC:districts/baker-5j/2025-26_service-agreement_baker-charter-schools.pdf p.2].
 - A status report on the Secretary of State's audit later than the 2019 follow-up.
 
@@ -363,8 +375,10 @@ summary book [SRC:gov/budget/2027-29_gb_education.pdf]
 - It says the three statewide virtual charters that contracted with for-profit firms were sponsored by relatively
   small districts that received oversight fees of up to $1 million a year, which district officials told the auditors
   also benefit district students not attending the online schools
-  [SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.36]. The fees rise with the schools' enrollment,
-  "providing an incentive for districts to allow the schools to grow"
+  [SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.36]
+  [SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.37]. The fees rise with the schools' enrollment,
+  "providing an incentive for districts to allow the schools to grow", and the audit cites warnings from researchers and
+  national charter groups that this may dissuade districts from holding the schools accountable for low performance
   [SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.37].
 - It found district monitoring varied and was low for two of the three schools; the district with relatively
   strong oversight had annual outside reviews and used fee revenue to add district staff, in part for oversight
