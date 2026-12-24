@@ -122,7 +122,7 @@ Search open issues first (`gh api "search/issues?q=repo:pietvanzoen/oregon-ed-tr
 and add to an existing issue rather than opening a duplicate.
 
 - **Document not out yet**: title says what to archive and analyse; body has `Waits for: <document>, expected <date>`
-  (a date from an official page, or "unknown" with where you looked), where it will appear, and what to do once
+  (a date from an official page, or "unknown" with where you looked and a `Recheck: <date>` line two weeks out), where it will appear, and what to do once
   it's out. Labels `research` and `blocked`.
 - **Question worth researching**: write the body so the issue can pass `RESEARCH.md`'s `next` checks:
   `Question:` (one sentence a reader could ask), `Topic: <slug>` (required for a new issue; an older issue's `Serves: <id>`

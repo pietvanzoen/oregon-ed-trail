@@ -12,7 +12,10 @@ Archived files are cited as `[SRC:<path under sources/> p.<page>]` (`.claude/rul
        meeting's API record `legislature/olis/<session>/meeting_<committee code>_<YYYY-MM-DD-HHMM>.json` (both queued by
        `tools/olis_calendar.py`)
      - `legislature/bills/` measure text and staff measure summaries
-     - `legislature/press/` caucus and committee press releases; `legislature/appointments/` committee assignment memos;
+     - `legislature/press/` caucus and committee press releases; `legislature/newsletters/` a legislator's email
+       newsletter, as `<member>_<YYYY-MM-DD>_<slug>.html` (`<member>`: the member site's path, as in
+       `oregonlegislature.gov/<member>`, which is also the id in `analysis/people/people.csv`);
+       `legislature/appointments/` committee assignment memos;
        `legislature/social/` an official's own social media post, caption text saved by hand, only as a last resort
        (see "Social media posts" below);
        `legislature/members/` legislators' official member pages and the member listings that link to them, and
@@ -47,7 +50,8 @@ Archived files are cited as `[SRC:<path under sources/> p.<page>]` (`.claude/rul
 
 ## Social media posts
 A social media post is a lead, not a source: the archive doesn't monitor social media, so citing the posts someone
-happened to see would give a partial record. Find what the post points at (a hearing, a press release, a letter, a
+happened to see would give a partial record. (An official's YouTube channel of recordings is different: the watcher
+reads its feed, and a recording saved from it is a source like any other video.) Find what the post points at (a hearing, a press release, a letter, a
 news report quoting the person) and archive that, citing it instead of the post. Only an official's or
 organization's own post, and only when no other venue records the claim, may be archived (caption text, exact, saved
 by hand under `legislature/social/` or the poster's folder) and cited; once another venue records it, cite that and
