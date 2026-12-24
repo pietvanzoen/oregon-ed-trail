@@ -26,7 +26,7 @@ have the same minimum payment rates, including the lower special-education minim
 
 ### The department says the minimums use the grant per extended weighted student, not the Charter Schools Rate
 
-Despite its label, the Charter Schools Rate is not the base for the minimum payments a sponsoring district must pass
+The Charter Schools Rate is not the base for the minimum payments a sponsoring district must pass
 on under ORS 338.155 (80% of the grant per weighted student for K-8, 95% for high school)
 [SRC:legislature/ors/ors338.html], the department says: that base is the grant per extended weighted student, the line
 titled "General Purpose Grant per Extended ADMw" on each district's estimate
@@ -78,7 +78,7 @@ In fall 2025, 61.6% of the 20 report charters' students were in K-8 [DER:virtual
 each school's own split, sponsors would keep about $36 million at the general minimums (80% for K-8, 95% for high
 school), by our estimate [DER:virtual_charters/sponsor_keep_gradesplit_2025_26]. Contracts may pay more than the
 minimum, which would lower that; the lower special-education minimums mean sponsors could keep more, though that part
-comes with the sponsor's duty to identify and serve those students [SRC:legislature/ors/ors338.html] (ORS 338.165).
+comes with the sponsor's duty to identify and evaluate those students [SRC:legislature/ors/ors338.html] (ORS 338.165).
 
 At the general minimums, with Oregon Charter Academy's grade split, Santiam Canyon, its sponsor, would keep about $3.9
 million a year, by our estimate [DER:virtual_charters/orca_keep_at_minimum_2025_26]. S&P Global Ratings' April 2026
@@ -121,7 +121,7 @@ follow-up found sponsor standards had not been raised
 The Oregon Journalism Project's figures (about 31,000 students in "online programs", 76 virtual schools) are as of the
 article (November 2026) and use its own definitions [NEWS:NEWS-20261103-wweek-1], so they are not comparable
 one-for-one with the charter student count. The Quality Education Model report doesn't say how it defines a virtual
-school, so its count of 52 [SRC:ode/qec/2026_qem_report.pdf p.16] isn't either.
+school, so its 52 schools [SRC:ode/qec/2026_qem_report.pdf p.16] aren't comparable with the 20 charters.
 
 Nyssa's online program, the Oregon Journalism Project's main example, is set up by the district with a for-profit
 company [NEWS:NEWS-20261103-wweek-1] and isn't in the department's virtual charter report
@@ -204,7 +204,7 @@ None of these can be sized from the archived documents.
   Department of Education [SRC:legislature/ors/ors338.html] (ORS 338.155(3), (5)). For students eligible for special
   education, the payment per weighted student attributable to the student must be at least 40% (K-8) or 47.5% (9-12)
   of the grant, unless the district and the charter negotiate an alternative distribution case by case; the district
-  in which the charter is located identifies, evaluates and serves those students [SRC:legislature/ors/ors338.html]
+  in which the charter is located identifies and evaluates those students [SRC:legislature/ors/ors338.html]
   (ORS 338.165(1), (2), (4)).
 - **Which count.** The minimums are shares of the district's "General Purpose Grant per ADMw as calculated under ORS
   327.013" [SRC:legislature/ors/ors338.html] (ORS 338.155(2)). ORS 327.013 calculates the General Purpose Grant on
