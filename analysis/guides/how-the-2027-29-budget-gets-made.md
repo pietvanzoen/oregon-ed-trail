@@ -77,13 +77,51 @@ seven subcommittees [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.
   General Fund and Lottery amounts in the final bill are the ones staff recommended in May
   [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.3] [SRC:legislature/bills/2025R1_SB5516_enrolled.pdf p.1].
 
-The 2027 deadlines weren't set as of September 2026. Based on 2025, an explainer by the Oregon Public Defense
-Commission expects fiscal decisions in April and May and final votes in June
-[SRC:reference/2026-09-30_opdc-navigating-2027-session.pdf p.4].
+The Secretary of the Senate's 2027 calendar gives committee deadlines in April and May and aims for adjournment on
+June 17, with the dates subject to the Legislature adopting them by resolution [SRC:legislature/calendar/2027_session-calendar.pdf p.1]. The committee deadlines don't
+apply to joint committees such as Ways and Means [SRC:legislature/calendar/2027_session-calendar.pdf p.1]. [How a bill moves](#how-a-bill-moves), below, lists them.
 
 The Legislature doesn't have to adopt the Governor's figure. For 2025-27 it did. Kotek recommended $11.36 billion for
 the State School Fund, and the Legislature adopted $11.36 billion
 [SRC:gov/press/2024-12-02_releases-2025-27-budget.html] [SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1].
+
+### How a bill moves {#how-a-bill-moves}
+
+A bill has to pass the House and the Senate in identical form before it goes to the Governor [SRC:legislature/process/how-an-idea-becomes-law_page.html]. It can start in
+either chamber, except that a bill raising revenue must start in the House [SRC:legislature/constitution/oregon-constitution.html]. The stages are below, each with the
+wording the Legislature's online bill history used in the 2025 session. The 2027 dates are from the Secretary of the
+Senate's calendar and aren't final until the Legislature adopts them [SRC:legislature/calendar/2027_session-calendar.pdf p.1].
+
+1. **Introduction and first reading.** "Introduction and first reading. Referred to President's desk." or "First
+   reading. Referred to Speaker's desk." [SRC:legislature/olis/2025R1/api_2025r1_history_bills_1.json] Feb. 23 is the deadline to introduce bills; later ones count against
+   each legislator's limit [SRC:legislature/calendar/2027_session-calendar.pdf p.1].
+2. **Referral to a committee.** "Referred to Education." [SRC:legislature/olis/2025R1/api_2025r1_history_bills_1.json] A bill can be sent to a second committee after the
+   first [SRC:legislature/process/legislative-glossary_page.html].
+3. **Public hearing and work session.** "Public Hearing held." and "Work Session held." [SRC:legislature/olis/2025R1/api_2025r1_history_bills_1.json] A work session is
+   where a committee decides what the bill will say [SRC:legislature/process/legislative-glossary_page.html]. In the
+   first chamber, it must be posted by March 19 and the bill voted out by April 7. Conduct, Rules, Revenue and joint
+   committees are exempt [SRC:legislature/calendar/2027_session-calendar.pdf p.1].
+4. **Committee report.** For example, "Recommendation: Do pass with amendments." [SRC:legislature/olis/2025R1/api_2025r1_history_bills_2.json] "Printed A-Eng." means the
+   amendments are printed into a new version of the bill [SRC:legislature/process/how-an-idea-becomes-law_page.html].
+5. **Ways and Means,** for bills sent there. "Assigned to Subcommittee On Education." and "Returned to Full
+   Committee." [SRC:legislature/olis/2025R1/api_2025r1_history_bills_3.json]
+6. **Floor vote.** "Second reading." then "Third reading." with the legislator who carried the bill and "Passed." or
+   "Failed." [SRC:legislature/olis/2025R1/api_2025r1_history_bills_2.json] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_4.json] Passing takes 16 votes in the Senate and 31 in the House, more for some bills such as those
+   raising revenue [SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/constitution/oregon-constitution.html].
+7. **The other chamber** repeats the steps [SRC:legislature/process/how-an-idea-becomes-law_page.html]. Its committee deadlines are May 7 to post the work session and May 21
+   to vote the bill out [SRC:legislature/calendar/2027_session-calendar.pdf p.1].
+8. **Concurrence or conference.** If the second chamber changed the bill, the first must agree: "House concurred in
+   Senate amendments and repassed bill." [SRC:legislature/olis/2025R1/api_2025r1_history_bills_3.json] If it doesn't, a conference committee of both chambers works out one
+   version [SRC:legislature/process/how-an-idea-becomes-law_page.html].
+9. **Signatures and the Governor.** "President signed.", "Speaker signed.", then "Governor signed." or "Governor
+   vetoed." [SRC:legislature/olis/2025R1/api_2025r1_history_bills_4.json] During the session, a bill not returned within five days, not counting weekends, becomes law
+   without a signature; after adjournment the Governor has 30 days, not counting weekends, to veto [SRC:legislature/constitution/oregon-constitution.html]. A veto takes two-thirds of the
+   members present in each chamber to override [SRC:legislature/constitution/oregon-constitution.html].
+10. **Chapter number.** The law gets an Oregon Laws chapter number [SRC:legislature/process/how-an-idea-becomes-law_page.html], as in "Chapter 422, 2025 Laws." [SRC:legislature/olis/2025R1/api_2025r1_history_bills_6.json]
+
+A bill still in committee when the session adjourns is marked "In committee upon adjournment." [SRC:legislature/olis/2025R1/api_2025r1_history_bills_5.json] In 2025 the
+deadlines were different: April 9 for the first chamber and May 23 for the second
+[SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1].
 
 ## 4. Both chambers vote, and the Governor signs {#floor-votes}
 
