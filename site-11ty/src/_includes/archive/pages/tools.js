@@ -174,7 +174,6 @@ function renderGroupDetails(p, B, districts, rows) {
   const unplaced = districts.filter((_d, i) => !byLocale[i] || !bySize[i]).map((d) => d.name);
   if (unplaced.length) throw new Error(`formula calculator: no size or locale for ${unplaced.join(", ")}`);
   return (
-    `<div id="calc-tables">` +
     p.render(
       `The first table follows students: the change in their districts, per student (see the note under it). The other two add each district's change up by kind of district: by size, in resident students (ADMr) in 2026-27 ${B}, and by the locale type the National Center for Education Statistics gives each district [SRC:reference/nces/2024-25_edge-geocode-public-lea.zip]. Change, % of funding is the group's total change as a share of its formula funding, the state grant plus local revenue.`,
       "tools/formula-calculator",
@@ -203,8 +202,7 @@ function renderGroupDetails(p, B, districts, rows) {
           "tools/formula-calculator",
         )
         .replace("<p>", '<p class="calc-hint">'),
-    ) +
-    `</div>`
+    )
   );
 }
 
