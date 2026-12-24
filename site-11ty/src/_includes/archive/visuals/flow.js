@@ -59,6 +59,7 @@ export function renderFlow(v) {
     SLH = 16,
     IC = 22, // an icon above the label, and the gap under it
     ICG = 6,
+    SX = 10, // a stop line's inset from the box's left edge (wrap keeps its own right margin)
     SI = 14, // the stop mark hanging left of a stop line, and the gap after it
     SIG = 4,
     HEAD = 9; // arrowhead length, in the drawing's units; its tip sits on the path's end
@@ -84,7 +85,7 @@ export function renderFlow(v) {
       const gap = v.arrows.some((a) => own.has(a.from) && own.has(a.to)) ? ARROW_GAP : GAP;
       const bw = Math.min(200, (w - 2 * PAD - gap * (g.boxes.length - 1)) / g.boxes.length);
       const lines = g.boxes.map((b) => wrap(b.label, bw));
-      const stops = g.boxes.map((b) => (b.stop ? wrap(b.stop.label, ((bw - 8 - SI - SIG) * FS) / SFS) : []));
+      const stops = g.boxes.map((b) => (b.stop ? wrap(b.stop.label, ((bw - SX - SI - SIG) * FS) / SFS) : []));
       const stopH = (i) => (stops[i].length ? 10 + SLH * stops[i].length : 0);
       const iconH = (i) => (g.boxes[i].icon ? IC + ICG : 0);
       // every box in a group shares one label area above the tallest stop, so labels and same-row arrows line up
@@ -136,7 +137,7 @@ export function renderFlow(v) {
       // same row: side to side, at the middle of the label area, so an arrow never meets stop text
       const [x1, x2] = s.x < t.x ? [s.x + s.w, t.x - 3] : [s.x, t.x + t.w + 3];
       const y = s.y + Math.min(s.labelH, t.labelH) / 2;
-      return ["", head(`M${x1} ${y}H${x2}`) + tag((x1 + x2) / 2, y - 6, "middle")];
+      return ["", head(`M${x1} ${y}H${x2}`)];
     }
     const x1 = spread(outs[a.from], a, s.x, s.w),
       y1 = s.y + s.h,
@@ -147,10 +148,15 @@ export function renderFlow(v) {
       [sx, tx] = [x1.toFixed(1), x2.toFixed(1)];
     return [
       `<path class="${cls}" d="M${sx} ${y1}C${sx} ${mid} ${tx} ${mid} ${tx} ${y3}"/>`,
-      head(`M${tx} ${y3}V${y2}`) + tag(+tx + 6, y3 + 21, "start"),
+      // shortcut: the tag's width is estimated and its place isn't checked against the group name; move one if they meet
+      head(`M${tx} ${y3}V${y2}`) +
+        (x2 + 6 + (a.tag || "").length * SFS * 0.56 > W - M
+          ? tag(x2 - 6, y3 + 21, "end")
+          : tag(x2 + 6, y3 + 21, "start")),
     ];
   });
   const n = (x) => +x.toFixed(1);
+  const stopY = (b) => b.y + b.h - b.stopH + 4 + SFS; // the stop text's first baseline, under the rule
   return (
     `<div class="flow-svg"><svg viewBox="0 0 ${W} ${n(H)}" role="img" aria-label="${escapeHtml(v.title)}. The text version follows." focusable="false">` +
     `<defs><marker id="${v.id}-head" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="${HEAD}" markerHeight="${HEAD}" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fs-head"/></marker></defs>` +
@@ -173,8 +179,8 @@ export function renderFlow(v) {
           (b.stop.length
             ? `<path class="fs-stop-rule" d="M${n(b.x + 8)} ${n(b.y + b.h - b.stopH)}H${n(b.x + b.w - 8)}"/>` +
               // the stop mark hangs at the left, the stop text lines up after it (no width estimate needed)
-              `<use href="#i-stop" class="fs-mark" x="${n(b.x + 10)}" y="${n(b.y + b.h - b.stopH + 4 + SFS - SI + 2)}" width="${SI}" height="${SI}"/>` +
-              `<text class="fs-stop" x="${n(b.x + 10 + SI + SIG)}" y="${n(b.y + b.h - b.stopH + 4 + SFS)}">${b.stop.map((line, i) => `<tspan x="${n(b.x + 10 + SI + SIG)}"${i ? ` dy="${SLH}"` : ""}>${escapeHtml(line)}</tspan>`).join("")}</text>`
+              `<use href="#i-stop" class="fs-mark" x="${n(b.x + SX)}" y="${n(stopY(b) - SI + 2)}" width="${SI}" height="${SI}"/>` +
+              `<text class="fs-stop" x="${n(b.x + SX + SI + SIG)}" y="${n(stopY(b))}">${b.stop.map((line, i) => `<tspan x="${n(b.x + SX + SI + SIG)}"${i ? ` dy="${SLH}"` : ""}>${escapeHtml(line)}</tspan>`).join("")}</text>`
             : ""),
       )
       .join("") +

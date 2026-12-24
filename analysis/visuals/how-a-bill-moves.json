@@ -101,8 +101,8 @@
               "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_3.json]",
               "icon": "capitol",
               "stop": {
-                "label": "Stops if both chambers don't pass the same version",
-                "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/process/2025-26_house-rules_page.html] [SRC:legislature/process/2026_senate-rules.pdf p.21]"
+                "label": "Stops if both chambers don't pass the same version before the session ends",
+                "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/process/2025-26_house-rules_page.html] [SRC:legislature/process/2026_senate-rules.pdf p.21] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_5.json]"
               }
             },
             {

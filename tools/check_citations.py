@@ -27,7 +27,7 @@ legislature/members/ page its row cites, and a district label in analysis text (
 must match some people.csv row's party, district and area or the district line of a legislature/members/ page cited in its
 paragraph (not checked: that the row is the named person, or the chamber). Tags in any *source column are checked.
 Visuals (analysis/visuals/<id>.json; adr/20261125-0411-visuals-as-derived-entities.md): the id matches the file name,
-a known kind, a title and a description; a flow's rows hold groups (containers) whose spans fit its `columns`, a box's `icon` is in icons.js and its `stop` has a label and a cite, an arrow's `tag` is short; every bar points to a data row by id (data/<file>/<id>, the file's `id`
+a known kind, a title and a description; a flow's rows hold groups (containers) whose spans fit its `columns`, a box's `icon` is in icons.js and its `stop` has a label and a cite, an arrow's `tag` is short and only on an arrow into another row; every bar points to a data row by id (data/<file>/<id>, the file's `id`
 column) or a derived row (derived/<topic>/<id>) with a number; bars sit in `bars` (no panels, lines or annotations),
 with a known style, in the visual's `column` or its own; a bar's `parts` add up to it (a stacked bar without a `ref` shows its parts and no total); a pie's slices add up to their group and its groups to its `total`, and a `share` is its value over the total; {data/...} and {derived/...} in text point to
 rows with numbers; a link in a note goes to a heading in a topics/ or people/ file; every note, box and arrow is cited (or, for a box or
@@ -747,13 +747,25 @@ def check_share(rel, x, share, part, whole, errors):
         errors.append(f"{rel}: {x.get('ref')}: share {share}% isn't its value over the total")
 
 
-def check_flow_boxes(rel, boxes, arrows, errors):
-    """A flow box's optional `icon` is a name in icons.js, and its `stop` (where a path can end) is an object with a
-    label, always cited, never open; an arrow's optional `tag`, drawn on it, is at most 20 characters
-    (adr/20261224-1741-flow-stop-lines.md). Returns (what, cite) pairs for the citation check."""
+def check_flow_tags(rel, rows, arrows, errors):
+    """An arrow's optional `tag`, drawn beside its head, is at most 20 characters and only on an arrow into another row:
+    between boxes side by side it would cover them (adr/20261224-1741-flow-stop-lines.md)."""
+    row_of = {b.get("id"): n for n, r in enumerate(rows) for g in r.get("groups", []) for b in g.get("boxes", [])}
     for a in arrows:
-        if "tag" in a and not (isinstance(a["tag"], str) and 0 < len(a["tag"]) <= 20):
+        if "tag" not in a:
+            continue
+        if not (isinstance(a["tag"], str) and 0 < len(a["tag"]) <= 20):
             errors.append(f"{rel}: arrow {a.get('from')} -> {a.get('to')}: a tag is text of 20 characters at most")
+        elif row_of.get(a.get("from")) == row_of.get(a.get("to")):
+            errors.append(
+                f"{rel}: arrow {a.get('from')} -> {a.get('to')}: a tag goes only on an arrow into another row"
+            )
+
+
+def check_flow_boxes(rel, boxes, errors):
+    """A flow box's optional `icon` is a name in icons.js, and its `stop` (where a path can end) is an object with a
+    label, always cited, never open (adr/20261224-1741-flow-stop-lines.md). Returns (what, cite) pairs for the
+    citation check."""
     for b in boxes:
         if b.get("icon") is not None and b["icon"] not in icon_names():
             errors.append(
@@ -880,7 +892,8 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             for end in (a.get("from"), a.get("to")):
                 if end not in ids:
                     errors.append(f"{rel}: arrow {a.get('from')} -> {a.get('to')}: no box {end}")
-        cited += check_flow_boxes(rel, boxes, v.get("arrows", []), errors)
+        check_flow_tags(rel, v.get("rows", []), v.get("arrows", []), errors)
+        cited += check_flow_boxes(rel, boxes, errors)
         for what, x in [("box", b) for b in boxes] + [("arrow", a) for a in v.get("arrows", [])]:
             if not x.get("label"):
                 errors.append(f"{rel}: a {what} has no label")

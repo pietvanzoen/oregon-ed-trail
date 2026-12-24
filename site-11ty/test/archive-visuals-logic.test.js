@@ -348,7 +348,7 @@ describe("flow", () => {
     const tagged = { ...flow, arrows: flow.arrows.map((a) => ({ ...a, tag: "if amended" })) };
     const svg = renderFlow(tagged);
     // same row: centred above the line, (287 + 470) / 2, 50.5 - 6; across rows: right of the straight stretch, on the group name's line
-    assert.ok(svg.includes('<text class="fs-tag" x="378.5" y="44.5" text-anchor="middle">if amended</text>'));
+    assert.ok(!svg.includes('x="378.5" y="44.5"')); // never on an arrow between boxes side by side
     assert.ok(svg.includes('<text class="fs-tag" x="386" y="152" text-anchor="start">if amended</text>'));
   });
   it("spreads arrows that share a box along its edge", () => {

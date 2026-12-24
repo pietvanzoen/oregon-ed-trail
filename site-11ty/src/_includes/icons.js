@@ -39,8 +39,7 @@ const ICONS = {
     '<path d="M14 21H5V3h9l4 4v3"/><path d="M14 3v4h4"/><path d="M7.5 15c.8-1.6 1.7-1.6 2.1 0s1.3 1.6 2.1 0"/><path d="M14 21l.6-2.6 5.2-5.2a1.3 1.3 0 0 1 1.9 1.9l-5.2 5.2z"/>',
   trigger:
     '<path d="M3 13h2M8 13h2M13 13h2M19 13h2"/><path d="M3 5l5 2 4-1 3.5 9L21 19"/><circle cx="14.3" cy="13" r="1.6"/>',
-  // where a path stops: a solid grey octagon before a flow box's stop line, grey not red (the maintainer's exception to
-  // the three-page and no-warning rules)
+  // where a path stops, before a flow stop line; grey, one page: the maintainer's exception (design/README.md)
   stop: '<path d="M8.3 3h7.4L21 8.3v7.4L15.7 21H8.3L3 15.7V8.3z" fill="currentColor"/><path d="M7.5 12h9" stroke="#fff" stroke-width="2.5"/>',
   // a bill, a public hearing, a committee's work session and vote, an Oregon Laws chapter (adr/20261210-1924-one-icon-per-meaning.md)
   bill: '<path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4"/><path d="M10.5 10l-1 7M14.5 10l-1 7M8.5 12h7M8 15h7"/>',
