@@ -1,6 +1,6 @@
 # Two bumps of the plugin's version merge through a custom git merge driver
 
-Status: accepted (2026-12-24, PR pending)
+Status: accepted (2026-12-24, PR #596)
 
 ## Context
 Every PR that changes the `fund-oregon-schools` plugin bumps `version` in its `plugin.json`, because claude.ai reloads
