@@ -373,6 +373,28 @@ describe("flow", () => {
     // A: colW 756, bw 200, x = 2 + 278 = 280: 280 + 200/3 = 346.7 and 280 + 400/3 = 413.3
     assert.deepEqual(starts, ["346.7", "413.3"]);
   });
+  it("draws a box's stop line inside it, under a rule, and lists it with its source", () => {
+    const one = {
+      id: "s",
+      title: "S",
+      columns: 1,
+      rows: [
+        {
+          groups: [
+            { name: "N", span: 1, boxes: [{ id: "x", label: "Vote", stop: { label: "Stops if it fails", cite: "[SRC:t.pdf p.3]" } }] },
+          ],
+        },
+      ],
+      arrows: [],
+    };
+    const svg = renderFlow(one);
+    // box: 14 + one label line (19) + stop (10 + one 16px line) = 59 tall; the label centres in the 33 above the stop
+    assert.ok(svg.includes('<rect class="fs-box" x="280" y="34" width="200" height="59" rx="8"/>'));
+    assert.ok(svg.includes('<text class="fs-label" x="380" y="56">'));
+    assert.ok(svg.includes('<path class="fs-stop-rule" d="M288 67H472"/>'));
+    assert.ok(svg.includes('<text class="fs-stop" x="380" y="84"><tspan x="380">Stops if it fails</tspan></text>'));
+    assert.ok(buildFlowSteps(one).includes('<p class="flow-stop">Stops if it fails [SRC:t.pdf p.3]</p>'));
+  });
   it("lists each step with its source, its open question and where its arrows go", () => {
     const h = buildFlowSteps(flow);
     assert.ok(

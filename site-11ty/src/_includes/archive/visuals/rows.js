@@ -130,7 +130,7 @@ export function renderVisualText(ctx, v) {
                   (a) =>
                     `to ${escapeHtml(box[a.to].label)}: ${escapeHtml(a.label)}${a.open ? ` (${escapeHtml(a.open)})` : ""}`,
                 );
-              return `${escapeHtml(b.label)}${b.open ? ` (not yet confirmed: ${escapeHtml(b.open)})` : ""}${to.length ? li(to) : ""}`;
+              return `${escapeHtml(b.label)}${b.open ? ` (not yet confirmed: ${escapeHtml(b.open)})` : ""}${b.stop ? `. ${escapeHtml(b.stop.label)}` : ""}${to.length ? li(to) : ""}`;
             }),
           ),
       ),

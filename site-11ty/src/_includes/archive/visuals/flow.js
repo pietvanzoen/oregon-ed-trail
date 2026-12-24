@@ -24,6 +24,7 @@ export function buildFlowSteps(v) {
             (b) =>
               `<li class="flow-box${b.open ? " open" : ""}" id="${v.id}-${b.id}"><p class="flow-label"><strong>${escapeHtml(b.label)}</strong> ${b.cite || ""}</p>` +
               (b.open ? `<p class="flow-open">Not yet confirmed: ${escapeHtml(b.open)}</p>` : "") +
+              (b.stop ? `<p class="flow-stop">${escapeHtml(b.stop.label)} ${b.stop.cite || ""}</p>` : "") +
               (goes(b) ? `<ul class="flow-to">${goes(b)}</ul>` : "") +
               `</li>`,
           )
@@ -34,6 +35,7 @@ export function buildFlowSteps(v) {
 
 // The flow as one SVG drawn at build time, desktop first (on phones it scales down and readers zoom): each row of the file is a band of
 // containers (groups) side by side on a grid of `columns`, boxes sit in a row inside their container, arrows run box to box.
+// A box's optional `stop` (where a path can end) is a smaller line inside the box, under a rule, so arrows never cross it.
 // shortcut: label width is estimated at 0.56em per character, not measured; if a label overflows, shorten it or widen W
 export function renderFlow(v) {
   const ids = new Set(getFlowBoxes(v).map((b) => b.id));
@@ -49,7 +51,9 @@ export function renderFlow(v) {
     BAND = 52,
     FS = 15,
     LH = 19,
-    TOP = 32;
+    TOP = 32,
+    SFS = 13, // stop line font size and line height
+    SLH = 16;
   const colW = (W - 2 * M - GUT * (v.columns - 1)) / v.columns;
   const wrap = (t, w) =>
     t.split(" ").reduce((out, word) => {
@@ -70,10 +74,12 @@ export function renderFlow(v) {
       col += g.span;
       const bw = Math.min(200, (w - 2 * PAD - GAP * (g.boxes.length - 1)) / g.boxes.length);
       const lines = g.boxes.map((b) => wrap(b.label, bw));
-      const bh = 14 + LH * Math.max(...lines.map((line) => line.length));
+      const stops = g.boxes.map((b) => (b.stop ? wrap(b.stop.label, (bw * FS) / SFS) : []));
+      const stopH = (i) => (stops[i].length ? 10 + SLH * stops[i].length : 0);
+      const bh = Math.max(...g.boxes.map((_, i) => 14 + LH * lines[i].length + stopH(i)));
       let bx = x + (w - (g.boxes.length * bw + GAP * (g.boxes.length - 1))) / 2;
       g.boxes.forEach((b, i) => {
-        at[b.id] = { x: bx, y: y + TOP, w: bw, h: bh, lines: lines[i], open: !!b.open };
+        at[b.id] = { x: bx, y: y + TOP, w: bw, h: bh, lines: lines[i], stop: stops[i], stopH: stopH(i), open: !!b.open };
         bx += bw + GAP;
       });
       bandH = Math.max(bandH, TOP + bh + PAD);
@@ -125,7 +131,11 @@ export function renderFlow(v) {
       .map(
         (b) =>
           `<rect class="fs-box${b.open ? " open" : ""}" x="${n(b.x)}" y="${n(b.y)}" width="${n(b.w)}" height="${n(b.h)}" rx="8"/>` +
-          `<text class="fs-label" x="${n(b.x + b.w / 2)}" y="${n(b.y + (b.h - LH * b.lines.length) / 2 + FS)}">${b.lines.map((line, i) => `<tspan x="${n(b.x + b.w / 2)}"${i ? ` dy="${LH}"` : ""}>${escapeHtml(line)}</tspan>`).join("")}</text>`,
+          `<text class="fs-label" x="${n(b.x + b.w / 2)}" y="${n(b.y + (b.h - b.stopH - LH * b.lines.length) / 2 + FS)}">${b.lines.map((line, i) => `<tspan x="${n(b.x + b.w / 2)}"${i ? ` dy="${LH}"` : ""}>${escapeHtml(line)}</tspan>`).join("")}</text>` +
+          (b.stop.length
+            ? `<path class="fs-stop-rule" d="M${n(b.x + 8)} ${n(b.y + b.h - b.stopH)}H${n(b.x + b.w - 8)}"/>` +
+              `<text class="fs-stop" x="${n(b.x + b.w / 2)}" y="${n(b.y + b.h - b.stopH + 4 + SFS)}">${b.stop.map((line, i) => `<tspan x="${n(b.x + b.w / 2)}"${i ? ` dy="${SLH}"` : ""}>${escapeHtml(line)}</tspan>`).join("")}</text>`
+            : ""),
       )
       .join("") +
     `</svg></div>`

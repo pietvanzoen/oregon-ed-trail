@@ -414,7 +414,14 @@ class CheckCitations(ArchiveTest):
                         {
                             "name": "S",
                             "span": 2,
-                            "boxes": [{"id": "c", "label": "C", "cite": "[SRC:gov/test_page.html]"}],
+                            "boxes": [
+                                {
+                                    "id": "c",
+                                    "label": "C",
+                                    "cite": "[SRC:gov/test_page.html]",
+                                    "stop": {"label": "Stops", "cite": "[SRC:gov/test_page.html]"},
+                                }
+                            ],
                         }
                     ]
                 },
@@ -441,13 +448,17 @@ class CheckCitations(ArchiveTest):
             {"from": "a", "to": "c", "label": "y"},
         ]
         visual(dict(flow, id="bad-flow", arrows=bad_arrows))
+        stopless = json.loads(json.dumps(flow))
+        stopless["rows"][1]["groups"][0]["boxes"][0]["stop"] = {"label": "Ends"}
+        visual(dict(stopless, id="bad-stop"))
         visual(dict(flow, kind="pie"), "renamed")
         visual(dict(flow, id="wide", columns=1))
         self.write("analysis/data/h.csv", "a,2029-31,13,[SRC:gov/test_page.html]\n", mode="a")
         self.write("analysis/m.md", "<!-- site: visual gone -->\n", mode="a")
         r = self.run_tool("check_citations.py")
         out = r.stdout
-        assert r.returncode == 1 and out.count("ERROR") == 13, out
+        assert r.returncode == 1 and out.count("ERROR") == 15, out
+        assert "bad-stop.json: a box's stop needs a label and a cite" in out, out
         assert "wide.json: row 1's groups span more than 1 columns" in out and "wide.json: row 2's" in out, out
         assert "h.csv:4: id 'a' is empty or used twice" in out and "m.md:2: no visual gone" in out, out
         assert "bad.json: note has no citation" in out and "bar 'data/h/b' doesn't point to a row with a number" in out

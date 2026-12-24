@@ -1,0 +1,23 @@
+# A flow diagram's box can carry a "stop" line inside it
+
+Status: accepted (2026-12-24, PR #590)
+
+## Context
+The "How a bill moves" diagram needs to show where a bill can stop (no committee vote by the deadline, a failed
+floor vote, a veto). The flow renderer drew only boxes and box-to-box arrows. Each stop point needs its own citation,
+like every box and arrow.
+
+## Decision
+A flow box may have `stop` (`label`, `cite`): a smaller, muted line drawn inside the box under a thin rule, listed under
+the box in the text version and the step cards. `check_citations.py` requires both keys.
+
+## Options weighed
+- **A line inside the box** (chosen): arrows never cross it, the layout code only grows the box, and it works in every
+  row.
+- **A dead-end branch drawn under the box**, as in printed explainers: clearer at a glance, but an arrow leaving the
+  box's bottom for the next row runs through the branch, so arrows would need new routing.
+- **Extra "stops" boxes and arrows with no code change:** doubles the rows and needs a dead-end style the renderer
+  doesn't have, so a stop would look like a step.
+
+## Revisit when
+A diagram needs a stop that leads somewhere (a bill revived), or readers miss the stop lines.
