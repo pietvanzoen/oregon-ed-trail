@@ -158,16 +158,16 @@ function renderEffectsPanel(p, model) {
   )}${renderWeightEffectsTable(effects, "calc-effects")}</details>`;
 }
 
-// a table in its own details, closed until opened; head: its column names; body: its rows; note goes under the table
+// a table under its own heading; head: its column names; body: its rows; note goes under the table
 function renderGroupTable(id, caption, head, body, note = "") {
   const cells = head.map((h) => `<th scope="col">${h}</th>`).join("");
-  return `<details class="viz-fns calc-group"><summary id="${id}-h">${caption}</summary><section class="scroll" tabindex="0" aria-labelledby="${id}-h"><table class="calc-groups" aria-labelledby="${id}-h"><thead><tr>${cells}</tr></thead><tbody id="${id}">${body}</tbody></table></section>${note}</details>`;
+  return `<h3 id="${id}-h">${caption}</h3><section class="scroll" tabindex="0" aria-labelledby="${id}-h"><table class="calc-groups" aria-labelledby="${id}-h"><thead><tr>${cells}</tr></thead><tbody id="${id}">${body}</tbody></table></section>${note}`;
 }
 const STUDENT_HEAD = ["Students", "Count", "Median", "Average", "More", "Less"];
 // the size and locale tables' columns, after the first
 const GROUP_HEAD = ["Districts", "Get more", "Get less", "No change", "Total change", "Change, % of funding"];
 
-// "Who gains and loses" under the chart: the tables by kind of student and of district, each closed until opened
+// "Who gains and loses" under the chart: the tables by kind of student and of district
 function renderGroupDetails(p, B, districts, rows) {
   const bySize = districts.map((d) => getSizeGroup(d.admr.cur));
   const byLocale = districts.map((d) => getLocaleName(d.locale));
@@ -179,7 +179,6 @@ function renderGroupDetails(p, B, districts, rows) {
       `The first table follows students: the change in their districts, per student (see the note under it). The other two add each district's change up by kind of district: by size, in resident students (ADMr) in 2026-27 ${B}, and by the locale type the National Center for Education Statistics gives each district [SRC:reference/nces/2024-25_edge-geocode-public-lea.zip]. Change, % of funding is the group's total change as a share of its formula funding, the state grant plus local revenue.`,
       "tools/formula-calculator",
     ) +
-    `<p hidden><button type="button" id="calc-open-all" class="btn btn-2" aria-controls="calc-tables">Open all tables</button></p>` +
     renderGroupTable(
       "calc-by-student",
       "By kind of student",

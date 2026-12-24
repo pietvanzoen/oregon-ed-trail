@@ -29,7 +29,6 @@ import {
   filterVisibleRows,
   formatCapNote,
   formatExtYearNote,
-  formatOpenAll,
   formatSignedUsd,
   formatSpokenSummary,
   formatSumNote,
@@ -965,14 +964,4 @@ describe("renderWeightEffectsTable", () => {
     assert.equal(html.match(/<th scope="col">/g).length, 6);
     assert.match(html, /<tbody id="x"><\/tbody>/);
   });
-});
-
-describe("formatOpenAll", () => {
-  it("opens all when any table is closed", () => {
-    assert.deepEqual(formatOpenAll([true, false, true]), { next: true, label: "Open all tables", expanded: false });
-    assert.deepEqual(formatOpenAll([false, false]), { next: true, label: "Open all tables", expanded: false });
-  });
-  it("closes all when every table is open", () =>
-    assert.deepEqual(formatOpenAll([true, true]), { next: false, label: "Close all tables", expanded: true }));
-  it("opens when there are no tables", () => assert.equal(formatOpenAll([]).next, true));
 });

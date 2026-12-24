@@ -28,7 +28,6 @@ import {
   buildWorkedExample,
   filterVisibleRows,
   formatCapNote,
-  formatOpenAll,
   formatShare,
   formatSpokenSummary,
   formatSumNote,
@@ -207,23 +206,6 @@ $("calc-csv").addEventListener("click", () => {
   clearTimeout(said); // a pending summary would replace the status
   $("calc-say").textContent = `Downloaded ${name}, ${model.districts.length + 1} rows.`;
 });
-
-// "Open all tables": one button for the group tables' details, its label kept in step as each opens or closes
-const groupBoxes = [...document.querySelectorAll("#calc-tables details")];
-const openAll = $("calc-open-all");
-function updateOpenAll() {
-  const { label, expanded } = formatOpenAll(groupBoxes.map((d) => d.open));
-  openAll.textContent = label;
-  openAll.setAttribute("aria-expanded", String(expanded));
-}
-openAll.addEventListener("click", () => {
-  const { next } = formatOpenAll(groupBoxes.map((d) => d.open));
-  for (const d of groupBoxes) d.open = next;
-  updateOpenAll();
-});
-for (const d of groupBoxes) d.addEventListener("toggle", updateOpenAll);
-openAll.parentElement.hidden = false;
-updateOpenAll();
 
 for (const b of heads)
   b.addEventListener("click", () => {
