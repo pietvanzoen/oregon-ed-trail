@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Git merge driver for the plugin's plugin.json: when both sides changed the version, set the higher one plus one patch.
+"""Git merge driver for the plugin's plugin.json: when both sides changed the version, set a new one above both.
 
 Without it, every two PRs that bump the version conflict. The extra patch step makes claude.ai reload the plugin: under
-main's version it would keep main's copy of the skills. The step starts from the highest version on any origin branch, so
+main's version it would keep main's copy of the skills. The new version is one patch step above the highest on any origin branch, so
 two open PRs don't get the same one: the second would then merge cleanly with no new version. Everything else in the
 file merges as git normally would.
 
