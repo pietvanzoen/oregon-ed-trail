@@ -84,7 +84,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      The same split compared across periods, or set beside another split on the same page, is a 100% stacked bar
      instead: one bar per period with no `ref`, two to four `parts` styled `part-1` to `part-4`, each a row (two pies
      side by side compare badly, and slices near 5% are hard to read). So is a split whose parts follow an order the
-     reader needs, such as a threshold and what falls past it (the special education weight: under the 11% line, then
+     reader needs, such as a threshold and what falls past it (the special education weight: under the 11% cap, then
      waiver, then none); one bar is fine. A part may take a `share` (a derived row, printed in brackets after its
      value), which needs the bar's `ref` and is checked as a pie slice's share. Two splits of different wholes go in separate
      charts, so a shared part style never implies they're the same money. Why: `adr/20261204-0600-stacked-bar-parts.md`.
