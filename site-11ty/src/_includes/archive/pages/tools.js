@@ -187,13 +187,13 @@ function renderGroupDetails(p, B, districts, rows) {
     ) +
     renderGroupTable(
       "calc-by-size",
-      "By size",
+      "By district size",
       ["Resident students", ...GROUP_HEAD],
       renderGroups(buildGroups(rows, bySize, SIZE_NAMES)),
     ) +
     renderGroupTable(
       "calc-by-locale",
-      "By locale type",
+      "By district locale type",
       ["Locale type", ...GROUP_HEAD],
       renderGroups(buildGroups(rows, byLocale, LOCALE_NAMES)),
       p
