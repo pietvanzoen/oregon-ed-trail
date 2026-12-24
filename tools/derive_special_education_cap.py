@@ -21,7 +21,7 @@ def num(r, col):
 
 
 def above(r):
-    """Counted students past the weight ODE gives under the 11% line."""
+    """Counted students past the weight ODE gives under the 11% cap."""
     return max(0.0, num(r, "sped_child_count_2026_27") - num(r, "sped_2026_27"))
 
 
@@ -87,7 +87,7 @@ out = [
         "child_count / cap_base_admr",
         HEADCOUNT,
     ),
-    ("weight_under_cap", round(under), "ADMw", "derived", "Weight under the 11% line", "sum of sped_2026_27", ""),
+    ("weight_under_cap", round(under), "ADMw", "derived", "Weight under the 11% cap", "sum of sped_2026_27", ""),
     (
         "weight_waiver",
         round(waiver),
@@ -112,7 +112,7 @@ out = [
         "districts",
         "derived",
         "Districts whose child count is above 11% of ADMr",
-        "count of districts where child count > weight under the 11% line",
+        "count of districts where child count > weight under the 11% cap",
         HEADCOUNT,
     ),
     (
@@ -138,8 +138,8 @@ out = [
         round(over_cap),
         "students",
         "derived",
-        "Counted students above each district's 11% line",
-        "sum over districts of max(0, child count - weight under the 11% line)",
+        "Counted students above each district's 11% cap",
+        "sum over districts of max(0, child count - weight under the 11% cap)",
         HEADCOUNT,
     ),
     (
@@ -165,8 +165,8 @@ out = [
         round(under),
         "students",
         "derived",
-        "Counted students weighted under each district's 11% line",
-        "weight_under_cap: one weight for each counted student up to the line",
+        "Counted students weighted under each district's 11% cap",
+        "weight_under_cap: one weight for each counted student up to the cap",
         HEADCOUNT,
     ),
     (
@@ -174,7 +174,7 @@ out = [
         round(100 * under / count, 1),
         "percent",
         "derived",
-        "Share of the child count weighted under the 11% line",
+        "Share of the child count weighted under the 11% cap",
         "students_weighted_under / child_count",
         HEADCOUNT,
     ),
@@ -256,7 +256,7 @@ out = [
         "ADMw",
         "est",
         "Added weight at a 12% cap if waivers stay as they are",
-        "sum of min(child count, 12% of ADMr) - weight under the 11% line",
+        "sum of min(child count, 12% of ADMr) - weight under the 11% cap",
         "waiver weight unchanged and added on top; " + HEADCOUNT,
     ),
     (
@@ -266,7 +266,7 @@ out = [
         "est",
         "Added weight at a 12% cap if waiver weight counts toward it",
         "sum of max(0, min(child count, 12% of ADMr) - weight under 11% - waiver weight)",
-        "waiver weight counts toward the 12% line; " + HEADCOUNT,
+        "waiver weight counts toward the 12% cap; " + HEADCOUNT,
     ),
     (
         "cap12_on_top_value_biennium",

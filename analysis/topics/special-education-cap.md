@@ -24,15 +24,15 @@ Education's estimate of 2026-27 payments). Our calculations: `derived/special_ed
 
 The funding formula adds 1.0 to a district's weighted student count for each student eligible for special education,
 "which may not exceed 11 percent of the district's ADM without review and approval by the Department of Education"
-[SRC:legislature/ors/ors327.html]. So a district's special education students count extra only up to 11% of its
+[SRC:legislature/ors/ors327.html]. So unless the department approves more, a district's special education students count extra only up to 11% of its
 students: that is the 11% cap. Each weighted student brings the district a share of the General
 Purpose Grant, the main part of its formula money, so a special education student under the cap counts twice and one
 above it counts once.
 
 To find where the cap falls, the department compares two numbers. One is its special education child count: the
-students receiving special education services on Dec. 1. The other is the district's resident enrollment: the students
-who live in the district, averaged over the school year
-[SRC:ode/rules/oar-581-023-0100.html] [SRC:ode/accountability/statewide-annual-report-card_page.html].
+students ages 5 to 21 receiving special education services on Dec. 1. The other is the district's resident
+enrollment: the students who live in the district, averaged over the school year [SRC:ode/rules/oar-581-023-0100.html]
+[SRC:ode/accountability/statewide-annual-report-card_page.html] [SRC:legislature/ors/ors327.html].
 
 Districts whose special education students are more than 11% of their resident enrollment can get a waiver, the department's approval to weight some students above the cap. The department
 says it grants "automatic waivers based on a formula" to districts with an above-average number of special education
@@ -48,8 +48,8 @@ funding [SRC:legislature/olis/2023I1/287214_cosa-11pct-sped-cap-waiver.pdf p.1].
 
 ### In 2026-27, 161 of 197 districts count more than 11%, and about 17,500 counted students carry no special education weight
 
-Statewide, special education students are 15.9% of all students: 83,581 in the child count, out of a resident
-enrollment of 526,947 [DER:special_education_cap/child_count_share] [DER:special_education_cap/child_count]
+Statewide, special education students are about 15.9% of resident enrollment: 83,581 in the child count, out of
+526,947 [DER:special_education_cap/child_count_share] [DER:special_education_cap/child_count]
 [DER:special_education_cap/cap_base_admr]. Those are our sums from the department's November 2026 estimate for
 2026-27. The cap applies to each district separately: 11% of its enrollment now, and 12% under Gov. Tina Kotek's
 2027-29 budget [SRC:legislature/ors/ors327.html] [SRC:gov/budget/2027-29_gb_education.pdf p.2]. Counting waivers, the formula weights special education students equal to
@@ -59,7 +59,7 @@ In 161 of 197 districts the count is above 11%
 [DER:special_education_cap/districts_over_cap] [DER:special_education_cap/districts]. In those districts, 26,193
 counted students are above the 11% cap, and 17,527 of them get no special education weight
 [DER:special_education_cap/students_above_cap] [DER:special_education_cap/students_unweighted]. These figures are close, not exact: the
-child count is a headcount on one day, Dec. 1, while enrollment is an average over the school year.
+child count is the department's estimate of a headcount on one day, Dec. 1, while enrollment is an average over the school year.
 
 <!-- site: visual special-education-weight-split -->
 
@@ -102,12 +102,11 @@ education came to about 66% of the special education spending they reported in t
 
 ### Past bills to remove the cap died; 2027 proposals would raise or replace it
 
-House Bill 4079 (2024) would have removed the cap; the House Committee on Education passed it 7-0 to the Revenue
-Committee [SRC:legislature/olis/2024R1/81468_hb4079-staff-measure-summary.pdf p.1]. It was still there when the
+No bill to remove the cap has passed. House Bill 4079 (2024) would have removed it; the House Committee on Education
+passed it 7-0 to the Revenue Committee [SRC:legislature/olis/2024R1/81468_hb4079-staff-measure-summary.pdf p.1]. It was still there when the
 session adjourned on March 7, 2024, so it died [SRC:legislature/bills/2024R1_HB4079_history.json]. House Bill 2953 (2025) took the same path. The
 education committee passed it 6-1 on Feb. 19, 2025 [SRC:legislature/olis/2025R1/86397_hb2953-a-staff-measure-summary-house-education.pdf p.1],
-and it was still in the House Committee on Revenue when the session adjourned on June 27, 2025 [SRC:legislature/bills/2025R1_HB2953_history.json]. A bill that
-doesn't pass by the end of its session dies; a later session would need a new bill.
+and it was still in the House Committee on Revenue when the session adjourned on June 27, 2025 [SRC:legislature/bills/2025R1_HB2953_history.json].
 
 Kotek's 2027-29 budget "provides $27.0 million to increase the special education funding cap from 11% to
 12%" [SRC:gov/budget/2027-29_gb_education.pdf p.2]. It doesn't say whether waiver weight would count toward the new
@@ -122,8 +121,8 @@ A draft bill for the 2027 session, legislative concept 1002, would strike the sp
 the formula [SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.6]. In their place it would pay
 special education grants by eight tiers of service intensity, and it would abolish the High Cost Disabilities Account.
 All of it would take effect July 1, 2028 [SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.1].
-Sen. Janeen Sollman presented it to the Senate Interim Committee on Education on Dec. 2, 2026; the draft itself names
-no sponsor [SRC:legislature/olis/2025I1/2026-12-02_sed_meeting-documents.json]
+Sen. Janeen Sollman, D-District 15 (Forest Grove, Cornelius, Hillsboro, Rock Creek), submitted it to the Senate
+Interim Committee on Education as meeting material for its Dec. 2, 2026 hearing; the draft itself names no sponsor [SRC:legislature/olis/2025I1/2026-12-02_sed_meeting-documents.json]
 [SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.1].
 
 The Legislature decides. Changing the 11% cap in ORS 327.013 [SRC:legislature/ors/ors327.html] takes a bill, and
