@@ -39,6 +39,12 @@ const ICONS = {
     '<path d="M13 21H6V3h8l4 4v3"/><path d="M14 3v4h4"/><path d="M8.5 16c.8-1.5 1.6-1.5 2 0s1.2 1.5 2 0"/><path d="M14.5 21l.7-2.8 5-5a1.4 1.4 0 0 1 2 2l-5 5z"/>',
   trigger:
     '<path d="M3 13h2M8 13h2M13 13h2M19 13h2"/><path d="M3 5l5 2 4-1 3.5 9L21 19"/><circle cx="14.3" cy="13" r="1.6"/>',
+  // How a bill moves (adr/20261224-1741-flow-stop-lines.md): a bill, a public hearing, a committee, a law
+  bill: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M10.5 10l-1 7M13.5 10l-1 7M8.5 12.3h6M8 14.8h6"/>',
+  hearing: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
+  committee:
+    '<circle cx="5.5" cy="8" r="2"/><circle cx="12" cy="6.5" r="2"/><circle cx="18.5" cy="8" r="2"/><path d="M3 14h18M5 21v-7M19 21v-7M3.5 14v-1a2 2 0 0 1 4 0v1M10 14v-2.5a2 2 0 0 1 4 0V14M16.5 14v-1a2 2 0 0 1 4 0v1"/>',
+  law: '<path d="M5 4h10a3 3 0 0 1 3 3v14H8a3 3 0 0 1-3-3z"/><path d="M5 18a3 3 0 0 1 3-3h10"/><path d="M13 7.2c-.6-.6-2.6-.6-2.6.6 0 1.3 3.2 1 3.2 2.4 0 1.2-2 1.4-2.9.6"/>',
 };
 export const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${Object.entries(ICONS)
   .map(

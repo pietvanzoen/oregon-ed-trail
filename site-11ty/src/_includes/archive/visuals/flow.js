@@ -2,6 +2,7 @@
 // The flow diagram.
 
 import { escapeHtml } from "../../../assets/html.js";
+import { renderIcon } from "../../icons.js";
 import { formatSentenceStart, getFlowBoxes, getFlowGroups } from "./rows.js";
 
 // Each step with its citations, as a list under the diagram on its own page. An arrow reads in order: how the bill
@@ -23,7 +24,7 @@ export function buildFlowSteps(v) {
         `<li class="flow-row"><p class="flow-row-name">${escapeHtml(g.name)}</p><ul class="flow-boxes">${g.boxes
           .map(
             (b) =>
-              `<li class="flow-box${b.open ? " open" : ""}" id="${v.id}-${b.id}"><p class="flow-label"><strong>${escapeHtml(b.label)}</strong> ${b.cite || ""}</p>` +
+              `<li class="flow-box${b.open ? " open" : ""}" id="${v.id}-${b.id}"><p class="flow-label">${b.icon ? renderIcon(b.icon, "i flow-i") : ""}<strong>${escapeHtml(b.label)}</strong> ${b.cite || ""}</p>` +
               (b.open ? `<p class="flow-open">Not yet confirmed: ${escapeHtml(b.open)}</p>` : "") +
               (b.stop ? `<p class="flow-stop">${escapeHtml(b.stop.label)} ${b.stop.cite || ""}</p>` : "") +
               (goes(b) ? `<ul class="flow-to">${goes(b)}</ul>` : "") +
@@ -37,6 +38,7 @@ export function buildFlowSteps(v) {
 // The flow as one SVG drawn at build time, desktop first (on phones it scales down and readers zoom): each row of the file is a band of
 // containers (groups) side by side on a grid of `columns`, boxes sit in a row inside their container, arrows run box to box.
 // A box's optional `stop` (where a path can end) is a smaller line inside the box, under a rule, so arrows never cross it.
+// A box's optional `icon` (a name in icons.js) sits above its label, drawn from the page's sprite.
 // shortcut: label width is estimated at 0.56em per character, not measured; if a label overflows, shorten it or widen W
 export function renderFlow(v) {
   const ids = new Set(getFlowBoxes(v).map((b) => b.id));
@@ -54,7 +56,9 @@ export function renderFlow(v) {
     LH = 19,
     TOP = 32,
     SFS = 13, // stop line font size and line height
-    SLH = 16;
+    SLH = 16,
+    IC = 22, // an icon above the label, and the gap under it
+    ICG = 6;
   const colW = (W - 2 * M - GUT * (v.columns - 1)) / v.columns;
   const wrap = (t, w) =>
     t.split(" ").reduce((out, word) => {
@@ -77,7 +81,8 @@ export function renderFlow(v) {
       const lines = g.boxes.map((b) => wrap(b.label, bw));
       const stops = g.boxes.map((b) => (b.stop ? wrap(b.stop.label, (bw * FS) / SFS) : []));
       const stopH = (i) => (stops[i].length ? 10 + SLH * stops[i].length : 0);
-      const bh = Math.max(...g.boxes.map((_, i) => 14 + LH * lines[i].length + stopH(i)));
+      const iconH = (i) => (g.boxes[i].icon ? IC + ICG : 0);
+      const bh = Math.max(...g.boxes.map((_, i) => 14 + iconH(i) + LH * lines[i].length + stopH(i)));
       let bx = x + (w - (g.boxes.length * bw + GAP * (g.boxes.length - 1))) / 2;
       g.boxes.forEach((b, i) => {
         at[b.id] = {
@@ -88,6 +93,8 @@ export function renderFlow(v) {
           lines: lines[i],
           stop: stops[i],
           stopH: stopH(i),
+          icon: b.icon,
+          iconH: iconH(i),
           open: !!b.open,
         };
         bx += bw + GAP;
@@ -142,7 +149,10 @@ export function renderFlow(v) {
       .map(
         (b) =>
           `<rect class="fs-box${b.open ? " open" : ""}" x="${n(b.x)}" y="${n(b.y)}" width="${n(b.w)}" height="${n(b.h)}" rx="8"/>` +
-          `<text class="fs-label" x="${n(b.x + b.w / 2)}" y="${n(b.y + (b.h - b.stopH - LH * b.lines.length) / 2 + FS)}">${b.lines.map((line, i) => `<tspan x="${n(b.x + b.w / 2)}"${i ? ` dy="${LH}"` : ""}>${escapeHtml(line)}</tspan>`).join("")}</text>` +
+          (b.icon
+            ? `<use href="#i-${b.icon}" class="fs-icon" x="${n(b.x + (b.w - IC) / 2)}" y="${n(b.y + (b.h - b.stopH - b.iconH - LH * b.lines.length) / 2)}" width="${IC}" height="${IC}"/>`
+            : "") +
+          `<text class="fs-label" x="${n(b.x + b.w / 2)}" y="${n(b.y + (b.h - b.stopH - b.iconH - LH * b.lines.length) / 2 + b.iconH + FS)}">${b.lines.map((line, i) => `<tspan x="${n(b.x + b.w / 2)}"${i ? ` dy="${LH}"` : ""}>${escapeHtml(line)}</tspan>`).join("")}</text>` +
           (b.stop.length
             ? `<path class="fs-stop-rule" d="M${n(b.x + 8)} ${n(b.y + b.h - b.stopH)}H${n(b.x + b.w - 8)}"/>` +
               `<text class="fs-stop" x="${n(b.x + b.w / 2)}" y="${n(b.y + b.h - b.stopH + 4 + SFS)}">${b.stop.map((line, i) => `<tspan x="${n(b.x + b.w / 2)}"${i ? ` dy="${SLH}"` : ""}>${escapeHtml(line)}</tspan>`).join("")}</text>`

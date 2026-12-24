@@ -429,6 +429,21 @@ describe("flow", () => {
     assert.equal(formatSentenceStart("funds;"), "Funds");
     assert.equal(formatSentenceStart("Title I money"), "Title I money");
   });
+  it("draws a box's icon above its label from the sprite, and shows it in the step card", () => {
+    const one = {
+      id: "s",
+      title: "S",
+      columns: 1,
+      rows: [{ groups: [{ name: "N", span: 1, boxes: [{ id: "x", label: "Vote", icon: "capitol" }] }] }],
+      arrows: [],
+    };
+    const svg = renderFlow(one);
+    // 14 + icon (22 + 6) + one label line (19) = 61 tall; icon at the top of the centred content, label under it
+    assert.ok(svg.includes('<rect class="fs-box" x="280" y="34" width="200" height="61" rx="8"/>'));
+    assert.ok(svg.includes('<use href="#i-capitol" class="fs-icon" x="369" y="41" width="22" height="22"/>'));
+    assert.ok(svg.includes('<text class="fs-label" x="380" y="84">'));
+    assert.ok(buildFlowSteps(one).includes('<use href="#i-capitol"/></svg><strong>Vote</strong>'));
+  });
   it("lists each step with its source, its open question and where its arrows go", () => {
     const h = buildFlowSteps(flow);
     assert.ok(

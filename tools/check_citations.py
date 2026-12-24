@@ -748,8 +748,14 @@ def check_share(rel, x, share, part, whole, errors):
 
 
 def flow_stops(rel, boxes, errors):
-    """A flow box's `stop` (where a path can end): an object with a label, always cited, never open
-    (adr/20261224-1741-flow-stop-lines.md). Returns (what, cite) pairs for the citation check."""
+    """A flow box's optional `icon` is a name in icons.js, and its `stop` (where a path can end) is an object with a
+    label, always cited, never open (adr/20261224-1741-flow-stop-lines.md). Returns (what, cite) pairs for the
+    citation check."""
+    for b in boxes:
+        if b.get("icon") is not None and b["icon"] not in icon_names():
+            errors.append(
+                f"{rel}: box {b.get('label')!r}: icon {b['icon']!r} isn't in site-11ty/src/_includes/icons.js"
+            )
     stops = [b["stop"] for b in boxes if "stop" in b]
     if not all(isinstance(st, dict) and st.get("label") for st in stops):
         errors.append(f"{rel}: a box's stop must be an object with a label")

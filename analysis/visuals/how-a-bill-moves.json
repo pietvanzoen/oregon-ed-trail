@@ -14,12 +14,14 @@
             {
               "id": "intro",
               "label": "Introduced and read a first time",
-              "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_1.json]"
+              "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_1.json]",
+              "icon": "bill"
             },
             {
               "id": "hearing-1",
               "label": "Public hearing",
-              "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_1.json]"
+              "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_1.json]",
+              "icon": "hearing"
             },
             {
               "id": "committee-1",
@@ -28,7 +30,8 @@
               "stop": {
                 "label": "Stops if not voted out before the session ends; most committees face an earlier deadline",
                 "cite": "[SRC:legislature/olis/2025R1/api_2025r1_history_bills_5.json] [SRC:legislature/calendar/2027_session-calendar.pdf p.1] [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1]"
-              }
+              },
+              "icon": "committee"
             },
             {
               "id": "floor-1",
@@ -37,7 +40,8 @@
               "stop": {
                 "label": "Stops if it fails and isn't reconsidered, or gets no vote before the session ends",
                 "cite": "[SRC:legislature/olis/2025R1/api_2025r1_history_bills_4.json] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_5.json]"
-              }
+              },
+              "icon": "capitol"
             }
           ]
         }
@@ -52,12 +56,14 @@
             {
               "id": "intro-2",
               "label": "Read a first time",
-              "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html]"
+              "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html]",
+              "icon": "bill"
             },
             {
               "id": "hearing-2",
               "label": "Public hearing",
-              "cite": "[SRC:legislature/olis/2025R1/api_2025r1_history_bills_4.json]"
+              "cite": "[SRC:legislature/olis/2025R1/api_2025r1_history_bills_4.json]",
+              "icon": "hearing"
             },
             {
               "id": "committee-2",
@@ -66,7 +72,8 @@
               "stop": {
                 "label": "Stops if not voted out before the session ends; most committees face an earlier deadline",
                 "cite": "[SRC:legislature/olis/2025R1/api_2025r1_history_bills_5.json] [SRC:legislature/calendar/2027_session-calendar.pdf p.1] [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1]"
-              }
+              },
+              "icon": "committee"
             },
             {
               "id": "floor-2",
@@ -75,7 +82,8 @@
               "stop": {
                 "label": "Stops if it fails and isn't reconsidered, or gets no vote before the session ends",
                 "cite": "[SRC:legislature/olis/2025R1/api_2025r1_history_bills_4.json] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_5.json]"
-              }
+              },
+              "icon": "capitol"
             }
           ]
         }
@@ -89,13 +97,15 @@
           "boxes": [
             {
               "id": "concurrence",
-              "label": "Concurrence or a conference committee",
-              "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_3.json]"
+              "label": "If amended: the first chamber agrees, or a conference committee settles it",
+              "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_3.json]",
+              "icon": "capitol"
             },
             {
               "id": "signed",
               "label": "Signed by the presiding officers",
-              "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_4.json]"
+              "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_4.json]",
+              "icon": "signed"
             },
             {
               "id": "governor",
@@ -104,7 +114,8 @@
               "stop": {
                 "label": "Stops if vetoed, unless two-thirds of the members present in each chamber override",
                 "cite": "[SRC:legislature/olis/2025R1/api_2025r1_history_bills_4.json] [SRC:legislature/constitution/oregon-constitution.html]"
-              }
+              },
+              "icon": "signed"
             }
           ]
         }
@@ -119,7 +130,8 @@
             {
               "id": "chapter",
               "label": "Oregon Laws chapter number",
-              "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_6.json]"
+              "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_6.json]",
+              "icon": "law"
             }
           ]
         }
