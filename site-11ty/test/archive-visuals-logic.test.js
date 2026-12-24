@@ -400,6 +400,34 @@ describe("flow", () => {
     assert.ok(svg.includes('<text class="fs-stop" x="380" y="84"><tspan x="380">Stops if it fails</tspan></text>'));
     assert.ok(buildFlowSteps(one).includes('<p class="flow-stop">Stops if it fails [SRC:t.pdf p.3]</p>'));
   });
+  it("gives the boxes in a group one label area above the tallest stop, so labels and arrows line up", () => {
+    const mixed = {
+      id: "m",
+      title: "M",
+      columns: 1,
+      rows: [
+        {
+          groups: [
+            {
+              name: "N",
+              span: 1,
+              boxes: [
+                { id: "a", label: "A label long enough to wrap onto two lines here" },
+                { id: "b", label: "B", stop: { label: "Stops", cite: "[SRC:t.pdf p.3]" } },
+              ],
+            },
+          ],
+        },
+      ],
+      arrows: [{ from: "a", to: "b", label: "x" }],
+    };
+    const svg = renderFlow(mixed);
+    // A's three lines make the label area 14 + 3 * 19 = 71; B's stop adds 10 + 16, so both boxes are 97 tall
+    assert.ok(svg.includes('<rect class="fs-box" x="392" y="34" width="200" height="97" rx="8"/>'));
+    // the arrow runs at 34 + 71 / 2, and B's one line is centred in the same area: 34 + (71 - 19) / 2 + 15
+    assert.ok(svg.includes('<path class="fs-arrow" d="M368 69.5H389"'));
+    assert.ok(svg.includes('<text class="fs-label" x="492" y="75">'));
+  });
   it("runs a same-row arrow at the middle of the label area, above a stop line", () => {
     const two = {
       id: "s",

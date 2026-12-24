@@ -85,8 +85,9 @@ export function renderFlow(v) {
       const stops = g.boxes.map((b) => (b.stop ? wrap(b.stop.label, (bw * FS) / SFS) : []));
       const stopH = (i) => (stops[i].length ? 10 + SLH * stops[i].length : 0);
       const iconH = (i) => (g.boxes[i].icon ? IC + ICG : 0);
-      const bh = Math.max(...g.boxes.map((_, i) => 14 + iconH(i) + LH * lines[i].length + stopH(i)));
-      const arrowY = Math.min(...g.boxes.map((_, i) => bh - stopH(i))) / 2;
+      // every box in a group shares one label area above the tallest stop, so labels and same-row arrows line up
+      const labelH = Math.max(...g.boxes.map((_, i) => 14 + iconH(i) + LH * lines[i].length));
+      const bh = labelH + Math.max(...g.boxes.map((_, i) => stopH(i)));
       let bx = x + (w - (g.boxes.length * bw + gap * (g.boxes.length - 1))) / 2;
       g.boxes.forEach((b, i) => {
         at[b.id] = {
@@ -99,7 +100,7 @@ export function renderFlow(v) {
           stopH: stopH(i),
           icon: b.icon,
           iconH: iconH(i),
-          arrowY,
+          labelH,
           open: !!b.open,
         };
         bx += bw + gap;
@@ -125,9 +126,9 @@ export function renderFlow(v) {
       t = at[a.to];
     let d;
     if (s.y === t.y) {
-      // same row: side to side, at one height per group, above every stop line, so an arrow never leaves from stop text
+      // same row: side to side, at the middle of the label area, so an arrow never meets stop text
       const [x1, x2] = s.x < t.x ? [s.x + s.w, t.x - 3] : [s.x, t.x + t.w + 3];
-      d = `M${x1} ${s.y + s.arrowY}H${x2}`;
+      d = `M${x1} ${s.y + Math.min(s.labelH, t.labelH) / 2}H${x2}`;
     } else {
       const x1 = spread(outs[a.from], a, s.x, s.w),
         y1 = s.y + s.h,
@@ -146,18 +147,18 @@ export function renderFlow(v) {
     groups
       .map((g) => `<rect class="fs-group" x="${n(g.x)}" y="${n(g.y)}" width="${n(g.w)}" height="${n(g.h)}" rx="12"/>`)
       .join("") +
-    paths.join("") + // container names go over the arrows, on a halo, so an arrow passing through never hides one
-    groups
+    groups // container names sit on a halo that a crossing curve passes behind; a final straight stretch is drawn over them
       .map((g) => `<text class="fs-group-name" x="${n(g.x + PAD)}" y="${n(g.y + 21)}">${escapeHtml(g.name)}</text>`)
       .join("") +
+    paths.join("") +
     Object.values(at)
       .map(
         (b) =>
           `<rect class="fs-box${b.open ? " open" : ""}" x="${n(b.x)}" y="${n(b.y)}" width="${n(b.w)}" height="${n(b.h)}" rx="8"/>` +
           (b.icon
-            ? `<use href="#i-${b.icon}" class="fs-icon" x="${n(b.x + (b.w - IC) / 2)}" y="${n(b.y + (b.h - b.stopH - b.iconH - LH * b.lines.length) / 2)}" width="${IC}" height="${IC}"/>`
+            ? `<use href="#i-${b.icon}" class="fs-icon" x="${n(b.x + (b.w - IC) / 2)}" y="${n(b.y + (b.labelH - b.iconH - LH * b.lines.length) / 2)}" width="${IC}" height="${IC}"/>`
             : "") +
-          `<text class="fs-label" x="${n(b.x + b.w / 2)}" y="${n(b.y + (b.h - b.stopH - b.iconH - LH * b.lines.length) / 2 + b.iconH + FS)}">${b.lines.map((line, i) => `<tspan x="${n(b.x + b.w / 2)}"${i ? ` dy="${LH}"` : ""}>${escapeHtml(line)}</tspan>`).join("")}</text>` +
+          `<text class="fs-label" x="${n(b.x + b.w / 2)}" y="${n(b.y + (b.labelH - b.iconH - LH * b.lines.length) / 2 + b.iconH + FS)}">${b.lines.map((line, i) => `<tspan x="${n(b.x + b.w / 2)}"${i ? ` dy="${LH}"` : ""}>${escapeHtml(line)}</tspan>`).join("")}</text>` +
           (b.stop.length
             ? `<path class="fs-stop-rule" d="M${n(b.x + 8)} ${n(b.y + b.h - b.stopH)}H${n(b.x + b.w - 8)}"/>` +
               `<text class="fs-stop" x="${n(b.x + b.w / 2)}" y="${n(b.y + b.h - b.stopH + 4 + SFS)}">${b.stop.map((line, i) => `<tspan x="${n(b.x + b.w / 2)}"${i ? ` dy="${SLH}"` : ""}>${escapeHtml(line)}</tspan>`).join("")}</text>`

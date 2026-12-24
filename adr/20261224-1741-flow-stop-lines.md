@@ -10,7 +10,7 @@ like every box and arrow.
 ## Decision
 A flow box may have `stop` (`label`, `cite`): a smaller, muted line drawn inside the box under a thin rule, listed under
 the box in the text version and the step cards. `check_citations.py` requires both keys; a stop can't be `open`.
-Same-row arrows meet a box at the middle of its label area, above the stop line. An arrow to the next row still
+The boxes in a group share one label area above the tallest stop, so their labels line up, and same-row arrows meet the boxes at its middle. An arrow to the next row still
 leaves from the box's bottom edge, just under the stop line; the rule above the stop line keeps the two apart.
 
 ## Options weighed
