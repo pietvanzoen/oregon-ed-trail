@@ -2,9 +2,9 @@
 """Git merge driver for the plugin's plugin.json: when both sides changed the version, set a new one above both.
 
 Without it, every two PRs that bump the version conflict. The extra patch step makes claude.ai reload the plugin: under
-main's version it would keep main's copy of the skills. The new version is one patch step above the highest on any origin branch, so
-two open PRs don't get the same one: the second would then merge cleanly with no new version. Everything else in the
-file merges as git normally would.
+main's version it would keep main's copy of the skills. The new version is one patch step above the highest on any
+origin branch, so two open PRs don't get the same one: the second would then merge cleanly with no new version.
+Everything else in the file merges as git normally would.
 
     git runs it as: python3 tools/merge_plugin_version.py %O %A %B %P   (base, ours, theirs, the file's path in the
     repo; the result goes in %A)
@@ -39,9 +39,10 @@ def set_next_version(texts, taken):
 
 def read_origin_versions(path):
     """The versions of the file at path on every origin branch, as of this clone's last fetch or push."""
+    # check=False: crashing here would leave our side in the file with no conflict markers; git's error still prints
     refs = ["git", "for-each-ref", f"--format=%(refname):{path}", "refs/remotes/origin"]
-    names = subprocess.run(refs, check=True, capture_output=True, text=True).stdout
-    files = subprocess.run(["git", "cat-file", "--batch"], input=names, check=True, capture_output=True, text=True)
+    names = subprocess.run(refs, check=False, stdout=subprocess.PIPE, text=True).stdout
+    files = subprocess.run(["git", "cat-file", "--batch"], input=names, check=False, stdout=subprocess.PIPE, text=True)
     return parse_versions(files.stdout)
 
 

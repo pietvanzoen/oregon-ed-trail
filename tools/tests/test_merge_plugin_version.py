@@ -1,6 +1,7 @@
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -80,6 +81,16 @@ class GitMerge(unittest.TestCase):
     def test_version_conflict_resolves(self):
         got = self.merge(plugin("0.8.3"), plugin("0.8.4"), plugin("0.8.5", "New skills"))
         assert got == (0, plugin("0.8.6", "New skills")), got
+
+    def test_merges_when_origin_cannot_be_read(self):
+        shutil.rmtree(os.path.join(self.root, ".git"))  # every git command that needs a repo now fails
+        for name, version in (("base", "0.8.3"), ("ours", "0.8.4"), ("theirs", "0.8.5")):
+            with open(os.path.join(self.root, name), "w", encoding="utf-8") as f:
+                f.write(plugin(version))
+        script = [sys.executable, "tools/merge_plugin_version.py", "base", "ours", "theirs", PLUGIN]
+        assert subprocess.run(script, cwd=self.root, env=ENV, check=False, capture_output=True).returncode == 0
+        with open(os.path.join(self.root, "ours"), encoding="utf-8") as f:
+            assert f.read() == plugin("0.8.6")
 
     def test_two_waiting_prs_get_different_versions(self):
         self.commit(plugin("0.8.3"))
