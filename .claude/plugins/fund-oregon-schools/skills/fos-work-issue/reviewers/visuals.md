@@ -69,7 +69,9 @@ Each check says what to look for and when it's fine. Flag only what you can poin
 
 9. **Title states the takeaway** as a fact the chart shows, for example "Most of the 2025-27 State School Fund is
    General Fund money", not a label such as "State School Fund by fund type". No verdict words (`STYLE.md`). A
-   takeaway the data doesn't support is `must`; a label-only title is `should`.
+   takeaway the data doesn't support is `must`; a label-only title is `should`. Exception: a flow diagram or a worked
+   example (`kind: flow`, `kind: steps`) shows a process, so its title names the process ("How a bill becomes law");
+   the takeaway goes in the sentence beside it.
 10. **Order.** Categories run largest first, with "other" or "uncategorized" last; periods run in time order. Fine
     when the categories have their own natural order.
 11. **Labels.** Horizontal, not overlapping each other or the data, values rounded as `STYLE.md` says, and legible at

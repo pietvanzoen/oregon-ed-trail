@@ -1,7 +1,7 @@
 {
   "id": "how-a-bill-moves",
   "kind": "flow",
-  "title": "A bill must pass both chambers in the same form before the Governor acts on it",
+  "title": "How a bill becomes law",
   "description": "Diagram of the steps an Oregon bill takes through both chambers' committees and floor votes to the Governor and a chapter number, with a source for each step.",
   "columns": 3,
   "rows": [
