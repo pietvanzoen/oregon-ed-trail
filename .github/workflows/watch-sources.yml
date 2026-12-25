@@ -9,7 +9,7 @@ name: watch-sources
 on:
   workflow_dispatch:
   schedule:
-    - cron: "37 4 * * *"   # backup, daily ~8:37pm PST / 9:37pm PDT or hours later; the on-time start is a Cloudflare cron at 02:07 UTC (adr/20261225-0740), inside the Legislature API's evening window (adr/20261224-0819). Monday evening's run follows fetch-sources' weekly refresh (Mon 14:17 UTC)
+    - cron: "37 4 * * *"   # backup, ~8:37pm Pacific or hours later (adr/20261225-0740); Monday evening's run follows fetch-sources' weekly refresh (Mon 14:17 UTC)
 
 permissions:
   contents: write
@@ -20,8 +20,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # GitHub starts schedules hours late, so a Cloudflare cron starts this workflow at 02:07 UTC and the schedule is the
-  # backup: it does the work only if this evening has no successful run yet and the API's window is still open.
+  # A Cloudflare cron starts this workflow on time; the schedule works only on an evening without a successful run.
   due:
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest

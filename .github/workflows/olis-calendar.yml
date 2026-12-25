@@ -8,7 +8,7 @@ name: olis-calendar
 on:
   workflow_dispatch:
   schedule:
-    - cron: "53 4 * * *"   # backup, daily ~8:53pm PST / 9:53pm PDT or hours later; the on-time start is a Cloudflare cron at 02:07 UTC (adr/20261225-0740), inside the Legislature API's evening window (adr/20261224-0819); meetings are posted about five days ahead
+    - cron: "53 4 * * *"   # backup, ~8:53pm Pacific or hours later (adr/20261225-0740); meetings are posted about five days ahead
 
 permissions:
   contents: read   # the branch is pushed with the deploy key, not this token
@@ -21,8 +21,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # GitHub starts schedules hours late, so a Cloudflare cron starts this workflow at 02:07 UTC and the schedule is the
-  # backup: it does the work only if this evening has no successful run yet and the API's window is still open.
+  # A Cloudflare cron starts this workflow on time; the schedule works only on an evening without a successful run.
   due:
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
