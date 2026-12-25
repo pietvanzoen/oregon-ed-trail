@@ -92,6 +92,7 @@ class Walk:
         self.steps = dict.fromkeys(("committee", "first_chamber", "second_chamber", "governor"))
         self.reported = False  # out of its last committee
         self.passed, self.adopted = set(), set()  # chambers that passed the bill, and a conference report
+        self.reopened = set()  # chambers whose vote on a conference report was reconsidered
         self.move("hearing", origin)
 
     def move(self, status, chamber=None, committee=None):
@@ -145,9 +146,11 @@ class Walk:
     stage_third_reading = stage_second_reading
 
     def stage_floor_passed(self, text, chamber, day):
-        # repassing a conference report, which stage_conference counts, unless that vote was reconsidered
-        if self.status == "conference" or (self.adopted and self.status != "floor-vote"):
-            return
+        if chamber in self.reopened:
+            self.reopened.discard(chamber)
+            return self.adopt(chamber)
+        if self.status == "conference" or self.adopted:
+            return  # repassing a conference report, which stage_conference counts
         self.passed.add(chamber)
         self.steps[self.chamber_step(chamber)] = day
         if len(self.passed) == 2:
@@ -159,8 +162,12 @@ class Walk:
         self.move("stopped", chamber)
 
     def stage_reconsidered(self, text, chamber, day):
-        self.passed.discard(chamber)
-        self.steps[self.chamber_step(chamber)] = None
+        if chamber in self.adopted | self.reopened:  # the vote on the conference report: the first passage stands
+            self.adopted.discard(chamber)
+            self.reopened.add(chamber)
+        else:
+            self.passed.discard(chamber)
+            self.steps[self.chamber_step(chamber)] = None
         self.move("floor-vote", chamber)
 
     def stage_concurrence(self, text, chamber, day):
@@ -168,7 +175,12 @@ class Walk:
 
     def stage_conference(self, text, chamber, day):
         if "adopted" in text:
-            self.adopted.add(chamber)
+            self.adopt(chamber)
+        else:
+            self.move("conference")
+
+    def adopt(self, chamber):
+        self.adopted.add(chamber)
         self.move("passed-both" if len(self.adopted) == 2 else "conference")
 
     def stage_signed_by_officers(self, text, chamber, day):

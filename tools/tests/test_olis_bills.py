@@ -123,6 +123,15 @@ class Status(unittest.TestCase):
         assert status(*both) == "passed-both"
         assert status(*both, "Vote reconsideration carried.") == "floor-vote"
         assert status(*both, "Vote reconsideration carried.", "Repassed.") == "passed-both"
+        # one chamber has adopted the report and votes again: the other still has to, and the first passage keeps its date
+        one, again = (passed, "S:" + passed, report, "Repassed."), "Vote reconsideration carried."
+        assert status(*one, again) == "floor-vote"
+        assert status(*one, again, "Repassed.") == "conference"
+        assert status(*one, again, "S:" + report, "S:Repassed.") == "conference"
+        assert status(*one, again, "S:" + report, "S:Repassed.", "Repassed.") == "passed-both"
+        assert status(*one, again, "Carried by Ruiz. Failed.", again, "Repassed.") == "conference"
+        steps = walk(entries(*one, again, "Repassed."), "H", STAGES, COMMITTEES)["steps"]
+        assert (steps["first_chamber"], steps["second_chamber"]) == ("2027-01-01", "2027-01-02"), steps
         failed = "Motion to rerefer to Committee on Rules failed by voice vote."
         assert status("Second reading.", failed) == "floor-vote"
         assert status(passed, "S:" + passed, "S:Governor signed.", "Motion to table carried.") == "law"
