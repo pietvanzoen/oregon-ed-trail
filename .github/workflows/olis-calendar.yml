@@ -8,7 +8,7 @@ name: olis-calendar
 on:
   workflow_dispatch:
   schedule:
-    - cron: "53 4 * * *"   # backup, ~8:53pm Pacific or hours later (adr/20261225-0740); meetings are posted about five days ahead
+    - cron: "53 4 * * *"   # backup, ~8:53pm PST or hours later (adr/20261225-0740); meetings are posted about five days ahead
 
 permissions:
   contents: read   # the branch is pushed with the deploy key, not this token
@@ -21,7 +21,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # A Cloudflare cron starts this workflow on time; the schedule works only on an evening without a successful run.
+  # A Cloudflare cron starts this workflow on time; the schedule works only on an evening without a started run.
   due:
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest

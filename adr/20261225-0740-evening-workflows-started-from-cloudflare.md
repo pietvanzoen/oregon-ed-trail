@@ -12,10 +12,11 @@ more than 12 hours. From a 6 p.m. slot, a delay that long lands outside the wind
 - **On time:** a cron on a Cloudflare Worker the maintainer runs starts both workflows by `workflow_dispatch` at 02:07
   UTC (6:07 p.m. PST, 7:07 p.m. PDT). Its GitHub token reaches only this repository, with Actions read and write.
 - **Backup:** both keep a GitHub schedule, moved two hours later. `tools/backup_run_due.py` lets a scheduled run do
-  the work only when no started run on `main` has succeeded since 02:00 UTC, so a good evening isn't pulled twice. A
-  started run that ended red (one feed or agenda failed) is repeated; both tools skip what they already recorded.
-  When the backup does the work it may be outside the API's window: a late evening is better than a missed one. It
-  leaves a warning on the run.
+  the work only when no run was started on `main` since 02:00 UTC. A started run that ended red isn't repeated, so the
+  data is pulled once an evening; the next evening's run covers it. When the backup does the work it leaves a warning
+  on the run, and it may be outside the window. The window and the once-a-day limit are terms of the Legislature's use
+  agreement for full refreshes. Whether our queries count as one was never settled (#586, closed unsent), so a late
+  evening was judged better than a missed one.
 - **Left on GitHub's schedule alone:** the weekly source refresh, the daily site build and the hourly merge of `main`
   into PRs, whose timing matters less.
 
@@ -29,4 +30,5 @@ more than 12 hours. From a 6 p.m. slot, a delay that long lands outside the wind
 
 ## Revisit when
 GitHub's schedule becomes punctual, the backup often does the work (the Worker's token has probably expired), or
-another workflow needs an exact start time.
+another workflow needs an exact start time. #598 will pull whole-session
+history, which is a full refresh: decide then whether its backup may run outside the window.

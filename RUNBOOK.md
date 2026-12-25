@@ -62,7 +62,7 @@ budget link, then queue the budget PDFs themselves.
 ## Watched feeds
 The `watch-sources` Action runs every evening, Pacific time (`tools/watch_sources.py`). A Cloudflare cron starts it, with
 GitHub's own schedule as the backup (`adr/20261225-0740-evening-workflows-started-from-cloudflare.md`). A backup run that did the work has a warning on its page;
-several in a row mean the Worker's GitHub token has probably expired. It reads the feeds in `watch/feeds.csv`, keeps new
+it means the Worker didn't start one that evening, and several in a row that its GitHub token has probably expired. It reads the feeds in `watch/feeds.csv`, keeps new
 press releases and bills that match a keyword (school funding, plus session deadlines) (in the title or description; a bill's catch line or
 "relating to" clause) and that aren't queued yet, adds archived documents whose text
 changed in the weekly refresh, and posts them to the open issue labelled `watch-digest` (it opens one if none is

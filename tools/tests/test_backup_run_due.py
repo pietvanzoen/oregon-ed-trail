@@ -13,6 +13,7 @@ class Due(unittest.TestCase):
     # the evening starts at 02:00 UTC, just before the outside cron's 02:07 start
     def test_skips_when_the_evening_already_has_a_run(self):
         assert not due(utc(12, 7), utc(12, 2, 7))
+        assert not due(utc(12, 7), utc(12, 2))  # started as the evening opens
         assert not due(utc(12, 23), utc(12, 2, 7))  # backup 18 hours late
         assert not due(utc(13, 1, 59), utc(12, 2, 7))  # 21 hours late: still belongs to the evening before
 
