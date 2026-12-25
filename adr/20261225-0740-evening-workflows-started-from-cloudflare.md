@@ -1,6 +1,6 @@
 # A Cloudflare cron starts the evening workflows; GitHub's schedule is the backup
 
-Status: accepted (2026-12-24, asked for by the maintainer)
+Status: accepted (2026-12-24, PR #602, asked for by the maintainer)
 
 ## Context
 `watch-sources` and `olis-calendar` read the Legislature's API each evening, inside its window for full refreshes,
