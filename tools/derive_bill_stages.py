@@ -23,9 +23,19 @@ INPUTS = f"{HISTORY}; {STAGES}"
 ORDER = "each entry counts once, under the first pattern in the file that matches it"
 
 
-def main():
+def load_stages():
+    """(stage, label, pattern) per row of STAGES, in file order."""
     with open(os.path.join(ROOT, STAGES), newline="", encoding="utf-8") as f:
-        stages = [(r["stage"], r["label"], re.compile(r["pattern"])) for r in csv.DictReader(f)]
+        return [(r["stage"], r["label"], re.compile(r["pattern"])) for r in csv.DictReader(f)]
+
+
+def stage_of(text, stages):
+    """The first stage whose pattern matches an action text, or None."""
+    return next((s for s, _, p in stages if p.search(text)), None)
+
+
+def main():
+    stages = load_stages()
     actions = []
     for path in sorted(glob.glob(os.path.join(ROOT, HISTORY))):
         with open(path, encoding="utf-8") as f:
@@ -34,7 +44,7 @@ def main():
     ended = set()
     unmatched = set()
     for a in actions:
-        stage = next((s for s, _, p in stages if p.search(a["ActionText"])), None)
+        stage = stage_of(a["ActionText"], stages)
         if stage is None:
             unmatched.add(a["ActionText"])
             continue

@@ -209,8 +209,9 @@ class WatchSources(ArchiveTest):
         # matching bills get their own section; no bills filed yet is not a failure
         PAGE["body"] = MEASURES
         self.write("watch/feeds.csv", f"name,kind,url,match\nBills,measures,{self.url},\n")
-        r = self.run_tool("watch_sources.py", "--out", f"{self.root}/digest.md")
+        r = self.run_tool("watch_sources.py", "--out", f"{self.root}/digest.md", "--measures", f"{self.root}/m.json")
         assert r.returncode == 0, r.stderr
+        assert self.read("m.json").encode() == MEASURES  # for tools/olis_bills.py, which then needn't pull them again
         digest = self.read("digest.md")
         assert "### New bills (1)" in digest, digest
         assert (

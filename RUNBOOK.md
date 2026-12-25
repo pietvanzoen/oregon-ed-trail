@@ -94,13 +94,33 @@ open). Items it has looked at are listed in `watch/seen.txt`, so each one appear
   catch line or "relating to" clause matches a keyword, linked to its OLIS overview page. Presession-filed bills
   appear about two weeks before the session starts (the 2025 ones were posted Dec 31, 2024), so the first run lists
   a few hundred; the Action splits a long digest across comments. Change the `SessionKey` in the row for each new
-  session. "legislative measure" is a keyword so the resolution that sets the session's deadlines is listed; its dates
+  session (it also sets the session of "Bill status", below). "legislative measure" is a keyword so the resolution that sets the session's deadlines is listed; its dates
   go on the timeline by hand (below, "Not automated").
 - **Triage:** a scheduled session works the digest weekly by the `fos-watch-triage` skill and opens a sources PR that
   merges on its own once labelled `vetted` (above); by hand, the same rules apply. The digest is a list of leads, not sources. For each item: queue the document (Add a document, above),
   add a news record, draft an issue, or drop it with one line saying why. Then comment what was done and close the
   issue; the next run opens a new one. Nothing is quoted or cited from the digest itself (CLAUDE.md rule 1).
 - **A red run** means a feed couldn't be read or listed no items: check its URL, or whether the page layout changed.
+
+## Bill status
+After the digest, the `watch-sources` Action refreshes `analysis/data/bill_status.json` (`tools/olis_bills.py`,
+`adr/20261225-1247-bill-status-refresh-in-watch-sources.md`): every education bill of the session in the `measures` row of
+`watch/feeds.csv`, with its status, steps passed, last action, next meeting, sponsors, committee votes, documents and
+history from the Legislature's API. It is pushed to `main` without review, and the push starts a site build. Don't edit
+the file by hand: the next run replaces it. Until a new session has bills on the list, the last session's stay.
+
+- **Which bills:** those with a referral to Education or to Ways and Means' Education subcommittee, plus
+  `analysis/bills.csv`, plus the `include` rows of `tools/olis_bill_list.csv`, minus its `exclude` rows. Change that list
+  on a PR, with a reason on each row. To drop a bill the file already has, add an `exclude` row; deleting its `include`
+  row makes the run fail, because a bill that disappears usually means the API's answer was incomplete.
+- **Past the committee deadline:** applies once the session's `first-chamber-deadline-<year>` row in
+  `analysis/data/budget_calendar.csv` is no longer `tentative` (the Legislature has adopted the dates).
+- **Hours:** the tool runs only from 5 p.m. to 6 a.m. Pacific, when the API's use agreement allows a full refresh. A run
+  that starts later leaves the file alone, with a warning on the run.
+- **A red run** at "Fail if the bills' status couldn't be refreshed": the file is unchanged. The Refresh step's log names
+  the cause: the API didn't answer (the next run retries), a bill is missing from its answer, or an action has wording
+  the tool can't place. For new wording, add or widen a pattern in `tools/olis_action_stages.csv`, or the rule in
+  `tools/olis_bills.py` if the pattern matched, with a test.
 
 ## Committee meetings on the timeline
 The `olis-calendar` Action runs every evening, Pacific time (`tools/olis_calendar.py`,
