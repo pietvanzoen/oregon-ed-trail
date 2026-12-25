@@ -88,11 +88,11 @@ class DeriveVirtualCharters(ArchiveTest):
                 self.assertAlmostEqual(self.got[k], v, places=6)
 
     def test_largest_charters(self):
-        # 12 charters, smallest first: 2 + 3 + 4 + ... + 10 + 20 + 30 + 40 = 144 students. The four largest have
+        # 12 charters, in no order: 2 + 3 + 4 + ... + 10 + 20 + 30 + 40 = 144 students. The four largest have
         # 40 + 30 + 20 + 10 = 100, 69.4%; the two outside the 10 largest have 2 + 3 = 5
         report = REPORT.splitlines(keepends=True)[0]
         grades = grades_csv().splitlines(keepends=True)[0]
-        for n, admr in enumerate((2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 30, 40)):
+        for n, admr in enumerate((40, 2, 10, 5, 30, 3, 7, 20, 4, 9, 6, 8)):
             iid = {0: "4728", 1: "4399"}.get(n, n)
             report += f"{iid},X,Y,1,{admr},1,1,1,Yes,1,1,,x\n"
             grades += f"{iid},X,Y,1" + ",0" * 12 + ",1,x\n"

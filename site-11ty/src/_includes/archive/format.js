@@ -102,7 +102,7 @@ function formatMinus(s) {
   return s.replace(/^(\$?)-/, "\u2212$1");
 }
 // One money formatter, so every chart writes money the same way. Styles: exact ($1,234.5 million), bar ($184.9 million
-// for whole dollars, 3,840 students for a count with decimals), step ($185 million), node ($9.9 billion) and table ($43.6 million).
+// for whole dollars), step ($185 million), node ($9.9 billion) and table ($43.6 million).
 // shortcut: node and table take $M only (the sankey checks its rows), until another chart uses them
 export function isMoneyUnit(unit) {
   return /\$|USD|million|billion/.test(unit);
@@ -117,7 +117,7 @@ export function formatAmount(value, unit, style = "exact") {
   if ((style === "bar" || style === "step") && unit === "$" && Math.abs(n) >= 1e6)
     return formatMinus(`$${formatThousands((n / 1e6).toFixed(style === "step" ? 0 : 1))} million`);
   // an average daily membership has decimals; a bar label shows whole students, the text version the exact figure
-  if (style === "bar" && unit === "students") return `${formatThousands(n.toFixed(0))} students`;
+  if (style === "bar" && unit === "students") return formatMinus(`${formatThousands(n.toFixed(0))} students`);
   if (unit === "%" || unit === "percent") return formatMinus(`${value}%`);
   // a {derived/...} ref to a count in a note would otherwise print with a $ ("$8,666 students")
   if (!isMoneyUnit(unit ?? "$")) return formatMinus(`${formatThousands(String(value))} ${unit}`);
