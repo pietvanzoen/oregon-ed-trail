@@ -3,7 +3,7 @@ name: watch-sources
 # Finds new school-funding press releases, newsletters, bills and officials' videos, and education and budget committee hearings, on the feeds in
 # watch/feeds.csv and archived documents whose text changed in the weekly refresh (tools/watch_sources.py), adds them to the open
 # `watch-digest` issue (or opens one), and commits watch/seen.txt. Triage of the digest happens in a separate
-# session (RUNBOOK, "Watched feeds"). Then refreshes analysis/data/bill_status.json, where each education bill stands
+# session (RUNBOOK, "Watched feeds"). Then refreshes the session's file in analysis/data/bill_status/, where each education bill stands
 # (tools/olis_bills.py; RUNBOOK, "Bill status"), and pushes it to main without review. Runs on GitHub's runners because
 # cloud sandboxes usually can't reach oregon.gov or oregonlegislature.gov.
 
@@ -78,7 +78,7 @@ jobs:
         run: |
           git config user.name "watch-sources bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add analysis/data/bill_status.json
+          git add analysis/data/bill_status/
           if git diff --cached --quiet; then echo "bill status unchanged"; exit 0; fi
           git commit -q -m "bills: status refreshed $(TZ=America/Los_Angeles date +%F)"
           # --autostash: if the digest failed, watch/seen.txt is changed but not committed

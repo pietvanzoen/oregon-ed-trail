@@ -71,7 +71,7 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   debated ("Positions", below, still applies). "Proposals", above, covers how to write about each one; for a bill, "when"
   is the session. Leave the section out when the archive has no bills or debate on the subject.
   - **Don't state where a live bill is** in Our analysis: that it was filed, and for which session, is fine, but no
-    committee, hearing or vote. A House or Senate bill's stage is in `analysis/data/bill_status.json`, refreshed daily from the Legislature's API
+    committee, hearing or vote. A House or Senate bill's stage is in `analysis/data/bill_status/<session>.json`, refreshed daily from the Legislature's API
     for the bill tracker (#356), and a hearing goes in `analysis/timeline.md`. A final outcome (became law, vetoed, died) belongs in the text.
   - **Live** means until it becomes law, is vetoed, or dies (voted down for good, or not passed when its session ends). A
     passed bill waiting for the governor is still live. So is a draft bill, which has no number yet: it's a row in
@@ -152,7 +152,7 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
 
     | Kind of text | Where it goes |
     |---|---|
-    | Statute subsections, formula mechanics, a bill's procedural steps | "What the sources say", as cited and dated lines; a live bill's current stage is in `analysis/data/bill_status.json`, not on the page |
+    | Statute subsections, formula mechanics, a bill's procedural steps | "What the sources say", as cited and dated lines; a live bill's current stage is in `analysis/data/bill_status/<session>.json`, not on the page |
     | A source's revisions, release dates and own caveats | "What the sources say" |
     | Our reconciliation of two sources or two figures | Deleted, unless it changes the answer (then one clause) |
     | Method checks, cross-checks, exact values | "Derived figures" (usually there already); the text keeps the rounded figure |

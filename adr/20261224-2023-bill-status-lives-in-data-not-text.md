@@ -1,6 +1,6 @@
 # A bill's status lives in the bill data; topic pages explain what bills would change
 
-Status: accepted (2026-12-24, PR #594); a live bill's status is now in `analysis/data/bill_status.json` ([20261225-1247-bill-status-refresh-in-watch-sources.md](20261225-1247-bill-status-refresh-in-watch-sources.md)). Amends [20261224-1921-topic-pages-open-for-a-newcomer.md](20261224-1921-topic-pages-open-for-a-newcomer.md) (the default section order)
+Status: accepted (2026-12-24, PR #594); a live bill's status is now in `analysis/data/bill_status/<session>.json` ([20261225-1247-bill-status-refresh-in-watch-sources.md](20261225-1247-bill-status-refresh-in-watch-sources.md)). Amends [20261224-1921-topic-pages-open-for-a-newcomer.md](20261224-1921-topic-pages-open-for-a-newcomer.md) (the default section order)
 
 ## Context
 Topic pages end well with the debate and the bills that would change the subject, then what isn't known (Online charters

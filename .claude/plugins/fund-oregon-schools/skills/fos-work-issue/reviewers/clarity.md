@@ -40,8 +40,8 @@ the added or changed sentences in those files, in our own words: skip quotes, ci
    words where the record is plain, and no plain statement where the record is uncertain. No verdict words in our
    own sentences ("cut", "shortfall", "record", "historic", "underfunded", "windfall"); they're fine attributed,
    with a citation. In a topic page's Our analysis, flag as `should` a
-   sentence that says where a live bill is (`STYLE.md`, "Bills and proposals", which defines live). `analysis/data/bill_status.json`
-   has the stage of each education bill of its `session`; for any other bill, check whether the session has ended.
+   sentence that says where a live bill is (`STYLE.md`, "Bills and proposals", which defines live). `analysis/data/bill_status/<session>.json`
+   has the stage of each education bill of that session; for any other bill, check whether the session has ended.
 3. **Scale and baseline.** Every number says compared with what, for what period and as of when. Percentage
    changes give the starting value. A large figure with no sense of scale gets a note suggesting a share or
    per-student `[DER:…]` row. Don't do the arithmetic yourself in a suggested rewrite. Compare only figures on a

@@ -39,6 +39,7 @@ MEASURES = [
     {"MeasurePrefix": "SB", "MeasureNumber": 8, "CatchLine": "Roads.", "ChapterNumber": None},
     {"MeasurePrefix": "HJR", "MeasureNumber": 9, "CatchLine": "Resolution.", "ChapterNumber": None},
 ]
+OLD_FILES = {"2025R1.json": '{"session": "2025R1", "bills": [{"bill": "HB1"}]}\n'}
 
 
 def at(bill, day):
@@ -345,11 +346,10 @@ class Build(unittest.TestCase):
             assert not re.search("AtTheRequestOf|Comments|ExecutiveAppointee", select), (entity, select)
 
     def test_a_bill_that_vanishes_fails(self):
-        old = {"session": "2027R1", "bills": [{"bill": "HB7"}, {"bill": "SB8"}]}
+        old = {"bills": [{"bill": "HB7"}, {"bill": "SB8"}]}
         with self.assertRaises(ValueError) as e:
             self.build(old=old)
         assert "SB8" in str(e.exception) and "HB7" not in str(e.exception), e.exception
-        assert self.build(old=old | {"session": "2025R1"})["bills"]  # another session's list doesn't count
 
 
 class Main(unittest.TestCase):
@@ -357,14 +357,15 @@ class Main(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.run_main([MEASURE], mock.Mock(return_value=[]), more="Measures?$skiptoken=5000")
 
-    def run_main(self, measures, odata, old='{"session": "2025R1", "bills": []}\n', hour=18, more=None):
-        """Run main() on saved measures; return (exit code, the data file's text after)."""
+    def run_main(self, measures, odata, files=OLD_FILES, hour=18, more=None):
+        """Run main() on saved measures; return (exit code, the status files after: {name: text})."""
         with tempfile.TemporaryDirectory() as tmp:
-            feeds, out, saved = (os.path.join(tmp, n) for n in ("feeds.csv", "out.json", "measures.json"))
+            feeds, saved, out = (os.path.join(tmp, n) for n in ("feeds.csv", "measures.json", "bill_status"))
+            os.mkdir(out)
             url = "https://api/Measures?$filter=SessionKey%20eq%20'2027R1'&$format=json"
             for path, text in (
                 (feeds, f"name,kind,url,match\nPress,rss,https://x,\nBills,measures,{url},\n"),
-                (out, old),
+                *((os.path.join(out, name), text) for name, text in files.items()),
                 (saved, json.dumps({"value": measures, "odata.nextLink": more})),
             ):
                 with open(path, "w", encoding="utf-8") as f:
@@ -376,8 +377,11 @@ class Main(unittest.TestCase):
                 olis_bills, FEEDS=feeds, OUT=out, odata=odata, bill_lists=lists, adopted_deadline=dates
             ):
                 code = olis_bills.main(["--measures", saved], now)
-            with open(out, encoding="utf-8") as f:
-                return code, f.read()
+            after = {}
+            for name in os.listdir(out):
+                with open(os.path.join(out, name), encoding="utf-8") as f:
+                    after[name] = f.read()
+            return code, after
 
     def test_no_answer_raises_before_writing(self):
         with (
@@ -386,17 +390,22 @@ class Main(unittest.TestCase):
         ):
             self.run_main([MEASURE], mock.Mock(side_effect=OSError("refused")))
         written = [c.args[0] for c in opened.call_args_list if "w" in c.args[1:2]]
-        assert sum(p.endswith("out.json") for p in written) == 1, written  # only the fixture's own write
+        assert [os.path.basename(p) for p in written if "bill_status" in p] == ["2025R1.json"], written  # the fixture's
 
     def test_nothing_to_write_yet(self):
-        old = '{"session": "2025R1", "bills": []}\n'
         never = mock.Mock(side_effect=AssertionError("no query expected"))
-        assert self.run_main([], never) == (0, old)  # no bills filed yet: the last session's list stays
-        assert self.run_main([MEASURE], never, hour=12) == (0, old)  # outside the API's window
+        assert self.run_main([], never) == (0, OLD_FILES)  # no bills filed yet
+        assert self.run_main([MEASURE], never, hour=12) == (0, OLD_FILES)  # outside the API's window
         unassigned = mock.Mock(return_value=[])
-        assert self.run_main([MEASURE], unassigned) == (0, old)  # filed, but none on the list yet
+        assert self.run_main([MEASURE], unassigned) == (0, OLD_FILES)  # filed, but none on the list yet
 
-    def test_writes_one_bill_per_line(self):
+    def test_a_listed_bill_missing_from_this_sessions_file_fails(self):
+        files = OLD_FILES | {"2027R1.json": '{"session": "2027R1", "bills": [{"bill": "HB7"}]}\n'}
+        with self.assertRaises(ValueError) as e:
+            self.run_main([], mock.Mock(return_value=[]), files=files)
+        assert "HB7" in str(e.exception) and "HB1" not in str(e.exception), e.exception
+
+    def test_writes_its_own_session_only(self):
         def odata(entity, filt, select=None):
             assert "2027R1" in filt, filt
             return {
@@ -404,7 +413,11 @@ class Main(unittest.TestCase):
                 "Committees": COMMITTEES,
             }.get(entity, [])
 
-        code, text = self.run_main([MEASURE], odata)
+        code, files = self.run_main([MEASURE], odata)
+        assert files.keys() == {"2025R1.json", "2027R1.json"} and files["2025R1.json"] == OLD_FILES["2025R1.json"], (
+            files
+        )
+        text = files["2027R1.json"]
         data = json.loads(text)
         assert (code, data["session"], [b["bill"] for b in data["bills"]]) == (0, "2027R1", ["HB7"]), data
         assert sum(line.startswith('{"bill"') for line in text.split("\n")) == 1, text

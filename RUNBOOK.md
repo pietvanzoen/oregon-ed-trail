@@ -103,11 +103,12 @@ open). Items it has looked at are listed in `watch/seen.txt`, so each one appear
 - **A red run** at "Fail if a feed couldn't be read" means a feed couldn't be read or listed no items: check its URL, or whether the page layout changed.
 
 ## Bill status
-After the digest, the `watch-sources` Action refreshes `analysis/data/bill_status.json` (`tools/olis_bills.py`,
+After the digest, the `watch-sources` Action refreshes `analysis/data/bill_status/<session>.json` (`tools/olis_bills.py`,
 `adr/20261225-1247-bill-status-refresh-in-watch-sources.md`): every education bill of the session in the `measures` row of
 `watch/feeds.csv`, with its status, steps passed, last action, next meeting, sponsors, committee votes, documents and
 history from the Legislature's API. It is pushed to `main` without review, and the push starts a site build. Don't edit
-the file by hand: the next run replaces it. Until a new session has bills on the list, the last session's stay.
+the file by hand: the next run replaces it. Each session has its own file, and the first run that finds bills for a new
+session creates it. An earlier session's file stays as its last run left it.
 
 - **Which bills:** those with a referral to Education or to Ways and Means' Education subcommittee, plus
   `analysis/bills.csv`, plus the `include` rows of `tools/olis_bill_list.csv`, minus its `exclude` rows. Change that list

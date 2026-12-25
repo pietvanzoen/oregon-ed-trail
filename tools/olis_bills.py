@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write analysis/data/bill_status.json: every education bill of the session and where it stands, from OLIS.
+"""Write analysis/data/bill_status/<session>.json: every education bill of the session and where it stands, from OLIS.
 
     python3 tools/olis_bills.py [--measures measures.json]
 
@@ -20,7 +20,7 @@ stage patterns in tools/olis_action_stages.csv:
 
 It exits non-zero, writing nothing, when the API doesn't answer, an action has wording it can't place, or a bill
 listed before is gone. It writes nothing, and exits 0, outside the hours the API's use agreement allows a full refresh,
-and until the session has bills on the list (the last session's stay). Runs daily in the watch-sources Action
+and until the session has bills on the list. Other sessions' files are never touched. Runs daily in the watch-sources Action
 (adr/20261225-1247-bill-status-refresh-in-watch-sources.md).
 """
 
@@ -40,7 +40,7 @@ from fetch_sources import download
 from olis_calendar import odata
 
 FEEDS = os.path.join(ROOT, "watch", "feeds.csv")
-OUT = os.path.join(ANALYSIS, "data", "bill_status.json")
+OUT = os.path.join(ANALYSIS, "data", "bill_status")  # a file per session
 LIST = os.path.join(ROOT, "tools", "olis_bill_list.csv")
 BILLS = os.path.join(ANALYSIS, "bills.csv")
 CALENDAR = os.path.join(ANALYSIS, "data", "budget_calendar.csv")
@@ -323,8 +323,8 @@ def entry(bill, measure, w, actions, api):
 
 
 def build(session, measures, old, lists, now):
-    """The data file's contents, or None when no bill is on the list yet. measures: the session's rows; old: the file
-    as it is; lists: bill_lists(); now: "YYYY-MM-DDTHH:MM", Salem time."""
+    """The data file's contents, or None when no bill is on the list yet. measures: the session's rows; old: its file
+    as it is, {} if none; lists: bill_lists(); now: "YYYY-MM-DDTHH:MM", Salem time."""
     include, exclude = lists
     history = by_bill(
         odata(
@@ -335,7 +335,7 @@ def build(session, measures, old, lists, now):
     )
     measures = {bill_id(m): m for m in measures if m["MeasurePrefix"] in ("HB", "SB")}
     listed = {b for b in measures if on_list(b, history.get(b, []), include, exclude)}
-    before = {b["bill"] for b in old["bills"]} if old.get("session") == session else set()
+    before = {b["bill"] for b in old.get("bills", [])}
     if gone := (before | include) - exclude - listed:
         raise ValueError(f"not in the API's answer: {', '.join(sorted(gone))} (to drop a bill, exclude it in {LIST})")
     if not listed:
@@ -390,7 +390,7 @@ def main(argv=None, now=None):
     if not in_window(now):
         print("::warning::Bill status not refreshed: outside 5 p.m. to 6 a.m. Pacific, the API's hours for it.")
         return 0
-    # shortcut: the first `measures` row; a special session (2027S1) needs its own data file
+    # shortcut: the first `measures` row; two sessions at once (2027R1, 2027S1) would need a run for each
     url = next(r["url"] for r in read_csv(FEEDS) if r["kind"] == "measures")
     session = re.search(r"SessionKey%20eq%20'(\w+)'", url)[1]
     if args.measures:
@@ -402,11 +402,11 @@ def main(argv=None, now=None):
     if data.get("odata.nextLink"):
         raise ValueError("the measures feed's answer has a second page, which nothing reads yet")
     measures = data["value"]
-    old = {}
-    if os.path.exists(OUT):
-        with open(OUT, encoding="utf-8") as f:
+    path, old = os.path.join(OUT, f"{session}.json"), {}
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
             old = json.load(f)
-    if not measures and old.get("session") != session:
+    if not measures and not old:
         print(f"no {session} bills filed yet")
         return 0
     new = build(session, measures, old, bill_lists(session), now.isoformat()[:16])
@@ -416,7 +416,7 @@ def main(argv=None, now=None):
     head = {k: v for k, v in new.items() if k != "bills"}
     # one bill per line, so a day's diff shows the bills that changed
     lines = ",\n".join(json.dumps(b, ensure_ascii=False) for b in new["bills"])
-    with open(OUT, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8") as f:
         f.write(f'{json.dumps(head)[:-1]}, "bills": [\n{lines}\n]}}\n')
     print(f"{session}: {len(new['bills'])} bills on the list, of {len(measures)} measures")
     return 0
