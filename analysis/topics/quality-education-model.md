@@ -23,8 +23,9 @@ Figures copied from sources:
 By the state's own estimate, Oregon schools need about $16.2 billion of state money in 2027-29 to meet the state's
 goals, and about $13.8 billion to keep the services they had in 2025-27 [SRC:ode/qec/2026_qem_report.pdf p.117]. Gov.
 Tina Kotek's recommended budget would put $12.61 billion in the State School Fund, the main state money for schools
-[SRC:gov/budget/2027-29_gb_education.pdf p.2]. State grants outside the fund may cover part of the difference, but the
-archive can't yet say how much.
+[SRC:gov/budget/2027-29_gb_education.pdf p.2]. Both estimates count other
+state money too [SRC:ode/qec/2026_qem_report.pdf p.101] [SRC:ode/qec/2026_qem_report.pdf p.103], so neither difference
+is a gap in the fund alone. The archive can't yet say how much of it state grants cover.
 
 ### The model estimates what schools need; the Legislature decides what they get
 
