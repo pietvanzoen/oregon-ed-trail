@@ -101,10 +101,11 @@ subtract their money. The sources point both ways:
   including Student Investment Account grants [SRC:ode/qec/2024_qem_report.pdf p.64].
 
 If the status quo does price what the grants pay for and doesn't already subtract their money, a State School Fund at
-the current service level keeps the model's statewide status quo as long as the grant programs continue at about their
-2025-27 amounts. If it doesn't, the grants can't be set against the $1.2 billion. Grants are also tied to specific
-purposes, so even in total they may not be able to pay for every cost in the status quo, such as replacing lost
-federal money. Neither reading reaches the full model's $16.21 billion [SRC:ode/qec/2026_qem_report.pdf p.117].
+the current service level could keep the model's statewide status quo as long as the grant programs continue at about
+their 2025-27 amounts. If either isn't so, some or all of the grants can't be set against the $1.2 billion. Grants are
+also tied to specific purposes, so even in total they may not be able to pay for every cost in the status quo, such as
+replacing lost federal money. Neither reading reaches the full model's $16.21 billion
+[SRC:ode/qec/2026_qem_report.pdf p.117].
 
 ### Why 2025-27 funding called a record and a 2027-29 gap can both be true
 
@@ -114,14 +115,15 @@ different two-year budgets against different estimates.
 
 In November 2025 the Legislature's Joint Committee on Public Education Appropriation found that 2025-27 funding, $11.4
 billion for the fund plus $2.2 billion of state grants, "effectively closes the funding gap" to the 2024 report's
-$13.5 billion full model [SRC:legislature/olis/2025I1/310695_jpea.pdf p.4]. The sources conflict on whether that
-figure already counted some of those grants: the 2024 report says Student Investment Account grants were accounted for
-[SRC:ode/qec/2024_qem_report.pdf p.64], and the committee says the model's revenue calculations left state grants out
-[SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.24].
+$13.5 billion full model [SRC:legislature/olis/2025I1/310695_jpea.pdf p.4]. The sources conflict on whether some of
+those grants were already subtracted to reach that figure, in which case adding them would count some money twice. The
+2024 report says its full model set what the fund needed after accounting for Student Investment Account grants and
+other money [SRC:ode/qec/2024_qem_report.pdf p.64]. The committee says the model's revenue calculations left state
+grants out [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.24].
 
-For 2027-29 the commission's estimates of the state money needed are higher, partly because the report subtracts less
-money from local, federal and other sources outside the State School Fund: $10.98 billion, down from $11.52 billion
-for 2025-27 [SRC:ode/qec/2026_qem_report.pdf p.14].
+The commission's estimates of the state money needed are higher for 2027-29 than for 2025-27, mostly because the total
+costs it starts from rose. The report also subtracts less money from local, federal and other sources outside the
+State School Fund: $10.98 billion, down from $11.52 billion for 2025-27 [SRC:ode/qec/2026_qem_report.pdf p.14].
 
 <!-- site: visual qem-scenarios -->
 
@@ -147,8 +149,9 @@ costs [SRC:legislature/bills/2026R1_SB1555_introduced.pdf p.4].
 
 A new model would come later: the 2026 bill called for the first one by Feb. 1, 2028, for the report after Nov. 1,
 2029 [SRC:legislature/bills/2026R1_SB1555_introduced.pdf p.4]. It would price new goals: every district meeting the
-requirements for a standard school district, licensed and qualified teachers, and the statewide targets for the
-metrics in Senate Bill 141 (2025) [SRC:legislature/bills/2026R1_SB1555_introduced.pdf p.1]
+requirements for a standard school district, which the bill tied to state and federal law
+[SRC:legislature/bills/2026R1_SB1555_introduced.pdf p.4], licensed and qualified teachers, and the statewide targets
+for the metrics in Senate Bill 141 (2025) [SRC:legislature/bills/2026R1_SB1555_introduced.pdf p.1]
 [SRC:legislature/olis/2026R1/313691_sb1555-staff-measure-summary.pdf p.1]. A dollar figure from it would price a
 different target than the current model's and would not be directly comparable with it. The current service level, the
 adopted 2025-27 amount and the governor's 2027-29 recommended budget do not depend on the model.
@@ -208,6 +211,9 @@ adopted 2025-27 amount and the governor's 2027-29 recommended budget do not depe
   and $16,207.9 million [SRC:ode/qec/2026_qem_report.pdf p.14].
 - Its percent changes from the prior budget for 2025-27 and 2027-29 are +5.8% and +21.6% for Scenario 1 and +2.3% and
   +19.8% for Scenario 2 [SRC:ode/qec/2026_qem_report.pdf p.14].
+- The total funding requirements from all sources, before subtracting other money, are $19,217.8 million (2023-25), $22,848.7
+  million (2025-27) and $24,754.8 million (2027-29) for Scenario 1, and $21,735.0 million, $25,043.5 million and
+  $27,186.8 million for Scenario 2 [SRC:ode/qec/2026_qem_report.pdf p.14].
 - Both scenarios subtract "Local, federal, and non-State School Fund sources" from their total requirements from all
   sources: $8,508.0 million (2023-25), $11,516.6 million (2025-27) and $10,978.9 million (2027-29)
   [SRC:ode/qec/2026_qem_report.pdf p.14]. For 2027-29 the report describes 44.4% of the status quo's required funds as
