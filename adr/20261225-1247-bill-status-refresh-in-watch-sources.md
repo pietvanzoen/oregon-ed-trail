@@ -17,6 +17,8 @@ review. The API's use agreement allows a full refresh once a day, from 5 p.m. to
 - **Status:** read from the bill's whole history, entry by entry, by the patterns in `tools/olis_action_stages.csv`. An
   entry no pattern matches, a referral to a committee the session doesn't have, or a listed bill missing from the API's answer
   stops the run before it writes. The site keeps the last good file and its date.
+- **Which bills:** the rule in `20261224-0819-olis-api-bill-tracking.md`, also matching "referred to P-12 Education", the
+  House committee's name from 2027 [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3].
 - **Names:** no query asks for testimony, exhibits, `AtTheRequestOf` or agenda comments, which can name members of the
   public. A bill filed by request shows no sponsor.
 - **Until 2027 bills reach the list,** the file holds the 2025 session's final statuses.

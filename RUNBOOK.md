@@ -118,7 +118,7 @@ the file by hand: the next run replaces it. Until a new session has bills on the
 - **Hours:** the tool runs only from 5 p.m. to 6 a.m. Pacific, when the API's use agreement allows a full refresh. A run
   that starts later leaves the file alone, with a warning on the run.
 - **A red run** at "Fail if the bills' status couldn't be refreshed": the file is unchanged. The Refresh step's log names
-  the cause: the API didn't answer (the next run retries), a bill is missing from its answer, or an action has wording
+  the cause: the API didn't answer (the next run retries), a bill is missing from its answer, the list of measures runs to a second page, or an action has wording
   the tool can't place. For new wording, add or widen a pattern in `tools/olis_action_stages.csv`, or the rule in
   `tools/olis_bills.py` if the pattern matched, with a test.
 

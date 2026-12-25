@@ -145,7 +145,8 @@ class Walk:
     stage_third_reading = stage_second_reading
 
     def stage_floor_passed(self, text, chamber, day):
-        if self.status == "conference" or self.adopted:  # repassing a conference report; stage_conference counts these
+        # repassing a conference report, which stage_conference counts, unless that vote was reconsidered
+        if self.status == "conference" or (self.adopted and self.status != "floor-vote"):
             return
         self.passed.add(chamber)
         self.steps[self.chamber_step(chamber)] = day
@@ -280,8 +281,13 @@ def pull(session, now):
 
     agenda = rows("CommitteeAgendaItems", "CommitteCode,MeetingDate,MeetingType", f"{upcoming} and {BILLS_ONLY}")
     meetings = odata("CommitteeMeetings", upcoming, "CommitteeCode,MeetingDate,MeetingStatus")
+    committees = odata("Committees", this, "CommitteeCode,CommitteeName,HouseOfAction,CommitteeType")
     return {
-        "committees": odata("Committees", this, "CommitteeCode,CommitteeName,HouseOfAction,CommitteeType"),
+        "committees": committees,
+        "names": {
+            c["CommitteeCode"]: f"{c['CommitteeType']} {c['CommitteeName']}".replace(" On ", " on ", 1)
+            for c in committees
+        },
         "meetings": next_meetings(agenda, meetings, now),
         "votes": committee_votes(
             rows("CommitteeVotes", "CommitteeAgendaItemId,CommitteeCode,MeetingDate,VoteName,Meaning")
@@ -294,10 +300,7 @@ def pull(session, now):
 
 def entry(bill, measure, w, actions, api):
     """One bill's record in the data file. w: its walk; api: pull()'s answer."""
-    names = {
-        c["CommitteeCode"]: f"{c['CommitteeType']} {c['CommitteeName']}".replace(" On ", " on ", 1)
-        for c in api["committees"]
-    }
+    names = api["names"]
     history = [
         {"date": a["ActionDate"][:10], "chamber": a["Chamber"], "text": " ".join(a["ActionText"].split())}
         for a in in_order(actions)

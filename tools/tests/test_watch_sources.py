@@ -3,8 +3,8 @@ import sys
 import unittest
 from unittest import mock
 
+from helpers import PAGE, ArchiveTest  # isort: skip  (puts tools/ on the import path)
 import watch_sources
-from helpers import PAGE, ArchiveTest
 from watch_sources import (
     change_lines,
     hearing_items,
@@ -233,15 +233,20 @@ class WatchSources(ArchiveTest):
     def test_first_measures_row_is_saved(self):
         # a special session's row comes second; olis_bills.py follows the first
         feeds = self.write("watch/feeds.csv", "name,kind,url,match\nR,measures,regular,\nS,measures,special,\n")
-        answers = {"regular": MEASURES, "special": b'{"value": []}'}
         out = f"{self.root}/m.json"
-        with (
-            mock.patch.multiple(watch_sources, FEEDS=feeds, SEEN=f"{self.root}/seen.txt"),
-            mock.patch.object(watch_sources, "download", lambda url: (answers[url], url, "")),
-            mock.patch.object(sys, "argv", ["x", "--out", f"{self.root}/d.md", "--measures", out]),
-        ):
-            assert watch_sources.main() == 0
-        assert self.read("m.json").encode() == MEASURES
+
+        def run(answers):
+            with (
+                mock.patch.multiple(watch_sources, FEEDS=feeds, SEEN=f"{self.root}/seen.txt"),
+                mock.patch.object(watch_sources, "changed_docs", return_value=([], [])),
+                mock.patch.object(watch_sources, "download", lambda url: (answers[url], url, "")),
+                mock.patch.object(sys, "argv", ["x", "--out", f"{self.root}/d.md", "--measures", out]),
+            ):
+                return watch_sources.main()
+
+        special = {"special": b'{"value": []}'}
+        assert run(special) == 1 and not os.path.exists(out)  # the first row's download failed
+        assert run(special | {"regular": MEASURES}) == 0 and self.read("m.json").encode() == MEASURES
 
     def test_newsletters(self):
         # every newsletter is listed, whatever its title; an empty list feed is normal; items with no link are a failure

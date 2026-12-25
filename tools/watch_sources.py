@@ -230,7 +230,10 @@ def main():
     new_keys, releases, bills, hearings, newsletters, videos, failures = [], [], [], [], [], [], []
     today = datetime.datetime.now(SALEM).strftime("%Y-%m-%d")
     have = {urllib.parse.unquote(r["url"].strip()) for r in [*read_queue(), *manifest_by_path().values()]}
-    for feed in csv.DictReader(open(FEEDS, newline="", encoding="utf-8")):
+    feeds = list(csv.DictReader(open(FEEDS, newline="", encoding="utf-8")))
+    # the first `measures` row only: olis_bills.py takes its session from that one
+    session_url = next((f["url"] for f in feeds if f["kind"] == "measures"), None)
+    for feed in feeds:
         try:
             data, final_url, _ = download(feed["url"])
             if feed["kind"] == "rss":
@@ -239,10 +242,9 @@ def main():
                 items = hearing_items(data, today)
             elif feed["kind"] == "measures":
                 items = measure_items(data)
-                if args.measures:
+                if feed["url"] == session_url and args.measures:
                     with open(args.measures, "wb") as f:
                         f.write(data)
-                    args.measures = None  # the first `measures` row only, whose session olis_bills.py follows
             elif feed["kind"] == "newsletters":
                 items = newsletter_items(data, final_url)
                 if len(rss_items(data)) > 1 and not items:  # one item with no link yet can be a draft

@@ -117,6 +117,13 @@ class Status(unittest.TestCase):
         passed = "Third reading. Carried by Ruiz. Passed."
         assert status("Second reading.", passed) == "hearing"
         assert status("Second reading.", passed, "Vote reconsideration carried.") == "floor-vote"
+        report = "House adopted Conference Committee Report."
+        both = (passed, "S:" + passed, "S:" + report, report, "Repassed.")
+        assert status(*both) == "passed-both"
+        assert status(*both, "Vote reconsideration carried.") == "floor-vote"
+        assert status(*both, "Vote reconsideration carried.", "Repassed.") == "passed-both"
+        failed = "Motion to rerefer to Committee on Rules failed by voice vote."
+        assert status("Second reading.", failed) == "floor-vote"
         assert status(passed, "S:" + passed, "S:Governor signed.", "Motion to table carried.") == "law"
 
     def test_unknown_wording_fails(self):
@@ -295,8 +302,8 @@ class Build(unittest.TestCase):
 
         return mock.patch.object(olis_bills, "odata", odata)
 
-    def build(self, old=None, now="2027-01-31T18:00", **over):
-        with self.fake(**over):
+    def build(self, old=None, now="2027-01-31T18:00", deadline=None, **over):
+        with self.fake(**over), mock.patch.object(olis_bills, "adopted_deadline", return_value=deadline):
             return build("2027R1", MEASURES, old or {}, (set(), set()), now)
 
     def test_bill(self):
@@ -325,8 +332,7 @@ class Build(unittest.TestCase):
         ], got["bills"]
 
     def test_past_the_deadline(self):
-        with mock.patch.object(olis_bills, "adopted_deadline", return_value="2027-01-30"):
-            got = self.build()
+        got = self.build(deadline="2027-01-30")
         assert (got["first_chamber_deadline"], got["bills"][0]["status"]) == ("2027-01-30", "past-deadline")
 
     def test_no_public_names_are_queried(self):
@@ -364,7 +370,11 @@ class Main(unittest.TestCase):
                 with open(path, "w", encoding="utf-8") as f:
                     f.write(text)
             now = datetime.datetime(2027, 1, 31, hour, tzinfo=SALEM)
-            with mock.patch.multiple(olis_bills, FEEDS=feeds, OUT=out, odata=odata):
+            lists = mock.Mock(return_value=(set(), set()))  # not the live files, which gain 2027 rows
+            dates = mock.Mock(return_value=None)
+            with mock.patch.multiple(
+                olis_bills, FEEDS=feeds, OUT=out, odata=odata, bill_lists=lists, adopted_deadline=dates
+            ):
                 code = olis_bills.main(["--measures", saved], now)
             with open(out, encoding="utf-8") as f:
                 return code, f.read()

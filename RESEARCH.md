@@ -170,8 +170,8 @@ cites the same source.
 `id, session, number, title, sponsors, committee, status, status_date, mechanisms, source`
 
 Ids look like `2025R1-HB2953`. Seeded by hand from the archived sources with the bills existing rows cite; empty
-cells mean the archived sources don't show it. `status` and `status_date` come from a cited page. Every education bill
-of the session, listed or not, is in `analysis/data/bill_status.json`, refreshed daily from the Legislature's API (RUNBOOK, "Bill status")
+cells mean the archived sources don't show it. `status` and `status_date` come from a cited page, updated once the bill has a final
+outcome. Where every education bill (HB or SB) of the session stands, listed or not, is in `analysis/data/bill_status.json`, refreshed daily from the Legislature's API (RUNBOOK, "Bill status")
 by the rule in `adr/20261224-0819-olis-api-bill-tracking.md`: referred to the House or Senate Education committee or
 assigned to Ways and Means' Education subcommittee, plus the bills already in this file, then a reviewed include and
 exclude list, `tools/olis_bill_list.csv` (in: school bills sent to other committees and revenue bills that change a listed mechanism; out: higher
