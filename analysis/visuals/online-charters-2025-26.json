@@ -1,11 +1,11 @@
 {
   "id": "online-charters-2025-26",
   "kind": "bars",
-  "title": "Four online charter schools had about half of online charter students in 2025-26",
-  "description": "Bar chart: the 10 largest online charter schools in the Oregon Department of Education's 2025-26 report by student count, and all the others together.",
+  "title": "Three online charter schools had far more students than the rest in 2025-26",
+  "description": "Bar chart: the 10 largest online charter schools in the Oregon Department of Education's 2025-26 report, ranked by student count.",
   "column": "admr_2025_26",
   "unit": "students",
-  "subtitle": "Average daily membership (ADMr), the state's student count before any extra weights, as reported partway through the school year.",
+  "subtitle": "The 10 largest of 20 schools. Average daily membership (ADMr), the state's student count before any extra weights, as reported partway through the school year.",
   "bars": [
     {
       "ref": "data/virtual_charters_2025-26/baker-web-academy",
@@ -66,17 +66,12 @@
       "label": "Metro East Web Academy",
       "group": "Online charter school",
       "note": "Sponsor: Gresham-Barlow School District [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.2]."
-    },
-    {
-      "ref": "derived/virtual_charters/admr_outside_top10_2025_26",
-      "label": "All others together",
-      "group": "Online charter schools",
-      "note": "The other schools in the report, largest first, with their sponsors: Evergreen Virtual Academy (North Bend School District); TEACH-NW (Marcola School District); Clackamas Web Academy (North Clackamas School District); Sheridan AllPrep Academy (Sheridan School District); Frontier Charter Academy (Gervais School District); Paisley School (Paisley School District); Insight School of Oregon-Painted Hills (Mitchell School District); Virtual Preparatory Academy (Prairie City School District); West Lane Charter School (Fern Ridge School District); Destinations Career Academy of Oregon (Mitchell School District) [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.1] [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.2] [DER:virtual_charters/admr_outside_top10_2025_26]."
     }
   ],
   "notes": [
     "The Oregon Department of Education reported these counts on April 27, 2026, from its second-period student count for the 2025-26 school year [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.1] [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.2]. Bar labels round to whole students.",
     "The four largest had {derived/virtual_charters/top4_admr_share_2025_26} of the students in the report's {derived/virtual_charters/charter_count_2025_26} [DER:virtual_charters/top4_admr_share_2025_26] [DER:virtual_charters/charter_count_2025_26].",
+    "Not drawn: the report's other schools, which had {derived/virtual_charters/admr_outside_top10_2025_26} together. Largest first, with their sponsors: Evergreen Virtual Academy (North Bend School District); TEACH-NW (Marcola School District); Clackamas Web Academy (North Clackamas School District); Sheridan AllPrep Academy (Sheridan School District); Frontier Charter Academy (Gervais School District); Paisley School (Paisley School District); Insight School of Oregon-Painted Hills (Mitchell School District); Virtual Preparatory Academy (Prairie City School District); West Lane Charter School (Fern Ridge School District); Destinations Career Academy of Oregon (Mitchell School District) [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.1] [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.2] [DER:virtual_charters/admr_outside_top10_2025_26].",
     "Students count in the sponsoring district, wherever they live [SRC:legislature/ors/ors338.html].",
     "The department's list of charter schools names three more online charters, which opened in September 2025 [SRC:ode/charter/2025-26_public-charter-schools.xlsx] and aren't in this report. They had {derived/virtual_charters/new_charters_fall_2025_students} in all on Oct. 1, 2025 [DER:virtual_charters/new_charters_fall_2025_students]."
   ]
