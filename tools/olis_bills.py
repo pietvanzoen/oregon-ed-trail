@@ -44,10 +44,14 @@ OUT = os.path.join(ANALYSIS, "data", "bill_status.json")
 LIST = os.path.join(ROOT, "tools", "olis_bill_list.csv")
 BILLS = os.path.join(ANALYSIS, "bills.csv")
 CALENDAR = os.path.join(ANALYSIS, "data", "budget_calendar.csv")
-EDUCATION_RE = re.compile(r"referred to education\b|assigned to subcommittee on education\b", re.IGNORECASE)
+# in 2027 the House committee is "P-12 Education" [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3]
+EDUCATION_RE = re.compile(r"referred to (?:p-12 )?education\b|assigned to subcommittee on education\b", re.IGNORECASE)
 # committees the deadline resolution exempts, besides joint ones [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1]
 EXEMPT = {"HREV", "SFR", "HRULES", "SRULES", "HCOND", "SCOND"}
 OTHER = {"H": "S", "S": "H"}
+BILL = "MeasurePrefix,MeasureNumber"
+# shortcut: House and Senate bills only; a resolution (HJR 1) needs its own steps once one matters to schools
+BILLS_ONLY = "(MeasurePrefix eq 'HB' or MeasurePrefix eq 'SB')"
 
 
 def bill_id(row):
@@ -81,7 +85,7 @@ def find_committee(text, chamber, committees, sub=False):
 
 class Walk:
     """Where a bill stands after each history entry. A `stage_...` method handles the stage of that name in
-    tools/olis_action_stages.csv; a stage without one (procedural) changes nothing."""
+    tools/olis_action_stages.csv; a procedural entry changes nothing."""
 
     def __init__(self, origin, committees):
         self.origin, self.committees = origin, committees
@@ -141,7 +145,7 @@ class Walk:
     stage_third_reading = stage_second_reading
 
     def stage_floor_passed(self, text, chamber, day):
-        if self.status == "conference":  # repassing the conference report; stage_conference counts the chambers
+        if self.status == "conference" or self.adopted:  # repassing a conference report; stage_conference counts these
             return
         self.passed.add(chamber)
         self.steps[self.chamber_step(chamber)] = day
@@ -197,8 +201,8 @@ def walk(actions, origin, stages, committees):
         try:
             if stage is None:
                 raise ValueError("no pattern in tools/olis_action_stages.csv matches")
-            if handle := getattr(w, f"stage_{stage.replace('-', '_')}", None):
-                handle(text, a["Chamber"], a["ActionDate"][:10])
+            if stage != "procedural":
+                getattr(w, f"stage_{stage.replace('-', '_')}")(text, a["Chamber"], a["ActionDate"][:10])
         except ValueError as e:
             raise ValueError(f"{e}: {text!r}") from None
         if w.status == "law":  # final: clerk's entries and effective dates follow
@@ -266,74 +270,84 @@ def documents(versions, analyses):
     return out + [{"name": f"{d['DocumentType']} ({d['Version']})", "url": d["DocumentUrl"]} for d in analyses]
 
 
-def build(session, measures, old, deadline, include, exclude, now):
-    """The data file's contents. measures: the session's rows; old: the file as it is; now: "YYYY-MM-DDTHH:MM"."""
+def pull(session, now):
+    """What the API has on the session besides its measures and their history, by bill where it is about one."""
     this = f"SessionKey eq '{session}'"
-    bills_only = f"{this} and (MeasurePrefix eq 'HB' or MeasurePrefix eq 'SB')"
-    bill = "MeasurePrefix,MeasureNumber"
-    history = by_bill(
-        odata("MeasureHistoryActions", bills_only, f"{bill},MeasureHistoryId,Chamber,ActionDate,ActionText")
-    )
-    measures = {bill_id(m): m for m in measures}
-    # shortcut: House and Senate bills only; a resolution (HJR 1) needs its own steps once one matters to schools
-    listed = [
-        b
-        for b, m in measures.items()
-        if m["MeasurePrefix"] in ("HB", "SB") and on_list(b, history.get(b, []), include, exclude)
+    upcoming = f"{this} and MeetingDate ge datetime'{now}:00'"
+
+    def rows(entity, select, filt=f"{this} and {BILLS_ONLY}"):
+        return odata(entity, filt, f"{BILL},{select}")
+
+    agenda = rows("CommitteeAgendaItems", "CommitteCode,MeetingDate,MeetingType", f"{upcoming} and {BILLS_ONLY}")
+    meetings = odata("CommitteeMeetings", upcoming, "CommitteeCode,MeetingDate,MeetingStatus")
+    return {
+        "committees": odata("Committees", this, "CommitteeCode,CommitteeName,HouseOfAction,CommitteeType"),
+        "meetings": next_meetings(agenda, meetings, now),
+        "votes": committee_votes(
+            rows("CommitteeVotes", "CommitteeAgendaItemId,CommitteeCode,MeetingDate,VoteName,Meaning")
+        ),
+        "sponsors": by_bill(rows("MeasureSponsors", "LegislatoreCode,CommitteeCode,SponsorLevel")),
+        "versions": by_bill(rows("MeasureDocuments", "VersionDescription,DocumentUrl")),
+        "analyses": by_bill(rows("MeasureAnalysisDocuments", "DocumentType,Version,DocumentUrl")),
+    }
+
+
+def entry(bill, measure, w, actions, api):
+    """One bill's record in the data file. w: its walk; api: pull()'s answer."""
+    names = {
+        c["CommitteeCode"]: f"{c['CommitteeType']} {c['CommitteeName']}".replace(" On ", " on ", 1)
+        for c in api["committees"]
+    }
+    history = [
+        {"date": a["ActionDate"][:10], "chamber": a["Chamber"], "text": " ".join(a["ActionText"].split())}
+        for a in in_order(actions)
     ]
-    wanted = {b["bill"] for b in old["bills"]} if old.get("session") == session else set()
-    if gone := (wanted | include) - exclude - set(listed):
+    meeting = api["meetings"].get(bill)
+    return {
+        "bill": bill,
+        "catch_line": " ".join((measure["CatchLine"] or "").split()),
+        **w,
+        "committee": names.get(w["committee"]),
+        "subcommittee": names.get(w["subcommittee"]),
+        "last_action": history[-1] if history else None,
+        "next_meeting": meeting and meeting | {"committee": names[meeting["committee"]]},
+        "chapter": measure["ChapterNumber"],
+        "sponsors": sponsors(api["sponsors"].get(bill, []), names),
+        "committee_votes": [v | {"committee": names[v["committee"]]} for v in api["votes"].get(bill, [])],
+        "documents": documents(api["versions"].get(bill, []), api["analyses"].get(bill, [])),
+        "history": history,
+    }
+
+
+def build(session, measures, old, lists, now):
+    """The data file's contents, or None when no bill is on the list yet. measures: the session's rows; old: the file
+    as it is; lists: bill_lists(); now: "YYYY-MM-DDTHH:MM", Salem time."""
+    include, exclude = lists
+    history = by_bill(
+        odata(
+            "MeasureHistoryActions",
+            f"SessionKey eq '{session}' and {BILLS_ONLY}",
+            f"{BILL},MeasureHistoryId,Chamber,ActionDate,ActionText",
+        )
+    )
+    measures = {bill_id(m): m for m in measures if m["MeasurePrefix"] in ("HB", "SB")}
+    listed = {b for b in measures if on_list(b, history.get(b, []), include, exclude)}
+    before = {b["bill"] for b in old["bills"]} if old.get("session") == session else set()
+    if gone := (before | include) - exclude - listed:
         raise ValueError(f"not in the API's answer: {', '.join(sorted(gone))} (to drop a bill, exclude it in {LIST})")
     if not listed:
         return None
-
-    def rows(entity, select, filt=bills_only):
-        return by_bill(odata(entity, filt, f"{bill},{select}"))
-
-    committees = odata("Committees", this, "CommitteeCode,CommitteeName,HouseOfAction,CommitteeType")
-    names = {
-        c["CommitteeCode"]: f"{c['CommitteeType']} {c['CommitteeName']}".replace(" On ", " on ", 1) for c in committees
-    }
-    upcoming = f"{this} and MeetingDate ge datetime'{now}:00'"
-    meetings = odata("CommitteeMeetings", upcoming, "CommitteeCode,MeetingDate,MeetingStatus")
-    agenda = odata(
-        "CommitteeAgendaItems", f"{upcoming} and MeasurePrefix ne null", f"{bill},CommitteCode,MeetingDate,MeetingType"
-    )
-    votes = committee_votes(
-        odata("CommitteeVotes", bills_only, f"{bill},CommitteeAgendaItemId,CommitteeCode,MeetingDate,VoteName,Meaning")
-    )
-    backers = rows("MeasureSponsors", "LegislatoreCode,CommitteeCode,SponsorLevel")
-    versions = rows("MeasureDocuments", "VersionDescription,DocumentUrl")
-    analyses = rows("MeasureAnalysisDocuments", "DocumentType,Version,DocumentUrl")
-    coming, stages, out = next_meetings(agenda, meetings, now), load_stages(), []
+    api, stages, deadline = pull(session, now), load_stages(), adopted_deadline(session)
+    out = []
     for b in sorted(listed, key=lambda b: (b[:2], int(b[2:]))):
+        actions = history.get(b, [])
         try:
-            w = walk(history.get(b, []), b[0], stages, committees)
+            w = walk(actions, b[0], stages, api["committees"])
         except ValueError as e:
             raise ValueError(f"{b}: {e}") from None
         if passed_deadline(w, b[0], deadline, now[:10]):
             w["status"] = "past-deadline"
-        entries = [
-            {"date": a["ActionDate"][:10], "chamber": a["Chamber"], "text": " ".join(a["ActionText"].split())}
-            for a in in_order(history.get(b, []))
-        ]
-        meeting = coming.get(b)
-        out.append(
-            {
-                "bill": b,
-                "catch_line": " ".join((measures[b]["CatchLine"] or "").split()),
-                **w,
-                "committee": names.get(w["committee"]),
-                "subcommittee": names.get(w["subcommittee"]),
-                "last_action": entries[-1] if entries else None,
-                "next_meeting": meeting and meeting | {"committee": names[meeting["committee"]]},
-                "chapter": measures[b]["ChapterNumber"],
-                "sponsors": sponsors(backers.get(b, []), names),
-                "committee_votes": [v | {"committee": names[v["committee"]]} for v in votes.get(b, [])],
-                "documents": documents(versions.get(b, []), analyses.get(b, [])),
-                "history": entries,
-            }
-        )
+        out.append(entry(b, measures[b], w, actions, api))
     return {"session": session, "refreshed": now[:10], "first_chamber_deadline": deadline, "bills": out}
 
 
@@ -356,12 +370,13 @@ def adopted_deadline(session):
 
 
 def bill_lists(session):
-    """(include, exclude): bill ids of the session from bills.csv and the reviewed list."""
+    """(include, exclude): ids of the session's House and Senate bills in bills.csv and the reviewed list."""
     rows = [r for r in read_csv(LIST) if r["session"] == session]
-    ours = {f"{r['number'].replace(' ', '')}" for r in read_csv(BILLS) if r["session"] == session}
-    return ours | {r["bill"] for r in rows if r["list"] == "include"}, {
-        r["bill"] for r in rows if r["list"] == "exclude"
-    }
+    include = {r["bill"] for r in rows if r["list"] == "include"}
+    for r in read_csv(BILLS):
+        if r["session"] == session and r["number"].startswith(("HB ", "SB ")):
+            include.add(r["number"].replace(" ", ""))
+    return include, {r["bill"] for r in rows if r["list"] == "exclude"}
 
 
 def main(argv=None, now=None):
@@ -380,7 +395,10 @@ def main(argv=None, now=None):
             data = f.read()
     else:
         data = download(url)[0]
-    measures = json.loads(data)["value"]
+    data = json.loads(data)
+    if data.get("odata.nextLink"):
+        raise ValueError("the measures feed's answer has a second page, which nothing reads yet")
+    measures = data["value"]
     old = {}
     if os.path.exists(OUT):
         with open(OUT, encoding="utf-8") as f:
@@ -388,7 +406,7 @@ def main(argv=None, now=None):
     if not measures and old.get("session") != session:
         print(f"no {session} bills filed yet")
         return 0
-    new = build(session, measures, old, adopted_deadline(session), *bill_lists(session), now.isoformat()[:16])
+    new = build(session, measures, old, bill_lists(session), now.isoformat()[:16])
     if new is None:
         print(f"none of the {len(measures)} {session} measures is on the list yet")
         return 0

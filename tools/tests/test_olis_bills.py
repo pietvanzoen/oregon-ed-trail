@@ -102,6 +102,9 @@ class Status(unittest.TestCase):
             "second_chamber": "2025-06-16",
             "governor": "2025-06-24",
         }
+        # the first passages, not the "Repassed." that follows a conference report
+        steps = at("HB2614", "2025-06-26")["steps"]
+        assert (steps["first_chamber"], steps["second_chamber"]) == ("2025-04-22", "2025-06-11"), steps
         assert at("SB875", "2025-06-27")["steps"]["governor"] is None  # a veto isn't a step passed
 
     def test_rare_orders(self):
@@ -117,7 +120,12 @@ class Status(unittest.TestCase):
         assert status(passed, "S:" + passed, "S:Governor signed.", "Motion to table carried.") == "law"
 
     def test_unknown_wording_fails(self):
-        for text in ("Something new.", "Referred to Imaginary Affairs.", "Governor did something new."):
+        for text in (
+            "Something new.",
+            "Referred to Imaginary Affairs.",
+            "Governor did something new.",
+            "Motion to take from table carried.",
+        ):
             with self.subTest(text=text), self.assertRaises(ValueError) as e:
                 status("Second reading.", text)
             assert text in str(e.exception), e.exception
@@ -141,8 +149,33 @@ class Deadline(unittest.TestCase):
         assert passed_deadline(never, "H", "2027-04-07", "2027-04-08")
         assert not passed_deadline(never, "H", None, "2027-04-08")  # no adopted deadline
 
+    def test_adopted_deadline(self):
+        rows = [
+            {"id": "first-chamber-deadline-2027", "start": "2027-04-07", "status": "tentative"},
+            {"id": "first-chamber-deadline-2029", "start": "2029-04-06", "status": "set by law"},
+        ]
+        with mock.patch.object(olis_bills, "read_csv", return_value=rows):
+            got = [olis_bills.adopted_deadline(s) for s in ("2027R1", "2029R1", "2029S1", "2031R1")]
+        assert got == [None, "2029-04-06", None, None], got
+
 
 class Which(unittest.TestCase):
+    def test_bill_lists(self):
+        files = {
+            olis_bills.LIST: [
+                {"session": "2027R1", "bill": "HB1", "list": "include"},
+                {"session": "2027R1", "bill": "SB2", "list": "exclude"},
+                {"session": "2025R1", "bill": "SB3", "list": "include"},
+            ],
+            olis_bills.BILLS: [
+                {"session": "2027R1", "number": "HB 2953"},
+                {"session": "2027R1", "number": "SJR 12"},  # a resolution isn't followed
+                {"session": "2025R1", "number": "SB 141"},
+            ],
+        }
+        with mock.patch.object(olis_bills, "read_csv", files.get):
+            assert olis_bills.bill_lists("2027R1") == ({"HB1", "HB2953"}, {"SB2"})
+
     def test_on_list(self):
         def got(*texts, named=(), excluded=()):
             return on_list("HB1", entries(*texts), set(named), set(excluded))
@@ -150,6 +183,7 @@ class Which(unittest.TestCase):
         assert got("Referred to Education.")
         assert got("Without recommendation as to passage, be referred to Education, and then to Ways and Means.")
         assert got("Assigned to Subcommittee On Education.")
+        assert got("Referred to P-12 Education.")  # the House committee's name from 2027
         assert not got("Referred to Higher Education and Workforce Development.")
         assert not got("Referred to Judiciary.")
         assert got("Referred to Judiciary.", named=["HB1"])
@@ -263,7 +297,7 @@ class Build(unittest.TestCase):
 
     def build(self, old=None, now="2027-01-31T18:00", **over):
         with self.fake(**over):
-            return build("2027R1", MEASURES, old or {}, None, set(), set(), now)
+            return build("2027R1", MEASURES, old or {}, (set(), set()), now)
 
     def test_bill(self):
         got = self.build()
@@ -290,6 +324,11 @@ class Build(unittest.TestCase):
             }
         ], got["bills"]
 
+    def test_past_the_deadline(self):
+        with mock.patch.object(olis_bills, "adopted_deadline", return_value="2027-01-30"):
+            got = self.build()
+        assert (got["first_chamber_deadline"], got["bills"][0]["status"]) == ("2027-01-30", "past-deadline")
+
     def test_no_public_names_are_queried(self):
         self.build()
         entities = {e for e, _ in self.queries}
@@ -308,7 +347,11 @@ class Build(unittest.TestCase):
 
 
 class Main(unittest.TestCase):
-    def run_main(self, measures, odata, old='{"session": "2025R1", "bills": []}\n', hour=18):
+    def test_second_page_of_measures_fails(self):
+        with self.assertRaises(ValueError):
+            self.run_main([MEASURE], mock.Mock(return_value=[]), more="Measures?$skiptoken=5000")
+
+    def run_main(self, measures, odata, old='{"session": "2025R1", "bills": []}\n', hour=18, more=None):
         """Run main() on saved measures; return (exit code, the data file's text after)."""
         with tempfile.TemporaryDirectory() as tmp:
             feeds, out, saved = (os.path.join(tmp, n) for n in ("feeds.csv", "out.json", "measures.json"))
@@ -316,7 +359,7 @@ class Main(unittest.TestCase):
             for path, text in (
                 (feeds, f"name,kind,url,match\nPress,rss,https://x,\nBills,measures,{url},\n"),
                 (out, old),
-                (saved, json.dumps({"value": measures})),
+                (saved, json.dumps({"value": measures, "odata.nextLink": more})),
             ):
                 with open(path, "w", encoding="utf-8") as f:
                     f.write(text)

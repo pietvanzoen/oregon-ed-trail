@@ -81,7 +81,8 @@ jobs:
           git add analysis/data/bill_status.json
           if git diff --cached --quiet; then echo "bill status unchanged"; exit 0; fi
           git commit -q -m "bills: status refreshed $(TZ=America/Los_Angeles date +%F)"
-          git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}"
+          # --autostash: if the digest failed, watch/seen.txt is changed but not committed
+          git pull -q --rebase --autostash origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}"
       - name: Fail if the bills' status couldn't be refreshed
         if: ${{ !cancelled() && steps.bills.outcome == 'failure' }}
         run: |

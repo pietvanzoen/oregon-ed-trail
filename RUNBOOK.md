@@ -100,7 +100,7 @@ open). Items it has looked at are listed in `watch/seen.txt`, so each one appear
   merges on its own once labelled `vetted` (above); by hand, the same rules apply. The digest is a list of leads, not sources. For each item: queue the document (Add a document, above),
   add a news record, draft an issue, or drop it with one line saying why. Then comment what was done and close the
   issue; the next run opens a new one. Nothing is quoted or cited from the digest itself (CLAUDE.md rule 1).
-- **A red run** means a feed couldn't be read or listed no items: check its URL, or whether the page layout changed.
+- **A red run** at "Fail if a feed couldn't be read" means a feed couldn't be read or listed no items: check its URL, or whether the page layout changed.
 
 ## Bill status
 After the digest, the `watch-sources` Action refreshes `analysis/data/bill_status.json` (`tools/olis_bills.py`,
@@ -111,7 +111,7 @@ the file by hand: the next run replaces it. Until a new session has bills on the
 
 - **Which bills:** those with a referral to Education or to Ways and Means' Education subcommittee, plus
   `analysis/bills.csv`, plus the `include` rows of `tools/olis_bill_list.csv`, minus its `exclude` rows. Change that list
-  on a PR, with a reason on each row. To drop a bill the file already has, add an `exclude` row; deleting its `include`
+  on a PR, with a reason on each row. Only House and Senate bills are followed, not resolutions. To drop a bill the file already has, add an `exclude` row; deleting its `include`
   row makes the run fail, because a bill that disappears usually means the API's answer was incomplete.
 - **Past the committee deadline:** applies once the session's `first-chamber-deadline-<year>` row in
   `analysis/data/budget_calendar.csv` is no longer `tentative` (the Legislature has adopted the dates).

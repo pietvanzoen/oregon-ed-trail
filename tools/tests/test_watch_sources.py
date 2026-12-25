@@ -1,6 +1,9 @@
 import os
+import sys
 import unittest
+from unittest import mock
 
+import watch_sources
 from helpers import PAGE, ArchiveTest
 from watch_sources import (
     change_lines,
@@ -226,6 +229,19 @@ class WatchSources(ArchiveTest):
         PAGE["body"] = b'{"value": []}'
         r = self.run_tool("watch_sources.py", "--out", f"{self.root}/digest2.md")
         assert r.returncode == 0 and not os.path.exists(f"{self.root}/digest2.md"), r.stderr
+
+    def test_first_measures_row_is_saved(self):
+        # a special session's row comes second; olis_bills.py follows the first
+        feeds = self.write("watch/feeds.csv", "name,kind,url,match\nR,measures,regular,\nS,measures,special,\n")
+        answers = {"regular": MEASURES, "special": b'{"value": []}'}
+        out = f"{self.root}/m.json"
+        with (
+            mock.patch.multiple(watch_sources, FEEDS=feeds, SEEN=f"{self.root}/seen.txt"),
+            mock.patch.object(watch_sources, "download", lambda url: (answers[url], url, "")),
+            mock.patch.object(sys, "argv", ["x", "--out", f"{self.root}/d.md", "--measures", out]),
+        ):
+            assert watch_sources.main() == 0
+        assert self.read("m.json").encode() == MEASURES
 
     def test_newsletters(self):
         # every newsletter is listed, whatever its title; an empty list feed is normal; items with no link are a failure

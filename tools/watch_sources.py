@@ -242,6 +242,7 @@ def main():
                 if args.measures:
                     with open(args.measures, "wb") as f:
                         f.write(data)
+                    args.measures = None  # the first `measures` row only, whose session olis_bills.py follows
             elif feed["kind"] == "newsletters":
                 items = newsletter_items(data, final_url)
                 if len(rss_items(data)) > 1 and not items:  # one item with no link yet can be a draft
