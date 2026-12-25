@@ -1,0 +1,83 @@
+{
+  "id": "online-charters-2025-26",
+  "kind": "bars",
+  "title": "Four online charter schools had about half of online charter students in 2025-26",
+  "description": "Bar chart: the 10 largest online charter schools in the Oregon Department of Education's 2025-26 report by student count, and all the others together.",
+  "column": "admr_2025_26",
+  "unit": "students",
+  "subtitle": "Average daily membership (ADMr), the state's count of students over the school year, before any extra weights.",
+  "bars": [
+    {
+      "ref": "data/virtual_charters_2025-26/baker-web-academy",
+      "label": "Baker Web Academy",
+      "group": "Online charter school",
+      "note": "Sponsor: Baker School District 5J [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.1]."
+    },
+    {
+      "ref": "data/virtual_charters_2025-26/fossil-charter-school",
+      "label": "Fossil Charter School",
+      "group": "Online charter school",
+      "note": "Sponsor: Fossil School District [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.2]."
+    },
+    {
+      "ref": "data/virtual_charters_2025-26/oregon-charter-academy",
+      "label": "Oregon Charter Academy",
+      "group": "Online charter school",
+      "note": "Sponsor: Santiam Canyon School District [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.1]."
+    },
+    {
+      "ref": "data/virtual_charters_2025-26/silvies-river-charter-school",
+      "label": "Silvies River Charter School",
+      "group": "Online charter school",
+      "note": "Sponsor: Harney County Union High School District [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.1]."
+    },
+    {
+      "ref": "data/virtual_charters_2025-26/cascade-virtual-academy",
+      "label": "Cascade Virtual Academy",
+      "group": "Online charter school",
+      "note": "Sponsor: Mitchell School District [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.2]."
+    },
+    {
+      "ref": "data/virtual_charters_2025-26/summit-learning-charter",
+      "label": "Summit Learning Charter",
+      "group": "Online charter school",
+      "note": "Sponsor: Estacada School District [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.1]."
+    },
+    {
+      "ref": "data/virtual_charters_2025-26/willamette-connections-academy",
+      "label": "Willamette Connections Academy",
+      "group": "Online charter school",
+      "note": "Sponsor: Scio School District [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.1]."
+    },
+    {
+      "ref": "data/virtual_charters_2025-26/oregon-connections-academy",
+      "label": "Oregon Connections Academy",
+      "group": "Online charter school",
+      "note": "Sponsor: Prairie City School District [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.1]."
+    },
+    {
+      "ref": "data/virtual_charters_2025-26/oregon-family-school",
+      "label": "Oregon Family School",
+      "group": "Online charter school",
+      "note": "Sponsor: Harney County School District [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.1]."
+    },
+    {
+      "ref": "data/virtual_charters_2025-26/metro-east-web-academy",
+      "label": "Metro East Web Academy",
+      "group": "Online charter school",
+      "note": "Sponsor: Gresham-Barlow School District [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.2]."
+    },
+    {
+      "ref": "derived/virtual_charters/admr_outside_top10_2025_26",
+      "label": "All others together",
+      "group": "Online charter schools",
+      "note": "The other schools in the report, largest first, with their sponsors: Evergreen Virtual Academy (North Bend School District); TEACH-NW (Marcola School District); Clackamas Web Academy (North Clackamas School District); Sheridan AllPrep Academy (Sheridan School District); Frontier Charter Academy (Gervais School District); Paisley School (Paisley School District); Insight School of Oregon-Painted Hills (Mitchell School District); Virtual Preparatory Academy (Prairie City School District); West Lane Charter School (Fern Ridge School District); Destinations Career Academy of Oregon (Mitchell School District) [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.1] [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.2] [DER:virtual_charters/admr_outside_top10_2025_26]."
+    }
+  ],
+  "notes": [
+    "The Oregon Department of Education reported these counts on April 27, 2026, from its second-period student count for the 2025-26 school year [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.1] [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.2]. Bar labels round to whole students.",
+    "The four largest had {derived/virtual_charters/top4_admr_share_2025_26} of the students in the report's {derived/virtual_charters/charter_count_2025_26} [DER:virtual_charters/top4_admr_share_2025_26] [DER:virtual_charters/charter_count_2025_26].",
+    "Students count in the sponsoring district, wherever they live [SRC:legislature/ors/ors338.html].",
+    "The department's list of charter schools names three more online charters, which opened in September 2025 [SRC:ode/charter/2025-26_public-charter-schools.xlsx] and aren't in this report. They had {derived/virtual_charters/new_charters_fall_2025_students} in all on Oct. 1, 2025 [DER:virtual_charters/new_charters_fall_2025_students]."
+  ]
+}

@@ -56,6 +56,9 @@ describe("numbers", () => {
     assert.equal(formatAmount("184900000", "$", "bar"), "$184.9 million");
     assert.equal(formatAmount("184900000", "$", "step"), "$185 million");
     assert.equal(formatAmount("999999", "$", "bar"), "$999,999");
+    assert.equal(formatAmount("3839.73", "students", "bar"), "3,840 students");
+    assert.equal(formatAmount("3839.73", "students"), "3,839.73 students");
+    assert.equal(formatAmount("4.16", "%", "bar"), "4.16%");
   });
   it("writes a count with its unit and no $ sign", () => {
     assert.equal(formatMoney({ value: "8666", unit: "students" }), "8,666 students");
