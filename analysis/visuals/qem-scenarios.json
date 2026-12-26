@@ -5,11 +5,11 @@
   "description": "Bar chart: for 2023-25, 2025-27 and 2027-29, the State School Fund and the Quality Education Commission's two estimates of state money needed.",
   "column": "amount_billion",
   "unit": "billion",
-  "subtitle": "Billions of dollars, not adjusted for inflation. The status quo keeps the prior budget's service levels; the full model meets the state's goals. The current service level is the estimated cost of continuing the State School Fund's existing programs.",
+  "subtitle": "Billions of dollars, not adjusted for inflation. \"Fund\" is the State School Fund. The other bars are estimates of the cost to keep service levels (status quo), meet the state's goals (full model) or continue the fund's existing programs (current service level).",
   "bars": [
     {
       "ref": "data/qem_gap/qem-2023-25-ssf",
-      "label": "2023-25 State School Fund",
+      "label": "2023-25 fund, approved",
       "group": "2023-25",
       "style": "budgeted",
       "note": "The amount the Legislature approved for the State School Fund [SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1], as the report's Exhibit 1 lists it [SRC:ode/qec/2026_qem_report.pdf p.14]."
@@ -30,7 +30,7 @@
     },
     {
       "ref": "data/qem_gap/qem-2025-27-ssf",
-      "label": "2025-27 State School Fund",
+      "label": "2025-27 fund, adopted",
       "group": "2025-27",
       "style": "budgeted",
       "note": "The amount the Legislature adopted for the State School Fund [SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1], as the report's Exhibit 1 lists it [SRC:ode/qec/2026_qem_report.pdf p.14]."
@@ -54,7 +54,7 @@
       "label": "2027-29 current service level",
       "group": "2027-29",
       "style": "estimate",
-      "note": "The Department of Administrative Services' estimate of the fund's current service level, not an adopted budget; the report uses it because it was published before the Legislature adopted a budget [SRC:ode/qec/2026_qem_report.pdf p.14]."
+      "note": "The Department of Administrative Services' estimate of the fund's current service level, the cost of continuing its existing programs [SRC:gov/press/2024_ssf-csl-proposal.html], not an adopted budget; the report uses it because it was published before the Legislature adopted a budget [SRC:ode/qec/2026_qem_report.pdf p.14]."
     },
     {
       "ref": "data/qem_gap/qem-2027-29-status-quo",
@@ -72,7 +72,7 @@
     }
   ],
   "notes": [
-    "The status quo is the report's Scenario 1 and the full model its Scenario 2. For 2027-29, Scenario 1 counts state money outside the State School Fund: {data/qem_gap/qem-2027-29-non-ssf-remainder} of it [SRC:ode/qec/2026_qem_report.pdf p.103]. The 2026 report defines Scenario 2 as Scenario 1 plus added activities, net of all non-state money [SRC:ode/qec/2026_qem_report.pdf p.101]; the 2024 report said the full model \"models only those funds allocated to districts through the State School Funding Formula\", while other funds \"are accounted for in the model\" [SRC:ode/qec/2024_qem_report.pdf p.64]. The 2023-25 and 2025-27 Scenario 1 and 2 figures are the 2024 report's, which set the 2025-27 estimates against a $11.27 billion projection of the fund made before the budget was adopted [SRC:ode/qec/2024_qem_report.pdf p.16]; the chart's 2025-27 State School Fund bar is the amount the Legislature adopted later.",
+    "The status quo is the 2026 report's Scenario 1 and the full model its Scenario 2 [SRC:ode/qec/2026_qem_report.pdf p.13]. For 2027-29, Scenario 1 counts state money outside the State School Fund: {data/qem_gap/qem-2027-29-non-ssf-remainder} of it [SRC:ode/qec/2026_qem_report.pdf p.103]. The 2026 report defines Scenario 2 as Scenario 1 plus added activities, net of all non-state money [SRC:ode/qec/2026_qem_report.pdf p.101]; the 2024 report said the full model \"models only those funds allocated to districts through the State School Funding Formula\", while other funds \"are accounted for in the model\" [SRC:ode/qec/2024_qem_report.pdf p.64]. The 2023-25 and 2025-27 Scenario 1 and 2 figures are the 2024 report's, which set the 2025-27 estimates against a $11.27 billion projection of the fund made before the budget was adopted [SRC:ode/qec/2024_qem_report.pdf p.16]; the chart's 2025-27 State School Fund bar is the amount the Legislature adopted later.",
     "Each scenario is a total requirement from all sources less \"Local, federal, and non-State School Fund sources\" [SRC:ode/qec/2026_qem_report.pdf p.14]. For 2027-29 the report describes 44.4% of the status quo's required funds as \"non-state funds, such as federal or local funds\" [SRC:ode/qec/2026_qem_report.pdf p.13].",
     "The Legislature's Joint Committee on Public Education Appropriation found in November 2025 that 2025-27 funding, $11.4 billion for the State School Fund and $2.2 billion of state grants, \"effectively closes the funding gap\" to the 2024 report's full model, and criticized the model and how it is built [SRC:legislature/olis/2025I1/310695_jpea.pdf p.4] [SRC:legislature/olis/2025I1/310695_jpea.pdf p.5]."
   ]
