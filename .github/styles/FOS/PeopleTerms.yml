@@ -1,0 +1,13 @@
+# Terms for groups of people (STYLE.md, "Terms for people"). Quotes are skipped (.vale.ini, TokenIgnores).
+extends: substitution
+message: "Write '%s' instead of '%s' outside quotes (STYLE.md, Terms for people)."
+level: suggestion
+ignorecase: true
+swap:
+  poverty famil(?:y|ies): families in poverty
+  poor (?:students|children|families): students from families in poverty
+  (?:ELLs?|limited English proficient students?): English learners
+  disabled (?:students?|children): students with disabilities
+  special[- ]needs (?:students?|children): students with disabilities
+  (?:special education|SPED) students?: students in special education
+  foster (?:children|child|kids?): students in foster care
