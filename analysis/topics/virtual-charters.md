@@ -468,7 +468,6 @@ membership) and ADMw the weighted count.
 | Virtual charter ADMr, 2025-26 | 22,110 | derived | [DER:virtual_charters/admr_total_2025_26] |
 | Virtual charter ADMr, 2024-25 | 20,413 | derived | [DER:virtual_charters/admr_total_2024_25] |
 | Share of virtual charter ADMr in the four largest, 2025-26 | 51.0% | derived | [DER:virtual_charters/top4_admr_share_2025_26] |
-| Virtual charter ADMr outside the 10 largest, 2025-26 | 3,577 | derived | [DER:virtual_charters/admr_outside_top10_2025_26] |
 | Virtual charter ADMw, 2025-26 | 22,714 | derived | [DER:virtual_charters/admw_total_2025_26] |
 | Virtual charter ADMw, 2024-25 | 21,035 | derived | [DER:virtual_charters/admw_total_2024_25] |
 | Share of statewide ADMr, 2025-26 | 4.2% | derived | [DER:virtual_charters/admr_share_2025_26] |

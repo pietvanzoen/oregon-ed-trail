@@ -180,16 +180,6 @@ out = [
         "",
     ),
     (
-        "admr_outside_top10_2025_26",
-        round(sum(sorted(col("admr_2025_26"))[:-10]), 2),
-        "students",
-        "derived",
-        "Virtual charter ADMr 2025-26 outside the 10 largest charters",
-        "sum of admr_2025_26 for every charter but the 10 largest",
-        DATA,
-        "",
-    ),
-    (
         "admw_share_2025_26",
         round(100 * sum(col("admw_2025_26")) / STATE_ADMW, 2),
         "percent",
