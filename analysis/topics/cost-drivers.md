@@ -116,8 +116,7 @@ Teachers' average salary about kept pace with inflation from 2015-16 to 2025-26.
 consumer price index, in 2012-13 dollars, the Department of Education's statewide average went from $56,995 to
 $57,227 [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21]. Over 2014-15 to 2024-25 the teacher
 average fell, from $57,358 to $55,886 [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.21]. The
-chart's after-inflation view is our own adjustment; for 2025-26 it puts the teacher average 1.6% above the
-department's [DER:staff_salaries/gap_vs_ode_2025_26]. These are average salaries; the department reports benefits
+chart's after-inflation view is our own adjustment. These are average salaries; the department reports benefits
 and pension costs apart from them [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.25], so they
 don't show what a district's staff cost in all.
 
