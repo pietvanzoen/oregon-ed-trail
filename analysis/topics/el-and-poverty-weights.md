@@ -27,8 +27,8 @@ and local spending per student barely changes with a district's poverty rate [SR
 
 The formula pays each district by its number of students and counts some students as more than one, because they need more
 services and their schools may cost more to run [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59]. That extra is called a
-weight. State law adds 0.5 for each student in an English language learner program, and 0.25 for each student in a poverty
-family, each child in foster care and each child in a facility for neglected and delinquent children
+weight. State law adds 0.5 for each student in an English language learner program, and 0.25 for each student from a
+family in poverty, each child in foster care and each child in a facility for neglected and delinquent children
 [SRC:legislature/ors/ors327.html]. About two-thirds of the money comes from the state and the rest from local revenue,
 mainly property taxes [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59].
 
