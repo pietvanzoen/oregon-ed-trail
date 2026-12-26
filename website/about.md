@@ -44,7 +44,7 @@ points. Campaigns can use it to check facts and build their own materials.
 
 - **Repeating a fact:** click its citation and quote the original document, not this site.
 - **Our own work:** figures marked <span class="cite cite-der">our sum</span> or
-  <span class="cite cite-der">our estimate</span>, and anything headed or starting <span class="analysis"><strong>Our analysis</strong></span>, are this archive's reading.
+  <span class="cite cite-der">our estimate</span>, and anything headed or starting <span class="analysis"><strong>Our analysis</strong></span>, are our own reading.
   Label them that way if you reuse them.
 - **Reusing our work:** the analysis and site text are under
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): copy or adapt them for any purpose, with credit to
@@ -53,7 +53,7 @@ points. Campaigns can use it to check facts and build their own materials.
 - **Check the date:** forecasts and budgets change (the Governor's budget is due Dec. 1, 2026). Each page shows when
   it was last updated.
 - **Ask in plain language:** paste this into a new Claude chat, and Claude will set itself up to answer your
-  questions from the archive, with sources:
+  questions from our sources, with citations:
 
     > Please set me up using https://raw.githubusercontent.com/pietvanzoen/oregon-ed-trail/main/SETUP.md
 
@@ -72,14 +72,14 @@ Contact: [hello@oregonedtrail.org](mailto:hello@oregonedtrail.org)
 
 ## How it works
 
-- **Primary documents** (budgets, reports, bills, meeting materials) are saved in the archive. See [Sources](sources.md).
+- **Primary documents** (budgets, reports, bills, meeting materials) are our sources. We keep a copy of each: see [Sources](sources.md).
 - **The analysis** (topics, proposals and positions, quotes, figures, timeline) cites those documents claim by claim. Every page on
-  this site is built automatically from those files, so it always matches the archive.
+  this site is built automatically from those files, so it always matches them.
 - **Citation links:** <span class="cite cite-src">Title, p.N</span> opens a state or legislative document at the cited page.
   <span class="cite cite-news">Outlet</span> opens a news story. <span class="cite cite-pps">PPS archive</span>
   opens the Portland Public Schools research archive.
 - <span class="cite cite-der">our sum</span> and <span class="cite cite-der">our estimate</span> mark figures
-  this archive calculated itself; the link shows the method and inputs. They are not official numbers.
+  we calculated ourselves; the link shows the method and inputs. They are not official numbers.
 - Yellow boxes and highlights headed or starting <span class="analysis"><strong>Our analysis</strong></span> mark interpretation, kept apart from what the
   documents say.
 - Quotes are verbatim. Members of the public are described, not named.

@@ -39,7 +39,7 @@ counselors (source below).
 
 ### What the results can and can't show
 
-The archive can say less about results than about spending, for three reasons:
+[Our sources](/sources/) say less about results than about spending, for three reasons:
 
 - The department compares each grantee with targets the grantee set with the department
   [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.26] [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.27], not
@@ -65,10 +65,10 @@ its overview of how the targets were set uses "%" for a percentage-point differe
 higher (1.9%)") [SRC:ode/sia/2023-2028_lpgt-overview-of-targets.pdf p.2]. That's our reading; the department has
 been asked.
 
-### What the archive can't yet say
+### What isn't known yet
 
-So the archive can say what the account's money paid for, and how grantees did against their own targets in two recent
-years. It can't yet say whether the account changed outcomes statewide. The Quality Education Commission recommends
+So we can say what the account's money paid for, and how grantees did against their own targets in two recent
+years. We can't yet say whether the account changed outcomes statewide. The Quality Education Commission recommends
 sustaining investments under the Student Success Act, the 2019 law that created the account
 (`topics/qem-practices-outcomes.md`). Outside audits and reviews, outcomes over time and the research on whether
 funding changes outcomes bear on that.

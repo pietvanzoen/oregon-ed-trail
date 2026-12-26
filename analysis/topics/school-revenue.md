@@ -118,8 +118,8 @@ Together that's $216.7 million for fiscal year 2025, by our sum [DER:school_reve
 Cash payments go to state agencies, based on per-meal rates adjusted each year for food prices; they leave out
 administrative costs [SRC:reference/usda/2026_nslp-cash-payments-by-state_fy2021-2025.pdf p.1] [SRC:reference/usda/2026_sbp-cash-payments-by-state_fy2021-2025.pdf p.1], and the lunch figure includes snacks [SRC:reference/usda/2026_nslp-cash-payments-by-state_fy2021-2025.pdf p.1]. The tables don't say how much of the money
 reaches school districts. Their columns are fiscal years and their notes label school years separately [SRC:reference/usda/2026_nslp-cash-payments-by-state_fy2021-2025.pdf p.1] [SRC:reference/usda/2026_sbp-cash-payments-by-state_fy2021-2025.pdf p.1];
-they don't say which months a fiscal year covers. The archive
-doesn't show whether the report card counts this money in its federal revenue either, so the $216.7 million can't be
+they don't say which months a fiscal year covers. The documents
+we've collected don't show whether the report card counts this money in its federal revenue either, so the $216.7 million can't be
 compared with the $870.3 million in 2024-25.
 
 Still to research: how much of the child nutrition money reaches school districts, and the state share of operating

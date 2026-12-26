@@ -232,7 +232,7 @@ function buildSourcesPage(ctx, pages) {
     );
   }
   html.push(
-    `<h2>News coverage</h2><p>Summaries are written for this archive; follow the link to read the full story.</p><ul class="source-list">${Object.values(
+    `<h2>News coverage</h2><p>We write the summaries; follow the link to read the full story.</p><ul class="source-list">${Object.values(
       news,
     )
       .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
@@ -271,7 +271,7 @@ function buildUpdatesPage({ updates }, listPage) {
     "updates",
     "/updates/",
     "What's new",
-    "New research, data and corrections in this archive, newest first. Each entry says what changed for readers, links to it and to the change on GitHub. Changes to how the site looks and works are listed at the end.\n\n" +
+    "New research, data and corrections on this site, newest first. Each entry says what changed for readers, links to it and to the change on GitHub. Changes to how the site looks and works are listed at the end.\n\n" +
       Object.entries(
         Object.groupBy(
           updatesSorted.filter((r) => r.kind !== "site"),
@@ -295,7 +295,7 @@ function buildUpdatesPage({ updates }, listPage) {
   );
 }
 
-// About this site: hand-written, the only page that may say "we" (STYLE.md)
+// About this site: hand-written, where "we" is fine throughout (STYLE.md, Voice)
 function buildAboutPage({ about }, listPage) {
   const { data, content } = about;
   const p = listPage("about", "/about/", data.title || "About this site", content, ["website/about.md"], {

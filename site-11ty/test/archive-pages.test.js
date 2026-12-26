@@ -165,7 +165,7 @@ describe("people", () => {
   const p = pages.find((x) => x.id === "person:jo");
   it("boxes a person with no profile and marks the page a stub", () => {
     assert.ok(p.stub);
-    assert.ok(p.body.includes('<p class="box no-profile">The archive has no profile of this person yet.'));
+    assert.ok(p.body.includes('<p class="box no-profile">We don\'t have a profile of this person yet.'));
     assert.equal(p.sourceFile, "analysis/people/people.csv");
   });
   it("describes them from people.csv", () =>

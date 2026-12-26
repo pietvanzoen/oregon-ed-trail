@@ -61,7 +61,7 @@ export function buildPeoplePages(ctx, pages) {
       [h1, "", "<!--summary-->", ...rest].join("\n") +
         (has
           ? ""
-          : `\n\n<p class="box no-profile">The archive has no profile of this person yet. Here's their role and the pages that mention them.</p>`) +
+          : `\n\n<p class="box no-profile">We don't have a profile of this person yet. Here's their role and the pages that mention them.</p>`) +
         gen,
       `people/${person.id}.md`,
     );

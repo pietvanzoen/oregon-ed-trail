@@ -473,7 +473,7 @@ ${renderCheckedMarkdown(f)}
 
 ## Data
 
-The calculator reads three data files in the archive, and its CSV holds every step. The data files are these.
+The calculator reads three of our data files, and its CSV holds every step. The data files are these.
 
 - **Every district's figures:** [\`${DATA}\`](${BLOB}${DATA})
 - **Statewide figures and weights:** [\`${STATE}\`](${BLOB}${STATE})
