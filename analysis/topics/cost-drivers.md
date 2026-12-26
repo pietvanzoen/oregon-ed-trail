@@ -25,7 +25,8 @@ Most of what an Oregon school district spends pays for people: salaries, pension
 rise when it employs more staff, when pay goes up, or when pensions and health plans cost more. In July 2027 the
 rate districts pay for pensions rises, but not evenly. It rises for districts whose prepaid pension account, a lump
 sum paid in earlier years, runs out [SRC:fiscal/pers/2026-09-25_2027-29-rate-adoption.pdf p.5], and barely changes
-for districts without one [SRC:fiscal/pers/2026-09-25_2027-29-rate-adoption.pdf p.15].
+for districts without one [SRC:fiscal/pers/2026-09-25_2027-29-rate-adoption.pdf p.15]. So the same increase in state
+money can go further in one district than another.
 
 ### Most of a district's money pays for staff
 
