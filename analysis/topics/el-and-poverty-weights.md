@@ -124,11 +124,11 @@ still in committee when their sessions adjourned [SRC:legislature/bills/2025R1_S
 
 The debate is over new money and how much of the formula to change. In July 2026 The Oregonian reported that Rep. Zach Hudson,
 D-District 49 (Troutdale, Fairview, Wood Village, Gresham, Portland) [SRC:legislature/members/hudson.html], favors a full rewrite
-over fixing the poverty count alone and aims for legislation in 2027, while the Coalition of Oregon School Administrators said similar past bills
+over fixing the poverty count alone and aims for legislation in 2027 [NEWS:NEWS-20260709-oregonian-1]. The Coalition of Oregon School Administrators said similar past bills
 stalled without new money to soften losses for low-poverty districts [NEWS:NEWS-20260709-oregonian-1].
 
 Another idea is to count more students at the current weight. A Salem-Keizer model the newspaper described would count every
-student matched to enrollment in benefit programs, with no added money. It would cut the base amount by about $400 per student. Six districts,
+student matched to enrollment in benefit programs, with no added money. It would lower the base amount by about $400 per student. Six districts,
 Salem-Keizer and Reynolds among them, would each gain $1.5 million to $2.7 million, while Portland would lose nearly $5
 million and Beaverton nearly $7 million [NEWS:NEWS-20260709-oregonian-1].
 
