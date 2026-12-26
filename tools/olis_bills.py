@@ -18,8 +18,8 @@ stage patterns in tools/olis_action_stages.csv:
     floor-vote      waiting for a floor vote       stopped         adjourned, tabled, vetoed or voted down
     conference      in conference committee        past-deadline   past the committee deadline
 
-It exits non-zero, writing nothing, when the API doesn't answer, an action has wording it can't place, or a bill
-listed before is gone. It writes nothing, and exits 0, outside the hours the API's use agreement allows a full refresh,
+It exits non-zero, writing nothing, when the API doesn't answer, an action has wording it can't place, a bill
+listed before is gone, or a bill of a past session has no ending. It writes nothing, and exits 0, outside the hours the API's use agreement allows a full refresh,
 and until the session has bills on the list. Other sessions' files are never touched. Runs daily in the watch-sources Action
 (adr/20261225-1247-bill-status-refresh-in-watch-sources.md).
 """
@@ -429,6 +429,8 @@ def main(argv=None, now=None):
     if new is None:
         print(f"none of the {len(measures)} {session} measures is on the list yet")
         return 0
+    if args.session and (still := [b["bill"] for b in new["bills"] if b["status"] not in ("law", "stopped")]):
+        raise ValueError(f"no last entry in the history of {', '.join(still)}, though {session} is over")
     head = {k: v for k, v in new.items() if k != "bills"}
     # one bill per line, so a day's diff shows the bills that changed
     lines = ",\n".join(json.dumps(b, ensure_ascii=False) for b in new["bills"])

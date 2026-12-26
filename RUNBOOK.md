@@ -125,8 +125,8 @@ session creates it. An earlier session's file stays as its last run left it.
   that starts later leaves the file alone, with a warning on the run.
 - **A past session:** `python3 tools/olis_bills.py --session 2026R1` pulls the session named, in the same hours, and
   leaves `watch/feeds.csv` and every other session's file alone. Pull it on a PR once: the daily refresh won't update
-  it. Before the pull, add the session's `include` and `exclude` rows. A bill still open in the result is one to check
-  by hand, because the clerks sometimes leave out the last entry.
+  it. Before the pull, add the session's `include` and `exclude` rows. The run fails, naming the bill,
+  if one neither became law nor stopped: the clerks sometimes leave out the last entry (HB 3984 in 2025).
 - **A red run** at "Fail if the bills' status couldn't be refreshed": the file is unchanged. The Refresh step's log names
   the cause: the API didn't answer (the next run retries), a bill is missing from its answer, the list of measures runs to a second page, or an action has wording
   the tool can't place. For new wording, add or widen a pattern in `tools/olis_action_stages.csv`, or the rule in

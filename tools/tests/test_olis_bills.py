@@ -444,15 +444,20 @@ class Main(unittest.TestCase):
         def odata(entity, filt, select=None):
             assert "2026R1" in filt and "2027R1" not in filt, filt
             return {
-                "MeasureHistoryActions": [a | KEY for a in entries("Referred to Education.")],
+                "MeasureHistoryActions": [a | KEY for a in entries(*texts)],
                 "Committees": COMMITTEES,
             }.get(entity, [])
 
+        texts = ["Referred to Education.", "In committee upon adjournment."]
         files = OLD_FILES | {"2027R1.json": '{"session": "2027R1", "bills": [{"bill": "HB1"}]}\n'}
         code, after = self.run_main([MEASURE], odata, files=files, session="2026R1")
         self.download.assert_called_once_with("https://api/Measures?$filter=SessionKey%20eq%20'2026R1'&$format=json")
         assert code == 0 and json.loads(after.pop("2026R1.json"))["session"] == "2026R1"
         assert after == files, after
+        texts.pop()  # the clerks left out the last entry
+        with self.assertRaises(ValueError) as e:
+            self.run_main([MEASURE], odata, files=files, session="2026R1")
+        assert "HB7" in str(e.exception), e.exception
 
 
 if __name__ == "__main__":
