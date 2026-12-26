@@ -304,8 +304,13 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
 
 These rules also cover text written into the site's own pages, such as the calculator and the bills tracker.
 
-- **A law's or agency's wording for a group stays in quotes.** Our own sentences, summaries of a law included, use plain
-  words that put the person first.
+- **People first.** Name the person, then the circumstance or the program: "students with disabilities", "families in
+  poverty", "students in foster care". Don't use a condition as a label for someone ("poverty families", "disabled
+  students", "the homeless"). This applies to any group, whether or not it's in the table below.
+  - **Exceptions:** "English learners", the usual term in federal law and education data, and the wording a person or
+    group asks for.
+  - Mention a circumstance only when it matters to the sentence.
+- **A law's or agency's wording for a group stays in quotes.** Summaries of a law use our own words.
   - Yes: "State law adds 0.25 for each student from a family in poverty."
   - No: "State law adds 0.25 for each student in a poverty family." (ORS 327.013's phrase is "in poverty families".)
 - **Name the measure.** Two sources can count the same group differently, so say whose count a figure is, on first

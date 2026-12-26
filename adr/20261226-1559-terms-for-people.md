@@ -8,7 +8,7 @@ a law's wording, an agency's and plain words, and pages already mixed "special e
 special education".
 
 ## Decision
-`STYLE.md`, "Terms for people": quote a law's wording or replace it, name whose count a figure is, and use one term per
+`STYLE.md`, "Terms for people": put the person first for any group, quote a law's wording or replace it, name whose count a figure is, and use one term per
 group from a short table. Vale suggests the table's term for the fixed phrases (`.github/styles/FOS/PeopleTerms.yml`).
 
 ## Options weighed
