@@ -254,7 +254,7 @@ function buildSourcesPage(ctx, pages) {
     seo: "Primary sources",
     module: "list-filter",
     description:
-      "Every document in the Oregon K-12 funding archive: budgets, legislative hearing documents, Quality Education Model reports, forecasts and news.",
+      "Every document we've collected on Oregon K-12 funding: budgets, legislative hearing documents, Quality Education Model reports, forecasts and news.",
   });
   pages.push(p);
 }
@@ -288,9 +288,9 @@ function buildUpdatesPage({ updates }, listPage) {
     ["analysis/updates.csv"],
     {
       boxes: false,
-      seo: "What's new in the Oregon K-12 funding archive",
+      seo: "What's new in Oregon K-12 funding research",
       description:
-        "New research, data and corrections in the Oregon K-12 funding archive, newest first, each linked, with site changes listed at the end.",
+        "New research, data and corrections on Oregon K-12 funding, newest first, each linked, with site changes listed at the end.",
     },
   );
 }

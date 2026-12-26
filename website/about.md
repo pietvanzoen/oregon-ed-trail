@@ -53,7 +53,7 @@ points. Campaigns can use it to check facts and build their own materials.
 - **Check the date:** forecasts and budgets change (the Governor's budget is due Dec. 1, 2026). Each page shows when
   it was last updated.
 - **Ask in plain language:** paste this into a new Claude chat, and Claude will set itself up to answer your
-  questions from our sources, with citations:
+  questions from [our sources](sources.md), with citations:
 
     > Please set me up using https://raw.githubusercontent.com/pietvanzoen/oregon-ed-trail/main/SETUP.md
 
@@ -72,7 +72,7 @@ Contact: [hello@oregonedtrail.org](mailto:hello@oregonedtrail.org)
 
 ## How it works
 
-- **Primary documents** (budgets, reports, bills, meeting materials) are our sources. We keep a copy of each: see [Sources](sources.md).
+- **Primary documents** (budgets, reports, bills, meeting materials) are most of our sources. We keep a copy of each: see [Sources](sources.md).
 - **The analysis** (topics, proposals and positions, quotes, figures, timeline) cites those documents claim by claim. Every page on
   this site is built automatically from those files, so it always matches them.
 - **Citation links:** <span class="cite cite-src">Title, p.N</span> opens a state or legislative document at the cited page.

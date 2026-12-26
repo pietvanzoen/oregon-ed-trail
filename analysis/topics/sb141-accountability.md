@@ -109,7 +109,7 @@ made significant investments in K-12 schools but success stories "remain too few
 Whether outcome goals like these come with the money to meet them is a separate question we track with
 the other state mandates.
 
-### What isn't known yet
+### What we don't have yet
 
 - Which district targets the department approved, and how many districts set them.
 - The text of the State Board's May 2026 rules on meeting targets and on intensive coaching, including how much

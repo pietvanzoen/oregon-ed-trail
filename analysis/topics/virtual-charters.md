@@ -158,7 +158,7 @@ is administered [SRC:legislature/bills/2025R1_HB2144_introduced.pdf p.1]. The fi
 
 In a statement published Nov. 3, 2026, Gov. Tina Kotek said she "is actively reviewing the state's current approach to
 virtual education" [NEWS:NEWS-20261103-wweek-1]. As of Dec. 1, 2026, we don't have a proposal from Kotek on online
-charters. Her recommended 2027-29 budget, released that day [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html],
+charters. Kotek's recommended 2027-29 budget, released that day [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html],
 names no online charter item in its education section or summary book [SRC:gov/budget/2027-29_gb_education.pdf]
 [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf].
 

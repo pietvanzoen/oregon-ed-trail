@@ -65,7 +65,7 @@ its overview of how the targets were set uses "%" for a percentage-point differe
 higher (1.9%)") [SRC:ode/sia/2023-2028_lpgt-overview-of-targets.pdf p.2]. That's our reading; the department has
 been asked.
 
-### What isn't known yet
+### What we can't say yet
 
 So we can say what the account's money paid for, and how grantees did against their own targets in two recent
 years. We can't yet say whether the account changed outcomes statewide. The Quality Education Commission recommends
