@@ -2,8 +2,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  computePage,
   countByKind,
-  filterDocs,
   formatStatus,
   getKind,
   getPageKind,
@@ -21,16 +21,17 @@ const doc = (kind, extra = {}) => ({
 });
 
 describe("KINDS and pageKind", () => {
-  it("lists the four kinds with their pill labels", () =>
+  it("lists the kinds with their pill labels", () =>
     assert.deepEqual(
       KINDS.map(([k, label]) => `${k}:${label}`),
-      ["Guide:Guides", "Topic:Topics", "Person:People", "Term:Terms"],
+      ["Guide:Guides", "Topic:Topics", "Person:People", "Term:Terms", "Bill:Bills"],
     ));
   it("names a page's kind from its id", () => {
     assert.equal(getPageKind("guide:start"), "Guide");
     assert.equal(getPageKind("topic:qem"), "Topic");
     assert.equal(getPageKind("person:kotek"), "Person");
     assert.equal(getPageKind("glossary:adm"), "Term");
+    assert.equal(getPageKind("bill:2025R1-HB2953"), "Bill");
   });
   it("gives lists and one-off pages no kind", () => {
     assert.equal(getPageKind("glossary"), "");
@@ -47,16 +48,27 @@ describe("toKnownKind", () => {
   it("treats a missing kind as all", () => assert.equal(toKnownKind(null, kinds), ""));
 });
 
-describe("getKind, countByKind and filterDocs", () => {
-  const docs = [doc("Topic"), doc("Topic"), doc("Term"), doc("")];
+describe("getKind and countByKind", () => {
   it("reads a result's kind, or none", () => {
-    assert.equal(getKind(docs[2]), "Term");
-    assert.equal(getKind(docs[3]), "");
+    assert.equal(getKind(doc("Term")), "Term");
+    assert.equal(getKind(doc("")), "");
   });
-  it("counts each pill's results; All counts every one", () =>
-    assert.deepEqual(countByKind(docs, ["", "Guide", "Topic", "Term"]), { "": 4, Guide: 0, Topic: 2, Term: 1 }));
-  it("keeps every result for All", () => assert.equal(filterDocs(docs, "").length, 4));
-  it("keeps one kind", () => assert.deepEqual(filterDocs(docs, "Term"), [docs[2]]));
+  it("counts each pill's results from Pagefind's own counts; All counts every one", () =>
+    assert.deepEqual(countByKind(4, { Topic: 2, Term: 1 }, ["", "Guide", "Topic", "Term"]), {
+      "": 4,
+      Guide: 0,
+      Topic: 2,
+      Term: 1,
+    }));
+});
+
+describe("computePage", () => {
+  it("takes 20 results at a time and says whether more are left", () => {
+    assert.deepEqual(computePage(0, 0), { end: 0, hasMore: false });
+    assert.deepEqual(computePage(20, 0), { end: 20, hasMore: false });
+    assert.deepEqual(computePage(21, 0), { end: 20, hasMore: true });
+    assert.deepEqual(computePage(21, 20), { end: 21, hasMore: false });
+  });
 });
 
 describe("formatStatus", () => {

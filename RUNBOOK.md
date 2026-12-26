@@ -121,6 +121,17 @@ session creates it. An earlier session's file stays as its last run left it.
   row makes the run fail, because a bill that disappears usually means the API's answer was incomplete.
 - **Past the committee deadline:** applies once the session's `first-chamber-deadline-<year>` row in
   `analysis/data/budget_calendar.csv` is no longer `tentative` (the Legislature has adopted the dates).
+- **On the site:** each push rebuilds the bills tracker (`/tools/bills/`), a list by step and a page per bill. A bill counts as
+  school funding when its summary names the State School Fund or it's in `analysis/bills.csv`.
+- **Quotes on a bill's page** are the ones whose `bills` list in `analysis/people/quotes_all.jsonl` has the bill's id, such as
+  `"bills": ["2025R1-SB141"]`. Add it when an official is clearly talking about that bill; the number alone isn't enough, since
+  each session reuses numbers.
+- **Our text on a bill** is only for the few funding bills that matter most, such as the State School Fund budget and bills our
+  topic pages explain, added one at a time on a PR; every other bill shows the Legislature's summary. It is `analysis/bills/<session>-<bill>.md`, such as
+  `2025R1-HB2953.md`: a `# short name`, `## In short`, `## What the bill does` and, if any, `## Related bills` (numbers on
+  the same session's list, separated by commas). Cite it like any analysis file, from the bill's own text where we have it. Don't say where a live bill is: the page's
+  status box does (STYLE.md, "Bills and proposals"). When the bill stops, put the text in the past ("would have"); the page
+  changes its own heading.
 - **Hours:** the tool runs only from 5 p.m. to 6 a.m. Pacific, when the API's use agreement allows a full refresh. A run
   that starts later leaves the file alone, with a warning on the run.
 - **A past session:** `python3 tools/olis_bills.py --session 2026R1` pulls the session named, in the same hours, and
@@ -130,7 +141,7 @@ session creates it. An earlier session's file stays as its last run left it.
   Check the bill's page on the Legislature's site and ask the maintainer how to list it.
 - **A red run** at "Fail if the bills' status couldn't be refreshed": the file is unchanged. The Refresh step's log names
   the cause: the API didn't answer (the next run retries), a bill is missing from its answer, the list of measures runs to a second page, or an action has wording
-  the tool can't place. For new wording, add or widen a pattern in `tools/olis_action_stages.csv`, or the rule in
+  the tool can't place. For new wording, add or widen a pattern in `tools/olis_action_stages.csv` (the site build reads it as JavaScript too, so no Python-only syntax such as `(?i)`), or the rule in
   `tools/olis_bills.py` if the pattern matched, with a test.
 
 ## Committee meetings on the timeline

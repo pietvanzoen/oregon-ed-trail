@@ -1,0 +1,423 @@
+// pattern: functional core
+// The bills tracker's logic: what a bill's record in analysis/data/bill_status/<session>.json (written by
+// tools/olis_bills.py) says in words. pages/bills.js turns it into pages. Tested in test/archive-bills.test.js.
+
+import { formatApDate } from "./format.js";
+
+export const LIST = "/tools/bills/";
+export const CHAMBER = { H: "House", S: "Senate" };
+
+// A bill's status in the data file: the short label and icon on its page and what can happen next
+export const STATUS = {
+  "passed-both": {
+    pill: "Passed both chambers",
+    icon: "onward",
+    next: (b) =>
+      isSigned(b)
+        ? "The Governor can sign it, veto it or let it become law without signing."
+        : "If the second chamber changed the bill, the first has to agree. Then it goes to the Governor.",
+  },
+  conference: {
+    pill: "In conference",
+    icon: "conferees",
+    next: () => "Members from both chambers work out one version, and each chamber votes on it.",
+  },
+  "floor-vote": {
+    pill: "On the floor",
+    icon: "capitol",
+    next: (b) => `A vote of the full ${CHAMBER[b.chamber]}.`,
+  },
+  "committee-vote": {
+    pill: "In committee",
+    icon: "committee",
+    next: () => "The committee can vote to send the bill on, or not take it up again.",
+  },
+  hearing: {
+    pill: "In committee",
+    icon: "hearing",
+    next: (b) => (b.committee ? "The committee decides whether to hold a hearing." : "Assignment to a committee."),
+  },
+  "past-deadline": {
+    pill: "Past the deadline",
+    icon: "clock",
+    next: () =>
+      "It can still move if it's sent to a committee the deadline doesn't cover, such as Ways and Means, Revenue or Rules.",
+  },
+  law: { pill: "Law", icon: "law", next: () => "Nothing more in the Legislature. The bill is law." },
+  stopped: { pill: "Stopped", icon: "stop", next: (_, session) => `Nothing more in the ${formatSession(session)}.` },
+};
+
+// The How a bill becomes law diagram's steps. [heading, note] of a step's group: for bills waiting there, and stopped there
+function buildChamberSteps(first) {
+  return {
+    introduced: {
+      name: first ? "Introduced" : "Read a first time",
+      icon: "bill",
+      waiting: ["Waiting to go to a committee", "Not sent to a committee yet."],
+      stopped: ["Stopped before reaching a committee", ""],
+    },
+    hearing: {
+      name: "Hearing",
+      icon: "hearing",
+      waiting: ["Waiting for a hearing", "Assigned to a committee, which decides whether to hold a hearing."],
+      stopped: [
+        "Stopped without a hearing",
+        "Assigned to a committee that didn't hold a hearing or work session on it.",
+      ],
+    },
+    vote: {
+      name: "Committee vote",
+      icon: "committee",
+      waiting: [
+        "Heard, waiting for a committee vote",
+        "A committee has held a hearing or work session. It can vote to send the bill on, or not take it up again.",
+      ],
+      stopped: [
+        "Heard, but stopped in committee",
+        "A committee held a hearing or work session. A bill that one committee sends on can still stop in the next, such as Ways and Means.",
+      ],
+    },
+    floor: {
+      name: "Floor vote",
+      icon: "capitol",
+      waiting: ["Waiting for a floor vote", "Out of committee and headed for a vote of the full House or Senate."],
+      stopped: ["Stopped on the floor", "Voted down or tabled, or the session ended before a vote."],
+    },
+  };
+}
+const LATE = {
+  name: "Past the deadline",
+  icon: "clock",
+  // shortcut: cites the 2025 session's resolution; cite the 2027 one once it's adopted and archived (#589)
+  waiting: [
+    "Past the committee deadline",
+    "Still in a policy committee, or never assigned to one, after the deadline for a bill's first chamber. These bills aren't stopped: one can still be sent to a committee the deadline doesn't cover, such as Ways and Means, Revenue or Rules [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1].",
+  ],
+};
+const STOPPED = {
+  name: "Stopped",
+  icon: "stop",
+  waiting: ["Stopped", "Voted down, tabled or vetoed, or the two chambers never agreed on one version."],
+};
+// The cards, in the order a bill travels. off: where a bill leaves the route while the session is under way
+export const PATH = [
+  { id: "first", name: "First chamber", steps: buildChamberSteps(true), off: { deadline: LATE } },
+  { id: "second", name: "Second chamber", steps: buildChamberSteps(false), off: {} },
+  {
+    id: "final",
+    name: "Final steps",
+    steps: {
+      conference: {
+        name: "Conference committee",
+        icon: "conferees",
+        waiting: [
+          "In conference committee",
+          "The chambers passed different versions. A committee with members from both works out one.",
+        ],
+        stopped: ["Stopped in conference committee", "The chambers passed different versions and never agreed on one."],
+      },
+      agree: {
+        name: "Agree and sign",
+        icon: "onward",
+        waiting: [
+          "Passed both chambers",
+          "If the second chamber changed the bill, the first has to agree. Then the House Speaker and Senate President sign it.",
+        ],
+        stopped: ["Passed both chambers, then stopped", "The chambers never agreed on one version."],
+      },
+      governor: {
+        name: "Governor",
+        icon: "signed",
+        waiting: [
+          "Waiting for the Governor",
+          "The Governor can sign it, veto it or let it become law without signing.",
+        ],
+        stopped: ["Vetoed by the Governor", ""],
+      },
+      law: { name: "Law", icon: "law", waiting: ["Became law", ""] },
+    },
+    off: { stopped: STOPPED },
+  },
+];
+
+// "2025R1" -> "2025", "2027S1" -> "2027s1": the session's part of a bill page's address, since every session reuses bill numbers
+export function getSessionSlug(session) {
+  return session.replace(/R1$/, "").toLowerCase();
+}
+export function formatSession(session) {
+  const special = session.match(/^(\d{4})S(\d+)$/);
+  return special ? `${special[1]} special session ${special[2]}` : `${session.slice(0, 4)} session`;
+}
+// The Constitution's limit on a regular session, by the year it starts in; null for a special session, which has none
+export function getSessionLength(session) {
+  if (!/^\d{4}R1$/.test(session)) return null;
+  const odd = Number(session.slice(0, 4)) % 2 === 1;
+  return odd ? { name: "long", years: "odd", days: 160 } : { name: "short", years: "even", days: 35 };
+}
+// analysis/data/bill_status/'s files, newest session first ("2027S1", a special session, sorts after "2027R1"). The
+// newest has the tracker's own address, so a link to it always shows the latest session
+export function buildSessionLists(files) {
+  return Object.values(files)
+    .map((f) => f.session)
+    .sort((a, b) => b.localeCompare(a))
+    .map((session, i) => ({
+      session,
+      url: i ? `${LIST}${getSessionSlug(session)}/` : LIST,
+      title: `Education bills in the ${formatSession(session)}`,
+    }));
+}
+export function formatBillNumber(id) {
+  return id.replace(/^([A-Z]+)/, "$1 ");
+}
+
+// tools/olis_action_stages.csv's rows: the first pattern that matches an action's text names its stage
+export function buildStages(rows) {
+  return rows.map((r) => ({ stage: r.stage, re: new RegExp(r.pattern) }));
+}
+function findStage(text, stages) {
+  return stages.find((s) => s.re.test(text))?.stage;
+}
+// The last entry that moved the bill
+function findLastStage(b, stages) {
+  return b.history.map((a) => findStage(a.text, stages)).findLast((s) => s && s !== "procedural" && s !== "ended");
+}
+// Read in or passed to a chamber that never sent it to a committee
+function isUnassigned(lastStage) {
+  return !lastStage || ["introduced", "floor-passed"].includes(lastStage);
+}
+function isSigned(b) {
+  return ["Speaker", "President"].every((who) => b.history.some((a) => a.text.startsWith(`${who} signed`)));
+}
+function isVetoed(b) {
+  return b.history.some((a) => a.text.startsWith("Governor vetoed"));
+}
+
+// Calendar moves, readings and signatures stay in the full history
+const MINOR = new Set(["procedural", "second-reading", "third-reading", "signed-by-officers"]);
+export function filterMainActions(history, stages) {
+  return history.filter((a) => {
+    const stage = findStage(a.text, stages);
+    return stage && !MINOR.has(stage);
+  });
+}
+
+// Which of the four steps the bill is at (4: past them all). A bill a first committee passed is still at the
+// committee step while a second committee has it
+function findStepAt(b, stages) {
+  const s = b.steps;
+  if (b.status === "law") return 4;
+  if (s.second_chamber) return b.status === "conference" ? 2 : 3;
+  if (s.first_chamber) return 2;
+  if (b.committee) return 0;
+  // a floor motion can pull a bill out of committee, so it can reach the floor with no committee date
+  const onFloor = b.status === "floor-vote" || (b.status === "stopped" && !isUnassigned(findLastStage(b, stages)));
+  return s.committee || onFloor ? 1 : 0;
+}
+// [{ name, date, state }], state: done, now, stop (stopped here), late (past the deadline here) or todo
+export function computeSteps(b, stages) {
+  const first = b.bill[0];
+  const names = ["Committee", CHAMBER[first], CHAMBER[first === "H" ? "S" : "H"], "Governor"];
+  const dates = [b.steps.committee, b.steps.first_chamber, b.steps.second_chamber, b.steps.governor];
+  const at = findStepAt(b, stages);
+  // both chambers passed it but never agreed on one text: it stopped between them and the Governor, so no step stopped it
+  const between = b.status === "stopped" && at === 3 && !isVetoed(b);
+  const here = between ? "todo" : { stopped: "stop", "past-deadline": "late" }[b.status] || "now";
+  return names.map((name, i) => {
+    const state = i < at ? "done" : i === at ? here : "todo";
+    return { name, state, date: (state === "done" && dates[i]) || "" };
+  });
+}
+
+// How a bill that no committee has ended up
+function formatStoppedWhere(b, stages) {
+  if (isVetoed(b)) return "Vetoed by the Governor";
+  const tabled = b.history.find((a) => findStage(a.text, stages) === "tabled");
+  if (tabled) return `Tabled on the ${CHAMBER[tabled.chamber]} floor`;
+  const last = findLastStage(b, stages);
+  const chamber = CHAMBER[b.chamber];
+  if (!chamber) return "Passed by both chambers in different versions";
+  if (last === "floor-failed") return `Voted down on the ${chamber} floor`;
+  return isUnassigned(last) ? `${chamber}, not assigned to a committee` : `${chamber} floor`;
+}
+export function formatWhere(b, session, stages) {
+  if (b.status === "law")
+    return b.chapter
+      ? `Chapter ${b.chapter}, Oregon Laws ${session.slice(0, 4)}`
+      : "Law, chapter number not posted yet";
+  if (b.status === "passed-both") return "Passed by the House and Senate";
+  if (b.status === "conference") return "Conference committee";
+  if (b.committee) return b.committee + (b.subcommittee ? `, ${b.subcommittee.replace(/^Joint /, "")}` : "");
+  if (b.status === "stopped") return formatStoppedWhere(b, stages);
+  if (b.status === "floor-vote") return `${CHAMBER[b.chamber]} floor`;
+  return `${CHAMBER[b.chamber]}, not assigned to a committee`;
+}
+
+// A meeting stays on the page until its day is over: a build can run days after the last refresh
+function getMeeting(b, today) {
+  return b.next_meeting && b.next_meeting.date.slice(0, 10) >= today ? b.next_meeting : null;
+}
+// "Public hearing Feb. 3, 2027"
+export function formatMeeting(m) {
+  return `${m.type[0]}${m.type.slice(1).toLowerCase()} ${formatApDate(m.date.slice(0, 10))}`;
+}
+function formatTime(time) {
+  const [h, m] = time.split(":").map(Number);
+  return `${h % 12 || 12}${m ? `:${String(m).padStart(2, "0")}` : ""} ${h < 12 ? "a.m." : "p.m."}`;
+}
+export function formatNext(b, session, today) {
+  const m = getMeeting(b, today);
+  const meeting = m ? `${formatMeeting(m)}, at ${formatTime(m.date.slice(11))}, ${m.committee}. ` : "";
+  return meeting + STATUS[b.status].next(b, session);
+}
+
+// A legislator as the API writes them ("Rep Smith G", "Sen President Wagner"): chamber, last name and initials, or
+// null for a committee
+function parseMember(name) {
+  const m = name.match(/^(Rep|Sen) (?:Speaker |President )?(.+?)(?: ([A-Z]{1,2}))?$/);
+  return m && { office: m[1] === "Rep" ? "House" : "Senate", title: `${m[1]}.`, last: m[2], initials: m[3] || "" };
+}
+// The people.csv row of that legislator. The API adds initials when two members of a chamber share a last name, so a
+// name without them must match a one-word first name: "Smith" isn't Sue Rieke Smith
+export function findMember(name, people) {
+  const m = parseMember(name);
+  if (!m) return undefined;
+  return people.find((p) => {
+    if (!p.office.startsWith(m.office) || !p.name.endsWith(` ${m.last}`)) return false;
+    const given = p.name.slice(0, -m.last.length - 1).split(" ");
+    return m.initials ? given.map((w) => w[0]).join("") === m.initials : given.length === 1;
+  });
+}
+export function formatMember(name) {
+  const m = parseMember(name);
+  if (!m) return name;
+  const initials = [...m.initials].map((c) => `${c}.`).join("");
+  return [m.title, initials, m.last.replace(/ Jr$/, " Jr.")].filter(Boolean).join(" ");
+}
+
+export function formatDocumentName(name) {
+  if (name === "Introduced") return "Bill as introduced";
+  if (name === "Enrolled") return "Bill as passed (Enrolled)";
+  if (/^[A-Z]-Engrossed$/.test(name)) return `Bill as amended (${name})`;
+  const [, kind, version] = name.match(/^(.*?) \((.*)\)$/) || [];
+  if (!kind) return name;
+  if (!version) return kind;
+  return `${kind} on the ${version === "INTRO" ? "introduced bill" : `${version} version`}`;
+}
+// The bill's own texts first, as it changed, then the rest in the API's order; its addresses hold raw spaces
+export function sortDocuments(documents) {
+  const rank = (d) => {
+    const i = [/^Introduced$/, /^[A-Z]-Engrossed$/, /^Enrolled$/].findIndex((re) => re.test(d.name));
+    return i < 0 ? 3 : i;
+  };
+  return documents.map((d) => ({ ...d, url: encodeURI(d.url) })).sort((a, b) => rank(a) - rank(b));
+}
+
+// analysis/bills.csv's ids name the session and bill: "2025R1-HB2953"
+export function getBillRow(rows, session, b) {
+  return rows.find((r) => r.id === `${session}-${b.bill}`);
+}
+export function getMechanisms(rows, session, b) {
+  return getBillRow(rows, session, b)?.mechanisms.split(/;\s*/).filter(Boolean) || [];
+}
+
+const HEARD = new Set(["hearing", "work-session", "committee-report"]);
+// Heard in the chamber that has the bill, or by the joint committee that has it: a joint committee's hearing is recorded
+// under the chamber that had the bill then, and serves both
+function isHeard(b, stages) {
+  const [, joint] = b.committee?.match(/^Joint Committee on (.+)/) || [];
+  const sent = joint ? b.history.findIndex((a) => a.text.startsWith(`Referred to ${joint}`)) : -1;
+  return b.history.some(
+    (a, i) => (a.chamber === b.chamber || (sent >= 0 && i > sent)) && HEARD.has(findStage(a.text, stages)),
+  );
+}
+function findFinalStep(b, stages) {
+  const conferred = b.history.some((a) => findStage(a.text, stages) === "conference");
+  // a vote taken again after both chambers passed the bill
+  if (b.status === "floor-vote" && !conferred) return b.chamber === b.bill[0] ? "first-floor" : "second-floor";
+  if (b.status === "floor-vote") return "final-conference";
+  if (b.status === "conference" || (b.status === "stopped" && findLastStage(b, stages) === "conference"))
+    return "final-conference";
+  return isVetoed(b) || isSigned(b) ? "final-governor" : "final-agree";
+}
+// Which step of the path a bill is waiting at, or stopped at: "first-hearing"
+export function findPathStep(b, stages) {
+  if (b.status === "law") return "final-law";
+  if (b.status === "past-deadline") return "first-deadline";
+  if (b.steps.second_chamber) return findFinalStep(b, stages);
+  const part = b.steps.first_chamber ? "second" : "first";
+  if (b.status === "committee-vote") return `${part}-vote`;
+  if (b.status === "floor-vote") return `${part}-floor`;
+  const stopped = b.status === "stopped";
+  if (b.committee) return `${part}-${stopped && isHeard(b, stages) ? "vote" : "hearing"}`;
+  return `${part}-${stopped && !isUnassigned(findLastStage(b, stages)) ? "floor" : "introduced"}`;
+}
+
+export function isFinished(b) {
+  return ["law", "stopped"].includes(b.status);
+}
+// The Legislature has adjourned; the Governor can still have bills for weeks
+export function isOver(bills, stages) {
+  return bills.every(isFinished) || bills.some((b) => b.history.some((a) => findStage(a.text, stages) === "ended"));
+}
+// Stopped bills share one group during the session. After it each goes to the step where it stopped, unless another bill
+// is still waiting there: a group's heading has to be true of all its bills
+function buildStepGroups(bills, over, stages) {
+  const waiting = new Set(bills.filter((b) => !isFinished(b)).map((b) => findPathStep(b, stages)));
+  return Map.groupBy(bills, (b) => {
+    const step = findPathStep(b, stages);
+    return b.status === "stopped" && (!over || waiting.has(step)) ? "final-stopped" : step;
+  });
+}
+function formatGroup(id, bills) {
+  const [part, key] = id.split("-");
+  const { name, steps, off } = PATH.find((p) => p.id === part);
+  const { icon, waiting, stopped } = steps[key] || off[key];
+  const [label, note] = (bills[0].status === "stopped" && stopped) || waiting;
+  const heading = part === "final" || off[key] ? label : `${label}, ${name.toLowerCase()}`;
+  return { heading, note, icon, quiet: key in off };
+}
+
+const WEEK = 7 * 24 * 3600 * 1000;
+// A group per step that has bills, furthest along first. In a group: funding bills, then the soonest meeting, then the latest action
+export function buildBillList({ session, refreshed, bills }, rows, stages, today) {
+  const listed = bills.map((b) => {
+    if (!STATUS[b.status]) throw new Error(`${b.bill}: unknown status ${b.status}`);
+    return {
+      ...b,
+      next_meeting: getMeeting(b, today),
+      funding: !!getBillRow(rows, session, b) || b.catch_line.includes("State School Fund"),
+      recent: Date.parse(refreshed) - Date.parse(b.last_action?.date) <= WEEK,
+    };
+  });
+  const meets = (b) => b.next_meeting?.date || "9";
+  const last = (b) => b.last_action?.date || "";
+  listed.sort(
+    (a, b) =>
+      b.funding - a.funding ||
+      meets(a).localeCompare(meets(b)) ||
+      last(b).localeCompare(last(a)) ||
+      a.bill.localeCompare(b.bill, "en", { numeric: true }),
+  );
+  const over = isOver(bills, stages);
+  const at = buildStepGroups(listed, over, stages);
+  const route = PATH.flatMap((p) => Object.keys(p.steps).map((k) => `${p.id}-${k}`)).reverse();
+  const moving = route.filter((id) => id !== "final-law");
+  const order = over ? ["final-law", ...moving, "first-deadline"] : [...moving, "first-deadline", "final-law"];
+  return [...order, "final-stopped"]
+    .filter((id) => at.has(id))
+    .map((id) => ({ id, bills: at.get(id), ...formatGroup(id, at.get(id)) }));
+}
+
+// analysis/bills/<id>.md, our own text on a funding bill: a name, two cited sections and the numbers of related bills
+export function parseBillText(file, text) {
+  const [head, ...parts] = text.split(/^## /m);
+  const sections = Object.fromEntries(
+    parts.map((p) => [p.slice(0, p.indexOf("\n")).trim(), p.slice(p.indexOf("\n")).trim()]),
+  );
+  const { "In short": short, "What the bill does": detail, "Related bills": related = "", ...rest } = sections;
+  const name = head.match(/^# (.+)$/m)?.[1];
+  for (const [what, value] of Object.entries({ "# name": name, "## In short": short, "## What the bill does": detail }))
+    if (!value) throw new Error(`${file}: no ${what}`);
+  if (Object.keys(rest).length) throw new Error(`${file}: unknown section ${Object.keys(rest).join(", ")}`);
+  return { name, short, detail, related: related.split(",").flatMap((n) => n.replace(/\s/g, "") || []) };
+}

@@ -84,7 +84,7 @@ Least new code that fully does the job; adapted from the ponytail rules
   are tested against inline fixtures with hand-worked values, plus invariants (a bound, a total) for rows too
   costly to work out by hand; each new row gets a value or an invariant. CI's rerun of the scripts on the real data
   stays the regression check. Site code (`site-11ty/`) is tested where it's a functional core: a page script's logic with no DOM access
-  (`src/assets/ssf-formula.js`, `src/assets/calculator-results.js`, `src/assets/calculator-view.js`, `src/assets/calculator-csv.js`, `src/assets/calculator-link.js`, `src/assets/swarm.js`; adding a weight: `site-11ty/README.md`, "Changing the formula calculator") and the build's modules in `src/_includes/archive/`
+  (`src/assets/ssf-formula.js`, `src/assets/calculator-results.js`, `src/assets/calculator-view.js`, `src/assets/calculator-csv.js`, `src/assets/calculator-link.js`, `src/assets/swarm.js`, `src/assets/bill-filter-core.js`; adding a weight: `site-11ty/README.md`, "Changing the formula calculator") and the build's modules in `src/_includes/archive/`
   get `node:test` cases in `site-11ty/test/` (no test dependencies; `make test` runs them, after `npm ci` in
   `site-11ty/` since the build's modules import the site's). A page script stays a thin
   shell that reads and writes the page (`adr/20261210-0004-node-tests-for-site-functional-cores.md`). The build's
@@ -115,7 +115,7 @@ Least new code that fully does the job; adapted from the ponytail rules
   decision, options weighed, when to revisit
 - Tools: `tools/search.py` (scored by `tools/eval_search.py` on the frozen sets in `tools/tests/search_eval/`;
   `tools/search_misses.py` collects the misses research PRs report), `tools/doc.py`, `tools/linkify.py`, `tools/check_citations.py`, `tools/check_sources.py`, `tools/source_pr_gate.py` (which sources PRs merge without the maintainer), `tools/fetch_sources.py`, `tools/ocr_pdfs.py`, `tools/save_youtube.py`, `tools/next_issue.py`, `tools/watch_sources.py` (with `watch/`: the feeds and the seen-list), `tools/olis_calendar.py` (timeline rows for upcoming committee meetings, run daily by the `olis-calendar` Action), `tools/backup_run_due.py` (whether the evening workflows' late GitHub schedule still has work to do), `tools/olis_bills.py` (where each education bill stands, refreshed daily by the `watch-sources` Action; `tools/olis_bill_list.csv` is its reviewed include and exclude list), `tools/hearing_prompt.py` (spelling hints for hearing transcripts), `tools/parse_ssf_districts.py` (the formula calculator's district data from ODE's estimate pages and ADMw breakouts), `tools/parse_district_ids.py` (each district's NCES number and Census boundary, for a map), `tools/merge_plugin_version.py` (git merge driver for the plugin's version), `tools/derive_<topic>.py`,
-  `tools/olis_action_stages.csv` (bill-history stage patterns, read by `tools/derive_bill_stages.py` and `tools/olis_bills.py`),
+  `tools/olis_action_stages.csv` (bill-history stage patterns, read by `tools/derive_bill_stages.py`, `tools/olis_bills.py` and the site build),
   `tools/tests/` (one `test_<tool>.py` per tool, `helpers.py`)
 - `Makefile` — the common commands (`make` lists them); CI's check job runs `make citations sources test derive-check`.
   Why: `adr/20261126-2010-makefile-for-common-commands.md`

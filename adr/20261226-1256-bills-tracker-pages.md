@@ -1,0 +1,44 @@
+# Every education bill gets a page built from the status file, under its session's year
+
+Status: accepted (2026-12-26, PR for #599)
+
+## Context
+`analysis/data/bill_status/<session>.json` says where every education bill stands (`20261225-1247-bill-status-refresh-in-watch-sources.md`):
+290 bills in 2025. The maintainer decided on #356 and #599 that the tracker is a tool page with a list grouped by status and a
+page for every bill, that only funding bills get our own summary, that "Past the committee deadline" is its own group, and that a
+bill's address carries its session, because numbers start again each session.
+
+## Decision
+- **Addresses:** the newest session's list is `/tools/bills/`; an older session's moves to `/tools/bills/<year>/`. A bill
+  is always at `/tools/bills/<year>/<bill>/`, so its address never changes. The lists link to each other from a Sessions card, which
+  names each regular session as short or long. The year decides that (Oregon Constitution, Article IV, section 10), so it isn't stored.
+- **Funding bills:** a bill whose summary names the State School Fund, or that is in `analysis/bills.csv`. In 2025 that is 15 bills.
+- **Our text** is only for the few funding bills that matter most (the maintainer's choice, Dec. 26): each one has to be written, read and
+  kept up when the bill changes. It is one Markdown file per bill, `analysis/bills/<session>-<bill>.md`, checked for citations like the rest of
+  `analysis/`. A file whose bill, or a related bill, isn't on the list fails the build.
+- **Steps:** the list opens with the steps of the How a bill becomes law diagram on three cards, and is grouped by them (the
+  maintainer's choice). A step's count and its group always hold the same bills. Agreement on amendments and the presiding officers' signatures
+  share a step, because the records don't always show which one a bill waits for. Once the Legislature adjourns, a stopped
+  bill is grouped by where it stopped, even while the Governor still has others, unless another bill still waits at the same step: one "Stopped" group held 241 of 2025's 290 bills.
+- **Search:** bill pages are in the site search as a fifth kind, Bills. The list has its own search and filters.
+  Results load 20 at a time: "education" now matches 386 pages, 279 of them bills, and each result is its own file.
+- **Related pages:** bill pages are left out of other pages' Related lists until #600 decides which topics and people show
+  bills. Otherwise a sponsor of 30 bills would get 30 links.
+- **Quotes** show on a bill's page when their record names it (`bills`). Matching the number in the quote's context would put a
+  2027 quote about 2025's SB 141 on the 2027 session's SB 141.
+- **Accessibility check:** `a11y.js` still scans every page, bill pages included, now four at a time.
+
+## Options weighed
+- **A page per bill (chosen):** each bill can be linked, searched and shared. It adds about 290 pages a session: the build goes
+  from 3.3 to 4 seconds, `_site/` from 12 to 20 MB, the search index from 1.3 to 2.9 MB in all (a search loads only the parts it needs).
+- **Bills opening inside the list:** one page, but no address for a bill and nothing for topics to link to.
+- **Keeping bill pages out of site search:** a smaller index, but a reader who types "HB 2953" would find only pages that
+  mention it.
+- **Our summary as a column in `bills.csv`:** no new file type, but several cited paragraphs in a CSV cell are hard to
+  edit and review.
+- **Scanning one bill page per status for accessibility:** faster, but the sample needs upkeep and misses what
+  one bill's data does to its page. Scanning four pages at a time keeps the check at about 90 seconds.
+
+## Revisit when
+Another session's bills take the build past a minute or the accessibility check past a few minutes (then sample old sessions), or #600
+adds bills to topic and people pages.
