@@ -1,8 +1,6 @@
 extends: existence
-message: "No bare '%s': say 'our analysis', 'our estimate' or 'the archive' (STYLE.md)."
+message: "'%s': no 'we' for a finding, an opinion or Oregonians. State the fact, or label it 'our reading' (STYLE.md, Voice)."
 level: warning
-ignorecase: false
+ignorecase: true
 tokens:
-  - we
-  - We
-  - us
+  - we (?:find|found|think|believe|feel|argue|conclude|urge|need|should|must|spend|pay|fund)
