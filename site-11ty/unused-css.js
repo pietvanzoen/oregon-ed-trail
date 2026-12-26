@@ -12,7 +12,7 @@ const [result] = await new PurgeCSS().purge({
     // class names the visuals build from data (a style, a kind, a series or part number), used today or not
     greedy: [
       /^viz-(swatch|seg|row)--/, // bars.js: `style`
-      /^viz-(bars|calendar|conditions|flow|line|pie|sankey|steps)$/, // index.js: `kind`
+      /^viz-(bars|calendar|conditions|flow|line|pie|sankey|steps|strip)$/, // index.js: `kind`
       /^viz-line-s\d$/, // line.js: series number
       /^steps-(final|result)$/, // steps.js: row `style`
       /^steps-seg--\d$/, // steps.js: part number

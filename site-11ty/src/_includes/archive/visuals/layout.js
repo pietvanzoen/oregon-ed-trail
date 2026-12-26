@@ -1,6 +1,9 @@
 // pattern: functional core
 // Where chart marks and labels go, as plain numbers: the renderers turn these into markup (#490).
 
+import { buildSwarm, computeQuantile } from "../../../assets/swarm.js";
+import { computeNiceScale } from "../format.js";
+
 // A pie ring: each item's start and end angle in degrees, the ring scaled to its own sum (a rounding gap between the
 // slices and their group would otherwise open a hole)
 export function computeRingAngles(values, file) {
@@ -143,4 +146,40 @@ export function buildSankeyLayout(nodeSpecs, links) {
     x.ty = through ? x.y - 24 : x.y + x.h / 2 - 3;
   }
   return { nodes, bands, H: Math.max(...nodes.map((x) => x.y + x.h)) + TOP + 16 };
+}
+
+// A strip: districts ({ value, students }) as dots along one scale, packed so they don't overlap. The scale starts at the
+// step under the lowest value and ends at the step over 95% of the districts, so a few very high ones don't squeeze the
+// rest together; those sit on the edge, marked `past`
+export function buildStripLayout(districts, average, width) {
+  const narrow = width < 500;
+  const [M, T] = [12, 34]; // side margin, and room above the dots for the average's label
+  const values = districts.map((d) => d.value);
+  const low = Math.min(...values);
+  const high = computeQuantile(values, 0.95);
+  const { step } = computeNiceScale([high - low], 4, "a strip");
+  const from = Math.floor(low / step) * step;
+  const to = Math.ceil(high / step) * step;
+  const X = (v) => M + ((Math.min(v, to) - from) / (to - from)) * (width - 2 * M);
+  const { placed, half } = buildSwarm(
+    districts.map((d) => ({ d, cx: X(d.value), weight: d.students, past: d.value > to })),
+    { narrow },
+  );
+  const count = Math.round((to - from) / step) + 1;
+  return {
+    width,
+    from,
+    to,
+    placed,
+    average: X(average),
+    ticks: Array.from({ length: count }, (_, i) => ({
+      value: from + i * step,
+      x: X(from + i * step),
+      label: !narrow || count <= 4 || i % 2 === 0,
+    })),
+    top: T,
+    mid: T + half,
+    base: T + 2 * half + 8, // the axis line, under the lowest dot
+    H: T + 2 * half + 34,
+  };
 }

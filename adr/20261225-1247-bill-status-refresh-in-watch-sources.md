@@ -1,6 +1,6 @@
 # The bill status refresh is a step of the watch-sources Action, and fails rather than guess
 
-Status: accepted (2026-12-25, PR for #598)
+Status: accepted (2026-12-25, PR for #598); a past session can also be pulled by hand with `--session` (2026-12-26, #616; RUNBOOK, "Bill status")
 
 ## Context
 The bills tracker (#356) needs one file that says where every education bill stands, refreshed each evening
