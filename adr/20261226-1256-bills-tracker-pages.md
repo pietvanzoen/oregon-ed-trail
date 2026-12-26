@@ -15,8 +15,11 @@ bill's address carries its session, because numbers start again each session.
 - **Our text** is one Markdown file per bill, `analysis/bills/<session>-<bill>.md`, checked for citations like the rest of
   `analysis/`. A file whose bill, or a related bill, isn't on the list fails the build.
 - **Search:** bill pages are in the site search as a fifth kind, Bills. The list has its own search and filters.
+  Results load 20 at a time: "education" now matches 386 pages, 279 of them bills, and each result is its own file.
 - **Related pages:** bill pages are left out of other pages' Related lists until #600 decides which topics and people show
   bills. Otherwise a sponsor of 30 bills would get 30 links.
+- **Quotes** show on a bill's page when their record names it (`bills`). Matching the number in the quote's context would put a
+  2027 quote about 2025's SB 141 on the 2027 session's SB 141.
 - **Accessibility check:** `a11y.js` still scans every page, bill pages included, now four at a time.
 
 ## Options weighed

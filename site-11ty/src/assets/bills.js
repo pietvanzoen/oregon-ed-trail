@@ -1,11 +1,10 @@
 // pattern: imperative shell
 // The bills list: search, filters and "Show all" (bill-filter-core.js holds the logic). Without JavaScript the filter
 // box stays hidden and every bill shows
-import { filterBillRows, formatShowAll } from "./bill-filter-core.js";
+import { computeGroupView, filterBillRows, formatShowAll } from "./bill-filter-core.js";
 import { countText } from "./list-core.js";
 
 (() => {
-  const SHOWN = 6; // as pages/bills.js
   const box = document.querySelector(".bill-filter");
   if (!box) return;
   const input = box.querySelector("input");
@@ -30,17 +29,22 @@ import { countText } from "./list-core.js";
     const shown = filterBillRows(rows, input.value, on);
     const hits = new Set(items.filter((_, i) => shown[i]));
     for (const g of groups) {
-      const match = g.items.filter((li) => hits.has(li));
-      const visible = new Set(g.open ? match : match.slice(0, SHOWN));
-      for (const li of g.items) li.hidden = !visible.has(li);
-      g.section.hidden = !match.length;
-      g.count.textContent = match.length;
-      g.jump.parentElement.hidden = !match.length;
-      g.jump.querySelector(".bill-n").textContent = match.length;
+      const view = computeGroupView(
+        g.items.map((li) => hits.has(li)),
+        g.open,
+      );
+      for (const [i, li] of g.items.entries()) {
+        li.hidden = view.states[i] === "out";
+        li.classList.toggle("bill-over", view.states[i] === "over"); // a class, so print can show them
+      }
+      g.section.hidden = !view.count;
+      g.count.textContent = view.count;
+      g.jump.parentElement.hidden = !view.count;
+      g.jump.querySelector(".bill-n").textContent = view.count;
       if (!g.more) continue;
-      g.more.hidden = match.length <= SHOWN;
+      g.more.hidden = !view.hasMore;
       const button = g.more.querySelector("button");
-      button.textContent = formatShowAll(match.length, g.open);
+      button.textContent = formatShowAll(view.count, g.open);
       button.setAttribute("aria-expanded", g.open);
     }
     count.textContent = countText(hits.size, items.length, input.value.trim() !== "" || on.length > 0);

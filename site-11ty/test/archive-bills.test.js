@@ -55,10 +55,10 @@ describe("sessions", () => {
 });
 
 describe("computeSteps: the four steps in the order the bill travels", () => {
-  const states = (b) => computeSteps(bill(b)).map((s) => s.state);
+  const states = (b) => computeSteps(bill(b), stages).map((s) => s.state);
   it("starts a Senate bill in the Senate", () =>
     assert.deepEqual(
-      computeSteps(bill({ bill: "SB9", chamber: "S" })).map((s) => s.name),
+      computeSteps(bill({ bill: "SB9", chamber: "S" }), stages).map((s) => s.name),
       ["Committee", "Senate", "House", "Governor"],
     ));
   it("stays at the committee step while a second committee has the bill", () =>
@@ -90,7 +90,23 @@ describe("computeSteps: the four steps in the order the bill travels", () => {
     const steps = { committee: "2027-02-24", first_chamber: "2027-03-01", second_chamber: "2027-05-01" };
     assert.deepEqual(states({ status: "passed-both", steps }), ["done", "done", "done", "now"]);
     assert.deepEqual(states({ status: "law", steps }), ["done", "done", "done", "done"]);
-    assert.deepEqual(states({ status: "stopped", chamber: null, steps }), ["done", "done", "done", "stop"]);
+    assert.deepEqual(states({ status: "stopped", chamber: null, steps, history: acts("Governor vetoed.") }), [
+      "done",
+      "done",
+      "done",
+      "stop",
+    ]);
+  });
+  it("stops a bill at the second chamber when the two never agreed on its text, as HB 2670 (2025)", () => {
+    const steps = { committee: "2027-02-24", first_chamber: "2027-03-01", second_chamber: "2027-05-01" };
+    const history = acts("Third reading. Passed.", "Motion to table carried. Tabled.");
+    assert.deepEqual(states({ status: "stopped", chamber: null, steps, history }), ["done", "done", "stop", "todo"]);
+  });
+  it("stops a bill pulled out of committee at the floor it died on, and one never assigned at the committee step", () => {
+    const history = acts("Referred to Education.", "Second reading.", "Third reading. Failed.");
+    assert.deepEqual(states({ status: "stopped", history }), ["done", "stop", "todo", "todo"]);
+    const desk = acts("First reading.", "At Desk upon adjournment.");
+    assert.deepEqual(states({ status: "stopped", history: desk }), ["stop", "todo", "todo", "todo"]);
   });
   it("marks where a bill stopped or passed the deadline", () => {
     assert.equal(states({ status: "stopped", committee: "House Committee on Education" })[0], "stop");
@@ -105,7 +121,7 @@ describe("computeSteps: the four steps in the order the bill travels", () => {
   });
   it("dates only the steps that are done", () =>
     assert.deepEqual(
-      computeSteps(bill({ committee: "House Committee on Revenue", steps: { committee: "2027-02-24" } })).map(
+      computeSteps(bill({ committee: "House Committee on Revenue", steps: { committee: "2027-02-24" } }), stages).map(
         (s) => s.date,
       ),
       ["", "", "", ""],

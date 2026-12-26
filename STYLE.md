@@ -78,7 +78,8 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
     `proposals.csv` until it's filed.
   - **When to edit it:** a bill that matters to the page is filed, is amended to do something different, becomes law, is
     vetoed or dies. A committee move needs no edit: the daily refresh records it. Until the weekly triage opens issues
-    for these (#601), whoever works on the page or the bill makes the edit, and records a final outcome in `analysis/bills.csv`.
+    for these (#601), whoever works on the page or the bill makes the edit, and records a final outcome in `analysis/bills.csv`. A bill
+    with its own text (`analysis/bills/`) gets that put in the past tense if it stops (RUNBOOK, "Bill status").
   - The section isn't a status section, even with a vote coming. A status section elsewhere on the page can name a
     session deadline as its next dated event, not a bill's hearing or vote.
   - Yes: "Senate Bill 1555 (2026) would have moved the cost estimate to the Legislature's research office. It didn't

@@ -20,6 +20,7 @@ export function render() {
     ([k, label]) => `<li><a href="/search/" data-kind="${k}">${label} <span class="count">0</span></a></li>`,
   ).join("")}</ul></nav>
 <ol id="search-results" class="results"></ol>
+<p id="search-more" class="search-more" hidden><button type="button" class="btn-2">Show more results</button></p>
 <div id="search-none" class="box no-results" hidden>
 <p>Nothing on this site matches that. Check the spelling, try a shorter word, or browse the <a href="/topics/">topic list</a> and <a href="/who-decides/">Who decides</a>.</p>
 </div>

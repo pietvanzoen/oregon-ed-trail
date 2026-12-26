@@ -1,7 +1,7 @@
 // The bills list's filter with no page (src/assets/bill-filter-core.js)
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { filterBillRows, formatShowAll } from "../src/assets/bill-filter-core.js";
+import { computeGroupView, filterBillRows, formatShowAll } from "../src/assets/bill-filter-core.js";
 
 const rows = [
   { text: "HB 2953 State School Fund Remove the special education cap", tags: ["funding", "house"] },
@@ -32,4 +32,12 @@ it("needs every filter that is on, but either chamber when both are", () => {
 it("words the button by what it does next", () => {
   assert.equal(formatShowAll(241, false), "Show all 241");
   assert.equal(formatShowAll(241, true), "Show fewer");
+});
+it("shows six of a group's bills until it's opened", () => {
+  const view = (n, open) => computeGroupView([false, ...Array(n).fill(true)], open);
+  const six = Array(6).fill("show");
+  assert.deepEqual(view(6, false), { states: ["out", ...six], count: 6, hasMore: false });
+  assert.deepEqual(view(7, false), { states: ["out", ...six, "over"], count: 7, hasMore: true });
+  assert.deepEqual(view(7, true), { states: ["out", ...six, "show"], count: 7, hasMore: true });
+  assert.deepEqual(view(0, false), { states: ["out"], count: 0, hasMore: false });
 });

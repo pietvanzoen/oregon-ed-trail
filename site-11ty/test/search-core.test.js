@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   countByKind,
-  filterDocs,
   formatStatus,
   getKind,
   getPageKind,
@@ -48,16 +47,18 @@ describe("toKnownKind", () => {
   it("treats a missing kind as all", () => assert.equal(toKnownKind(null, kinds), ""));
 });
 
-describe("getKind, countByKind and filterDocs", () => {
-  const docs = [doc("Topic"), doc("Topic"), doc("Term"), doc("")];
+describe("getKind and countByKind", () => {
   it("reads a result's kind, or none", () => {
-    assert.equal(getKind(docs[2]), "Term");
-    assert.equal(getKind(docs[3]), "");
+    assert.equal(getKind(doc("Term")), "Term");
+    assert.equal(getKind(doc("")), "");
   });
-  it("counts each pill's results; All counts every one", () =>
-    assert.deepEqual(countByKind(docs, ["", "Guide", "Topic", "Term"]), { "": 4, Guide: 0, Topic: 2, Term: 1 }));
-  it("keeps every result for All", () => assert.equal(filterDocs(docs, "").length, 4));
-  it("keeps one kind", () => assert.deepEqual(filterDocs(docs, "Term"), [docs[2]]));
+  it("counts each pill's results from Pagefind's own counts; All counts every one", () =>
+    assert.deepEqual(countByKind(4, { Topic: 2, Term: 1 }, ["", "Guide", "Topic", "Term"]), {
+      "": 4,
+      Guide: 0,
+      Topic: 2,
+      Term: 1,
+    }));
 });
 
 describe("formatStatus", () => {

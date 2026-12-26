@@ -424,6 +424,7 @@ table.viz-rows{display:block;margin:0 0 10px;font-size:14px;line-height:1.25}
 .result-line{font-size:17px;margin:0 0 14px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
 .result-line.muted{color:var(--muted)}
 mark{background:var(--think);color:inherit;padding:0 2px;border-radius:3px}
+.search-more{margin:16px 0}
 .no-results{max-width:760px;padding:16px 20px 2px}
 .search-docs{margin:28px 0 0;font-size:16px;max-width:760px}
 .glossary-list{list-style:none;padding:12px 22px 4px}
@@ -714,4 +715,5 @@ main article .bill-quotes{list-style:none;padding:0;margin:0}.bill-quotes li{bor
 @media(max-width:760px){.bill-row{grid-template-columns:minmax(0,1fr)}main article .bill-track{margin-top:10px}main article .bill-track.is-big{font-size:14px}
   main article .bill-dl{grid-template-columns:minmax(0,1fr);gap:0}.bill-dl dd{margin-bottom:8px}main article .bill-jump ul{grid-template-columns:1fr 1fr}
   .bill-acts li{grid-template-columns:112px minmax(0,1fr)}.bill-acts .bill-ch{grid-column:2;grid-row:1}.bill-acts li>:last-child{grid-column:2}}
+@media screen{.bill-over{display:none}}
 @media print{.bill-filter,.bill-more{display:none}}

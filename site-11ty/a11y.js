@@ -18,6 +18,14 @@ const BILLS_2025 = existsSync("_site/tools/bills/2025/index.html") ? "/tools/bil
 // card or view (.claude/rules/code.md, "Linters"). Each runs at desktop and phone width.
 const STATES = [
   ["/search/?q=state+school+fund", "search results", (p) => p.locator("#search-results a").first().waitFor()],
+  [
+    "/search/?q=school",
+    "search, more results",
+    async (p) => {
+      await p.click("#search-more button");
+      await p.locator("#search-results > li").nth(20).waitFor();
+    },
+  ],
   ["/topics/formula/", "citation card open", (p) => p.locator("button.cite").first().click()],
   ["/quotes/", "quote filter on", (p) => p.locator(".quote-filter button").nth(1).click()],
   [

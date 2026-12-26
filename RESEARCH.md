@@ -97,6 +97,7 @@ erDiagram
     BILL |o--o| BILL_STATUS : "same session and number"
     BILL_TEXT |o--|| BILL_STATUS : "same session and number"
     BILL_TEXT ||--|{ CITATION : carries
+    QUOTE }o--o{ BILL_STATUS : "bills list, by id"
     PROPOSAL ||--|{ CITATION : "source column"
     POSITION ||--|{ CITATION : "source column"
     PERSON ||--|{ CITATION : "source column"

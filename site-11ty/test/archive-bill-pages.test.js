@@ -101,9 +101,66 @@ describe("bill pages: sections", () => {
   });
 });
 
+describe("bill pages: what a bill's records and ours add", () => {
+  const rich = bill({
+    sponsors: { chief: ["Rep Ruiz"], regular: ["Sen Smith DB"] },
+    committee_votes: [
+      {
+        committee: "House Committee on Education",
+        date: "2025-02-24",
+        votes: { Excused: ["Rep Cate"], Nay: ["Rep Dobson"], Aye: ["Rep Ruiz", "Rep Wright"] },
+      },
+    ],
+    documents: [
+      { name: "Fiscal (INTRO)", url: "https://x.test/a b.pdf" },
+      { name: "Fiscal (INTRO)", url: "https://x.test/c.pdf" },
+      { name: "Introduced", url: "https://x.test/i.pdf" },
+    ],
+  });
+  const quote = { person: "Pat Lee", date: "2026-04", quote: "Good.", context: "On the bill", cite: "" };
+  const position = { actor: "A group", date: "2025-02", stance: "For it", source: "", about: "a-proposal" };
+  const ctx = {
+    billStatus: {
+      "2025R1.json": { session: "2025R1", refreshed: "2025-12-25", bills: [rich, bill({ bill: "SB20" })] },
+    },
+    quotes: [
+      { ...quote, bills: ["2025R1-HB1"] },
+      { ...quote, quote: "About another year's HB 1.", context: "On HB 1", date: "2025-03" },
+    ],
+    proposals: [{ id: "a-proposal", bill: "2025R1-HB1" }],
+    positions: [position, { ...position, stance: "On something else", about: "other" }],
+  };
+  const pages = build(ctx);
+  const { body } = pages["/tools/bills/2025/hb-1/"];
+  const text = body.replace(/<[^>]+>/g, "");
+  it("names chief sponsors, then the others", () =>
+    assert.match(text, /Chief sponsors: Rep\. RuizAlso sponsored by: Sen\. D\.B\. Smith/));
+  it("lists a committee's votes as Yes, No, then the rest", () =>
+    assert.match(text, /Yes \(2\): Rep\. Ruiz, Rep\. WrightNo \(1\): Rep\. DobsonExcused \(1\): Rep\. Cate/));
+  it("puts the bill's own text first and numbers documents with the same name", () =>
+    assert.match(text, /Bill as introducedFiscal on the introduced billFiscal on the introduced bill, 2$/));
+  it("shows a quote tagged with the bill, whatever year it was said, and not one that only names its number", () => {
+    assert.match(text, /Good\./);
+    assert.doesNotMatch(text, /another year/);
+  });
+  it("finds a position through a proposal on the bill", () => {
+    assert.match(text, /A group, February 2025: For it/);
+    assert.doesNotMatch(text, /something else/);
+  });
+  it("offers only the filters that match a bill", () => {
+    const list = pages["/tools/bills/"].body;
+    assert.deepEqual(
+      [...list.matchAll(/data-filter="(\w+)"/g)].map((m) => m[1]),
+      ["house", "senate"],
+    );
+  });
+  it("throws on a quote tagged with a bill that isn't on a list", () =>
+    assert.throws(() => build({ quotes: [{ ...quote, bills: ["2025R1-HB9"] }] }), /2025R1-HB9: no such bill/));
+});
+
 describe("bill pages: what stops the build", () => {
   it("a text about a bill that isn't on the list", () =>
-    assert.throws(() => build({ billTexts: { "2025R1-HB9.md": TEXT } }), /2025R1-HB9\.md: no such bill/));
+    assert.throws(() => build({ billTexts: { "2025R1-HB9.md": TEXT } }), /2025R1-HB9\.md: 2025R1-HB9: no such bill/));
   it("a related bill that isn't on the session's list", () =>
     assert.throws(
       () => build({ billTexts: { "2025R1-HB1.md": `${TEXT}\n## Related bills\n\nHB 9\n` } }),

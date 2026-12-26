@@ -27,13 +27,9 @@ export function getKind(d) {
   return d.filters.kind?.[0] || "";
 }
 
-export function filterDocs(docs, kind) {
-  return docs.filter((d) => !kind || getKind(d) === kind);
-}
-
-// kinds: each pill's kind, "" for All
-export function countByKind(docs, kinds) {
-  return Object.fromEntries(kinds.map((k) => [k, filterDocs(docs, k).length]));
+// total: every result; byKind: Pagefind's own counts, which leave out a kind with none; kinds: each pill's, "" for All
+export function countByKind(total, byKind, kinds) {
+  return Object.fromEntries(kinds.map((k) => [k, k ? byKind[k] || 0 : total]));
 }
 
 // label: the filter pill's text ("Topics"), or "" for all kinds

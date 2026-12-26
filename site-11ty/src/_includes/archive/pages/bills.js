@@ -2,11 +2,13 @@
 // The bills tracker (/tools/bills/): a list of each session's education bills grouped by status, and a page for every bill.
 // The logic is in ../bills.js; the data in analysis/data/bill_status/ and, for the bills we write about, analysis/bills/.
 
+import { formatShowAll, SHOWN } from "../../../assets/bill-filter-core.js";
 import { escapeHtml } from "../../../assets/html.js";
 import { renderIcon } from "../../icons.js";
 import {
   buildBillList,
   buildStages,
+  CHAMBER,
   computeSteps,
   filterMainActions,
   findMember,
@@ -17,7 +19,7 @@ import {
   formatNext,
   formatSession,
   formatWhere,
-  getBillRow,
+  getMechanisms,
   getSessionSlug,
   parseBillText,
   STATUS,
@@ -27,7 +29,6 @@ import { formatApAnyDate, formatApDate, truncate } from "../format.js";
 import { Page } from "../page.js";
 
 const LIST = "/tools/bills/";
-const SHOWN = 6; // rows a group shows before "Show all"
 const ALERTS = "https://www.oregonlegislature.gov/citizen_engagement/Pages/e-Subscribe.aspx";
 
 function getBillUrl(session, id) {
@@ -47,7 +48,7 @@ const MARK = {
   late: '<svg viewBox="0 0 24 24"><path d="M12 6v7M12 17v.5"/></svg>',
 };
 const SAY = {
-  done: "passed",
+  done: "done",
   now: "now here",
   stop: "stopped here",
   late: "past the deadline here",
@@ -56,8 +57,8 @@ const SAY = {
 const SHOW = { now: "Now here", stop: "Stopped", late: "Past deadline" };
 // The four steps: a tick, a ring, a bar or an exclamation mark in a square says the state, and so does hidden text.
 // big: the bill page's, with dates
-function renderTrack(b, session, big) {
-  const li = computeSteps(b).map(({ name, state, date }) => {
+function renderTrack({ session, stages }, b, big) {
+  const li = computeSteps(b, stages).map(({ name, state, date }) => {
     const mark = `<span class="bill-mark" aria-hidden="true">${MARK[state] || ""}</span>`;
     const under = big ? `<span class="bill-date">${date ? formatDay(date, session) : SHOW[state] || ""}</span>` : "";
     const say = big && SHOW[state] ? "" : `<span class="vh">: ${SAY[state]}</span>`; // the line under it says so
@@ -71,7 +72,7 @@ function formatSummary(t, id, b) {
   return t.texts[id]?.name || b.catch_line;
 }
 function renderTags({ ctx, session }, b) {
-  const ids = getBillRow(ctx.bills, session, b)?.mechanisms.split(/;\s*/).filter(Boolean) || [];
+  const ids = getMechanisms(ctx.bills, session, b);
   const names = ids.map((id) => ctx.mechanisms.find((m) => m.id === id)?.name || id);
   if (!names.length && b.funding) names.push("State School Fund");
   return names.map((n) => `<span class="pos-tag">${escapeHtml(n)}</span>`).join("");
@@ -88,7 +89,7 @@ function renderRow(t, b) {
   ];
   return (
     `<li class="bill-row" data-tags="${tags.join(" ")}"><div class="bill-main"><p class="bill-head"><a class="list-link" href="${getBillUrl(session, b.bill)}">${formatBillNumber(b.bill)}</a>${renderTags(t, b)}</p>` +
-    `<p class="bill-sum">${escapeHtml(formatSummary(t, `${session}-${b.bill}`, b))}</p><p class="bill-facts">${facts.filter(Boolean).join(" ")}</p></div>${renderTrack(b, session)}</li>`
+    `<p class="bill-sum">${escapeHtml(formatSummary(t, `${session}-${b.bill}`, b))}</p><p class="bill-facts">${facts.filter(Boolean).join(" ")}</p></div>${renderTrack(t, b)}</li>`
   );
 }
 
@@ -97,7 +98,7 @@ function renderGroup(t, p, { status, bills }) {
   const text = note && p.render(note, "bills.csv").replace("<p>", '<p class="box-note">');
   const more =
     bills.length > SHOWN
-      ? `<p class="bill-more" hidden><button type="button" class="btn-2" aria-expanded="false" aria-controls="${status}-list">Show all ${bills.length}</button></p>`
+      ? `<p class="bill-more" hidden><button type="button" class="btn-2" aria-expanded="false" aria-controls="${status}-list">${formatShowAll(bills.length, false)}</button></p>`
       : "";
   return (
     `<section class="box bill-group" id="${status}" aria-labelledby="${status}-h"><h2 id="${status}-h">${renderIcon(icon, "i h-icon")}${label} <span class="bill-count">${bills.length}</span></h2>${text}` +
@@ -210,7 +211,7 @@ function renderVotes(p, votes) {
 
 function renderActions(t, b) {
   const li = (a) =>
-    `<li><span class="bill-day">${formatApDate(a.date)}</span> <span class="bill-ch">${{ H: "House", S: "Senate" }[a.chamber] || ""}</span> <span>${escapeHtml(a.text)}</span></li>`;
+    `<li><span class="bill-day">${formatApDate(a.date)}</span> <span class="bill-ch">${CHAMBER[a.chamber] || ""}</span> <span>${escapeHtml(a.text)}</span></li>`;
   const list = (acts) => `<ol class="bill-acts">${[...acts].reverse().map(li).join("")}</ol>`;
   const main = filterMainActions(b.history, t.stages);
   const all =
@@ -246,12 +247,11 @@ function renderPositions(p, id) {
   return li.length ? p.render(li.join("\n"), "positions.csv") : "";
 }
 
-// Quotes whose context names the bill. A number is reused every session, so the quote is from the bill's own year
-function renderQuotes(p, session, b) {
+// Quotes tagged with the bill: its number alone can't say which session's bill a speaker means
+function renderQuotes(p, id) {
   const { quotes, people } = p.ctx;
-  const named = new RegExp(`\\b${b.bill.slice(0, 2)} ?${b.bill.slice(2)}\\b`);
   const li = quotes
-    .filter((q) => q.date.startsWith(session.slice(0, 4)) && named.test(q.context))
+    .filter((q) => q.bills?.includes(id))
     .map((q) => {
       const person = people.find((x) => x.name === q.person);
       const who = person ? `[[${person.id}]]` : escapeHtml(q.person);
@@ -284,19 +284,20 @@ function renderDocuments(documents) {
   return li.length ? `<ul>${li.join("")}</ul>` : "";
 }
 
-function renderStatusBox({ ctx, session, stages, file }, b) {
+function renderStatusBox(t, b) {
+  const { ctx, session, stages, file } = t;
   const { pill } = STATUS[b.status];
   const where = escapeHtml(formatWhere(b, session, stages));
   // the steps show the committee step as open while a second committee has the bill, so the first one's date goes here
   const first =
-    b.steps.committee && computeSteps(b)[0].state !== "done"
-      ? `<dt>So far</dt><dd>A committee passed it ${formatApDate(b.steps.committee)}.</dd>`
+    b.steps.committee && computeSteps(b, stages)[0].state !== "done"
+      ? `<dt>So far</dt><dd>On ${formatApDate(b.steps.committee)}, a committee sent the bill on.</dd>`
       : "";
   const last = b.last_action
     ? `<dt>Last action</dt><dd>${formatApDate(b.last_action.date)}: ${escapeHtml(b.last_action.text)}</dd>`
     : "";
   return (
-    `<section class="box bill-status" aria-label="Status"><p class="bill-now"><span class="bill-pill is-${b.status}">${pill}</span> <span>${where}</span></p>${renderTrack(b, session, true)}` +
+    `<section class="box bill-status" aria-label="Status"><p class="bill-now"><span class="bill-pill is-${b.status}">${pill}</span> <span>${where}</span></p>${renderTrack(t, b, true)}` +
     `<dl class="bill-dl">${first}${last}<dt>What's next</dt><dd>${escapeHtml(formatNext(b, session, ctx.today))}</dd></dl>` +
     `<p class="bill-asof">Updated ${formatApDate(file.refreshed)} · <a href="${getOlisUrl(session, b.bill)}">${formatBillNumber(b.bill)} on the Legislature's site</a></p></section>`
   );
@@ -314,7 +315,7 @@ function buildBillPage(t, b, listUrl) {
     getBillUrl(session, b.bill),
     text ? `${number} (${year}): ${text.name}` : `${number} (${year})`,
   );
-  const mechs = getBillRow(ctx.bills, session, b)?.mechanisms.split(/;\s*/).filter(Boolean) || [];
+  const mechs = getMechanisms(ctx.bills, session, b);
   const stopped = b.status === "stopped";
   const sections = [
     [
@@ -325,7 +326,7 @@ function buildBillPage(t, b, listUrl) {
     ["Topics it touches", renderTopics(p, mechs)],
     ["Sponsors", renderSponsors(p, b.sponsors)],
     ["Committee votes", renderVotes(p, b.committee_votes)],
-    ["What they've said", renderQuotes(p, session, b)],
+    ["What they've said", renderQuotes(p, id)],
     ["Positions on record", renderPositions(p, id)],
     ["What has happened", renderActions(t, b)],
     ["Related bills", text ? renderRelated(t, id, text.related) : ""],
@@ -363,8 +364,12 @@ export function buildBillPages(ctx, pages) {
   const files = Object.values(ctx.billStatus).sort((a, b) => b.session.localeCompare(a.session));
   const sessions = files.map((f) => f.session);
   const known = new Set(files.flatMap((f) => f.bills.map((b) => `${f.session}-${b.bill}`)));
-  for (const id of Object.keys(texts))
-    if (!known.has(id)) throw new Error(`analysis/bills/${id}.md: no such bill in analysis/data/bill_status/`);
+  const named = [
+    ...Object.keys(texts).map((id) => [`analysis/bills/${id}.md`, id]),
+    ...ctx.quotes.flatMap((q) => (q.bills || []).map((id) => ["analysis/people/quotes_all.jsonl", id])),
+  ];
+  for (const [file, id] of named)
+    if (!known.has(id)) throw new Error(`${file}: ${id}: no such bill in analysis/data/bill_status/`);
   for (const file of files) {
     const groups = buildBillList(file, ctx.bills, ctx.today);
     const t = { ctx, file, session: file.session, stages, texts, groups };

@@ -1,6 +1,7 @@
 // pattern: functional core
 // The bills list's filter with no DOM; bills.js reads the page and calls these. Tested in test/bill-filter-core.test.js.
 
+export const SHOWN = 6; // bills a group shows before "Show all"
 const CHAMBERS = ["house", "senate"];
 
 // Whether each row shows. rows: [{ text, tags }]; on: the tags of the filters that are on. Every word must match, and
@@ -18,6 +19,18 @@ export function filterBillRows(rows, query, on) {
       (!chambers.length || chambers.some((f) => tags.includes(f)))
     );
   });
+}
+
+// One group: each row's state (show, over: past the first six until the group is opened, out: filtered out), how many
+// match and whether "Show all" is needed
+export function computeGroupView(hits, open) {
+  let count = 0;
+  const states = hits.map((hit) => {
+    if (!hit) return "out";
+    count += 1;
+    return open || count <= SHOWN ? "show" : "over";
+  });
+  return { states, count, hasMore: count > SHOWN };
 }
 
 export function formatShowAll(n, open) {

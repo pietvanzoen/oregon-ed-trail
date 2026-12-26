@@ -1,9 +1,10 @@
 // pattern: imperative shell
-import { countByKind, filterDocs, formatStatus, renderResult, toKnownKind } from "./search-core.js";
+import { countByKind, formatStatus, renderResult, toKnownKind } from "./search-core.js";
 
-// Search results from Pagefind's index, in the site's own markup. Every result loads at once (the index is
-// small), so the filter counts and switching filters need no new search.
+// Search results from Pagefind's index, in the site's own markup. Each result's text is a separate file, so they load a
+// page at a time: a common word matches hundreds of bills.
 {
+  const PAGE = 20;
   // biome-ignore lint/style/useNamingConvention: $ is the usual shorthand for a DOM lookup
   const $ = (id) => document.getElementById(id);
   const params = new URLSearchParams(location.search);
@@ -20,19 +21,22 @@ import { countByKind, filterDocs, formatStatus, renderResult, toKnownKind } from
   if (query) {
     document.querySelector("h1").textContent = `Search results for "${query}"`;
     document.title = `Search results for "${query}" · Oregon Ed Trail`;
-    loadResults().catch((e) => {
-      console.error(e);
-      $("search-status").textContent = "Search isn't working right now. Try again later.";
-    });
+    loadResults().catch(showError);
+  }
+
+  function showError(e) {
+    console.error(e);
+    $("search-status").textContent = "Search isn't working right now. Try again later.";
   }
 
   async function loadResults() {
     $("search-status").textContent = "Searching…";
     const pagefind = await import(new URL("../pagefind/pagefind.js", location.href).href);
     await pagefind.init();
-    const found = await pagefind.search(query);
-    const all = await Promise.all(found.results.map((r) => r.data()));
-    const counts = countByKind(all, kinds);
+    await pagefind.filters(); // Pagefind counts the results per kind only once this has loaded
+    const all = await pagefind.search(query);
+    const counts = countByKind(all.results.length, all.filters.kind || {}, kinds);
+    const change = async () => showResults(kind ? await pagefind.search(query, { filters: { kind } }) : all);
     for (const a of links) {
       const k = a.dataset.kind;
       a.querySelector(".count").textContent = counts[k];
@@ -43,20 +47,36 @@ import { countByKind, filterDocs, formatStatus, renderResult, toKnownKind } from
         e.preventDefault();
         kind = k;
         history.replaceState(null, "", a.href);
-        show(all);
+        change().catch(showError);
       });
     }
     $("search-filters").hidden = false;
-    show(all);
+    await change();
   }
 
-  function show(all) {
+  async function showResults({ results }) {
+    const shownKind = kind;
+    const list = $("search-results");
+    const more = $("search-more");
+    // Adds the next page; a filter chosen while it loads wins
+    const addPage = async (start) => {
+      const docs = await Promise.all(results.slice(start, start + PAGE).map((r) => r.data()));
+      if (kind !== shownKind) return;
+      const html = docs.map((d) => renderResult(d, href(d.url))).join("");
+      if (start) list.insertAdjacentHTML("beforeend", html);
+      else list.innerHTML = html;
+      more.hidden = start + PAGE >= results.length;
+      more.querySelector("button").onclick = async () => {
+        await addPage(start + PAGE).catch(showError);
+        list.children[start + PAGE]?.querySelector("a").focus(); // the button moves down or goes away
+      };
+    };
+    await addPage(0);
+    if (kind !== shownKind) return;
     for (const a of links)
       a.dataset.kind === kind ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
-    const list = filterDocs(all, kind);
     const label = kind ? links.find((a) => a.dataset.kind === kind).firstChild.textContent.trim() : "";
-    $("search-status").textContent = formatStatus(list.length, query, label);
-    $("search-none").hidden = list.length > 0;
-    $("search-results").innerHTML = list.map((d) => renderResult(d, href(d.url))).join("");
+    $("search-status").textContent = formatStatus(results.length, query, label);
+    $("search-none").hidden = results.length > 0;
   }
 }

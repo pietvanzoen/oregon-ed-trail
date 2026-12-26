@@ -86,7 +86,7 @@ dated list (tentative and expected items get a dashed left edge).
 Bills tracker (`.bill-*`, `/tools/bills/`; `adr/20261226-1256-bills-tracker-pages.md`): number tiles jump to a card per
 status, in the order bills travel, then became law and stopped. A row is the number (link), grey topic tags, the
 summary at 17px, a Muted line of facts and the four steps (Committee, first chamber, second chamber, Governor). A step's mark
-says its state by shape as well as colour, with the state in words for screen readers: Blue circle with a tick (passed), thick
+says its state by shape as well as colour, with the state in words for screen readers: Blue circle with a tick (done), thick
 Deep blue ring (now here), Muted square with a bar (stopped here), white square with an exclamation mark (past the
 deadline) and an empty circle (not reached). These are progress marks, not icons, so the no-ticks rule above doesn't
 apply. A bill page opens with a status card (pill, the steps at 34px with dates, last action, what's next), then In
