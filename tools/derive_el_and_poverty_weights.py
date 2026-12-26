@@ -25,7 +25,7 @@ OUT = os.path.join(ROOT, "analysis", "derived", "el_and_poverty_weights.csv")
 W_EL, W_POV = 0.5, 0.25
 # Statewide Target per ADMw Grant [SRC:legislature/ors/ors327.html]
 TARGET = 4500
-# SB 401 (2025) as introduced: 0.5 times the students in poverty families; foster care and neglected and delinquent
+# SB 401 (2025) as introduced: 0.5 times the students from families in poverty; foster care and neglected and delinquent
 # students stay at 0.25 [SRC:legislature/bills/2025R1_SB401_introduced.pdf p.2]
 SB401_POV = 0.5
 # AIR's raw English learner cost weight, model calibrated to the statewide average + 1 standard deviation outcome
@@ -71,7 +71,7 @@ add(
     round(pov),
     "students",
     "derived",
-    "Students counted in poverty families in the 2026-27 count, all districts",
+    "Students counted in poverty in the 2026-27 count, all districts",
     "sum of poverty_2026_27",
     f"{DATA}: poverty_2026_27",
 )
@@ -107,7 +107,7 @@ add(
     round(100 * W_POV * pov / admw, 1),
     "%",
     "derived",
-    "Share of all districts' 2026-27 ADMw that the poverty weight adds (poverty families only)",
+    "Share of all districts' 2026-27 ADMw that the poverty weight adds (students counted in poverty only)",
     "0.25 x poverty / ADMw",
     IN_Y,
 )
@@ -134,7 +134,7 @@ add(
     round(pov_usd / 1e6),
     "$M",
     "est",
-    "General Purpose Grant money that follows the poverty weight (poverty families only), 2026-27 (state and local)",
+    "General Purpose Grant money that follows the poverty weight (students counted in poverty only), 2026-27 (state and local)",
     "sum of 0.25 x poverty x target per ADMw, x funding ratio",
     IN_USD,
     NOTE_USD,
@@ -223,7 +223,7 @@ for s in EL_SHARES:
 
 # --- SB 401: poverty weight 0.5, same total ---------------------------------------------------------------------
 def ext_admw(r, extra):
-    """Extended ADMw with `extra` more weight per student in poverty families: ODE's printed figure plus the change
+    """Extended ADMw with `extra` more weight per student counted in poverty: ODE's printed figure plus the change
     in the larger of the two years (ODE's figure also holds charter blocks)."""
     cur = f(r, "admw_2026_27") + extra * f(r, "poverty_2026_27")
     prior = f(r, "admw_2025_26") + extra * f(r, "poverty_2025_26")

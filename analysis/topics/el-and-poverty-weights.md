@@ -150,7 +150,7 @@ The Legislature decides: the weights are in state law [SRC:legislature/ors/ors32
   formula operating revenue and local revenues about 32%, with property taxes the primary local source
   [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59].
 - ADMw adds "0.5 for each student in average daily membership eligible for and enrolled in an English language learner
-  program" and 0.25 times the sum of students in poverty families (as the department determines under State Board
+  program" and 0.25 times the sum of students from families in poverty (as the department determines under State Board
   rules that use Census Bureau poverty data, district student data and other data), children in foster homes and
   children in facilities for neglected and delinquent children [SRC:legislature/ors/ors327.html].
 - The target grant per weighted student is $4,500, raised or lowered by $25 for each year a district's average teacher
@@ -236,7 +236,7 @@ The Legislature decides: the weights are in state law [SRC:legislature/ors/ors32
   session on April 9, 2025 [SRC:legislature/bills/2025R1_SB401_history.json].
 - The 2027 session convenes Jan. 19, 2027 [SRC:legislature/ors/ors171.html].
 - SB 401 (2025), sponsored by Sen. Fred Girod [SRC:legislature/members/senators-all.html]: "Increases the weight allotted for children in poverty"
-  [SRC:legislature/bills/2025R1_SB401_introduced.pdf p.1]; changes "[0.25] 0.5" for students in poverty families and
+  [SRC:legislature/bills/2025R1_SB401_introduced.pdf p.1]; changes "[0.25] 0.5" for students from families in poverty and
   keeps 0.25 for foster care and neglected and delinquent children [SRC:legislature/bills/2025R1_SB401_introduced.pdf p.2].
   Current location: in Senate Committee, Senate Committee On Education [SRC:legislature/bills/2025R1_SB401_overview.html].
 - The Legislative Fiscal Office's April 9, 2025 statement on SB 401 is "for the purpose of transmitting the measure from
