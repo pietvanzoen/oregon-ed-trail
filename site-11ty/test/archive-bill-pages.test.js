@@ -74,10 +74,10 @@ describe("bill pages: addresses", () => {
       '<strong aria-current="page">2025 session</strong>',
     ]);
   });
-  it("names the session in the title, and shows no session links while there is only one", () => {
+  it("names the session in the title and in the Sessions card, even when it is the only one", () => {
     const one = build({ billStatus: { "2025R1.json": base.billStatus["2025R1.json"] } })["/tools/bills/"];
     assert.equal(one.title, "Education bills in the 2025 session");
-    assert.equal(one.sideTop, "");
+    assert.match(one.sideTop, /<li><strong aria-current="page">2025 session<\/strong><\/li><\/ul>/);
   });
   it("lists the newest session on the Tools page, with earlier ones under it when there are any", () => {
     const both = renderBillsEntry(base.billStatus);

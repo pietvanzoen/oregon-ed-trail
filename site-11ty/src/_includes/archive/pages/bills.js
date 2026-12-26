@@ -127,9 +127,8 @@ function renderFilters(bills) {
   );
 }
 
-// The side card that links the sessions' lists, once there are two
+// The side card that links the sessions' lists
 function renderSessionsBox(lists, session) {
-  if (lists.length < 2) return "";
   const li = lists.map((s) => {
     const name = formatSession(s.session);
     return `<li>${s.session === session ? `<strong aria-current="page">${name}</strong>` : `<a href="${s.url}">${name}</a>`}</li>`;
