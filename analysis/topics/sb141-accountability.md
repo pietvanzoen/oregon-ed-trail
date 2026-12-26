@@ -22,13 +22,13 @@ calculations: `derived/sb141.csv`. Related: `topics/results.md`, `topics/student
 
 ### Where it stands
 
-No district has been judged against its targets yet, so the archive can't say whether the system is working. Under
+No district has been judged against its targets yet, so it's too early to say whether the system is working. Under
 Senate Bill 141 (2025), the Education Accountability Act, the first school year counted is 2026-27 [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.5], the Oregon
 Department of Education's first report on each district is due Feb. 1, 2028 [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.7], and a district can first be required
 to accept state coaching in 2028-29 [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.5]. The steps so far are set-up: the State Board of Education
 adopted statewide targets in April 2026 [SRC:ode/accountability/2026-05_statewide-performance-growth-targets.pdf p.1] and the rules on meeting them in May 2026 [SRC:ode/state-board/2026-05-21_board-actions.pdf p.1]. Districts were to have their own
 targets approved by Sept. 15, 2026 [SRC:ode/accountability/pgt-co-development-guidance.pdf p.4], but the department's School District Performance page, as archived in December
-2026, still says districts "are developing" them [SRC:ode/accountability/school-district-performance_page.html], and the archive has no list of approved district targets.
+2026, still says districts "are developing" them [SRC:ode/accountability/school-district-performance_page.html], and we don't have a list of approved district targets.
 
 ### What happens to a district that keeps missing its targets
 
@@ -53,7 +53,7 @@ reviewed [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.5]. The department's
 own summaries describe the 25% step as State School Fund money only [SRC:ode/accountability/continuum-of-supports.pdf p.1] [SRC:ode/accountability/accountability-faq_page.html]; the law includes Student Investment Account grants
 too [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.5].
 
-How the adopted rules decide that a district "missed" its targets is known in the archive only from the Oregon
+How the adopted rules decide that a district "missed" its targets is something we know only from the Oregon
 School Boards Association's account [SRC:orgs/osba/2026-05-22_state-board-adopts-growth-target-rules.html]: metric by metric, a district must meet both its targets for all students and
 for its focal student groups, or meet one and pass a department review of the other. Missing a metric two years in a
 row brings coaching; intensive coaching follows if coaching doesn't lift results within two years, or after three
@@ -88,7 +88,7 @@ size) that doesn't assume equal yearly steps [SRC:ode/accountability/2026-05_sta
 
 SB 141 itself funds the department, not districts. It set $2.6 million for the department in 2025-27 [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.25], for seven
 positions and services [SRC:legislature/bills/2025R1_SB141_budget-report.pdf p.3], from Corporate Activity Tax revenue moved from the Fund for Student Success [SRC:legislature/bills/2025R1_SB141_budget-report.pdf p.2]. For districts, budget writers said the $11.4 billion State School Fund for 2025-27 assumed funding for any costs of carrying out the act [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.3] [SRC:fiscal/lfo/2025-03_co-chair-budget-framework.pdf p.4], without naming an amount.
-Districts in intensive coaching are to get added money set by State Board rule [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.4], which the archive has no amount for;
+Districts in intensive coaching are to get added money set by State Board rule [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.4], which we don't have an amount for;
 under the new ladder, none can reach a district before 2029-30 [SRC:ode/accountability/2025-12_sb141-progress-report.pdf p.13] [SRC:orgs/osba/2026-05-22_state-board-adopts-growth-target-rules.html].
 
 Views differ on whether more money is needed:
@@ -106,15 +106,15 @@ In the May 2025 release on the bill's passage by the Ways and Means education su
 Grove, Cornelius, Hillsboro, Rock Creek), who carried the bill for the Ways and Means committee [SRC:legislature/bills/2025R1_SB141_budget-report.pdf p.1], pointed to results: she said Oregon had
 made significant investments in K-12 schools but success stories "remain too few and far between" [SRC:legislature/press/2025-05-28_record-k12-funding.pdf p.1] [SRC:legislature/press/2025-05-28_record-k12-funding.pdf p.2].
 
-Whether outcome goals like these come with the money to meet them is a separate question the archive tracks with
+Whether outcome goals like these come with the money to meet them is a separate question we track with
 the other state mandates.
 
-### What the archive can't yet say
+### What we don't have yet
 
 - Which district targets the department approved, and how many districts set them.
 - The text of the State Board's May 2026 rules on meeting targets and on intensive coaching, including how much
   added money intensive coaching brings.
-- What the Governor's 2027-29 budget proposes for coaching and support under the act.
+- How much of the Governor's proposed 2027-29 budget would go to coaching and support under the act.
 - The department's report on which district reporting requirements can be cut back, eliminated or combined, due
   Dec. 15, 2026 [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.22].
 

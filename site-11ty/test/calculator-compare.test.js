@@ -282,11 +282,13 @@ describe("the student bullets", () => {
   it("says less than $1, untinted, for a median or an average under a dollar, and none when no share rounds up", () => {
     assert.equal(
       only(student("sped", 0.2, -0.3, 0, 0)),
-      list(item("Special education students", "100", "None are in districts that change", STILL, "less than $1")),
+      list(item("Students in special education", "100", "None are in districts that change", STILL, "less than $1")),
     );
     assert.equal(
       only(student("sped", -0.4, 3, 50, 50)),
-      list(item("Special education students", "100", "50% are in districts that get more, 50% less", STILL, "$3 more")),
+      list(
+        item("Students in special education", "100", "50% are in districts that get more, 50% less", STILL, "$3 more"),
+      ),
     );
   });
   it("puts the changed kinds first, all students after them, then the district bullets", () => {
@@ -303,7 +305,7 @@ describe("the student bullets", () => {
           gets("down", "$12 less"),
           "$8 less",
         ),
-        item("Special education students", "100", "50% are in districts that get more, 50% less", STILL, "$3 more"),
+        item("Students in special education", "100", "50% are in districts that get more, 50% less", STILL, "$3 more"),
         ALL,
         `${bold("Under 250 resident students")} (10 districts): ${up("1.0")}. 5 get more, 5 get less.`,
         `${bold("250 to 999 resident students")} (10 districts): ${down("1.0")}. 5 get more, 5 get less.`,

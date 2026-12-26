@@ -29,7 +29,7 @@ state-timber,Molalla River SD 35,2026-27,State managed timber,50000.00,,,$,[SRC:
 local-revenue,Molalla River SD 35,2026-27,Sum of local revenue,12085451.76,,,$,[SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]
 ssf-grant,Molalla River SD 35,2026-27,State School Fund grant (formula revenue minus local revenue),24769850.82,,,$,[SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]
 transport-rate-base,all districts,,Transportation grant share for districts ranked below the 80th percentile of approved transportation costs per ADM,70,,,%,[SRC:legislature/ors/ors327.html]
-sped-cap,all districts,,Share of a district's ADM above which special education students count only with Department of Education approval,11,,,%,[SRC:legislature/ors/ors327.html]
+sped-cap,all districts,,Share of a district's ADM above which students in special education count only with Department of Education approval,11,,,%,[SRC:legislature/ors/ors327.html]
 transport-rate-mid,all districts,,Transportation grant share for districts ranked in or above the 80th percentile but below the 90th of approved transportation costs per ADM,80,,,%,[SRC:legislature/ors/ors327.html]
 transport-rate-top,all districts,,Transportation grant share for districts ranked in or above the 90th percentile of approved transportation costs per ADM,90,,,%,[SRC:legislature/ors/ors327.html]
 hcd-threshold,all districts,,Approved special education costs per student above which a district may receive a high-cost disability grant,30000,,,$,[SRC:legislature/ors/ors327.html]

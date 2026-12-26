@@ -1,5 +1,5 @@
 extends: existence
-message: "Write 'our sources' or 'we don't have …' instead of '%s' (STYLE.md, Voice)."
+message: "Write 'we don't have …' or 'our sources' instead of '%s'. Link the first 'our sources' on a page: [our sources](/sources/) (STYLE.md, Voice)."
 level: suggestion
 ignorecase: true
 tokens:
