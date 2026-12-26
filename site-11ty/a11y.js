@@ -27,6 +27,14 @@ const STATES = [
     },
   ],
   ["/topics/formula/", "citation card open", (p) => p.locator("button.cite").first().click()],
+  [
+    "/visuals/formula-money-per-student/",
+    "strip chart, a dot's note open",
+    async (p) => {
+      await p.locator(".strip-svg:visible circle").first().hover({ force: true });
+      await p.locator(".dot-note:visible").waitFor();
+    },
+  ],
   ["/quotes/", "quote filter on", (p) => p.locator(".quote-filter button").nth(1).click()],
   [
     "/tools/formula-calculator/",

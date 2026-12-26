@@ -38,7 +38,7 @@ Each check says what to look for and when it's fine. Flag only what you can poin
 1. **Kind fits the question.** Read the question the issue says the visual answers and the takeaway in its title.
    A comparison of a few values is `bars`; a trend over time is `line`; a share of one whole is `pie`, or 100%
    stacked bars when compared across periods or when its parts follow an order (a threshold and what falls past it); dated steps are `calendar`; a rule's conditions are `conditions`;
-   money between accounts is `sankey`. Flag a mismatch, for example a trend shown as bars across many periods, or
+   money between accounts is `sankey`; how a figure is spread across districts is `strip`. Flag a mismatch, for example a trend shown as bars across many periods, or
    two values per item (a need and a budget) shown as paired bars when the gap between them is the point (a dot plot
    would show the gap; no kind exists yet, so suggest it rather than require it). Fine when the issue chose the
    kind on purpose and says why.
@@ -48,7 +48,7 @@ Each check says what to look for and when it's fine. Flag only what you can poin
    than the bottom one changed: its baseline moves, so a line chart reads better. Fine when the message is the
    total or the split at a glance.
 4. **Many items.** Flag a chart of many similar bars (a dense striped block) or more lines than rule 4 allows. Many
-   districts read better as a distribution (one dot each) or a ranked list of the largest and smallest with a table
+   districts read better as a distribution (`strip`, one dot each) or a ranked list of the largest and smallest with a table
    to find the rest.
 5. **Maps** (none yet; see #385). A map earns its place only when readers look for their own district or a regional
    pattern is the point; otherwise a sorted bar or dot chart compares better. A map shows a rate (per student, a
@@ -57,7 +57,8 @@ Each check says what to look for and when it's fine. Flag only what you can poin
 
 **Is the scale honest?**
 
-6. **Zero baseline.** Bars and lines start at zero (rule 4). Flag any length that isn't proportional to its value:
+6. **Zero baseline.** Bars and lines start at zero (rule 4); a `strip`'s dots are read by position, so its scale may
+   start higher if the chart says where, and names the districts past its end. Flag any length that isn't proportional to its value:
    measure a few bars or slices in the screenshot against their rows.
 7. **Time.** Periods along an axis are evenly spaced in time, or the gap is shown (a `null` point with its cited
    `gap` note). The series covers the whole period the archive has for it, unless the page says why it starts
