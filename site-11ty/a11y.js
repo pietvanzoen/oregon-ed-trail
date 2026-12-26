@@ -10,7 +10,7 @@ import { AXE_TAGS, buildPageUrls, formatReport, getFilePath } from "./a11y-core.
 const AXE = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 const ORIGIN = "http://site.test";
 
-// The finished 2025 session's bills list: it moves here from /tools/bills/ once 2027 bills are filed, and a new session
+// The finished 2025 session's bills list: it moves here from /tools/bills/ once a newer session has bills, and a new session
 // starts with too few bills for a filter or "Show all"
 const BILLS_2025 = existsSync("_site/tools/bills/2025/index.html") ? "/tools/bills/2025/" : "/tools/bills/";
 
