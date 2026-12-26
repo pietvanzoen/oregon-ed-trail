@@ -148,6 +148,12 @@ export function formatSession(session) {
   const special = session.match(/^(\d{4})S(\d+)$/);
   return special ? `${special[1]} special session ${special[2]}` : `${session.slice(0, 4)} session`;
 }
+// The Constitution's limit on a regular session, by the year it starts in; null for a special session, which has none
+export function getSessionLength(session) {
+  if (!/^\d{4}R1$/.test(session)) return null;
+  const odd = Number(session.slice(0, 4)) % 2 === 1;
+  return odd ? { name: "long", years: "odd", days: 160 } : { name: "short", years: "even", days: 35 };
+}
 // analysis/data/bill_status/'s files, newest session first ("2027S1", a special session, sorts after "2027R1"). The
 // newest has the tracker's own address, so a link to it always shows the latest session
 export function buildSessionLists(files) {

@@ -21,6 +21,7 @@ import {
   formatSession,
   formatWhere,
   getMechanisms,
+  getSessionLength,
   getSessionSlug,
   isFinished,
   isOver,
@@ -153,10 +154,22 @@ function renderFilters(bills) {
 // The side card that links the sessions' lists
 function renderSessionsBox(lists, session) {
   const li = lists.map((s) => {
-    const name = formatSession(s.session);
+    const length = getSessionLength(s.session);
+    const name = `${formatSession(s.session)}${length ? ` (${length.name})` : ""}`;
     return `<li>${s.session === session ? `<strong aria-current="page">${name}</strong>` : `<a href="${s.url}">${name}</a>`}</li>`;
   });
   return `<nav class="box side-box side-top" aria-labelledby="ses"><h2 class="side-title" id="ses">Sessions</h2><ul class="side-list">${li.join("")}</ul></nav>`;
+}
+
+// How long the session could last: why a short session's list is so much shorter than a long one's
+function renderSessionLength(p, session) {
+  const length = getSessionLength(session);
+  if (!length) return "";
+  const { name, years, days } = length;
+  return p.render(
+    `This is a ${name} session: in ${years}-numbered years the Legislature can meet for up to ${days} days, unless two-thirds of each chamber votes for more time. [SRC:legislature/constitution/oregon-constitution.html]`,
+    "bills.csv",
+  );
 }
 
 function buildListPage(t, lists) {
@@ -178,6 +191,7 @@ Want an email when a bill moves? The Legislature has [free bill alerts](${ALERTS
         ? "What happened to each school bill in the session, which is over."
         : "Which school bills are moving, where each one is and what can happen next."
     } New to this? See <a href="/visuals/how-a-bill-moves/">how a bill becomes law</a>.</p>` +
+    renderSessionLength(p, session) +
     `<p class="bill-asof">Updated ${formatApDate(file.refreshed)}, from the Legislature's records</p>` +
     renderFilters(bills) +
     renderPath(groups, over) +

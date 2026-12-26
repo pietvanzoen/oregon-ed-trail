@@ -66,18 +66,19 @@ describe("bill pages: addresses", () => {
     const pages = build();
     const links = (url) => [...pages[url].sideTop.matchAll(/<li>(.*?)<\/li>/g)].map((m) => m[1]);
     assert.deepEqual(links("/tools/bills/"), [
-      '<strong aria-current="page">2027 session</strong>',
-      '<a href="/tools/bills/2025/">2025 session</a>',
+      '<strong aria-current="page">2027 session (long)</strong>',
+      '<a href="/tools/bills/2025/">2025 session (long)</a>',
     ]);
     assert.deepEqual(links("/tools/bills/2025/"), [
-      '<a href="/tools/bills/">2027 session</a>',
-      '<strong aria-current="page">2025 session</strong>',
+      '<a href="/tools/bills/">2027 session (long)</a>',
+      '<strong aria-current="page">2025 session (long)</strong>',
     ]);
   });
   it("names the session in the title and in the Sessions card, even when it is the only one", () => {
     const one = build({ billStatus: { "2025R1.json": base.billStatus["2025R1.json"] } })["/tools/bills/"];
     assert.equal(one.title, "Education bills in the 2025 session");
-    assert.match(one.sideTop, /<li><strong aria-current="page">2025 session<\/strong><\/li><\/ul>/);
+    assert.match(one.body, /This is a long session: in odd-numbered years .* up to 160 days/);
+    assert.match(one.sideTop, /<li><strong aria-current="page">2025 session \(long\)<\/strong><\/li><\/ul>/);
   });
   it("lists the newest session on the Tools page, with earlier ones under it when there are any", () => {
     const both = renderBillsEntry(base.billStatus);

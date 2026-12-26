@@ -14,6 +14,7 @@ import {
   formatNext,
   formatSession,
   formatWhere,
+  getSessionLength,
   getSessionSlug,
   parseBillText,
   sortDocuments,
@@ -56,6 +57,11 @@ describe("sessions", () => {
     assert.equal(getSessionSlug("2027S1"), "2027s1");
     assert.equal(formatSession("2025R1"), "2025 session");
     assert.equal(formatSession("2027S2"), "2027 special session 2");
+  });
+  it("tells a long session from a short one by its year, and gives a special session no limit", () => {
+    assert.deepEqual(getSessionLength("2025R1"), { name: "long", years: "odd", days: 160 });
+    assert.deepEqual(getSessionLength("2026R1"), { name: "short", years: "even", days: 35 });
+    assert.equal(getSessionLength("2027S2"), null);
   });
 });
 
