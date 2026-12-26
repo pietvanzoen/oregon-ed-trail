@@ -91,7 +91,7 @@ year the growth in premiums for school employees' health plans, and in per-membe
 [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.9]. The board treats that as the most the
 overall cost may rise [SRC:fiscal/oebb/2026-05_2026-27-renewal-summary.pdf p.1].
 
-What the plans cost to run can rise faster. For 2026-27 the increases insurers proposed were far above the cap:
+What the plans cost can rise faster. For 2026-27 the increases insurers proposed were far above the cap:
 13.5% in the first round of the yearly renewal [SRC:fiscal/oebb/2026-05_2026-27-renewal-summary.pdf p.1] and 12.4%
 in the third. The board closed the gap of $99.1 million with reserves, higher deductibles and copays, and pharmacy
 changes. The board says using reserves is temporary and adds to the following year's increase
