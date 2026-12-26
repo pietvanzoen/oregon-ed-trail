@@ -3,8 +3,9 @@
 
     python3 tools/olis_bills.py [--measures measures.json | --session 2026R1]
 
-The session is the one in watch/feeds.csv's `measures` row, or the past one --session names. --measures is that row's response, saved by
-tools/watch_sources.py in the same Action so the list of bills is pulled once; without it, the row's URL is downloaded.
+The session is the one in watch/feeds.csv's `measures` row, or the past one --session names. --measures is that row's
+response, saved by tools/watch_sources.py in the same Action so the list of bills is pulled once; without it, the
+session's bills are downloaded.
 The rest comes from the Legislature's OData API: bill history, committees, sponsors, committee votes, agenda items and
 document links. No query asks for a field that can name a member of the public.
 
@@ -19,8 +20,9 @@ stage patterns in tools/olis_action_stages.csv:
     conference      in conference committee        past-deadline   past the committee deadline
 
 It exits non-zero, writing nothing, when the API doesn't answer, an action has wording it can't place, a bill
-listed before is gone, or a bill of a past session has no ending. It writes nothing, and exits 0, outside the hours the API's use agreement allows a full refresh,
-and until the session has bills on the list. Other sessions' files are never touched. Runs daily in the watch-sources Action
+listed before is gone, or --session names one with no bills or with a bill that has no ending. It writes nothing, and
+exits 0, outside the hours the API's use agreement allows a full refresh, and until the session has bills on the list.
+Other sessions' files are never touched. Runs daily in the watch-sources Action
 (adr/20261225-1247-bill-status-refresh-in-watch-sources.md).
 """
 
@@ -422,6 +424,8 @@ def main(argv=None, now=None):
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
             old = json.load(f)
+    if args.session and not measures:
+        raise ValueError(f"the API has no {session} bills")
     if not measures and not old:
         print(f"no {session} bills filed yet")
         return 0
@@ -430,7 +434,7 @@ def main(argv=None, now=None):
         print(f"none of the {len(measures)} {session} measures is on the list yet")
         return 0
     if args.session and (still := [b["bill"] for b in new["bills"] if b["status"] not in ("law", "stopped")]):
-        raise ValueError(f"no last entry in the history of {', '.join(still)}, though {session} is over")
+        raise ValueError(f"no ending in the history of {', '.join(still)}; --session is for a session that is over")
     head = {k: v for k, v in new.items() if k != "bills"}
     # one bill per line, so a day's diff shows the bills that changed
     lines = ",\n".join(json.dumps(b, ensure_ascii=False) for b in new["bills"])

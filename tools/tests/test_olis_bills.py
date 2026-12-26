@@ -440,7 +440,9 @@ class Main(unittest.TestCase):
         assert (code, data["session"], [b["bill"] for b in data["bills"]]) == (0, "2027R1", ["HB7"]), data
         assert sum(line.startswith('{"bill"') for line in text.split("\n")) == 1, text
 
-    def test_a_named_session_leaves_the_feeds_session_alone(self):
+    def run_named(self, *texts, measures=(MEASURE,)):
+        """run_main() with --session 2026R1, on a bill with this history, beside the 2025 and 2027 files."""
+
         def odata(entity, filt, select=None):
             assert "2026R1" in filt and "2027R1" not in filt, filt
             return {
@@ -448,16 +450,25 @@ class Main(unittest.TestCase):
                 "Committees": COMMITTEES,
             }.get(entity, [])
 
-        texts = ["Referred to Education.", "In committee upon adjournment."]
         files = OLD_FILES | {"2027R1.json": '{"session": "2027R1", "bills": [{"bill": "HB1"}]}\n'}
-        code, after = self.run_main([MEASURE], odata, files=files, session="2026R1")
+        code, after = self.run_main(list(measures), odata, files=files, session="2026R1")
+        return code, after, files
+
+    def test_a_named_session_leaves_the_feeds_session_alone(self):
+        code, after, files = self.run_named("Referred to Education.", "In committee upon adjournment.")
         self.download.assert_called_once_with("https://api/Measures?$filter=SessionKey%20eq%20'2026R1'&$format=json")
         assert code == 0 and json.loads(after.pop("2026R1.json"))["session"] == "2026R1"
         assert after == files, after
-        texts.pop()  # the clerks left out the last entry
+
+    def test_a_named_session_with_an_unfinished_bill_fails(self):
         with self.assertRaises(ValueError) as e:
-            self.run_main([MEASURE], odata, files=files, session="2026R1")
+            self.run_named("Referred to Education.")  # the clerks left out the last entry
         assert "HB7" in str(e.exception), e.exception
+
+    def test_a_named_session_with_no_bills_fails(self):
+        with self.assertRaises(ValueError) as e:
+            self.run_named(measures=())
+        assert "2026R1" in str(e.exception), e.exception
 
 
 if __name__ == "__main__":
