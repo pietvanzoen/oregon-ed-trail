@@ -11,8 +11,8 @@ four layouts, then six styles of the one picked.
 - In a chart with no stacked bar, the label sits on its bar, rows are 2px apart and equally high (a label that wraps
   must not make its bar thicker), and the values share a column on the right. The bar is pale with a dark foot line,
   so the text keeps its contrast and the bar's end stays easy to see.
-- The foot line is slate for budgeted, blue for proposed and deep blue for an estimate, whose fill is also striped. The
-  label still names the kind of figure.
+- The foot line is slate for budgeted, blue for proposed and deep blue for an estimate, whose fill is the one stacked
+  charts use. The label still names the kind of figure.
 - No gridlines: every bar carries its value, and lines would run through the labels. The longest bar fills its column and
   every bar starts at zero.
 - A value leaves out its unit when the unit line above names it ("Billions of dollars"). Screen readers still get it.
@@ -33,7 +33,10 @@ Where the label goes:
 
 How the bar looks:
 - **Pale with a foot line** (chosen).
-- **Pale with no line**: calmer, but the ends are softer, and an estimate's stripes need to be darker behind the text.
+- **Pale with no line**: calmer, but the ends are softer.
+- **Stripes on an estimate**: marks it by pattern as well as colour, but stripes mean `broad` in a stacked chart on the
+  same page (Quality Education Model), and they run behind the text. The maintainer first saw them in the mockup and
+  then chose the plain fill.
 - **Thick line under the name**: the clearest names, but thin bars.
 - **Foot line with a dot at the end**: the easiest ends to compare, but one more shape in each row.
 - **Darker bars for the ones the title names**: shows the point at once, but someone must choose the bars in each chart.

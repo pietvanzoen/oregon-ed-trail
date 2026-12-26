@@ -350,7 +350,7 @@ table.viz-rows{display:block;margin:0 0 10px;font-size:14px;line-height:1.25}
 @media(max-width:640px){table.viz-rows{font-size:13px}} /* one label that wraps makes every row two lines high */
 .viz-r-bar{position:absolute;inset:0 auto 0 0;width:calc(var(--size) * 100%);background:#cdd8e0;border-bottom:4px solid var(--muted)}
 .viz-r--proposed .viz-r-bar{background:#cfe1f4;border-color:var(--blue)}
-.viz-r--estimate .viz-r-bar{background:repeating-linear-gradient(135deg,#dbe5f2 0 3px,#f3f6fb 3px 8px);border-color:var(--deep)}
+.viz-r--estimate .viz-r-bar{background:var(--est-fill);border-color:var(--deep)}
 /* part-1 to part-4: told apart by fill and pattern, no meaning of their own (adr/20261204-0600-stacked-bar-parts.md) */
 .viz-swatch--part-1,.viz-seg--part-1{background:var(--slate)}
 .viz-swatch--part-2,.viz-seg--part-2{background:#c9d3da}

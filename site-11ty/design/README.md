@@ -153,7 +153,7 @@ Bars (`.viz-*` in `site.css`): `budgeted` is slate, `proposed` blue, `estimate` 
 hatched and `added` dotted; each means something (STYLE.md names the figure kind in the label). `part-1` to `part-4`
 only tell a stacked bar's parts apart: slate, pale grey, diagonal stripes, dots, each stacked bar outlined in deep blue
 and its parts listed under it, so colour is never the only cue. A chart with no stacked bar (`.viz-rows`) puts each label on
-its bar: rows 2px apart, a pale fill (`#cdd8e0` budgeted, `#cfe1f4` proposed, pale stripes for an estimate) with a 4px foot
+its bar: rows 2px apart, a pale fill (`#cdd8e0` budgeted, `#cfe1f4` proposed, `#e6ecf5` for an estimate, as in stacked charts) with a 4px foot
 line in Muted, Blue or Deep blue, 14px Ink labels (13px on phones), and the values in one column on the right. No gridlines there
 (`adr/20261226-0142-labels-on-the-bars.md`). No green, red or party colours.
 
