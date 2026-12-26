@@ -121,7 +121,7 @@ session creates it. An earlier session's file stays as its last run left it.
   row makes the run fail, because a bill that disappears usually means the API's answer was incomplete.
 - **Past the committee deadline:** applies once the session's `first-chamber-deadline-<year>` row in
   `analysis/data/budget_calendar.csv` is no longer `tentative` (the Legislature has adopted the dates).
-- **On the site:** each push rebuilds the bills tracker (`/tools/bills/`), a list by status and a page per bill. A bill counts as
+- **On the site:** each push rebuilds the bills tracker (`/tools/bills/`), a list by step and a page per bill. A bill counts as
   school funding when its summary names the State School Fund or it's in `analysis/bills.csv`.
 - **Quotes on a bill's page** are the ones whose `bills` list in `analysis/people/quotes_all.jsonl` has the bill's id, such as
   `"bills": ["2025R1-SB141"]`. Add it when an official is clearly talking about that bill; the number alone isn't enough, since

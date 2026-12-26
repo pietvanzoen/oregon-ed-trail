@@ -7,67 +7,138 @@ import { formatApDate } from "./format.js";
 export const LIST = "/tools/bills/";
 export const CHAMBER = { H: "House", S: "Senate" };
 
-// A status group: its heading, the short label on a bill's page, icon, what the group means and what can happen next
-// (left out where the note says it). In the order the list shows them: furthest along first, then the bills that are finished.
+// A bill's status in the data file: the short label and icon on its page and what can happen next
 export const STATUS = {
   "passed-both": {
-    label: "Passed both chambers",
     pill: "Passed both chambers",
-    icon: "signed",
-    note: "If the second chamber changed the bill, the first has to agree. Then it goes to the Governor.",
+    icon: "onward",
+    next: () => "If the second chamber changed the bill, the first has to agree. Then it goes to the Governor.",
   },
   conference: {
-    label: "In conference committee",
     pill: "In conference",
-    icon: "capitol",
-    note: "The chambers passed different versions. A committee with members from both works out one.",
+    icon: "conferees",
     next: () => "Members from both chambers work out one version, and each chamber votes on it.",
   },
   "floor-vote": {
-    label: "Waiting for a floor vote",
     pill: "On the floor",
     icon: "capitol",
-    note: "Out of committee and headed for a vote of the full House or Senate.",
     next: (b) => `A vote of the full ${CHAMBER[b.chamber]}.`,
   },
   "committee-vote": {
-    label: "Heard, waiting for a committee vote",
     pill: "In committee",
     icon: "committee",
-    note: "A committee has held a hearing or work session. It can vote to send the bill on, or not take it up again.",
     next: () => "The committee can vote to send the bill on, or not take it up again.",
   },
   hearing: {
-    label: "Waiting for a hearing",
     pill: "In committee",
     icon: "hearing",
-    note: "Assigned to a committee, or about to be. The committee decides whether to hold a hearing.",
     next: (b) => (b.committee ? "The committee decides whether to hold a hearing." : "Assignment to a committee."),
   },
   "past-deadline": {
-    label: "Past the committee deadline",
     pill: "Past the deadline",
-    icon: "calendar",
-    // shortcut: cites the 2025 session's resolution; cite the 2027 one once it's adopted and archived (#589)
-    note: "Still in a policy committee, or never assigned to one, after the deadline for a bill's first chamber. These bills aren't stopped: one can still be sent to a committee the deadline doesn't cover, such as Ways and Means, Revenue or Rules [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1].",
+    icon: "clock",
     next: () =>
       "It can still move if it's sent to a committee the deadline doesn't cover, such as Ways and Means, Revenue or Rules.",
   },
-  law: {
-    label: "Became law",
-    pill: "Law",
-    icon: "law",
-    note: "",
-    next: () => "Nothing more in the Legislature. The bill is law.",
-  },
-  stopped: {
-    label: "Stopped",
-    pill: "Stopped",
-    icon: "stop",
-    note: "Voted down, tabled, vetoed, or not passed when the session ended.",
-    next: (_, session) => `Nothing more in the ${formatSession(session)}.`,
-  },
+  law: { pill: "Law", icon: "law", next: () => "Nothing more in the Legislature. The bill is law." },
+  stopped: { pill: "Stopped", icon: "stop", next: (_, session) => `Nothing more in the ${formatSession(session)}.` },
 };
+
+// The list's steps, after the How a bill becomes law diagram. Each has a name for its card, an icon, and a heading and
+// note for its group in the list: while bills wait there, and once the session is over, for the bills that stopped there
+function buildChamberSteps(first) {
+  return {
+    introduced: {
+      name: first ? "Introduced" : "Read a first time",
+      icon: "bill",
+      waiting: ["Waiting to go to a committee", "Not sent to a committee yet."],
+      stopped: ["Stopped before reaching a committee", ""],
+    },
+    hearing: {
+      name: "Hearing",
+      icon: "hearing",
+      waiting: ["Waiting for a hearing", "Assigned to a committee, which decides whether to hold a hearing."],
+      stopped: [
+        "Stopped without a hearing",
+        "Assigned to a committee that didn't hold a hearing or work session on it.",
+      ],
+    },
+    vote: {
+      name: "Committee vote",
+      icon: "committee",
+      waiting: [
+        "Heard, waiting for a committee vote",
+        "A committee has held a hearing or work session. It can vote to send the bill on, or not take it up again.",
+      ],
+      stopped: [
+        "Heard, but stopped in committee",
+        "A committee held a hearing or work session. A bill that one committee sends on can still stop in the next, such as Ways and Means.",
+      ],
+    },
+    floor: {
+      name: "Floor vote",
+      icon: "capitol",
+      waiting: ["Waiting for a floor vote", "Out of committee and headed for a vote of the full House or Senate."],
+      stopped: ["Stopped on the floor", "Voted down or tabled, or the session ended before a vote."],
+    },
+  };
+}
+const LATE = {
+  name: "Past the deadline",
+  icon: "clock",
+  quiet: true,
+  // shortcut: cites the 2025 session's resolution; cite the 2027 one once it's adopted and archived (#589)
+  waiting: [
+    "Past the committee deadline",
+    "Still in a policy committee, or never assigned to one, after the deadline for a bill's first chamber. These bills aren't stopped: one can still be sent to a committee the deadline doesn't cover, such as Ways and Means, Revenue or Rules [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1].",
+  ],
+};
+const STOPPED = {
+  name: "Stopped",
+  icon: "stop",
+  quiet: true,
+  waiting: ["Stopped", "Voted down, tabled or vetoed."],
+};
+// The cards, in the order a bill travels. off: where a bill leaves the route while the session is under way
+export const PATH = [
+  { id: "first", name: "First chamber", steps: buildChamberSteps(true), off: { deadline: LATE } },
+  { id: "second", name: "Second chamber", steps: buildChamberSteps(false), off: {} },
+  {
+    id: "final",
+    name: "Final steps",
+    steps: {
+      conference: {
+        name: "Conference committee",
+        icon: "conferees",
+        waiting: [
+          "In conference committee",
+          "The chambers passed different versions. A committee with members from both works out one.",
+        ],
+        stopped: ["Stopped in conference committee", "The chambers passed different versions and never agreed on one."],
+      },
+      agree: {
+        name: "Agree and sign",
+        icon: "onward",
+        waiting: [
+          "Passed both chambers",
+          "If the second chamber changed the bill, the first has to agree. Then the House Speaker and Senate President sign it.",
+        ],
+        stopped: ["Passed both chambers, then stopped", "The chambers never agreed on one version."],
+      },
+      governor: {
+        name: "Governor",
+        icon: "signed",
+        waiting: [
+          "Waiting for the Governor",
+          "The Governor can sign it, veto it or let it become law without signing.",
+        ],
+        stopped: ["Vetoed by the Governor", ""],
+      },
+      law: { name: "Law", icon: "law", waiting: ["Became law", ""], stopped: ["Became law", ""] },
+    },
+    off: { stopped: STOPPED },
+  },
+];
 
 // "2025R1" -> "2025", "2027S1" -> "2027s1": the session's part of a bill page's address, since every session reuses bill numbers
 export function getSessionSlug(session) {
@@ -241,10 +312,45 @@ export function getMechanisms(rows, session, b) {
   return getBillRow(rows, session, b)?.mechanisms.split(/;\s*/).filter(Boolean) || [];
 }
 
+const HEARD = new Set(["hearing", "work-session", "committee-report"]);
+// Which step of the path a bill is waiting at or, once the session is over, stopped at: "first-hearing"
+export function findPathStep(b, stages, over) {
+  if (b.status === "law") return "final-law";
+  if (b.status === "stopped" && !over) return "final-stopped";
+  if (b.status === "past-deadline") return "first-deadline";
+  const last = findLastStage(b, stages);
+  if (b.steps.second_chamber) {
+    if (b.status === "conference" || (b.status === "stopped" && last === "conference")) return "final-conference";
+    const signed = b.history.filter((a) => findStage(a.text, stages) === "signed-by-officers").length > 1;
+    return isVetoed(b) || signed ? "final-governor" : "final-agree";
+  }
+  const part = b.steps.first_chamber ? "second" : "first";
+  if (b.status === "committee-vote") return `${part}-vote`;
+  if (b.status === "floor-vote") return `${part}-floor`;
+  if (b.committee) {
+    const heard = b.history.some((a) => a.chamber === b.chamber && HEARD.has(findStage(a.text, stages)));
+    return `${part}-${b.status === "stopped" && heard ? "vote" : "hearing"}`;
+  }
+  return `${part}-${b.status === "stopped" && !isUnassigned(last) ? "floor" : "introduced"}`;
+}
+
+// No bill can move any more
+export function isOver(bills) {
+  return bills.every((b) => ["law", "stopped"].includes(b.status));
+}
+function formatGroup(id, over) {
+  const [part, key] = id.split("-");
+  const { name, steps, off } = PATH.find((p) => p.id === part);
+  const { icon, quiet, waiting, stopped } = steps[key] || off[key];
+  const [label, note] = over ? stopped : waiting;
+  return { heading: part === "final" || off[key] ? label : `${label}, ${name.toLowerCase()}`, note, icon, quiet };
+}
+
 const WEEK = 7 * 24 * 3600 * 1000;
-// The session's bills in their status groups, furthest along first, with what the list filters on. In a group: funding
-// bills, then bills with a meeting (soonest first), then the latest action
-export function buildBillList({ session, refreshed, bills }, rows, today) {
+// The session's bills, with what the list filters on, in a group per step that has any: furthest along first, with law
+// last while bills are still moving and first once the session is over. In a group: funding bills, then bills with a
+// meeting (soonest first), then the latest action
+export function buildBillList({ session, refreshed, bills }, rows, stages, today) {
   const listed = bills.map((b) => {
     if (!STATUS[b.status]) throw new Error(`${b.bill}: no status group for ${b.status}`);
     return {
@@ -263,9 +369,12 @@ export function buildBillList({ session, refreshed, bills }, rows, today) {
       last(b).localeCompare(last(a)) ||
       a.bill.localeCompare(b.bill, "en", { numeric: true }),
   );
-  return Object.keys(STATUS)
-    .map((status) => ({ status, bills: listed.filter((b) => b.status === status) }))
-    .filter((g) => g.bills.length);
+  const over = isOver(bills);
+  const at = Map.groupBy(listed, (b) => findPathStep(b, stages, over));
+  const route = PATH.flatMap((p) => Object.keys(p.steps).map((k) => `${p.id}-${k}`)).reverse();
+  const moving = route.filter((id) => id !== "final-law");
+  const order = over ? route : [...moving, "first-deadline", "final-law", "final-stopped"];
+  return order.filter((id) => at.has(id)).map((id) => ({ id, bills: at.get(id), ...formatGroup(id, over) }));
 }
 
 // analysis/bills/<id>.md, our own text on a funding bill: a name, two cited sections and the numbers of related bills

@@ -1,7 +1,7 @@
 // pattern: imperative shell
 // The bills list: search, filters and "Show all" (bill-filter-core.js holds the logic). Without JavaScript the filter
 // box stays hidden and every bill shows
-import { computeGroupView, filterBillRows, formatShowAll } from "./bill-filter-core.js";
+import { computeGroupView, filterBillRows, formatBills, formatShowAll } from "./bill-filter-core.js";
 import { countText } from "./list-core.js";
 
 (() => {
@@ -20,8 +20,16 @@ import { countText } from "./list-core.js";
     items: [...section.querySelectorAll(".bill-row")],
     count: section.querySelector(".bill-count"),
     more: section.querySelector(".bill-more"),
-    jump: document.querySelector(`.bill-jump a[href="#${section.id}"]`),
+    jump: document.querySelector(`.bill-path a[href="#${section.id}"]`),
     open: false,
+  }));
+
+  // the path's cards: while a filter is on, only the steps with a match show
+  const cards = [...document.querySelectorAll(".bill-cards > section")].map((card) => ({
+    card,
+    total: card.querySelector(".bill-total"),
+    none: [...card.querySelectorAll(".is-none")],
+    groups: groups.filter((g) => card.contains(g.jump)),
   }));
 
   function update() {
@@ -47,7 +55,14 @@ import { countText } from "./list-core.js";
       button.textContent = formatShowAll(view.count, g.open);
       button.setAttribute("aria-expanded", g.open);
     }
-    count.textContent = countText(hits.size, items.length, input.value.trim() !== "" || on.length > 0);
+    const filtered = input.value.trim() !== "" || on.length > 0;
+    for (const c of cards) {
+      const n = c.groups.reduce((sum, g) => sum + Number(g.count.textContent), 0);
+      c.card.hidden = filtered && !n;
+      c.total.textContent = formatBills(n);
+      for (const li of c.none) li.hidden = filtered;
+    }
+    count.textContent = countText(hits.size, items.length, filtered);
   }
 
   let timer;

@@ -59,7 +59,7 @@ white rounded square with a dotted trail in blue ending in a gold dot (see the m
   guide, question, term (glossary), person, chart, diagram (pages without a kind of their own, such as the
   timeline or What's new, keep the topic bookmark); the home page's four entry points decision, dollar,
   share and school; calendar (coming-up date); capitol (an act or vote of the Legislature), signed (an official's signed declaration
-  or order) and trigger (an economic trigger), first on the Education Stability Fund diagram; bill (a bill), hearing (a public hearing), committee (a committee's work session and vote) and law (an Oregon Laws chapter), first on the How a bill moves diagram; stop (a solid grey octagon before each flow stop line, where a path stops; one page, and grey so it doesn't read as a warning, both kept at the maintainer's request; also on the bills tracker's Stopped group); up, down, diff and divide (calculator only, always with a signed
+  or order) and trigger (an economic trigger), first on the Education Stability Fund diagram; bill (a bill), hearing (a public hearing), committee (a committee's work session and vote) and law (an Oregon Laws chapter), first on the How a bill moves diagram; stop (a solid grey octagon before each flow stop line, where a path stops; one page, and grey so it doesn't read as a warning, both kept at the maintainer's request; also on the bills tracker); conferees (members of both chambers in a conference committee), onward (passed both chambers) and clock (past a deadline), on the bills tracker's steps, its group headings and each bill's status label; up, down, diff and divide (calculator only, always with a signed
   number and its word); reset, send and download (the calculator's Back to current law, Share and CSV buttons, added at the
   maintainer's request on one page); search, chevron and close (controls).
 - **No icon marks a stance, a rating or a judgement**: no ticks, crosses, warning signs, stars, scales or targets,
@@ -83,8 +83,12 @@ with a dashed Muted border and its label under it. The `rule` is a 2px dashed In
 it never runs through text. A key under the plot names the shapes. Below 720px of figure width the plot gives way to the
 dated list (tentative and expected items get a dashed left edge).
 
-Bills tracker (`.bill-*`, `/tools/bills/`; `adr/20261226-1256-bills-tracker-pages.md`): number tiles jump to a card per
-status, in the order bills travel, then became law and stopped. A row is the number (link), grey topic tags, the
+Bills tracker (`.bill-*`, `/tools/bills/`; `adr/20261226-1256-bills-tracker-pages.md`): the search box and filters, then three cards with the
+steps of the How a bill becomes law diagram (First chamber, Second chamber, Final steps), side by side from 640px of column width and stacked below it.
+A step is a 36px Blue ring with its icon, its name as an underlined link and its number of bills; a step with none is grey and not a link, and shrinks to
+a 14px ring when the cards stack. Under a dashed line, in Muted: Past the deadline and Stopped, where bills leave the route during a session. Once the session is
+over, each stopped bill counts at the step where it stopped. A filter hides the steps and cards with no match. The list below has a card per step, those
+furthest along first (law first once the session is over). A row is the number (link), grey topic tags, the
 summary at 17px, a Muted line of facts and the four steps (Committee, first chamber, second chamber, Governor). A step's mark
 says its state by shape as well as colour, with the state in words for screen readers: Blue circle with a tick (done), thick
 Deep blue ring (now here), Muted square with a bar (stopped here), white square with an exclamation mark (past the

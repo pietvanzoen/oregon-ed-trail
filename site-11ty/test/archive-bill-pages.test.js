@@ -186,3 +186,27 @@ describe("bill pages: what stops the build", () => {
       /related bill HB9 isn't on the 2025R1 list/,
     ));
 });
+
+describe("bill pages: the path's cards", () => {
+  const file = { ...base.billStatus["2027R1.json"], bills: [] };
+  const read = (...statuses) => {
+    file.bills = statuses.map((status, i) => bill({ bill: `HB${i}`, status, history: [] }));
+    const { body } = build({ billStatus: { "2027R1.json": file } })["/tools/bills/"];
+    return {
+      body,
+      totals: [...body.matchAll(/<span class="bill-total">(.*?)<\/span>/g)].map((m) => m[1]),
+      links: [...body.matchAll(/<a href="#([\w-]+)"><span class="bill-dot">/g)].map((m) => m[1]),
+    };
+  };
+  it("counts each card's bills and links only the steps that have any, each to its group", () => {
+    const { body, totals, links } = read("hearing", "hearing", "past-deadline", "law", "stopped");
+    assert.deepEqual(totals, ["3 bills", "0 bills", "2 bills"]);
+    assert.deepEqual(links, ["first-hearing", "first-deadline", "final-law", "final-stopped"]);
+    for (const id of links) assert.match(body, new RegExp(`<section [^>]*id="${id}"`));
+  });
+  it("has no Stopped or Past the deadline step once the session is over", () => {
+    const { body, links } = read("law", "stopped");
+    assert.deepEqual(links, ["first-hearing", "final-law"]);
+    assert.doesNotMatch(body, /Past the deadline|Stopped<\/span>/);
+  });
+});

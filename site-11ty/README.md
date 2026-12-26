@@ -27,7 +27,7 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
 - The build fails on a broken internal link, a link to a `#section` its page doesn't have (`findBrokenAnchors`), an unknown `[[id]]` or an indexable page with no meta description or with a title or description another page uses (`eleventy.config.js` reads the built pages and runs the checks in `src/_includes/site-checks.js`), then Pagefind indexes
   guide, topic, person, glossary and bill pages for search.
 - The bills tracker is at `/tools/bills/` (`adr/20261226-1256-bills-tracker-pages.md`): `src/_includes/archive/bills.js` works out
-  each bill's group, steps and "what's next" from `analysis/data/bill_status/<session>.json`, and
+  each bill's step, its four progress marks and "what's next" from `analysis/data/bill_status/<session>.json`, and
   `src/_includes/archive/pages/bills.js` builds the pages. The newest session's list is at `/tools/bills/`, an older one's at
   `/tools/bills/<year>/`, and a bill at `/tools/bills/<year>/hb-2953/`. Our own text on a funding bill is
   `analysis/bills/<session>-<bill>.md` (RUNBOOK, "Bill status"). To see a session under way, copy the 2025 file to a

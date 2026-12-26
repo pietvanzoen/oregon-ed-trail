@@ -36,3 +36,8 @@ export function computeGroupView(hits, open) {
 export function formatShowAll(n, open) {
   return open ? "Show fewer" : `Show all ${n}`;
 }
+
+// The count on a card of steps, such as "29 bills"
+export function formatBills(n) {
+  return n === 1 ? "1 bill" : `${n} bills`;
+}

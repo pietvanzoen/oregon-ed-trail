@@ -2,7 +2,7 @@
 // The bills tracker (/tools/bills/): a list of each session's education bills grouped by status, and a page for every bill.
 // The logic is in ../bills.js; the data in analysis/data/bill_status/ and, for the bills we write about, analysis/bills/.
 
-import { formatShowAll, SHOWN } from "../../../assets/bill-filter-core.js";
+import { formatBills, formatShowAll, SHOWN } from "../../../assets/bill-filter-core.js";
 import { escapeHtml } from "../../../assets/html.js";
 import { renderIcon } from "../../icons.js";
 import {
@@ -22,7 +22,9 @@ import {
   formatWhere,
   getMechanisms,
   getSessionSlug,
+  isOver,
   LIST,
+  PATH,
   parseBillText,
   STATUS,
   sortDocuments,
@@ -94,17 +96,34 @@ function renderRow(t, b) {
   );
 }
 
-function renderGroup(t, p, { status, bills }) {
-  const { label, icon, note } = STATUS[status];
+function renderGroup(t, p, { id, heading, note, icon, quiet, bills }) {
   const text = note && p.render(note, "bills.csv").replace("<p>", '<p class="box-note">');
   const more =
     bills.length > SHOWN
-      ? `<p class="bill-more" hidden><button type="button" class="btn-2" aria-expanded="false" aria-controls="${status}-list">${formatShowAll(bills.length, false)}</button></p>`
+      ? `<p class="bill-more" hidden><button type="button" class="btn-2" aria-expanded="false" aria-controls="${id}-list">${formatShowAll(bills.length, false)}</button></p>`
       : "";
   return (
-    `<section class="box bill-group" id="${status}" aria-labelledby="${status}-h"><h2 id="${status}-h">${renderIcon(icon, "i h-icon")}${label} <span class="bill-count">${bills.length}</span></h2>${text}` +
-    `<ul class="bill-list" id="${status}-list">${bills.map((b) => renderRow(t, b)).join("")}</ul>${more}</section>`
+    `<section class="box bill-group${quiet ? " is-quiet" : ""}" id="${id}" aria-labelledby="${id}-h"><h2 id="${id}-h">${renderIcon(icon, "i h-icon")}${heading} <span class="bill-count">${bills.length}</span></h2>${text}` +
+    `<ul class="bill-list" id="${id}-list">${bills.map((b) => renderRow(t, b)).join("")}</ul>${more}</section>`
   );
+}
+
+// The cards that count the bills at each step of the path and link to each step's group
+function renderPath(groups, over) {
+  const count = (id) => groups.find((g) => g.id === id)?.bills.length || 0;
+  const step = (id, { name, icon, quiet }) => {
+    const n = count(id);
+    const inner = `<span class="bill-dot">${renderIcon(icon)}</span><span class="bill-step-name">${name}</span> <span class="bill-n">${n}</span>`;
+    return `<li class="${n ? "" : "is-none"}${quiet ? "is-quiet" : ""}">${n ? `<a href="#${id}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
+  };
+  const cards = PATH.map(({ id, name, steps, off }) => {
+    const items = (set) => Object.entries(set).map(([key, s]) => [`${id}-${key}`, s]);
+    const left = items(off).filter(([k]) => count(k));
+    const total = [...items(steps), ...left].reduce((n, [k]) => n + count(k), 0);
+    const list = (tag, set) => `<${tag}>${set.map(([k, s]) => step(k, s)).join("")}</${tag}>`;
+    return `<section class="box" aria-labelledby="path-${id}"><h2 id="path-${id}">${name} <span class="bill-total">${formatBills(total)}</span></h2>${list("ol", items(steps))}${left.length ? list("ul", left) : ""}</section>`;
+  });
+  return `<nav class="bill-path" aria-labelledby="path-h"><p id="path-h">${over ? "Where bills stopped, and how many became law" : "How many bills are waiting at each step"}</p><div class="bill-cards">${cards.join("")}</div></nav>`;
 }
 
 // The filters that match at least one bill: none changed in the past week once a session is over
@@ -142,11 +161,7 @@ function buildListPage(t, lists) {
   const newest = url === LIST;
   const p = new Page(ctx, newest ? "tool:bills" : `tool:bills-${getSessionSlug(session)}`, url, title);
   const bills = groups.flatMap((g) => g.bills);
-  const live = bills.some((b) => !["law", "stopped"].includes(b.status));
-  const jump = groups.map(
-    (g) =>
-      `<li><a href="#${g.status}"><span class="bill-n">${g.bills.length}</span> ${STATUS[g.status].label}</a></li>`,
-  );
+  const over = isOver(bills);
   const how = p.render(
     `The list has every House and Senate bill sent to the House or Senate education committee or to the Ways and Means Education Subcommittee. We add a few others that matter to schools, and leave out bills only about colleges, universities or other agencies. A bill counts as school funding if its summary names the State School Fund, or if we've marked it as changing school funding or how schools are judged. Each bill's place comes from our reading of its history in the Legislature's records.
 
@@ -155,19 +170,20 @@ Want an email when a bill moves? The Legislature has [free bill alerts](${ALERTS
   );
   p.body =
     `<p class="lead">${
-      live
-        ? "Which school bills are moving, where each one is and what can happen next."
-        : "What happened to each school bill in the session, which is over."
+      over
+        ? "What happened to each school bill in the session, which is over."
+        : "Which school bills are moving, where each one is and what can happen next."
     } New to this? See <a href="/visuals/how-a-bill-moves/">how a bill becomes law</a>.</p>` +
     `<p class="bill-asof">Updated ${formatApDate(file.refreshed)}, from the Legislature's records</p>` +
-    `<nav class="bill-jump" aria-label="Bills by status"><ul>${jump.join("")}</ul></nav>${renderFilters(bills)}` +
+    renderFilters(bills) +
+    renderPath(groups, over) +
     groups.map((g) => renderGroup(t, p, g)).join("") +
     `<section class="box" aria-labelledby="how-h"><h2 id="how-h">How bills get on this list</h2>${how}</section>`;
   p.refs.add("visual:how-a-bill-moves");
   Object.assign(p, {
     sourceFile: [`analysis/data/bill_status/${session}.json`, "tools/olis_bill_list.csv"],
     seo: newest ? "Oregon education bill tracker" : `Oregon education bills, ${formatSession(session)}`,
-    description: `Every education bill in the Oregon Legislature's ${formatSession(session)}, grouped by status: where each one is, its last action and how far it got.`,
+    description: `Every education bill in the Oregon Legislature's ${formatSession(session)}, grouped by step: where each one is, its last action and how far it got.`,
     crumbs: [
       ["Home", "/"],
       ["Tools", "/tools/"],
@@ -295,7 +311,7 @@ function renderDocuments(documents) {
 
 function renderStatusBox(t, b) {
   const { ctx, session, stages, file } = t;
-  const { pill } = STATUS[b.status];
+  const { pill, icon } = STATUS[b.status];
   const where = escapeHtml(formatWhere(b, session, stages));
   // the steps show the committee step as open while a second committee has the bill, so the first one's date goes here
   const first =
@@ -306,7 +322,7 @@ function renderStatusBox(t, b) {
     ? `<dt>Last action</dt><dd>${formatApDate(b.last_action.date)}: ${escapeHtml(b.last_action.text)}</dd>`
     : "";
   return (
-    `<section class="box bill-status" aria-label="Status"><p class="bill-now"><span class="bill-pill is-${b.status}">${pill}</span> <span>${where}</span></p>${renderTrack(t, b, true)}` +
+    `<section class="box bill-status" aria-label="Status"><p class="bill-now"><span class="bill-pill is-${b.status}">${renderIcon(icon)}${pill}</span> <span>${where}</span></p>${renderTrack(t, b, true)}` +
     `<dl class="bill-dl">${first}${last}<dt>What's next</dt><dd>${escapeHtml(formatNext(b, session, ctx.today))}</dd></dl>` +
     `<p class="bill-asof">Updated ${formatApDate(file.refreshed)} · <a href="${getOlisUrl(session, b.bill)}">${formatBillNumber(b.bill)} on the Legislature's site</a></p></section>`
   );
@@ -379,7 +395,7 @@ export function buildBillPages(ctx, pages) {
   for (const [file, id] of named)
     if (!known.has(id)) throw new Error(`${file}: ${id}: no such bill in analysis/data/bill_status/`);
   for (const file of files) {
-    const groups = buildBillList(file, ctx.bills, ctx.today);
+    const groups = buildBillList(file, ctx.bills, stages, ctx.today);
     const t = { ctx, file, session: file.session, stages, texts, groups };
     const list = buildListPage(t, lists);
     pages.push(list, ...groups.flatMap((g) => g.bills.map((b) => buildBillPage(t, b, list.url))));
