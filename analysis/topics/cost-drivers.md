@@ -2,8 +2,8 @@
 title: >
   School cost drivers: pensions, health care and staff
 description: >
-  Oregon school district costs into 2027-29: pensions rising as prepaid pension accounts run out, a state law to hold
-  health plan growth to 3.4%, and staffing.
+  Oregon school district costs into 2027-29: pensions rising as prepaid accounts run out, a law to limit health plan
+  cost growth to 3.4% a year, and staffing.
 summary: >
   A school district's largest cost is staff pay and benefits, which include pensions and health care. A district's
   pension rate rises when its prepaid pension account, a lump sum paid in earlier years, runs out.
@@ -72,7 +72,7 @@ So the change lands unevenly:
 
 The two examples are on different bases, so compare each only with its own earlier rate.
 
-In dollars, our estimate is that school districts' PERS pension contributions rise from about $1.10 billion
+Our estimate is that school districts' PERS pension contributions rise from about $1.10 billion
 [DER:cost_drivers/net_contrib_2025_27_per_year] to about $1.33 billion a year
 [DER:cost_drivers/net_contrib_2027_29_per_year], about $225 million a year more
 [DER:cost_drivers/net_contrib_rise_per_year]. That holds payroll at PERS's 2026 projection for the school district
@@ -86,23 +86,22 @@ districts the rise in the pension rate may come with a fall in bond payments.
 
 ### Health benefits: a cap on the overall increase
 
-A 2017 state law directs the Oregon Educators Benefit Board (OEBB) to adopt policies "designed to limit" yearly
-growth in the costs and premiums of school employees' health plans to 3.4%
+A 2017 state law directs the Oregon Educators Benefit Board (OEBB) to use policies "designed to limit" to 3.4% a
+year the growth in premiums for school employees' health plans, and in per-member costs in plans it insures itself
 [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.9]. The board treats that as the most the
 overall cost may rise [SRC:fiscal/oebb/2026-05_2026-27-renewal-summary.pdf p.1].
 
 What the plans cost to run can rise faster. For 2026-27 the increases insurers proposed were far above the cap:
-13.5% in the first round [SRC:fiscal/oebb/2026-05_2026-27-renewal-summary.pdf p.1] and 12.4% in the third. Getting
-down to 3.4% meant closing a gap of $99.1 million, which the board did with reserves, higher deductibles and copays,
-and pharmacy changes. The board says using reserves is temporary and adds to the following year's increase
+13.5% in the first round of the yearly renewal [SRC:fiscal/oebb/2026-05_2026-27-renewal-summary.pdf p.1] and 12.4%
+in the third. The board closed the gap of $99.1 million with reserves, higher deductibles and copays, and pharmacy
+changes. The board says using reserves is temporary and adds to the following year's increase
 [SRC:fiscal/oebb/2026-05_2026-27-renewal-summary.pdf p.2].
 
 Premiums have risen more than 3.4% in some years, before and after the limit became law. The yearly change in OEBB's
 average premium per employee ranged from 1.6% to 4.3% between 2013-14 and 2019-20; it was above 3.4% in 2014-15,
 2017-18 and 2018-19 [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.17]. The Oregon Health
-Authority's 2019 report says the board met the 3.4% test for spending and premiums "nearly every year since 2012"
-[SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.11] and doesn't explain how that fits its
-premium figures.
+Authority's 2019 report says this board and the one for public employees both met the 3.4% test for spending and
+premiums "nearly every year since 2012" [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.11].
 
 ### Staff and pay
 
@@ -140,10 +139,11 @@ pension bond payments, rises by 14.15 [DER:cost_drivers/pps_pers_rise_t1t2_pts] 
 whose size for 2027-29 is an estimate. The rises are close to the two credits together, 14.82 points if they add
 [DER:cost_drivers/pps_expiring_credits_sum_pts].
 
-Its total pension cost, the PERS rate plus pension bond payments, rises by less than the rate alone in 2027-28, then
-falls. In September 2026 the district projected it rising from 24.27% of payroll in 2026-27 to 33.51% in 2027-28,
-then falling to 26.39% in 2028-29 [SRC:districts/pps/board/2026-09-01_14330795_ia-committee-pers-update.pdf p.12].
-Its older pension bonds, from 2002 and 2003, are scheduled to make their last payments in June 2028
+The district's total pension cost, the PERS rate plus pension bond payments, is projected to rise by less than the
+rate alone in 2027-28, then fall. In September 2026 the district projected it rising from 24.27% of payroll in
+2026-27 to 33.51% in 2027-28, then falling to 26.39% in 2028-29
+[SRC:districts/pps/board/2026-09-01_14330795_ia-committee-pers-update.pdf p.12]. Its older pension bonds, from 2002
+and 2003, are scheduled to make their last payments in June 2028
 [SRC:districts/pps/board/2026-05-13_3997236_2026-27-proposed-budget-volume-1.pdf p.149], which fits the fall in
 2028-29. The archived documents don't show why the total rises by less than the rate.
 
@@ -165,8 +165,8 @@ The archived documents leave these open:
 - How much of the rise in spending per student from fiscal 2013 to 2023 comes from more staff and how much from
   higher pay.
 - How much of a given district's budget gap comes from pensions, health care or pay.
-- Each district's pension bond payments by year.
-- What increases insurers first proposed for 2020-21 to 2025-26, to compare with 13.5% for 2026-27.
+- Most districts' pension bond payments by year.
+- What increases insurers first proposed for 2020-21 to 2025-26.
 
 ## What the sources say
 
