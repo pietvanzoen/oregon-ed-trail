@@ -10,7 +10,7 @@ bill's address carries its session, because numbers start again each session.
 
 ## Decision
 - **Addresses:** the newest session's list is `/tools/bills/`; an older session's moves to `/tools/bills/<year>/`. A bill
-  is always at `/tools/bills/<year>/<bill>/`, so its address never changes. The lists link to each other at the top.
+  is always at `/tools/bills/<year>/<bill>/`, so its address never changes. The lists link to each other from a Sessions card.
 - **Funding bills:** a bill whose summary names the State School Fund, or that is in `analysis/bills.csv`. In 2025 that is 15 bills.
 - **Our text** is one Markdown file per bill, `analysis/bills/<session>-<bill>.md`, checked for citations like the rest of
   `analysis/`. A file whose bill, or a related bill, isn't on the list fails the build.

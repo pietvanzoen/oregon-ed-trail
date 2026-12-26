@@ -201,7 +201,7 @@ export function updatePages(ctx, pages) {
     p.html = renderScrollTables(p.html, p.title);
     const heads = setHeadingIds(p);
     if (p.id.startsWith("topic:")) setTopicCards(p);
-    p.aside = "";
+    p.aside = p.sideTop || ""; // a page's own first side box, such as the bills list's sessions
     const walk = p.id.startsWith("guide:");
     // topics, guides, tool pages and the long list pages get the "On this page" box
     if ((/^(topic|tool|guide):/.test(p.id) || LIST_TOC.has(p.id)) && heads.length > 1) p.aside += renderTocBox(heads);

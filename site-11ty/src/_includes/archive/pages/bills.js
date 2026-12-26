@@ -127,14 +127,14 @@ function renderFilters(bills) {
   );
 }
 
-// Links between the sessions' lists, once there are two
-function renderSessions(lists, session) {
+// The side card that links the sessions' lists, once there are two
+function renderSessionsBox(lists, session) {
   if (lists.length < 2) return "";
-  const li = lists.map(
-    (s) =>
-      `<li><a href="${s.url}"${s.session === session ? ' aria-current="page"' : ""}>${formatSession(s.session)}</a></li>`,
-  );
-  return `<nav class="filters" aria-label="Sessions"><ul>${li.join("")}</ul></nav>`;
+  const li = lists.map((s) => {
+    const name = formatSession(s.session);
+    return `<li>${s.session === session ? `<strong aria-current="page">${name}</strong>` : `<a href="${s.url}">${name}</a>`}</li>`;
+  });
+  return `<nav class="box side-box side-top" aria-labelledby="ses"><h2 class="side-title" id="ses">Sessions</h2><ul class="side-list">${li.join("")}</ul></nav>`;
 }
 
 function buildListPage(t, lists) {
@@ -155,7 +155,7 @@ Want an email when a bill moves? The Legislature has [free bill alerts](${ALERTS
     "bills.csv",
   );
   p.body =
-    `${renderSessions(lists, session)}<p class="lead">${
+    `<p class="lead">${
       live
         ? "Which school bills are moving, where each one is and what can happen next."
         : "What happened to each school bill in the session, which is over."
@@ -174,6 +174,7 @@ Want an email when a bill moves? The Legislature has [free bill alerts](${ALERTS
       ["Tools", "/tools/"],
     ],
     module: "bills",
+    sideTop: renderSessionsBox(lists, session),
   });
   return p;
 }

@@ -64,25 +64,20 @@ describe("bill pages: addresses", () => {
     ]));
   it("links each session's list to the others", () => {
     const pages = build();
-    const links = (url) =>
-      [
-        ...pages[url].body
-          .match(/^<nav class="filters" aria-label="Sessions">.*?<\/nav>/)[0]
-          .matchAll(/<li>(.*?)<\/li>/g),
-      ].map((m) => m[1]);
+    const links = (url) => [...pages[url].sideTop.matchAll(/<li>(.*?)<\/li>/g)].map((m) => m[1]);
     assert.deepEqual(links("/tools/bills/"), [
-      '<a href="/tools/bills/" aria-current="page">2027 session</a>',
+      '<strong aria-current="page">2027 session</strong>',
       '<a href="/tools/bills/2025/">2025 session</a>',
     ]);
     assert.deepEqual(links("/tools/bills/2025/"), [
       '<a href="/tools/bills/">2027 session</a>',
-      '<a href="/tools/bills/2025/" aria-current="page">2025 session</a>',
+      '<strong aria-current="page">2025 session</strong>',
     ]);
   });
   it("names the session in the title, and shows no session links while there is only one", () => {
     const one = build({ billStatus: { "2025R1.json": base.billStatus["2025R1.json"] } })["/tools/bills/"];
     assert.equal(one.title, "Education bills in the 2025 session");
-    assert.doesNotMatch(one.body, /aria-label="Sessions"/);
+    assert.equal(one.sideTop, "");
   });
   it("lists the newest session on the Tools page, with earlier ones under it when there are any", () => {
     const both = renderBillsEntry(base.billStatus);
