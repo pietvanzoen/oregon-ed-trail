@@ -1,7 +1,7 @@
 {
   "id": "esf-draw-conditions",
   "kind": "conditions",
-  "title": "Spending the Education Stability Fund's principal takes a three-fifths vote and an economic trigger or emergency",
+  "title": "Spending the Education Stability Fund's principal takes a trigger or declared emergency, plus a three-fifths vote",
   "description": "What the Oregon Constitution requires before the Legislature may spend the Education Stability Fund's principal on public education.",
   "groups": [
     {
