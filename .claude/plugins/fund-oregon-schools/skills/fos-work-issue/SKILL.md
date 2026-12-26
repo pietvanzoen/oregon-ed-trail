@@ -75,7 +75,11 @@ git checkout -b claude/issue-<n>-<short-slug>
 
 Read the issue and its comments, then `RESEARCH.md` and the model's files (`mechanisms.csv`, `proposals.csv`,
 `bills.csv`, `positions.csv`). Note the topic the issue names (its `Topic: <slug>` line) or that it's `standing`
-research; if neither is clear, say so in the PR. An issue may name `Mechanisms: <ids>` (read their rows in
+research; if neither is clear, say so in the PR. Note its `Takeaway:` and `Page questions:` (`RESEARCH.md`, "An issue
+body holds"): they plan the page. If an issue that needs them (same section) has none, draft them
+before you research and add them to the issue body with a `Topic:` line if it lacks one, marked "drafted by the run, not
+confirmed", so the page editor can see them. Draft only questions the issue's own question and checklist cover. On a trim, don't draft any.
+An issue may name `Mechanisms: <ids>` (read their rows in
 `mechanisms.csv`, with their baselines, and the proposals and bills that change them) and `Needed by: <date>`. An
 older issue with a `Serves: <id>` line and no `Topic:` still works: take the topic that decision's subject lives on
 (`page` in `mechanisms.csv` for a related mechanism). Then read any topic, people or data files the issue names.
@@ -119,9 +123,13 @@ a proposed narrower scope, `needs-judgement`, remove `in progress`); say in the 
 - the fetch failed twice, or needs a browser → a follow-up issue labelled `auto` with the URLs and what to retry;
 - needs audio you can't check → ask the maintainer to listen if they're in the session; otherwise a follow-up issue
   labelled `needs-human` with a link to each moment and what to confirm (RUNBOOK, "Checking a quote against a recording");
-- the source doesn't exist → no issue: tick the item with a note saying where you looked;
+- the source doesn't exist → no issue: tick the item with a note saying where you looked. "Not posted yet" isn't this
+  case: something an official did (a speech, a press conference, a release) may be posted later, so treat it as not out
+  yet, and look on the office's own YouTube channel as well as its pages first (on #252 a run ticked "none posted" while
+  the Governor's budget presentation was already on her channel);
 - the source isn't out yet → a follow-up issue labelled `blocked` (not `auto`), with a `Waits for: <document>,
-  expected <date>` line and what to do once it's archived. The maintainer removes `blocked` when it is.
+  expected <date>` line, or `expected unknown` plus a `Recheck: <date>` line two weeks out (the weekly watch triage looks
+  again on that date) and the places to look, and what to do once it's archived. The maintainer removes `blocked` when it is.
 In the original issue, tick the moved item and add "→ #<new issue>".
 
 **Work for the maintainer.** Each item that needs a person becomes its own issue, so it doesn't get lost in a PR

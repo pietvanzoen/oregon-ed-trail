@@ -3,24 +3,25 @@
 // calculator-view.js, and writes the results back.
 
 import { buildCsvFile } from "./calculator-csv.js";
+import { encodeQuery, parseQuery } from "./calculator-link.js";
 import {
   buildGroups,
   buildOutsideRow,
   buildScatterPoints,
-  buildShareGroups,
+  buildStudentRows,
   computeSummary,
   computeWeightEffects,
   countStudents,
+  findComparisons,
   findNearestDot,
   formatCapValue,
+  getCandidates,
   getLocaleName,
-  getShareGroups,
   getSizeGroup,
   getWeightBounds,
   LOCALE_NAMES,
   readCap,
   readWeights,
-  SHARE_KEYS,
   SIZE_NAMES,
 } from "./calculator-results.js";
 import {
@@ -28,16 +29,17 @@ import {
   buildWorkedExample,
   filterVisibleRows,
   formatCapNote,
-  formatOpenAll,
   formatShare,
   formatSpokenSummary,
   formatSumNote,
   formatUsd,
   formatWeightNote,
   getNextSort,
+  renderComparisons,
   renderExample,
   renderGroups,
   renderRow,
+  renderStudentRows,
   renderStudents,
   renderSwarm,
   renderTip,
@@ -52,11 +54,11 @@ const $ = (id) => document.getElementById(id);
 const heads = [...document.querySelectorAll(".calc-sort")];
 let sort = { key: "name", dir: 1 };
 let said;
+let linkTimer;
 // current law's results, for the side-by-side figures, and each weight's students statewide (2026-27 count)
 const law = computeResults(model, model.weights);
 const bySize = model.districts.map((d) => getSizeGroup(d.admr.cur));
 const byLocale = model.districts.map((d) => getLocaleName(d.locale));
-const shares = Object.fromEntries(SHARE_KEYS.map((k) => [k, getShareGroups(model.districts, k)]));
 function setTone(el, tone) {
   el.classList.remove("calc-up", "calc-down");
   if (tone) el.classList.add(tone);
@@ -149,6 +151,10 @@ function update(shout = false) {
   $("calc-none").textContent = s.none;
   last = { r, s, weights, cap };
   drawChart();
+  setShareStatus("");
+  // the address follows the form once typing pauses (Safari throws past 100 replaceState calls in 10 seconds)
+  clearTimeout(linkTimer);
+  linkTimer = setTimeout(writeLink, 600);
   // one spoken summary, once typing pauses, in place of three bare live numbers
   clearTimeout(said);
   said = setTimeout(() => {
@@ -157,9 +163,18 @@ function update(shout = false) {
   // six more runs of the formula, so only while the panel is open; opening it reruns update()
   if ($("calc-effects-box").open)
     $("calc-effects").innerHTML = renderWeightEffects(computeWeightEffects(model, weights, cap));
-  $("calc-by-size").innerHTML = renderGroups(buildGroups(r.rows, bySize, SIZE_NAMES));
-  $("calc-by-locale").innerHTML = renderGroups(buildGroups(r.rows, byLocale, LOCALE_NAMES));
-  for (const k of SHARE_KEYS) $(`calc-by-${k}`).innerHTML = renderGroups(buildShareGroups(r.rows, shares[k]));
+  const groupings = [
+    { key: "size", rows: buildGroups(r.rows, bySize, SIZE_NAMES) },
+    { key: "locale", rows: buildGroups(r.rows, byLocale, LOCALE_NAMES) },
+  ];
+  for (const g of groupings) $(`calc-by-${g.key}`).innerHTML = renderGroups(g.rows);
+  const studentRows = buildStudentRows(r.rows, model.districts);
+  $("calc-by-student").innerHTML = renderStudentRows(studentRows);
+  const compare = renderComparisons(
+    findComparisons(groupings, studentRows, getCandidates(weights, model.weights, cap)),
+  );
+  $("calc-compare").innerHTML = compare;
+  $("calc-compare").hidden = !compare;
   const id = $("calc-ex").value;
   $("calc-ex-students").innerHTML = renderStudents(
     model.districts.find((d) => d.id === id),
@@ -186,6 +201,41 @@ function update(shout = false) {
   $("calc-shown").textContent = query.trim() ? `${rows.length} of ${all.length} rows` : "";
 }
 
+// this page's address with the weights and cap in the boxes; without the hash, so a shared link opens at the top
+function getLink() {
+  return location.pathname + encodeQuery(location.search, last.weights, last.cap, model.weights);
+}
+function writeLink() {
+  clearTimeout(linkTimer);
+  history.replaceState(history.state, "", getLink() + location.hash);
+}
+// leaving within the 600 ms would otherwise keep the old address, which the next load would apply over the form
+addEventListener("pagehide", writeLink);
+// the side panel's copy is visual only (aria-hidden), so the message is announced once
+function setShareStatus(text) {
+  $("calc-share-status").textContent = text;
+  $("calc-dock-status").textContent = text;
+}
+// the device's share sheet where there is one, otherwise the clipboard
+$("calc-share").addEventListener("click", async () => {
+  const url = new URL(getLink(), location.href).href;
+  setShareStatus(""); // so a second click is announced again
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: document.title, url });
+      return;
+    } catch (e) {
+      if (e.name === "AbortError") return; // the reader closed the share sheet
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    setShareStatus("Link copied.");
+  } catch {
+    setShareStatus("Couldn't copy the link. Copy it from the address bar.");
+  }
+});
+
 // the CSV of every step at the weights and cap in the boxes, saved from the page; the status goes to the live region
 $("calc-csv").addEventListener("click", () => {
   const { weights, cap } = last;
@@ -197,23 +247,6 @@ $("calc-csv").addEventListener("click", () => {
   clearTimeout(said); // a pending summary would replace the status
   $("calc-say").textContent = `Downloaded ${name}, ${model.districts.length + 1} rows.`;
 });
-
-// "Open all tables": one button for the group tables' details, its label kept in step as each opens or closes
-const groupBoxes = [...document.querySelectorAll("#calc-tables details")];
-const openAll = $("calc-open-all");
-function updateOpenAll() {
-  const { label, expanded } = formatOpenAll(groupBoxes.map((d) => d.open));
-  openAll.textContent = label;
-  openAll.setAttribute("aria-expanded", String(expanded));
-}
-openAll.addEventListener("click", () => {
-  const { next } = formatOpenAll(groupBoxes.map((d) => d.open));
-  for (const d of groupBoxes) d.open = next;
-  updateOpenAll();
-});
-for (const d of groupBoxes) d.addEventListener("toggle", updateOpenAll);
-openAll.parentElement.hidden = false;
-updateOpenAll();
 
 for (const b of heads)
   b.addEventListener("click", () => {
@@ -242,12 +275,27 @@ $("calc-dock").addEventListener("input", (e) => {
 });
 $("calc-dock").addEventListener("change", () => update(true));
 $("calc-dock-reset").addEventListener("click", () => $("calc-reset").click());
+$("calc-dock-share").addEventListener("click", () => $("calc-share").click());
+$("calc-dock-csv").addEventListener("click", () => $("calc-csv").click());
+// Escape hides the side panel's tooltips until the pointer or focus moves on (WCAG 1.4.13)
+const dockActions = $("calc-dock-share").parentElement;
+addEventListener("keydown", (e) => {
+  if (e.key === "Escape") dockActions.classList.add("tip-off");
+});
+for (const type of ["pointerleave", "focusout"])
+  dockActions.addEventListener(type, () => dockActions.classList.remove("tip-off"));
 $("calc-reset").addEventListener("click", () => {
   for (const k of KEYS) $(`w-${k}`).value = model.weights[k];
   $("w-cap").value = formatCapValue(LAW_CAP);
   update(true);
 });
-update(true); // a browser can restore changed weights on back or reload
+// a link's weights and cap fill the form; with no query, keep what the browser restored on back or reload
+const shared = parseQuery(location.search, model.weights);
+if (shared) {
+  for (const k of KEYS) $(`w-${k}`).value = shared.weights[k];
+  $("w-cap").value = formatCapValue(shared.cap);
+}
+update(true);
 // the chart is drawn to the box's width in pixels, so redraw only it, and only when that width changes
 let drawnAt = $("calc-scatter").clientWidth;
 const chartSize = new ResizeObserver(() => {

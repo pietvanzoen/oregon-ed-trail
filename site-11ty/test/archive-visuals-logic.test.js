@@ -8,6 +8,7 @@ import { renderPie } from "../src/_includes/archive/visuals/pie.js";
 import {
   formatFigure,
   formatRefs,
+  formatSentenceStart,
   formatStepRefs,
   getRow,
   renderVisualText,
@@ -336,12 +337,19 @@ describe("flow", () => {
     const svg = renderFlow(flow);
     // same row: from the right edge of A (87 + 200) to 3px short of B (473), at mid height 34 + 16.5
     assert.ok(svg.includes('<path class="fs-arrow" d="M287 50.5H470" marker-end="url(#f-head)"/>'));
-    // across rows, one arrow in and out: from the middle of B's bottom edge to the middle of C's top edge
-    assert.ok(
-      svg.includes(
-        '<path class="fs-arrow open" d="M573.0 67C573.0 113.5 380.0 113.5 380.0 160" marker-end="url(#f-head)"/>',
-      ),
-    );
+    // across rows, one arrow in and out: from the middle of B's bottom edge to the middle of C's top edge, curving to the top of C's band and then straight down
+    // the curve is drawn under the group names, the straight stretch with the head over them
+    const curve = '<path class="fs-arrow open" d="M573.0 67C573.0 99 380.0 99 380.0 131"/>';
+    const stretch = '<path class="fs-arrow open" d="M380.0 131V160" marker-end="url(#f-head)"/>';
+    assert.ok(svg.indexOf(curve) < svg.indexOf('class="fs-group-name"'));
+    assert.ok(svg.indexOf(stretch) > svg.lastIndexOf('class="fs-group-name"'));
+  });
+  it("draws an arrow's tag beside its head", () => {
+    const tagged = { ...flow, arrows: flow.arrows.map((a) => ({ ...a, tag: "if amended" })) };
+    const svg = renderFlow(tagged);
+    // same row: centred above the line, (287 + 470) / 2, 50.5 - 6; across rows: right of the straight stretch, on the group name's line
+    assert.ok(!svg.includes('x="378.5" y="44.5"')); // never on an arrow between boxes side by side
+    assert.ok(svg.includes('<text class="fs-tag" x="386" y="152" text-anchor="start">if amended</text>'));
   });
   it("spreads arrows that share a box along its edge", () => {
     // two arrows leave A for B and C: they start 1/3 and 2/3 along A's bottom edge
@@ -369,16 +377,118 @@ describe("flow", () => {
         { from: "a", to: "c", label: "y" },
       ],
     };
-    const starts = [...renderFlow(two).matchAll(/class="fs-arrow" d="M([\d.]+) /g)].map((m) => m[1]);
+    const starts = [...renderFlow(two).matchAll(/class="fs-arrow" d="M([\d.]+) [\d.]+C/g)].map((m) => m[1]);
     // A: colW 756, bw 200, x = 2 + 278 = 280: 280 + 200/3 = 346.7 and 280 + 400/3 = 413.3
     assert.deepEqual(starts, ["346.7", "413.3"]);
+  });
+  it("draws a box's stop line inside it, under a rule, and lists it with its source", () => {
+    const one = {
+      id: "s",
+      title: "S",
+      columns: 1,
+      rows: [
+        {
+          groups: [
+            {
+              name: "N",
+              span: 1,
+              boxes: [{ id: "x", label: "Vote", stop: { label: "Stops if it fails", cite: "[SRC:t.pdf p.3]" } }],
+            },
+          ],
+        },
+      ],
+      arrows: [],
+    };
+    const svg = renderFlow(one);
+    // box: 14 + one label line (19) + stop (10 + one 16px line) = 59 tall; the label centres in the 33 above the stop
+    assert.ok(svg.includes('<rect class="fs-box" x="280" y="34" width="200" height="59" rx="8"/>'));
+    assert.ok(svg.includes('<text class="fs-label" x="380" y="56">'));
+    assert.ok(svg.includes('<path class="fs-stop-rule" d="M288 67H472"/>'));
+    // the stop mark hangs at the box's left (280 + 10), the text starts after it and its 4px gap (290 + 18)
+    assert.ok(svg.includes('<use href="#i-stop" class="fs-mark" x="290" y="72" width="14" height="14"/>'));
+    assert.ok(svg.includes('<text class="fs-stop" x="308" y="84"><tspan x="308">Stops if it fails</tspan></text>'));
+    assert.ok(buildFlowSteps(one).includes('<p class="flow-stop">Stops if it fails [SRC:t.pdf p.3]</p>'));
+  });
+  it("gives the boxes in a group one label area above the tallest stop, so labels and arrows line up", () => {
+    const mixed = {
+      id: "m",
+      title: "M",
+      columns: 1,
+      rows: [
+        {
+          groups: [
+            {
+              name: "N",
+              span: 1,
+              boxes: [
+                { id: "a", label: "A label long enough to wrap onto two lines here" },
+                { id: "b", label: "B", stop: { label: "Stops", cite: "[SRC:t.pdf p.3]" } },
+              ],
+            },
+          ],
+        },
+      ],
+      arrows: [{ from: "a", to: "b", label: "x" }],
+    };
+    const svg = renderFlow(mixed);
+    // A's three lines make the label area 14 + 3 * 19 = 71; B's stop adds 10 + 16, so both boxes are 97 tall
+    assert.ok(svg.includes('<rect class="fs-box" x="392" y="34" width="200" height="97" rx="8"/>'));
+    // the arrow runs at 34 + 71 / 2, and B's one line is centred in the same area: 34 + (71 - 19) / 2 + 15
+    assert.ok(svg.includes('<path class="fs-arrow" d="M368 69.5H389"'));
+    assert.ok(svg.includes('<text class="fs-label" x="492" y="75">'));
+  });
+  it("runs a same-row arrow at the middle of the label area, above a stop line", () => {
+    const two = {
+      id: "s",
+      title: "S",
+      columns: 1,
+      rows: [
+        {
+          groups: [
+            {
+              name: "N",
+              span: 1,
+              boxes: [
+                { id: "a", label: "A" },
+                { id: "b", label: "B", stop: { label: "Stops", cite: "[SRC:t.pdf p.3]" } },
+              ],
+            },
+          ],
+        },
+      ],
+      arrows: [{ from: "a", to: "b", label: "x" }],
+    };
+    // both boxes 59 tall (B's stop adds 10 + 16); the label area is 33, so the arrow runs at 34 + 33 / 2; boxes 24 apart (ARROW_GAP): 168 + 200 = 368, 392 - 3 = 389
+    assert.ok(renderFlow(two).includes('<path class="fs-arrow" d="M368 50.5H389"'));
+  });
+  it("starts an arrow label as a sentence: capital first letter, closing punctuation dropped", () => {
+    assert.equal(formatSentenceStart("sends."), "Sends");
+    assert.equal(formatSentenceStart("funds;"), "Funds");
+    assert.equal(formatSentenceStart("Title I money"), "Title I money");
+  });
+  it("draws a box's icon above its label from the sprite, and shows it in the step card", () => {
+    const one = {
+      id: "s",
+      title: "S",
+      columns: 1,
+      rows: [{ groups: [{ name: "N", span: 1, boxes: [{ id: "x", label: "Vote", icon: "capitol" }] }] }],
+      arrows: [],
+    };
+    const svg = renderFlow(one);
+    // 14 + icon (22 + 6) + one label line (19) = 61 tall; icon at the top of the centred content, label under it
+    assert.ok(svg.includes('<rect class="fs-box" x="280" y="34" width="200" height="61" rx="8"/>'));
+    assert.ok(svg.includes('<use href="#i-capitol" class="fs-icon" x="369" y="41" width="22" height="22"/>'));
+    assert.ok(svg.includes('<text class="fs-label" x="380" y="84">'));
+    assert.ok(buildFlowSteps(one).includes('<use href="#i-capitol"/></svg><strong>Vote</strong>'));
   });
   it("lists each step with its source, its open question and where its arrows go", () => {
     const h = buildFlowSteps(flow);
     assert.ok(
       h.includes('<li class="flow-box" id="f-a"><p class="flow-label"><strong>Propose</strong> [SRC:t.pdf p.1]</p>'),
     );
-    assert.ok(h.includes('<li><span aria-hidden="true">→ </span><a href="#f-b">Adopt</a>: sends [SRC:t.pdf p.2]</li>'));
+    assert.ok(
+      h.includes('<li>Sends [SRC:t.pdf p.2]. <span aria-hidden="true">→ </span>Next: <a href="#f-b">Adopt</a></li>'),
+    );
     assert.ok(
       h.includes(
         '<li class="flow-box open" id="f-b"><p class="flow-label"><strong>Adopt</strong> </p><p class="flow-open">Not yet confirmed: date unknown</p>',
@@ -386,7 +496,7 @@ describe("flow", () => {
     );
     assert.ok(
       h.includes(
-        '<li class="open"><span aria-hidden="true">→ </span><a href="#f-c">Spend</a>: funds <em>(amount)</em></li>',
+        '<li class="open">Funds <em>(amount)</em>. <span aria-hidden="true">→ </span>Next: <a href="#f-c">Spend</a></li>',
       ),
     );
     // a box with no arrows out has no list of them
@@ -394,8 +504,10 @@ describe("flow", () => {
   });
   it("writes the text version from the same file, with open questions", () => {
     const t = renderVisualText(ctxOf({}), flow);
-    assert.ok(t.includes("<li><strong>Gov</strong><ul><li>Propose<ul><li>to Adopt: sends</li></ul></li></ul></li>"));
-    assert.ok(t.includes("<li>Adopt (not yet confirmed: date unknown)<ul><li>to Spend: funds (amount)</li></ul></li>"));
+    assert.ok(t.includes("<li><strong>Gov</strong><ul><li>Propose<ul><li>Sends. Next: Adopt</li></ul></li></ul></li>"));
+    assert.ok(
+      t.includes("<li>Adopt (not yet confirmed: date unknown)<ul><li>Funds (amount). Next: Spend</li></ul></li>"),
+    );
     assert.ok(!t.includes("<p>Notes:</p>"));
     assert.ok(
       renderVisualText(ctxOf({}), { ...flow, notes: ["A {note}."] }).endsWith(
@@ -818,11 +930,11 @@ describe("renderVisual", () => {
     assert.ok(h.includes('<figcaption class="chart-title">Bars &#60;1&#62;</figcaption>'));
     assert.ok(h.includes('<p class="chart-src"><a href="/visuals/b/">Sources for this chart</a></p>'));
     assert.ok(!h.includes("[SRC:"));
-    assert.ok(!h.includes("aria-label="));
+    assert.doesNotMatch(h, /<figure[^>]*aria-label=/); // the caption names it; the table inside has its own label
   });
   it("labels a chart on its own page instead, and no link to itself", () => {
     const h = html(bars, true);
-    assert.ok(h.includes('aria-label="Bars &#60;1&#62;"'));
+    assert.match(h, /<figure[^>]*aria-label="Bars &#60;1&#62;"/);
     assert.ok(!h.includes("figcaption"));
     assert.ok(!h.includes("chart-src"));
   });

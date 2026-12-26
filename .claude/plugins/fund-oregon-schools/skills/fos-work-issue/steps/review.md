@@ -8,12 +8,27 @@ When the branch changes a topic's `## Analysis` (`git diff --stat origin/main --
 **page editor**, `reviewers/page-editor.md`, as a fresh agent on the Fable model (the Agent tool's `model: fable`),
 filled in as below. If the session can't choose a model, run it on the session's model and name that model in the
 PR's Review section. It reads each changed page whole and says what to cut or move so the page meets `STYLE.md`,
-"Length", and names any part a status section lacks (`STYLE.md`, "Status sections"). Its findings are all
-**should**: take the cuts you agree with (deletions and word-for-word moves only) and record why for each one you
-decline. A missing part of a status section is new text, not a cut. On a research PR, write it and the three
-reviewers check it. On a trim PR (deletions and moves only), ask the maintainer whether to write it now or later;
-with no one to ask, list it under **Moved out** with a follow-up issue and in the **Needs you** line (`steps/pr.md`). It runs once, before the others, so they review the trimmed page; it doesn't
-rerun in rounds 2 and 3. A background worker that can't start agents hands it to its session with the others (below).
+"Length", and names anything the opening lacks (`STYLE.md`, "A topic page's opening") or a status section lacks
+(`STYLE.md`, "Status sections"). Its findings are all **should**: take the cuts you agree with (deletions and
+word-for-word moves only) and record why for each one you decline. A missing part is new text, not a cut:
+
+- **The opening lacks a part:** write it in this PR, a trim included. On a trim, use only documents already archived,
+  and list the new sentences apart from the cuts (`steps/pr.md`). If no source states it, list it under **Moved out**
+  with a follow-up issue. If you wrote sentences, start one fresh page editor before the three reviewers, with this line
+  added to its prompt: "Do only the cold read and check 6, and report only its two tables." If it still can't tell,
+  fix the opening once more, don't start a third, and say so in the PR's Review section.
+- **A page question from the issue isn't answered:** handle it as `steps/analysis.md` says for a question that doesn't
+  belong or can't be answered; otherwise write the section. On a trim, it goes to a follow-up issue.
+- **The opening gives a different takeaway from the issue's:** if the evidence supports the planned one, rewrite the
+  opening; on a trim, count it as a part the opening lacks (above). If the evidence points elsewhere, keep the page's
+  takeaway and say why in the PR.
+- **A status section lacks a part:** on a research PR, write it. On a trim PR, ask the maintainer whether to write it
+  now or later; with no one to ask, list it under **Moved out** with a follow-up issue and in the **Needs you** line
+  (`steps/pr.md`).
+
+The three reviewers check any new text. The page editor otherwise runs once, before the others, so they review the
+trimmed page; it doesn't rerun in rounds 2 and 3. A background worker that can't start agents hands it to its session
+with the others (below).
 
 ### Then: the three reviewers
 
@@ -34,7 +49,7 @@ Reviewers:
   scale and baseline for numbers, answer first, clear references, house style (`STYLE.md`); what stays on the page
   is the page editor's
 - `visuals.md`, **only when the branch adds or changes a file in `analysis/visuals/`** — the rendered chart or
-  diagram at desktop and phone widths: right kind for the question, honest scale, takeaway title, order, labels,
+  diagram at desktop and phone widths: right kind for the question, honest scale, takeaway title (a process title for flow and steps), order, labels,
   colour, agreement with the page. It runs in every round with the others; the rounds below treat it the same way.
 
 If the branch also changes code (a derive script, a tool, the site; `CLAUDE.md` rule 14), also run the two code

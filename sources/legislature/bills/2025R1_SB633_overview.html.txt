@@ -89,6 +89,8 @@ Senate Committee On Education
 
 Registration Instructions / Language Access Services Information
 
+Click to read the testimony registration instructions
+
 Submit the form below to testify or comment either in person or remotely by video or phone. After completing the required fields (*), click the “Submit Registration to Testify” button.
 
 Email address and phone number are required for administrative purposes and will not be posted to OLIS. Your phone number will be displayed on the livestream of the committee meeting if you testify by phone.
@@ -105,21 +107,32 @@ To request spoken language interpretation, American Sign Language (ASL) interpre
 
 Para solicitar servicios de interpretación de lenguaje hablado, interpretación de lenguaje de señas americano (ASL) o traducción en tiempo real de acceso a la comunicación (CART), envíe un correo electrónico a languageaccess@oregonlegislature.gov o llame al 503-986-1538 con 3 dias de anticipación.
 
+* Indicates a required field.
+
 Select the Meeting Date:
 
 Select...
 
-First Name:*
+First Name:
+*
 
-Last Name:*
+Last Name:
+*
 
-City of Residence:*
+City of Residence:
+*
 
-Phone Number:*
+Phone Number:
+*
 
-Location When You Testify: *
+Enter a 10-digit phone number.
 
-Email Address:*
+Location When You Testify:
+*
+
+Email Address:
+*
+
 Confidential - Administrative Use Only
 
 Select...
@@ -141,6 +154,7 @@ Organizational Title:
 Other:
 
 *
+required
 
 Select...
 Neutral

@@ -58,6 +58,7 @@ class DeriveVirtualCharters(ArchiveTest):
             "admw_total_2025_26": 6000,
             "admw_total_2024_25": 5600,
             "admr_share_2025_26": 1.0,  # 5,314.25 / 531,425
+            "top4_admr_share_2025_26": 100.0,  # the fixture has only three charters
             "admw_share_2025_26": 0.9,  # 6,000 / 668,444 = 0.898%
             "prairie_city_virtual_admw_2025_26": 1300,
             "gpg_attributable_2025_26": 60.0,
@@ -84,6 +85,20 @@ class DeriveVirtualCharters(ArchiveTest):
         for k, v in expected.items():
             with self.subTest(k):
                 self.assertAlmostEqual(self.got[k], v, places=6)
+
+    def test_largest_charters(self):
+        # 12 charters, in no order: 2 + 3 + 4 + ... + 10 + 20 + 30 + 40 = 144 students. The four largest have
+        # 40 + 30 + 20 + 10 = 100, 69.4%
+        report = REPORT.splitlines(keepends=True)[0]
+        grades = grades_csv().splitlines(keepends=True)[0]
+        for n, admr in enumerate((40, 2, 10, 5, 30, 3, 7, 20, 4, 9, 6, 8)):
+            iid = {0: "4728", 1: "4399"}.get(n, n)
+            report += f"{iid},X,Y,1,{admr},1,1,1,Yes,1,1,,x\n"
+            grades += f"{iid},X,Y,1" + ",0" * 12 + ",1,x\n"
+        self.write("analysis/data/virtual_charters_2025-26.csv", report)
+        self.write("analysis/data/virtual_charters_grades_2025-26.csv", grades)
+        rows = self.derive("virtual_charters")
+        self.assertAlmostEqual(float(rows["top4_admr_share_2025_26"]["value"]), 69.4)
 
     def test_invariants(self):
         g = self.got

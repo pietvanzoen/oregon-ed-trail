@@ -327,18 +327,30 @@ path.viz-line-s3{stroke:var(--l3);stroke-dasharray:7 4}path.viz-line-s4{stroke:v
 .viz-swatch--broad{background:repeating-linear-gradient(135deg,var(--deep) 0 1.5px,var(--est-fill) 1.5px 4px);border:2px solid var(--deep)}
 table.viz-bars{display:block;width:100%;margin:0;border-spacing:0} /* table only: the figure carries viz-bars too */
 /* gridlines: one every --step of the scale, from the $0 axis */
-.viz-bars tbody{display:flex;flex-direction:column;gap:14px;background:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px calc(var(--step) * 100%))}
-.viz-bars tr{display:block;position:relative}
-.viz-bars th,.viz-bars td{display:block;padding:0;text-align:start;font-weight:inherit;border:0}
-.viz-row th{padding-right:8.5em} /* room for the value */
+table.viz-bars tbody{display:flex;flex-direction:column;gap:14px;background:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px calc(var(--step) * 100%))}
+table.viz-bars tr{display:block;position:relative}
+table.viz-bars th,table.viz-bars td{display:block;padding:0;text-align:start;font-weight:inherit;border:0}
+tr.viz-row th{padding-right:8.5em} /* room for the value */
 .viz-name{font-size:15px;font-weight:600;line-height:1.3;overflow-wrap:normal;hyphens:auto;background:var(--white);padding:0 6px 0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-@media(max-width:400px){.viz-row th{padding-right:7.4em}}
-.viz-row td{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+@media(max-width:400px){tr.viz-row th{padding-right:7.4em}}
+tr.viz-row td{display:flex;flex-direction:column;gap:6px;margin-top:6px}
 .viz-value{position:absolute;top:0;right:0;font-size:15px;font-weight:700;white-space:nowrap;line-height:1.3;background:var(--white);padding-left:6px}
 .viz-track{position:relative;height:22px}
 .viz-bar{position:absolute;inset:0 auto 0 0;width:calc(var(--size) * 100%);display:flex;border-radius:0 3px 3px 0;overflow:hidden}
 .viz-row--estimate .viz-bar,.viz-row--broad .viz-bar,.viz-row--added .viz-bar{border:2px solid var(--deep)}
 .viz-swatch--added{border:2px solid var(--deep)}
+/* a chart with no stacked bar (adr/20261226-0142-labels-on-the-bars.md). Equal rows, so a label that wraps doesn't thicken its own bar */
+table.viz-rows{display:block;margin:0 0 10px;font-size:14px;line-height:1.25}
+.viz-rows tbody{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-auto-rows:minmax(30px,1fr);gap:2px 8px}
+.viz-rows tbody tr{display:contents}
+.viz-rows th,.viz-rows td{display:flex;align-items:center;padding:0;border:0}
+.viz-rows th{position:relative}
+.viz-rows td{justify-content:flex-end;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.viz-r-name{position:relative;min-width:0;padding:5px 0 7px 8px;overflow-wrap:break-word}
+@media(max-width:640px){table.viz-rows{font-size:13px}} /* one label that wraps makes every row two lines high */
+.viz-r-bar{position:absolute;inset:0 auto 0 0;width:calc(var(--size) * 100%);background:#cdd8e0;border-bottom:4px solid var(--muted)}
+.viz-r--proposed .viz-r-bar{background:#cfe1f4;border-color:var(--blue)}
+.viz-r--estimate .viz-r-bar{background:var(--est-fill);border-color:var(--deep)}
 /* part-1 to part-4: told apart by fill and pattern, no meaning of their own (adr/20261204-0600-stacked-bar-parts.md) */
 .viz-swatch--part-1,.viz-seg--part-1{background:var(--slate)}
 .viz-swatch--part-2,.viz-seg--part-2{background:#c9d3da}
@@ -353,7 +365,6 @@ table.viz-bars{display:block;width:100%;margin:0;border-spacing:0} /* table only
 .viz-parts{list-style:none;margin:0;padding:0 0 0 4px;display:grid;gap:4px;font-size:13px;line-height:1.4}
 .viz-parts li{display:flex;align-items:center;gap:6px}.viz-parts li span:last-child{background:var(--white);padding-right:4px}
 .viz-fns{font-size:14px;margin:10px 0 0}.viz-fns summary{cursor:pointer;padding:10px 0;line-height:24px;font-weight:500;color:var(--muted)} /* 44px target */
-.calc-group summary{font-size:17px;font-weight:600;color:var(--ink)} /* each group table's title, as the h3 it replaces */
 .viz-fn{font-size:15px;color:var(--muted);line-height:1.9;margin:0;padding-left:20px}.viz-fn-bar{color:var(--ink);font-weight:600}.viz-fn li{margin:0 0 6px}
 .viz-fns .viz-fn,.viz-fns .viz-notes{font-size:14px;line-height:1.5;margin:4px 0 8px;padding-left:20px}.viz-fns .viz-fn li,.viz-fns .viz-notes li{margin:0 0 4px} /* bar and chart notes read as one list */
 .viz-notes-title{font-size:16px;margin:16px 0 6px}.viz-notes{font-size:15px;color:var(--muted);line-height:1.9;margin:0 0 12px}.viz-notes li{margin:0 0 6px}
@@ -366,7 +377,7 @@ table.viz-bars{display:block;width:100%;margin:0;border-spacing:0} /* table only
 .flow-box{border:2px solid var(--blue);border-radius:10px;padding:10px 12px;background:var(--white)}
 .flow-box.open,.flow-to .open{border-style:dashed;border-color:var(--muted)}
 .flow-label{margin:0;font-size:15px}
-.flow-open{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.flow-open,.flow-stop{margin:4px 0 0;font-size:14px;color:var(--muted)}
 .flow-to{margin:6px 0 0;font-size:14px;line-height:1.6}
 .flow-to li{margin:4px 0 0}.flow-to .open{border-width:0 0 0 2px;padding-left:6px}
 .flow-box:target{outline:3px solid var(--focus)}
@@ -375,6 +386,7 @@ table.viz-bars{display:block;width:100%;margin:0;border-spacing:0} /* table only
 .fs-group-name{font-size:14px;font-weight:600;fill:var(--muted);stroke:var(--ground);stroke-width:5px;paint-order:stroke;stroke-linejoin:round}
 .fs-box{fill:var(--white);stroke:var(--blue);stroke-width:2}.fs-box.open{stroke:var(--muted);stroke-dasharray:6 4}
 .fs-label{font-size:15px;font-weight:500;fill:var(--ink);text-anchor:middle}
+.fs-stop{font-size:13px;fill:var(--muted);text-anchor:start}.fs-mark{color:var(--muted)}.fs-tag{font-size:13px;font-style:italic;fill:var(--deep);stroke:var(--white);stroke-width:4px;paint-order:stroke;stroke-linejoin:round}.fs-icon{color:var(--blue)}.flow-i{width:20px;height:20px;margin-right:6px;vertical-align:-5px;color:var(--blue)}.fs-stop-rule{stroke:var(--line);stroke-width:1}
 .sk-svg{margin:0 0 12px}.sk-svg svg{display:block;width:100%;height:auto;font-family:Lexend,system-ui,sans-serif}.sk-link{fill:none;stroke:var(--deep);stroke-opacity:.28}.sk-node{fill:var(--deep)}.sk-label{font-size:14px;font-weight:600;fill:var(--ink);stroke:var(--ground);stroke-width:4px;paint-order:stroke;stroke-linejoin:round}.sk-left{text-anchor:end}.sk-mid{text-anchor:middle}.viz-line-table .sk-to{text-align:left}.sk-amount{font-weight:400}
 .sk-key{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 8px;padding:0;list-style:none;font-size:14px}.sk-key li{display:flex;align-items:center;gap:6px}
 .sk-link.sk-s1{stroke:var(--deep)}.sk-link.sk-s2{stroke:#7a3f9d}.sk-link.sk-s3{stroke:#8a5a00}.sk-link.sk-s4{stroke:#c05600}.sk-link.sk-s5{stroke:var(--muted)}.sk-link[class*=sk-s]{stroke-opacity:.38}
@@ -455,6 +467,7 @@ mark{background:var(--think);color:inherit;padding:0 2px;border-radius:3px}
 .sheet #card-open{flex:1 1 0;min-height:48px;display:flex;align-items:center;justify-content:center;background:var(--blue);color:#fff;border-radius:10px;text-decoration:none}
 .sheet #card-open:focus-visible{background:var(--focus);color:var(--ink)}
 .sheet .btn-2{min-height:48px}
+:is(.calc-actions,.calc-dock) .btn{display:inline-flex;align-items:center;gap:8px}.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--deep)}.btn-line{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
 .sheet .card-also{text-align:center;margin-top:8px!important}
 .sheet .card-also a{display:inline-flex;align-items:center;min-height:44px}
 .sheet .card-pages a,.sheet .card-item-title a{display:inline-flex;align-items:center;min-height:44px}
@@ -491,7 +504,7 @@ main.grid{display:block}
 h1{font-size:20pt;margin:0 0 10pt;line-height:1.2}h2{font-size:14pt}h3{font-size:12pt}
 h1,h2,h3,h4,summary,figcaption,.viz-sub,.viz-notes-title,.chart-title{break-after:avoid}
 p,li{orphans:3;widows:3}
-figure:not(.viz),.viz-pie-wrap,.viz-line-wrap,table.viz-bars,.tile,blockquote{break-inside:avoid}
+figure:not(.viz),.viz-pie-wrap,.viz-line-wrap,table.viz-bars,.viz-rows,.tile,blockquote{break-inside:avoid}
 thead{display:table-header-group}
 .box{background:none;border:1pt solid #999;border-radius:4pt;padding:8pt 10pt 2pt}
 .box-short>h2:first-child{background:none;color:#000;border-bottom:1pt solid #999;padding:6pt 10pt;font-size:12pt}
@@ -609,13 +622,13 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 .calc-field :is(input,select){font:inherit;width:8em;background:var(--white);color:var(--ink);min-height:44px;padding:4px 8px;border:2px solid var(--ink);border-radius:4px;margin:4px 0}
 .calc-field :is(input,select):focus-visible{outline:3px solid var(--ink);box-shadow:0 0 0 6px var(--focus)}
 .calc-hint{display:block;font-size:15px;color:var(--muted);margin:0}
-.calc-actions{margin:16px 0 20px}
+.calc-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 20px}
 .calc-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}.calc-summary>div{border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0} /* subgrid: the figures line up across cards when a title wraps */
 @media(max-width:1100px){.calc-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.calc-summary{grid-template-columns:minmax(0,1fr)}}
 .calc-notes{font-size:15px;color:var(--muted);margin:0 0 16px}.calc-notes p{margin:0 0 8px;max-width:46rem}
 .calc-summary dd>span.calc-chips:first-child{font-size:16px;line-height:1.35;padding:6px 0 4px}.calc-chip{display:block;margin-bottom:4px}
 .calc-fig{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 20px}.calc-fig figcaption{margin-bottom:8px}#calc-scatter{min-height:120px}
-.calc-scatter{display:block;width:100%;height:auto;overflow:visible;font-size:12px;fill:var(--muted)}.calc-scatter .lab{fill:var(--ink);font-weight:600}.calc-scatter line{stroke-width:1}.calc-scatter .minor{stroke:var(--line);stroke-width:.75}.calc-scatter .grid{stroke:var(--line);stroke-dasharray:3 3}.calc-scatter .zero{stroke:var(--ink)}.calc-scatter .state{stroke:var(--muted);stroke-dasharray:5 4}.calc-scatter circle{fill-opacity:.55;stroke:#fff;stroke-width:1}.calc-scatter circle.out{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:2 1.5}.calc-scatter circle.on{fill-opacity:1;stroke:var(--ink);stroke-width:2}#calc-scatter{position:relative}.side:has(.calc-dock){align-self:stretch}.calc-dock{position:sticky;top:16px}.calc-dock-f{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;font-size:15px;line-height:1.3}.calc-dock-f :is(input,select){flex:none;font:inherit;width:4.5em;min-height:36px;padding:2px 6px;border:2px solid var(--ink);border-radius:4px;background:var(--white);color:var(--ink)}.calc-dock-f :is(input,select):focus-visible{outline:3px solid var(--ink);box-shadow:0 0 0 6px var(--focus)}.calc-dock-f input[aria-invalid]{border-style:dashed}.calc-dock .btn{min-height:36px;font-size:15px;padding:0 12px;margin-top:4px}.calc-dock-f select{width:auto}@media(max-width:900px){.calc-dock{display:none}}.calc-tip{position:absolute;z-index:2;margin:0;padding:6px 10px;background:var(--white);border:1px solid var(--line);border-radius:6px;box-shadow:0 2px 6px rgb(0 0 0/.15);font-size:14px;line-height:1.4;pointer-events:none;white-space:nowrap}.calc-tip span{display:block;color:var(--muted)}
+.calc-scatter{display:block;width:100%;height:auto;overflow:visible;font-size:12px;fill:var(--muted)}.calc-scatter .lab{fill:var(--ink);font-weight:600}.calc-scatter line{stroke-width:1}.calc-scatter .minor{stroke:var(--line);stroke-width:.75}.calc-scatter .grid{stroke:var(--line);stroke-dasharray:3 3}.calc-scatter .zero{stroke:var(--ink)}.calc-scatter .state{stroke:var(--muted);stroke-dasharray:5 4}.calc-scatter circle{fill-opacity:.55;stroke:#fff;stroke-width:1}.calc-scatter circle.out{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:2 1.5}.calc-scatter circle.on{fill-opacity:1;stroke:var(--ink);stroke-width:2}#calc-scatter{position:relative}.side:has(.calc-dock){align-self:stretch}.calc-dock{position:sticky;top:16px}.calc-dock-f{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;font-size:15px;line-height:1.3}.calc-dock-f :is(input,select){flex:none;font:inherit;width:4.5em;min-height:36px;padding:2px 6px;border:2px solid var(--ink);border-radius:4px;background:var(--white);color:var(--ink)}.calc-dock-f :is(input,select):focus-visible{outline:3px solid var(--ink);box-shadow:0 0 0 6px var(--focus)}.calc-dock-f input[aria-invalid]{border-style:dashed}.calc-dock .btn{min-height:36px;font-size:15px;padding:0 12px}.calc-dock-a{margin:12px 0 4px}.calc-dock-a #calc-dock-status{flex-basis:100%}.tip-off .btn-icon::after{display:none}.btn-icon{position:relative;justify-content:center;min-width:40px;padding:0 10px}.btn-icon:is(:hover,:focus-visible)::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);padding:4px 8px;border-radius:4px;background:var(--ink);color:#fff;font-size:14px;font-weight:400;white-space:nowrap;pointer-events:none;z-index:2}.calc-dock-f select{width:auto}@media(max-width:900px){.calc-dock{display:none}}.calc-tip{position:absolute;z-index:2;margin:0;padding:6px 10px;background:var(--white);border:1px solid var(--line);border-radius:6px;box-shadow:0 2px 6px rgb(0 0 0/.15);font-size:14px;line-height:1.4;pointer-events:none;white-space:nowrap}.calc-tip span{display:block;color:var(--muted)}
 .calc-summary dt{font-weight:600}.calc-summary dt .i{margin-right:6px;stroke-width:2.5}.calc-i-up{color:var(--blue)}.calc-i-down{color:#b35900}
 .calc-summary dd{margin:0}
 .calc-delta{display:block;margin:0;font-size:15px;font-weight:600;color:var(--muted)}.calc-delta:empty{display:none}.calc-delta.calc-up{color:var(--blue)}.calc-delta.calc-down{color:#b35900}
@@ -637,13 +650,14 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 :is(.calc-table,.calc-groups) :is(th,td):nth-child(2){padding-left:12px} /* clear of the pinned column's line */
 [aria-sort=ascending] .calc-sort::after{content:" ▲"/""}
 [aria-sort=descending] .calc-sort::after{content:" ▼"/""}
-:is(#calc-rows,.calc-groups) .calc-up{background:#e8f1fa;color:var(--deep)}
-:is(#calc-rows,.calc-groups) .calc-down{background:#fdebdc;color:#7a3300}
+:is(#calc-rows,.calc-groups,.calc-compare-list) .calc-up{background:#e8f1fa;color:var(--deep)}
+:is(#calc-rows,.calc-groups,.calc-compare-list) .calc-down{background:#fdebdc;color:#7a3300}
+.calc-compare-lead{margin:0 0 8px}.calc-compare-list li{margin-bottom:12px}.calc-compare-list span{padding:1px 3px;border-radius:4px;white-space:nowrap}
 .calc-math td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.calc-math th{font-weight:400}
 .calc-math .calc-total>*,.calc-students .calc-total>*{font-weight:700;border-top:2px solid var(--ink)}
 /* code names in the method tables stay whole; the global code rule breaks anywhere */
 .method-table code{overflow-wrap:normal}
-.calc-fn{text-decoration:none;font-weight:700;padding:0 4px}.calc-note{margin-top:12px}
+.calc-fn{display:inline-block;min-width:24px;min-height:24px;text-align:center;text-decoration:none;font-weight:700}.calc-note{margin-top:12px}
 .calc-filter,.list-filter{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:20px 0 24px}:is(.calc-filter,.list-filter) label{font-weight:600}
 .list-filter[hidden],.source-list li[hidden],section.box[hidden]{display:none}.list-filter-n{color:var(--muted);font-size:15px}
 :is(.calc-filter,.list-filter) input{font:inherit;width:min(18em,100%);min-height:44px;padding:4px 8px;border:2px solid var(--ink);border-radius:4px;background:var(--white);color:var(--ink)}

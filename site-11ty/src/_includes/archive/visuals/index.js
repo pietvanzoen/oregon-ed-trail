@@ -30,7 +30,10 @@ export function findVisualTags(ctx, v) {
     ...new Set(
       [
         ...(v.bars || []).flatMap((b) =>
-          [...(b.ref ? [b] : []), ...(b.parts || [])].map((x) => getRow(ctx, v, x.ref, x.column ?? b.column).cite),
+          [...(b.ref ? [b] : []), ...(b.parts || [])].flatMap((x) => [
+            getRow(ctx, v, x.ref, x.column ?? b.column).cite,
+            ...(x.share ? [getRow(ctx, v, x.share).cite] : []),
+          ]),
         ),
         ...(v.bars || []).map((b) => b.note || ""),
         ...[...(v.series || []), ...(v.alt_view?.series || []), ...(v.table_columns || [])].flatMap((x) => [
@@ -47,7 +50,7 @@ export function findVisualTags(ctx, v) {
           .map((ref) => getRow(ctx, v, ref).cite),
         ...(v.notes || []),
         ...(v.markers || []).map((m) => m.note || ""),
-        ...getFlowBoxes(v).map((b) => b.cite || ""),
+        ...getFlowBoxes(v).flatMap((b) => [b.cite || "", b.stop?.cite || ""]),
         ...(v.arrows || []).map((a) => a.cite || ""),
         ...getConditionBoxes(v).flatMap((b) => [b.cite || "", ...getSeatRows(ctx, v, b).map((r) => r.cite)]),
         ...getConditionBoxes(v).flatMap((b) =>

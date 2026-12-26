@@ -11,6 +11,7 @@
     "src/assets/calculator-results.js",
     "src/assets/calculator-view.js",
     "src/assets/calculator-csv.js",
+    "src/assets/calculator-link.js",
     "src/_includes/formula-check.js"
   ]
 }

@@ -27,7 +27,7 @@ legislature/members/ page its row cites, and a district label in analysis text (
 must match some people.csv row's party, district and area or the district line of a legislature/members/ page cited in its
 paragraph (not checked: that the row is the named person, or the chamber). Tags in any *source column are checked.
 Visuals (analysis/visuals/<id>.json; adr/20261125-0411-visuals-as-derived-entities.md): the id matches the file name,
-a known kind, a title and a description; a flow's rows hold groups (containers) whose spans fit its `columns`; every bar points to a data row by id (data/<file>/<id>, the file's `id`
+a known kind, a title and a description; a flow's rows hold groups (containers) whose spans fit its `columns`, a box's `icon` is in icons.js and its `stop` has a label and a cite, an arrow's `tag` is short and only on an arrow into another row; every bar points to a data row by id (data/<file>/<id>, the file's `id`
 column) or a derived row (derived/<topic>/<id>) with a number; bars sit in `bars` (no panels, lines or annotations),
 with a known style, in the visual's `column` or its own; a bar's `parts` add up to it (a stacked bar without a `ref` shows its parts and no total); a pie's slices add up to their group and its groups to its `total`, and a `share` is its value over the total; {data/...} and {derived/...} in text point to
 rows with numbers; a link in a note goes to a heading in a topics/ or people/ file; every note, box and arrow is cited (or, for a box or
@@ -114,7 +114,8 @@ TOPIC_LINK = re.compile(r"\]\(topics/([\w-]+)\.md(?:#[\w-]+)?\)")  # [text](topi
 # A figure in a guide step: a dollar amount ($11.36 billion, $4,500) or a percentage (0.38%, 12%).
 FIGURE = re.compile(r"\$\d+(?:,\d{3})*(?:\.\d+)?(?: (?:billion|million|thousand))?|\d+(?:\.\d+)?%")
 VISUAL_REF = re.compile(r"\{((?:data|derived)/[^}]+)\}")  # a row's value in a visual's text, filled by the site build
-BAR_STYLES = ("budgeted", "proposed", "estimate", "broad", "added", "part-1", "part-2", "part-3", "part-4")
+PLAIN_BAR_STYLES = ("budgeted", "proposed", "estimate")  # the ones a chart with no stacked bar can draw
+BAR_STYLES = (*PLAIN_BAR_STYLES, "broad", "added", "part-1", "part-2", "part-3", "part-4")
 VISUAL_LINK = re.compile(r"\]\(([\w./-]+\.md)(#[\w-]+)?\)")  # [text](topics/<file>.md#heading) in a visual's text
 
 
@@ -737,6 +738,46 @@ def check_line_views(rel, v, errors):
     return alt_series
 
 
+def check_share(rel, x, share, part, whole, errors):
+    """A pie slice's or a bar part's `share` (a derived row) is its value over the whole, within its own rounding."""
+    if whole is None:
+        errors.append(f"{rel}: {x.get('ref')}: a share needs the pie's `total` or the bar's `ref`")
+    elif None not in (share, part) and abs(share - 100 * part / whole) > Decimal("0.5").scaleb(
+        share.as_tuple().exponent
+    ):
+        errors.append(f"{rel}: {x.get('ref')}: share {share}% isn't its value over the total")
+
+
+def check_flow_tags(rel, rows, arrows, errors):
+    """An arrow's optional `tag`, drawn beside its head, is at most 20 characters and only on an arrow into another row:
+    between boxes side by side it would cover them (adr/20261224-1741-flow-stop-lines.md)."""
+    row_of = {b.get("id"): n for n, r in enumerate(rows) for g in r.get("groups", []) for b in g.get("boxes", [])}
+    for a in arrows:
+        if "tag" not in a:
+            continue
+        if not (isinstance(a["tag"], str) and 0 < len(a["tag"]) <= 20):
+            errors.append(f"{rel}: arrow {a.get('from')} -> {a.get('to')}: a tag is text of 20 characters at most")
+        elif row_of.get(a.get("from")) == row_of.get(a.get("to")):
+            errors.append(
+                f"{rel}: arrow {a.get('from')} -> {a.get('to')}: a tag goes only on an arrow into another row"
+            )
+
+
+def check_flow_boxes(rel, boxes, errors):
+    """A flow box's optional `icon` is a name in icons.js, and its `stop` (where a path can end) is an object with a
+    label, always cited, never open (adr/20261224-1741-flow-stop-lines.md). Returns (what, cite) pairs for the
+    citation check."""
+    for b in boxes:
+        if b.get("icon") is not None and b["icon"] not in icon_names():
+            errors.append(
+                f"{rel}: box {b.get('label')!r}: icon {b['icon']!r} isn't in site-11ty/src/_includes/icons.js"
+            )
+    stops = [b["stop"] for b in boxes if "stop" in b]
+    if not all(isinstance(st, dict) and st.get("label") for st in stops):
+        errors.append(f"{rel}: a box's stop must be an object with a label")
+    return [(f"stop {st.get('label')!r}", st.get("cite", "")) for st in stops if isinstance(st, dict)]
+
+
 def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
     """A visual holds no numbers of its own: bars point to rows, and every text in it is cited (.claude/rules/analysis.md, Key files)."""
     if not isinstance(v, dict) or v.get("id") != name:
@@ -796,6 +837,8 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             for x in [b] + (b.get("parts") or []):
                 if x.get("style", "budgeted") not in BAR_STYLES:
                     errors.append(f"{rel}: bar {ref or label}: style must be one of {', '.join(BAR_STYLES)}")
+            if b.get("style") in set(BAR_STYLES) - set(PLAIN_BAR_STYLES) and not any(x.get("parts") for x in bars):
+                errors.append(f"{rel}: bar {ref}: style {b['style']!r} is only for a chart with a stacked bar")
             total = (
                 value(ref, column=b.get("column")) if ref else None
             )  # a stacked bar may omit `ref`: its parts are shown without a total
@@ -805,6 +848,9 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             if any(not x.get("label") for x in b.get("parts") or []):
                 errors.append(f"{rel}: bar {ref or label}: every part needs a label")
             adds_up(f"bar {ref or label}: its parts", total, parts)
+            for x in [x for x in b.get("parts") or [] if x.get("share")]:  # a part's share, as a pie slice's
+                col = x.get("column") or b.get("column")
+                check_share(rel, x, value(x["share"], "share"), value(x.get("ref", ""), "part", col), total, errors)
             if b.get("note"):
                 refs_in(b["note"])
                 cited.append((f"bar {ref} note", b["note"]))
@@ -825,16 +871,8 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
         whole = value(v["total"], "total") if v.get("total") else None
         if v.get("total"):
             adds_up("the groups", whole, sums)
-        for x in groups + [x for g in groups for x in g.get("slices") or []]:
-            if not x.get("share"):
-                continue
-            share, part = value(x["share"], "share"), value(x.get("ref", ""), "slice")
-            if whole is None:
-                errors.append(f"{rel}: {x.get('ref')}: a share needs the pie's `total`")
-            elif None not in (share, part) and abs(share - 100 * part / whole) > Decimal("0.5").scaleb(
-                share.as_tuple().exponent
-            ):
-                errors.append(f"{rel}: {x.get('ref')}: share {share}% isn't its value over the total")
+        for x in [x for g in groups for x in [g, *(g.get("slices") or [])] if x.get("share")]:
+            check_share(rel, x, value(x["share"], "share"), value(x.get("ref", ""), "slice"), whole, errors)
     elif v.get("kind") == "flow":
         cols = v.get("columns")
         if not isinstance(cols, int) or cols < 1:
@@ -857,6 +895,8 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             for end in (a.get("from"), a.get("to")):
                 if end not in ids:
                     errors.append(f"{rel}: arrow {a.get('from')} -> {a.get('to')}: no box {end}")
+        check_flow_tags(rel, v.get("rows", []), v.get("arrows", []), errors)
+        cited += check_flow_boxes(rel, boxes, errors)
         for what, x in [("box", b) for b in boxes] + [("arrow", a) for a in v.get("arrows", [])]:
             if not x.get("label"):
                 errors.append(f"{rel}: a {what} has no label")

@@ -29,9 +29,36 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
 
 ## Structure
 
-- **Answer first.** The first sentence of a page or section says where things stand. Background follows.
+- **Answer first.** The first sentence of a page or section says where things stand. Background follows. A topic
+  page's first sentences follow "A topic page's opening", next.
   - Yes: "Kotek has not said how much her budget will give schools; it's due Dec. 1."
   - No: "In 2024, during her campaign, Kotek said… [three sentences later] She hasn't given a figure."
+- **A topic page's opening.** Every topic page has to work for a parent who has never heard of the subject. The
+  opening is `## Analysis` up to the end of its first `###` section: a short lead before the first `###`, then that
+  section (with no `###`, the first two paragraphs). In plain words, in whatever order reads best, it says:
+  - **What the thing is.** A part page also says in a few words what the overview's subject is ("the formula that shares
+    state school money among districts").
+  - **Where the money goes:** who pays, who gets it and what decides how much. A page that isn't about a payment (test
+    results, accountability) says what the thing measures or decides, and for whom.
+  - **The takeaway:** the one finding a reader should be able to repeat to another parent. It says what happens or
+    what's known, never what to think or ask for. It makes a good first sentence.
+  - **What waits until after the opening:** technical detail (which base a rate uses, statute mechanics, how an estimate
+    was made; "Length", below, says what leaves the analysis altogether) and news about the subject (a proposal, a
+    release, a statement), unless the page is about that proposal. A rounded figure or two for size is fine.
+  - **Sections after it** go by default in the order a newcomer would ask: how it works and what the rules allow, how big
+    it is and who else it affects, then the debate and the bills that would change it ("Bills and proposals", below),
+    then the closing list of what isn't known. History goes where it explains one of these. A status section ("Status
+    sections", below) goes earlier when the page turns on it, as on Reserves. A page about a proposal or a law (the
+    Governor's budget, SB 141) is ordered around it instead. Both the Online charters and special education cap pages
+    close this way.
+  - The opening says these things itself, cited, even where In short already does. It counts toward the page's 1,300
+    words.
+  - Yes, a lead: "When a student moves to an online charter school, most of the formula money for that student moves from
+    their home district to the district that sponsors the school. The sponsor must pass on most of it to the school and
+    can keep the rest." Its first section then says what an online charter and a sponsor are.
+  - No: an Online charters analysis whose first two sections compare minimum payment rates and explain the "Charter
+    Schools Rate", and that never says what an online charter is.
+  - Why: `adr/20261224-1921-topic-pages-open-for-a-newcomer.md`.
 - **One idea per sentence** where you can. Active voice: say who did it. No colon set-ups.
   - Yes: "The Legislature will consider the proposal in the 2027 session."
   - No: "It is a proposal: the Legislature will consider it in the 2027 session."
@@ -39,6 +66,25 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   figure from a `[DER:…]` row where it helps a reader picture the size (per added school day, per student).
   - Yes: "The budget aims for districts to add four instructional days in the 2028-29 school year … $68.8 million for
     each added day statewide, by our estimate, if all of it pays for the days."
+- **Bills and proposals.** A topic page's section on them explains; it isn't a tracker or a list of every bill. It opens
+  with what they would change, or whether any has passed, then says what happened to earlier ones and why the subject is
+  debated ("Positions", below, still applies). "Proposals", above, covers how to write about each one; for a bill, "when"
+  is the session. Leave the section out when the archive has no bills or debate on the subject.
+  - **Don't state where a live bill is** in Our analysis: that it was filed, and for which session, is fine, but no
+    committee, hearing or vote. A House or Senate bill's stage is in `analysis/data/bill_status/<session>.json`, refreshed daily from the Legislature's API
+    for the bill tracker (#356), and a hearing goes in `analysis/timeline.md`. A final outcome (became law, vetoed, died) belongs in the text.
+  - **Live** means until it becomes law, is vetoed, or dies (voted down for good, or not passed when its session ends). A
+    passed bill waiting for the governor is still live. So is a draft bill, which has no number yet: it's a row in
+    `proposals.csv` until it's filed.
+  - **When to edit it:** a bill that matters to the page is filed, is amended to do something different, becomes law, is
+    vetoed or dies. A committee move needs no edit: the daily refresh records it. Until the weekly triage opens issues
+    for these (#601), whoever works on the page or the bill makes the edit, and records a final outcome in `analysis/bills.csv`.
+  - The section isn't a status section, even with a vote coming. A status section elsewhere on the page can name a
+    session deadline as its next dated event, not a bill's hearing or vote.
+  - Yes: "Senate Bill 1555 (2026) would have moved the cost estimate to the Legislature's research office. It didn't
+    pass."
+  - No: "Senate Bill 1555 is in the Senate Education Committee, with a hearing set for Feb. 10."
+  - Why: `adr/20261224-2023-bill-status-lives-in-data-not-text.md`.
 - **Status sections.** A status section ("Length" defines it) gives, in order: the answer in plain words, including
   what isn't known and why; one clause on what the answer decides, unless the section before it says so, or a link to
   the section that does; what would count (the tests or steps, as a list when there are several); the next dated
@@ -81,7 +127,7 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
     chip on our own reading ("by our count", "most likely"), and no "Sources:" lines or "(see … below)" pointers.
     Rule 4 in `.claude/rules/analysis.md` covers the citations; why:
     `adr/20261205-2215-analysis-cites-sources-inline.md`.
-- **Length.** A topic's Our analysis is read by a parent or a legislative staffer who has read In short and wants
+- **Length.** A topic's Our analysis is read by a parent or a legislative staffer who wants
   to know how the thing works and how sure we are, not how we checked. It should take about 5 minutes: at most
   1,300 words (about 238 words a minute; Brysbaert 2019). On an overview page, a section past about 600 words
   is trimmed first. It becomes a part page (`adr/20261213-2348-overview-and-part-topic-pages.md`) only if it is
@@ -94,7 +140,7 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
     history. A section on what the archive doesn't have yet is neither: it goes to the page's closing list (below).
   - **The test:** a sentence stays only if removing it would change the answer to its section's question. Each
     `###` subheading states that answer, so the test has something to judge against.
-  - **Always keep:** what the thing is and how it works, including where its money comes from; the baseline a figure
+  - **Always keep:** the opening's three parts ("A topic page's opening"); what the thing is and how it works, including where its money comes from; the baseline a figure
     is compared with; one assumption sentence for each estimate; who said something and when, where the statement is
     the point; the steps of a mechanism (SB 141's ladder of consequences); a gap sentence that stops a comparison
     the reader would otherwise make.
@@ -106,7 +152,7 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
 
     | Kind of text | Where it goes |
     |---|---|
-    | Statute subsections, formula mechanics, a bill's procedural steps | "What the sources say", as cited lines |
+    | Statute subsections, formula mechanics, a bill's procedural steps | "What the sources say", as cited and dated lines; a live bill's current stage is in `analysis/data/bill_status/<session>.json`, not on the page |
     | A source's revisions, release dates and own caveats | "What the sources say" |
     | Our reconciliation of two sources or two figures | Deleted, unless it changes the answer (then one clause) |
     | Method checks, cross-checks, exact values | "Derived figures" (usually there already); the text keeps the rounded figure |
@@ -121,7 +167,10 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   - **A trim** deletes or moves text word for word, adding at most a joining word. It keeps exact figures (rounding
     is for new text) and every citation: a fact moved to "What the sources say" takes its tag along
     (CI runs `check_citations.py --kept`, which fails a citation that leaves every topic page). After a cut, check for a reference
-    left stranded: a pointer word, a figure used again later, a `[DER:…]` tag whose only sentence went.
+    left stranded: a pointer word, a figure used again later, a `[DER:…]` tag whose only sentence went. One exception: a
+    trim may reorder sections, and write the sentences a page's opening lacks ("A topic page's opening"), from facts
+    in documents already archived, each with its cited line under "What the sources say". The PR lists those sentences
+    apart from the cuts.
 - **In short.** Each topic file has a `summary` in its front matter, shown as "In short" at the top of the page and
   on the topic's card wherever the topic is linked. Write it for a parent with no budget background: two or three
   sentences of prose, about 35 words in all and no more than 25 words a sentence (`tools/check_citations.py`
@@ -204,6 +253,15 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   D-District 14 (Beaverton & Southwest Portland)" (or "and"). After that, "Doe" or "Sen. Doe, D-District 14" is
   enough. Add the role when it helps a reader place them: "…, who chairs the Senate Education Committee". Governors and other
   statewide officials need no district: "Gov. Tina Kotek".
+- **Later mentions:** use the last name ("Kotek"). Name the person at the first mention in each paragraph or bullet,
+  and again after another person, group or "the archive" has been the subject. A pronoun is fine while the sentences
+  stay on that one person. Why: `adr/20261222-1600-names-before-pronouns.md`.
+  - **Quotes and positions:** the sentence that introduces one names the speaker, unless the sentence before it
+    already quotes the same person.
+  - **No stand-ins:** don't write "the governor" or "the senator" to avoid repeating a name. "The governor" is for
+    the office: "appointed by the governor".
+  - Yes: "On Dec. 1 Kotek said she is 'supportive of revisiting the formula'."
+  - No: "The archive has no bill from her. On Dec. 1 she said …"
 - **A legislator's own page** in `analysis/people/` gives party, chamber, district number and the district's area,
   cited.
 - **Where these come from:** the `party`, `district` and `area` columns of `analysis/people/people.csv`, cited to the

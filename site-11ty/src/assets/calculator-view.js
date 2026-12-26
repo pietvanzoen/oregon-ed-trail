@@ -388,47 +388,35 @@ export function formatCapNote(districts, cap) {
   };
 }
 
-// a share quarter's label from its cut points, so neighbouring quarters never seem to overlap
-export function formatShareRange({ from, below }) {
-  const percent = (v) => `${(v * 100).toFixed(2)}%`;
-  if (from === undefined) return below === undefined ? "All" : `Under ${percent(below)}`;
-  return below === undefined ? `${percent(from)} or more` : `${percent(from)} to under ${percent(below)}`;
-}
-
-// a group table's rows; a share table's rows are labeled by their share range and carry the share of the state's students
+// a group table's rows
 export function renderGroups(list) {
   return list
     .map(
       (x) =>
-        `<tr><th scope="row">${escapeHtml(x.students === undefined ? x.name : formatShareRange(x))}</th><td>${x.n}</td>${x.students === undefined ? "" : `<td>${Math.round(x.students * 100)}%</td>`}<td>${x.up}</td><td>${x.down}</td><td>${x.none}</td><td${renderToneAttr(x.total)}>${formatSignedUsd(x.total)}</td><td${renderPctToneAttr(x.pct / 100, 2)}>${formatPct(x.pct / 100, 2)}</td></tr>`,
+        `<tr><th scope="row">${escapeHtml(x.name)}</th><td>${x.n}</td><td>${x.up}</td><td>${x.down}</td><td>${x.none}</td><td${renderToneAttr(x.total)}>${formatSignedUsd(x.total)}</td><td${renderPctToneAttr(x.pct / 100, 2)}>${formatPct(x.pct / 100, 2)}</td></tr>`,
     )
     .join("");
 }
 
-// the share tables' names: short in the details' summary and each heading ("By poverty share"), column for the first column
-export const SHARE_NAMES = {
-  poverty: {
-    short: "poverty share",
-    column: "Share counted in poverty",
-    about: "Students counted in poverty are the department's Census-based estimate",
-  },
-  el: {
-    short: "English learner share",
-    column: "Share who are English learners",
-    about: "English learners are the department's count",
-  },
-  sped: {
-    short: "special education share",
-    column: "Share in special education",
-    about: "Special education students are the IEP child count",
-  },
+// each kind of student's name, in the student table and in its bullet
+const STUDENT_NAMES = {
+  all: { row: "All resident students", bullet: "All resident students" },
+  poverty: { row: "Counted in poverty", bullet: "Students counted in poverty" },
+  el: { row: "English learners", bullet: "English learners" },
+  sped: { row: "Special education", bullet: "Special education students" },
 };
+function formatCount(v) {
+  return Math.round(v).toLocaleString("en-US");
+}
 
-// the "Open all tables" button: a click opens every table unless all are open, then closes them; label to match
-/** @param {boolean[]} open each table's open state */
-export function formatOpenAll(open) {
-  const all = open.length > 0 && open.every(Boolean);
-  return { next: !all, label: all ? "Close all tables" : "Open all tables", expanded: all };
+// the student table's rows, from buildStudentRows()
+export function renderStudentRows(list) {
+  return list
+    .map(
+      (x) =>
+        `<tr><th scope="row">${STUDENT_NAMES[x.key].row}</th><td>${formatCount(x.students)}</td><td${renderToneAttr(x.median)}>${formatSignedUsd(x.median)}</td><td${renderToneAttr(x.perStudent)}>${formatSignedUsd(x.perStudent)}</td><td>${Math.round(x.upPct)}%</td><td>${Math.round(x.downPct)}%</td></tr>`,
+    )
+    .join("");
 }
 
 // the chart's hover and tap note for one dot
@@ -497,4 +485,74 @@ export function renderWeightEffects(effects) {
 // the table around those rows, on the calculator and its method page; id: the tbody's, for the page to rewrite
 export function renderWeightEffectsTable(effects, id) {
   return `<section class="scroll" tabindex="0" aria-labelledby="${id}-cap"><table class="calc-groups"><caption id="${id}-cap" class="vh">Each weight raised by 0.1: weighted students added, money moved and share moved</caption><thead><tr><th scope="col">Weight raised by 0.1</th><th scope="col">Weighted students added</th><th scope="col">Money moved</th><th scope="col">Share moved</th><th scope="col">Get more</th><th scope="col">Get less</th></tr></thead><tbody id="${id}">${renderWeightEffects(effects)}</tbody></table></section>`;
+}
+
+// "Who gains and loses" summary (#534): findComparisons() picks as fixed bullets, kinds of student then groups of
+// districts, nothing random.
+// a bullet's label: the group's name in bold, then its number of districts
+function renderGroupLabel(key, g) {
+  if (key === "size") return `<strong>${escapeHtml(g.name)} resident students</strong> (${g.n} districts)`;
+  const name = g.name === "Suburb" ? "Suburban" : g.name;
+  return `<strong>${escapeHtml(name)} districts</strong> (${g.n})`;
+}
+// the verb after a count: "1 gets", "2 get"
+function formatGet(count) {
+  return count === 1 ? "gets" : "get";
+}
+// "68 get more, 11 get less, 3 don't change", a zero count left out; "All 43 get less" when they all move one way
+function formatMoves({ up, down, none, n }) {
+  if (up === n || down === n) return `All ${n} get ${up === n ? "more" : "less"}`;
+  return [
+    up ? `${up} ${formatGet(up)} more` : "",
+    down ? `${down} ${formatGet(down)} less` : "",
+    none ? `${none} ${none === 1 ? "doesn't" : "don't"} change` : "",
+  ]
+    .filter(Boolean)
+    .join(", ");
+}
+
+function renderGroupItem(key, g) {
+  const label = renderGroupLabel(key, g);
+  if (g.mode === "still") return `<li>${label}: less than 0.1% change in all. ${formatMoves(g)}.</li>`;
+  const total = `<span${renderToneAttr(g.total)}>${Math.abs(g.pct).toFixed(1)}% ${g.pct > 0 ? "more" : "less"} funding in all</span>`;
+  if (g.mode !== "against") return `<li>${label}: ${total}. ${formatMoves(g)}.</li>`;
+  // the group's total goes one way and most of its districts the other
+  const [count, way] = g.pct > 0 ? [g.down, "less"] : [g.up, "more"];
+  return `<li>${label}: ${total}, but ${count} of the ${g.n} ${formatGet(count)} ${way}.</li>`;
+}
+
+// a change as the bullets say it: "$12 less", or "less than $1"
+function formatMoreLess(v) {
+  return getDirection(v) === 0 ? "less than $1" : `${formatUsd(v)} ${v > 0 ? "more" : "less"}`;
+}
+// one kind of student's bullet: the shares of them in districts that get more and less, then the change per student in
+// the middle student's district and on average
+function renderStudentItem(x) {
+  const shares = [
+    [x.upPct, "more"],
+    [x.downPct, "less"],
+  ].filter(([pct]) => Math.round(pct) > 0);
+  const where = shares.length
+    ? shares.map(([pct, way], i) => `${Math.round(pct)}% ${i ? "" : "are in districts that get "}${way}`).join(", ")
+    : "none are in districts that change";
+  const middle =
+    getDirection(x.median) === 0
+      ? "changes under $1 per student"
+      : `gets <span${renderToneAttr(x.median)}>${formatMoreLess(x.median)} per student</span>`;
+  return `<li><strong>${STUDENT_NAMES[x.key].bullet}</strong> (${formatCount(x.students)}): ${where[0].toUpperCase()}${where.slice(1)}. The middle student's district ${middle}; the average is ${formatMoreLess(x.perStudent)}.</li>`;
+}
+
+// the list, or what the tables hold when there's nothing to name; "" when no district moves
+export function renderComparisons({ moved, students, comparisons, context }) {
+  if (!moved) return "";
+  if (context?.kind === "none") {
+    const max = Math.max(0.1, Math.ceil(context.max * 10 - 1e-9) / 10).toFixed(1);
+    return `<p>No size or locale group changes by more than ${max}% of its funding in all.</p>`;
+  }
+  const items = [
+    ...students.map(renderStudentItem),
+    ...comparisons.flatMap((c) => [renderGroupItem(c.key, c.high), renderGroupItem(c.key, c.low)]),
+    ...(context ? [renderGroupItem("size", context.end)] : []),
+  ];
+  return `<p class="calc-compare-lead">Compared with current law:</p><ul class="calc-compare-list">${items.join("")}</ul>`;
 }

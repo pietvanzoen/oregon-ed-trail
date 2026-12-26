@@ -34,6 +34,17 @@ Then, as the issue needs:
   `## Analysis`, `## What the sources say` and `## Derived figures`. It is published on the website automatically,
   titled by its H1. When the research changes what the page found, update the summary and description in the same
   PR.
+- Plan the page from the issue's `Takeaway:` and `Page questions:`, then write the opening first (`STYLE.md`, "A topic
+  page's opening"): what the thing is, where the money goes and the takeaway, for a parent new to the subject. When you
+  extend a page whose opening lacks one of these, add it in the same PR. Each page question (on an existing page, each one
+  the issue marks) gets a `###` section, placed where the question falls in the issue's full list. The closing list of
+  what isn't known needs no question.
+  - The plan is not a finding. If the evidence shows that something else matters more to a reader, or that a question
+    doesn't belong, follow the evidence and say what changed and why in the PR.
+  - A question you can't answer is treated like a checklist item you can't do: one of the reasons in `SKILL.md` step 2,
+    and the follow-up issue that reason calls for.
+  - On a trim, the plan only orders the sections already there: write nothing new except what the opening lacks. A
+    question no section answers goes to a follow-up issue.
 - A status section follows `STYLE.md`, "Status sections". Its next dated event is a row in `analysis/timeline.md`,
   and an issue labelled `blocked` rechecks the section after that event, with a matching `Waits for:` line; open
   one if none exists.
@@ -52,15 +63,15 @@ Then, as the issue needs:
 - Quotes in `analysis/people/quotes_all.jsonl` and the person's `analysis/people/<slug>.md`.
 - Dates in `analysis/timeline.md`.
 - Model files (`RESEARCH.md`, "The model"): each new proposal on record as a row in `proposals.csv` with its
-  formality and the mechanisms it changes (a bill goes in `bills.csv`); each stance stated
+  formality and the mechanisms it changes (a filed bill goes in `bills.csv`; when you work on a bill already there, update its `status` and `status_date` from a cited page once it has a final outcome; a live bill's stage is in `analysis/data/bill_status/<session>.json`, refreshed daily; a live resolution's (HJR, SJR) stays in `bills.csv`); each stance stated
   on the record as a new row in `positions.csv`, keyed to a mechanism (to correct a wrong row, edit it in place and say in the PR what
   changed and why, as `.claude/rules/analysis.md` rule 8 says; that's a `correction` row in What's new); each new row needs a `venue` and must pass the inclusion rule in `RESEARCH.md`
   (`positions.csv`). An answered question's answer lands in its topic, and the PR says
   "Closes #<n>". Facts land in a topic, profile or data table first; the model's files cite the same source. For #57
   (split before runs stopped splitting), only the last open sub-issue writes the question's answer.
 - Swap NEWS citations for SRC ones wherever the new primary document supports the same claim.
-- New questions you hit become research issues (`research` label, a `Topic: <slug>` line, the asker described, never
-  a member of the public named; never `next` or `auto`), not research you chase in this PR.
+- New questions you hit become research issues (`research` label; a `Topic: <slug>` line, and a takeaway and
+  page questions when `RESEARCH.md` asks for them; the asker described, never a member of the public named; never `next` or `auto`), not research you chase in this PR.
 - Add a row to `analysis/glossary.csv` for every abbreviation or term of art you use that isn't there yet
   (`.claude/rules/analysis.md` rule 11): cited, with a short `tooltip` that says what the term is without opening with its name (every row; it's
   also the search snippet), and `topics` naming the topic page that explains it. `check_citations.py` warns on ones it finds.

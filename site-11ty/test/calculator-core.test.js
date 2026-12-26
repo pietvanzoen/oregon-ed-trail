@@ -5,8 +5,8 @@ import {
   buildGroups,
   buildOutsideRow,
   buildScatterPoints,
-  buildShareGroups,
   buildSwarmLayout,
+  CAP_VALUES,
   computeCapCost,
   computeOnTopAdded,
   computeSummary,
@@ -16,7 +16,6 @@ import {
   formatCapValue,
   getDirection,
   getLocaleName,
-  getShareGroups,
   getSizeGroup,
   LOCALE_NAMES,
   OUTSIDE_ID,
@@ -31,8 +30,6 @@ import {
   filterVisibleRows,
   formatCapNote,
   formatExtYearNote,
-  formatOpenAll,
-  formatShareRange,
   formatSignedUsd,
   formatSpokenSummary,
   formatSumNote,
@@ -613,6 +610,12 @@ describe("getLargerYear and formatExtYearNote", () => {
   });
 });
 
+describe("CAP_VALUES", () => {
+  it("is 11 to 20 percent, then no cap", () => {
+    assert.deepEqual(CAP_VALUES, ["11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "none"]);
+  });
+});
+
 describe("readCap", () => {
   it("reads a percent as a share of ADMr", () => assert.equal(readCap("12"), 0.12));
   it("reads no cap as Infinity", () => assert.equal(readCap("none"), Infinity));
@@ -968,127 +971,4 @@ describe("renderWeightEffectsTable", () => {
     assert.equal(html.match(/<th scope="col">/g).length, 6);
     assert.match(html, /<tbody id="x"><\/tbody>/);
   });
-});
-
-describe("getShareGroups", () => {
-  // a district with ADMr, 2026-27 poverty students and, optionally, an IEP child count and the department's special education count
-  const d = (id, admr, poverty, sped = 0, iepChild) => ({
-    id,
-    admr: { cur: admr },
-    counts: { cur: { poverty, el: 0, sped } },
-    ...(iepChild === undefined ? {} : { iep: { cur: { child: iepChild, capped: sped } } }),
-  });
-  // total ADMr 100, so a quarter is 25 students. Shares: w 10%, y 20%, z 20%, v 40%. y and z tie, y first by id.
-  const districts = [d("z", 40, 8), d("y", 20, 4), d("w", 20, 2), d("v", 20, 8)];
-  const g = getShareGroups(districts, "poverty");
-  it("puts each district wholly in the quarter holding the middle of its students, ties by id", () => {
-    // sorted w, y, z, v. Students before + half its own: w 0+10=10 -> 4*10/100 = 0.4 -> quarter 0;
-    // y 20+10=30 -> 1.2 -> 1; z 40+20=60 -> 2.4 -> 2 (it spans the 50 and 75 cuts); v 80+10=90 -> 3.6 -> 3
-    assert.deepEqual(g.of, ["Third quarter", "Second quarter", "Lowest quarter", "Highest quarter"]);
-  });
-  it("gives each quarter's districts, share of students and share range", () => {
-    assert.deepEqual(g.quarters, [
-      { name: "Lowest quarter", n: 1, students: 0.2, min: 0.1, max: 0.1 },
-      { name: "Second quarter", n: 1, students: 0.2, min: 0.2, max: 0.2 },
-      { name: "Third quarter", n: 1, students: 0.4, min: 0.2, max: 0.2 },
-      { name: "Highest quarter", n: 1, students: 0.2, min: 0.4, max: 0.4 },
-    ]);
-  });
-  it("counts special education from the IEP child count, and from the department's count where a district has none", () => {
-    // p: 10 of 50 = 20% by child count (5 by the capped count would tie q at 10% and put p first); q: 5 of 50 = 10%
-    const s = getShareGroups([d("p", 50, 0, 5, 10), d("q", 50, 0, 5)], "sped");
-    // q first: 0+25 -> 1.0 -> quarter 1; p: 50+25 -> 3.0 -> quarter 3. The two empty quarters are left out
-    assert.deepEqual(s.of, ["Highest quarter", "Second quarter"]);
-    assert.deepEqual(
-      s.quarters.map((x) => [x.name, x.min]),
-      [
-        ["Second quarter", 0.1],
-        ["Highest quarter", 0.2],
-      ],
-    );
-  });
-  it("sums the quarters' districts and students to the whole state", () => {
-    const many = getShareGroups(
-      Array.from({ length: 9 }, (_, i) => d(String(i), 10 + i, i)),
-      "poverty",
-    );
-    assert.equal(
-      many.quarters.reduce((t, x) => t + x.n, 0),
-      9,
-    );
-    assert.ok(Math.abs(many.quarters.reduce((t, x) => t + x.students, 0) - 1) < 1e-9);
-  });
-});
-
-describe("buildShareGroups", () => {
-  it("builds each quarter's row with its cut points and share of students", () => {
-    const shares = {
-      of: ["Lowest quarter", "Highest quarter", "Highest quarter"],
-      quarters: [
-        { name: "Lowest quarter", n: 1, students: 0.3, min: 0.0764, max: 0.0764 },
-        { name: "Highest quarter", n: 2, students: 0.7, min: 0.105, max: 0.2 },
-      ],
-    };
-    const rows = [
-      { change: 10, odeTotal: 1000 },
-      { change: -5, odeTotal: 500 },
-      { change: -5, odeTotal: 500 },
-    ];
-    // the low row gains 10 of 1,000 = 1%, the high loses 10 of 1,000 = -1%; the cut between them is 10.5%
-    const [low, high] = buildShareGroups(rows, shares);
-    assert.deepEqual(low, {
-      name: "Lowest quarter",
-      n: 1,
-      up: 1,
-      down: 0,
-      none: 0,
-      total: 10,
-      pct: 1,
-      from: undefined,
-      below: 0.105,
-      students: 0.3,
-    });
-    assert.deepEqual(high, {
-      name: "Highest quarter",
-      n: 2,
-      up: 0,
-      down: 2,
-      none: 0,
-      total: -10,
-      pct: -1,
-      from: 0.105,
-      below: undefined,
-      students: 0.7,
-    });
-  });
-});
-
-describe("formatShareRange", () => {
-  it("labels the first, middle and last quarters by their cut points, to two decimals", () => {
-    assert.equal(formatShareRange({ from: undefined, below: 0.0771 }), "Under 7.71%");
-    assert.equal(formatShareRange({ from: 0.0771, below: 0.1054 }), "7.71% to under 10.54%");
-    assert.equal(formatShareRange({ from: 0.1337, below: undefined }), "13.37% or more");
-    assert.equal(formatShareRange({ from: undefined, below: undefined }), "All");
-  });
-});
-
-describe("renderGroups share rows", () => {
-  const row = { name: "Q", n: 2, up: 1, down: 1, none: 0, total: 0, pct: 0 };
-  it("labels a share row by its cut points and adds its share of students after Districts", () => {
-    const html = renderGroups([{ ...row, from: 0.105, below: 0.2, students: 0.244 }]);
-    assert.match(html, /<th scope="row">10.50% to under 20.00%<\/th><td>2<\/td><td>24%<\/td><td>1<\/td>/);
-  });
-  it("adds no share cell to a size or locale row", () => {
-    assert.match(renderGroups([row]), /<th scope="row">Q<\/th><td>2<\/td><td>1<\/td>/);
-  });
-});
-
-describe("formatOpenAll", () => {
-  it("opens all when any table is closed", () => {
-    assert.deepEqual(formatOpenAll([true, false, true]), { next: true, label: "Open all tables", expanded: false });
-    assert.deepEqual(formatOpenAll([false, false]), { next: true, label: "Open all tables", expanded: false });
-  });
-  it("closes all when every table is open", () =>
-    assert.deepEqual(formatOpenAll([true, true]), { next: false, label: "Close all tables", expanded: true }));
-  it("opens when there are no tables", () => assert.equal(formatOpenAll([]).next, true));
 });

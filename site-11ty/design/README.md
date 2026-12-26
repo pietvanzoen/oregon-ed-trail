@@ -15,7 +15,7 @@ Work happens on `site-11ty/` (#155). Light only, no dark mode for now.
 | Deep blue | `#003087` | link hover, figures in number tiles, kind labels on cards |
 | Ink | `#212b32` | body text |
 | Muted | `#4c6272` | secondary text ("Our interpretation, not a source", dates) |
-| Ground | `#f0f4f5` | page background, number tiles, secondary buttons |
+| Ground | `#f0f4f5` | page background, number tiles, secondary buttons (a third level: white with a 2px Blue outline and Blue text, `.cta-2`, `.btn-line`) |
 | White | `#ffffff` | cards |
 | Analysis | `#fff4cc` | "Our analysis" card and inline "Our analysis:" highlight |
 | Accent | `#ffb81c` | the logo mark's dot only (decorative; never carries text) |
@@ -59,8 +59,9 @@ white rounded square with a dotted trail in blue ending in a gold dot (see the m
   guide, question, term (glossary), person, chart, diagram (pages without a kind of their own, such as the
   timeline or What's new, keep the topic bookmark); the home page's four entry points decision, dollar,
   share and school; calendar (coming-up date); capitol (an act or vote of the Legislature), signed (an official's signed declaration
-  or order) and trigger (an economic trigger), first on the Education Stability Fund diagram; up, down, diff and divide (calculator only, always with a signed
-  number and its word); search, chevron and close (controls).
+  or order) and trigger (an economic trigger), first on the Education Stability Fund diagram; bill (a bill), hearing (a public hearing), committee (a committee's work session and vote) and law (an Oregon Laws chapter), first on the How a bill moves diagram; stop (a solid grey octagon before each flow stop line, where a path stops; one page, and grey so it doesn't read as a warning, both kept at the maintainer's request); up, down, diff and divide (calculator only, always with a signed
+  number and its word); reset, send and download (the calculator's Back to current law, Share and CSV buttons, added at the
+  maintainer's request on one page); search, chevron and close (controls).
 - **No icon marks a stance, a rating or a judgement**: no ticks, crosses, warning signs, stars, scales or targets,
   and never red and green. Direction arrows are blue (more) and orange (less).
 - **Not icons:** navigation, units ($ and % are their own symbols), venues, stances and promise ratings stay text;
@@ -151,6 +152,9 @@ results it says so and points to the topic list and Who decides.
 Bars (`.viz-*` in `site.css`): `budgeted` is slate, `proposed` blue, `estimate` a pale fill with a deep-blue outline, `broad`
 hatched and `added` dotted; each means something (STYLE.md names the figure kind in the label). `part-1` to `part-4`
 only tell a stacked bar's parts apart: slate, pale grey, diagonal stripes, dots, each stacked bar outlined in deep blue
-and its parts listed under it, so colour is never the only cue. No green, red or party colours.
+and its parts listed under it, so colour is never the only cue. A chart with no stacked bar (`.viz-rows`) puts each label on
+its bar: rows 2px apart, a pale fill (`#cdd8e0` budgeted, `#cfe1f4` proposed, `#e6ecf5` for an estimate, as in stacked charts) with a 4px foot
+line in Muted, Blue or Deep blue, 14px Ink labels (13px on phones), and the values in one column on the right. No gridlines there
+(`adr/20261226-0142-labels-on-the-bars.md`). No green, red or party colours.
 
 Every sentence must still read without the cards, pills and colours (STYLE.md). AA contrast for all text.

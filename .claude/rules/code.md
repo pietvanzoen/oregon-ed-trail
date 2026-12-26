@@ -84,7 +84,7 @@ Least new code that fully does the job; adapted from the ponytail rules
   are tested against inline fixtures with hand-worked values, plus invariants (a bound, a total) for rows too
   costly to work out by hand; each new row gets a value or an invariant. CI's rerun of the scripts on the real data
   stays the regression check. Site code (`site-11ty/`) is tested where it's a functional core: a page script's logic with no DOM access
-  (`src/assets/ssf-formula.js`, `src/assets/calculator-results.js`, `src/assets/calculator-view.js`, `src/assets/calculator-csv.js`; adding a weight: `site-11ty/README.md`, "Changing the formula calculator") and the build's modules in `src/_includes/archive/`
+  (`src/assets/ssf-formula.js`, `src/assets/calculator-results.js`, `src/assets/calculator-view.js`, `src/assets/calculator-csv.js`, `src/assets/calculator-link.js`; adding a weight: `site-11ty/README.md`, "Changing the formula calculator") and the build's modules in `src/_includes/archive/`
   get `node:test` cases in `site-11ty/test/` (no test dependencies; `make test` runs them, after `npm ci` in
   `site-11ty/` since the build's modules import the site's). A page script stays a thin
   shell that reads and writes the page (`adr/20261210-0004-node-tests-for-site-functional-cores.md`). The build's
@@ -95,7 +95,7 @@ Least new code that fully does the job; adapted from the ponytail rules
 - **Linters (CI, blocking):** Ruff checks and formats `tools/` (`ruff.toml`), Biome lints and formats `site-11ty/`
   JS and lints its CSS (`site-11ty/biome.jsonc`), `site-11ty/unused-css.js` (PurgeCSS) fails on a selector no built
   page or site script uses, actionlint checks the workflows, html-validate checks the built pages' markup and
-  accessibility (`site-11ty/.htmlvalidate.mjs`), and `tsc -p jsconfig.json` type-checks the calculator's cores from their
+  accessibility (`site-11ty/.htmlvalidate.mjs`), `site-11ty/a11y.js` runs axe-core in Chromium on every built page and the page scripts' states and fails on a WCAG 2.2 A or AA violation (a new control, card or view adds its state to `STATES` there; `adr/20261220-1503-axe-in-a-browser-in-ci.md`), and `tsc -p jsconfig.json` type-checks the calculator's cores from their
   JSDoc types (`adr/20261218-0435-type-check-calculator-with-checkjs.md`). Fix the code, not the rule; turn a rule off only with a one-line
   why in its config. Why: `adr/20261124-2226-linters-in-ci.md`, `adr/20261217-1419-css-lint-and-unused-css-check.md`.
 - **Known limits** go in a comment: `shortcut: <the limit>, <when to upgrade>`.
@@ -106,14 +106,16 @@ Least new code that fully does the job; adapted from the ponytail rules
 - **PR description ends with** one or two lines: what was skipped or left unchecked, and any risk to know about.
 
 ## Key files
-- `.gitattributes` — our CSVs (`analysis/**/*.csv`, `sources/_*.csv`) are stored with LF endings; archived files
+- `.gitattributes` — our CSVs (`analysis/**/*.csv`, `sources/_*.csv`, `tools/*.csv`) are stored with LF endings; archived files
   aren't touched (`adr/20261123-2131-csv-line-endings-via-gitattributes.md`); the files branches add rows to merge
   with `merge=union`, and the checks catch rows it keeps twice; the `merge-main-into-prs` Action applies it to PRs GitHub marks as conflicting
-  (`adr/20261219-1305-union-merge-for-append-only-files.md`)
+  (`adr/20261219-1305-union-merge-for-append-only-files.md`); two bumps of the plugin's version merge through
+  `tools/merge_plugin_version.py`, set up in a clone by `make merge-driver` (`adr/20261224-2100-merge-driver-for-plugin-version.md`)
 - `adr/YYYYMMDD-HHMM-<slug>.md` — architecture decision records, named by the UTC time they're created: context,
   decision, options weighed, when to revisit
 - Tools: `tools/search.py` (scored by `tools/eval_search.py` on the frozen sets in `tools/tests/search_eval/`;
-  `tools/search_misses.py` collects the misses research PRs report), `tools/doc.py`, `tools/linkify.py`, `tools/check_citations.py`, `tools/check_sources.py`, `tools/source_pr_gate.py` (which sources PRs merge without the maintainer), `tools/fetch_sources.py`, `tools/ocr_pdfs.py`, `tools/save_youtube.py`, `tools/next_issue.py`, `tools/watch_sources.py` (with `watch/`: the feeds and the seen-list), `tools/olis_calendar.py` (timeline rows for upcoming committee meetings, run daily by the `olis-calendar` Action), `tools/hearing_prompt.py` (spelling hints for hearing transcripts), `tools/parse_ssf_districts.py` (the formula calculator's district data from ODE's estimate pages and ADMw breakouts), `tools/parse_district_ids.py` (each district's NCES number and Census boundary, for a map), `tools/derive_<topic>.py`,
+  `tools/search_misses.py` collects the misses research PRs report), `tools/doc.py`, `tools/linkify.py`, `tools/check_citations.py`, `tools/check_sources.py`, `tools/source_pr_gate.py` (which sources PRs merge without the maintainer), `tools/fetch_sources.py`, `tools/ocr_pdfs.py`, `tools/save_youtube.py`, `tools/next_issue.py`, `tools/watch_sources.py` (with `watch/`: the feeds and the seen-list), `tools/olis_calendar.py` (timeline rows for upcoming committee meetings, run daily by the `olis-calendar` Action), `tools/backup_run_due.py` (whether the evening workflows' late GitHub schedule still has work to do), `tools/olis_bills.py` (where each education bill stands, refreshed daily by the `watch-sources` Action; `tools/olis_bill_list.csv` is its reviewed include and exclude list), `tools/hearing_prompt.py` (spelling hints for hearing transcripts), `tools/parse_ssf_districts.py` (the formula calculator's district data from ODE's estimate pages and ADMw breakouts), `tools/parse_district_ids.py` (each district's NCES number and Census boundary, for a map), `tools/merge_plugin_version.py` (git merge driver for the plugin's version), `tools/derive_<topic>.py`,
+  `tools/olis_action_stages.csv` (bill-history stage patterns, read by `tools/derive_bill_stages.py` and `tools/olis_bills.py`),
   `tools/tests/` (one `test_<tool>.py` per tool, `helpers.py`)
 - `Makefile` — the common commands (`make` lists them); CI's check job runs `make citations sources test derive-check`.
   Why: `adr/20261126-2010-makefile-for-common-commands.md`

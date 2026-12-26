@@ -49,7 +49,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      its cited line in `## What the sources say` uses, right after the fact, and our own figures carry `[DER:…]`;
      every fact the analysis states must also have a cited line there. Our inference carries no source tag. No
      "Sources:" lines or "(see … below)" pointers. Why: `adr/20261205-2215-analysis-cites-sources-inline.md`. Inside `## Analysis`, `###` subheadings, paragraph length
-     and lists follow `STYLE.md`, "Analysis sections a reader can scan", and its length and what stays in it follow `STYLE.md`, "Length". A total the document prints itself is a source fact; it's derived only when we do the adding.
+     and lists follow `STYLE.md`, "Analysis sections a reader can scan", its length and what stays in it follow `STYLE.md`, "Length", and what it opens with follows `STYLE.md`, "A topic page's opening". A total the document prints itself is a source fact; it's derived only when we do the adding.
      Plain unit rescaling ($1,271M as $1.271 billion) is allowed under sources.
    - Every calculated value lives in `analysis/derived/<topic>.csv`, written only by `tools/derive_<topic>.py`
      (one plain script per topic, no shared library). Columns: `id, value, unit, kind, label, method, inputs,
@@ -67,7 +67,9 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      colour is never the only way to tell bars apart. Its bars sit in `bars`; a bar may take a `style` (`budgeted`,
      `proposed`, `estimate`, `broad`, `added`, which mean something, and `part-1` to `part-4`, which only tell a
      stacked bar's parts apart), `parts` (each a row; they add up to the bar's row, or the bar has no `ref`, for a stacked bar with no
-     printed total: its parts are shown without a total) and a cited `note`. No panels,
+     printed total: its parts are shown without a total) and a cited `note`. `broad`, `added` and the part styles are
+     only for a chart with a stacked bar. In any other the label sits on its bar, and a value leaves out a unit that is a
+     word ("billion", "students") when the `subtitle` names it ("Billions of dollars"). No panels,
      lines, annotations or key: our figures go in the page's text. A bar's `note` says who produced the figure, its status
      and what it measures. Background (a report's line name, a finding about the estimate, a
      pointer to another chart) is a chart-level note;
@@ -77,13 +79,17 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      version: each bar's label, value and note, then the chart-level notes (a
      stacked bar's parts are listed under it). Embedded in a page it's collapsed and
      without citations, and text around the chart needn't repeat it; on the chart's own page it's open and cited. Why: `adr/20261125-0411-visuals-as-derived-entities.md`,
-     `adr/20261202-2144-simpler-bar-charts.md`. A share of a whole is a pie (`kind: pie`): one or two `groups`
+     `adr/20261202-2144-simpler-bar-charts.md`,
+     `adr/20261226-0142-labels-on-the-bars.md`. A share of a whole is a pie (`kind: pie`): one or two `groups`
      (the inner ring, each a row) of one to five `slices` (the outer ring, each a row), and an optional `total`;
      slices add up to their group and groups to the total. A table beside it names each group and slice with its
      value and, if it has a `share` (a derived row), its percentage of the total (its key and text version); notes sit under it. Why: `adr/20261204-1509-pie-charts-with-our-own-css.md`.
      The same split compared across periods, or set beside another split on the same page, is a 100% stacked bar
      instead: one bar per period with no `ref`, two to four `parts` styled `part-1` to `part-4`, each a row (two pies
-     side by side compare badly, and slices near 5% are hard to read). Two splits of different wholes go in separate
+     side by side compare badly, and slices near 5% are hard to read). So is a split whose parts follow an order the
+     reader needs, such as a threshold and what falls past it (the special education weight: under the 11% cap, then
+     waiver, then none); one bar is fine. A part may take a `share` (a derived row, printed in brackets after its
+     value), which needs the bar's `ref` and is checked as a pie slice's share. Two splits of different wholes go in separate
      charts, so a shared part style never implies they're the same money. Why: `adr/20261204-0600-stacked-bar-parts.md`.
      A trend over time is a line chart (`kind: line`): `x` labels (at least 3), an `x_label`, and one to four `series`,
      each a `label` (at most 24 characters, shown at the line's end) and one `points` entry per x label, a row or `null`
@@ -124,8 +130,10 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
    `analysis/derived/*.csv`, whose rows name their `inputs`, and `analysis/updates.csv`, whose rows name their PR. In `analysis/positions.csv` a new stance gets a new
    row; a wrong row is corrected in place, and the PR says what changed and why. Every row has a `venue`
    (RESEARCH.md, `positions.csv`). Why: `adr/20261201-0646-positions-corrected-in-place.md`. Stances and proposals go in
-   `positions.csv` and `proposals.csv`, never as a section or list anywhere on a topic page (Our analysis gives one
-   sentence on where they stand at most; `make check` warns on a heading or bold-lead bullet that names them): each topic page lists the rows on its `mechanisms` in a generated "Positions on record" card
+   `positions.csv` and `proposals.csv`. A topic page never has a section or list of who holds which stance (Our analysis
+   gives one sentence on where they stand at most; `make check` warns on a heading or bold-lead bullet that names
+   positions or stances). It may have a section that explains what bills and proposals would change (`STYLE.md`, "Bills
+   and proposals"). Each topic page lists the rows on its `mechanisms` in a generated "Positions on record" card
    (`adr/20261220-1241-topic-positions-from-the-csvs.md`).
 10\. **Independent fact-check before a PR is ready.** When a session adds research (new or changed files in
     `analysis/`, new news records, new quotes), it starts a separate fact-checker agent before asking for a merge.
@@ -133,7 +141,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
     or notes on what's uncertain. It reports only (no edits, pushes or GitHub comments). A second fresh reviewer checks consistency with the rest of the archive and
     fairness of framing, and a third checks clarity against `STYLE.md`
     (`.claude/plugins/fund-oregon-schools/skills/fos-work-issue/reviewers/`). When a topic's `## Analysis` changes,
-    a page editor reads the whole page against `STYLE.md`, "Length" and "Status sections", once, before the three. Checklist: every quote verbatim,
+    a page editor reads the whole page against `STYLE.md`, "A topic page's opening", "Length", "Bills and proposals" and "Status sections", before the three (how often: `steps/review.md`). Checklist: every quote verbatim,
     correctly attributed and on the cited page; every factual sentence supported by its citation without
     overstatement; news summaries in own words, quotes under 25 words; nothing in the wrong section (an inference
     among source facts, or a calculation shown as a source figure instead of a DER row), "Analysis:" kept apart from
@@ -166,8 +174,9 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
 - `analysis/mechanisms.csv`, `proposals.csv`, `bills.csv`, `positions.csv` — the model (mechanisms with baselines, proposals with formality, bills, dated stances keyed to mechanisms; `RESEARCH.md`, "The model"). Open questions are research issues on GitHub, not files
 - `analysis/people/people.csv` — everyone with a role in the budget (`id` used by proposals and positions)
 - `analysis/data/*.csv` — SSF history, QEM gap, forecasts, reserves: values copied from sources only (or same-row sums, above)
+- `analysis/data/bill_status/<session>.json` — where each education bill of that session stands, written daily by `tools/olis_bills.py` (never by hand). Its status, steps and committee are our reading of the Legislature's history entries: cite an archived source for a bill, not this file
 - `analysis/derived/<topic>.csv` — every value we calculated, written by `tools/derive_<topic>.py` (never by hand)
-- `analysis/visuals/<id>.json` — charts (`kind: bars`, `kind: pie`, `kind: line`, `kind: calendar` for dated steps and `kind: sankey` for money between accounts, drawn with the site's own CSS) and diagrams (`kind: flow`; `kind: steps` for a worked example; `kind: conditions` for a rule's all/any conditions): each
+- `analysis/visuals/<id>.json` — charts (`kind: bars`, `kind: pie`, `kind: line`, `kind: calendar` for dated steps and `kind: sankey` for money between accounts, drawn with the site's own CSS) and diagrams (`kind: flow`, where a box may carry an `icon` from `icons.js` and a cited `stop`, a line inside it on where a path can end, and an arrow into another row a short `tag` (20 characters at most) naming its branch, drawn beside its head (`adr/20261224-1741-flow-stop-lines.md`); a flow or worked example is titled by the process it shows ("How a bill becomes law"), and the other kinds by their takeaway; `kind: steps` for a worked example; `kind: conditions` for a rule's all/any conditions): each
   has its own page at `/visuals/<id>/` with a generated text version, its notes and its sources (all listed at
   `/visuals/`); `id` columns in
   `analysis/data/*.csv` exist for the rows visuals point to

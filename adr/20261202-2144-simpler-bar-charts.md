@@ -2,6 +2,7 @@
 
 Status: accepted (2026-12-02, PR #263). Supersedes [20261201-2302-bars-in-panels-without-charts-css.md](20261201-2302-bars-in-panels-without-charts-css.md).
 Amended by [20261204-1509-pie-charts-with-our-own-css.md](20261204-1509-pie-charts-with-our-own-css.md) (a second renderer, for pies, with a key)
+and [20261226-0142-labels-on-the-bars.md](20261226-0142-labels-on-the-bars.md) (a chart with no stacked bar: labels on the bars, no gridlines)
 
 ## Context
 The panel design (20261201-2302) put a key, panel frames, a note under every bar, our sums under two bars and a dashed

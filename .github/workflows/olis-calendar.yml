@@ -8,7 +8,7 @@ name: olis-calendar
 on:
   workflow_dispatch:
   schedule:
-    - cron: "23 15 * * *"   # daily ~7-8am Pacific (meetings are posted about five days ahead); Mondays it runs after fetch-sources' weekly refresh (14:17 UTC)
+    - cron: "53 4 * * *"   # backup, ~8:53pm PST or hours later (adr/20261225-0740); meetings are posted about five days ahead
 
 permissions:
   contents: read   # the branch is pushed with the deploy key, not this token
@@ -21,7 +21,27 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # A Cloudflare cron starts this workflow on time; the schedule works only on an evening without a started run.
+  due:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      run: ${{ steps.due.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: due
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/backup_run_due.py olis-calendar.yml > due.txt
+          tee -a "$GITHUB_OUTPUT" < due.txt
+
   calendar:
+    needs: due
+    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.due.outputs.run == 'true') }}
     runs-on: ubuntu-latest
     env:
       BRANCH: calendar/olis
@@ -71,13 +91,13 @@ jobs:
           git add analysis/timeline.md sources
           # the open PR already shows these rows: no push, so no daily commit or check run when nothing changed
           if [ -n "$n" ] && git diff --cached --quiet FETCH_HEAD -- analysis/timeline.md sources; then echo "PR #${n} already current"; exit 0; fi
-          git commit -q --allow-empty -m "timeline: upcoming committee meetings from OLIS, $(date -u +%F)"
+          git commit -q --allow-empty -m "timeline: upcoming committee meetings from OLIS, $(TZ=America/Los_Angeles date +%F)"
           # The branch is the bot's own: each run rebuilds it from main, so an open PR shows the latest rows.
           git push -q --force origin "$BRANCH"
           if [ -z "$n" ]; then
             body="Rows from the daily olis-calendar Action: upcoming meetings of the Ways and Means committee and its Education Subcommittee, the Senate and House Education committees, and the revenue committees' forecast meetings, each cited to its archived OLIS agenda, or to the meeting record and ending \"agenda not posted yet\" (counted as key) until the agenda is posted. A row ends with \"(minor: ...)\" when no agenda item is on K-12 funding.
 
-          Check each row's key or minor call against its agenda, edit the branch if needed, and merge. Each morning's run rebuilds this branch from main, unless someone else's commit is on top: then it leaves the branch alone until the PR merges. Later runs keep your call: a row that's key on main stays key, and one you mark \"(minor: <your reason>)\" stays minor. How it works: adr/20261218-1246-olis-calendar-action.md, RUNBOOK (\"Committee meetings on the timeline\")."
+          Check each row's key or minor call against its agenda, edit the branch if needed, and merge. Each evening's run rebuilds this branch from main, unless someone else's commit is on top: then it leaves the branch alone until the PR merges. Later runs keep your call: a row that's key on main stays key, and one you mark \"(minor: <your reason>)\" stays minor. How it works: adr/20261218-1246-olis-calendar-action.md, RUNBOOK (\"Committee meetings on the timeline\")."
             n=$(gh api "repos/${GITHUB_REPOSITORY}/pulls" -f head="$BRANCH" -f base=main \
               -f title="Timeline: upcoming committee meetings from OLIS" -f body="$body" --jq .number)
             gh api --silent "repos/${GITHUB_REPOSITORY}/issues/${n}/labels" -f "labels[]=needs-human" -f "labels[]=no-update"

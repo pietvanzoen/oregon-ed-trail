@@ -21,6 +21,39 @@ describe("bars", () => {
     const list = renderVisual(fixture(v), "b", true).split('<ul class="viz-fn">')[1];
     for (const t of ["A: $10 million.", "B: $20 million.", "C: $30 million."]) assert.ok(list.includes(t), t);
   });
+  it("puts the label on the bar, and the longest bar fills the row", () => {
+    const v = bars({ label: "A", ref: "data/t/1" }, { label: "B", ref: "data/t/2" });
+    const html = renderVisual(fixture(v), "b", true);
+    assert.match(html, /<table class="viz-rows" role="table" aria-label="Bars">/);
+    // 10 and 20: the longest is the whole row and the other is half of it
+    assert.deepEqual(
+      [...html.matchAll(/--size:([\d.]+)/g)].map((m) => m[1]),
+      ["0.5000", "1.0000"],
+    );
+    assert.doesNotMatch(html, /Gridlines/);
+  });
+  it("keeps table roles, which the CSS display values can drop, in both layouts", () => {
+    const parts = [
+      { label: "x", ref: "data/t/1" },
+      { label: "y", ref: "data/t/2" },
+    ];
+    for (const bar of [
+      { label: "A", ref: "data/t/1" },
+      { label: "S", parts },
+    ]) {
+      const html = renderVisual(fixture(bars(bar)), "b", true);
+      const roles = [...html.matchAll(/ role="(\w+)"/g)].map((m) => m[1]);
+      const header = ["rowgroup", "row", "columnheader", "columnheader"];
+      assert.deepEqual(roles, ["table", ...header, "rowgroup", "row", "rowheader", "cell"]);
+    }
+  });
+  it("drops the unit the unit line gives from the value on show, and keeps it for screen readers", () => {
+    const fx = fixture({ ...bars({ label: "A", ref: "data/c/a" }), unit: "students", subtitle: "Students." });
+    fx.dataRows["data/c/a"] = { id: "a", value: "2000", unit: "students", source: "[SRC:t.pdf p.9]" };
+    assert.match(renderVisual(fx, "b", true), /<td role="cell">2,000<span class="vh"> students<\/span><\/td>/);
+    fx.visuals.b.subtitle = "All districts."; // the unit line doesn't name the unit, so the value does
+    assert.match(renderVisual(fx, "b", true), /<td role="cell">2,000 students<\/td>/);
+  });
   it("sizes a stacked bar from the sum of its parts", () => {
     const v = bars(
       {
@@ -35,6 +68,46 @@ describe("bars", () => {
     // the stack is 10 + 20 = 30, the longest bar, so the scale tops out at 30 and B is 20/30 of it
     const sizes = [...renderVisual(fixture(v), "b", true).matchAll(/--size:([\d.]+)/g)].map((m) => m[1]);
     assert.deepEqual(sizes, ["1.0000", "0.6667"]);
+  });
+  it("shows a part's share beside its value, and counts from 0, not $0", () => {
+    const fx = fixture({ id: "b", kind: "bars", title: "Bars", column: "value", unit: "students" });
+    fx.dataRows["data/c/all"] = { id: "all", value: "30", unit: "students", source: "[SRC:t.pdf p.9]" };
+    fx.dataRows["data/c/x"] = { id: "x", value: "10", unit: "students", source: "[SRC:t.pdf p.8]" };
+    fx.dataRows["data/c/y"] = { id: "y", value: "20", unit: "students", source: "[SRC:t.pdf p.7]" };
+    fx.dataRows["data/c/xs"] = { id: "xs", value: "33.3", unit: "percent", source: "[SRC:t.pdf p.6]" };
+    const v = {
+      ...fx.visuals.b,
+      bars: [
+        {
+          label: "All",
+          ref: "data/c/all",
+          parts: [
+            { label: "x", ref: "data/c/x", share: "data/c/xs" },
+            { label: "y", ref: "data/c/y" },
+          ],
+        },
+      ],
+    };
+    fx.visuals.b = v;
+    const html = renderVisual(fx, "b", true);
+    assert.match(html, /<span>x: 10 students \(33\.3%\)<\/span>/);
+    assert.match(html, /<span>y: 20 students<\/span>/);
+    assert.match(html, /Parts: x, 10 students \(33\.3%\); y, 20 students\./);
+    assert.match(html, /, from 0\.<\/p>/);
+    assert.ok(findVisualTags(fx, v).includes("[SRC:t.pdf p.6]")); // the share's row is a source too
+  });
+  it("prints a share as a percent whatever its row's unit, and a tiny one as <0.1%", () => {
+    const fx = fixture();
+    fx.dataRows["data/c/s"] = { id: "s", value: "80", unit: "", source: "[SRC:t.pdf p.5]" };
+    fx.dataRows["data/c/z"] = { id: "z", value: "0.0", unit: "percent", source: "[SRC:t.pdf p.4]" };
+    const parts = [
+      { label: "x", ref: "data/t/1", share: "data/c/s" },
+      { label: "y", ref: "data/t/2", share: "data/c/z" },
+    ];
+    fx.visuals.b = bars({ label: "All", ref: "data/t/3", parts });
+    const html = renderVisual(fx, "b", true);
+    assert.match(html, /x: \$10 million \(80%\)/);
+    assert.match(html, /y: \$20 million \(&#60;0\.1%\)/);
   });
   it("throws on a row that isn't there", () =>
     assert.throws(() => renderVisual(fixture(bars({ label: "A", ref: "data/t/9" })), "b", true), /no row data\/t\/9/));

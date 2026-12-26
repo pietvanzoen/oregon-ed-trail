@@ -5,18 +5,17 @@ import { buildCsvFile } from "../../../assets/calculator-csv.js";
 import {
   buildGroups,
   buildOutsideRow,
-  buildShareGroups,
+  buildStudentRows,
+  CAP_VALUES,
   computeCapCost,
   computeOnTopAdded,
   computeWeightEffects,
   countStudents,
   formatCapValue,
   getLocaleName,
-  getShareGroups,
   getSizeGroup,
   getWeightBounds,
   LOCALE_NAMES,
-  SHARE_KEYS,
   SIZE_NAMES,
 } from "../../../assets/calculator-results.js";
 import {
@@ -30,9 +29,9 @@ import {
   renderExample,
   renderGroups,
   renderRow,
+  renderStudentRows,
   renderStudents,
   renderWeightEffectsTable,
-  SHARE_NAMES,
 } from "../../../assets/calculator-view.js";
 import { escapeHtml } from "../../../assets/html.js";
 import { computeSum, KEYS, LAW_CAP } from "../../../assets/ssf-formula.js";
@@ -160,56 +159,51 @@ function renderEffectsPanel(p, model) {
   )}${renderWeightEffectsTable(effects, "calc-effects")}</details>`;
 }
 
-// a group table in its own details, closed until opened; withStudents adds the share tables' column of each group's
-// share of the state's students; note goes under the table
-function renderGroupTable(id, caption, first, rows, withStudents = false, note = "") {
-  return `<details class="viz-fns calc-group"><summary id="${id}-h">${caption}</summary><section class="scroll" tabindex="0" aria-labelledby="${id}-h"><table class="calc-groups" aria-labelledby="${id}-h"><thead><tr><th scope="col">${first}</th><th scope="col">Districts</th>${withStudents ? '<th scope="col">Share of state\'s students</th>' : ""}<th scope="col">Get more</th><th scope="col">Get less</th><th scope="col">No change</th><th scope="col">Total change</th><th scope="col">Change, % of funding</th></tr></thead><tbody id="${id}">${renderGroups(rows)}</tbody></table></section>${note}</details>`;
+// a table under its own heading; head: its column names; body: its rows; note goes under the table
+function renderGroupTable(id, caption, head, body, note = "") {
+  const cells = head.map((h) => `<th scope="col">${h}</th>`).join("");
+  return `<h3 id="${id}-h">${caption}</h3><section class="scroll" tabindex="0" aria-labelledby="${id}-h"><table class="calc-groups" aria-labelledby="${id}-h"><thead><tr>${cells}</tr></thead><tbody id="${id}">${body}</tbody></table></section>${note}`;
 }
+const STUDENT_HEAD = ["Students", "Count", "Median", "Average", "More", "Less"];
+// the size and locale tables' columns, after the first
+const GROUP_HEAD = ["Districts", "Get more", "Get less", "No change", "Total change", "Change, % of funding"];
 
-// a table per share grouping: poverty, English learners, special education
-function renderShareTables(districts, rows) {
-  return SHARE_KEYS.map((k) => {
-    const { column, short, about } = SHARE_NAMES[k];
-    const note = `<p class="calc-hint">${about}; a district's share is that count divided by its resident students (ADMr), both for 2026-27. Cut points are rounded to two decimals. Districts are sorted by that share and cut into four quarters of about equal resident students; a district goes wholly into the quarter that holds the middle of its students.</p>`;
-    return renderGroupTable(
-      `calc-by-${k}`,
-      `By ${short}`,
-      column,
-      buildShareGroups(rows, getShareGroups(districts, k)),
-      true,
-      note,
-    );
-  }).join("");
-}
-
-// "Who gains and loses" under the chart: the tables by kind of district, in one details, closed until opened
+// "Who gains and loses" under the chart: the tables by kind of student and of district
 function renderGroupDetails(p, B, districts, rows) {
   const bySize = districts.map((d) => getSizeGroup(d.admr.cur));
   const byLocale = districts.map((d) => getLocaleName(d.locale));
   const unplaced = districts.filter((_d, i) => !byLocale[i] || !bySize[i]).map((d) => d.name);
   if (unplaced.length) throw new Error(`formula calculator: no size or locale for ${unplaced.join(", ")}`);
   return (
-    `<div id="calc-tables">` +
     p.render(
-      `Each district's change, added up by kind of district: by size, in resident students (ADMr) in 2026-27 ${B}, and by the locale type the National Center for Education Statistics gives each district [SRC:reference/nces/2024-25_edge-geocode-public-lea.zip]. The last three tables add it up by each district's share of students in poverty, English learners and special education (see the note under each table). Change, % of funding is the group's total change as a share of its formula funding, the state grant plus local revenue. Counts include changes that round to $1 or more.`,
+      `The first table follows students: the change in their districts, per student (see the note under it). The other two add each district's change up by kind of district: by size, in resident students (ADMr) in 2026-27 ${B}, and by the locale type the National Center for Education Statistics gives each district [SRC:reference/nces/2024-25_edge-geocode-public-lea.zip]. Change, % of funding is the group's total change as a share of its formula funding, the state grant plus local revenue.`,
       "tools/formula-calculator",
     ) +
-    `<p hidden><button type="button" id="calc-open-all" class="btn btn-2" aria-controls="calc-tables">Open all tables</button></p>` +
-    renderGroupTable("calc-by-size", "By size", "Resident students", buildGroups(rows, bySize, SIZE_NAMES)) +
+    renderGroupTable(
+      "calc-by-student",
+      "By kind of student",
+      STUDENT_HEAD,
+      renderStudentRows(buildStudentRows(rows, districts)),
+      `<p class="calc-hint">The money goes to the district, not to the student: Median and Average are per student, from each district's change divided by its resident students (ADMr). The median is the change in the district of the middle student of that kind, so a few large changes can't pull it, and it often lands on one large district; the average counts every student. More and Less are the shares of those students in districts that get more or less.</p>`,
+    ) +
+    renderGroupTable(
+      "calc-by-size",
+      "By district size",
+      ["Resident students", ...GROUP_HEAD],
+      renderGroups(buildGroups(rows, bySize, SIZE_NAMES)),
+    ) +
     renderGroupTable(
       "calc-by-locale",
-      "By locale type",
-      "Locale type",
-      buildGroups(rows, byLocale, LOCALE_NAMES),
-      false,
+      "By district locale type",
+      ["Locale type", ...GROUP_HEAD],
+      renderGroups(buildGroups(rows, byLocale, LOCALE_NAMES)),
       p
         .render(
           `NCES sorts schools into 12 locales, such as large city or rural fringe, in four types: city, suburb, town and rural [SRC:reference/nces/edge-geocode-public-techdoc.pdf p.10]. A district gets the locale of the schools that enroll a majority of its students, not of where the district sits. If no single locale has a majority but one type does, such as rural, the district gets that type's locale with the most students, such as rural fringe. Otherwise it gets the locale with the largest share of its schools, weighted by enrollment [SRC:reference/nces/edge-geocode-public-techdoc.pdf p.10]. This table groups districts by locale type. A large district can span several types [SRC:reference/nces/edge-geocode-public-techdoc.pdf p.10].`,
           "tools/formula-calculator",
         )
         .replace("<p>", '<p class="calc-hint">'),
-    ) +
-    `${renderShareTables(districts, rows)}</div>`
+    )
   );
 }
 
@@ -240,7 +234,7 @@ export function buildToolPages(ctx, pages) {
   const p = new Page(ctx, "tool:formula-calculator", URL_PATH, "State School Fund formula calculator");
   const smallField = `<div class="calc-field"><label for="w-small">${LABELS.small}</label><input id="w-small" name="small" type="number" min="${getWeightBounds("small")[0]}" max="${getWeightBounds("small")[1]}" step="0.1" value="1" inputmode="decimal" aria-describedby="w-small-hint w-small-error"><p id="w-small-hint" class="calc-hint">Scales the set amounts the law adds for remote small elementary schools and small high schools, from 0.5 to 2. Current law: 1.00, at which they add ${Math.round(students.small).toLocaleString("en-US")} weighted students to the 2026-27 count.</p><p id="w-small-diff" class="calc-delta"></p><p id="w-small-error" class="calc-error" aria-live="polite"></p></div>`;
   // the special education cap, from 11% to 20% or none (#396)
-  const capOptions = [...Array.from({ length: 10 }, (_, i) => [String(11 + i), `${11 + i}%`]), ["none", "No cap"]]
+  const capOptions = CAP_VALUES.map((v) => [v, v === "none" ? "No cap" : `${v}%`])
     .map(([v, label]) => `<option value="${v}"${v === formatCapValue(LAW_CAP) ? " selected" : ""}>${label}</option>`)
     .join("");
   const overCap = model.districts.filter((d) => d.iep.cur.child > d.counts.cur.sped).length;
@@ -262,7 +256,7 @@ export function buildToolPages(ctx, pages) {
 The results are our own illustrative calculation, not department figures. Student counts stay as the department counted them; only the weights and the special education cap change.`,
       "tools/formula-calculator",
     ) +
-    `<h2>Weights and cap to try</h2><div id="calc-form" class="calc-form">${form}<p class="calc-actions"><button type="button" id="calc-reset" class="btn btn-2">Back to current law</button></p></div>` +
+    `<h2>Weights and cap to try</h2><div id="calc-form" class="calc-form">${form}<p class="calc-actions"><button type="button" id="calc-reset" class="btn btn-2">${renderIcon("reset")}Back to current law</button></p></div>` +
     `<details class="calc-why"><summary>Why only these weights?</summary>${p.render(
       `These five are the only per-student weights the department prints with a student count for every district ${B}. Special education here includes students the department approved above the 11% cap, which has its own box. The law gives 0.25 to students in poverty, in foster care and in facilities for neglected and delinquent children in one term, but counts poverty from Census Bureau data and the other two from the Department of Human Services ${ORS}. The department prints poverty on its own line and the other two together ${B}, so each line has its own box.
 
@@ -277,6 +271,8 @@ The results are our own illustrative calculation, not department figures. Studen
     `<div><dt>${renderIcon("up", "i calc-i-up")}Money shifted</dt><dd><span id="calc-gain">$0</span><span class="calc-hint"><span id="calc-gain-pct">0.00%</span> of the ${billions(model.pot)} the formula shares in 2026-27.</span></dd></div>` +
     `<div><dt>${renderIcon("down", "i calc-i-down")}Cost to hold every district harmless</dt><dd><span id="calc-hold">$0</span><span class="calc-hint">What the state would add, on top of the formula, so no district gets less than the department's estimate.</span></dd></div>` +
     `<div><dt>Districts</dt><dd><span id="calc-counts">0 more, 0 less</span><span class="calc-hint"><span id="calc-none">${base.rows.length}</span> with no change.</span></dd></div></dl><p id="calc-say" class="vh" aria-live="polite"></p>` +
+    `<p class="calc-actions"><button type="button" id="calc-share" class="btn btn-2 btn-blue">${renderIcon("send")}Share this calculation</button> <button type="button" id="calc-csv" class="btn btn-2 btn-line">${renderIcon("download")}Download as CSV</button> <span id="calc-share-status" class="calc-hint" role="status"></span></p>` +
+    `<p class="calc-hint">The file has a row for every district and a column for every step of the worked example further down, at the weights and cap you set. <a href="${URL_PATH}${current.name}" download>Download the current-law file</a>, which works without JavaScript. A spreadsheet set to use a comma for decimals may misread the numbers.</p>` +
     `<div class="calc-notes">${p.render(
       `**One school year.** These figures are for 2026-27, the second year of the 2025-27 budget. The Legislature sets the State School Fund for two years: ${billions(state.ssf_2025_27)} for school districts and education service districts in 2025-27, split 49/51 between the years, so ${billions(state.ssf_2026_27)} in 2026-27 ${E} [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.2]. The formula's total also counts local revenue, mostly property taxes.
 
@@ -284,6 +280,8 @@ Weights don't change the formula's total, ${formatUsd(model.pot)} (<a href="#the
       "tools/formula-calculator",
     )}</div>` +
     `<h2>Who gains and loses</h2>` +
+    // the summary isn't a live region: calc-say stays the one spoken summary
+    `<div id="calc-compare" hidden></div><p class="calc-hint">Counts include changes that round to $1 or more.</p>` +
     `<figure class="calc-fig"><figcaption><strong>Each district's change, as a share of its funding.</strong><span class="calc-hint">One dot per district with a grant, sized by resident students; dots stack where they would overlap. Funding is the state grant plus local revenue. Blue gets more and orange less: a district gets more when your weights raise its weighted student count faster than the state average. The table further down lists every district.</span></figcaption><div id="calc-scatter"></div></figure>` +
     renderGroupDetails(p, B, model.districts, base.rows) +
     `<h2>District by district</h2>` +
@@ -341,8 +339,6 @@ The tables below show one district's students, the weight each group gets and th
         model.ratio,
       ),
     )}</tbody></table></section>` +
-    `<p class="calc-actions"><button type="button" id="calc-csv" class="btn btn-2">Download this calculation (CSV)</button></p>` +
-    `<p class="calc-hint">The file has a row for every district and a column for every step above, at the weights and cap you set. <a href="${URL_PATH}${current.name}" download>Download the current-law file</a>, which works without JavaScript. A spreadsheet set to use a comma for decimals may misread the numbers.</p>` +
     p.render(
       `## Method and data
 
@@ -369,7 +365,7 @@ The [method page](${METHOD_URL}) gives [every step as a spreadsheet formula](${M
   const capDock = `<p class="calc-dock-f"><label for="d-cap">Special education cap</label><select id="d-cap" data-k="cap">${capOptions}</select></p>`;
   const dock = dockField(DOCK[0]) + capDock + DOCK.slice(1).map(dockField).join("");
   Object.assign(p, {
-    sideEnd: `<section class="box side-box calc-dock" aria-labelledby="dock-h"><h2 class="side-title" id="dock-h">Change weights and cap</h2><div id="calc-dock">${dock}</div><p class="calc-dock-f"><button type="button" id="calc-dock-reset" class="btn btn-2">Back to current law</button></p></section>`,
+    sideEnd: `<section class="box side-box calc-dock" aria-labelledby="dock-h"><h2 class="side-title" id="dock-h">Change weights and cap</h2><div id="calc-dock">${dock}</div><p class="calc-actions calc-dock-a"><button type="button" id="calc-dock-reset" class="btn btn-2">${renderIcon("reset")}Reset</button><button type="button" id="calc-dock-share" class="btn btn-2 btn-blue btn-icon" aria-label="Share this calculation" data-tip="Share this calculation">${renderIcon("send")}</button><button type="button" id="calc-dock-csv" class="btn btn-2 btn-line btn-icon" aria-label="Download as CSV" data-tip="Download as CSV">${renderIcon("download")}</button><span id="calc-dock-status" class="calc-hint" aria-hidden="true"></span></p></section>`,
     sourceFile: [DATA, STATE, IDS, "site-11ty/src/assets/ssf-formula.js"],
     seo: "Oregon school funding formula calculator",
     description:

@@ -1,15 +1,16 @@
 name: watch-sources
 
-# Finds new school-funding press releases and bills, and education committee hearings, on the feeds in
+# Finds new school-funding press releases, newsletters, bills and officials' videos, and education and budget committee hearings, on the feeds in
 # watch/feeds.csv and archived documents whose text changed in the weekly refresh (tools/watch_sources.py), adds them to the open
 # `watch-digest` issue (or opens one), and commits watch/seen.txt. Triage of the digest happens in a separate
-# session (RUNBOOK, "Watched feeds"). Runs on GitHub's runners because cloud sandboxes usually can't reach
-# oregon.gov or oregonlegislature.gov.
+# session (RUNBOOK, "Watched feeds"). Then refreshes the session's file in analysis/data/bill_status/, where each education bill stands
+# (tools/olis_bills.py; RUNBOOK, "Bill status"), and pushes it to main without review. Runs on GitHub's runners because
+# cloud sandboxes usually can't reach oregon.gov or oregonlegislature.gov.
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "43 16 * * *"   # daily ~8-9am Pacific; on Mondays after fetch-sources' weekly refresh (14:17 UTC)
+    - cron: "37 4 * * *"   # backup, ~8:37pm PST or hours later (adr/20261225-0740); Monday evening's run follows fetch-sources' weekly refresh (Mon 14:17 UTC)
 
 permissions:
   contents: write
@@ -20,27 +21,51 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # A Cloudflare cron starts this workflow on time; the schedule works only on an evening without a started run.
+  due:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      run: ${{ steps.due.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: due
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/backup_run_due.py watch-sources.yml > due.txt
+          tee -a "$GITHUB_OUTPUT" < due.txt
+
   watch:
+    needs: due
+    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.due.outputs.run == 'true') }}
     runs-on: ubuntu-latest
     steps:
       # The deploy key lets the seen-list commit reach main (adr/20261121-1525-fetch-bot-pushes-with-deploy-key.md).
       - uses: actions/checkout@v4
         with:
           ssh-key: ${{ secrets.FETCH_DEPLOY_KEY }}
+      # Logged on every run, so the addresses the Legislature's site refuses (HTTP 403) can be compared with those it allows.
+      - name: Log this runner's IP address
+        run: curl -sS -m 10 https://checkip.amazonaws.com || true
       - name: Find new items
         id: watch
         continue-on-error: true   # still post and record what was found; the last step fails the job
-        run: python3 tools/watch_sources.py --out digest.md
+        run: python3 tools/watch_sources.py --out digest.md --measures measures.json
       # Posted before the seen-list is committed, so a failed post doesn't drop items.
       - name: Add to the digest issue
         if: hashFiles('digest.md') != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          printf '\n_Found %s by the watch-sources Action. Triage: RUNBOOK, "Watched feeds"._\n' "$(date -u +%F)" >> digest.md
+          printf '\n_Found %s by the watch-sources Action. Triage: RUNBOOK, "Watched feeds"._\n' "$(TZ=America/Los_Angeles date +%F)" >> digest.md
           # Hearing MP3 links are copied from the player by hand (adr/20261218-1506-hearing-audio-links-by-hand.md); the mention emails the owner.
-          if grep -q '^### New hearings' digest.md; then
-            sed -i "1i @${GITHUB_REPOSITORY_OWNER}: new hearings listed (copy the MP3 link of any worth keeping from its player into the queue).\n" digest.md
+          # Videos are saved on the owner's Mac (tools/save_youtube.py), so they get the mention too.
+          if grep -q '^### New \(hearings\|videos\)' digest.md; then
+            sed -i "1i @${GITHUB_REPOSITORY_OWNER}: new hearings or videos listed. For any worth keeping, copy a hearing's MP3 link from its player into the queue, or save a video with tools/save_youtube.py (RUNBOOK, \"Hearing video\").\n" digest.md
           fi
           # GitHub caps a comment at 65,536 characters; the first run on a session's filed bills can pass that
           split -C 59000 -d digest.md digest-part-
@@ -52,7 +77,7 @@ jobs:
             if [ -n "$n" ]; then
               gh api "repos/${GITHUB_REPOSITORY}/issues/${n}/comments" -F "body=@${part}" --jq .html_url
             else
-              n=$(gh api "repos/${GITHUB_REPOSITORY}/issues" -f title="Watch digest from $(date -u +%F)" \
+              n=$(gh api "repos/${GITHUB_REPOSITORY}/issues" -f title="Watch digest from $(TZ=America/Los_Angeles date +%F)" \
                 -F "body=@${part}" -f "labels[]=watch-digest" --jq .number)
             fi
           done
@@ -64,8 +89,30 @@ jobs:
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git commit -q -m "watch: record seen items [skip ci]"
           git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}"
+      # Neither this nor the digest can hold the other up. No measures.json: the feed failed above.
+      - name: Refresh the bills' status
+        id: bills
+        if: ${{ !cancelled() && hashFiles('measures.json') != '' }}
+        continue-on-error: true
+        run: python3 tools/olis_bills.py --measures measures.json
+      # No [skip ci]: a push with the deploy key starts the site build, so the site shows the new status.
+      - name: Commit the bills' status
+        if: ${{ !cancelled() && steps.bills.outcome == 'success' }}
+        run: |
+          git config user.name "watch-sources bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis/data/bill_status/
+          if git diff --cached --quiet; then echo "bill status unchanged"; exit 0; fi
+          git commit -q -m "bills: status refreshed $(TZ=America/Los_Angeles date +%F)"
+          # --autostash: if the digest failed, watch/seen.txt is changed but not committed
+          git pull -q --rebase --autostash origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Fail if the bills' status couldn't be refreshed
+        if: ${{ !cancelled() && steps.bills.outcome == 'failure' }}
+        run: |
+          echo "::error::Bill status not refreshed, so the site keeps the last good data and its date. The Refresh step log says why (RUNBOOK, \"Bill status\")."
+          exit 1
       - name: Fail if a feed couldn't be read
-        if: steps.watch.outcome == 'failure'
+        if: ${{ !cancelled() && steps.watch.outcome == 'failure' }}
         run: |
           echo "::error::Some feeds couldn't be read (listed in the Find new items step log). Check the URL in watch/feeds.csv or the page's layout."
           exit 1

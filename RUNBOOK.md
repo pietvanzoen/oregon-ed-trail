@@ -35,7 +35,7 @@ gain lines, every new manifest URL (and where it redirected) is on a host `check
 fetched on the branch. Anything else waits for the maintainer, with the reasons in the run summary. To hold a labelled PR, remove `vetted` and turn off auto-merge (the PR page's "Disable auto-merge"). A label older than the head commit's
 push is ignored (the run says so): vet the new commit and add the label again. A push after
 labelling removes the label, and the ruleset's "dismiss stale approvals on push" drops the approval (keep it on).
-The watch-triage run never adds it. Why: `adr/20261218-1704-auto-merge-vetted-source-prs.md`.
+The watch-triage run adds it by the same rule. Why: `adr/20261218-1704-auto-merge-vetted-source-prs.md`, `adr/20261221-2300-watch-triage-prs-merge-when-vetted.md`.
 
 Setup (maintainer, once): Settings → General → "Allow auto-merge"; Settings → Environments → new environment
 `source-auto-merge` with deployment branches limited to `main` and a secret `SOURCES_APPROVE_TOKEN` (the approving
@@ -46,10 +46,11 @@ account's token, pull requests: write on this repo only); a `vetted` label. The 
 GitHub won't merge a PR with a conflict, and its merge button ignores `merge=union` (`.gitattributes`), so two PRs
 that each add a row to `analysis/updates.csv`, the glossary, the queue or the manifest would block each other. After
 each push to `main`, and hourly, the `merge-main-into-prs` Action merges `main` into every open PR GitHub marks as
-conflicting, with git (where union applies), reruns `make derive`, and pushes with `FETCH_DEPLOY_KEY` so the PR's
+conflicting, with git (where union applies, and two bumps of the plugin's version become a new one, a patch step above both:
+`make merge-driver`, `tools/merge_plugin_version.py`), reruns `make derive`, and pushes with `FETCH_DEPLOY_KEY` so the PR's
 checks rerun. Run it by hand from the Actions tab (`workflow_dispatch`). A conflict git can't resolve gets the
 `merge-conflict` label, which the next run removes once the PR merges cleanly: merge `main` into the branch
-yourself. The push, like any, removes a `vetted` label and dismisses an approval. Why: `adr/20261219-1305-union-merge-for-append-only-files.md`.
+yourself. The push, like any, removes a `vetted` label and dismisses an approval. Why: `adr/20261219-1305-union-merge-for-append-only-files.md`, `adr/20261224-2100-merge-driver-for-plugin-version.md`.
 
 ## Weekly refresh
 The Action re-fetches everything on Monday mornings. A changed document keeps its old copy in `<dir>/_prior/`
@@ -59,33 +60,77 @@ served as a normal response): it fails the same way and is never saved over the 
 budget link, then queue the budget PDFs themselves.
 
 ## Watched feeds
-The `watch-sources` Action runs daily (`tools/watch_sources.py`). It reads the feeds in `watch/feeds.csv`, keeps new
-press releases and bills that match a school-funding keyword (in the title or description; a bill's catch line or
+The `watch-sources` Action runs every evening, Pacific time (`tools/watch_sources.py`). A Cloudflare cron starts it, with
+GitHub's own schedule as the backup (`adr/20261225-0740-evening-workflows-started-from-cloudflare.md`). A backup run that did the work has a warning on its page;
+it means the Worker didn't start one that evening, and several in a row that its GitHub token has probably expired. It reads the feeds in `watch/feeds.csv`, keeps new
+press releases and bills that match a keyword (school funding, plus session deadlines) (in the title or description; a bill's catch line or
 "relating to" clause) and that aren't queued yet, adds archived documents whose text
 changed in the weekly refresh, and posts them to the open issue labelled `watch-digest` (it opens one if none is
 open). Items it has looked at are listed in `watch/seen.txt`, so each one appears once.
 
 - **Add a feed:** a row in `watch/feeds.csv`: `kind` is `rss` for an RSS feed, or `links` for a page whose post links
   all contain `match` (the Governor's newsroom). Take the URL from a link on the agency's own page.
+- **Newsletters:** a `newsletters` row is a legislator's "Newsletters" list on their member site, read through
+  SharePoint's list feed: `https://www.oregonlegislature.gov/<member>/_layouts/15/listfeed.aspx?List=%7B<list id>%7D`.
+  The list id is the `ctx.listName` next to `ctx.ListTitle = "Newsletters"` (or "Offsite Newsletters") in the source
+  of the member's `Pages/news.aspx`. The feed shows only recently changed items, so an empty feed is normal. Every
+  new newsletter is listed, with no keyword filter (titles like "Happy Holidays!" say nothing; a filter can come once
+  the content is known). Members'
+  press releases need no row of their own: the Legislature's press release feed carries every member's and caucus's.
+  Rows follow the 2027 chairs of the education, budget and revenue committees and the presiding officers; change them
+  when the chairs change.
 - **Hearings:** the `hearings` row queries the Legislature's open data API for the committees named in its
-  `$filter` (House and Senate Education, Ways and Means Education) and lists each held meeting once, linked to its
+  `$filter` (House and Senate Education, Ways and Means and its Education Subcommittee, the interim Emergency Board
+  and the Joint Committee on Public Education Appropriation) and lists each held meeting once, linked to its
   Meeting Materials page (video, agenda, Recording Log). Add a committee by adding its code to the filter. The
   recording's download link has to be copied from the player by hand (see "Hearing video" below); a digest comment
   that lists new hearings starts by mentioning the repo owner, so GitHub emails them.
+- **Videos:** a `videos` row is an official's YouTube channel, read through YouTube's own feed:
+  `https://www.youtube.com/feeds/videos.xml?channel_id=<id>` (the id is `externalId` in the source of the channel's page; take
+  the channel from a link on the official's site). Every full-length video is listed with no keyword filter ("Holds Media
+  Availability" says nothing about schools); Shorts are left out. A digest comment that lists videos also mentions the
+  repo owner, who saves the ones worth keeping with `tools/save_youtube.py` (see "Hearing video" below).
+- **Changed documents:** each shows up to five changed lines, added (`+`) before removed (`-`); a long line is cut to
+  where it first differs. It's a hint: the archived texts show the whole change.
 - **Bills:** the `measures` row queries the API for every measure filed in one session and lists each one whose
   catch line or "relating to" clause matches a keyword, linked to its OLIS overview page. Presession-filed bills
   appear about two weeks before the session starts (the 2025 ones were posted Dec 31, 2024), so the first run lists
   a few hundred; the Action splits a long digest across comments. Change the `SessionKey` in the row for each new
-  session.
-- **Triage:** a scheduled session works the digest weekly by the `fos-watch-triage` skill and leaves a sources PR for
-  the maintainer to merge; by hand, the same rules apply. The digest is a list of leads, not sources. For each item: queue the document (Add a document, above),
+  session (it also sets the session of "Bill status", below). "legislative measure" is a keyword so the resolution that sets the session's deadlines is listed; its dates
+  go on the timeline by hand (below, "Not automated").
+- **Triage:** a scheduled session works the digest weekly by the `fos-watch-triage` skill and opens a sources PR that
+  merges on its own once labelled `vetted` (above); by hand, the same rules apply. The digest is a list of leads, not sources. For each item: queue the document (Add a document, above),
   add a news record, draft an issue, or drop it with one line saying why. Then comment what was done and close the
   issue; the next run opens a new one. Nothing is quoted or cited from the digest itself (CLAUDE.md rule 1).
-- **A red run** means a feed couldn't be read or listed no items: check its URL, or whether the page layout changed.
+- **A red run** at "Fail if a feed couldn't be read" means a feed couldn't be read or listed no items: check its URL, or whether the page layout changed.
+  When every feed on `www.oregonlegislature.gov` fails with `HTTP 403`, the site refused the run: it happened on Dec. 22 and 25,
+  2026, while runs on other days got through. The log shows the runner's IP address and the text of the refusal. The next run
+  that gets through lists what was missed.
+
+## Bill status
+After the digest, the `watch-sources` Action refreshes `analysis/data/bill_status/<session>.json` (`tools/olis_bills.py`,
+`adr/20261225-1247-bill-status-refresh-in-watch-sources.md`): every education bill of the session in the `measures` row of
+`watch/feeds.csv`, with its status, steps passed, last action, next meeting, sponsors, committee votes, documents and
+history from the Legislature's API. It is pushed to `main` without review, and the push starts a site build. Don't edit
+the file by hand: the next run replaces it. Each session has its own file, and the first run that finds bills for a new
+session creates it. An earlier session's file stays as its last run left it.
+
+- **Which bills:** those with a referral to Education or to Ways and Means' Education subcommittee, plus
+  `analysis/bills.csv`, plus the `include` rows of `tools/olis_bill_list.csv`, minus its `exclude` rows. Change that list
+  on a PR, with a reason on each row. Only House and Senate bills are followed, not resolutions. To drop a bill the file already has, add an `exclude` row; deleting its `include`
+  row makes the run fail, because a bill that disappears usually means the API's answer was incomplete.
+- **Past the committee deadline:** applies once the session's `first-chamber-deadline-<year>` row in
+  `analysis/data/budget_calendar.csv` is no longer `tentative` (the Legislature has adopted the dates).
+- **Hours:** the tool runs only from 5 p.m. to 6 a.m. Pacific, when the API's use agreement allows a full refresh. A run
+  that starts later leaves the file alone, with a warning on the run.
+- **A red run** at "Fail if the bills' status couldn't be refreshed": the file is unchanged. The Refresh step's log names
+  the cause: the API didn't answer (the next run retries), a bill is missing from its answer, the list of measures runs to a second page, or an action has wording
+  the tool can't place. For new wording, add or widen a pattern in `tools/olis_action_stages.csv`, or the rule in
+  `tools/olis_bills.py` if the pattern matched, with a test.
 
 ## Committee meetings on the timeline
-The `olis-calendar` Action runs every morning (`tools/olis_calendar.py`,
-`adr/20261218-1246-olis-calendar-action.md`). It reads the Legislature's open data API for meetings from two weeks before that day on (to settle
+The `olis-calendar` Action runs every evening, Pacific time (`tools/olis_calendar.py`,
+`adr/20261218-1246-olis-calendar-action.md`), started the same way as `watch-sources`. It reads the Legislature's open data API for meetings from two weeks before that day on (to settle
 early rows whose meeting has passed)
 of the Ways and Means committee and its Education Subcommittee and the Senate and House Education committees, and
 the revenue committees' forecast meetings. It archives each meeting's agenda (or, until the agenda is posted, the
@@ -203,8 +248,9 @@ Put the evidence in the quote's `context` and `confidence`, and say in the PR wh
 - If a data file or derive script changed, run `make derive` and commit `analysis/derived/`; CI reruns
   them and fails if the output differs.
 - To see the pages as readers will: `make serve` (http://localhost:8080). CI runs
-  the same build on every PR; it fails on a broken internal link, a link to a `#section` the page has no id for, a formula calculator column with no description (or a description with no column), an unknown `[[id]]`, or invalid HTML or an
-  accessibility error in the built pages (html-validate).
+  the same build on every PR; it fails on a broken internal link, a link to a `#section` the page has no id for, a formula calculator column with no description (or a description with no column), an unknown `[[id]]`, invalid HTML or an
+  accessibility error in the built pages (html-validate), or a WCAG A or AA violation axe-core finds in Chromium on
+  the pages or the calculator's states (`make a11y`).
 
 ## Search misses
 Research PRs list queries that missed a page the agent then found another way (`fos-work-issue` steps/pr.md,
