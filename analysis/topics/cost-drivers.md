@@ -144,7 +144,8 @@ rate alone in 2027-28, then fall. In September 2026 the district projected it ri
 [SRC:districts/pps/board/2026-09-01_14330795_ia-committee-pers-update.pdf p.12]. Its older pension bonds, from 2002
 and 2003, are scheduled to make their last payments in June 2028
 [SRC:districts/pps/board/2026-05-13_3997236_2026-27-proposed-budget-volume-1.pdf p.149], which fits the fall in
-2028-29. The archived documents don't show why the total rises by less than the rate.
+2028-29. [Our sources](/sources/) don't show
+why the total rises by less than the rate.
 
 ### What this means for the 2027-29 decision
 
@@ -154,12 +155,12 @@ PERS from July 2027, by roughly the size of its expiring credit, before any chan
 Budget writers start from the current service level, the state's estimate of what it costs to continue today's
 programs: $12.56 billion for the State School Fund in 2027-29 [SRC:ode/qec/2026_qem_report.pdf p.103]. It assumes
 health costs rise 3.4% a year [SRC:ode/qec/2026_qem_report.pdf p.111]. For 2025-27 it assumed a PERS rate of 20.45%
-[SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.3]. The archive doesn't have the rate it assumes for
-2027-29, so it can't say how much of the July 2027 rise the $12.56 billion covers.
+[SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.3]. We don't have the rate it assumes for
+2027-29, so we can't say how much of the July 2027 rise the $12.56 billion covers.
 
 ### Still to find
 
-The archived documents leave these open:
+Our sources leave these open:
 
 - How much of the rise in spending per student from fiscal 2013 to 2023 comes from more staff and how much from
   higher pay.
