@@ -72,7 +72,7 @@ Contact: [hello@oregonedtrail.org](mailto:hello@oregonedtrail.org)
 
 ## How it works
 
-- **Primary documents** (budgets, reports, bills, meeting materials) are most of our sources. We keep a copy of each: see [Sources](sources.md).
+- **Primary documents** (budgets, reports, bills, meeting materials) are most of our sources. We keep a copy of each document: see [Sources](sources.md).
 - **The analysis** (topics, proposals and positions, quotes, figures, timeline) cites those documents claim by claim. Every page on
   this site is built automatically from those files, so it always matches them.
 - **Citation links:** <span class="cite cite-src">Title, p.N</span> opens a state or legislative document at the cited page.

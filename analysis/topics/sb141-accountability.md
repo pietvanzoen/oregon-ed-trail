@@ -114,7 +114,7 @@ the other state mandates.
 - Which district targets the department approved, and how many districts set them.
 - The text of the State Board's May 2026 rules on meeting targets and on intensive coaching, including how much
   added money intensive coaching brings.
-- What the Governor's 2027-29 budget proposes for coaching and support under the act.
+- How much of the Governor's proposed 2027-29 budget would go to coaching and support under the act.
 - The department's report on which district reporting requirements can be cut back, eliminated or combined, due
   Dec. 15, 2026 [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.22].
 
