@@ -23,6 +23,7 @@ import {
 } from "./rows.js";
 import { renderSankey } from "./sankey.js";
 import { renderSteps } from "./steps.js";
+import { renderStrip } from "./strip.js";
 
 // Every citation a visual rests on, in order, once
 export function findVisualTags(ctx, v) {
@@ -48,6 +49,7 @@ export function findVisualTags(ctx, v) {
         ]
           .filter(Boolean)
           .map((ref) => getRow(ctx, v, ref).cite),
+        ...(v.kind === "strip" ? [getRow(ctx, v, v.value).cite] : []), // the notes cite where the districts' figures are from
         ...(v.notes || []),
         ...(v.markers || []).map((m) => m.note || ""),
         ...getFlowBoxes(v).flatMap((b) => [b.cite || "", b.stop?.cite || ""]),
@@ -97,6 +99,7 @@ export function renderVisual(ctx, id, here) {
     conditions: (v) => renderConditions(ctx, v, here),
     calendar: (v) => renderCalendar(ctx, v, here),
     sankey: (v) => renderSankey(ctx, v, here),
+    strip: (v) => renderStrip(ctx, v, here),
   }[v.kind];
   if (!body) throw new Error(`analysis/visuals/${id}.json: unknown kind ${v.kind}`);
   const html = here ? body(v) : body(v).replace(new RegExp(` ?${TAG_RE.source}`, "g"), "");

@@ -12,7 +12,6 @@ import {
   computeSummary,
   computeWeightEffects,
   countStudents,
-  findNearestDot,
   formatCapValue,
   getDirection,
   getLocaleName,
@@ -847,18 +846,6 @@ describe("renderSwarm", () => {
     assert.equal(out.match(/class="out"/g).length, 1);
     assert.ok(out.includes("1 dot off the scale"));
   });
-});
-
-describe("findNearestDot", () => {
-  // a pointer at (10, 0): A (r 2) is 10 away, B (r 3) is 4 away; a dot of r 35 at (40, 0) is 30 away, but holds it
-  const dots = [
-    { cx: 0, cy: 0, r: 2 },
-    { cx: 14, cy: 0, r: 3 },
-  ];
-  it("takes the nearest dot within 16px", () => assert.equal(findNearestDot(dots, 10, 0), 1));
-  it("finds none further than 16px", () => assert.equal(findNearestDot(dots, 100, 100), -1));
-  it("takes a big dot the pointer is inside, past 16px", () =>
-    assert.equal(findNearestDot([{ cx: 40, cy: 0, r: 35 }], 10, 0), 0));
 });
 
 describe("computeSummary share", () => {

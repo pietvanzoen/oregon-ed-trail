@@ -35,6 +35,11 @@ property-taxes,d,y,i,900.25,,,$,x
 base,d,y,i,4500,,,$,x
 funding-ratio,d,y,i,2.5,,,,x
 """
+DISTRICTS = """id,district,county,admr_2026_27,general_purpose_grant,source
+1,Big,A,1000.00,14000000.00,x
+2,Mid,A,100.00,2100000.40,x
+3,Tiny,B,2.00,90001.20,x
+"""
 
 
 class DeriveFormula(ArchiveTest):
@@ -43,6 +48,7 @@ class DeriveFormula(ArchiveTest):
     def test_values(self):
         self.write("analysis/data/formula_revenue.csv", DATA)
         self.write("analysis/data/formula_example.csv", EXAMPLE)
+        self.write("analysis/data/ssf_districts_2026-27.csv", DISTRICTS)
         got = {k: r["value"] for k, r in self.derive("formula").items()}
         assert got == {
             "ode_2025_27_state_bn": 1.05,  # (500 + 550) / 1000
@@ -71,6 +77,15 @@ class DeriveFormula(ArchiveTest):
             "lfo_2025_27_share_common_school_fund": 1.5,  # 30 / 2000
             "lfo_2025_27_share_county_school_fund": 0.3,  # 6 / 2000
             "lfo_2025_27_share_state_timber": 0.8,  # 15 / 2000 = 0.75%
+            # general purpose grant / students, to the dollar
+            "gpg_per_student_2026_27": 14691,  # 16,190,001.60 / 1,102 = 14,691.47
+            "gpg_per_student_2026_27_1": 14000,
+            "gpg_per_student_2026_27_2": 21000,  # 21,000.004
+            "gpg_per_student_2026_27_3": 45001,  # 45,000.60
+            "gpg_per_student_2026_27_median": 21000,
+            "gpg_per_student_over_20k_districts": 2,  # Mid and Tiny
+            "gpg_per_student_over_20k_most_students": 100.0,  # Mid
+            "gpg_per_student_over_20k_student_share": 9.3,  # 102 / 1102 = 9.26%
         }, got
 
 
