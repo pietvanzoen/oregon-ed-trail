@@ -16,7 +16,7 @@ mechanisms:
 ---
 # The funding formula: how the State School Fund is shared
 
-Open research: #18, #19, #25.
+Open research: #18, #25.
 
 ## Analysis
 
@@ -45,8 +45,9 @@ Washington County) [SRC:legislature/members/reynolds.html], and Rep. Sue Rieke S
 Senate President Rob Wagner's appointments, dated Dec. 18, 2026, take effect Jan. 11, 2027 [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.1]. Speaker nominee Ben
 Bowman's, dated the same day, take effect only once the House elects him speaker [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.1].
 
-Still to research: how closures change transportation costs, the English learner and poverty weights, and the 2027
-reform proposals.
+Still to research: how closures change transportation costs, and the 2027 reform proposals. The
+[English learner and poverty weights page](el-and-poverty-weights.md) covers what those two weights add and the bills to change
+them.
 
 ### How much money the formula counts
 
