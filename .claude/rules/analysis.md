@@ -118,7 +118,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      How a figure is spread across districts is `kind: strip`: `districts` names a data file (`district`, `county`), and each
      of its rows is one dot, placed by the derived row `value` plus `_<id>` and sized by the file's `size` column. The row
      `value` itself is the state average, drawn as a line. `size_label` and `value_label` head the table of every district,
-     which is the text version, and the unit is `$`. The scale is set from the data: it needn't start at $0 (dots are read by position), and
+     which is the text version, and label each dot's note (keep them short: the note doesn't wrap); the unit is `$`. The scale is set from the data: it needn't start at $0 (dots are read by position), and
      about the highest 5% sit on its edge, named under the plot. The notes cite the documents the figures come from.
      Why: `adr/20261226-1117-strip-charts-one-dot-per-district.md`.
      Before review, check a new or changed visual, rendered at desktop and phone widths, against the checklist in

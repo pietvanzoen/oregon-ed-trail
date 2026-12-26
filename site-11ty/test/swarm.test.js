@@ -1,7 +1,7 @@
 // The dot packing the calculator's chart and the strip visual share (src/assets/swarm.js), on hand-worked dots.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { buildSwarm, computeQuantile, findNearestDot, renderDotNote } from "../src/assets/swarm.js";
+import { buildSwarm, computeNotePlace, computeQuantile, findNearestDot, renderDotNote } from "../src/assets/swarm.js";
 
 describe("computeQuantile", () => {
   it("takes the value that fraction of the way through the sorted list", () => {
@@ -59,6 +59,14 @@ describe("findNearestDot", () => {
   it("finds none further than 16px", () => assert.equal(findNearestDot(dots, 100, 100), -1));
   it("takes a big dot the pointer is inside, past 16px", () =>
     assert.equal(findNearestDot([{ cx: 40, cy: 0, r: 35 }], 10, 0), 0));
+  it("takes the big dot the pointer is inside over a small neighbour whose centre is nearer", () => {
+    // at (10, 0): inside the big dot, 5 from the small one's centre and 2 past its edge
+    const pair = [
+      { cx: 0, cy: 0, r: 12 },
+      { cx: 15, cy: 0, r: 3 },
+    ];
+    assert.equal(findNearestDot(pair, 10, 0), 0);
+  });
 });
 
 describe("renderDotNote", () => {
@@ -67,4 +75,12 @@ describe("renderDotNote", () => {
       renderDotNote("A & B SD 1\nLane County\nStudents: 5"),
       "<strong>A &#38; B SD 1</strong><span>Lane County</span><span>Students: 5</span>",
     ));
+});
+
+describe("computeNotePlace", () => {
+  // a 300px wide box and a 100 x 40 note: centred over the dot, 12px above it, never past the box's sides
+  const place = (cx) => computeNotePlace({ cx, cy: 90 }, 300, { width: 100, height: 40 });
+  it("centres the note above the dot", () => assert.deepEqual(place(150), { left: 100, top: 38 }));
+  it("stops at the left side", () => assert.deepEqual(place(20), { left: 0, top: 38 }));
+  it("stops at the right side", () => assert.deepEqual(place(290), { left: 200, top: 38 }));
 });

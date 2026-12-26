@@ -51,20 +51,26 @@ export function buildSwarm(dots, { narrow = false, flat = false } = {}) {
   return { placed, half: Math.max(tallest, extent()) };
 }
 
-// The dot nearest a pointer, within near px or the dot's own radius, as small dots are hard to hit; dots: each
-// circle's centre and radius in page px. Returns the dot's position in the list, or -1.
+// The dot nearest a pointer, by the distance to its edge (below 0 inside it), within near px, as small dots are hard to
+// hit; dots: each circle's centre and radius in page px. Returns the dot's position in the list, or -1.
 export function findNearestDot(dots, x, y, near = 16) {
   let best = -1;
   let gap = near;
   for (const [i, c] of dots.entries()) {
-    const d = Math.hypot(c.cx - x, c.cy - y);
-    if (d < Math.max(gap, c.r)) [best, gap] = [i, d];
+    const d = Math.hypot(c.cx - x, c.cy - y) - c.r;
+    if (d < gap) [best, gap] = [i, d];
   }
   return best;
 }
 
-// A dot's note from its plain-text lines (the strip's <title>): the first line is the district's name
+// A dot's note from its plain-text lines : the first is the district's name
 export function renderDotNote(text) {
   const [name, ...rest] = text.split("\n").map(escapeHtml);
   return `<strong>${name}</strong>${rest.map((line) => `<span>${line}</span>`).join("")}`;
+}
+
+// Where a dot's note goes in its box: centred above the dot, within the box's sides. All in px from the box's corner
+export function computeNotePlace(dot, boxWidth, note) {
+  const left = Math.max(0, Math.min(dot.cx - note.width / 2, boxWidth - note.width));
+  return { left, top: dot.cy - note.height - 12 };
 }
