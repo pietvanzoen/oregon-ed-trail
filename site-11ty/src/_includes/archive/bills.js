@@ -315,15 +315,20 @@ export function getMechanisms(rows, session, b) {
 }
 
 const HEARD = new Set(["hearing", "work-session", "committee-report"]);
-// A joint committee's hearing is recorded under the chamber that had the bill then, and serves both
+// Heard in the chamber that has the bill, or by the joint committee that has it: a joint committee's hearing is recorded
+// under the chamber that had the bill then, and serves both
 function isHeard(b, stages) {
-  const joint = b.committee?.startsWith("Joint");
-  return b.history.some((a) => (joint || a.chamber === b.chamber) && HEARD.has(findStage(a.text, stages)));
+  const [, joint] = b.committee?.match(/^Joint Committee on (.+)/) || [];
+  const sent = joint ? b.history.findIndex((a) => a.text.startsWith(`Referred to ${joint}`)) : -1;
+  return b.history.some(
+    (a, i) => (a.chamber === b.chamber || (sent >= 0 && i > sent)) && HEARD.has(findStage(a.text, stages)),
+  );
 }
 function findFinalStep(b, stages) {
   const conferred = b.history.some((a) => findStage(a.text, stages) === "conference");
   // a vote taken again after both chambers passed the bill
-  if (b.status === "floor-vote") return conferred ? "final-conference" : "second-floor";
+  if (b.status === "floor-vote" && !conferred) return b.chamber === b.bill[0] ? "first-floor" : "second-floor";
+  if (b.status === "floor-vote") return "final-conference";
   if (b.status === "conference" || (b.status === "stopped" && findLastStage(b, stages) === "conference"))
     return "final-conference";
   return isVetoed(b) || isSigned(b) ? "final-governor" : "final-agree";
@@ -341,21 +346,20 @@ export function findPathStep(b, stages) {
   return `${part}-${stopped && !isUnassigned(findLastStage(b, stages)) ? "floor" : "introduced"}`;
 }
 
-function isFinished(b) {
+export function isFinished(b) {
   return ["law", "stopped"].includes(b.status);
 }
 // The Legislature has adjourned; the Governor can still have bills for weeks
 export function isOver(bills, stages) {
   return bills.every(isFinished) || bills.some((b) => b.history.some((a) => findStage(a.text, stages) === "ended"));
 }
-// Stopped bills share one group during the session; at the final steps, until no bill is waiting there
-function buildStepGroups(bills, stages) {
-  const over = isOver(bills, stages);
-  const settled = bills.every(isFinished);
+// Stopped bills share one group during the session. After it each goes to the step where it stopped, unless another bill
+// is still waiting there: a group's heading has to be true of all its bills
+function buildStepGroups(bills, over, stages) {
+  const waiting = new Set(bills.filter((b) => !isFinished(b)).map((b) => findPathStep(b, stages)));
   return Map.groupBy(bills, (b) => {
     const step = findPathStep(b, stages);
-    const placed = settled || (over && !step.startsWith("final"));
-    return b.status === "stopped" && !placed ? "final-stopped" : step;
+    return b.status === "stopped" && (!over || waiting.has(step)) ? "final-stopped" : step;
   });
 }
 function formatGroup(id, bills) {
@@ -388,12 +392,11 @@ export function buildBillList({ session, refreshed, bills }, rows, stages, today
       last(b).localeCompare(last(a)) ||
       a.bill.localeCompare(b.bill, "en", { numeric: true }),
   );
-  const at = buildStepGroups(listed, stages);
+  const over = isOver(bills, stages);
+  const at = buildStepGroups(listed, over, stages);
   const route = PATH.flatMap((p) => Object.keys(p.steps).map((k) => `${p.id}-${k}`)).reverse();
   const moving = route.filter((id) => id !== "final-law");
-  const order = isOver(bills, stages)
-    ? ["final-law", ...moving, "first-deadline"]
-    : [...moving, "first-deadline", "final-law"];
+  const order = over ? ["final-law", ...moving, "first-deadline"] : [...moving, "first-deadline", "final-law"];
   return [...order, "final-stopped"]
     .filter((id) => at.has(id))
     .map((id) => ({ id, bills: at.get(id), ...formatGroup(id, at.get(id)) }));

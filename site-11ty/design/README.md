@@ -87,7 +87,7 @@ Bills tracker (`.bill-*`, `/tools/bills/`; `adr/20261226-1256-bills-tracker-page
 steps of the How a bill becomes law diagram (First chamber, Second chamber, Final steps), side by side from 640px of column width and stacked below it.
 A step is a 36px Blue ring with its icon, its name as an underlined link and its number of bills; a step with none is grey and not a link, and shrinks to
 a 14px ring when the cards stack. Under a dashed line, in Muted: Past the deadline and Stopped, where bills leave the route during a session. Once the Legislature
-adjourns, each stopped bill counts at the step where it stopped. A filter hides the steps and cards with no match. The list below has a card per step, those
+adjourns, each stopped bill counts at the step where it stopped, or under Stopped while another bill still waits at that step. A filter hides the steps and cards with no match. The list below has a card per step, those
 furthest along first (law first once the session is over). A row is the number (link), grey topic tags, the
 summary at 17px, a Muted line of facts and the four steps (Committee, first chamber, second chamber, Governor). A step's mark
 says its state by shape as well as colour, with the state in words for screen readers: Blue circle with a tick (done), thick

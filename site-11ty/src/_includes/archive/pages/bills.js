@@ -22,6 +22,7 @@ import {
   formatWhere,
   getMechanisms,
   getSessionSlug,
+  isFinished,
   isOver,
   LIST,
   PATH,
@@ -110,20 +111,23 @@ function renderGroup(t, p, { id, heading, note, icon, quiet, bills }) {
 
 // The cards that count the bills at each step of the path and link to each step's group
 function renderPath(groups, over) {
+  const done = groups.every((g) => g.bills.every(isFinished));
+  const ended = `Where bills ${done ? "stopped" : "stopped or are waiting"}, and how many became law`;
   const count = (id) => groups.find((g) => g.id === id)?.bills.length || 0;
-  const step = (id, { name, icon }, off) => {
+  const step = (id, { name, icon }, isOff) => {
     const n = count(id);
     const inner = `<span class="bill-dot">${renderIcon(icon)}</span><span class="bill-step-name">${name}</span> <span class="bill-n">${n}</span>`;
-    return `<li class="${off ? "is-quiet" : n ? "" : "is-none"}">${n ? `<a href="#${id}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
+    const mark = isOff ? "is-quiet" : "is-none";
+    return `<li class="${n && !isOff ? "" : mark}">${n ? `<a href="#${id}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
   };
   const cards = PATH.map(({ id, name, steps, off }) => {
     const items = (set) => Object.entries(set).map(([key, s]) => [`${id}-${key}`, s]);
     const left = items(off).filter(([k]) => count(k));
     const total = [...items(steps), ...left].reduce((n, [k]) => n + count(k), 0);
-    const list = (tag, set) => `<${tag}>${set.map(([k, s]) => step(k, s, tag === "ul")).join("")}</${tag}>`;
-    return `<section class="box" aria-labelledby="path-${id}"><h2 id="path-${id}">${name} <span class="bill-total">${formatBills(total)}</span></h2>${list("ol", items(steps))}${left.length ? list("ul", left) : ""}</section>`;
+    const list = (set, isOff) => set.map(([k, s]) => step(k, s, isOff)).join("");
+    return `<section class="box" aria-labelledby="path-${id}"><h2 id="path-${id}">${name} <span class="bill-total">${formatBills(total)}</span></h2><ol>${list(items(steps), false)}</ol>${left.length ? `<ul>${list(left, true)}</ul>` : ""}</section>`;
   });
-  return `<nav class="bill-path" aria-labelledby="path-h"><p id="path-h">${over ? "Where bills stopped, and how many became law" : "How many bills are waiting at each step"}</p><div class="bill-cards">${cards.join("")}</div></nav>`;
+  return `<nav class="bill-path" aria-labelledby="path-h"><p id="path-h">${over ? ended : "How many bills are waiting at each step"}</p><div class="bill-cards">${cards.join("")}</div></nav>`;
 }
 
 // The filters that match at least one bill: none changed in the past week once a session is over

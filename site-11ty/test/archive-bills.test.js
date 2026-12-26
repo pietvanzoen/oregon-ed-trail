@@ -290,7 +290,8 @@ describe("findPathStep: where a bill sits on the path", () => {
     assert.equal(at({ status: "law", steps: two }), "final-law");
     // a vote to be taken again after both chambers passed the bill
     const again = { status: "floor-vote", chamber: "H", steps: two };
-    assert.equal(at(again), "second-floor");
+    assert.equal(at({ ...again, steps: { ...two, first_chamber: null } }), "first-floor");
+    assert.equal(at({ ...again, chamber: "S" }), "second-floor");
     assert.equal(at({ ...again, history: acts("House conferees appointed.") }), "final-conference");
   });
   it("sends a bill to the Governor once both presiding officers have signed it", () => {
@@ -305,9 +306,11 @@ describe("findPathStep: where a bill sits on the path", () => {
     assert.equal(stopped({ committee, history: heard }), "first-vote");
     // heard in the House, but not in the Senate, where it stopped
     assert.equal(stopped({ chamber: "S", committee, steps: one, history: heard }), "second-hearing");
-    // a joint committee's hearing in the first chamber serves the second too
-    const joint = "Joint Committee on Ways and Means";
-    assert.equal(stopped({ chamber: "S", committee: joint, steps: one, history: heard }), "second-vote");
+    // a joint committee's hearing in the first chamber serves the second too, but another committee's doesn't
+    const joint = { chamber: "S", committee: "Joint Committee on Ways and Means", steps: one };
+    const sent = "Referred to Ways and Means.";
+    assert.equal(stopped({ ...joint, history: acts(sent, "Public Hearing held.", sent) }), "second-vote");
+    assert.equal(stopped({ ...joint, history: acts("Public Hearing held.", sent) }), "second-hearing");
     assert.equal(stopped({ history: acts("First reading.", "At Desk upon adjournment.") }), "first-introduced");
     assert.equal(stopped({ history: acts("Third reading. Failed.") }), "first-floor");
     const both = { chamber: null, steps: two };
@@ -365,9 +368,15 @@ describe("buildBillList", () => {
     // adjourned, with a bill the Governor may still sign
     const ended = { ...failed, history: acts("Referred to Education.", "In committee upon adjournment.") };
     assert.deepEqual(build(passed, vetoed, ended), [
+      ["final-governor", "HB3"],
       ["final-agree", "HB2"],
       ["first-hearing", "HB1"],
-      ["final-stopped", "HB3"],
+    ]);
+    // a bill the records never closed still waits where HB1 stopped, so HB1 can't go under its heading
+    const open = bill({ bill: "HB4", committee });
+    assert.deepEqual(build(open, ended), [
+      ["first-hearing", "HB4"],
+      ["final-stopped", "HB1"],
     ]);
   });
   it("lists funding bills first, then the soonest meeting, then the latest action", () =>

@@ -17,7 +17,7 @@ bill's address carries its session, because numbers start again each session.
 - **Steps:** the list opens with the steps of the How a bill becomes law diagram on three cards, and is grouped by them (the
   maintainer's choice). A step's count and its group always hold the same bills. Agreement on amendments and the presiding officers' signatures
   share a step, because the records don't always show which one a bill waits for. Once the Legislature adjourns, a stopped
-  bill is grouped by where it stopped, even while the Governor still has others: one "Stopped" group held 241 of 2025's 290 bills.
+  bill is grouped by where it stopped, even while the Governor still has others, unless another bill still waits at the same step: one "Stopped" group held 241 of 2025's 290 bills.
 - **Search:** bill pages are in the site search as a fifth kind, Bills. The list has its own search and filters.
   Results load 20 at a time: "education" now matches 386 pages, 279 of them bills, and each result is its own file.
 - **Related pages:** bill pages are left out of other pages' Related lists until #600 decides which topics and people show
