@@ -121,20 +121,20 @@ Topics, Guides, Charts and diagrams, People, Terms, Other pages.
 
 Person page: back link, name, a white summary card built from `people.csv` (office and district, party, area, the
 2027 role with a "2027" tag), then the profile. People get no prose summary: their card stays factual. Without a
-profile: "The archive has no profile of this person yet. Here's their role and the pages that mention them." (STYLE.md: never a bare "we")
+profile: "We don't have a profile of this person yet. Here's their role and the pages that mention them."
 
 Preview card: kind label with icon, title, one or two lines, actions. Desktop: a floating card on hover or focus.
 Phone: a bottom sheet on first tap, with a full-width "Open document" / "Open page" button, "Close", and "Archived
 copy" as a text link below when there is one. Topic cards show the topic's `summary`; every other kind is built from
 its data row.
 
-Inline analysis in a list of facts: a yellow highlight starting with **Our analysis:**. (STYLE.md: "our analysis", never a bare "we".)
+Inline analysis in a list of facts: a yellow highlight starting with **Our analysis:**. (STYLE.md, "Voice".)
 
 Menu and footer (`chrome/`): on screens up to 880px wide (where the links no longer fit on one row) the four nav links go behind a
 **Menu** button in the masthead (white tab with an up chevron when open, `aria-expanded`, `aria-controls`), opening a
 white list under the masthead: Guides, Topics, Who decides, Tools, a divider, then **About this site**. Desktop keeps the nav links inline, with no
 About link. Without JavaScript the list stays open. The footer has a row of links (About this site, What's new,
-Contact: hello@oregonedtrail.org with the address shown as text, Research archive on GitHub), the one-line explainer
+Contact: hello@oregonedtrail.org with the address shown as text, Data and code on GitHub), the one-line explainer
 with pills, and "Run by Oregon public school parents. Text and data CC BY 4.0, code MIT, archived documents belong to their publishers (terms)", linking to `LICENSE-content.md`.
 
 Home page (`home/`), built from `analysis/START.md`: a white top band (title, description, two buttons from START.md's

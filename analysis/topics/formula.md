@@ -21,8 +21,8 @@ Open research: #18, #19, #25.
 ## Analysis
 
 Gov. Tina Kotek's 2027-29 recommended budget, released Dec. 1, 2026, "provides $27.0 million to increase the special
-education funding cap from 11% to 12%" [SRC:gov/budget/2027-29_gb_education.pdf p.2]. As of that date the archive has
-no bill, budget item or design from Kotek that would replace or change enrollment as the formula's basis. On Dec. 1 Kotek said she
+education funding cap from 11% to 12%" [SRC:gov/budget/2027-29_gb_education.pdf p.2]. As of that date we don't
+have a bill, budget item or design from Kotek that would replace or change enrollment as the formula's basis. On Dec. 1 Kotek said she
 is "supportive of revisiting the formula" [VID:gov/video/2026-12-01_kotek-budget-presentation@0:31:33] and called a change "probably a year to two year conversation"
 [VID:gov/video/2026-12-01_kotek-budget-presentation@0:40:55].
 
@@ -125,7 +125,7 @@ statewide figures, what the waivers cover and the bills to change the cap.
 
 ### Union high and elementary district weights
 
-The archive doesn't yet show whether or how the Department of Education applies two weights in state law. The law
+None of [our sources](/sources/) shows whether or how the Department of Education applies two weights in state law. The law
 adds 0.2 to the weighted student count for each student in a union high school district and subtracts 0.1 for each
 student in an elementary district that runs kindergarten through grade 6 or 8 [SRC:legislature/ors/ors327.html]. By
 our reading, nine Harney County districts are the kind these weights name. Eight are elementary districts for

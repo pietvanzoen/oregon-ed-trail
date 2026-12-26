@@ -21,7 +21,7 @@ from the district in reply to a public records request (issue #46).
 
 When a student moves to an online charter school that another district sponsors, most of the formula money for that
 student moves from the home district to the sponsoring district. The sponsor must pass on most of it to the school and
-can keep the rest. The archive has the payment terms for only one school.
+can keep the rest. We have the payment terms for only one school.
 
 ### An online charter is a public school, usually sponsored by a school district
 
@@ -62,7 +62,7 @@ would have kept about $36 million in 2025-26, by our estimate [DER:virtual_chart
 That uses each school's enrollment by grade. It leaves out the lower special-education minimums, which could let
 sponsors keep more.
 
-The archive has payment terms for one school, Baker Web Academy, the largest online charter by student count in
+We have payment terms for one school, Baker Web Academy, the largest online charter by student count in
 2025-26 [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.1]
 [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.2]. The Baker School District 5J's 2025-26
 agreement set its pay at the general minimums, 80% and 95%
@@ -157,8 +157,8 @@ is administered [SRC:legislature/bills/2025R1_HB2144_introduced.pdf p.1]. The fi
   [SRC:ode/charter/2027-29_sia-virtual-charter-list.pdf p.1].
 
 In a statement published Nov. 3, 2026, Gov. Tina Kotek said she "is actively reviewing the state's current approach to
-virtual education" [NEWS:NEWS-20261103-wweek-1]. As of Dec. 1, 2026, the archive has no proposal from Kotek on online
-charters. Her recommended 2027-29 budget, released that day [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html],
+virtual education" [NEWS:NEWS-20261103-wweek-1]. As of Dec. 1, 2026, we don't have a proposal from Kotek on online
+charters. Kotek's recommended 2027-29 budget, released that day [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html],
 names no online charter item in its education section or summary book [SRC:gov/budget/2027-29_gb_education.pdf]
 [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf].
 

@@ -43,7 +43,7 @@ Compared with current law:
 
 sped 0.5
 Compared with current law:
-- Special education students (83,581): 44% are in districts that get more, 55% less. The middle student's district gets $16 less per student; the average is $19 less.
+- Students in special education (83,581): 44% are in districts that get more, 55% less. The middle student's district gets $16 less per student; the average is $19 less.
 - All resident students (526,947): 50% are in districts that get more, 50% less. The middle student's district gets $2 more per student; the average is $6 less.
 - Under 250 resident students (49 districts): 1.7% more funding in all. 45 get more, 1 gets less, 3 don't change.
 - 1,000 to 4,999 resident students (64 districts): 0.1% less funding in all. 27 get more, 37 get less.
@@ -51,7 +51,7 @@ Compared with current law:
 
 sped 1.5
 Compared with current law:
-- Special education students (83,581): 55% are in districts that get more, 44% less. The middle student's district gets $14 more per student; the average is $17 more.
+- Students in special education (83,581): 55% are in districts that get more, 44% less. The middle student's district gets $14 more per student; the average is $17 more.
 - All resident students (526,947): 50% are in districts that get more, 50% less. The middle student's district gets $2 less per student; the average is $6 more.
 - 1,000 to 4,999 resident students (64 districts): less than 0.1% change in all. 37 get more, 27 get less.
 - Under 250 resident students (49 districts): 1.5% less funding in all. 1 gets more, 45 get less, 3 don't change.
@@ -71,7 +71,7 @@ Compared with current law:
 
 cap none
 Compared with current law:
-- Special education students (83,581): 55% are in districts that get more, 45% less. The middle student's district gets $13 more per student; the average is $24 more.
+- Students in special education (83,581): 55% are in districts that get more, 45% less. The middle student's district gets $13 more per student; the average is $24 more.
 - All resident students (526,947): 50% are in districts that get more, 50% less. The middle student's district gets $1 less per student; the average is $3 more.
 - 250 to 999 resident students (56 districts): 0.5% more funding in all. 34 get more, 21 get less, 1 doesn't change.
 - Under 250 resident students (49 districts): 0.6% less funding in all. 10 get more, 36 get less, 3 don't change.
