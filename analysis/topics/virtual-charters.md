@@ -120,9 +120,9 @@ The archived documents don't show how large any of these is.
 
 A 2017 audit by the Secretary of State found that the oversight fees, the share sponsors keep, rise with enrollment,
 "providing an incentive for districts to allow the schools to grow"
-[SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.37]. It cited warnings that the fees may dissuade
-districts from holding the schools accountable for low performance
-[SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.37]. These findings are about three statewide online
+[SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.37]. It cited warnings from researchers and
+national charter groups that the fees may dissuade districts from holding the schools accountable for low performance
+[SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.37]. The audit's finding is about three statewide online
 charters that contracted with for-profit firms [SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.36].
 
 District officials told the auditors the fees also benefit students who don't attend the online schools
