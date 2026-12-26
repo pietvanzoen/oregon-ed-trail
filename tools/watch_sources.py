@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Find new school-funding items on watched feeds and archived documents whose text changed; write a digest.
 
-    python3 tools/watch_sources.py --out digest.md
+    python3 tools/watch_sources.py --out digest.md [--measures measures.json]
 
 Feeds are listed in watch/feeds.csv (kind `rss`; `links`: every <a> whose href contains `match`; `hearings`: the
 Legislature's OData CommitteeMeetings query, one item per held meeting; `measures`: its OData Measures query, one
@@ -11,7 +11,8 @@ already queued; a press release goes in the digest only if its title or descript
 catch line or relating-to clause); a hearing, a newsletter or a video always does (the feed's query picks the
 committees; the feeds.csv rows pick the members and channels). Changed documents come from
 sources/_versions_log.csv (the fetch-sources weekly refresh); a change whose extracted text is identical (markup
-only) is skipped. Every item looked at is added to watch/seen.txt. No file is written when nothing is new. Runs in
+only) is skipped. --measures saves the `measures` feed's response for tools/olis_bills.py, so the bills are pulled
+once. Every item looked at is added to watch/seen.txt. No file is written when nothing is new. Runs in
 the watch-sources GitHub Action; triage of the digest is a separate step (RUNBOOK).
 """
 
@@ -19,11 +20,14 @@ import argparse
 import csv
 import datetime
 import difflib
+import html
 import html.parser
+import http.client
 import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.parse
 import xml.etree.ElementTree as ET
 import zoneinfo
@@ -61,6 +65,18 @@ KEYWORD_RE = re.compile(
 def keywords(text):
     """Distinct keywords in text, lowercased, in order of first match."""
     return list(dict.fromkeys(m.lower() for m in KEYWORD_RE.findall(text)))
+
+
+def refusal_text(e):
+    """The server name and the start of the page's text in a refused request (an HTTPError), on one line."""
+    try:
+        page = e.read(20_000).decode("utf-8", "replace")
+    except (OSError, http.client.HTTPException) as err:  # a dropped connection mustn't stop the other feeds
+        page = f"not read ({type(err).__name__})"
+    # not html_to_text, which drops <noscript> and headers, where a refusal often puts its message
+    page = html.unescape(re.sub(r"(?s)<(style|script)\b.*?(</\1>|$)|<[^>]*>", " ", page))
+    line = f"server: {e.headers.get('Server')}; page: {' '.join(page.split())[:500]}"
+    return line.replace("##[", "#[")  # the Actions log reads ##[...] as a command
 
 
 def rss_items(data):
@@ -222,13 +238,17 @@ def changed_docs(seen):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
+    ap.add_argument("--measures")
     args = ap.parse_args()
 
     seen = set(open(SEEN, encoding="utf-8").read().split("\n")) if os.path.exists(SEEN) else set()
     new_keys, releases, bills, hearings, newsletters, videos, failures = [], [], [], [], [], [], []
     today = datetime.datetime.now(SALEM).strftime("%Y-%m-%d")
     have = {urllib.parse.unquote(r["url"].strip()) for r in [*read_queue(), *manifest_by_path().values()]}
-    for feed in csv.DictReader(open(FEEDS, newline="", encoding="utf-8")):
+    feeds = list(csv.DictReader(open(FEEDS, newline="", encoding="utf-8")))
+    # the first `measures` row only: olis_bills.py takes its session from that one
+    session_url = next((f["url"] for f in feeds if f["kind"] == "measures"), None)
+    for feed in feeds:
         try:
             data, final_url, _ = download(feed["url"])
             if feed["kind"] == "rss":
@@ -237,6 +257,9 @@ def main():
                 items = hearing_items(data, today)
             elif feed["kind"] == "measures":
                 items = measure_items(data)
+                if feed["url"] == session_url and args.measures:
+                    with open(args.measures, "wb") as f:
+                        f.write(data)
             elif feed["kind"] == "newsletters":
                 items = newsletter_items(data, final_url)
                 if len(rss_items(data)) > 1 and not items:  # one item with no link yet can be a draft
@@ -247,6 +270,8 @@ def main():
                 items = link_items(data, final_url, feed["match"])
         except Exception as e:  # noqa: BLE001
             failures.append(f"{feed['name']}: {_describe(e)}")
+            if isinstance(e, urllib.error.HTTPError) and e.code == 403:
+                print(f"  refused, {feed['name']}: {refusal_text(e)}", file=sys.stderr)
             continue
         # no meeting held, bill filed, newsletter sent or full-length video posted lately is normal
         if not items and feed["kind"] not in ("hearings", "measures", "newsletters", "videos"):

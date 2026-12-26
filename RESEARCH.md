@@ -77,6 +77,7 @@ erDiagram
     GLOSSARY_TERM { file csv "analysis/glossary.csv: defines words" }
     MECHANISM { file csv "analysis/mechanisms.csv: id, name, kind, set_by, baseline, term, page" }
     BILL { file csv "analysis/bills.csv: number, session, sponsors, status, mechanisms" }
+    BILL_STATUS { file json "analysis/data/bill_status/*.json: one per session, where each bill stands, by tools/olis_bills.py" }
     PROPOSAL { file csv "analysis/proposals.csv: every proposal on record, with formality" }
     POSITION { file csv "analysis/positions.csv: one row per stance" }
     PERSON { file csv "analysis/people/people.csv; profile in people/*.md" }
@@ -92,6 +93,7 @@ erDiagram
     DATA_ROW ||--|{ CITATION : "source column"
     MECHANISM ||--|{ CITATION : "source column"
     BILL ||--|{ CITATION : "source column"
+    BILL |o--o| BILL_STATUS : "same session and number"
     PROPOSAL ||--|{ CITATION : "source column"
     POSITION ||--|{ CITATION : "source column"
     PERSON ||--|{ CITATION : "source column"
@@ -168,10 +170,11 @@ cites the same source.
 `id, session, number, title, sponsors, committee, status, status_date, mechanisms, source`
 
 Ids look like `2025R1-HB2953`. Seeded by hand from the archived sources with the bills existing rows cite; empty
-cells mean the archived sources don't show it. `status` and `status_date` come from a cited page. Listed once the OLIS refresh lands (#356)
+cells mean the archived sources don't show it. `status` and `status_date` come from a cited page, updated once the bill has a final
+outcome. Where every education bill (HB or SB) of the session stands, listed or not, is in `analysis/data/bill_status/<session>.json`, refreshed daily from the Legislature's API (RUNBOOK, "Bill status")
 by the rule in `adr/20261224-0819-olis-api-bill-tracking.md`: referred to the House or Senate Education committee or
 assigned to Ways and Means' Education subcommittee, plus the bills already in this file, then a reviewed include and
-exclude list (in: school bills sent to other committees and revenue bills that change a listed mechanism; out: higher
+exclude list, `tools/olis_bill_list.csv` (in: school bills sent to other committees and revenue bills that change a listed mechanism; out: higher
 education and other agencies' bills) where each entry records its reason. A bill's mechanisms are optional.
 
 ### `positions.csv`

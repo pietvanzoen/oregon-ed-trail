@@ -1,6 +1,6 @@
 # Bill tracking reads the Legislature's OData API, and finds education bills by referral history
 
-Status: accepted (2026-12-24, PR for #353)
+Status: accepted (2026-12-24, PR for #353). Built as in [20261225-1247-bill-status-refresh-in-watch-sources.md](20261225-1247-bill-status-refresh-in-watch-sources.md)
 
 ## Context
 Bill tracking (#356) needs each education bill and where it stands. #353 asked what the Legislature's OData API
@@ -21,7 +21,7 @@ filter or count over the 2025 session's records (`olis/2025R1/api_2025r1_history
   we were asked to accept nothing to use the API.
 - **Rate limits:** the agreement gives no number. Queries can run on demand, a full refresh once a day between 5 p.m.
   and 6 a.m. Pacific time, and incremental refreshes as often as needed
-  [SRC:legislature/open-data/acceptable_use_agreement.pdf p.1]. The watch-sources `measures` feed and the `olis-calendar` Action run at about 6 p.m. Pacific, inside that window; whether a whole-session `measures` query counts as a full refresh is asked in #586. We found no other limit on the open data page or in
+  [SRC:legislature/open-data/acceptable_use_agreement.pdf p.1]. The watch-sources `measures` feed and the `olis-calendar` Action are started at 6:07 p.m. PST (7:07 p.m. PDT), inside that window, though a late backup run can fall outside it (`20261225-0740-evening-workflows-started-from-cloudflare.md`); whether a whole-session `measures` query counts as a full refresh is asked in #586. We found no other limit on the open data page or in
   the agreement.
 - **Speed:** the agreement says the data is updated about every five minutes
   [SRC:legislature/open-data/acceptable_use_agreement.pdf p.1]. No session was running to test that. In the four 2025
