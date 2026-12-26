@@ -2,10 +2,10 @@
 title: >
   The 11% special education cap in the school formula
 description: >
-  Oregon's school formula weights special education students up to 11% of a district's enrollment: how many
+  Oregon's school formula weights students in special education up to 11% of a district's enrollment: how many
   districts are over, what waivers cover, the bills.
 summary: >
-  The State School Fund formula counts each special education student twice, but only up to 11% of a district's
+  The State School Fund formula counts each student in special education twice, but only up to 11% of a district's
   students. Most districts have more. State waivers let some of those extra students count twice, but not all.
 group: How it's shared
 parent: formula
@@ -20,13 +20,13 @@ Education's estimate of 2026-27 payments). Our calculations: `derived/special_ed
 
 ## Analysis
 
-### The formula weights special education students only up to 11% of a district's enrollment
+### The formula weights students in special education only up to 11% of a district's enrollment
 
 The funding formula adds 1.0 to a district's weighted student count for each student eligible for special education,
 "which may not exceed 11 percent of the district's ADM without review and approval by the Department of Education"
-[SRC:legislature/ors/ors327.html]. So unless the department approves more, a district's special education students count extra only up to 11% of its
+[SRC:legislature/ors/ors327.html]. So unless the department approves more, a district's students in special education count extra only up to 11% of its
 students: that is the 11% cap. Each weighted student brings the district a share of the General
-Purpose Grant, the main part of its formula money, so a special education student under the cap counts twice and one
+Purpose Grant, the main part of its formula money, so a student in special education under the cap counts twice and one
 above it counts once.
 
 To find where the cap falls, the department compares two numbers. One is its special education child count: the
@@ -34,9 +34,9 @@ students ages 5 to 21 receiving special education services on Dec. 1. The other 
 enrollment: the students who live in the district, averaged over the school year [SRC:ode/rules/oar-581-023-0100.html]
 [SRC:ode/accountability/statewide-annual-report-card_page.html] [SRC:legislature/ors/ors327.html].
 
-Districts whose special education students are more than 11% of their resident enrollment can get a waiver, the department's approval to weight some students above the cap. The department
-says it grants "automatic waivers based on a formula" to districts with an above-average number of special education
-students and above-average special education costs, compared with the rest of the state. It says a waiver may cover
+Districts where students in special education are more than 11% of resident enrollment can get a waiver, the department's approval to weight some students above the cap. The department
+says it grants "automatic waivers based on a formula" to districts with an above-average number of students in special
+education and above-average special education costs, compared with the rest of the state. It says a waiver may cover
 only a portion of the students above 11% [SRC:ode/grants/sped-funding_page.html]. High-cost disability grants are
 separate: $55 million a year, prorated, for students whose special education costs are more than $30,000 a year [SRC:ode/grants/sped-funding_page.html].
 
@@ -48,11 +48,11 @@ funding [SRC:legislature/olis/2023I1/287214_cosa-11pct-sped-cap-waiver.pdf p.1].
 
 ### In 2026-27, 161 of 197 districts count more than 11%, and about 17,500 counted students carry no special education weight
 
-Statewide, special education students are about 15.9% of resident enrollment: 83,581 in the child count, out of
+Statewide, students in special education are about 15.9% of resident enrollment: 83,581 in the child count, out of
 526,947 [DER:special_education_cap/child_count_share] [DER:special_education_cap/child_count]
 [DER:special_education_cap/cap_base_admr]. Those are our sums from the department's November 2026 estimate for
 2026-27. The cap applies to each district separately: 11% of its enrollment now, and 12% under Gov. Tina Kotek's
-2027-29 budget [SRC:legislature/ors/ors327.html] [SRC:gov/budget/2027-29_gb_education.pdf p.2]. Counting waivers, the formula weights special education students equal to
+2027-29 budget [SRC:legislature/ors/ors327.html] [SRC:gov/budget/2027-29_gb_education.pdf p.2]. Counting waivers, the formula weights students in special education equal to
 12.6% of enrollment statewide [DER:special_education_cap/weighted_share].
 
 In 161 of 197 districts the count is above 11%
@@ -94,7 +94,7 @@ unweighted students, about $18.3 million a year [DER:special_education_cap/portl
 
 These are not amounts the districts lose. The formula divides "the total sum of money available"
 [SRC:legislature/ors/ors327.html], so counting more students without more money would lower every district's grant per
-weighted student, and districts with fewer special education students would get less.
+weighted student, and districts with fewer students in special education would get less.
 
 The department told legislators in June 2026 that in 2024-25, districts' State School Fund revenue for special
 education came to about 66% of the special education spending they reported in their general funds

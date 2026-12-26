@@ -251,7 +251,7 @@ export function buildToolPages(ctx, pages) {
   const sort = (key, label) => `<button type="button" class="calc-sort" data-sort="${key}">${label}</button>`;
   p.body =
     p.render(
-      `This calculator changes the extra weight the State School Fund formula gives some students, or its cap on special education students, and shows how each school district's 2026-27 grant would change, with the total the state shares out held where it is ${ORS}. It starts from the Oregon Department of Education's Nov. 16, 2026, estimate of every district's grant ${E} ${B}.
+      `This calculator changes the extra weight the State School Fund formula gives some students, or its cap on students in special education, and shows how each school district's 2026-27 grant would change, with the total the state shares out held where it is ${ORS}. It starts from the Oregon Department of Education's Nov. 16, 2026, estimate of every district's grant ${E} ${B}.
 
 The results are our own illustrative calculation, not department figures. Student counts stay as the department counted them; only the weights and the special education cap change.`,
       "tools/formula-calculator",
@@ -473,7 +473,7 @@ ${renderCheckedMarkdown(f)}
 
 ## Data
 
-The calculator reads three data files in the archive, and its CSV holds every step. The data files are these.
+The calculator reads three of our data files, and its CSV holds every step. The data files are these.
 
 - **Every district's figures:** [\`${DATA}\`](${BLOB}${DATA})
 - **Statewide figures and weights:** [\`${STATE}\`](${BLOB}${STATE})

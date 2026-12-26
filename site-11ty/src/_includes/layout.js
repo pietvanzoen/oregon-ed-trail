@@ -77,7 +77,7 @@ const FOOT_LINKS = [
   ["Charts and diagrams", "/visuals/"],
   ["Formula calculator", "/tools/formula-calculator/"],
   [`Contact: ${CONTACT}`, `mailto:${CONTACT}`],
-  ["Research archive on GitHub", "https://github.com/pietvanzoen/oregon-ed-trail"],
+  ["Data and code on GitHub", "https://github.com/pietvanzoen/oregon-ed-trail"],
 ];
 function renderChip(kind, name, n) {
   return `<span class="cite cite-${kind}">${renderIcon(name)}${n ? `<span class="cite-n">${n}</span>` : ""}</span>`;
