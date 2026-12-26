@@ -12,15 +12,17 @@ contradicted itself (#571): "Length" and the page editor wanted a subheading to 
 - GOV.UK, [Create a clear structure for your content](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/clear-structure/):
   descriptive, most important information first, not questions.
 - UK Office for National Statistics, [titles and headings](https://service-manual.ons.gov.uk/content/writing-for-users/titles-and-headings):
-  preferably under 60 characters; a narrative title only when there is a clear story (about page titles).
+  preferably under 60 characters; a narrative title only when there is a clear story.
 - Digital.gov, [headings](https://digital.gov/guides/plain-language/design/headings): statement and question headings
   both work; topic headings can be too vague.
 
 ## Decision
 A `###` subheading is at most 70 characters, under 60 if possible. It states a short finding, or uses a "What…", "How…" or
 "Whether…" phrase when the answer will change or doesn't fit. Figures, estimates and caveats go in the section's first
-sentences, which state the full answer; the page editor judges the section against those. Vale's
-`FOS.SubheadingLength` suggests a cut on added lines. The 13 subheadings over the limit were shortened in the same PR.
+sentences, which state the full answer; the page editor judges the section against those. This settles #571 as its option B (phrases allowed,
+the first sentence states the answer) with a preference for a finding; the clarity reviewer's "Answer first" check
+already covers the first sentence. Vale's `FOS.SubheadingLength` suggests a cut on added lines. The 13 subheadings over the limit were shortened
+in the same PR.
 
 ## Options weighed
 - **Subheadings always state the full answer**: a reader who reads only the headings gets the numbers; headings run

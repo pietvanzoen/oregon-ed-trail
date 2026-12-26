@@ -72,7 +72,7 @@ The two-thirds counts formula revenue alone. Counted against all operating reven
 service districts, federal money included, the state share was 59.4% in the 2024-25 school year [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24], the year before the
 2025-27 budget.
 
-### Formula revenue has risen in nearly every budget since 2003-05
+### Formula dollars have risen in nearly every budget since 2003-05
 
 Formula revenue, the State School Fund plus local revenue, rose in every two-year budget from 2003-05 to 2025-27
 except 2009-11, in dollars not adjusted for inflation [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23]. For one budget, 2015-17, the rise rests on the Legislative

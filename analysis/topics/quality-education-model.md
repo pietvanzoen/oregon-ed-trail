@@ -37,7 +37,7 @@ known](grb-2027-29.md#whether-the-current-service-level-keeps-todays-services). 
 outside the fund [SRC:ode/qec/2026_qem_report.pdf p.102], so $16.2 billion minus $12.61 billion isn't a
 gap in the fund itself.
 
-### The model estimates need; the Legislature sets the budget
+### The model estimates the cost; the Legislature sets the funding
 
 The state constitution tells the Legislature to provide enough money for schools to meet the goals, and to publish a
 report that either shows the amount is enough or says why it isn't, by how much and with what effect
@@ -79,7 +79,7 @@ By our sums, the recommendation is $1.17 billion below the status quo
 [DER:grb_2027_29/qem_full_minus_grb_ssf]. Neither difference is a gap in the fund itself, because both estimates also
 count state money outside it [SRC:ode/qec/2026_qem_report.pdf p.102] [SRC:ode/qec/2026_qem_report.pdf p.103].
 
-### Whether state grants can fill the $1.2 billion
+### Whether state grants can fill the status quo's shortfall
 
 The documents archived so far don't settle whether state grants cover the $1.2 billion by which the status quo exceeds
 the fund's current service level, because they disagree on how the model treats grants. The state does pay for
@@ -260,7 +260,7 @@ The archived documents leave three things open:
   been accounted for, the QEM determines what the SSF allocated funding level needs to be"
   [SRC:ode/qec/2024_qem_report.pdf p.64].
 
-### The status quo's state money outside the State School Fund
+### What the status quo needs from outside the State School Fund
 
 - The report's 2027-29 status quo is $24,754,756,554 of total costs for districts and education service districts,
   less $10,978,865,990 of net non-state revenue (local revenue in and outside the formula, federal revenue and food
