@@ -154,7 +154,7 @@ hatched and `added` dotted; each means something (STYLE.md names the figure kind
 only tell a stacked bar's parts apart: slate, pale grey, diagonal stripes, dots, each stacked bar outlined in deep blue
 and its parts listed under it, so colour is never the only cue. A chart with no stacked bar (`.viz-rows`) puts each label on
 its bar: rows 2px apart, a pale fill (`#cdd8e0` budgeted, `#cfe1f4` proposed, pale stripes for an estimate) with a 4px foot
-line in Muted, Blue or Deep blue, 14px Ink labels, and the values in one column on the right. No gridlines there
+line in Muted, Blue or Deep blue, 14px Ink labels (13px on phones), and the values in one column on the right. No gridlines there
 (`adr/20261226-0142-labels-on-the-bars.md`). No green, red or party colours.
 
 Every sentence must still read without the cards, pills and colours (STYLE.md). AA contrast for all text.

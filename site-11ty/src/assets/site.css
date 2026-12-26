@@ -346,7 +346,8 @@ table.viz-rows{display:block;margin:0 0 10px;font-size:14px;line-height:1.25}
 .viz-rows th,.viz-rows td{display:flex;align-items:center;padding:0;border:0}
 .viz-rows th{position:relative}
 .viz-rows td{justify-content:flex-end;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.viz-r-name{position:relative;min-width:0;padding:5px 8px 7px;overflow-wrap:break-word}
+.viz-r-name{position:relative;min-width:0;padding:5px 0 7px 8px;overflow-wrap:break-word}
+@media(max-width:640px){table.viz-rows{font-size:13px}} /* one label that wraps makes every row two lines high */
 .viz-r-bar{position:absolute;inset:0 auto 0 0;width:calc(var(--size) * 100%);background:#cdd8e0;border-bottom:4px solid var(--muted)}
 .viz-r--proposed .viz-r-bar{background:#cfe1f4;border-color:var(--blue)}
 .viz-r--estimate .viz-r-bar{background:repeating-linear-gradient(135deg,#dbe5f2 0 3px,#f3f6fb 3px 8px);border-color:var(--deep)}
