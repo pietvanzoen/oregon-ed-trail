@@ -57,11 +57,12 @@ the School District Unfunded Liability Fund, which is set separately
 
 The rise is not the pension system's own rate going up. The rate before district credits falls slightly, from 27.32%
 to 26.93% [SRC:fiscal/pers/2026-07-24_valuation-2025-12-31.pdf p.48]. What changes is the credit districts get from
-the prepaid accounts, which PERS calls side accounts. Those lump sums, paid into PERS in earlier years
-[SRC:fiscal/lfo/2018_pers-side-accounts.pdf p.1], some financed with pension obligation bonds
-[SRC:fiscal/lfo/2018_pers-side-accounts.pdf p.2], lower districts' rates on a set schedule. The pool's average credit
-falls from 6.87% of payroll to 2.32% [SRC:fiscal/pers/2026-07-24_valuation-2025-12-31.pdf p.48], because many side
-accounts reach the end of their schedules in 2027.
+the prepaid accounts, which PERS calls side accounts. These hold lump sums that employers paid into PERS in earlier
+years [SRC:fiscal/lfo/2018_pers-side-accounts.pdf p.1], some financed with pension obligation bonds
+[SRC:fiscal/lfo/2018_pers-side-accounts.pdf p.2]. They lower the rate of the employer that paid, on a set schedule
+[SRC:fiscal/lfo/2018_pers-side-accounts.pdf p.1]. The pool's average credit falls from 6.87% of payroll to 2.32%
+[SRC:fiscal/pers/2026-07-24_valuation-2025-12-31.pdf p.48], because many side accounts reach the end of their
+schedules in 2027.
 
 So the change lands unevenly:
 
@@ -87,22 +88,24 @@ districts the rise in the pension rate may come with a fall in bond payments.
 
 ### Health benefits: a cap on the overall increase
 
-A 2017 state law directs the Oregon Educators Benefit Board (OEBB) to use policies "designed to limit" to 3.4% a
-year the growth in premiums for school employees' health plans, and in per-member costs in plans it insures itself
-[SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.9]. The board treats that as the most the
-overall cost may rise [SRC:fiscal/oebb/2026-05_2026-27-renewal-summary.pdf p.1].
+A 2017 state law tells the Oregon Educators Benefit Board (OEBB), which runs school employees' health plans, to use
+policies "designed to limit" yearly growth to 3.4%. The limit covers premiums for the plans it contracts for, and
+health spending per member in any plans it insures itself
+[SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.9]. The board treats 3.4% as the most the overall
+cost may rise [SRC:fiscal/oebb/2026-05_2026-27-renewal-summary.pdf p.1].
 
-What the plans cost can rise faster. For 2026-27 the increases insurers proposed were far above the cap:
-13.5% in the first round of the yearly renewal [SRC:fiscal/oebb/2026-05_2026-27-renewal-summary.pdf p.1] and 12.4%
-in the third. The board closed the gap of $99.1 million with reserves, higher deductibles and copays, and pharmacy
+The increases insurers propose can be larger. For 2026-27 they were far above the cap: 13.5% in the first round of the
+yearly renewal [SRC:fiscal/oebb/2026-05_2026-27-renewal-summary.pdf p.1] and 12.4% in the third. That left a gap of
+$99.1 million to get down to 3.4%, which the board closed with reserves, higher deductibles and copays, and pharmacy
 changes. The board says using reserves is temporary and adds to the following year's increase
 [SRC:fiscal/oebb/2026-05_2026-27-renewal-summary.pdf p.2].
 
 Premiums have risen more than 3.4% in some years, before and after the limit became law. The yearly change in OEBB's
 average premium per employee ranged from 1.6% to 4.3% between 2013-14 and 2019-20; it was above 3.4% in 2014-15,
-2017-18 and 2018-19 [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.17]. The Oregon Health
-Authority's 2019 report says this board and the one for public employees both met the 3.4% test for spending and
-premiums "nearly every year since 2012" [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.11].
+2017-18 and 2018-19 [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.17]. Even so, the same
+report, by the Oregon Health Authority in 2019, says OEBB and the Public Employees' Benefit Board both met the 3.4%
+test for spending and premiums "nearly every year since 2012"
+[SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.11].
 
 ### Staff and pay
 
