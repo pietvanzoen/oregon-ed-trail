@@ -1,6 +1,6 @@
 # A spread across districts is a strip: one dot per district on one scale
 
-Status: accepted (2026-12-26, PR #PRNUM)
+Status: accepted (2026-12-26, PR #610)
 
 ## Context
 #476 asked how much formula money each of the 197 districts gets per student and how far apart districts are. Every
