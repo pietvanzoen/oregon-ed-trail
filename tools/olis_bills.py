@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Write analysis/data/bill_status/<session>.json: every education bill of the session and where it stands, from OLIS.
 
-    python3 tools/olis_bills.py [--measures measures.json]
+    python3 tools/olis_bills.py [--measures measures.json | --session 2026R1]
 
-The session is the one in watch/feeds.csv's `measures` row. --measures is that row's response, saved by
+The session is the one in watch/feeds.csv's `measures` row, or the past one --session names. --measures is that row's response, saved by
 tools/watch_sources.py in the same Action so the list of bills is pulled once; without it, the row's URL is downloaded.
 The rest comes from the Legislature's OData API: bill history, committees, sponsors, committee votes, agenda items and
 document links. No query asks for a field that can name a member of the public.
@@ -396,7 +396,9 @@ def bill_lists(session):
 
 def main(argv=None, now=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--measures")
+    which = ap.add_mutually_exclusive_group()
+    which.add_argument("--measures")
+    which.add_argument("--session")
     args = ap.parse_args(argv)
     now = now or datetime.datetime.now(zoneinfo.ZoneInfo("America/Los_Angeles"))
     if not in_window(now):
@@ -405,6 +407,8 @@ def main(argv=None, now=None):
     # shortcut: the first `measures` row; two sessions at once (2027R1, 2027S1) would need a run for each
     url = next(r["url"] for r in read_csv(FEEDS) if r["kind"] == "measures")
     session = re.search(r"SessionKey%20eq%20'(\w+)'", url)[1]
+    if args.session:
+        url, session = url.replace(session, args.session), args.session
     if args.measures:
         with open(args.measures, "rb") as f:
             data = f.read()

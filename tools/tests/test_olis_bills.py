@@ -366,8 +366,9 @@ class Main(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.run_main([MEASURE], mock.Mock(return_value=[]), more="Measures?$skiptoken=5000")
 
-    def run_main(self, measures, odata, files=OLD_FILES, hour=18, more=None):
-        """Run main() on saved measures; return (exit code, the status files after: {name: text})."""
+    def run_main(self, measures, odata, files=OLD_FILES, hour=18, more=None, session=None):
+        """Run main() on saved measures, or on session's as downloaded; return (exit code, the status files after:
+        {name: text})."""
         with tempfile.TemporaryDirectory() as tmp:
             feeds, saved, out = (os.path.join(tmp, n) for n in ("feeds.csv", "measures.json", "bill_status"))
             os.mkdir(out)
@@ -382,10 +383,18 @@ class Main(unittest.TestCase):
             now = datetime.datetime(2027, 1, 31, hour, tzinfo=SALEM)
             lists = mock.Mock(return_value=(set(), set()))  # not the live files, which gain 2027 rows
             dates = mock.Mock(return_value=None)
+            answer = json.dumps({"value": measures}).encode()
+            self.download = mock.Mock(return_value=(answer, "application/json"))
             with mock.patch.multiple(
-                olis_bills, FEEDS=feeds, OUT=out, odata=odata, bill_lists=lists, adopted_deadline=dates
+                olis_bills,
+                FEEDS=feeds,
+                OUT=out,
+                odata=odata,
+                download=self.download,
+                bill_lists=lists,
+                adopted_deadline=dates,
             ):
-                code = olis_bills.main(["--measures", saved], now)
+                code = olis_bills.main(["--session", session] if session else ["--measures", saved], now)
             after = {}
             for name in os.listdir(out):
                 with open(os.path.join(out, name), encoding="utf-8") as f:
@@ -430,6 +439,20 @@ class Main(unittest.TestCase):
         data = json.loads(text)
         assert (code, data["session"], [b["bill"] for b in data["bills"]]) == (0, "2027R1", ["HB7"]), data
         assert sum(line.startswith('{"bill"') for line in text.split("\n")) == 1, text
+
+    def test_a_named_session_leaves_the_feeds_session_alone(self):
+        def odata(entity, filt, select=None):
+            assert "2026R1" in filt and "2027R1" not in filt, filt
+            return {
+                "MeasureHistoryActions": [a | KEY for a in entries("Referred to Education.")],
+                "Committees": COMMITTEES,
+            }.get(entity, [])
+
+        files = OLD_FILES | {"2027R1.json": '{"session": "2027R1", "bills": [{"bill": "HB1"}]}\n'}
+        code, after = self.run_main([MEASURE], odata, files=files, session="2026R1")
+        self.download.assert_called_once_with("https://api/Measures?$filter=SessionKey%20eq%20'2026R1'&$format=json")
+        assert code == 0 and json.loads(after.pop("2026R1.json"))["session"] == "2026R1"
+        assert after == files, after
 
 
 if __name__ == "__main__":
