@@ -1,6 +1,6 @@
 # Subheadings are at most 70 characters, and figures go in the first sentence
 
-Status: accepted (2026-12-26, PR #TBD). Amends [20261127-0051-analysis-subheadings-and-lists.md](20261127-0051-analysis-subheadings-and-lists.md)
+Status: accepted (2026-12-26, PR #619). Amends [20261127-0051-analysis-subheadings-and-lists.md](20261127-0051-analysis-subheadings-and-lists.md)
 
 ## Context
 Nothing limited a topic page's `###` subheadings. On 2026-12-26, 11 of the 68 in Our analysis were over 70 characters
