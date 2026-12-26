@@ -60,7 +60,8 @@ Then, as the issue needs:
   (`.claude/rules/analysis.md` rule 4): a bar points to a data row by its `id` (add the column to the data file if it has none) or to
   a derived row; every note, box and arrow is cited; ask the maintainer before leaving out or marking `open` a path
   no source confirms.
-- Quotes in `analysis/people/quotes_all.jsonl` and the person's `analysis/people/<slug>.md`.
+- Quotes in `analysis/people/quotes_all.jsonl` and the person's `analysis/people/<slug>.md`. A quote clearly about one bill lists
+  its id in `bills`, or it won't show on the bill's page (RUNBOOK, "Bill status").
 - Dates in `analysis/timeline.md`.
 - Model files (`RESEARCH.md`, "The model"): each new proposal on record as a row in `proposals.csv` with its
   formality and the mechanisms it changes (a filed bill goes in `bills.csv`; when you work on a bill already there, update its `status` and `status_date` from a cited page once it has a final outcome; a live bill's stage is in `analysis/data/bill_status/<session>.json`, refreshed daily; a funding bill can have our own text for its page in the bills tracker, which goes into the past tense if the bill stops: RUNBOOK, "Bill status"; a live resolution's (HJR, SJR) stays in `bills.csv`); each stance stated

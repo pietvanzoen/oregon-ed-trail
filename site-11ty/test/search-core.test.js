@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  computePage,
   countByKind,
   formatStatus,
   getKind,
@@ -59,6 +60,15 @@ describe("getKind and countByKind", () => {
       Topic: 2,
       Term: 1,
     }));
+});
+
+describe("computePage", () => {
+  it("takes 20 results at a time and says whether more are left", () => {
+    assert.deepEqual(computePage(0, 0), { end: 0, hasMore: false });
+    assert.deepEqual(computePage(20, 0), { end: 20, hasMore: false });
+    assert.deepEqual(computePage(21, 0), { end: 20, hasMore: true });
+    assert.deepEqual(computePage(21, 20), { end: 21, hasMore: false });
+  });
 });
 
 describe("formatStatus", () => {

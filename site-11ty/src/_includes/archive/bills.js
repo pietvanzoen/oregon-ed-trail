@@ -6,8 +6,8 @@ import { formatApDate } from "./format.js";
 
 export const CHAMBER = { H: "House", S: "Senate" };
 
-// A status group: its heading, the short label on a bill's page, icon, what the group means and what can happen next.
-// (next is left out where the note says it). In the order the list shows them: furthest along first, then the bills that are finished.
+// A status group: its heading, the short label on a bill's page, icon, what the group means and what can happen next
+// (left out where the note says it). In the order the list shows them: furthest along first, then the bills that are finished.
 export const STATUS = {
   "passed-both": {
     label: "Passed both chambers",
@@ -109,11 +109,11 @@ export function filterMainActions(history, stages) {
 }
 
 // Which of the four steps the bill is at (4: past them all). A bill a first committee passed is still at the
-// committee step while a second committee has it, and one the chambers never agreed on is at the second chamber
+// committee step while a second committee has it
 function findStepAt(b, stages) {
   const s = b.steps;
   if (b.status === "law") return 4;
-  if (s.second_chamber) return b.status === "conference" || (b.status === "stopped" && !isVetoed(b)) ? 2 : 3;
+  if (s.second_chamber) return b.status === "conference" ? 2 : 3;
   if (s.first_chamber) return 2;
   if (b.committee) return 0;
   // a floor motion can pull a bill out of committee, so it can reach the floor with no committee date
@@ -126,7 +126,9 @@ export function computeSteps(b, stages) {
   const names = ["Committee", CHAMBER[first], CHAMBER[first === "H" ? "S" : "H"], "Governor"];
   const dates = [b.steps.committee, b.steps.first_chamber, b.steps.second_chamber, b.steps.governor];
   const at = findStepAt(b, stages);
-  const here = { stopped: "stop", "past-deadline": "late" }[b.status] || "now";
+  // both chambers passed it but never agreed on one text: it stopped between them and the Governor, so no step stopped it
+  const between = b.status === "stopped" && at === 3 && !isVetoed(b);
+  const here = between ? "todo" : { stopped: "stop", "past-deadline": "late" }[b.status] || "now";
   return names.map((name, i) => {
     const state = i < at ? "done" : i === at ? here : "todo";
     return { name, state, date: (state === "done" && dates[i]) || "" };
@@ -136,7 +138,8 @@ export function computeSteps(b, stages) {
 // How a bill that no committee has ended up
 function formatStoppedWhere(b, stages) {
   if (isVetoed(b)) return "Vetoed by the Governor";
-  if (b.history.some((a) => findStage(a.text, stages) === "tabled")) return "Tabled by a floor vote";
+  const tabled = b.history.find((a) => findStage(a.text, stages) === "tabled");
+  if (tabled) return `Tabled on the ${CHAMBER[tabled.chamber]} floor`;
   const last = findLastStage(b, stages);
   const chamber = CHAMBER[b.chamber];
   if (!chamber) return "Passed by both chambers in different versions";

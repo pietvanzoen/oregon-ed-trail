@@ -32,6 +32,13 @@ export function countByKind(total, byKind, kinds) {
   return Object.fromEntries(kinds.map((k) => [k, k ? byKind[k] || 0 : total]));
 }
 
+const PAGE = 20;
+// The page of results from start: where it ends and whether more are left
+export function computePage(total, start) {
+  const end = Math.min(start + PAGE, total);
+  return { end, hasMore: end < total };
+}
+
 // label: the filter pill's text ("Topics"), or "" for all kinds
 export function formatStatus(n, query, label) {
   return `${n} ${n === 1 ? "result" : "results"} for "${query}"${label ? ` in ${label.toLowerCase()}` : ""}`;

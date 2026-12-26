@@ -1,10 +1,9 @@
 // pattern: imperative shell
-import { countByKind, formatStatus, renderResult, toKnownKind } from "./search-core.js";
+import { computePage, countByKind, formatStatus, renderResult, toKnownKind } from "./search-core.js";
 
 // Search results from Pagefind's index, in the site's own markup. Each result's text is a separate file, so they load a
 // page at a time: a common word matches hundreds of bills.
 {
-  const PAGE = 20;
   // biome-ignore lint/style/useNamingConvention: $ is the usual shorthand for a DOM lookup
   const $ = (id) => document.getElementById(id);
   const params = new URLSearchParams(location.search);
@@ -12,6 +11,7 @@ import { countByKind, formatStatus, renderResult, toKnownKind } from "./search-c
   const links = [...$("search-filters").querySelectorAll("a")];
   const kinds = links.map((a) => a.dataset.kind);
   let kind = toKnownKind(params.get("kind"), kinds);
+  let request = 0; // a filter chosen while another's results load wins
   // The hosted preview serves files, not folders, so its links end in index.html (see eleventy.config.js)
   const preview = location.pathname.endsWith("/index.html");
   const root = new URL("../", location.href);
@@ -36,7 +36,6 @@ import { countByKind, formatStatus, renderResult, toKnownKind } from "./search-c
     await pagefind.filters(); // Pagefind counts the results per kind only once this has loaded
     const all = await pagefind.search(query);
     const counts = countByKind(all.results.length, all.filters.kind || {}, kinds);
-    const change = async () => showResults(kind ? await pagefind.search(query, { filters: { kind } }) : all);
     for (const a of links) {
       const k = a.dataset.kind;
       a.querySelector(".count").textContent = counts[k];
@@ -47,36 +46,49 @@ import { countByKind, formatStatus, renderResult, toKnownKind } from "./search-c
         e.preventDefault();
         kind = k;
         history.replaceState(null, "", a.href);
-        change().catch(showError);
+        showKind(pagefind, all).catch(showError);
       });
     }
     $("search-filters").hidden = false;
-    await change();
+    await showKind(pagefind, all);
   }
 
-  async function showResults({ results }) {
-    const shownKind = kind;
+  async function readDocs(results, start) {
+    const { end, hasMore } = computePage(results.length, start);
+    const docs = await Promise.all(results.slice(start, end).map((r) => r.data()));
+    return { html: docs.map((d) => renderResult(d, href(d.url))).join(""), end, hasMore };
+  }
+
+  async function showKind(pagefind, all) {
+    request += 1;
+    const mine = request;
     const list = $("search-results");
     const more = $("search-more");
-    // Adds the next page; a filter chosen while it loads wins
-    const addPage = async (start) => {
-      const docs = await Promise.all(results.slice(start, start + PAGE).map((r) => r.data()));
-      if (kind !== shownKind) return;
-      const html = docs.map((d) => renderResult(d, href(d.url))).join("");
-      if (start) list.insertAdjacentHTML("beforeend", html);
-      else list.innerHTML = html;
-      more.hidden = start + PAGE >= results.length;
-      more.querySelector("button").onclick = async () => {
-        await addPage(start + PAGE).catch(showError);
-        list.children[start + PAGE]?.querySelector("a").focus(); // the button moves down or goes away
-      };
-    };
-    await addPage(0);
-    if (kind !== shownKind) return;
     for (const a of links)
       a.dataset.kind === kind ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
     const label = kind ? links.find((a) => a.dataset.kind === kind).firstChild.textContent.trim() : "";
-    $("search-status").textContent = formatStatus(results.length, query, label);
-    $("search-none").hidden = results.length > 0;
+    list.innerHTML = ""; // so a failed load leaves no other filter's results
+    more.hidden = true;
+    const { results } = kind ? await pagefind.search(query, { filters: { kind } }) : all;
+    let start = 0;
+    let loading = false;
+    const addPage = async () => {
+      if (loading) return; // a second press before the first page arrives
+      loading = true;
+      try {
+        const page = await readDocs(results, start);
+        if (mine !== request) return;
+        list.insertAdjacentHTML("beforeend", page.html);
+        more.hidden = !page.hasMore;
+        $("search-status").textContent = formatStatus(results.length, query, label);
+        if (start) list.children[start].querySelector("a").focus(); // the button moves down or goes away
+        start = page.end;
+      } finally {
+        loading = false;
+      }
+    };
+    more.querySelector("button").onclick = () => addPage().catch(showError);
+    await addPage();
+    if (mine === request) $("search-none").hidden = results.length > 0;
   }
 }

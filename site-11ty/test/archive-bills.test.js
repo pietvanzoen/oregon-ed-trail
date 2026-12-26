@@ -97,10 +97,10 @@ describe("computeSteps: the four steps in the order the bill travels", () => {
       "stop",
     ]);
   });
-  it("stops a bill at the second chamber when the two never agreed on its text, as HB 2670 (2025)", () => {
+  it("keeps both chambers done and the Governor not reached when the two never agreed on a text, as HB 2670 (2025)", () => {
     const steps = { committee: "2027-02-24", first_chamber: "2027-03-01", second_chamber: "2027-05-01" };
     const history = acts("Third reading. Passed.", "Motion to table carried. Tabled.");
-    assert.deepEqual(states({ status: "stopped", chamber: null, steps, history }), ["done", "done", "stop", "todo"]);
+    assert.deepEqual(states({ status: "stopped", chamber: null, steps, history }), ["done", "done", "done", "todo"]);
   });
   it("stops a bill pulled out of committee at the floor it died on, and one never assigned at the committee step", () => {
     const history = acts("Referred to Education.", "Second reading.", "Third reading. Failed.");
@@ -147,7 +147,10 @@ describe("formatWhere", () => {
   it("says how a bill outside committee stopped", () => {
     const stopped = (chamber, ...texts) => where({ status: "stopped", chamber, history: acts(...texts) });
     assert.equal(stopped(null, "Governor vetoed.", "Motion to table carried. Tabled."), "Vetoed by the Governor");
-    assert.equal(stopped(null, "Third reading. Passed.", "Motion to table carried. Tabled."), "Tabled by a floor vote");
+    assert.equal(
+      stopped(null, "Third reading. Passed.", "Motion to table carried. Tabled."),
+      "Tabled on the House floor",
+    );
     assert.equal(
       stopped("H", "Second reading.", "Third reading. Failed.", "Carried over."),
       "Voted down on the House floor",

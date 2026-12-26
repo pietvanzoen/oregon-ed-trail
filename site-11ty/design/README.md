@@ -88,7 +88,8 @@ status, in the order bills travel, then became law and stopped. A row is the num
 summary at 17px, a Muted line of facts and the four steps (Committee, first chamber, second chamber, Governor). A step's mark
 says its state by shape as well as colour, with the state in words for screen readers: Blue circle with a tick (done), thick
 Deep blue ring (now here), Muted square with a bar (stopped here), white square with an exclamation mark (past the
-deadline) and an empty circle (not reached). These are progress marks, not icons, so the no-ticks rule above doesn't
+deadline) and an empty circle (not reached). A bill both chambers passed in versions they never agreed on has three ticks and no stop
+mark: it stopped between steps, and the line beside the pill says where. These are progress marks, not icons, so the no-ticks rule above doesn't
 apply. A bill page opens with a status card (pill, the steps at 34px with dates, last action, what's next), then In
 short when we've written one. A group shows six bills until "Show all". On phones the steps go under the text.
 
@@ -156,7 +157,8 @@ and Escape or Close shuts it. Without JavaScript it's a link to the search page.
 the count in a live region, filter pills by kind with counts (All, Guides, Topics, People, Terms, Bills; the mockup's Documents pill waits until documents are indexed; `aria-current` on the active one; on phones they scroll
 sideways), and one white card per result: kind label with icon, title link, one line (a topic's `summary`, a
 person's office and area, a term's tooltip, else the matching passage with the term highlighted in `#fff4cc`). With no
-results it says so and points to the topic list and Who decides.
+results it says so and points to the topic list and Who decides. Results load 20 at a time; "Show more results" adds the next
+20 and moves focus to the first of them.
 
 Bars (`.viz-*` in `site.css`): `budgeted` is slate, `proposed` blue, `estimate` a pale fill with a deep-blue outline, `broad`
 hatched and `added` dotted; each means something (STYLE.md names the figure kind in the label). `part-1` to `part-4`
