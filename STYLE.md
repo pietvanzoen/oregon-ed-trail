@@ -1,6 +1,6 @@
 # House style
 
-How the archive's reader-facing text sounds and looks: `analysis/START.md`,
+How the site's reader-facing text sounds and looks: `analysis/START.md`,
 `analysis/guides/`, `analysis/topics/`, `analysis/people/` pages and `analysis/timeline.md`. It applies to our own sentences; quotes stay
 verbatim. The rules on citations, sections and quotes are in `.claude/rules/analysis.md`; this file covers wording. Where AP style
 covers something this file doesn't, follow AP. Why these choices: `adr/20261122-1607-house-style.md`.
@@ -8,7 +8,7 @@ covers something this file doesn't, follow AP. Why these choices: `adr/20261122-
 The mechanical rules are checked by Vale on pull requests (`.github/styles/FOS/`, added lines only, never
 blocking); the clarity reviewer checks the rest.
 
-Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#weight-and-certainty) · [Names](#names) · [Abbreviations and terms](#abbreviations-and-terms) · [Numbers and dates (AP)](#numbers-and-dates-ap)
+Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#weight-and-certainty) · [Names](#names) · [Terms for people](#terms-for-people) · [Abbreviations and terms](#abbreviations-and-terms) · [Numbers and dates (AP)](#numbers-and-dates-ap)
 
 ## Voice
 
@@ -20,12 +20,24 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   aide, a school board member, a parent. Don't address any one group ("parents should…").
 - **"You"** only in reading guides and how-to text ("If you compare these, compare them with each other"). Facts
   are in the third person.
-- **Self-reference.** "Our analysis", "our estimate", "our sum" for our own work. "The archive" for what has been
-  collected ("The archive has no statement from Kotek on the formula"). Never a bare "we". Put "our estimate" or
-  "our sum" next to the figure it qualifies, or in the sentence that says why the figure is ours, not trailing at the
+- **"We" and "our"** are the people who run the site. "Our analysis", "our estimate", "our sum" and "our reading" label our
+  own work. Put "our estimate" or "our sum" next to the figure it qualifies, or in the sentence that says why the figure is ours, not trailing at the
   end of a long sentence. Don't use "estimate" for several different things in one paragraph.
+  - **"We" for what we did, chose or lack:** "We add a few other bills that matter to schools." "We don't have a
+    statewide total." Write "we haven't found" only after a search; otherwise "we don't have".
+  - **No "we" for a finding or an opinion** ("we found funding falls short", "we think"): state the fact with its
+    citation, or label it "our reading".
+  - **No "we" for Oregonians, taxpayers or schools** ("we spend $17,988 per student"): name who.
+  - **No "we" in a topic's In short or What the sources say.**
+- **"Our sources"** are the documents, recordings and news reports the site has collected, not "the archive". Link the
+  first use on a page to the Sources page ([our sources](/sources/)). Next to school revenue, where "sources" also means
+  where money comes from, write "the documents we've collected". Often neither is needed.
+  - Yes: "We don't have a statement from Kotek on the formula." "None of our sources says when the trigger was last met."
+  - No: "The archive has no statement from Kotek on the formula."
+  - "Archived copy" is fine for the saved copy of a document.
+  - Why: `adr/20261226-1635-we-and-our-sources.md`.
 - **The About page** (`website/about.md`, hand-written, outside the files above) speaks as the group that runs the
-  site: "we" and "us" are fine there. Its other wording follows this file.
+  site, so "we" and "us" are fine throughout. Its other wording follows this file.
 
 ## Structure
 
@@ -92,7 +104,7 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   event, what it settles and its source; and who makes the call. A new forecast or report changes the answer and the
   date; its figures go to "What the sources say", so the section doesn't grow with each one.
   - Yes: Reserves' "Whether an economic trigger is met", after "What a draw needs": "No forecast has met either
-    revenue trigger, and the archive can't tell whether the jobs trigger is met." Then the three tests as bullets,
+    revenue trigger, and our sources don't show whether the jobs trigger is met." Then the three tests as bullets,
     the figures, the next forecasts' dates and which test each can settle, and "The Legislature decides whether a
     trigger is met."
   - No: a section that lists the three trigger tests and each forecast's figures but never says where things stand
@@ -255,14 +267,14 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   enough. Add the role when it helps a reader place them: "…, who chairs the Senate Education Committee". Governors and other
   statewide officials need no district: "Gov. Tina Kotek".
 - **Later mentions:** use the last name ("Kotek"). Name the person at the first mention in each paragraph or bullet,
-  and again after another person, group or "the archive" has been the subject. A pronoun is fine while the sentences
+  and again after another person, group or "we" has been the subject. A pronoun is fine while the sentences
   stay on that one person. Why: `adr/20261222-1600-names-before-pronouns.md`.
   - **Quotes and positions:** the sentence that introduces one names the speaker, unless the sentence before it
     already quotes the same person.
   - **No stand-ins:** don't write "the governor" or "the senator" to avoid repeating a name. "The governor" is for
     the office: "appointed by the governor".
   - Yes: "On Dec. 1 Kotek said she is 'supportive of revisiting the formula'."
-  - No: "The archive has no bill from her. On Dec. 1 she said …"
+  - No: "We don't have a bill from her. On Dec. 1 she said …"
 - **A legislator's own page** in `analysis/people/` gives party, chamber, district number and the district's area,
   cited.
 - **Where these come from:** the `party`, `district` and `area` columns of `analysis/people/people.csv`, cited to the
@@ -288,6 +300,37 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   which years it covers: "R-District 28 in 2021-22".
 - **Agencies and groups:** full name, then a plain short form: "the Department of Administrative Services … the
   department", "the Quality Education Commission … the commission".
+
+## Terms for people
+
+These rules also cover text written into the site's own pages, such as the calculator and the bills tracker.
+
+- **People first.** Name the person, then the circumstance or the program: "students with disabilities", "families in
+  poverty", "students in foster care". Don't use a condition as a label for someone ("poverty families", "disabled
+  students", "the homeless"). This applies to any group, whether or not it's in the table below.
+  - **Exceptions:** "English learners", the usual term in federal law and education data, and the wording a person or
+    group asks for.
+  - Mention a circumstance only when it matters to the sentence.
+- **A law's or agency's wording for a group stays in quotes.** Summaries of a law use our own words.
+  - Yes: "State law adds 0.25 for each student from a family in poverty."
+  - No: "State law adds 0.25 for each student in a poverty family." (ORS 327.013's phrase is "in poverty families".)
+- **Name the measure.** Two sources can count the same group differently, so say whose count a figure is, on first
+  use in each section.
+- **One term per group.** Use the term in this table. A document's exact name for a measure or program stays as printed.
+
+  | Write | Not | When |
+  |---|---|---|
+  | students from families in poverty | poverty families, poor students | in general |
+  | students counted in poverty | students in poverty | the State School Fund formula's count, based on Census data |
+  | Students Experiencing Poverty | | only the Oregon Department of Education's measure of that name, explained on first use |
+  | English learners | ELLs, limited English proficient students | |
+  | students with disabilities | disabled students, special needs students | the group as a whole |
+  | students in special education | special education students, SPED students | students counted for special education services |
+  | students in foster care | foster children | |
+
+- **Not "by hand".** Say who did it or what was done: "we add a few others", "the list
+  leaves out bills about colleges". Notes for maintainers and code comments may use it.
+- Why: `adr/20261226-1559-terms-for-people.md`.
 
 ## Abbreviations and terms
 
