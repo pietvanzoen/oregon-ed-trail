@@ -29,12 +29,13 @@ billion of state money, about $2.4 billion more than it would take to keep the s
 money schools get [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.6].
 
 Gov. Tina Kotek's recommended budget for 2027-29 would put $12.61 billion in the State School Fund, the main state
-money for schools [SRC:gov/press/2024_ssf-csl-proposal.html] [SRC:gov/budget/2027-29_gb_education.pdf p.2]. By our
-estimate, that is $47.6 million more than it would cost to continue the fund's existing programs
-[DER:grb_2027_29/grb_ssf_minus_csl]; whether it would keep today's services [isn't
+money for schools [SRC:gov/press/2024_ssf-csl-proposal.html] [SRC:gov/budget/2027-29_gb_education.pdf p.2]. By [our
+estimate](grb-2027-29.md#what-the-budget-documents-dont-say-yet), that is $47.6 million more than it would cost to
+continue the fund's existing programs [DER:grb_2027_29/grb_ssf_minus_csl]; whether it would keep today's services,
+which other money also pays for, [isn't
 known](grb-2027-29.md#whether-the-current-service-level-keeps-todays-services). The model also counts state money
-outside the fund [SRC:ode/qec/2026_qem_report.pdf p.102], so its $16.2 billion less the recommended $12.61 billion
-doesn't show whether state money falls short, or by how much.
+outside the fund [SRC:ode/qec/2026_qem_report.pdf p.102], so subtracting $12.61 billion from $16.2 billion doesn't
+show how large any shortfall is.
 
 ### The model estimates what schools need; the Legislature decides what they get
 
@@ -50,7 +51,7 @@ every even-numbered year [SRC:legislature/ors/ors327.html].
 
 ### Three 2027-29 figures, and how the Governor's budget compares
 
-The 2026 Quality Education Model report gives three figures for 2027-29. Only the first can be compared directly with
+The 2026 report gives three figures for 2027-29. Only the first can be compared directly with
 the Governor's recommendation for the State School Fund:
 
 - **Current service level, $12.56 billion:** what the State School Fund needs to continue its existing programs, a
@@ -132,7 +133,7 @@ the 2025-27 budget, not with the current service level, so they aren't comparabl
 ### If the model is changed or replaced
 
 Senate Bill 1555 (2026), as introduced, would have ended the Quality Education Commission
-[SRC:legislature/bills/2026R1_SB1555_introduced.pdf p.1] and required the Legislature's research office to contract
+[SRC:legislature/bills/2026R1_SB1555_introduced.pdf p.1] and directed the Legislature's research office to contract
 for a new cost model [SRC:legislature/bills/2026R1_SB1555_introduced.pdf p.2]. It didn't pass
 [SRC:ode/legislation/2026_summary-enacted-education-legislation.pdf p.4] [SRC:ode/qec/minutes/2026-10-21.pdf p.78], so
 the commission and its duty to estimate the money needed remain in law [SRC:legislature/ors/ors327.html]
@@ -142,9 +143,10 @@ for 2027-29, though the 2027 Legislature could still replace the model.
 The model is contested. The Legislature's Joint Committee on Public Education Appropriation, which requested the bill
 [SRC:legislature/bills/2026R1_SB1555_introduced.pdf p.1], found 2025-27 funding sufficient by the model, counting $2.2
 billion of state grants with the fund [SRC:legislature/olis/2025I1/310695_jpea.pdf p.4], while criticizing the model's
-method [SRC:legislature/olis/2025I1/310695_jpea.pdf p.5]. The commission says an outside evaluation of the model "does
-not invalidate the current QEM estimates" [SRC:ode/qec/2026_qem_report.pdf p.100]. A gap measured against the model is
-a gap against one benchmark.
+method [SRC:legislature/olis/2025I1/310695_jpea.pdf p.5]. A 2025 outside evaluation criticized its single graduation
+goal and three prototypes [SRC:legislature/lpro/2025-01_air_qem-evaluation.pdf p.28] but said its findings "do not
+invalidate" the model's estimates [SRC:legislature/lpro/2025-01_air_qem-evaluation.pdf p.33]. A gap measured against
+the model is a gap against one benchmark.
 
 If the 2027 Legislature passed a bill shaped like SB 1555 as introduced, the yardstick for 2027-29 would not be the
 2026 model. It would be the costs in the joint committee's Nov. 19, 2025, report, adjusted for inflation and other
@@ -166,7 +168,8 @@ The archived documents leave three things open:
 - Whether the 2026 model already subtracts state grant money, and how much.
 - How much of the $2.2 billion of 2025-27 grants pays for costs the status quo counts.
 - Whether the 2027 Legislature will judge 2027-29 funding by the commission's estimate. State law uses it unless the
-  legislative committee that writes the constitution's report gives reasons not to and outlines another method [SRC:legislature/ors/ors171.html].
+  legislative committee that writes the report the constitution requires gives reasons not to and outlines another
+  method [SRC:legislature/ors/ors171.html].
 
 ## What the sources say
 
@@ -183,9 +186,9 @@ The archived documents leave three things open:
   prototype schools (one elementary, one middle, and one high school), and then scales that calculation statewide"
   [SRC:legislature/olis/2026R1/313103_sb1555-genesis-memo.pdf p.1]. The prototypes are composites, not actual schools
   [SRC:ode/qec/2026_qem_report.pdf p.93].
-- The legislative committee that writes the constitution's report compares the budget with the amount the commission
-  determines. It may decide not to use the commission's report if it identifies its reasons and outlines "an alternative
-  methodology" (ORS 171.857) [SRC:legislature/ors/ors171.html].
+- The legislative committee that writes the report the constitution requires compares the budget with the amount the
+  commission determines. It may decide not to use the commission's report if it identifies its reasons and outlines
+  "an alternative methodology" (ORS 171.857) [SRC:legislature/ors/ors171.html].
 - Minutes of the commission's Oct. 21, 2026, meeting say members discussed "how the QEM serves as an educational
   adequacy benchmark rather than a school funding formula" [SRC:ode/qec/minutes/2026-10-21.pdf p.1].
 
@@ -393,8 +396,10 @@ The archived documents leave three things open:
 - **The commission's side.** Responding to the American Institutes for Research evaluation in its latest report, the commission says it is
   exploring more adequacy goals and agrees more prototype schools should be added but has lacked the staff to do so
   [SRC:ode/qec/2026_qem_report.pdf p.99]; see `topics/qem-practices-outcomes.md` for its response in full.
-  It also says the evaluation "does not invalidate the current QEM estimates" and that the evaluators' own cost
-  estimates "align directionally" with the model [SRC:ode/qec/2026_qem_report.pdf p.100].
+- **The outside evaluation.** The American Institutes for Research's January 2025 evaluation found the model targets
+  one goal, a 90% four-year graduation rate, and uses only three prototypes
+  [SRC:legislature/lpro/2025-01_air_qem-evaluation.pdf p.28]. It said its findings "do not invalidate the current QEM
+  estimates" [SRC:legislature/lpro/2025-01_air_qem-evaluation.pdf p.33].
 - **Hearings and issues raised.** The Senate Committee on Education met on it Feb. 10 and Feb. 12, 2026; issues
   discussed included the credibility of the current and proposed systems, the interval between cost model studies,
   current sufficiency and district deficits, and the dedication of those who have served as Quality Education
