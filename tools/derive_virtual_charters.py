@@ -170,6 +170,16 @@ out = [
         "",
     ),
     (
+        "top4_admr_share_2025_26",
+        round(100 * sum(sorted(col("admr_2025_26"))[-4:]) / sum(col("admr_2025_26")), 1),
+        "percent",
+        "derived",
+        "Share of virtual charter ADMr 2025-26 in the four largest charters",
+        "sum of the four largest admr_2025_26 / admr_total_2025_26",
+        DATA,
+        "",
+    ),
+    (
         "admw_share_2025_26",
         round(100 * sum(col("admw_2025_26")) / STATE_ADMW, 2),
         "percent",

@@ -1,7 +1,13 @@
+import io
 import os
+import sys
 import unittest
+import urllib.error
+from email.message import Message
+from unittest import mock
 
-from helpers import PAGE, ArchiveTest
+from helpers import PAGE, ArchiveTest  # isort: skip  (puts tools/ on the import path)
+import watch_sources
 from watch_sources import (
     change_lines,
     hearing_items,
@@ -9,6 +15,7 @@ from watch_sources import (
     link_items,
     measure_items,
     newsletter_items,
+    refusal_text,
     rss_items,
     text_change,
     video_items,
@@ -131,6 +138,17 @@ class Helpers(unittest.TestCase):
         with self.assertRaises(ValueError):
             video_items(b'<feed xmlns="http://www.w3.org/2005/Atom"><title>Gov A</title></feed>')
 
+    def test_refusal_text(self):
+        headers = Message()
+        headers["Server"] = "Firewall/1"
+        body = b"<html><head><style>p{color:red}</style></head>\n<p>Access denied.\r\n::error::x</p> <noscript>ID&nbsp;12 ##[error]</noscript></html>"
+        e = urllib.error.HTTPError("https://leg.x/", 403, "Forbidden", headers, io.BytesIO(body))
+        assert refusal_text(e) == "server: Firewall/1; page: Access denied. ::error::x ID 12 #[error]"
+        long = urllib.error.HTTPError("https://leg.x/", 403, "Forbidden", Message(), io.BytesIO(b"a" * 900))
+        assert refusal_text(long) == "server: None; page: " + "a" * 500
+        long.read = mock.Mock(side_effect=TimeoutError)
+        assert refusal_text(long) == "server: None; page: not read (TimeoutError)"
+
     def test_text_change(self):
         # blank lines and spacing don't count; each changed line comes with the lines it may have replaced
         assert text_change("a\n\nb  c\n", "a\nb c\n\n") == ([], [])
@@ -209,8 +227,9 @@ class WatchSources(ArchiveTest):
         # matching bills get their own section; no bills filed yet is not a failure
         PAGE["body"] = MEASURES
         self.write("watch/feeds.csv", f"name,kind,url,match\nBills,measures,{self.url},\n")
-        r = self.run_tool("watch_sources.py", "--out", f"{self.root}/digest.md")
+        r = self.run_tool("watch_sources.py", "--out", f"{self.root}/digest.md", "--measures", f"{self.root}/m.json")
         assert r.returncode == 0, r.stderr
+        assert self.read("m.json").encode() == MEASURES  # for tools/olis_bills.py, which then needn't pull them again
         digest = self.read("digest.md")
         assert "### New bills (1)" in digest, digest
         assert (
@@ -225,6 +244,24 @@ class WatchSources(ArchiveTest):
         PAGE["body"] = b'{"value": []}'
         r = self.run_tool("watch_sources.py", "--out", f"{self.root}/digest2.md")
         assert r.returncode == 0 and not os.path.exists(f"{self.root}/digest2.md"), r.stderr
+
+    def test_first_measures_row_is_saved(self):
+        # a special session's row comes second; olis_bills.py follows the first
+        feeds = self.write("watch/feeds.csv", "name,kind,url,match\nR,measures,regular,\nS,measures,special,\n")
+        out = f"{self.root}/m.json"
+
+        def run(answers):
+            with (
+                mock.patch.multiple(watch_sources, FEEDS=feeds, SEEN=f"{self.root}/seen.txt"),
+                mock.patch.object(watch_sources, "changed_docs", return_value=([], [])),
+                mock.patch.object(watch_sources, "download", lambda url: (answers[url], url, "")),
+                mock.patch.object(sys, "argv", ["x", "--out", f"{self.root}/d.md", "--measures", out]),
+            ):
+                return watch_sources.main()
+
+        special = {"special": b'{"value": []}'}
+        assert run(special) == 1 and not os.path.exists(out)  # the first row's download failed
+        assert run(special | {"regular": MEASURES}) == 0 and self.read("m.json").encode() == MEASURES
 
     def test_newsletters(self):
         # every newsletter is listed, whatever its title; an empty list feed is normal; items with no link are a failure

@@ -930,11 +930,11 @@ describe("renderVisual", () => {
     assert.ok(h.includes('<figcaption class="chart-title">Bars &#60;1&#62;</figcaption>'));
     assert.ok(h.includes('<p class="chart-src"><a href="/visuals/b/">Sources for this chart</a></p>'));
     assert.ok(!h.includes("[SRC:"));
-    assert.ok(!h.includes("aria-label="));
+    assert.doesNotMatch(h, /<figure[^>]*aria-label=/); // the caption names it; the table inside has its own label
   });
   it("labels a chart on its own page instead, and no link to itself", () => {
     const h = html(bars, true);
-    assert.ok(h.includes('aria-label="Bars &#60;1&#62;"'));
+    assert.match(h, /<figure[^>]*aria-label="Bars &#60;1&#62;"/);
     assert.ok(!h.includes("figcaption"));
     assert.ok(!h.includes("chart-src"));
   });

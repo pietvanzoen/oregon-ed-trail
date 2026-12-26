@@ -1,0 +1,65 @@
+session,bill,list,reason
+2025R1,HB2502,include,"School grants (recovery schools), sent to other committees"
+2025R1,HB2945,include,"School buses, sent to other committees"
+2025R1,HB2948,include,"Supervision of school nurses, sent to another committee"
+2025R1,HB3006,include,"Money for the education workforce, sent to other committees"
+2025R1,HB3012,include,"Voting in school district elections, sent to another committee"
+2025R1,HB3061,include,"Background checks for school jobs, sent to other committees"
+2025R1,HB3130,include,"Rules for school board members, sent to another committee"
+2025R1,HB3274,include,"Student internships run by the Department of Education, sent to another committee"
+2025R1,HB3403,include,"Data on the educator workforce, sent to another committee"
+2025R1,HB3404,include,"Study of the adequacy of public schools, sent to another committee"
+2025R1,HB3445,include,"School attendance, sent to another committee"
+2025R1,HB3446,include,"Career and technical education money for schools, sent to other committees"
+2025R1,HB3707,include,"State grants for school construction, sent to other committees"
+2025R1,HB3881,include,"Apprenticeship rules on school construction grants, sent to another committee"
+2025R1,HB3953,include,"Charter school sponsorship, sent to another committee"
+2025R1,SB1,include,"Epinephrine in schools, sent to another committee"
+2025R1,SB701,include,"Telehealth in K-12 schools, sent to other committees"
+2025R1,SB804,include,"Teacher Standards and Practices Commission penalties, sent to another committee"
+2025R1,SB849,include,"School Districts Unfunded Liability Fund (pension costs), sent to another committee"
+2025R1,SB904,include,"School districts as self-insured employers, sent to another committee"
+2025R1,HB2421,exclude,College admissions
+2025R1,HB2551,exclude,University campus security officers
+2025R1,HB2556,exclude,Portland State University's designation
+2025R1,HB2586,exclude,University tuition
+2025R1,HB2649,exclude,University tuition
+2025R1,HB2695,exclude,Choosing Oregon Health and Science University's president
+2025R1,HB3025,exclude,College grants (Oregon Opportunity Grant)
+2025R1,HB3027,exclude,"Career schools, which the Higher Education Coordinating Commission licenses"
+2025R1,HB3028,exclude,Fees for approving college degrees
+2025R1,HB3534,exclude,College tuition for veterans and their children
+2025R1,HB3731,exclude,Reports by colleges on sexual misconduct
+2025R1,SB5,exclude,University faculty qualifications
+2025R1,SB231,exclude,Money for a University of Oregon institute
+2025R1,SB306,exclude,Study of higher education
+2025R1,SB307,exclude,Study of higher education
+2025R1,SB308,exclude,Study of higher education
+2025R1,SB309,exclude,Health benefits for part-time college faculty
+2025R1,SB390,exclude,Money for the University of Oregon and Oregon State University
+2025R1,SB396,exclude,University admissions
+2025R1,SB413,exclude,University enrollment
+2025R1,SB443,exclude,Training for family doctors at Oregon Health and Science University
+2025R1,SB478,exclude,Community college boards
+2025R1,SB604,exclude,Support for university students
+2025R1,SB659,exclude,College tuition waivers
+2025R1,SB738,exclude,College tuition waivers for former foster children
+2025R1,SB768,exclude,Oregon State University crop research
+2025R1,SB796,exclude,Accounting scholarships from the Oregon Board of Accountancy
+2025R1,SB977,exclude,College program for people with disabilities
+2025R1,SB979,exclude,Study of college for people with disabilities
+2025R1,SB1037,exclude,Income information colleges give students
+2025R1,SB5525,exclude,Higher Education Coordinating Commission budget
+2025R1,HB2815,exclude,Department of Early Learning and Care plan for young children
+2025R1,SB5514,exclude,Department of Early Learning and Care budget
+2025R1,HB5018,exclude,Another agency's budget (licensed social workers)
+2025R1,HB5028,exclude,Another agency's budget (pharmacy)
+2025R1,SB5507,exclude,Another agency's budget (chiropractors)
+2025R1,SB5512,exclude,Another agency's budget (dentistry)
+2025R1,SB5524,exclude,Other agencies' budgets (health licensing boards)
+2025R1,SB5532,exclude,Other agencies' budgets (counselors and psychologists)
+2025R1,SB5544,exclude,Another agency's fees (chiropractors)
+2025R1,SB789,exclude,Oregon Board of Psychology discipline costs
+2025R1,SB207,exclude,Cosmetology certificates
+2025R1,SB720,exclude,A Portland workforce center run by a nonprofit
+2025R1,HB3521,exclude,Rental deposits

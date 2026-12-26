@@ -67,7 +67,9 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      colour is never the only way to tell bars apart. Its bars sit in `bars`; a bar may take a `style` (`budgeted`,
      `proposed`, `estimate`, `broad`, `added`, which mean something, and `part-1` to `part-4`, which only tell a
      stacked bar's parts apart), `parts` (each a row; they add up to the bar's row, or the bar has no `ref`, for a stacked bar with no
-     printed total: its parts are shown without a total) and a cited `note`. No panels,
+     printed total: its parts are shown without a total) and a cited `note`. `broad`, `added` and the part styles are
+     only for a chart with a stacked bar. In any other the label sits on its bar, and a value leaves out a unit that is a
+     word ("billion", "students") when the `subtitle` names it ("Billions of dollars"). No panels,
      lines, annotations or key: our figures go in the page's text. A bar's `note` says who produced the figure, its status
      and what it measures. Background (a report's line name, a finding about the estimate, a
      pointer to another chart) is a chart-level note;
@@ -77,7 +79,8 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      version: each bar's label, value and note, then the chart-level notes (a
      stacked bar's parts are listed under it). Embedded in a page it's collapsed and
      without citations, and text around the chart needn't repeat it; on the chart's own page it's open and cited. Why: `adr/20261125-0411-visuals-as-derived-entities.md`,
-     `adr/20261202-2144-simpler-bar-charts.md`. A share of a whole is a pie (`kind: pie`): one or two `groups`
+     `adr/20261202-2144-simpler-bar-charts.md`,
+     `adr/20261226-0142-labels-on-the-bars.md`. A share of a whole is a pie (`kind: pie`): one or two `groups`
      (the inner ring, each a row) of one to five `slices` (the outer ring, each a row), and an optional `total`;
      slices add up to their group and groups to the total. A table beside it names each group and slice with its
      value and, if it has a `share` (a derived row), its percentage of the total (its key and text version); notes sit under it. Why: `adr/20261204-1509-pie-charts-with-our-own-css.md`.
@@ -171,6 +174,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
 - `analysis/mechanisms.csv`, `proposals.csv`, `bills.csv`, `positions.csv` — the model (mechanisms with baselines, proposals with formality, bills, dated stances keyed to mechanisms; `RESEARCH.md`, "The model"). Open questions are research issues on GitHub, not files
 - `analysis/people/people.csv` — everyone with a role in the budget (`id` used by proposals and positions)
 - `analysis/data/*.csv` — SSF history, QEM gap, forecasts, reserves: values copied from sources only (or same-row sums, above)
+- `analysis/data/bill_status/<session>.json` — where each education bill of that session stands, written daily by `tools/olis_bills.py` (never by hand). Its status, steps and committee are our reading of the Legislature's history entries: cite an archived source for a bill, not this file
 - `analysis/derived/<topic>.csv` — every value we calculated, written by `tools/derive_<topic>.py` (never by hand)
 - `analysis/visuals/<id>.json` — charts (`kind: bars`, `kind: pie`, `kind: line`, `kind: calendar` for dated steps and `kind: sankey` for money between accounts, drawn with the site's own CSS) and diagrams (`kind: flow`, where a box may carry an `icon` from `icons.js` and a cited `stop`, a line inside it on where a path can end, and an arrow into another row a short `tag` (20 characters at most) naming its branch, drawn beside its head (`adr/20261224-1741-flow-stop-lines.md`); a flow or worked example is titled by the process it shows ("How a bill becomes law"), and the other kinds by their takeaway; `kind: steps` for a worked example; `kind: conditions` for a rule's all/any conditions): each
   has its own page at `/visuals/<id>/` with a generated text version, its notes and its sources (all listed at

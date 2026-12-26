@@ -71,14 +71,14 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   debated ("Positions", below, still applies). "Proposals", above, covers how to write about each one; for a bill, "when"
   is the session. Leave the section out when the archive has no bills or debate on the subject.
   - **Don't state where a live bill is** in Our analysis: that it was filed, and for which session, is fine, but no
-    committee, hearing or vote. The stage goes in `analysis/bills.csv`, where the bill tracker will read it (#356), and a
-    hearing in `analysis/timeline.md`. A final outcome (became law, vetoed, died) belongs in the text.
+    committee, hearing or vote. A House or Senate bill's stage is in `analysis/data/bill_status/<session>.json`, refreshed daily from the Legislature's API
+    for the bill tracker (#356), and a hearing goes in `analysis/timeline.md`. A final outcome (became law, vetoed, died) belongs in the text.
   - **Live** means until it becomes law, is vetoed, or dies (voted down for good, or not passed when its session ends). A
     passed bill waiting for the governor is still live. So is a draft bill, which has no number yet: it's a row in
     `proposals.csv` until it's filed.
   - **When to edit it:** a bill that matters to the page is filed, is amended to do something different, becomes law, is
-    vetoed or dies. A committee move changes only the `bills.csv` row. Until the tracker exists, whoever works on the
-    page or the bill makes the edit and updates the row.
+    vetoed or dies. A committee move needs no edit: the daily refresh records it. Until the weekly triage opens issues
+    for these (#601), whoever works on the page or the bill makes the edit, and records a final outcome in `analysis/bills.csv`.
   - The section isn't a status section, even with a vote coming. A status section elsewhere on the page can name a
     session deadline as its next dated event, not a bill's hearing or vote.
   - Yes: "Senate Bill 1555 (2026) would have moved the cost estimate to the Legislature's research office. It didn't
@@ -152,7 +152,7 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
 
     | Kind of text | Where it goes |
     |---|---|
-    | Statute subsections, formula mechanics, a bill's procedural steps | "What the sources say", as cited and dated lines; a live bill's current stage also goes in `analysis/bills.csv` |
+    | Statute subsections, formula mechanics, a bill's procedural steps | "What the sources say", as cited and dated lines; a live bill's current stage is in `analysis/data/bill_status/<session>.json`, not on the page |
     | A source's revisions, release dates and own caveats | "What the sources say" |
     | Our reconciliation of two sources or two figures | Deleted, unless it changes the answer (then one clause) |
     | Method checks, cross-checks, exact values | "Derived figures" (usually there already); the text keeps the rounded figure |

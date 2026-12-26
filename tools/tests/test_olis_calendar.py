@@ -1,7 +1,7 @@
 import unittest
 
 import helpers  # noqa: F401  (puts tools/ on the import path)
-from olis_calendar import MINOR, NOT_POSTED, ap_time, item_text, meeting_rows, merge, queue_rows
+from olis_calendar import MINOR, NOT_POSTED, ap_time, item_text, meeting_rows, merge, next_page, queue_rows
 
 
 def meeting(code, when, status="Scheduled", session="2027R1"):
@@ -41,6 +41,12 @@ TIMELINE = (
 
 
 class Helpers(unittest.TestCase):
+    def test_next_page(self):
+        base = "https://api.oregonlegislature.gov/odata/odataservice.svc/CommitteeMeetings"
+        link = "../odataservice.svc/CommitteeMeetings?$filter=x&$skiptoken=5"  # as the API gives it
+        assert next_page(f"{base}?$filter=x&$format=json", link) == f"{base}?$filter=x&$skiptoken=5&$format=json"
+        assert next_page(base, None) is None
+
     def test_ap_time(self):
         assert [ap_time(t) for t in ("08:30", "13:00", "12:00", "00:15")] == [
             "8:30 a.m.",

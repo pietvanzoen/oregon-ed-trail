@@ -24,6 +24,7 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 import zoneinfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -239,15 +240,23 @@ def merge(timeline, rows, today, since=None):
     return "\n".join(lines[: at[0]] + out + lines[at[-1] + 1 :])
 
 
-def odata(entity, filt):
+def odata(entity, filt, select=None):
     """Every row of an OData query, following the API's next-page links."""
-    url = f"{API}/{entity}?$filter={filt.replace(' ', '%20')}&$format=json"
+    url = f"{API}/{entity}?$filter={filt.replace(' ', '%20')}{f'&$select={select}' if select else ''}&$format=json"
     out = []
     while url:
         data = json.loads(download(url)[0])
         out += data["value"]
-        url = data.get("odata.nextLink")
+        url = next_page(url, data.get("odata.nextLink"))
     return out
+
+
+def next_page(url, link):
+    """The next page's address: the API's link is relative and drops $format=json."""
+    if not link:
+        return None
+    link = urllib.parse.urljoin(url, link)
+    return link if "$format=" in link else f"{link}&$format=json"
 
 
 def main():
