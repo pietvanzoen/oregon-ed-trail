@@ -67,7 +67,9 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      colour is never the only way to tell bars apart. Its bars sit in `bars`; a bar may take a `style` (`budgeted`,
      `proposed`, `estimate`, `broad`, `added`, which mean something, and `part-1` to `part-4`, which only tell a
      stacked bar's parts apart), `parts` (each a row; they add up to the bar's row, or the bar has no `ref`, for a stacked bar with no
-     printed total: its parts are shown without a total) and a cited `note`. No panels,
+     printed total: its parts are shown without a total) and a cited `note`. `broad`, `added` and the part styles are
+     for stacked bars only. In a chart with no stacked bar the label sits on its bar, and the values leave out the
+     visual's `unit`, so the `subtitle` must say it ("Billions of dollars"). No panels,
      lines, annotations or key: our figures go in the page's text. A bar's `note` says who produced the figure, its status
      and what it measures. Background (a report's line name, a finding about the estimate, a
      pointer to another chart) is a chart-level note;
@@ -77,7 +79,8 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      version: each bar's label, value and note, then the chart-level notes (a
      stacked bar's parts are listed under it). Embedded in a page it's collapsed and
      without citations, and text around the chart needn't repeat it; on the chart's own page it's open and cited. Why: `adr/20261125-0411-visuals-as-derived-entities.md`,
-     `adr/20261202-2144-simpler-bar-charts.md`. A share of a whole is a pie (`kind: pie`): one or two `groups`
+     `adr/20261202-2144-simpler-bar-charts.md`,
+     `adr/20261226-0142-labels-on-the-bars.md`. A share of a whole is a pie (`kind: pie`): one or two `groups`
      (the inner ring, each a row) of one to five `slices` (the outer ring, each a row), and an optional `total`;
      slices add up to their group and groups to the total. A table beside it names each group and slice with its
      value and, if it has a `share` (a derived row), its percentage of the total (its key and text version); notes sit under it. Why: `adr/20261204-1509-pie-charts-with-our-own-css.md`.

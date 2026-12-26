@@ -6,14 +6,13 @@ import { computeNiceScale, formatAmount, formatMoney, isMoneyUnit } from "../for
 import { formatRefs, getBarRow, getRow, renderNotesBlock, renderVizLinks } from "./rows.js";
 
 // Bars as a table drawn with our own CSS, from $0 (adr/20261202-2144-simpler-bar-charts.md). Each label says what kind of
-// figure its bar is, so colour is never the only cue. Under it, one section is both the notes and the text version:
+// figure its bar is, so colour is never the only cue. The label sits on its bar and the rows sit together
+// (adr/20261226-0142-labels-on-the-bars.md); a chart with a stacked bar puts it above instead, because the parts are listed
+// under each bar. Under the chart, one section is both the notes and the text version:
 // each bar's label, value and note (a stacked bar's parts are listed under it), then the chart's notes; collapsed where the chart is embedded, open on its own page.
 export function renderBars(ctx, v, here) {
-  const { step, top } = computeNiceScale(
-    v.bars.map((b) => Number(getBarRow(ctx, v, b).value)),
-    9,
-    `analysis/visuals/${v.id}.json`,
-  );
+  const values = v.bars.map((b) => Number(getBarRow(ctx, v, b).value));
+  const { step, top } = computeNiceScale(values, 9, `analysis/visuals/${v.id}.json`);
   // a part's value, and its share of the bar when the part names one (a derived row, as a pie slice's share)
   // a share always prints as a percent, whatever its row's unit; under 0.1% it would read 0.0%, so it shows as <0.1%
   const partValue = (b, x) => {
@@ -22,6 +21,19 @@ export function renderBars(ctx, v, here) {
     const s = getRow(ctx, v, x.share).value;
     return `${formatMoney(r)} (${Number(s) || !Number(r.value) ? `${s}%` : "<0.1%"})`;
   };
+  const label = (b) => escapeHtml(b.label).replace(/(\d)-(\d)/g, "$1\u2011$2");
+  // the unit line above the chart gives the unit, so the column of values shows it to screen readers only
+  const value = (r) => {
+    const text = formatAmount(r.value, r.unit, "bar");
+    const unit = ` ${v.unit}`;
+    return v.subtitle && text.endsWith(unit)
+      ? `${escapeHtml(text.slice(0, -unit.length))}<span class="vh">${escapeHtml(unit)}</span>`
+      : escapeHtml(text);
+  };
+  const compactRow = (b, i) =>
+    `<tr class="viz-r viz-r--${b.style || "budgeted"}" style="--size:${(values[i] / Math.max(...values)).toFixed(4)}">` +
+    `<th scope="row"><span class="viz-r-bar" aria-hidden="true"></span><span class="viz-r-name">${label(b)}</span></th>` +
+    `<td>${value(getBarRow(ctx, v, b))}</td></tr>`;
   const swatch = (style) => `<span class="viz-swatch viz-swatch--${style}" aria-hidden="true"></span>`;
   const row = (b) => {
     const r = getBarRow(ctx, v, b);
@@ -34,7 +46,7 @@ export function renderBars(ctx, v, here) {
       .join("");
     return (
       `<tr class="viz-row viz-row--${style}" style="--size:${(Number(r.value) / top).toFixed(4)}">` +
-      `<th scope="row"><span class="viz-name">${escapeHtml(b.label).replace(/(\d)-(\d)/g, "$1\u2011$2")}</span></th><td>${b.ref ? `<span class="viz-value">${escapeHtml(formatAmount(r.value, r.unit, "bar"))}</span>` : ""}` +
+      `<th scope="row"><span class="viz-name">${label(b)}</span></th><td>${b.ref ? `<span class="viz-value">${escapeHtml(formatAmount(r.value, r.unit, "bar"))}</span>` : ""}` +
       `<span class="viz-track" aria-hidden="true"><span class="viz-bar${b.parts ? " viz-stack" : ""}">${segs}</span></span>` +
       (b.parts // hatched and dotted parts have no label of their own, so they're named here
         ? `<ul class="viz-parts">${b.parts.map((x) => `<li>${swatch(x.style || style)}<span>${escapeHtml(x.label)}: ${escapeHtml(partValue(b, x))}</span></li>`).join("")}</ul>`
@@ -47,10 +59,11 @@ export function renderBars(ctx, v, here) {
     (v.notes?.length
       ? `<ul class="viz-notes">${v.notes.map((n) => `<li>${renderVizLinks(ctx, escapeHtml(formatRefs(ctx, v, n)))}</li>`).join("")}</ul>`
       : "");
-  return (
-    `<p class="viz-sub">${v.subtitle ? `${escapeHtml(v.subtitle)} ` : ""}Gridlines every ${escapeHtml(formatAmount(step, v.unit, "step"))}, from ${["%", "percent"].includes(v.unit) ? "0%" : isMoneyUnit(v.unit) ? "$0" : "0"}.</p>` +
-    `<table class="viz-bars" style="--step:${(step / top).toFixed(4)}"><caption class="vh">${escapeHtml(v.title)}</caption><thead class="vh"><tr><th scope="col">Item</th><th scope="col">Amount</th></tr></thead>` +
-    `<tbody>${v.bars.map(row).join("")}</tbody></table>` +
-    renderNotesBlock(here, "Notes and text version", list)
-  ); // the rows' sources are listed on the chart's own page, under Sources
+  const head = `<caption class="vh">${escapeHtml(v.title)}</caption><thead class="vh"><tr><th scope="col">Item</th><th scope="col">Amount</th></tr></thead>`;
+  const subtitle = v.subtitle ? escapeHtml(v.subtitle) : "";
+  const chart = v.bars.some((b) => b.parts)
+    ? `<p class="viz-sub">${subtitle ? `${subtitle} ` : ""}Gridlines every ${escapeHtml(formatAmount(step, v.unit, "step"))}, from ${["%", "percent"].includes(v.unit) ? "0%" : isMoneyUnit(v.unit) ? "$0" : "0"}.</p>` +
+      `<table class="viz-bars" style="--step:${(step / top).toFixed(4)}">${head}<tbody>${v.bars.map(row).join("")}</tbody></table>`
+    : `${subtitle ? `<p class="viz-sub">${subtitle}</p>` : ""}<table class="viz-rows">${head}<tbody>${v.bars.map(compactRow).join("")}</tbody></table>`;
+  return chart + renderNotesBlock(here, "Notes and text version", list); // the rows' sources are listed on the chart's own page, under Sources
 }
