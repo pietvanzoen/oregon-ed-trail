@@ -1,7 +1,7 @@
 {
   "id": "staff-salaries-history",
   "kind": "line",
-  "title": "Before inflation, average salaries rose every year from 2015-16 to 2025-26; after inflation, they dropped in 2021-22, stayed low in 2022-23, then returned near their 2015-16 level",
+  "title": "Average salaries rose every year before inflation; after it, they fell, then returned near their 2015-16 level",
   "description": "Line chart: Oregon's average salaries for superintendents, principals, assistant principals and teachers, 2015-16 to 2025-26, before and after inflation.",
   "unit": "$",
   "subtitle": "Statewide average salary of superintendents, principals, assistant principals and teachers in each school year, in dollars of that year; not adjusted for inflation.",
