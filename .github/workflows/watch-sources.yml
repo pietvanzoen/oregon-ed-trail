@@ -3,8 +3,9 @@ name: watch-sources
 # Finds new school-funding press releases, newsletters, bills and officials' videos, and education and budget committee hearings, on the feeds in
 # watch/feeds.csv and archived documents whose text changed in the weekly refresh (tools/watch_sources.py), adds them to the open
 # `watch-digest` issue (or opens one), and commits watch/seen.txt. Triage of the digest happens in a separate
-# session (RUNBOOK, "Watched feeds"). Runs on GitHub's runners because cloud sandboxes usually can't reach
-# oregon.gov or oregonlegislature.gov.
+# session (RUNBOOK, "Watched feeds"). Then refreshes the session's file in analysis/data/bill_status/, where each education bill stands
+# (tools/olis_bills.py; RUNBOOK, "Bill status"), and pushes it to main without review. Runs on GitHub's runners because
+# cloud sandboxes usually can't reach oregon.gov or oregonlegislature.gov.
 
 on:
   workflow_dispatch:
@@ -53,7 +54,7 @@ jobs:
       - name: Find new items
         id: watch
         continue-on-error: true   # still post and record what was found; the last step fails the job
-        run: python3 tools/watch_sources.py --out digest.md
+        run: python3 tools/watch_sources.py --out digest.md --measures measures.json
       # Posted before the seen-list is committed, so a failed post doesn't drop items.
       - name: Add to the digest issue
         if: hashFiles('digest.md') != ''
@@ -88,8 +89,30 @@ jobs:
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git commit -q -m "watch: record seen items [skip ci]"
           git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}"
+      # Neither this nor the digest can hold the other up. No measures.json: the feed failed above.
+      - name: Refresh the bills' status
+        id: bills
+        if: ${{ !cancelled() && hashFiles('measures.json') != '' }}
+        continue-on-error: true
+        run: python3 tools/olis_bills.py --measures measures.json
+      # No [skip ci]: a push with the deploy key starts the site build, so the site shows the new status.
+      - name: Commit the bills' status
+        if: ${{ !cancelled() && steps.bills.outcome == 'success' }}
+        run: |
+          git config user.name "watch-sources bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis/data/bill_status/
+          if git diff --cached --quiet; then echo "bill status unchanged"; exit 0; fi
+          git commit -q -m "bills: status refreshed $(TZ=America/Los_Angeles date +%F)"
+          # --autostash: if the digest failed, watch/seen.txt is changed but not committed
+          git pull -q --rebase --autostash origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Fail if the bills' status couldn't be refreshed
+        if: ${{ !cancelled() && steps.bills.outcome == 'failure' }}
+        run: |
+          echo "::error::Bill status not refreshed, so the site keeps the last good data and its date. The Refresh step log says why (RUNBOOK, \"Bill status\")."
+          exit 1
       - name: Fail if a feed couldn't be read
-        if: steps.watch.outcome == 'failure'
+        if: ${{ !cancelled() && steps.watch.outcome == 'failure' }}
         run: |
           echo "::error::Some feeds couldn't be read (listed in the Find new items step log). Check the URL in watch/feeds.csv or the page's layout."
           exit 1

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Find new school-funding items on watched feeds and archived documents whose text changed; write a digest.
 
-    python3 tools/watch_sources.py --out digest.md
+    python3 tools/watch_sources.py --out digest.md [--measures measures.json]
 
 Feeds are listed in watch/feeds.csv (kind `rss`; `links`: every <a> whose href contains `match`; `hearings`: the
 Legislature's OData CommitteeMeetings query, one item per held meeting; `measures`: its OData Measures query, one
@@ -11,7 +11,8 @@ already queued; a press release goes in the digest only if its title or descript
 catch line or relating-to clause); a hearing, a newsletter or a video always does (the feed's query picks the
 committees; the feeds.csv rows pick the members and channels). Changed documents come from
 sources/_versions_log.csv (the fetch-sources weekly refresh); a change whose extracted text is identical (markup
-only) is skipped. Every item looked at is added to watch/seen.txt. No file is written when nothing is new. Runs in
+only) is skipped. --measures saves the `measures` feed's response for tools/olis_bills.py, so the bills are pulled
+once. Every item looked at is added to watch/seen.txt. No file is written when nothing is new. Runs in
 the watch-sources GitHub Action; triage of the digest is a separate step (RUNBOOK).
 """
 
@@ -237,13 +238,17 @@ def changed_docs(seen):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
+    ap.add_argument("--measures")
     args = ap.parse_args()
 
     seen = set(open(SEEN, encoding="utf-8").read().split("\n")) if os.path.exists(SEEN) else set()
     new_keys, releases, bills, hearings, newsletters, videos, failures = [], [], [], [], [], [], []
     today = datetime.datetime.now(SALEM).strftime("%Y-%m-%d")
     have = {urllib.parse.unquote(r["url"].strip()) for r in [*read_queue(), *manifest_by_path().values()]}
-    for feed in csv.DictReader(open(FEEDS, newline="", encoding="utf-8")):
+    feeds = list(csv.DictReader(open(FEEDS, newline="", encoding="utf-8")))
+    # the first `measures` row only: olis_bills.py takes its session from that one
+    session_url = next((f["url"] for f in feeds if f["kind"] == "measures"), None)
+    for feed in feeds:
         try:
             data, final_url, _ = download(feed["url"])
             if feed["kind"] == "rss":
@@ -252,6 +257,9 @@ def main():
                 items = hearing_items(data, today)
             elif feed["kind"] == "measures":
                 items = measure_items(data)
+                if feed["url"] == session_url and args.measures:
+                    with open(args.measures, "wb") as f:
+                        f.write(data)
             elif feed["kind"] == "newsletters":
                 items = newsletter_items(data, final_url)
                 if len(rss_items(data)) > 1 and not items:  # one item with no link yet can be a draft
