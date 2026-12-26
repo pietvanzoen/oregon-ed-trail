@@ -19,6 +19,7 @@ import argparse
 import csv
 import datetime
 import difflib
+import html
 import html.parser
 import http.client
 import json
@@ -71,8 +72,10 @@ def refusal_text(e):
         page = e.read(20_000).decode("utf-8", "replace")
     except (OSError, http.client.HTTPException) as err:  # a dropped connection mustn't stop the other feeds
         page = f"not read ({type(err).__name__})"
-    page = re.sub(r"(?s)<(style|script)\b.*?</\1>|<[^>]*>", " ", page)
-    return f"server: {e.headers.get('Server')}; page: {' '.join(page.split())[:500]}"
+    # not html_to_text, which drops <noscript> and headers, where a refusal often puts its message
+    page = html.unescape(re.sub(r"(?s)<(style|script)\b.*?(</\1>|$)|<[^>]*>", " ", page))
+    line = f"server: {e.headers.get('Server')}; page: {' '.join(page.split())[:500]}"
+    return line.replace("##[", "#[")  # the Actions log reads ##[...] as a command
 
 
 def rss_items(data):
@@ -260,7 +263,7 @@ def main():
         except Exception as e:  # noqa: BLE001
             failures.append(f"{feed['name']}: {_describe(e)}")
             if isinstance(e, urllib.error.HTTPError) and e.code == 403:
-                print(f"  refused, {refusal_text(e)}", file=sys.stderr)
+                print(f"  refused, {feed['name']}: {refusal_text(e)}", file=sys.stderr)
             continue
         # no meeting held, bill filed, newsletter sent or full-length video posted lately is normal
         if not items and feed["kind"] not in ("hearings", "measures", "newsletters", "videos"):

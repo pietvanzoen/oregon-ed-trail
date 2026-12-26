@@ -139,11 +139,9 @@ class Helpers(unittest.TestCase):
     def test_refusal_text(self):
         headers = Message()
         headers["Server"] = "Firewall/1"
-        body = (
-            b"<html><head><style>p{color:red}</style></head>\n<p>Access denied.\r\n::error::x</p> <p>ID 12</p></html>"
-        )
+        body = b"<html><head><style>p{color:red}</style></head>\n<p>Access denied.\r\n::error::x</p> <noscript>ID&nbsp;12 ##[error]</noscript></html>"
         e = urllib.error.HTTPError("https://leg.x/", 403, "Forbidden", headers, io.BytesIO(body))
-        assert refusal_text(e) == "server: Firewall/1; page: Access denied. ::error::x ID 12"
+        assert refusal_text(e) == "server: Firewall/1; page: Access denied. ::error::x ID 12 #[error]"
         long = urllib.error.HTTPError("https://leg.x/", 403, "Forbidden", Message(), io.BytesIO(b"a" * 900))
         assert refusal_text(long) == "server: None; page: " + "a" * 500
         long.read = unittest.mock.Mock(side_effect=TimeoutError)
