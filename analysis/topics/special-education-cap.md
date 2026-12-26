@@ -20,7 +20,7 @@ Education's estimate of 2026-27 payments). Our calculations: `derived/special_ed
 
 ## Analysis
 
-### The formula weights students in special education only up to 11% of a district's enrollment
+### Special education weight stops at 11% of enrollment
 
 The funding formula adds 1.0 to a district's weighted student count for each student eligible for special education,
 "which may not exceed 11 percent of the district's ADM without review and approval by the Department of Education"
@@ -46,7 +46,13 @@ Legislature set the limit "to discourage school districts from 'over identifying
 School Administrators wrote in December 2024 that the waiver "does not completely fill the gap" between the cap and full
 funding [SRC:legislature/olis/2023I1/287214_cosa-11pct-sped-cap-waiver.pdf p.1].
 
-### In 2026-27, 161 of 197 districts count more than 11%, and about 17,500 counted students carry no special education weight
+### Most districts are over the 11% cap
+
+In 2026-27, by our count, students in special education are more than 11% of enrollment in 161 of 197 districts
+[DER:special_education_cap/districts_over_cap] [DER:special_education_cap/districts]. In those districts, 26,193
+counted students are above the 11% cap, and 17,527 of them get no special education weight
+[DER:special_education_cap/students_above_cap] [DER:special_education_cap/students_unweighted]. These figures are close, not exact: the
+child count is the department's estimate of a headcount on one day, Dec. 1, while enrollment is an average over the school year.
 
 Statewide, students in special education are about 15.9% of resident enrollment: 83,581 in the child count, out of
 526,947 [DER:special_education_cap/child_count_share] [DER:special_education_cap/child_count]
@@ -54,12 +60,6 @@ Statewide, students in special education are about 15.9% of resident enrollment:
 2026-27. The cap applies to each district separately: 11% of its enrollment now, and 12% under Gov. Tina Kotek's
 2027-29 budget [SRC:legislature/ors/ors327.html] [SRC:gov/budget/2027-29_gb_education.pdf p.2]. Counting waivers, the formula weights students in special education equal to
 12.6% of enrollment statewide [DER:special_education_cap/weighted_share].
-
-In 161 of 197 districts the count is above 11%
-[DER:special_education_cap/districts_over_cap] [DER:special_education_cap/districts]. In those districts, 26,193
-counted students are above the 11% cap, and 17,527 of them get no special education weight
-[DER:special_education_cap/students_above_cap] [DER:special_education_cap/students_unweighted]. These figures are close, not exact: the
-child count is the department's estimate of a headcount on one day, Dec. 1, while enrollment is an average over the school year.
 
 <!-- site: visual special-education-weight-split -->
 
@@ -79,13 +79,13 @@ reported a department estimate that waivers cover about 36.9% of funding needs, 
 The [formula calculator](/tools/formula-calculator/) lists each district's child count, its weight under 11% and its
 waiver weight.
 
-### At 2026-27 rates, weight for the unweighted students would be worth about $204 million a year
+### What weight for the students left out would be worth
 
-Each weighted student is worth $11,640 of General Purpose Grant in 2026-27, by our statewide average
-[DER:special_education_cap/gpg_per_ext_admw]. At that rate, weight for the 17,527 unweighted students would come to
+At 2026-27 rates, weight for the 17,527 unweighted students would come to
 about $204.0 million a year, 2.7% of all districts' General Purpose Grants [DER:special_education_cap/unweighted_value_year]
 [DER:special_education_cap/unweighted_value_share]. That is roughly what removing the cap would add, if the Legislature
-added the money. Portland Public Schools has 1,575
+added the money. The estimate uses $11,640 of General Purpose Grant per weighted student, our statewide average
+[DER:special_education_cap/gpg_per_ext_admw]. Portland Public Schools has 1,575
 unweighted students, about $18.3 million a year [DER:special_education_cap/portland_unweighted]
 [DER:special_education_cap/portland_unweighted_value_year]. Salem-Keizer has 1,279, about $14.9 million, and Beaverton
 853, about $10.0 million [DER:special_education_cap/salem_keizer_unweighted]
@@ -100,7 +100,7 @@ The department told legislators in June 2026 that in 2024-25, districts' State S
 education came to about 66% of the special education spending they reported in their general funds
 [SRC:legislature/olis/2025I1/316722_hed-high-cost-disability-fund-ode-presentation.pdf p.8].
 
-### Past bills to remove the cap died; 2027 proposals would raise or replace it
+### Past bills died; 2027 proposals would raise or replace the cap
 
 No bill to remove the cap has passed. House Bill 4079 (2024) would have removed it; the House Committee on Education
 passed it 7-0 to the Revenue Committee [SRC:legislature/olis/2024R1/81468_hb4079-staff-measure-summary.pdf p.1]. It was still there when the

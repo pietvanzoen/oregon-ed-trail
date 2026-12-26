@@ -23,7 +23,7 @@ When a student moves to an online charter school that another district sponsors,
 student moves from the home district to the sponsoring district. The sponsor must pass on most of it to the school and
 can keep the rest. We have the payment terms for only one school.
 
-### An online charter is a public school, usually sponsored by a school district
+### An online charter is a public school with a sponsor
 
 A charter school is a public school run under a written agreement with a sponsor [SRC:legislature/ors/ors338.html]
 (ORS 338.005), generally a school district [SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.33]. An
@@ -35,7 +35,7 @@ A family must notify its own district but doesn't need its approval, unless more
 there already attend online charters the district doesn't sponsor. Then the district may say no, and the family can
 appeal to the State Board of Education [SRC:legislature/ors/ors338.html] (ORS 338.125). This is known as the 3% rule.
 
-### The state money goes to the sponsoring district, not the one where the student lives
+### State money goes to the sponsor, not the home district
 
 The State School Fund pays districts by student count. An online charter's students count in the district where the
 charter is located, and the money for them goes to that district first [SRC:legislature/ors/ors338.html] (ORS
@@ -48,7 +48,7 @@ $10,801 [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.191] to $11,397
 online charters, the Oregon Department of Education estimated in May 2026. A weighted count gives extra weight to
 students who cost more to serve [SRC:legislature/ors/ors327.html].
 
-### Outside special education, a sponsor can keep up to 20% through grade 8 and 5% in high school
+### What share of the money a sponsor can keep
 
 By law a sponsoring district must pass on at least 80% of its General Purpose Grant per weighted student for
 kindergarten through grade 8, and 95% for high school. The same minimums apply to charters that teach in person
@@ -76,7 +76,7 @@ Baker Early College, at an estimated cost of $3,435,625. The agreement doesn't s
 of that is for the academy or which money pays for it, apart from up to $56,100 the academy was to cover for a new position
 [SRC:districts/baker-5j/2025-26_service-agreement_baker-charter-schools.pdf p.1].
 
-### Online charters had about 4% of Oregon's public school students in 2025-26 and about $257 million in formula money, by our estimate
+### How many students and dollars online charters have
 
 In 2025-26 the 20 online charters in the department's report had about 4.2% of the statewide student count
 [DER:virtual_charters/admr_share_2025_26]. About $257 million of state and local formula money was attributable to
@@ -115,7 +115,7 @@ happen in at least three ways:
 
 The archived documents don't show how large any of these is.
 
-### The debate is about sponsors' incentives, and most 2025 bills would have widened access or funding
+### The debate over sponsors' incentives, and the 2025 bills
 
 A 2017 audit by the Secretary of State looked at three statewide online charters that contracted with for-profit firms
 [SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.36]. It found that the oversight fees, the share
