@@ -1,6 +1,6 @@
 # Our text describes people in plain, people-first words; a law's wording stays in quotes
 
-Status: accepted (2026-12-26, PR #PRNUM)
+Status: accepted (2026-12-26, PR #612)
 
 ## Context
 A draft page copied "poverty families" from ORS 327.013 into our own sentences. `STYLE.md` had no rule for choosing between
