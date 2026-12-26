@@ -116,7 +116,8 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   - **Subheadings** are at most 70 characters; aim for under 60 (Vale `FOS.HeadingLength`). That limit covers every
     heading in reader-facing files: page titles (`#`), guide steps (`##`) and every `###`, What the sources say
     included. The points below are for `###` only; a page title names its subject and needs no finding.
-    Chart titles aren't covered: each states a takeaway and stands alone on its chart's page.
+    Chart titles have their own limit, 120 (`.claude/rules/analysis.md` rule 4): each states a takeaway and stands
+    alone on its chart's page.
     - State the finding in a few words, key words first. Use a "What…", "How…" or "Whether…" phrase when the answer
       will change (a status section) or doesn't fit. Never a label ("Background", "Other issues"); the closing list of
       what isn't known ("Still to find") is the exception.

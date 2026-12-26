@@ -3,7 +3,7 @@
 Status: accepted (2026-12-26, PR #620)
 
 ## Context
-Headings on reader-facing pages get a 70-character limit in PR #619. On 2026-12-26, 15 of 22 visuals had longer
+Headings on reader-facing pages are at most 70 characters (PR #619). On 2026-12-26, 15 of 22 visuals had longer
 titles, the longest 179. A visual's title states its takeaway, often with a time period, and each visual has its own
 page, where the topic text isn't there to explain it.
 
