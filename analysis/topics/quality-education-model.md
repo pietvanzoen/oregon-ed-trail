@@ -30,7 +30,7 @@ amount, and the constitution tells it to report why if that isn't enough
 Gov. Tina Kotek's recommended budget would put $12.61 billion in the State School Fund, the main state money for
 schools [SRC:gov/budget/2027-29_gb_education.pdf p.2]. The model also counts state money outside that fund
 [SRC:ode/qec/2026_qem_report.pdf p.101], so the difference between the two doesn't show whether state money falls
-short, or by how much. The archive can't yet say how much of the difference state grants would cover.
+short, or by how much.
 
 ### The model estimates what schools need; the Legislature decides what they get
 
@@ -40,12 +40,11 @@ Commission, whose members the governor appoints, decides what goes into it, and 
 runs it [SRC:legislature/olis/2026R1/313103_sb1555-genesis-memo.pdf p.1]. A new report comes out every even-numbered
 year [SRC:legislature/ors/ors327.html].
 
-The model is a benchmark, not a formula that sends money to schools [SRC:ode/qec/minutes/2026-10-21.pdf p.1]. The
-state constitution tells the Legislature to provide enough money for schools to meet the goals, and to publish a
+The state constitution tells the Legislature to provide enough money for schools to meet the goals, and to publish a
 report that either shows the amount is enough or says why it isn't, by how much and with what effect
 [SRC:legislature/constitution/oregon-constitution.html].
 
-### Three 2027-29 figures that answer different questions
+### Three 2027-29 figures, and how the Governor's budget compares
 
 The 2026 Quality Education Model report gives three figures for 2027-29. Only the first can be compared directly with
 the Governor's recommendation for the State School Fund:
