@@ -60,7 +60,9 @@ served as a normal response): it fails the same way and is never saved over the 
 budget link, then queue the budget PDFs themselves.
 
 ## Watched feeds
-The `watch-sources` Action runs daily (`tools/watch_sources.py`). It reads the feeds in `watch/feeds.csv`, keeps new
+The `watch-sources` Action runs every evening, Pacific time (`tools/watch_sources.py`). A Cloudflare cron starts it, with
+GitHub's own schedule as the backup (`adr/20261225-0740-evening-workflows-started-from-cloudflare.md`). A backup run that did the work has a warning on its page;
+it means the Worker didn't start one that evening, and several in a row that its GitHub token has probably expired. It reads the feeds in `watch/feeds.csv`, keeps new
 press releases and bills that match a keyword (school funding, plus session deadlines) (in the title or description; a bill's catch line or
 "relating to" clause) and that aren't queued yet, adds archived documents whose text
 changed in the weekly refresh, and posts them to the open issue labelled `watch-digest` (it opens one if none is
@@ -125,7 +127,7 @@ session creates it. An earlier session's file stays as its last run left it.
 
 ## Committee meetings on the timeline
 The `olis-calendar` Action runs every evening, Pacific time (`tools/olis_calendar.py`,
-`adr/20261218-1246-olis-calendar-action.md`). It reads the Legislature's open data API for meetings from two weeks before that day on (to settle
+`adr/20261218-1246-olis-calendar-action.md`), started the same way as `watch-sources`. It reads the Legislature's open data API for meetings from two weeks before that day on (to settle
 early rows whose meeting has passed)
 of the Ways and Means committee and its Education Subcommittee and the Senate and House Education committees, and
 the revenue committees' forecast meetings. It archives each meeting's agenda (or, until the agenda is posted, the
