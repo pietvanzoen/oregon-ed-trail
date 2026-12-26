@@ -1,6 +1,4 @@
 ---
-title: >
-  The Student Investment Account: what it funds
 description: >
   Student Investment Account grants, on top of regular state school funding, went mostly to staff; state reports
   alone can't show if they changed results.

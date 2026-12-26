@@ -16,7 +16,7 @@ mechanisms:
 
 Standing research for the 2027-29 State School Fund (#61): why a larger State School Fund can still leave districts
 cutting. PERS relief from the Education Stability Fund is on "The Education Stability Fund: Oregon's school reserve";
-spending and staffing since 2013 are on "Spending rose, results fell? Checking the spending and staffing figures".
+spending and staffing since 2013 are on "Spending rose, results fell? Checking spending and staffing".
 The Portland Public Schools section cites PPS board documents archived here, found through the PPS archive (#247).
 
 ## Analysis

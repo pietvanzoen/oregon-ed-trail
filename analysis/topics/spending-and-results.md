@@ -10,7 +10,7 @@ summary: >
 group: What it buys
 parent: results
 ---
-# Spending rose, results fell? Checking the figures
+# Spending rose, results fell? Checking spending and staffing
 
 The case against a larger State School Fund for 2027-29 often starts from one comparison: Oregon's school spending
 rose sharply while results didn't. This page checks the spending and staffing numbers in that case against federal
@@ -247,8 +247,7 @@ We don't have an answer from these or other groups to the 80% figure itself.
   Office [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.1]: $17,136 per pupil actually spent from state
   and local sources in 2022-23, current spending without federal funding
   [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.41]. The same
-  figure, with the study's adequacy estimate, is on "What full funding is meant to buy: the Quality Education Model's
-  practices and outcomes".
+  figure, with the study's adequacy estimate, is on "What the Quality Education Model is meant to buy".
 - **2000-01.** The 2001-02 report card gives spending of $6,033 per student in 2000-01, counting the general fund only
   [SRC:ode/accountability/2002_statewide-report-card_2001-02.pdf p.41]. The Common Sense Institute gives $7,494 for
   that year [SRC:orgs/common-sense-institute/2025-04-08_spending-more-achieving-less.pdf p.13].
