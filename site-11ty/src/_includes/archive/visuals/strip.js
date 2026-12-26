@@ -25,6 +25,18 @@ function getDistricts(ctx, v) {
   }));
 }
 
+// A dot's note, one fact a line: strip-notes.js shows it on hover or tap
+function renderDotTitle(v, d) {
+  return [
+    d.name,
+    `${d.county} County`,
+    `${v.value_label}: ${formatUsd(d.value)}`,
+    `${v.size_label}: ${formatPlainNumber(d.students)}`,
+  ]
+    .map(escapeHtml)
+    .join("\n");
+}
+
 // at: buildStripLayout()'s result; cls: which of the two drawings this is
 function renderPlot(v, at, average, cls) {
   const { width } = at;
@@ -41,7 +53,7 @@ function renderPlot(v, at, average, cls) {
   );
   const dots = at.placed.map(
     ({ d, cx, cy, r, past }) =>
-      `<circle${past ? ' class="strip-out"' : ""} cx="${px(cx)}" cy="${px(at.mid + cy)}" r="${px(r)}"><title>${escapeHtml(d.name)}: ${formatUsd(d.value)}</title></circle>`,
+      `<circle${past ? ' class="strip-out"' : ""} cx="${px(cx)}" cy="${px(at.mid + cy)}" r="${px(r)}"><title>${renderDotTitle(v, d)}</title></circle>`,
   );
   // the label opens to whichever side of its line has more room
   const right = at.average < width / 2;
@@ -81,8 +93,9 @@ export function renderStrip(ctx, v, here) {
   const notes = (v.notes || []).map((t) => `<li>${renderVizLinks(ctx, escapeHtml(formatRefs(ctx, v, t)))}</li>`);
   return (
     `<p class="viz-sub">${v.subtitle ? `${escapeHtml(v.subtitle)} ` : ""}Each dot is a district; a bigger dot has more students. The scale runs from ${formatUsd(from)} to ${formatUsd(to)}.</p>` +
-    renderPlot(v, wide, average, "strip-wide") +
+    `<div class="strip-plot">${renderPlot(v, wide, average, "strip-wide")}` +
     renderPlot(v, buildStripLayout(districts, average, NARROW), average, "strip-narrow") +
+    `<p class="dot-note" hidden></p></div><script type="module" src="/assets/strip-notes.js"></script>` +
     pastText +
     renderNotesBlock(
       here,

@@ -1,7 +1,7 @@
 // The dot packing the calculator's chart and the strip visual share (src/assets/swarm.js), on hand-worked dots.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { buildSwarm, computeQuantile } from "../src/assets/swarm.js";
+import { buildSwarm, computeQuantile, findNearestDot, renderDotNote } from "../src/assets/swarm.js";
 
 describe("computeQuantile", () => {
   it("takes the value that fraction of the way through the sorted list", () => {
@@ -47,4 +47,24 @@ describe("buildSwarm", () => {
     assert.equal(placed[0].r, 16.5); // 2.5 + 14
     assert.equal(half, 80);
   });
+});
+
+describe("findNearestDot", () => {
+  // a pointer at (10, 0): A (r 2) is 10 away, B (r 3) is 4 away; a dot of r 35 at (40, 0) is 30 away, but holds it
+  const dots = [
+    { cx: 0, cy: 0, r: 2 },
+    { cx: 14, cy: 0, r: 3 },
+  ];
+  it("takes the nearest dot within 16px", () => assert.equal(findNearestDot(dots, 10, 0), 1));
+  it("finds none further than 16px", () => assert.equal(findNearestDot(dots, 100, 100), -1));
+  it("takes a big dot the pointer is inside, past 16px", () =>
+    assert.equal(findNearestDot([{ cx: 40, cy: 0, r: 35 }], 10, 0), 0));
+});
+
+describe("renderDotNote", () => {
+  it("sets the first line in bold and each other line under it, escaped", () =>
+    assert.equal(
+      renderDotNote("A & B SD 1\nLane County\nStudents: 5"),
+      "<strong>A &#38; B SD 1</strong><span>Lane County</span><span>Students: 5</span>",
+    ));
 });

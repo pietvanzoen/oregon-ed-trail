@@ -568,6 +568,11 @@ describe("strip", () => {
     assert.ok(html.includes("District E ($90,000)"));
     assert.equal(html.match(/class="strip-out"/g).length, 2);
   });
+  it("names each dot with its county, figure and students, which the page script shows as a note", () => {
+    const note = "<title>District E\nLane County\nMoney per student: $90,000\nStudents: 1.5</title>";
+    assert.equal(html.split(note).length - 1, 2);
+    assert.ok(html.includes('<script type="module" src="/assets/strip-notes.js"></script>'));
+  });
   it("marks the state figure", () => {
     assert.ok(html.includes("State average $12,500"));
   });

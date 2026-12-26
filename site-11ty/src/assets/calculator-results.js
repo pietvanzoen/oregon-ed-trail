@@ -236,18 +236,6 @@ export function buildSwarmLayout(points, boxWidth) {
   };
 }
 
-// The dot nearest a pointer, within near px or the dot's own radius, as small dots are hard to hit; dots: each
-// circle's centre and radius in page px. Returns the dot's position in the list, or -1.
-export function findNearestDot(dots, x, y, near = 16) {
-  let best = -1;
-  let gap = near;
-  for (const [i, c] of dots.entries()) {
-    const d = Math.hypot(c.cx - x, c.cy - y);
-    if (d < Math.max(gap, c.r)) [best, gap] = [i, d];
-  }
-  return best;
-}
-
 // Which weight moves the most money: each weight raised by 0.1 from the weights tried, one at a time, at the same cap.
 //   students: the weighted students (extended ADMw) the step adds in the districts
 //   moved: what every district that gets more gains
