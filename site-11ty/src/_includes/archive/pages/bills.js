@@ -1,5 +1,5 @@
 // pattern: functional core
-// The bills tracker (/tools/bills/): a list of each session's education bills grouped by status, and a page for every bill.
+// The bills tracker (/tools/bills/): a list of each session's education bills grouped by step, and a page for every bill.
 // The logic is in ../bills.js; the data in analysis/data/bill_status/ and, for the bills we write about, analysis/bills/.
 
 import { formatBills, formatShowAll, SHOWN } from "../../../assets/bill-filter-core.js";
@@ -111,16 +111,16 @@ function renderGroup(t, p, { id, heading, note, icon, quiet, bills }) {
 // The cards that count the bills at each step of the path and link to each step's group
 function renderPath(groups, over) {
   const count = (id) => groups.find((g) => g.id === id)?.bills.length || 0;
-  const step = (id, { name, icon, quiet }) => {
+  const step = (id, { name, icon }, off) => {
     const n = count(id);
     const inner = `<span class="bill-dot">${renderIcon(icon)}</span><span class="bill-step-name">${name}</span> <span class="bill-n">${n}</span>`;
-    return `<li class="${n ? "" : "is-none"}${quiet ? "is-quiet" : ""}">${n ? `<a href="#${id}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
+    return `<li class="${off ? "is-quiet" : n ? "" : "is-none"}">${n ? `<a href="#${id}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
   };
   const cards = PATH.map(({ id, name, steps, off }) => {
     const items = (set) => Object.entries(set).map(([key, s]) => [`${id}-${key}`, s]);
     const left = items(off).filter(([k]) => count(k));
     const total = [...items(steps), ...left].reduce((n, [k]) => n + count(k), 0);
-    const list = (tag, set) => `<${tag}>${set.map(([k, s]) => step(k, s)).join("")}</${tag}>`;
+    const list = (tag, set) => `<${tag}>${set.map(([k, s]) => step(k, s, tag === "ul")).join("")}</${tag}>`;
     return `<section class="box" aria-labelledby="path-${id}"><h2 id="path-${id}">${name} <span class="bill-total">${formatBills(total)}</span></h2>${list("ol", items(steps))}${left.length ? list("ul", left) : ""}</section>`;
   });
   return `<nav class="bill-path" aria-labelledby="path-h"><p id="path-h">${over ? "Where bills stopped, and how many became law" : "How many bills are waiting at each step"}</p><div class="bill-cards">${cards.join("")}</div></nav>`;
@@ -161,7 +161,7 @@ function buildListPage(t, lists) {
   const newest = url === LIST;
   const p = new Page(ctx, newest ? "tool:bills" : `tool:bills-${getSessionSlug(session)}`, url, title);
   const bills = groups.flatMap((g) => g.bills);
-  const over = isOver(bills);
+  const over = isOver(bills, t.stages);
   const how = p.render(
     `The list has every House and Senate bill sent to the House or Senate education committee or to the Ways and Means Education Subcommittee. We add a few others that matter to schools, and leave out bills only about colleges, universities or other agencies. A bill counts as school funding if its summary names the State School Fund, or if we've marked it as changing school funding or how schools are judged. Each bill's place comes from our reading of its history in the Legislature's records.
 

@@ -37,6 +37,12 @@ export function formatShowAll(n, open) {
   return open ? "Show fewer" : `Show all ${n}`;
 }
 
+// A card of steps: its count, and whether it hides because a filter leaves it none. counts: its groups' counts
+export function computeCardView(counts, filtered) {
+  const count = counts.reduce((sum, n) => sum + n, 0);
+  return { count, hidden: filtered && !count };
+}
+
 // The count on a card of steps, such as "29 bills"
 export function formatBills(n) {
   return n === 1 ? "1 bill" : `${n} bills`;

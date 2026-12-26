@@ -184,6 +184,12 @@ describe("formatWhere", () => {
 });
 
 describe("formatNext", () => {
+  it("says what's left for a bill both chambers passed: agreement, then the Governor once both officers signed", () => {
+    const next = (...texts) =>
+      formatNext(bill({ status: "passed-both", history: acts(...texts) }), "2027R1", "2027-06-10");
+    assert.match(next("Speaker signed."), /^If the second chamber changed/);
+    assert.match(next("Speaker signed.", "President signed."), /^The Governor can sign it/);
+  });
   const meeting = { date: "2027-02-03T13:00", committee: "House Committee on Education", type: "Public Hearing" };
   it("puts a scheduled meeting first, with its day and time", () =>
     assert.match(
@@ -269,7 +275,7 @@ describe("filterMainActions", () => {
 });
 
 describe("findPathStep: where a bill sits on the path", () => {
-  const at = (b, over = false) => findPathStep(bill(b), stages, over);
+  const at = (b) => findPathStep(bill(b), stages);
   const committee = "House Committee on Education";
   const one = { committee: "2027-02-24", first_chamber: "2027-03-01" };
   const two = { ...one, second_chamber: "2027-05-01" };
@@ -282,20 +288,26 @@ describe("findPathStep: where a bill sits on the path", () => {
     assert.equal(at({ status: "floor-vote", chamber: "S", steps: one }), "second-floor");
     assert.equal(at({ status: "conference", chamber: null, steps: two }), "final-conference");
     assert.equal(at({ status: "law", steps: two }), "final-law");
-    assert.equal(at({ status: "stopped", committee }), "final-stopped");
+    // a vote to be taken again after both chambers passed the bill
+    const again = { status: "floor-vote", chamber: "H", steps: two };
+    assert.equal(at(again), "second-floor");
+    assert.equal(at({ ...again, history: acts("House conferees appointed.") }), "final-conference");
   });
   it("sends a bill to the Governor once both presiding officers have signed it", () => {
     const passed = { status: "passed-both", chamber: null, steps: two };
     assert.equal(at({ ...passed, history: acts("Third reading. Passed.", "Speaker signed.") }), "final-agree");
     assert.equal(at({ ...passed, history: acts("Speaker signed.", "President signed.") }), "final-governor");
   });
-  it("puts a stopped bill where it stopped once the session is over", () => {
-    const stopped = (b) => at({ status: "stopped", ...b }, true);
+  it("puts a stopped bill where it stopped", () => {
+    const stopped = (b) => at({ status: "stopped", ...b });
     const heard = acts("Referred to Education.", "Public Hearing held.", "In committee upon adjournment.");
     assert.equal(stopped({ committee, history: acts("Referred to Education.") }), "first-hearing");
     assert.equal(stopped({ committee, history: heard }), "first-vote");
     // heard in the House, but not in the Senate, where it stopped
     assert.equal(stopped({ chamber: "S", committee, steps: one, history: heard }), "second-hearing");
+    // a joint committee's hearing in the first chamber serves the second too
+    const joint = "Joint Committee on Ways and Means";
+    assert.equal(stopped({ chamber: "S", committee: joint, steps: one, history: heard }), "second-vote");
     assert.equal(stopped({ history: acts("First reading.", "At Desk upon adjournment.") }), "first-introduced");
     assert.equal(stopped({ history: acts("Third reading. Failed.") }), "first-floor");
     const both = { chamber: null, steps: two };
@@ -337,6 +349,26 @@ describe("buildBillList", () => {
       buildBillList({ ...file, bills }, [], stages, "2027-07-10").map((g) => g.heading),
       ["Became law", "Stopped before reaching a committee, first chamber"],
     );
+  });
+  it("groups stopped bills together during the session, and by step once the Legislature adjourns", () => {
+    const steps = { committee: "2027-02-24", first_chamber: "2027-03-01", second_chamber: "2027-05-01" };
+    const passed = bill({ bill: "HB2", status: "passed-both", chamber: null, steps });
+    const vetoed = bill({ bill: "HB3", status: "stopped", chamber: null, steps, history: acts("Governor vetoed.") });
+    const build = (...bills) =>
+      buildBillList({ ...file, bills }, [], stages, "2027-07-10").map((g) => [g.id, ...g.bills.map((b) => b.bill)]);
+    const committee = "House Committee on Education";
+    const failed = bill({ status: "stopped", committee, history: acts("Referred to Education.") });
+    assert.deepEqual(build(passed, vetoed, failed), [
+      ["final-agree", "HB2"],
+      ["final-stopped", "HB1", "HB3"],
+    ]);
+    // adjourned, with a bill the Governor may still sign
+    const ended = { ...failed, history: acts("Referred to Education.", "In committee upon adjournment.") };
+    assert.deepEqual(build(passed, vetoed, ended), [
+      ["final-agree", "HB2"],
+      ["first-hearing", "HB1"],
+      ["final-stopped", "HB3"],
+    ]);
   });
   it("lists funding bills first, then the soonest meeting, then the latest action", () =>
     assert.deepEqual(ids("first-introduced"), ["HB2", "HB5", "HB4", "HB3", "HB1"]));

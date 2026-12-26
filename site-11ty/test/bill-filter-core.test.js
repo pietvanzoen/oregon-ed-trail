@@ -1,7 +1,13 @@
 // The bills list's filter with no page (src/assets/bill-filter-core.js)
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { computeGroupView, filterBillRows, formatBills, formatShowAll } from "../src/assets/bill-filter-core.js";
+import {
+  computeCardView,
+  computeGroupView,
+  filterBillRows,
+  formatBills,
+  formatShowAll,
+} from "../src/assets/bill-filter-core.js";
 
 const rows = [
   { text: "HB 2953 State School Fund Remove the special education cap", tags: ["funding", "house"] },
@@ -41,4 +47,9 @@ it("shows six of a group's bills until it's opened", () => {
   assert.deepEqual(view(7, false), { states: ["out", ...six, "over"], count: 7, hasMore: true });
   assert.deepEqual(view(7, true), { states: ["out", ...six, "show"], count: 7, hasMore: true });
   assert.deepEqual(view(0, false), { states: ["out"], count: 0, hasMore: false });
+});
+it("adds up a card's groups, and hides it only when a filter leaves it none", () => {
+  assert.deepEqual(computeCardView([2, 0, 3], true), { count: 5, hidden: false });
+  assert.deepEqual(computeCardView([0, 0], true), { count: 0, hidden: true });
+  assert.deepEqual(computeCardView([], false), { count: 0, hidden: false });
 });
