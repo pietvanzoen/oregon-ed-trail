@@ -34,8 +34,8 @@ estimate](grb-2027-29.md#what-the-budget-documents-dont-say-yet), that is $47.6 
 continue the fund's existing programs [DER:grb_2027_29/grb_ssf_minus_csl]; whether it would keep today's services,
 which other money also pays for, [isn't
 known](grb-2027-29.md#whether-the-current-service-level-keeps-todays-services). The model also counts state money
-outside the fund [SRC:ode/qec/2026_qem_report.pdf p.102], so subtracting $12.61 billion from $16.2 billion doesn't
-show how large any shortfall is.
+outside the fund [SRC:ode/qec/2026_qem_report.pdf p.102], so $16.2 billion minus $12.61 billion isn't a
+gap in the fund itself.
 
 ### The model estimates what schools need; the Legislature decides what they get
 
