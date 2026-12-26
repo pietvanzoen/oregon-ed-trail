@@ -43,8 +43,7 @@ year [SRC:legislature/ors/ors327.html].
 The model is a benchmark, not a formula that sends money to schools [SRC:ode/qec/minutes/2026-10-21.pdf p.1]. The
 state constitution tells the Legislature to provide enough money for schools to meet the goals, and to publish a
 report that either shows the amount is enough or says why it isn't, by how much and with what effect
-[SRC:legislature/constitution/oregon-constitution.html]. The model is the state's own estimate of how much would be
-enough. A legislative committee has criticized its method [SRC:legislature/olis/2025I1/310695_jpea.pdf p.5].
+[SRC:legislature/constitution/oregon-constitution.html].
 
 ### Three 2027-29 figures that answer different questions
 
@@ -134,16 +133,16 @@ the 2025-27 budget, not with the current service level, so they aren't comparabl
 
 ### If the model is changed or replaced
 
-A gap measured against the model is a gap against one contested benchmark, and the 2027 Legislature may replace it. The
-Legislature's Joint Committee on Public Education Appropriation found 2025-27 funding sufficient by the model
-[SRC:legislature/olis/2025I1/310695_jpea.pdf p.4] while criticizing its method
-[SRC:legislature/olis/2025I1/310695_jpea.pdf p.5].
+Senate Bill 1555 (2026) would have moved the cost model to the Legislature's research office. It didn't pass
+[SRC:ode/legislation/2026_summary-enacted-education-legislation.pdf p.4] [SRC:ode/qec/minutes/2026-10-21.pdf p.78], so
+the commission and its duty to estimate the money needed remain in law [SRC:legislature/ors/ors327.html]
+[SRC:legislature/laws/2026_ors-amended-repealed-table.pdf p.3]. The 2026 model is the commission's estimate on record
+for 2027-29, though the 2027 Legislature may still replace the model.
 
-Senate Bill 1555 (2026), the committee's bill to move the cost model to the Legislature's research office, did
-not pass [SRC:ode/legislation/2026_summary-enacted-education-legislation.pdf p.4]
-[SRC:ode/qec/minutes/2026-10-21.pdf p.78], so the commission and its duty to estimate the money needed remain in law
-[SRC:legislature/ors/ors327.html] [SRC:legislature/laws/2026_ors-amended-repealed-table.pdf p.3], and the 2026 model
-is the commission's estimate on record for 2027-29.
+The model is contested. The Legislature's Joint Committee on Public Education Appropriation, which proposed the bill,
+found 2025-27 funding sufficient by the model [SRC:legislature/olis/2025I1/310695_jpea.pdf p.4] while criticizing its
+method [SRC:legislature/olis/2025I1/310695_jpea.pdf p.5]. So a gap measured against the model is a gap against one
+benchmark.
 
 If the 2027 Legislature passed a bill shaped like SB 1555 as introduced, the yardstick for 2027-29 would not be the
 2026 model. It would be the costs in the joint committee's Nov. 19, 2025, report, adjusted for inflation and other
@@ -157,6 +156,12 @@ for the metrics in Senate Bill 141 (2025) [SRC:legislature/bills/2026R1_SB1555_i
 [SRC:legislature/olis/2026R1/313691_sb1555-staff-measure-summary.pdf p.1]. A dollar figure from it would price a
 different target than the current model's and would not be directly comparable with it. The current service level, the
 adopted 2025-27 amount and the governor's 2027-29 recommended budget do not depend on the model.
+
+### Still to find
+
+- How much state grant money the 2026 model already subtracts, and so how much of the $1.2 billion grants could cover.
+- How much of the $2.2 billion of 2025-27 grants pays for costs the status quo counts.
+- Which estimate the 2027 Legislature will use to judge whether 2027-29 funding is enough.
 
 ## What the sources say
 
