@@ -140,7 +140,7 @@ function buildListPage(t, sessions) {
       `<li><a href="#${g.status}"><span class="bill-n">${g.bills.length}</span> ${STATUS[g.status].label}</a></li>`,
   );
   const how = p.render(
-    `The list has every House and Senate bill sent to the House or Senate education committee or to the Ways and Means Education Subcommittee, and a few added by hand because they matter to schools. Bills only about colleges, universities or other agencies are taken off by hand. A bill counts as school funding if its summary names the State School Fund or it changes something this archive follows, such as the funding formula. Each bill's place comes from our reading of its history in the Legislature's records.
+    `The list has every House and Senate bill sent to the House or Senate education committee or to the Ways and Means Education Subcommittee. We add a few others that matter to schools, and leave out bills only about colleges, universities or other agencies. A bill counts as school funding if its summary names the State School Fund, or if we've marked it as changing school funding or how schools are judged. Each bill's place comes from our reading of its history in the Legislature's records.
 
 Want an email when a bill moves? The Legislature has [free bill alerts](${ALERTS}).${others.length ? `\n\nOther sessions: ${others.map((s) => `[${formatSession(s)}](${s === sessions[0] ? LIST : `${LIST}${getSessionSlug(s)}/`})`).join(", ")}.` : ""}`,
     "bills.csv",
