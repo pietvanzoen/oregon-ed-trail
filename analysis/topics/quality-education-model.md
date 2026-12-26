@@ -29,8 +29,8 @@ amount, and the constitution tells it to report why if that isn't enough
 
 Gov. Tina Kotek's recommended budget would put $12.61 billion in the State School Fund, the main state money for
 schools [SRC:gov/budget/2027-29_gb_education.pdf p.2]. The model also counts state money outside that fund
-[SRC:ode/qec/2026_qem_report.pdf p.101], so the difference between the two isn't the shortfall. The archive can't yet
-say how much of it state grants would cover.
+[SRC:ode/qec/2026_qem_report.pdf p.101], so the difference between the two doesn't show whether state money falls
+short, or by how much. The archive can't yet say how much of the difference state grants would cover.
 
 ### The model estimates what schools need; the Legislature decides what they get
 
