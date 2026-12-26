@@ -10,7 +10,7 @@ summary: >
 group: What it buys
 parent: results
 ---
-# Spending rose, results fell? Checking the spending and staffing figures
+# Spending rose, results fell? Checking the figures
 
 The case against a larger State School Fund for 2027-29 often starts from one comparison: Oregon's school spending
 rose sharply while results didn't. This page checks the spending and staffing numbers in that case against federal

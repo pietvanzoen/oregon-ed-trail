@@ -1,7 +1,0 @@
-# A ### subheading of more than 70 characters. Why: adr/20261226-1842-short-subheadings.md.
-extends: occurrence
-message: "Over 70 characters: shorten this subheading and leave figures to the first sentence (STYLE.md, Subheadings)."
-level: suggestion
-scope: heading.h3
-max: 70
-token: '.'

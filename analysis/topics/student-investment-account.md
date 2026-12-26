@@ -13,7 +13,7 @@ order: 2
 mechanisms:
   - student-investment-account
 ---
-# The Student Investment Account: what the money funds and what the Oregon Department of Education reports it did
+# The Student Investment Account: what the money funds
 
 Standing research on what the money buys. Figures copied from sources: `data/sia_spending.csv`.
 Our sums: `derived/sia.csv`. Audits and outside reviews are still to come (#57).

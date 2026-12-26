@@ -1,4 +1,4 @@
-# Subheadings are at most 70 characters, and figures go in the first sentence
+# Headings are at most 70 characters, and a subheading's figures go in the first sentence
 
 Status: accepted (2026-12-26, PR #619). Amends [20261127-0051-analysis-subheadings-and-lists.md](20261127-0051-analysis-subheadings-and-lists.md)
 
@@ -17,12 +17,15 @@ contradicted itself (#571): "Length" and the page editor wanted a subheading to 
   both work; topic headings can be too vague.
 
 ## Decision
-A `###` subheading is at most 70 characters, under 60 if possible. It states a short finding, or uses a "What…", "How…" or
+Every heading in reader-facing files, page titles and guide steps included, is at most 70 characters, under 60 if
+possible. A page title names its subject. A `###` subheading states a short finding, or uses a "What…", "How…" or
 "Whether…" phrase when the answer will change or doesn't fit. Figures, estimates and caveats go in the section's first
 sentences, which state the full answer; the page editor judges the section against those. This settles #571 as its option B (phrases allowed,
 the first sentence states the answer) with a preference for a finding; the clarity reviewer's "Answer first" check
-already covers the first sentence. Vale's `FOS.SubheadingLength` suggests a cut on added lines. The 13 subheadings over the limit were shortened
-in the same PR.
+already covers the first sentence. Vale's `FOS.HeadingLength` suggests a cut on added lines. The 13 subheadings and 5 page titles over the
+limit were shortened in the same PR; no guide step was over.
+
+Chart titles aren't covered: they state a takeaway and stand alone on each chart's page.
 
 ## Options weighed
 - **Subheadings always state the full answer**: a reader who reads only the headings gets the numbers; headings run

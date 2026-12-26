@@ -1,6 +1,4 @@
 ---
-title: >
-  The 11% special education cap in the school formula
 description: >
   Oregon's school formula weights students in special education up to 11% of a district's enrollment: how many
   districts are over, what waivers cover, the bills.
@@ -12,7 +10,7 @@ parent: formula
 mechanisms:
   - ssf-formula
 ---
-# The special education cap: extra weight for up to 11% of a district's students
+# The 11% special education cap in the school formula
 
 Copied values: `data/ssf_districts_2026-27.csv` (the formula calculator's district file, from the Department of
 Education's estimate of 2026-27 payments). Our calculations: `derived/special_education_cap.csv`, written by
