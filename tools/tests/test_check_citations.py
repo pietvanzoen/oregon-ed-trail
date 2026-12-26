@@ -551,6 +551,43 @@ class CheckCitations(ArchiveTest):
             out
         )
 
+    def test_visual_strip(self):
+        # a strip: one dot per row of a district file, each with a derived row for its value, and one for the state
+        page = "[SRC:gov/test_page.html]"
+        self.write("analysis/data/d.csv", f"id,district,county,students,source\n1,A,X,10,{page}\n2,B,Y,5.5,{page}\n")
+        self.write("analysis/data/e.csv", f"id,district,county,students,source\n1,A,,10,{page}\n9,B,Y,few,{page}\n")
+        head = "id,value,unit,kind,label,method,inputs,assumptions\n"
+        rows = [f"{i},{n},$,derived,L,m,data/d.csv,\n" for i, n in (("per", 7), ("per_1", 5), ("per_2", 9))]
+        self.write("analysis/derived/z.csv", head + "".join(rows))
+        ok = {
+            "id": "ok-strip",
+            "kind": "strip",
+            "title": "T",
+            "description": "D",
+            "unit": "$",
+            "districts": "d",
+            "size": "students",
+            "size_label": "Students",
+            "value": "derived/z/per",
+            "value_label": "Money per student",
+            "notes": [f"N {page}."],
+        }
+        visual = lambda v: self.write(f"analysis/visuals/{v['id']}.json", json.dumps(v))
+        visual(ok)
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 0 and "0 errors" in r.stdout, r.stdout
+        visual(dict(ok, id="bad-rows", districts="e"))
+        visual(dict(ok, id="no-file", districts="nope"))
+        visual(dict(ok, id="no-label", size_label="", unit="%"))
+        out = self.run_tool("check_citations.py").stdout
+        assert "bad-rows.json: district 1 needs a district and a county name" in out, out
+        assert "bad-rows.json: district 'data/e/9' doesn't point to a row with a number in it" in out, out
+        assert "bad-rows.json: district value 'derived/z/per_9' doesn't point to a row with a number in it" in out, out
+        assert "no-file.json: analysis/data/nope.csv has no district rows" in out, out
+        assert "no-label.json: a strip needs `size_label`" in out, out
+        assert "no-label.json: a strip needs the unit $" in out, out
+        assert out.count("ERROR") == 6, out
+
     def test_conditions_visuals(self):
         # a conditions visual: all/any groups of cited boxes, optional items and seats, a result; no digits in labels
         self.write("site-11ty/src/_includes/icons.js", "const I = {\n  capitol: '<path/>',\n};\n")

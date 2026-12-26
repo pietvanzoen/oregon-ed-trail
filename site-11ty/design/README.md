@@ -89,6 +89,11 @@ With `streams`, each band takes its source node's stream colour at 38% opacity, 
 `#8a5a00`, `#c05600` and Muted (no green or red), and a key above the plot names them; the labels and the text version name every
 source, so colour is a second cue.
 
+Strip (`.strip-*`, `kind: strip`; `adr/20261226-1117-strip-charts-one-dot-per-district.md`): one Deep blue dot per district at 50% opacity with a
+white edge, its area growing with students; a dashed Ink line and a 13px label (600) for the state average; Line gridlines
+at each step. Dots past the end of the scale sit on its edge with an Ink outline and are named under the plot. Drawn at
+760px and 320px wide; the figure shows the narrow one below 600px. The table scrolls inside a 420px box with its header fixed.
+
 ## Link-preview cards
 
 Every indexable page names a 1200x630 PNG in `og:image`, laid out in `src/_includes/og-layout.js` and drawn at build time by `src/_includes/og-card.js`

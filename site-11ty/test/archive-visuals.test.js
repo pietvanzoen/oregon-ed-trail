@@ -519,3 +519,72 @@ describe("chart scales", () => {
     assert.throws(() => renderVisual(ctx, "b", true), /analysis\/visuals\/b\.json: no value above 0 to scale/);
   });
 });
+
+describe("strip", () => {
+  // five districts: 95% of the way through the list is $16,000, so the scale steps by $2,000 from $10,000 to
+  // $16,000 and the $90,000 one sits past its end
+  const values = {
+    a: ["11000", "500"],
+    b: ["12000", "400"],
+    c: ["13000", "300"],
+    d: ["16000", "20"],
+    e: ["90000", "1.5"],
+  };
+  const v = {
+    id: "s",
+    kind: "strip",
+    title: "Strip",
+    unit: "$",
+    districts: "d",
+    size: "admr",
+    size_label: "Students",
+    value: "derived/z/per",
+    value_label: "Money per student",
+    notes: ["N [SRC:t.pdf p.1]."],
+  };
+  const rows = Object.entries(values).map(([id, [, admr]]) => ({
+    id,
+    district: `District ${id.toUpperCase()}`,
+    county: "Lane",
+    admr,
+    source: "[SRC:t.pdf p.2]",
+  }));
+  const f = {
+    ...fixture(v),
+    tables: { "d.csv": rows },
+    dataRows: Object.fromEntries(rows.map((r) => [`data/d/${r.id}`, r])),
+    derived: {
+      "z/per": { value: "12500", unit: "$" },
+      ...Object.fromEntries(Object.entries(values).map(([id, [value]]) => [`z/per_${id}`, { value, unit: "$" }])),
+    },
+  };
+  const html = renderVisual(f, "s", true);
+  it("draws one dot per district, at a wide and a narrow width", () => {
+    assert.equal(html.match(/<circle /g).length, 10);
+    assert.equal(html.match(/<svg /g).length, 2);
+  });
+  it("names the districts past the end of the scale, with their figures", () => {
+    assert.ok(html.includes("1 district is past $16,000"), html);
+    assert.ok(html.includes("District E ($90,000)"));
+    assert.equal(html.match(/class="strip-out"/g).length, 2);
+  });
+  it("marks the state figure", () => {
+    assert.ok(html.includes("State average $12,500"));
+  });
+  it("lists every district by name in the text version, with its county, students and figure", () => {
+    const names = [...html.matchAll(/<th scope="row">([^<]+)</g)].map((m) => m[1]);
+    assert.deepEqual(names, ["District A", "District B", "District C", "District D", "District E"]);
+    assert.ok(
+      html.includes(
+        '<th scope="row">District E<span class="strip-county">Lane County</span></th><td>1.5</td><td>$90,000</td>',
+      ),
+    );
+  });
+  it("cites the state figure's row and the notes, not each district's row", () => {
+    assert.deepEqual(findVisualTags(f, v), ["[DER:z/per]", "[SRC:t.pdf p.1]"]);
+  });
+  it("throws when a district has no figure", () => {
+    const { "z/per_c": _, ...derived } = f.derived;
+    assert.throws(() => renderVisual({ ...f, derived }, "s", true), /s\.json: no row derived\/z\/per_c/);
+  });
+});

@@ -115,6 +115,12 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      are to one scale (the thinnest drawn as hairlines) and a node that money passes through takes in what it sends out (to within half a unit of each figure's last digit),
      so the figures that meet at a node come from one budget stage. Optional `streams` (up to five, id and label) colour
      each band by its source node's `stream`, named in a key. The table of links is the text version. Why: `adr/20261216-2324-sankey-visuals.md`.
+     How a figure is spread across districts is `kind: strip`: `districts` names a data file (`district`, `county`), and each
+     of its rows is one dot, placed by the derived row `value` plus `_<id>` and sized by the file's `size` column. The row
+     `value` itself is the state average, drawn as a line. `size_label` and `value_label` head the table of every district,
+     which is the text version, and the unit is `$`. The scale is set from the data: it needn't start at $0 (dots are read by position), and
+     about the highest 5% sit on its edge, named under the plot. The notes cite the documents the figures come from.
+     Why: `adr/20261226-1117-strip-charts-one-dot-per-district.md`.
      Before review, check a new or changed visual, rendered at desktop and phone widths, against the checklist in
      `fos-work-issue/reviewers/visuals.md`; a visuals reviewer runs the same checks. Why: `adr/20261217-0619-visuals-reviewer-and-checklist.md`.
    - Guides walk through topics in order: one `##` section per step, written in our own words and cited like any
@@ -176,7 +182,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
 - `analysis/data/*.csv` — SSF history, QEM gap, forecasts, reserves: values copied from sources only (or same-row sums, above)
 - `analysis/data/bill_status/<session>.json` — where each education bill of that session stands, written daily by `tools/olis_bills.py` (never by hand). Its status, steps and committee are our reading of the Legislature's history entries: cite an archived source for a bill, not this file
 - `analysis/derived/<topic>.csv` — every value we calculated, written by `tools/derive_<topic>.py` (never by hand)
-- `analysis/visuals/<id>.json` — charts (`kind: bars`, `kind: pie`, `kind: line`, `kind: calendar` for dated steps and `kind: sankey` for money between accounts, drawn with the site's own CSS) and diagrams (`kind: flow`, where a box may carry an `icon` from `icons.js` and a cited `stop`, a line inside it on where a path can end, and an arrow into another row a short `tag` (20 characters at most) naming its branch, drawn beside its head (`adr/20261224-1741-flow-stop-lines.md`); a flow or worked example is titled by the process it shows ("How a bill becomes law"), and the other kinds by their takeaway; `kind: steps` for a worked example; `kind: conditions` for a rule's all/any conditions): each
+- `analysis/visuals/<id>.json` — charts (`kind: bars`, `kind: pie`, `kind: line`, `kind: calendar` for dated steps, `kind: sankey` for money between accounts and `kind: strip` for a spread across districts, drawn with the site's own CSS) and diagrams (`kind: flow`, where a box may carry an `icon` from `icons.js` and a cited `stop`, a line inside it on where a path can end, and an arrow into another row a short `tag` (20 characters at most) naming its branch, drawn beside its head (`adr/20261224-1741-flow-stop-lines.md`); a flow or worked example is titled by the process it shows ("How a bill becomes law"), and the other kinds by their takeaway; `kind: steps` for a worked example; `kind: conditions` for a rule's all/any conditions): each
   has its own page at `/visuals/<id>/` with a generated text version, its notes and its sources (all listed at
   `/visuals/`); `id` columns in
   `analysis/data/*.csv` exist for the rows visuals point to
