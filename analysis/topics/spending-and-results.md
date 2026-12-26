@@ -45,11 +45,11 @@ University research group, filed with the Legislature in 2025. Its chart draws a
 2023, next to the spending line; the deck doesn't say which price index or years it uses (below). The Senate
 Republican press release ("school spending") and the Oregon Business & Industry testimony ("state school spending")
 cite an 80% rise from an analysis presented to the Joint Ways and Means Subcommittee on Education, and don't mention
-inflation. The deck names neither the committee nor the date, so the archive can't confirm it is that analysis
+inflation. The deck names neither the committee nor the date, so we can't confirm it is that analysis
 (below).
 
 Federal money was a larger share of school revenue in fiscal 2023 than in 2013, 9.8% against 7.8% (below), in line
-with the presentation's note that federal relief funds drove recent increases; the archive doesn't hold the years in
+with the presentation's note that federal relief funds drove recent increases; we don't have the years in
 between.
 
 ### The start year
@@ -65,9 +65,9 @@ Institute's table of instruction's share of spending, spending per pupil rose 78
 [DER:spending_and_results/ppcs_change_real_pct_fy2010_fy2023], against 38.8% from fiscal 2013
 [DER:spending_and_results/ppcs_change_real_pct_fy2013_fy2023].
 
-The archive can't check the Common Sense Institute's "nearly double" over two decades, which compares $17,988 per
+We can't check the Common Sense Institute's "nearly double" over two decades, which compares $17,988 per
 student in 2022-23 with $7,494 in 2000-01. The first figure is the state report card's. The institute also credits the
-report card for the second, but the archive's 2001-02 report card gives a general-fund-only figure of $6,033 for
+report card for the second, but the archived 2001-02 report card gives a general-fund-only figure of $6,033 for
 2000-01 (below).
 
 ### Where the rise went
@@ -132,13 +132,13 @@ Teachers have since fallen, by 2.9% from 2023-24 to 2025-26
 If readers weigh the claim at its headline, they compare an 80% rise with falling scores. If they weigh it after
 inflation, spending per student rose about 39% from a low starting year, or 29% from 2010; of the rise before
 inflation, about half went to salaries and a quarter to benefits. Either way, spending per student rose faster than
-prices, and staff grew while enrollment fell. What the archive can't yet say is whether the spending changed results;
+prices, and staff grew while enrollment fell. What we can't yet say is whether the spending changed results;
 that is the research on funding and outcomes, not this page.
 
 The Oregon Department of Education points to rising costs: health care and pensions, students with greater needs, and
 fixed costs that don't fall when enrollment does. The Oregon Education Association said in 2025 that health care and
 retirement costs, with inflation and federal uncertainty, left the 2025-27 K-12 budget short of what's needed (below).
-The archive has no answer from these or other groups to the 80% figure itself.
+We don't have an answer from these or other groups to the 80% figure itself.
 
 ## What the sources say
 

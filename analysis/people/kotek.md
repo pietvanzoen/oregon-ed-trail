@@ -64,8 +64,8 @@ Governor's Recommended Budget for 2027-29 in December [NEWS:NEWS-2026-salemrepor
 - Her 2027-29 recommended budget provides $27.0 million to raise the special education funding cap from 11% to 12%
   [SRC:gov/budget/2027-29_gb_education.pdf p.2]: the cap limits the formula's extra weight for special education to a
   share of a district's students [SRC:legislature/ors/ors327.html].
-- Analysis: Kotek has spoken about the formula, but as of Dec. 1, 2026, the archive has no bill, budget item or
-  formula design from her that replaces or changes enrollment as its basis; the special education item above
+- Analysis: Kotek has spoken about the formula, but as of Dec. 1, 2026, we don't have a bill, budget item or
+  formula design from Kotek that replaces or changes enrollment as its basis; the special education item above
   changes a cap, not the basis. In her Nov. 6 and Dec. 1 remarks Kotek raised student need as a possible
   basis but gave no design.
 - At her Nov. 6, 2026, press conference, as quoted by KATU: "Maybe enrollment is the wrong marker. That was
@@ -89,7 +89,7 @@ Governor's Recommended Budget for 2027-29 in December [NEWS:NEWS-2026-salemrepor
 - In a statement to the Oregon Journalism Project, published Nov. 3, 2026, Kotek said she "is actively reviewing the
   state's current approach to virtual education" and "is concerned about how public dollars are distributed and what
   accountability measures are in place" [NEWS:NEWS-20261103-wweek-1].
-- Analysis: as of Nov. 20, 2026, no proposal from her on virtual schools is in the archive; see `topics/virtual-charters.md`.
+- Analysis: as of Nov. 20, 2026, we don't have a proposal from Kotek on virtual schools; see `topics/virtual-charters.md`.
 
 ## On the Education Stability Fund
 - Her 2027-29 recommended budget, released Dec. 1, 2026, describes no draw on the fund's balance and counts its forecasted
