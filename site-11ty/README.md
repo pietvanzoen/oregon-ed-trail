@@ -17,7 +17,7 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
   of visual (`visuals/layout.js` places the marks and labels as toPlainText numbers; the renderers turn them into markup), `page.js` is the `Page` class and its Markdown rendering, `pages/*.js` build each kind of page,
   `finish.js` adds backlinks, side boxes and "Last updated", and `build.js` runs them in order. A page builder that needs a file that isn't a page (the calculator's CSV, the timeline's `/timeline.ics` and `/meetings.ics`) pushes `{ path, text }` onto `ctx.files` (set up in `data.js`, passed on by `build.js`), and `src/files.11ty.js` writes each one (`adr/20261218-0636-build-written-files.md`).
   `src/assets/html.js` holds the HTML escaping and table wrappers, which page scripts import too (`search.js` and
-  `calculator.js` load as modules). The page scripts that hold logic load as modules and are thin shells over tested cores: `card.js` over `card-core.js`, `search.js` over `search-core.js` (which also holds the search kinds the build uses) and `list-filter.js` and `quotes.js` over `list-core.js`, each tested in `test/<core>.test.js`, and `calculator.js` over `calculator-results.js`, `calculator-view.js` (tested in `test/calculator-core.test.js`), `calculator-csv.js` (the calculation's CSV, tested in `test/calculator-csv.test.js`) and `calculator-link.js` (the weights and cap in the page's query string, for a shared link, tested in `test/calculator-link.test.js`). `jsconfig.json` type-checks the calculator's cores from their JSDoc types
+  `calculator.js` load as modules). The page scripts that hold logic load as modules and are thin shells over tested cores: `card.js` over `card-core.js`, `search.js` over `search-core.js` (which also holds the search kinds the build uses) and `list-filter.js` and `quotes.js` over `list-core.js` and `bills.js` over `bill-filter-core.js`, each tested in `test/<core>.test.js`, and `calculator.js` over `calculator-results.js`, `calculator-view.js` (tested in `test/calculator-core.test.js`), `calculator-csv.js` (the calculation's CSV, tested in `test/calculator-csv.test.js`) and `calculator-link.js` (the weights and cap in the page's query string, for a shared link, tested in `test/calculator-link.test.js`). `jsconfig.json` type-checks the calculator's cores from their JSDoc types
   (`npx tsc -p jsconfig.json`, run in CI). `src/_includes/site.js` holds the site's addresses and tagline. They are a tested functional core behind
   `load.js` (`test/archive-*.test.js`, `adr/20261212-2130-site-build-functional-core.md`).
 - `test/build-smoke.test.js` builds the real archive and names every page builder or visual that throws and every
@@ -25,7 +25,13 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
 - `src/_includes/layout.js` is the frame of every page: masthead, search panel, footer, preview card, page metadata (title and description from a file's front matter, or set or built in `src/_includes/archive/`)
   and Umami analytics. `src/*.11ty.js` are the templates; `src/assets/` the CSS and scripts.
 - The build fails on a broken internal link, a link to a `#section` its page doesn't have (`findBrokenAnchors`), an unknown `[[id]]` or an indexable page with no meta description or with a title or description another page uses (`eleventy.config.js` reads the built pages and runs the checks in `src/_includes/site-checks.js`), then Pagefind indexes
-  topic, person and glossary pages for search.
+  guide, topic, person, glossary and bill pages for search.
+- The bills tracker is at `/tools/bills/` (`adr/20261226-1256-bills-tracker-pages.md`): `src/_includes/archive/bills.js` works out
+  each bill's group, steps and "what's next" from `analysis/data/bill_status/<session>.json`, and
+  `src/_includes/archive/pages/bills.js` builds the pages. The newest session's list is at `/tools/bills/`, an older one's at
+  `/tools/bills/<year>/`, and a bill at `/tools/bills/<year>/hb-2953/`. Our own text on a funding bill is
+  `analysis/bills/<session>-<bill>.md` (RUNBOOK, "Bill status"). To see a session under way, copy the 2025 file to a
+  2027 one, cut its histories at a date and build; don't commit it.
 - Calculators are at `/tools/<slug>/` (`adr/20261209-1246-tools-pages-for-calculators.md`): the formula calculator's
   math is `src/assets/ssf-formula.js`, which its page script `calculator.js` and the build check
   `src/_includes/formula-check.js` both import, so the build fails if it stops giving back ODE's printed grants, General Purpose Grants, ADMw and transportation
@@ -48,7 +54,7 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
   `site.css` that no page or script uses. Why: `adr/20261124-2226-linters-in-ci.md`,
   `adr/20261217-1419-css-lint-and-unused-css-check.md`.
 - `node a11y.js` (`make a11y`) after a build runs axe-core in Chromium on every page and on the states in its
-  `STATES` list (calculator, cards, filters, search, phone menu), and fails on a WCAG 2.2 A or AA violation; CI runs
+  `STATES` list (calculator, cards, filters, search, bills, phone menu), four at a time, and fails on a WCAG 2.2 A or AA violation; CI runs
   it in `pages.yml`. Why: `adr/20261220-1503-axe-in-a-browser-in-ci.md`.
 - Pinned: `@11ty/eleventy`, `@11ty/gray-matter`, `@biomejs/biome`, `axe-core`, `csv-parse`, `html-validate`,
   `markdown-it`, `pagefind`, `playwright` (the version cloud sessions have installed) and `purgecss` (`package.json`).

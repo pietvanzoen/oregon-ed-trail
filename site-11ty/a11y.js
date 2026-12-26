@@ -10,6 +10,10 @@ import { AXE_TAGS, buildPageUrls, formatReport, getFilePath } from "./a11y-core.
 const AXE = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 const ORIGIN = "http://site.test";
 
+// The finished 2025 session's bills list: it moves here from /tools/bills/ once 2027 bills are filed, and a new session
+// starts with too few bills for a filter or "Show all"
+const BILLS_2025 = existsSync("_site/tools/bills/2025/index.html") ? "/tools/bills/2025/" : "/tools/bills/";
+
 // The states a page script makes, which a scan of the built HTML can't reach. Add one when a page gains a control,
 // card or view (.claude/rules/code.md, "Linters"). Each runs at desktop and phone width.
 const STATES = [
@@ -42,7 +46,19 @@ const STATES = [
       await p.click("button.calc-sort[data-sort=change]");
     },
   ],
+  [
+    BILLS_2025,
+    "bills, searched and filtered",
+    async (p) => {
+      await p.click(".bill-filter button[data-filter=house]");
+      await p.fill("#bill-q", "education");
+      await p.locator("#bill-n", { hasText: "of" }).waitFor();
+    },
+  ],
+  [BILLS_2025, "bills, a group opened", (p) => p.locator(".bill-more:not([hidden]) button").first().click()],
+  ["/tools/bills/2025/sb-5516/", "bill, full history open", (p) => p.getByText(/^See all \d+ actions$/).click()],
 ];
+const WORKERS = 4; // pages scanned at once: GitHub's runner has 4 cores
 const DESKTOP = { viewport: { width: 1280, height: 900 } };
 const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
 
@@ -83,18 +99,31 @@ async function readScan(context, url, name, act) {
   return { name, ...found };
 }
 
+/** Runs every task, WORKERS at a time, and returns their results in the tasks' order. */
+async function readAll(tasks) {
+  const results = [];
+  const queue = tasks.entries();
+  // the workers share one iterator, so each takes the next task nobody has started
+  const work = async () => {
+    for (const [i, task] of queue) results[i] = await task();
+  };
+  await Promise.all(Array.from({ length: WORKERS }, work));
+  return results;
+}
+
 const browser = await chromium.launch();
-const scans = [];
+const tasks = [];
 const desktop = await loadContext(browser, DESKTOP);
 const files = readdirSync("_site", { recursive: true }).filter((f) => f.endsWith(".html"));
-for (const url of buildPageUrls(files)) scans.push(await readScan(desktop, url, url));
+for (const url of buildPageUrls(files)) tasks.push(() => readScan(desktop, url, url));
 const phone = await loadContext(browser, PHONE);
 for (const [context, width] of [
   [desktop, "desktop"],
   [phone, "phone"],
 ])
-  for (const [url, state, act] of STATES) scans.push(await readScan(context, url, `${url} (${state}, ${width})`, act));
-scans.push(await readScan(phone, "/topics/", "/topics/ (menu open, phone)", (p) => p.click("#menu-button")));
+  for (const [url, state, act] of STATES) tasks.push(() => readScan(context, url, `${url} (${state}, ${width})`, act));
+tasks.push(() => readScan(phone, "/topics/", "/topics/ (menu open, phone)", (p) => p.click("#menu-button")));
+const scans = await readAll(tasks);
 await browser.close();
 
 const report = formatReport(scans);

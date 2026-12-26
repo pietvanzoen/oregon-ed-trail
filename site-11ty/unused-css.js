@@ -14,6 +14,7 @@ const [result] = await new PurgeCSS().purge({
       /^viz-(swatch|seg|row)--/, // bars.js: `style`
       /^viz-(bars|calendar|conditions|flow|line|pie|sankey|steps)$/, // index.js: `kind`
       /^viz-line-s\d$/, // line.js: series number
+      /^is-(now|late)$/, // pages/bills.js: a step's state; no bill is in one of these once every session is over
       /^steps-(final|result)$/, // steps.js: row `style`
       /^steps-seg--\d$/, // steps.js: part number
     ],

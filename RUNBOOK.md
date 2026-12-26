@@ -121,6 +121,13 @@ session creates it. An earlier session's file stays as its last run left it.
   row makes the run fail, because a bill that disappears usually means the API's answer was incomplete.
 - **Past the committee deadline:** applies once the session's `first-chamber-deadline-<year>` row in
   `analysis/data/budget_calendar.csv` is no longer `tentative` (the Legislature has adopted the dates).
+- **On the site:** each push rebuilds the bills tracker (`/tools/bills/`), a list by status and a page per bill. A bill counts as
+  school funding when its summary names the State School Fund or it's in `analysis/bills.csv`.
+- **Our text on a funding bill** (funding bills only; the rest show the Legislature's summary): `analysis/bills/<session>-<bill>.md`, such as
+  `2025R1-HB2953.md`: a `# short name`, `## In short`, `## What the bill does` and, if any, `## Related bills` (numbers on
+  the same session's list, separated by commas). Cite it like any analysis file, from the bill's own text where we have it. Don't say where a live bill is: the page's
+  status box does (STYLE.md, "Bills and proposals"). When the bill stops, put the text in the past ("would have"); the page
+  changes its own heading.
 - **Hours:** the tool runs only from 5 p.m. to 6 a.m. Pacific, when the API's use agreement allows a full refresh. A run
   that starts later leaves the file alone, with a warning on the run.
 - **A red run** at "Fail if the bills' status couldn't be refreshed": the file is unchanged. The Refresh step's log names

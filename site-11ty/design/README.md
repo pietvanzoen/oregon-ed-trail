@@ -59,7 +59,7 @@ white rounded square with a dotted trail in blue ending in a gold dot (see the m
   guide, question, term (glossary), person, chart, diagram (pages without a kind of their own, such as the
   timeline or What's new, keep the topic bookmark); the home page's four entry points decision, dollar,
   share and school; calendar (coming-up date); capitol (an act or vote of the Legislature), signed (an official's signed declaration
-  or order) and trigger (an economic trigger), first on the Education Stability Fund diagram; bill (a bill), hearing (a public hearing), committee (a committee's work session and vote) and law (an Oregon Laws chapter), first on the How a bill moves diagram; stop (a solid grey octagon before each flow stop line, where a path stops; one page, and grey so it doesn't read as a warning, both kept at the maintainer's request); up, down, diff and divide (calculator only, always with a signed
+  or order) and trigger (an economic trigger), first on the Education Stability Fund diagram; bill (a bill), hearing (a public hearing), committee (a committee's work session and vote) and law (an Oregon Laws chapter), first on the How a bill moves diagram; stop (a solid grey octagon before each flow stop line, where a path stops; one page, and grey so it doesn't read as a warning, both kept at the maintainer's request; also on the bills tracker's Stopped group); up, down, diff and divide (calculator only, always with a signed
   number and its word); reset, send and download (the calculator's Back to current law, Share and CSV buttons, added at the
   maintainer's request on one page); search, chevron and close (controls).
 - **No icon marks a stance, a rating or a judgement**: no ticks, crosses, warning signs, stars, scales or targets,
@@ -82,6 +82,15 @@ borders, months across with Line gridlines. A one-day event is an 11px Deep blue
 with a dashed Muted border and its label under it. The `rule` is a 2px dashed Ink line; labels sit on a white ground so
 it never runs through text. A key under the plot names the shapes. Below 720px of figure width the plot gives way to the
 dated list (tentative and expected items get a dashed left edge).
+
+Bills tracker (`.bill-*`, `/tools/bills/`; `adr/20261226-1256-bills-tracker-pages.md`): number tiles jump to a card per
+status, in the order bills travel, then became law and stopped. A row is the number (link), grey topic tags, the
+summary at 17px, a Muted line of facts and the four steps (Committee, first chamber, second chamber, Governor). A step's mark
+says its state by shape as well as colour, with the state in words for screen readers: Blue circle with a tick (passed), thick
+Deep blue ring (now here), Muted square with a bar (stopped here), white square with an exclamation mark (past the
+deadline) and an empty circle (not reached). These are progress marks, not icons, so the no-ticks rule above doesn't
+apply. A bill page opens with a status card (pill, the steps at 34px with dates, last action, what's next), then In
+short when we've written one. A group shows six bills until "Show all". On phones the steps go under the text.
 
 Sankey (`.sk-*`, `kind: sankey`; `adr/20261216-2324-sankey-visuals.md`): Deep blue 12px nodes, bands in Deep blue at 28%
 opacity, widths to one scale with a 1px minimum; 14px labels (600) with the amount (400) under them, on a Ground halo.
@@ -144,7 +153,7 @@ Search (`search/`, #159): the GOV.UK pattern. A search icon button at the right 
 (phones: next to Menu) opens a white panel under the masthead: "Search Oregon Ed Trail", a large field, a blue button
 and the hint line. The button becomes a white Close tab with an X (`aria-expanded="true"`), focus moves to the field,
 and Escape or Close shuts it. Without JavaScript it's a link to the search page. The search page has its own field,
-the count in a live region, filter pills by kind with counts (All, Topics, People, Terms; the mockup's Documents pill waits until documents are indexed; `aria-current` on the active one; on phones they scroll
+the count in a live region, filter pills by kind with counts (All, Guides, Topics, People, Terms, Bills; the mockup's Documents pill waits until documents are indexed; `aria-current` on the active one; on phones they scroll
 sideways), and one white card per result: kind label with icon, title link, one line (a topic's `summary`, a
 person's office and area, a term's tooltip, else the matching passage with the term highlighted in `#fff4cc`). With no
 results it says so and points to the topic list and Who decides.

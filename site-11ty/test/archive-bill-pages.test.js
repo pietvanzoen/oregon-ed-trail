@@ -1,0 +1,112 @@
+// The bills tracker's pages (src/_includes/archive/pages/bills.js), on two small made-up sessions
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { buildBillPages } from "../src/_includes/archive/pages/bills.js";
+
+const bill = (b) => ({
+  bill: "HB1",
+  catch_line: "Studies schools.",
+  status: "stopped",
+  chamber: "H",
+  committee: "Education",
+  subcommittee: null,
+  steps: { committee: null, first_chamber: null, second_chamber: null, governor: null },
+  last_action: { date: "2025-06-27", chamber: "H", text: "In committee upon adjournment." },
+  next_meeting: null,
+  chapter: null,
+  sponsors: { chief: [], regular: [] },
+  committee_votes: [],
+  documents: [],
+  history: [{ date: "2025-06-27", chamber: "H", text: "In committee upon adjournment." }],
+  ...b,
+});
+const TEXT = "# A study of schools\n\n## In short\n\nIt studies schools.\n\n## What the bill does\n\nA study.\n";
+const base = {
+  srcInfo: {},
+  news: {},
+  derived: {},
+  dataRows: {},
+  visuals: {},
+  FILE_ENTITY: {},
+  termRes: [],
+  entities: {},
+  today: "2027-03-01",
+  people: [],
+  positions: [],
+  proposals: [],
+  mechanisms: [],
+  quotes: [],
+  files: [],
+  bills: [],
+  billTexts: {},
+  billStages: [{ stage: "ended", pattern: "upon adjournment" }],
+  billStatus: {
+    "2025R1.json": { session: "2025R1", refreshed: "2025-12-25", bills: [bill({}), bill({ bill: "SB20" })] },
+    "2027R1.json": { session: "2027R1", refreshed: "2027-03-01", bills: [bill({ status: "hearing", history: [] })] },
+  },
+};
+const build = (ctx = {}) => {
+  const pages = [];
+  buildBillPages({ ...base, ...ctx }, pages);
+  return Object.fromEntries(pages.map((p) => [p.url, p]));
+};
+const headings = (p) => [...p.body.matchAll(/<h2>(.*?)<\/h2>/g)].map((m) => m[1]);
+
+describe("bill pages: addresses", () => {
+  it("puts the newest session's list at /tools/bills/, an older one's under its year, and the session in every bill's", () =>
+    assert.deepEqual(Object.keys(build()).sort(), [
+      "/tools/bills/",
+      "/tools/bills/2025/",
+      "/tools/bills/2025/hb-1/",
+      "/tools/bills/2025/sb-20/",
+      "/tools/bills/2027/hb-1/",
+    ]));
+  it("links each session's list to the others", () => {
+    const pages = build();
+    assert.match(pages["/tools/bills/"].body, /href="\/tools\/bills\/2025\/"/);
+    assert.match(pages["/tools/bills/2025/"].body, /href="\/tools\/bills\/"/);
+  });
+  it("leads a bill's breadcrumb to its own session's list", () => {
+    const pages = build();
+    assert.equal(pages["/tools/bills/2025/hb-1/"].crumbs.at(-1)[1], "/tools/bills/2025/");
+    assert.equal(pages["/tools/bills/2027/hb-1/"].crumbs.at(-1)[1], "/tools/bills/");
+  });
+});
+
+describe("bill pages: sections", () => {
+  it("leaves out the sections a bill has nothing for", () =>
+    assert.deepEqual(headings(build()["/tools/bills/2025/hb-1/"]), [
+      "The Legislature's summary",
+      "Sponsors",
+      "What has happened",
+    ]));
+  it("says what a stopped bill would have done, and what a live one does", () => {
+    const pages = build({ billTexts: { "2025R1-HB1.md": TEXT, "2027R1-HB1.md": TEXT } });
+    assert.ok(headings(pages["/tools/bills/2025/hb-1/"]).includes("What the bill would have done"));
+    assert.ok(headings(pages["/tools/bills/2027/hb-1/"]).includes("What the bill does"));
+  });
+  it("uses our name for a bill we wrote about", () =>
+    assert.equal(
+      build({ billTexts: { "2025R1-HB1.md": TEXT } })["/tools/bills/2025/hb-1/"].title,
+      "HB 1 (2025): A study of schools",
+    ));
+  it("escapes the Legislature's text", () => {
+    const file = {
+      session: "2025R1",
+      refreshed: "2025-12-25",
+      bills: [bill({ catch_line: "<b>Schools</b> & more." })],
+    };
+    const p = build({ billStatus: { "2025R1.json": file } })["/tools/bills/2025/hb-1/"];
+    assert.match(p.body, /&#60;b&#62;Schools&#60;\/b&#62; &#38; more\./);
+  });
+});
+
+describe("bill pages: what stops the build", () => {
+  it("a text about a bill that isn't on the list", () =>
+    assert.throws(() => build({ billTexts: { "2025R1-HB9.md": TEXT } }), /2025R1-HB9\.md: no such bill/));
+  it("a related bill that isn't on the session's list", () =>
+    assert.throws(
+      () => build({ billTexts: { "2025R1-HB1.md": `${TEXT}\n## Related bills\n\nHB 9\n` } }),
+      /related bill HB9 isn't on the 2025R1 list/,
+    ));
+});

@@ -64,6 +64,10 @@ export function load() {
     positions: readCsv("analysis/positions.csv"),
     proposals: readCsv("analysis/proposals.csv"),
     mechanisms: readCsv("analysis/mechanisms.csv"),
+    bills: readCsv("analysis/bills.csv"),
+    billStatus: readEach("analysis/data/bill_status", ".json", (p) => JSON.parse(read(p))), // "<session>.json" -> file
+    billTexts: readEach("analysis/bills", ".md", read), // "<session>-<bill>.md" -> our text on a funding bill
+    billStages: readCsv("tools/olis_action_stages.csv"),
     glossary: readCsv("analysis/glossary.csv"),
     updates: readCsv("analysis/updates.csv"),
     quotes: readJsonl("analysis/people/quotes_all.jsonl"),

@@ -4,6 +4,7 @@
 import { buildIndex } from "./data.js";
 import { buildRegistry } from "./entities.js";
 import { updatePages } from "./finish.js";
+import { buildBillPages } from "./pages/bills.js";
 import { buildGlossaryPages } from "./pages/glossary.js";
 import { buildGuidePages } from "./pages/guides.js";
 import { buildHome } from "./pages/home.js";
@@ -20,6 +21,7 @@ export const BUILDERS = [
   buildGlossaryPages,
   buildVisualPages,
   buildToolPages,
+  buildBillPages,
   buildGuidePages,
   buildTopicsListPage,
   buildListPages,

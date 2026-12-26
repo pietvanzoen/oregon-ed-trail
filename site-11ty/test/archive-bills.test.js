@@ -1,0 +1,284 @@
+// The bills tracker's logic (src/_includes/archive/bills.js), on small fixtures worked out by hand
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import {
+  buildBillList,
+  buildStages,
+  computeSteps,
+  filterMainActions,
+  findMember,
+  formatDocumentName,
+  formatMember,
+  formatNext,
+  formatSession,
+  formatWhere,
+  getSessionSlug,
+  parseBillText,
+  sortDocuments,
+} from "../src/_includes/archive/bills.js";
+
+const NO_STEPS = { committee: null, first_chamber: null, second_chamber: null, governor: null };
+const bill = (b) => ({
+  bill: "HB1",
+  catch_line: "Studies schools.",
+  status: "hearing",
+  chamber: "H",
+  committee: null,
+  subcommittee: null,
+  last_action: { date: "2027-02-01", chamber: "H", text: "Referred to Education." },
+  next_meeting: null,
+  chapter: null,
+  history: [],
+  ...b,
+  steps: { ...NO_STEPS, ...b.steps },
+});
+const stages = buildStages([
+  { stage: "ended", pattern: "^(In committee|At (President's )?[Dd]esk) upon adjournment" },
+  { stage: "governor", pattern: "^Governor |[Vv]eto" },
+  { stage: "floor-failed", pattern: "Third reading.*Failed\\." },
+  { stage: "floor-passed", pattern: "Third reading.*Passed\\." },
+  { stage: "second-reading", pattern: "^Second reading" },
+  { stage: "introduced", pattern: "^First reading" },
+  { stage: "referred", pattern: "^Referred to\\b" },
+  { stage: "tabled", pattern: "^Motion to table carried" },
+  { stage: "procedural", pattern: "^Carried over" },
+]);
+const acts = (...texts) => texts.map((text, i) => ({ date: `2027-02-0${i + 1}`, chamber: "H", text }));
+
+describe("sessions", () => {
+  it("names a regular session by its year and a special one by its number", () => {
+    assert.equal(getSessionSlug("2025R1"), "2025");
+    assert.equal(getSessionSlug("2027S1"), "2027s1");
+    assert.equal(formatSession("2025R1"), "2025 session");
+    assert.equal(formatSession("2027S2"), "2027 special session 2");
+  });
+});
+
+describe("computeSteps: the four steps in the order the bill travels", () => {
+  const states = (b) => computeSteps(bill(b)).map((s) => s.state);
+  it("starts a Senate bill in the Senate", () =>
+    assert.deepEqual(
+      computeSteps(bill({ bill: "SB9", chamber: "S" })).map((s) => s.name),
+      ["Committee", "Senate", "House", "Governor"],
+    ));
+  it("stays at the committee step while a second committee has the bill", () =>
+    assert.deepEqual(states({ committee: "House Committee on Revenue", steps: { committee: "2027-02-24" } }), [
+      "now",
+      "todo",
+      "todo",
+      "todo",
+    ]));
+  it("moves to the first chamber once the bill is on its floor", () => {
+    assert.deepEqual(states({ status: "floor-vote", steps: { committee: "2027-02-24" } }), [
+      "done",
+      "now",
+      "todo",
+      "todo",
+    ]);
+    // withdrawn from a committee by a floor motion: no committee date
+    assert.deepEqual(states({ status: "floor-vote" }), ["done", "now", "todo", "todo"]);
+  });
+  it("is at the second chamber from its first reading there through a conference committee", () => {
+    const steps = { committee: "2027-02-24", first_chamber: "2027-03-01" };
+    assert.deepEqual(states({ chamber: "S", steps }), ["done", "done", "now", "todo"]);
+    assert.deepEqual(
+      states({ status: "conference", chamber: null, steps: { ...steps, second_chamber: "2027-05-01" } }),
+      ["done", "done", "now", "todo"],
+    );
+  });
+  it("is at the Governor once both chambers passed it, and done when it's law", () => {
+    const steps = { committee: "2027-02-24", first_chamber: "2027-03-01", second_chamber: "2027-05-01" };
+    assert.deepEqual(states({ status: "passed-both", steps }), ["done", "done", "done", "now"]);
+    assert.deepEqual(states({ status: "law", steps }), ["done", "done", "done", "done"]);
+    assert.deepEqual(states({ status: "stopped", chamber: null, steps }), ["done", "done", "done", "stop"]);
+  });
+  it("marks where a bill stopped or passed the deadline", () => {
+    assert.equal(states({ status: "stopped", committee: "House Committee on Education" })[0], "stop");
+    assert.equal(states({ status: "past-deadline" })[0], "late");
+    // failed on the first chamber's floor: no committee has it any more
+    assert.deepEqual(states({ status: "stopped", steps: { committee: "2027-02-24" } }), [
+      "done",
+      "stop",
+      "todo",
+      "todo",
+    ]);
+  });
+  it("dates only the steps that are done", () =>
+    assert.deepEqual(
+      computeSteps(bill({ committee: "House Committee on Revenue", steps: { committee: "2027-02-24" } })).map(
+        (s) => s.date,
+      ),
+      ["", "", "", ""],
+    ));
+});
+
+describe("formatWhere", () => {
+  const where = (b) => formatWhere(bill(b), "2027R1", stages);
+  it("names the committee and its subcommittee", () => {
+    assert.equal(where({ committee: "House Committee on Education" }), "House Committee on Education");
+    assert.equal(
+      where({ committee: "Joint Committee on Ways and Means", subcommittee: "Joint Subcommittee on Education" }),
+      "Joint Committee on Ways and Means, Subcommittee on Education",
+    );
+  });
+  it("says a bill has no committee yet", () => assert.equal(where({}), "House, not assigned to a committee"));
+  it("says which floor a bill is on", () =>
+    assert.equal(where({ status: "floor-vote", chamber: "S" }), "Senate floor"));
+  it("gives a law its chapter", () => {
+    assert.equal(where({ status: "law", chapter: "422" }), "Chapter 422, Oregon Laws 2027");
+    assert.equal(where({ status: "law" }), "Law, chapter number not posted yet");
+  });
+  it("says how a bill outside committee stopped", () => {
+    const stopped = (chamber, ...texts) => where({ status: "stopped", chamber, history: acts(...texts) });
+    assert.equal(stopped(null, "Governor vetoed.", "Motion to table carried. Tabled."), "Vetoed by the Governor");
+    assert.equal(stopped(null, "Third reading. Passed.", "Motion to table carried. Tabled."), "Tabled by a floor vote");
+    assert.equal(
+      stopped("H", "Second reading.", "Third reading. Failed.", "Carried over."),
+      "Voted down on the House floor",
+    );
+    assert.equal(stopped("H", "Second reading.", "Carried over.", "At Desk upon adjournment."), "House floor");
+    assert.equal(
+      stopped("S", "First reading.", "At President's desk upon adjournment."),
+      "Senate, not assigned to a committee",
+    );
+  });
+});
+
+describe("formatNext", () => {
+  const meeting = { date: "2027-02-03T13:00", committee: "House Committee on Education", type: "Public Hearing" };
+  it("puts a scheduled meeting first, with its day and time", () =>
+    assert.match(
+      formatNext(bill({ next_meeting: meeting }), "2027R1", "2027-02-03"),
+      /^Public hearing Feb\. 3, 2027, at 1 p\.m\., House Committee on Education\. /,
+    ));
+  it("drops a meeting that has passed", () =>
+    assert.doesNotMatch(formatNext(bill({ next_meeting: meeting }), "2027R1", "2027-02-04"), /Public hearing Feb/));
+  it("says a stopped bill has nothing more in its session", () =>
+    assert.equal(formatNext(bill({ status: "stopped" }), "2025R1", "2027-01-01"), "Nothing more in the 2025 session."));
+});
+
+describe("members", () => {
+  const people = [
+    { id: "ruiz", name: "Ricki Ruiz", office: "House" },
+    { id: "smithd", name: "David Brock Smith", office: "Senate" },
+    { id: "riekesmith", name: "Sue Rieke Smith", office: "House" },
+    { id: "wagner", name: "Rob Wagner", office: "Senate" },
+    { id: "kotek", name: "Tina Kotek", office: "Governor" },
+    { id: "carpenter", name: "Tammy Carpenter", office: "House (elected Nov. 3, 2026; unofficial results)" },
+  ];
+  const id = (n) => findMember(n, people)?.id;
+  it("finds the person the API's name means, in the same chamber", () => {
+    assert.equal(id("Rep Ruiz"), "ruiz");
+    assert.equal(id("Sen Ruiz"), undefined);
+    assert.equal(id("Sen President Wagner"), "wagner");
+    assert.equal(id("Sen Smith DB"), "smithd");
+    assert.equal(id("Rep Rieke Smith"), "riekesmith");
+    assert.equal(id("Rep Carpenter"), "carpenter");
+  });
+  it("doesn't take one Smith for another", () => {
+    assert.equal(id("Rep Smith G"), undefined);
+    assert.equal(id("Rep Smith"), undefined);
+    assert.equal(id("Sen Smith"), undefined);
+  });
+  it("writes a name the way the site does", () => {
+    assert.equal(formatMember("Rep Nguyen H"), "Rep. H. Nguyen");
+    assert.equal(formatMember("Sen Smith DB"), "Sen. D.B. Smith");
+    assert.equal(formatMember("Sen Manning Jr"), "Sen. Manning Jr.");
+    assert.equal(formatMember("Rep Speaker Fahey"), "Rep. Fahey");
+    assert.equal(formatMember("House Committee on Education"), "House Committee on Education");
+  });
+});
+
+describe("documents", () => {
+  it("says which version of the bill each one is about", () => {
+    assert.equal(formatDocumentName("Introduced"), "Bill as introduced");
+    assert.equal(formatDocumentName("B-Engrossed"), "Bill as amended (B-Engrossed)");
+    assert.equal(formatDocumentName("Enrolled"), "Bill as passed (Enrolled)");
+    assert.equal(formatDocumentName("Staff Measure Summary ()"), "Staff Measure Summary");
+    assert.equal(
+      formatDocumentName("Fiscal Impact Statement (INTRO)"),
+      "Fiscal Impact Statement on the introduced bill",
+    );
+    assert.equal(formatDocumentName("Budget Report (A)"), "Budget Report on the A version");
+    assert.equal(formatDocumentName("House Amendments to Introduced"), "House Amendments to Introduced");
+    assert.equal(formatDocumentName("Minority Report A-Engrossed"), "Minority Report A-Engrossed");
+  });
+  it("puts the bill's texts first, in the order they were written, and encodes spaces", () => {
+    const docs = ["A-Engrossed", "Enrolled", "House Amendments to Introduced", "Introduced", "Budget Report (A)"].map(
+      (name) => ({
+        name,
+        url: `https://o/${name}`,
+      }),
+    );
+    assert.deepEqual(
+      sortDocuments(docs).map((d) => d.name),
+      ["Introduced", "A-Engrossed", "Enrolled", "House Amendments to Introduced", "Budget Report (A)"],
+    );
+    assert.equal(sortDocuments(docs)[3].url, "https://o/House%20Amendments%20to%20Introduced");
+  });
+});
+
+describe("filterMainActions", () => {
+  it("keeps the steps and drops calendar entries", () =>
+    assert.deepEqual(
+      filterMainActions(
+        acts("First reading.", "Second reading.", "Carried over.", "Third reading. Passed."),
+        stages,
+      ).map((a) => a.text),
+      ["First reading.", "Third reading. Passed."],
+    ));
+});
+
+describe("buildBillList", () => {
+  const file = {
+    session: "2027R1",
+    refreshed: "2027-02-10",
+    first_chamber_deadline: null,
+    bills: [
+      bill({ bill: "HB1", last_action: { date: "2027-02-03", text: "x" } }),
+      bill({ bill: "HB2", last_action: { date: "2027-02-02", text: "x" } }),
+      bill({ bill: "HB3", next_meeting: { date: "2027-02-20T08:00", committee: "c", type: "Work Session" } }),
+      bill({ bill: "HB4", next_meeting: { date: "2027-02-12T08:00", committee: "c", type: "Work Session" } }),
+      bill({ bill: "HB5", catch_line: "Raises the State School Fund." }),
+      bill({ bill: "SB6", status: "law" }),
+      bill({
+        bill: "SB7",
+        status: "floor-vote",
+        next_meeting: { date: "2027-02-09T08:00", committee: "c", type: "Work Session" },
+      }),
+    ],
+  };
+  const list = buildBillList(file, [{ id: "2027R1-HB2", mechanisms: "" }], "2027-02-10");
+  const ids = (status) => list.find((g) => g.status === status)?.bills.map((b) => b.bill);
+  it("orders groups by how far along they are, leaving out empty ones", () =>
+    assert.deepEqual(
+      list.map((g) => g.status),
+      ["floor-vote", "hearing", "law"],
+    ));
+  it("lists funding bills first, then the soonest meeting, then the latest action", () =>
+    assert.deepEqual(ids("hearing"), ["HB2", "HB5", "HB4", "HB3", "HB1"]));
+  it("marks a bill whose last action is in the week before the refresh", () =>
+    assert.deepEqual(
+      list.flatMap((g) => g.bills.filter((b) => b.recent).map((b) => b.bill)),
+      ["HB1"],
+    ));
+  it("drops a meeting that has passed", () => assert.equal(list[0].bills[0].next_meeting, null));
+  it("stops on a status it has no group for", () =>
+    assert.throws(() => buildBillList({ ...file, bills: [bill({ status: "new" })] }, [], "2027-02-10"), /HB1: .*new/));
+});
+
+describe("parseBillText", () => {
+  const text =
+    "# Remove the cap\n\n## In short\n\nIt would.\n\n## What the bill does\n\n- A\n- B\n\n## Related bills\n\nHB 2587, SB 317\n";
+  it("reads the name, both sections and the related bills", () =>
+    assert.deepEqual(parseBillText("x.md", text), {
+      name: "Remove the cap",
+      short: "It would.",
+      detail: "- A\n- B",
+      related: ["HB2587", "SB317"],
+    }));
+  it("stops on a missing or unknown section", () => {
+    assert.throws(() => parseBillText("x.md", "# N\n\n## In short\n\nA\n"), /x\.md.*What the bill does/);
+    assert.throws(() => parseBillText("x.md", `${text}\n## History\n\nB\n`), /x\.md.*History/);
+  });
+});

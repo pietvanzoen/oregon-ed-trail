@@ -21,16 +21,17 @@ const doc = (kind, extra = {}) => ({
 });
 
 describe("KINDS and pageKind", () => {
-  it("lists the four kinds with their pill labels", () =>
+  it("lists the kinds with their pill labels", () =>
     assert.deepEqual(
       KINDS.map(([k, label]) => `${k}:${label}`),
-      ["Guide:Guides", "Topic:Topics", "Person:People", "Term:Terms"],
+      ["Guide:Guides", "Topic:Topics", "Person:People", "Term:Terms", "Bill:Bills"],
     ));
   it("names a page's kind from its id", () => {
     assert.equal(getPageKind("guide:start"), "Guide");
     assert.equal(getPageKind("topic:qem"), "Topic");
     assert.equal(getPageKind("person:kotek"), "Person");
     assert.equal(getPageKind("glossary:adm"), "Term");
+    assert.equal(getPageKind("bill:2025R1-HB2953"), "Bill");
   });
   it("gives lists and one-off pages no kind", () => {
     assert.equal(getPageKind("glossary"), "");

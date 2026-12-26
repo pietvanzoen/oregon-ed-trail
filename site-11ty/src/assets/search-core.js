@@ -9,6 +9,7 @@ export const KINDS = [
   ["Topic", "Topics", "topic"],
   ["Person", "People", "person"],
   ["Term", "Terms", "glossary"],
+  ["Bill", "Bills", "bill"],
 ];
 
 // A page's kind, from its id ("glossary:adm" is a Term); list pages and one-off pages ("glossary", "quotes") have none
