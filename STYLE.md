@@ -115,8 +115,8 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   - **Paragraphs** have no more than 5 sentences, one idea each (GOV.UK; Vale `FOS.ParagraphLength`).
   - **Subheadings** are at most 70 characters; aim for under 60 (Vale `FOS.SubheadingLength`). The limit covers every
     `###` on a topic page, What the sources say included.
-    - State the finding in a few words, key words first. Use a "What…" or "Whether…" phrase when the answer will
-      change (a status section) or doesn't fit. Never a label ("Background", "Other issues"); the closing list of
+    - State the finding in a few words, key words first. Use a "What…", "How…" or "Whether…" phrase when the answer
+      will change (a status section) or doesn't fit. Never a label ("Background", "Other issues"); the closing list of
       what isn't known ("Still to find") is the exception.
     - Leave figures, estimates and caveats to the section's first sentences, which give the full answer. A legal limit
       that names the subject ("the 11% cap") can stay.

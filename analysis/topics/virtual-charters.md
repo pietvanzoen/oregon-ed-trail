@@ -115,7 +115,7 @@ happen in at least three ways:
 
 The archived documents don't show how large any of these is.
 
-### The debate over sponsors' incentives, and the 2025 bills
+### Sponsors' incentives are debated; no 2025 bill passed
 
 A 2017 audit by the Secretary of State looked at three statewide online charters that contracted with for-profit firms
 [SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.36]. It found that the oversight fees, the share

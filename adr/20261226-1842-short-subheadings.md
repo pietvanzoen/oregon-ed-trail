@@ -17,7 +17,7 @@ contradicted itself (#571): "Length" and the page editor wanted a subheading to 
   both work; topic headings can be too vague.
 
 ## Decision
-A `###` subheading is at most 70 characters, under 60 if possible. It states a short finding, or uses a "What…" or
+A `###` subheading is at most 70 characters, under 60 if possible. It states a short finding, or uses a "What…", "How…" or
 "Whether…" phrase when the answer will change or doesn't fit. Figures, estimates and caveats go in the section's first
 sentences, which state the full answer; the page editor judges the section against those. Vale's
 `FOS.SubheadingLength` suggests a cut on added lines. The 13 subheadings over the limit were shortened in the same PR.

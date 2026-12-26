@@ -58,7 +58,7 @@ say" only to see where moved text would land.
    history that passes its rule there. Flag each sentence that fails, with its kind from the "Move or delete" table
    and where it goes.
 3. **Headings.** Check each `###` heading against `STYLE.md`, "Subheadings": a label, a heading over 70 characters, or
-   one that carries a figure, estimate or caveat is a finding; a "What…" or "Whether…" phrase isn't. For these, suggest
+   one that carries a figure, estimate or caveat is a finding; a "What…", "How…" or "Whether…" phrase isn't. For these, suggest
    a shorter heading from facts already in the section. Flag a section whose first sentences don't state its answer. Flag a second history section; what happened
    to earlier bills, in the section on bills, doesn't count as one.
 4. **Leftovers.** Pointers ("(below)", "(see … below)"), a figure or term only a cut sentence introduced, and a
