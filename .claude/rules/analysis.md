@@ -68,8 +68,8 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      `proposed`, `estimate`, `broad`, `added`, which mean something, and `part-1` to `part-4`, which only tell a
      stacked bar's parts apart), `parts` (each a row; they add up to the bar's row, or the bar has no `ref`, for a stacked bar with no
      printed total: its parts are shown without a total) and a cited `note`. `broad`, `added` and the part styles are
-     for stacked bars only. In a chart with no stacked bar the label sits on its bar, and the values leave out the
-     visual's `unit`, so the `subtitle` must say it ("Billions of dollars"). No panels,
+     only for a chart with a stacked bar. In any other the label sits on its bar, and a value leaves out a unit that is a
+     word ("billion", "students") when the `subtitle` names it ("Billions of dollars"). No panels,
      lines, annotations or key: our figures go in the page's text. A bar's `note` says who produced the figure, its status
      and what it measures. Background (a report's line name, a finding about the estimate, a
      pointer to another chart) is a chart-level note;

@@ -36,7 +36,7 @@ describe("bars", () => {
     const fx = fixture({ ...bars({ label: "A", ref: "data/c/a" }), unit: "students", subtitle: "Students." });
     fx.dataRows["data/c/a"] = { id: "a", value: "2000", unit: "students", source: "[SRC:t.pdf p.9]" };
     assert.match(renderVisual(fx, "b", true), /<td>2,000<span class="vh"> students<\/span><\/td>/);
-    delete fx.visuals.b.subtitle; // no unit line, so the value says it
+    fx.visuals.b.subtitle = "All districts."; // the unit line doesn't name the unit, so the value does
     assert.match(renderVisual(fx, "b", true), /<td>2,000 students<\/td>/);
   });
   it("sizes a stacked bar from the sum of its parts", () => {

@@ -5,10 +5,33 @@ import { escapeHtml } from "../../../assets/html.js";
 import { computeNiceScale, formatAmount, formatMoney, isMoneyUnit } from "../format.js";
 import { formatRefs, getBarRow, getRow, renderNotesBlock, renderVizLinks } from "./rows.js";
 
+// a year range such as 2025-27 doesn't break at its hyphen
+function formatBarLabel(b) {
+  return escapeHtml(b.label).replace(/(\d)-(\d)/g, "$1\u2011$2");
+}
+// A value beside its bar. When the unit line above names the unit, only screen readers get it again
+function renderBarValue(v, r) {
+  const text = formatAmount(r.value, r.unit, "bar");
+  const unit = ` ${v.unit}`;
+  return text.endsWith(unit) && v.subtitle?.toLowerCase().includes(v.unit.toLowerCase())
+    ? `${escapeHtml(text.slice(0, -unit.length))}<span class="vh">${escapeHtml(unit)}</span>`
+    : escapeHtml(text);
+}
+// The rows of a chart with no stacked bar: each label on its bar, the longest bar filling its column (adr/20261226-0142-labels-on-the-bars.md)
+function renderLabelledBars(ctx, v, values) {
+  const longest = Math.max(...values);
+  return v.bars
+    .map(
+      (b, i) =>
+        `<tr class="viz-r--${b.style || "budgeted"}" style="--size:${(values[i] / longest).toFixed(4)}">` +
+        `<th scope="row"><span class="viz-r-bar" aria-hidden="true"></span><span class="viz-r-name">${formatBarLabel(b)}</span></th>` +
+        `<td>${renderBarValue(v, getBarRow(ctx, v, b))}</td></tr>`,
+    )
+    .join("");
+}
+
 // Bars as a table drawn with our own CSS, from $0 (adr/20261202-2144-simpler-bar-charts.md). Each label says what kind of
-// figure its bar is, so colour is never the only cue. The label sits on its bar and the rows sit together
-// (adr/20261226-0142-labels-on-the-bars.md); a chart with a stacked bar puts it above instead, because the parts are listed
-// under each bar. Under the chart, one section is both the notes and the text version:
+// figure its bar is, so colour is never the only cue. Under it, one section is both the notes and the text version:
 // each bar's label, value and note (a stacked bar's parts are listed under it), then the chart's notes; collapsed where the chart is embedded, open on its own page.
 export function renderBars(ctx, v, here) {
   const values = v.bars.map((b) => Number(getBarRow(ctx, v, b).value));
@@ -21,19 +44,6 @@ export function renderBars(ctx, v, here) {
     const s = getRow(ctx, v, x.share).value;
     return `${formatMoney(r)} (${Number(s) || !Number(r.value) ? `${s}%` : "<0.1%"})`;
   };
-  const label = (b) => escapeHtml(b.label).replace(/(\d)-(\d)/g, "$1\u2011$2");
-  // the unit line above the chart gives the unit, so the column of values shows it to screen readers only
-  const value = (r) => {
-    const text = formatAmount(r.value, r.unit, "bar");
-    const unit = ` ${v.unit}`;
-    return v.subtitle && text.endsWith(unit)
-      ? `${escapeHtml(text.slice(0, -unit.length))}<span class="vh">${escapeHtml(unit)}</span>`
-      : escapeHtml(text);
-  };
-  const compactRow = (b, i) =>
-    `<tr class="viz-r viz-r--${b.style || "budgeted"}" style="--size:${(values[i] / Math.max(...values)).toFixed(4)}">` +
-    `<th scope="row"><span class="viz-r-bar" aria-hidden="true"></span><span class="viz-r-name">${label(b)}</span></th>` +
-    `<td>${value(getBarRow(ctx, v, b))}</td></tr>`;
   const swatch = (style) => `<span class="viz-swatch viz-swatch--${style}" aria-hidden="true"></span>`;
   const row = (b) => {
     const r = getBarRow(ctx, v, b);
@@ -46,7 +56,7 @@ export function renderBars(ctx, v, here) {
       .join("");
     return (
       `<tr class="viz-row viz-row--${style}" style="--size:${(Number(r.value) / top).toFixed(4)}">` +
-      `<th scope="row"><span class="viz-name">${label(b)}</span></th><td>${b.ref ? `<span class="viz-value">${escapeHtml(formatAmount(r.value, r.unit, "bar"))}</span>` : ""}` +
+      `<th scope="row"><span class="viz-name">${formatBarLabel(b)}</span></th><td>${b.ref ? `<span class="viz-value">${escapeHtml(formatAmount(r.value, r.unit, "bar"))}</span>` : ""}` +
       `<span class="viz-track" aria-hidden="true"><span class="viz-bar${b.parts ? " viz-stack" : ""}">${segs}</span></span>` +
       (b.parts // hatched and dotted parts have no label of their own, so they're named here
         ? `<ul class="viz-parts">${b.parts.map((x) => `<li>${swatch(x.style || style)}<span>${escapeHtml(x.label)}: ${escapeHtml(partValue(b, x))}</span></li>`).join("")}</ul>`
@@ -64,6 +74,6 @@ export function renderBars(ctx, v, here) {
   const chart = v.bars.some((b) => b.parts)
     ? `<p class="viz-sub">${subtitle ? `${subtitle} ` : ""}Gridlines every ${escapeHtml(formatAmount(step, v.unit, "step"))}, from ${["%", "percent"].includes(v.unit) ? "0%" : isMoneyUnit(v.unit) ? "$0" : "0"}.</p>` +
       `<table class="viz-bars" style="--step:${(step / top).toFixed(4)}">${head}<tbody>${v.bars.map(row).join("")}</tbody></table>`
-    : `${subtitle ? `<p class="viz-sub">${subtitle}</p>` : ""}<table class="viz-rows">${head}<tbody>${v.bars.map(compactRow).join("")}</tbody></table>`;
+    : `${subtitle ? `<p class="viz-sub">${subtitle}</p>` : ""}<table class="viz-rows">${head}<tbody>${renderLabelledBars(ctx, v, values)}</tbody></table>`;
   return chart + renderNotesBlock(here, "Notes and text version", list); // the rows' sources are listed on the chart's own page, under Sources
 }

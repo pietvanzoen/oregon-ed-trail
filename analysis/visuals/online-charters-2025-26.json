@@ -5,7 +5,7 @@
   "description": "Bar chart: the 10 largest online charter schools in the Oregon Department of Education's 2025-26 report, ranked by student count.",
   "column": "admr_2025_26",
   "unit": "students",
-  "subtitle": "The 10 largest of 20 schools. Average daily membership (ADMr), the state's student count before any extra weights, as reported partway through the school year.",
+  "subtitle": "Students at the 10 largest of 20 schools, counted as average daily membership (ADMr): the state's count before any extra weights, as reported partway through the school year.",
   "bars": [
     {
       "ref": "data/virtual_charters_2025-26/baker-web-academy",

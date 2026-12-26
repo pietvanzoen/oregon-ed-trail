@@ -339,13 +339,14 @@ tr.viz-row td{display:flex;flex-direction:column;gap:6px;margin-top:6px}
 .viz-bar{position:absolute;inset:0 auto 0 0;width:calc(var(--size) * 100%);display:flex;border-radius:0 3px 3px 0;overflow:hidden}
 .viz-row--estimate .viz-bar,.viz-row--broad .viz-bar,.viz-row--added .viz-bar{border:2px solid var(--deep)}
 .viz-swatch--added{border:2px solid var(--deep)}
-/* Rows (adr/20261226-0142-labels-on-the-bars.md): the label on a pale bar with a dark foot line, the value in a column beside it, for a chart
-   with no stacked bar. A real table, so the values share one column and every bar one scale */
-.viz-rows{border-collapse:separate;margin:0 0 10px;border-spacing:0 2px;font-size:14px;line-height:1.25}
-.viz-rows th,.viz-rows td{padding:0;border:0;vertical-align:middle}
-.viz-rows th{position:relative;width:100%;height:30px;text-align:start;font-weight:600}
-.viz-rows td{padding-left:8px;text-align:end;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.viz-r-name{position:relative;display:block;padding:5px 8px 7px;overflow-wrap:break-word}
+/* a chart with no stacked bar (adr/20261226-0142-labels-on-the-bars.md). Equal rows, so a label that wraps doesn't thicken its own bar */
+table.viz-rows{display:block;margin:0 0 10px;font-size:14px;line-height:1.25}
+.viz-rows tbody{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-auto-rows:minmax(30px,1fr);gap:2px 8px}
+.viz-rows tbody tr{display:contents}
+.viz-rows th,.viz-rows td{display:flex;align-items:center;padding:0;border:0}
+.viz-rows th{position:relative}
+.viz-rows td{justify-content:flex-end;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.viz-r-name{position:relative;min-width:0;padding:5px 8px 7px;overflow-wrap:break-word}
 .viz-r-bar{position:absolute;inset:0 auto 0 0;width:calc(var(--size) * 100%);background:#cdd8e0;border-bottom:4px solid var(--muted)}
 .viz-r--proposed .viz-r-bar{background:#cfe1f4;border-color:var(--blue)}
 .viz-r--estimate .viz-r-bar{background:repeating-linear-gradient(135deg,#dbe5f2 0 3px,#f3f6fb 3px 8px);border-color:var(--deep)}

@@ -1,6 +1,6 @@
 # Bar charts put each label on its bar, so the bars sit together
 
-Status: accepted (2026-12-26, issue #607). Amends [20261202-2144-simpler-bar-charts.md](20261202-2144-simpler-bar-charts.md).
+Status: accepted (2026-12-26, PR #604, issue #607). Amends [20261202-2144-simpler-bar-charts.md](20261202-2144-simpler-bar-charts.md).
 
 ## Context
 Each bar had its label on a line above it. That line pushed the bars apart, so they were hard to compare, and a long chart
@@ -8,16 +8,16 @@ filled several phone screens. The maintainer asked for bars next to each other a
 four layouts, then six styles of the one picked.
 
 ## Decision
-- In a chart with no stacked bar, the label sits on its bar, rows are 2px apart and the values share a column on the
+- In a chart with no stacked bar, the label sits on its bar, rows are 2px apart and equally high (a label that wraps must not make its bar thicker), and the values share a column on the
   right. The bar is pale with a dark foot line, so the text keeps its contrast and the bar's end stays easy to see.
 - The foot line is slate for budgeted, blue for proposed and deep blue for an estimate, whose fill is also striped. The
   label still names the kind of figure.
 - No gridlines: every bar carries its value, and lines would run through the labels. The longest bar fills its column and
   every bar starts at zero.
-- The values leave out the unit when the unit line above gives it. Screen readers still get it.
+- A value leaves out its unit when the unit line above names it ("Billions of dollars"). Screen readers still get it.
 - A chart with a stacked bar keeps labels above and gridlines, because its parts are listed under each bar. `broad`,
-  `added` and `part-1` to `part-4` are only for stacked bars, and the check says so.
-- It is a real table (one row per bar), so the browser gives every bar the same scale without a fixed value width.
+  `added` and `part-1` to `part-4` are only for a chart with a stacked bar, and the check says so.
+- It is a table in the HTML, one row per bar, laid out as one grid, so every bar shares one scale and one thickness.
 
 ## Options weighed
 Where the label goes:
