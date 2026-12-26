@@ -583,6 +583,37 @@ describe("strip", () => {
   it("cites the state figure's row and the notes, not each district's row", () => {
     assert.deepEqual(findVisualTags(f, v), ["[DER:z/per]", "[SRC:t.pdf p.1]"]);
   });
+  // the same five districts with other figures: `state` for the average, `past` for districts C to E
+  const withValues = (state, past) => ({
+    ...f,
+    derived: {
+      ...f.derived,
+      "z/per": { value: state, unit: "$" },
+      ...Object.fromEntries(Object.entries(past).map(([id, value]) => [`z/per_${id}`, { value, unit: "$" }])),
+    },
+  });
+  it("says nothing about the scale's end when every district fits", () => {
+    assert.ok(!renderVisual(withValues("12500", { e: "16000" }), "s", true).includes("strip-past"));
+  });
+  it("counts several districts past the end, highest first", () => {
+    // 41 districts: 95% of the way through is the 39th value, so the two highest sit past the end
+    const more = Array.from({ length: 36 }, (_, i) => ({ ...rows[0], id: `m${i}`, district: `More ${i}` }));
+    const big = withValues("12500", {
+      d: "80000",
+      e: "90000",
+      ...Object.fromEntries(more.map((r) => [r.id, "11000"])),
+    });
+    big.tables = { "d.csv": [...rows, ...more] };
+    big.dataRows = Object.fromEntries(big.tables["d.csv"].map((r) => [`data/d/${r.id}`, r]));
+    assert.match(
+      renderVisual(big, "s", true),
+      /2 districts are past \$13,000, .*: District E \(\$90,000\), District D \(\$80,000\)\./,
+    );
+  });
+  it("opens the average's label to the left when the line is in the right half", () => {
+    assert.match(html, /text-anchor="start">State average/);
+    assert.match(renderVisual(withValues("15000", {}), "s", true), /text-anchor="end">State average/);
+  });
   it("throws when a district has no figure", () => {
     const { "z/per_c": _, ...derived } = f.derived;
     assert.throws(() => renderVisual({ ...f, derived }, "s", true), /s\.json: no row derived\/z\/per_c/);

@@ -45,6 +45,6 @@ export function buildSwarm(dots, { narrow = false, flat = false } = {}) {
   };
   shrink(size * 0.6, tallest);
   shrink(1, 1.5 * tallest);
-  // the plot keeps at least one height, so it doesn't jump while typing at ordinary weights
+  // the plot keeps at least one height, so the calculator's doesn't jump while typing at ordinary weights
   return { placed, half: Math.max(tallest, extent()) };
 }

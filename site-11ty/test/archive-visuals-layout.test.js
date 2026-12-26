@@ -173,10 +173,21 @@ describe("buildStripLayout", () => {
       [[90000, 628]],
     );
   });
-  it("drops every other label on a narrow plot when four or more wouldn't fit", () => {
+  it("drops every other label on a narrow plot when there are more than four", () => {
     assert.deepEqual(
       buildStripLayout(list, 14000, 320).ticks.map((t) => t.label),
       [true, false, true, false, true],
+    );
+    // 11,000 to 28,000 and 40,000: the 95% value is $40,000, so the step is (40,000 - 11,000) / 4 = 7,250 -> 10,000
+    const four = buildStripLayout([...list.slice(0, 18), d(40000, 10), d(90000, 1)], 14000, 320);
+    assert.deepEqual(
+      four.ticks.map((t) => [t.value, t.label]),
+      [
+        [10000, true],
+        [20000, true],
+        [30000, true],
+        [40000, true],
+      ],
     );
   });
 });

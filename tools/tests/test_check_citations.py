@@ -587,6 +587,11 @@ class CheckCitations(ArchiveTest):
         assert "no-label.json: a strip needs `size_label`" in out, out
         assert "no-label.json: a strip needs the unit $" in out, out
         assert out.count("ERROR") == 6, out
+        for bad in ("bad-rows", "no-file", "no-label"):
+            os.remove(os.path.join(self.root, f"analysis/visuals/{bad}.json"))
+        self.write("analysis/derived/z.csv", head + rows[0] + rows[1].replace(",$,", ",%,") + rows[2])
+        out = self.run_tool("check_citations.py").stdout
+        assert out.count("ERROR") == 1 and "ok-strip.json: derived/z/per_1 isn't in $" in out, out
 
     def test_conditions_visuals(self):
         # a conditions visual: all/any groups of cited boxes, optional items and seats, a result; no digits in labels

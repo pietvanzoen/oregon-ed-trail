@@ -233,6 +233,7 @@ over = [students for i, _, _, students in districts if per_student[i] > OVER]
 PER = "gpg_per_student_2026_27"
 OVER_ID = "gpg_per_student_over_20k"
 METHOD = "General Purpose Grant / resident students (ADMr)"
+INPUTS = f"{DIST}: general_purpose_grant, admr_2026_27"
 EST = "ODE's Nov. 16, 2026, estimates of both"
 out += [
     (
@@ -242,7 +243,7 @@ out += [
         "derived",
         f"General Purpose Grant per resident student, 2026-27: all {len(districts)} districts together",
         "sum of General Purpose Grants / sum of resident students (ADMr)",
-        f"{DIST}: general_purpose_grant, admr_2026_27",
+        INPUTS,
         EST,
     ),
     (
@@ -252,7 +253,7 @@ out += [
         "derived",
         "General Purpose Grant per resident student, 2026-27: the middle district",
         f"median over districts of {METHOD}",
-        f"{DIST}: general_purpose_grant, admr_2026_27",
+        INPUTS,
         EST,
     ),
     (
@@ -262,7 +263,7 @@ out += [
         "derived",
         f"Districts with more than ${OVER:,} of General Purpose Grant per resident student, 2026-27",
         f"count of districts where {METHOD} > {OVER}",
-        f"{DIST}: general_purpose_grant, admr_2026_27",
+        INPUTS,
         EST,
     ),
     (
@@ -272,7 +273,7 @@ out += [
         "derived",
         f"Resident students in the largest district with more than ${OVER:,} of General Purpose Grant each, 2026-27",
         f"largest ADMr where {METHOD} > {OVER}",
-        f"{DIST}: general_purpose_grant, admr_2026_27",
+        INPUTS,
         EST,
     ),
     (
@@ -282,7 +283,7 @@ out += [
         "derived",
         f"Share of resident students in districts with more than ${OVER:,} of General Purpose Grant each, 2026-27",
         "their ADMr / all districts' ADMr",
-        f"{DIST}: general_purpose_grant, admr_2026_27",
+        INPUTS,
         EST,
     ),
 ]

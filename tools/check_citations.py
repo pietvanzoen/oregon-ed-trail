@@ -824,13 +824,14 @@ def check_sankey(rel, v, derived, value, errors):
                 errors.append(f"{rel}: node {i}: in {sum(ins[i])} but out {sum(outs[i])}")
 
 
-def check_strip(rel, v, data_rows, value, errors):
+def check_strip(rel, v, data_rows, derived, value, errors):
     """A strip: a dot per row of a district file, each with its own derived row (`value` plus the district's id)."""
     if v.get("unit") != "$":  # the site writes a strip's figures in whole dollars
         errors.append(f"{rel}: a strip needs the unit $")
     for key in ("size", "size_label", "value_label"):
         if not v.get(key):
             errors.append(f"{rel}: a strip needs `{key}`")
+    topic, _, state = v.get("value", "").removeprefix("derived/").partition("/")
     value(v.get("value", ""), "state value")
     file = f"data/{v.get('districts')}/"
     rows = {ref: r for ref, r in data_rows.items() if ref.startswith(file)}
@@ -841,6 +842,9 @@ def check_strip(rel, v, data_rows, value, errors):
             errors.append(f"{rel}: district {r['id']} needs a district and a county name")
         value(ref, "district", v.get("size"))
         value(f"{v.get('value')}_{r['id']}", "district value")
+    for did in [state] + [f"{state}_{r['id']}" for r in rows.values()]:
+        if (derived.get(topic, {}).get(did) or {}).get("unit") not in (None, "$"):
+            errors.append(f"{rel}: derived/{topic}/{did} isn't in $")
 
 
 def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
@@ -1178,7 +1182,7 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
     elif v.get("kind") == "sankey":  # adr/20261216-2324-sankey-visuals.md
         check_sankey(rel, v, derived, value, errors)
     elif v.get("kind") == "strip":  # adr/20261226-1117-strip-charts-one-dot-per-district.md
-        check_strip(rel, v, data_rows, value, errors)
+        check_strip(rel, v, data_rows, derived, value, errors)
     else:
         errors.append(f"{rel}: kind must be bars, pie, line, flow, steps, conditions, calendar, sankey or strip")
     for what, text in cited:

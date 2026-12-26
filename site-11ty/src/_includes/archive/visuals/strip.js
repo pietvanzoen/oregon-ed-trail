@@ -25,10 +25,12 @@ function getDistricts(ctx, v) {
   }));
 }
 
-function renderPlot(v, districts, average, width, cls) {
-  const at = buildStripLayout(districts, average, width);
+// at: buildStripLayout()'s result; cls: which of the two drawings this is
+function renderPlot(v, at, average, cls) {
+  const { width } = at;
   const px = (n) => n.toFixed(1);
-  const line = (x, cls) => `<line class="${cls}" x1="${px(x)}" y1="${at.top - 12}" x2="${px(x)}" y2="${px(at.base)}"/>`;
+  const line = (x, lineCls) =>
+    `<line class="${lineCls}" x1="${px(x)}" y1="${at.top - 12}" x2="${px(x)}" y2="${px(at.base)}"/>`;
   const last = at.ticks.length - 1;
   const ticks = at.ticks.map(
     (t, i) =>
@@ -56,7 +58,8 @@ function renderPlot(v, districts, average, width, cls) {
 export function renderStrip(ctx, v, here) {
   const districts = getDistricts(ctx, v);
   const average = Number(getRow(ctx, v, v.value).value);
-  const { from, to, placed } = buildStripLayout(districts, average, WIDE);
+  const wide = buildStripLayout(districts, average, WIDE);
+  const { from, to, placed } = wide;
   const past = placed
     .filter((x) => x.past)
     .map((x) => x.d)
@@ -78,8 +81,8 @@ export function renderStrip(ctx, v, here) {
   const notes = (v.notes || []).map((t) => `<li>${renderVizLinks(ctx, escapeHtml(formatRefs(ctx, v, t)))}</li>`);
   return (
     `<p class="viz-sub">${v.subtitle ? `${escapeHtml(v.subtitle)} ` : ""}Each dot is a district; a bigger dot has more students. The scale runs from ${formatUsd(from)} to ${formatUsd(to)}.</p>` +
-    renderPlot(v, districts, average, WIDE, "strip-wide") +
-    renderPlot(v, districts, average, NARROW, "strip-narrow") +
+    renderPlot(v, wide, average, "strip-wide") +
+    renderPlot(v, buildStripLayout(districts, average, NARROW), average, "strip-narrow") +
     pastText +
     renderNotesBlock(
       here,
