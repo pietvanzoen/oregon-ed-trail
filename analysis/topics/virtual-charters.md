@@ -85,6 +85,11 @@ multiplies each school's weighted count by its sponsor's grant. The department s
 own, because the money flows through the sponsoring districts
 [SRC:ode/correspondence/2026-11-24_ode-ssf-coordinator-reply_charter-schools-rate.txt].
 
+Four of the 20 had 51% of the schools' students [DER:virtual_charters/top4_admr_share_2025_26]. The chart's notes name
+each school's sponsor.
+
+<!-- site: visual online-charters-2025-26 -->
+
 A sponsor can be smaller than its online charter. Baker Web Academy had a weighted count of 3,915.32 in 2025-26,
 against 2,241.97 for the Baker School District 5J without its charters
 [SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.1].
@@ -462,6 +467,7 @@ membership) and ADMw the weighted count.
 | Sponsors without one ("No") | 4 | derived | [DER:virtual_charters/sponsors_not_separated_2025_26] |
 | Virtual charter ADMr, 2025-26 | 22,110 | derived | [DER:virtual_charters/admr_total_2025_26] |
 | Virtual charter ADMr, 2024-25 | 20,413 | derived | [DER:virtual_charters/admr_total_2024_25] |
+| Share of virtual charter ADMr in the four largest, 2025-26 | 51.0% | derived | [DER:virtual_charters/top4_admr_share_2025_26] |
 | Virtual charter ADMw, 2025-26 | 22,714 | derived | [DER:virtual_charters/admw_total_2025_26] |
 | Virtual charter ADMw, 2024-25 | 21,035 | derived | [DER:virtual_charters/admw_total_2024_25] |
 | Share of statewide ADMr, 2025-26 | 4.2% | derived | [DER:virtual_charters/admr_share_2025_26] |

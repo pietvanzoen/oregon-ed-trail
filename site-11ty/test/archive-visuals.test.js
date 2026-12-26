@@ -21,6 +21,39 @@ describe("bars", () => {
     const list = renderVisual(fixture(v), "b", true).split('<ul class="viz-fn">')[1];
     for (const t of ["A: $10 million.", "B: $20 million.", "C: $30 million."]) assert.ok(list.includes(t), t);
   });
+  it("puts the label on the bar, and the longest bar fills the row", () => {
+    const v = bars({ label: "A", ref: "data/t/1" }, { label: "B", ref: "data/t/2" });
+    const html = renderVisual(fixture(v), "b", true);
+    assert.match(html, /<table class="viz-rows" role="table" aria-label="Bars">/);
+    // 10 and 20: the longest is the whole row and the other is half of it
+    assert.deepEqual(
+      [...html.matchAll(/--size:([\d.]+)/g)].map((m) => m[1]),
+      ["0.5000", "1.0000"],
+    );
+    assert.doesNotMatch(html, /Gridlines/);
+  });
+  it("keeps table roles, which the CSS display values can drop, in both layouts", () => {
+    const parts = [
+      { label: "x", ref: "data/t/1" },
+      { label: "y", ref: "data/t/2" },
+    ];
+    for (const bar of [
+      { label: "A", ref: "data/t/1" },
+      { label: "S", parts },
+    ]) {
+      const html = renderVisual(fixture(bars(bar)), "b", true);
+      const roles = [...html.matchAll(/ role="(\w+)"/g)].map((m) => m[1]);
+      const header = ["rowgroup", "row", "columnheader", "columnheader"];
+      assert.deepEqual(roles, ["table", ...header, "rowgroup", "row", "rowheader", "cell"]);
+    }
+  });
+  it("drops the unit the unit line gives from the value on show, and keeps it for screen readers", () => {
+    const fx = fixture({ ...bars({ label: "A", ref: "data/c/a" }), unit: "students", subtitle: "Students." });
+    fx.dataRows["data/c/a"] = { id: "a", value: "2000", unit: "students", source: "[SRC:t.pdf p.9]" };
+    assert.match(renderVisual(fx, "b", true), /<td role="cell">2,000<span class="vh"> students<\/span><\/td>/);
+    fx.visuals.b.subtitle = "All districts."; // the unit line doesn't name the unit, so the value does
+    assert.match(renderVisual(fx, "b", true), /<td role="cell">2,000 students<\/td>/);
+  });
   it("sizes a stacked bar from the sum of its parts", () => {
     const v = bars(
       {

@@ -897,6 +897,11 @@ class CheckCitations(ArchiveTest):
         assert "data/h/low: share 80% isn't its value over the total" in out, out  # 1.0 / 1.5 is 66.7%
         assert "data/h/p1: a share needs the pie's `total` or the bar's `ref`" in out, out
         assert "bar data/h/t: every part needs a label" in out and "bar data/h/t note has no citation" in out, out
+        # the label sits on the bar when no bar is stacked, and that layout draws three styles (adr/20261226-0142-labels-on-the-bars.md)
+        visual(dict(ok, id="bad", bars=[dict(ok["bars"][0], style="broad"), dict(ok["bars"][0], style="estimate")]))
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 1 and r.stdout.count("ERROR") == 1, r.stdout
+        assert "bar data/h/p1: style 'broad' is only for a chart with a stacked bar" in r.stdout, r.stdout
 
     def test_visual_bar_own_column(self):
         # a bar's own `column` is read instead of the visual's; the visual needs none if every bar names one

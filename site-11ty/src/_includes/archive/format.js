@@ -116,6 +116,8 @@ export function formatAmount(value, unit, style = "exact") {
   if (style === "table") return `$${formatThousands(n.toFixed(1))} million`;
   if ((style === "bar" || style === "step") && unit === "$" && Math.abs(n) >= 1e6)
     return formatMinus(`$${formatThousands((n / 1e6).toFixed(style === "step" ? 0 : 1))} million`);
+  // an average daily membership has decimals; a bar label shows whole students, the text version the exact figure
+  if (style === "bar" && unit === "students") return formatMinus(`${formatThousands(n.toFixed(0))} students`);
   if (unit === "%" || unit === "percent") return formatMinus(`${value}%`);
   // a {derived/...} ref to a count in a note would otherwise print with a $ ("$8,666 students")
   if (!isMoneyUnit(unit ?? "$")) return formatMinus(`${formatThousands(String(value))} ${unit}`);

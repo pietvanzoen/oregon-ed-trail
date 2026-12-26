@@ -114,7 +114,8 @@ TOPIC_LINK = re.compile(r"\]\(topics/([\w-]+)\.md(?:#[\w-]+)?\)")  # [text](topi
 # A figure in a guide step: a dollar amount ($11.36 billion, $4,500) or a percentage (0.38%, 12%).
 FIGURE = re.compile(r"\$\d+(?:,\d{3})*(?:\.\d+)?(?: (?:billion|million|thousand))?|\d+(?:\.\d+)?%")
 VISUAL_REF = re.compile(r"\{((?:data|derived)/[^}]+)\}")  # a row's value in a visual's text, filled by the site build
-BAR_STYLES = ("budgeted", "proposed", "estimate", "broad", "added", "part-1", "part-2", "part-3", "part-4")
+PLAIN_BAR_STYLES = ("budgeted", "proposed", "estimate")  # the ones a chart with no stacked bar can draw
+BAR_STYLES = (*PLAIN_BAR_STYLES, "broad", "added", "part-1", "part-2", "part-3", "part-4")
 VISUAL_LINK = re.compile(r"\]\(([\w./-]+\.md)(#[\w-]+)?\)")  # [text](topics/<file>.md#heading) in a visual's text
 
 
@@ -836,6 +837,8 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             for x in [b] + (b.get("parts") or []):
                 if x.get("style", "budgeted") not in BAR_STYLES:
                     errors.append(f"{rel}: bar {ref or label}: style must be one of {', '.join(BAR_STYLES)}")
+            if b.get("style") in set(BAR_STYLES) - set(PLAIN_BAR_STYLES) and not any(x.get("parts") for x in bars):
+                errors.append(f"{rel}: bar {ref}: style {b['style']!r} is only for a chart with a stacked bar")
             total = (
                 value(ref, column=b.get("column")) if ref else None
             )  # a stacked bar may omit `ref`: its parts are shown without a total
