@@ -13,7 +13,8 @@ bill's address carries its session, because numbers start again each session.
   is always at `/tools/bills/<year>/<bill>/`, so its address never changes. The lists link to each other from a Sessions card, which
   names each regular session as short or long. The year decides that (Oregon Constitution, Article IV, section 10), so it isn't stored.
 - **Funding bills:** a bill whose summary names the State School Fund, or that is in `analysis/bills.csv`. In 2025 that is 15 bills.
-- **Our text** is one Markdown file per bill, `analysis/bills/<session>-<bill>.md`, checked for citations like the rest of
+- **Our text** is only for the few funding bills that matter most (the maintainer's choice, Dec. 26): each one has to be written, read and
+  kept up when the bill changes. It is one Markdown file per bill, `analysis/bills/<session>-<bill>.md`, checked for citations like the rest of
   `analysis/`. A file whose bill, or a related bill, isn't on the list fails the build.
 - **Steps:** the list opens with the steps of the How a bill becomes law diagram on three cards, and is grouped by them (the
   maintainer's choice). A step's count and its group always hold the same bills. Agreement on amendments and the presiding officers' signatures

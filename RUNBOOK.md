@@ -126,7 +126,8 @@ session creates it. An earlier session's file stays as its last run left it.
 - **Quotes on a bill's page** are the ones whose `bills` list in `analysis/people/quotes_all.jsonl` has the bill's id, such as
   `"bills": ["2025R1-SB141"]`. Add it when an official is clearly talking about that bill; the number alone isn't enough, since
   each session reuses numbers.
-- **Our text on a funding bill** (funding bills only; the rest show the Legislature's summary): `analysis/bills/<session>-<bill>.md`, such as
+- **Our text on a bill** is only for the few funding bills that matter most, such as the State School Fund budget and bills our
+  topic pages explain, added one at a time on a PR; every other bill shows the Legislature's summary. It is `analysis/bills/<session>-<bill>.md`, such as
   `2025R1-HB2953.md`: a `# short name`, `## In short`, `## What the bill does` and, if any, `## Related bills` (numbers on
   the same session's list, separated by commas). Cite it like any analysis file, from the bill's own text where we have it. Don't say where a live bill is: the page's
   status box does (STYLE.md, "Bills and proposals"). When the bill stops, put the text in the past ("would have"); the page
