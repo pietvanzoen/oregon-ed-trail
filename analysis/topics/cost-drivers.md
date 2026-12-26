@@ -56,13 +56,14 @@ the School District Unfunded Liability Fund, which is set separately
 [SRC:fiscal/pers/2026-09-25_2027-29-rate-adoption.pdf p.8].
 
 The rise is not the pension system's own rate going up. The rate before district credits falls slightly, from 27.32%
-to 26.93% [SRC:fiscal/pers/2026-07-24_valuation-2025-12-31.pdf p.48]. What changes is the credit districts get from
-the prepaid accounts, which PERS calls side accounts. These hold lump sums that employers paid into PERS in earlier
-years [SRC:fiscal/lfo/2018_pers-side-accounts.pdf p.1], some financed with pension obligation bonds
-[SRC:fiscal/lfo/2018_pers-side-accounts.pdf p.2]. They lower the rate of the employer that paid, on a set schedule
-[SRC:fiscal/lfo/2018_pers-side-accounts.pdf p.1]. The pool's average credit falls from 6.87% of payroll to 2.32%
-[SRC:fiscal/pers/2026-07-24_valuation-2025-12-31.pdf p.48], because many side accounts reach the end of their
-schedules in 2027.
+to 26.93% [SRC:fiscal/pers/2026-07-24_valuation-2025-12-31.pdf p.48].
+
+What changes is the credit districts get from the prepaid accounts, which PERS calls side accounts. These hold lump
+sums that employers paid into PERS in earlier years [SRC:fiscal/lfo/2018_pers-side-accounts.pdf p.1], some financed
+with pension obligation bonds [SRC:fiscal/lfo/2018_pers-side-accounts.pdf p.2]. They lower the rate of the employer
+that paid, on a set schedule [SRC:fiscal/lfo/2018_pers-side-accounts.pdf p.1]. The pool's average credit falls from
+6.87% of payroll to 2.32% [SRC:fiscal/pers/2026-07-24_valuation-2025-12-31.pdf p.48], because many side accounts reach
+the end of their schedules in 2027.
 
 So the change lands unevenly:
 
