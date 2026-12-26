@@ -19,11 +19,14 @@ import argparse
 import csv
 import datetime
 import difflib
+import html
 import html.parser
+import http.client
 import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.parse
 import xml.etree.ElementTree as ET
 import zoneinfo
@@ -61,6 +64,18 @@ KEYWORD_RE = re.compile(
 def keywords(text):
     """Distinct keywords in text, lowercased, in order of first match."""
     return list(dict.fromkeys(m.lower() for m in KEYWORD_RE.findall(text)))
+
+
+def refusal_text(e):
+    """The server name and the start of the page's text in a refused request (an HTTPError), on one line."""
+    try:
+        page = e.read(20_000).decode("utf-8", "replace")
+    except (OSError, http.client.HTTPException) as err:  # a dropped connection mustn't stop the other feeds
+        page = f"not read ({type(err).__name__})"
+    # not html_to_text, which drops <noscript> and headers, where a refusal often puts its message
+    page = html.unescape(re.sub(r"(?s)<(style|script)\b.*?(</\1>|$)|<[^>]*>", " ", page))
+    line = f"server: {e.headers.get('Server')}; page: {' '.join(page.split())[:500]}"
+    return line.replace("##[", "#[")  # the Actions log reads ##[...] as a command
 
 
 def rss_items(data):
@@ -247,6 +262,8 @@ def main():
                 items = link_items(data, final_url, feed["match"])
         except Exception as e:  # noqa: BLE001
             failures.append(f"{feed['name']}: {_describe(e)}")
+            if isinstance(e, urllib.error.HTTPError) and e.code == 403:
+                print(f"  refused, {feed['name']}: {refusal_text(e)}", file=sys.stderr)
             continue
         # no meeting held, bill filed, newsletter sent or full-length video posted lately is normal
         if not items and feed["kind"] not in ("hearings", "measures", "newsletters", "videos"):

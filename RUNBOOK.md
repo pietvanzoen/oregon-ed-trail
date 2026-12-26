@@ -103,6 +103,9 @@ open). Items it has looked at are listed in `watch/seen.txt`, so each one appear
   add a news record, draft an issue, or drop it with one line saying why. Then comment what was done and close the
   issue; the next run opens a new one. Nothing is quoted or cited from the digest itself (CLAUDE.md rule 1).
 - **A red run** means a feed couldn't be read or listed no items: check its URL, or whether the page layout changed.
+  When every feed on `www.oregonlegislature.gov` fails with `HTTP 403`, the site refused the run: it happened on Dec. 22 and 25,
+  2026, while runs on other days got through. The log shows the runner's IP address and the text of the refusal. The next run
+  that gets through lists what was missed.
 
 ## Committee meetings on the timeline
 The `olis-calendar` Action runs every evening, Pacific time (`tools/olis_calendar.py`,

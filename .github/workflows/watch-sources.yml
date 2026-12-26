@@ -47,6 +47,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ssh-key: ${{ secrets.FETCH_DEPLOY_KEY }}
+      # Logged on every run, so the addresses the Legislature's site refuses (HTTP 403) can be compared with those it allows.
+      - name: Log this runner's IP address
+        run: curl -sS -m 10 https://checkip.amazonaws.com || true
       - name: Find new items
         id: watch
         continue-on-error: true   # still post and record what was found; the last step fails the job

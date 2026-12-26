@@ -1,5 +1,9 @@
+import io
 import os
 import unittest
+import unittest.mock
+import urllib.error
+from email.message import Message
 
 from helpers import PAGE, ArchiveTest
 from watch_sources import (
@@ -9,6 +13,7 @@ from watch_sources import (
     link_items,
     measure_items,
     newsletter_items,
+    refusal_text,
     rss_items,
     text_change,
     video_items,
@@ -130,6 +135,17 @@ class Helpers(unittest.TestCase):
         assert video_items(VIDEOS.replace(b"watch?v=", b"shorts/")) == []
         with self.assertRaises(ValueError):
             video_items(b'<feed xmlns="http://www.w3.org/2005/Atom"><title>Gov A</title></feed>')
+
+    def test_refusal_text(self):
+        headers = Message()
+        headers["Server"] = "Firewall/1"
+        body = b"<html><head><style>p{color:red}</style></head>\n<p>Access denied.\r\n::error::x</p> <noscript>ID&nbsp;12 ##[error]</noscript></html>"
+        e = urllib.error.HTTPError("https://leg.x/", 403, "Forbidden", headers, io.BytesIO(body))
+        assert refusal_text(e) == "server: Firewall/1; page: Access denied. ::error::x ID 12 #[error]"
+        long = urllib.error.HTTPError("https://leg.x/", 403, "Forbidden", Message(), io.BytesIO(b"a" * 900))
+        assert refusal_text(long) == "server: None; page: " + "a" * 500
+        long.read = unittest.mock.Mock(side_effect=TimeoutError)
+        assert refusal_text(long) == "server: None; page: not read (TimeoutError)"
 
     def test_text_change(self):
         # blank lines and spacing don't count; each changed line comes with the lines it may have replaced
