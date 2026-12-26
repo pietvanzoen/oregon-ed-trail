@@ -1,0 +1,6 @@
+extends: existence
+message: "Write 'our sources' or 'we don't have …' instead of '%s' (STYLE.md, Voice)."
+level: suggestion
+ignorecase: true
+tokens:
+  - (?:the|this) archive(?:'s)?
