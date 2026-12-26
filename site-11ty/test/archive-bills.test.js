@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   buildBillList,
+  buildSessionLists,
   buildStages,
   computeSteps,
   filterMainActions,
@@ -51,6 +52,21 @@ describe("sessions", () => {
     assert.equal(getSessionSlug("2027S1"), "2027s1");
     assert.equal(formatSession("2025R1"), "2025 session");
     assert.equal(formatSession("2027S2"), "2027 special session 2");
+  });
+});
+
+describe("buildSessionLists", () => {
+  it("puts the newest session first, at the tracker's own address, and the rest under their years", () => {
+    const files = {
+      "2025R1.json": { session: "2025R1" },
+      "2027S1.json": { session: "2027S1" },
+      "2027R1.json": { session: "2027R1" },
+    };
+    assert.deepEqual(buildSessionLists(files), [
+      { session: "2027S1", url: "/tools/bills/", title: "Education bills in the 2027 special session 1" },
+      { session: "2027R1", url: "/tools/bills/2027/", title: "Education bills in the 2027 session" },
+      { session: "2025R1", url: "/tools/bills/2025/", title: "Education bills in the 2025 session" },
+    ]);
   });
 });
 

@@ -7,6 +7,7 @@ import { escapeHtml } from "../../../assets/html.js";
 import { renderIcon } from "../../icons.js";
 import {
   buildBillList,
+  buildSessionLists,
   buildStages,
   CHAMBER,
   computeSteps,
@@ -21,6 +22,7 @@ import {
   formatWhere,
   getMechanisms,
   getSessionSlug,
+  LIST,
   parseBillText,
   STATUS,
   sortDocuments,
@@ -28,7 +30,6 @@ import {
 import { formatApAnyDate, formatApDate, truncate } from "../format.js";
 import { Page } from "../page.js";
 
-const LIST = "/tools/bills/";
 const ALERTS = "https://www.oregonlegislature.gov/citizen_engagement/Pages/e-Subscribe.aspx";
 
 function getBillUrl(session, id) {
@@ -126,14 +127,22 @@ function renderFilters(bills) {
   );
 }
 
-function buildListPage(t, sessions) {
+// Links between the sessions' lists, once there are two
+function renderSessions(lists, session) {
+  if (lists.length < 2) return "";
+  const li = lists.map(
+    (s) =>
+      `<li><a href="${s.url}"${s.session === session ? ' aria-current="page"' : ""}>${formatSession(s.session)}</a></li>`,
+  );
+  return `<nav class="filters" aria-label="Sessions"><ul>${li.join("")}</ul></nav>`;
+}
+
+function buildListPage(t, lists) {
   const { ctx, session, groups, file } = t;
-  const newest = sessions[0] === session;
-  const year = getSessionSlug(session);
-  const url = newest ? LIST : `${LIST}${year}/`;
-  const p = new Page(ctx, newest ? "tool:bills" : `tool:bills-${year}`, url, "Education bills in the Legislature");
+  const { url, title } = lists.find((s) => s.session === session);
+  const newest = url === LIST;
+  const p = new Page(ctx, newest ? "tool:bills" : `tool:bills-${getSessionSlug(session)}`, url, title);
   const bills = groups.flatMap((g) => g.bills);
-  const others = sessions.filter((s) => s !== session);
   const live = bills.some((b) => !["law", "stopped"].includes(b.status));
   const jump = groups.map(
     (g) =>
@@ -142,16 +151,16 @@ function buildListPage(t, sessions) {
   const how = p.render(
     `The list has every House and Senate bill sent to the House or Senate education committee or to the Ways and Means Education Subcommittee. We add a few others that matter to schools, and leave out bills only about colleges, universities or other agencies. A bill counts as school funding if its summary names the State School Fund, or if we've marked it as changing school funding or how schools are judged. Each bill's place comes from our reading of its history in the Legislature's records.
 
-Want an email when a bill moves? The Legislature has [free bill alerts](${ALERTS}).${others.length ? `\n\nOther sessions: ${others.map((s) => `[${formatSession(s)}](${s === sessions[0] ? LIST : `${LIST}${getSessionSlug(s)}/`})`).join(", ")}.` : ""}`,
+Want an email when a bill moves? The Legislature has [free bill alerts](${ALERTS}).`,
     "bills.csv",
   );
   p.body =
-    `<p class="lead">${
+    `${renderSessions(lists, session)}<p class="lead">${
       live
         ? "Which school bills are moving, where each one is and what can happen next."
-        : `What happened to each school bill in the ${formatSession(session)}, which is over.`
+        : "What happened to each school bill in the session, which is over."
     } New to this? See <a href="/visuals/how-a-bill-moves/">how a bill becomes law</a>.</p>` +
-    `<p class="bill-asof">The ${formatSession(session)}, updated ${formatApDate(file.refreshed)}, from the Legislature's records</p>` +
+    `<p class="bill-asof">Updated ${formatApDate(file.refreshed)}, from the Legislature's records</p>` +
     `<nav class="bill-jump" aria-label="Bills by status"><ul>${jump.join("")}</ul></nav>${renderFilters(bills)}` +
     groups.map((g) => renderGroup(t, p, g)).join("") +
     `<section class="box" aria-labelledby="how-h"><h2 id="how-h">How bills get on this list</h2>${how}</section>`;
@@ -360,9 +369,8 @@ export function buildBillPages(ctx, pages) {
     Object.entries(ctx.billTexts).map(([f, text]) => [f.slice(0, -3), parseBillText(`analysis/bills/${f}`, text)]),
   );
   const stages = buildStages(ctx.billStages);
-  // newest first; "2027S1" (a special session) sorts after "2027R1"
-  const files = Object.values(ctx.billStatus).sort((a, b) => b.session.localeCompare(a.session));
-  const sessions = files.map((f) => f.session);
+  const files = Object.values(ctx.billStatus);
+  const lists = buildSessionLists(ctx.billStatus);
   const known = new Set(files.flatMap((f) => f.bills.map((b) => `${f.session}-${b.bill}`)));
   const named = [
     ...Object.keys(texts).map((id) => [`analysis/bills/${id}.md`, id]),
@@ -373,7 +381,7 @@ export function buildBillPages(ctx, pages) {
   for (const file of files) {
     const groups = buildBillList(file, ctx.bills, ctx.today);
     const t = { ctx, file, session: file.session, stages, texts, groups };
-    const list = buildListPage(t, sessions);
+    const list = buildListPage(t, lists);
     pages.push(list, ...groups.flatMap((g) => g.bills.map((b) => buildBillPage(t, b, list.url))));
   }
 }

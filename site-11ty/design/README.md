@@ -91,7 +91,8 @@ Deep blue ring (now here), Muted square with a bar (stopped here), white square 
 deadline) and an empty circle (not reached). A bill both chambers passed in versions they never agreed on has three ticks and no stop
 mark: it stopped between steps, and the line beside the pill says where. These are progress marks, not icons, so the no-ticks rule above doesn't
 apply. A bill page opens with a status card (pill, the steps at 34px with dates, last action, what's next), then In
-short when we've written one. A group shows six bills until "Show all". On phones the steps go under the text.
+short when we've written one. A group shows six bills until "Show all". Once there are two sessions, session links open the list as filter pills,
+and the Tools page lists earlier sessions under the newest as a topic's parts are. On phones the steps go under the text.
 
 Sankey (`.sk-*`, `kind: sankey`; `adr/20261216-2324-sankey-visuals.md`): Deep blue 12px nodes, bands in Deep blue at 28%
 opacity, widths to one scale with a 1px minimum; 14px labels (600) with the amount (400) under them, on a Ground halo.

@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { buildBillPages } from "../src/_includes/archive/pages/bills.js";
+import { renderBillsEntry } from "../src/_includes/archive/pages/tools.js";
 
 const bill = (b) => ({
   bill: "HB1",
@@ -63,8 +64,31 @@ describe("bill pages: addresses", () => {
     ]));
   it("links each session's list to the others", () => {
     const pages = build();
-    assert.match(pages["/tools/bills/"].body, /href="\/tools\/bills\/2025\/"/);
-    assert.match(pages["/tools/bills/2025/"].body, /href="\/tools\/bills\/"/);
+    const links = (url) =>
+      [
+        ...pages[url].body
+          .match(/^<nav class="filters" aria-label="Sessions">.*?<\/nav>/)[0]
+          .matchAll(/<li>(.*?)<\/li>/g),
+      ].map((m) => m[1]);
+    assert.deepEqual(links("/tools/bills/"), [
+      '<a href="/tools/bills/" aria-current="page">2027 session</a>',
+      '<a href="/tools/bills/2025/">2025 session</a>',
+    ]);
+    assert.deepEqual(links("/tools/bills/2025/"), [
+      '<a href="/tools/bills/">2027 session</a>',
+      '<a href="/tools/bills/2025/" aria-current="page">2025 session</a>',
+    ]);
+  });
+  it("names the session in the title, and shows no session links while there is only one", () => {
+    const one = build({ billStatus: { "2025R1.json": base.billStatus["2025R1.json"] } })["/tools/bills/"];
+    assert.equal(one.title, "Education bills in the 2025 session");
+    assert.doesNotMatch(one.body, /aria-label="Sessions"/);
+  });
+  it("lists the newest session on the Tools page, with earlier ones under it when there are any", () => {
+    const both = renderBillsEntry(base.billStatus);
+    assert.match(both, /^<li><a class="list-link" href="\/tools\/bills\/">Education bills in the 2027 session<\/a>/);
+    assert.match(both, /Earlier sessions<\/p><ul class="parts".*<a href="\/tools\/bills\/2025\/">2025 session<\/a>/);
+    assert.doesNotMatch(renderBillsEntry({ "2025R1.json": base.billStatus["2025R1.json"] }), /Earlier sessions/);
   });
   it("leads a bill's breadcrumb to its own session's list", () => {
     const pages = build();

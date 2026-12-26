@@ -4,6 +4,7 @@
 
 import { formatApDate } from "./format.js";
 
+export const LIST = "/tools/bills/";
 export const CHAMBER = { H: "House", S: "Senate" };
 
 // A status group: its heading, the short label on a bill's page, icon, what the group means and what can happen next
@@ -75,6 +76,18 @@ export function getSessionSlug(session) {
 export function formatSession(session) {
   const special = session.match(/^(\d{4})S(\d+)$/);
   return special ? `${special[1]} special session ${special[2]}` : `${session.slice(0, 4)} session`;
+}
+// analysis/data/bill_status/'s files, newest session first ("2027S1", a special session, sorts after "2027R1"). The
+// newest has the tracker's own address, so a link to it always shows the latest session
+export function buildSessionLists(files) {
+  return Object.values(files)
+    .map((f) => f.session)
+    .sort((a, b) => b.localeCompare(a))
+    .map((session, i) => ({
+      session,
+      url: i ? `${LIST}${getSessionSlug(session)}/` : LIST,
+      title: `Education bills in the ${formatSession(session)}`,
+    }));
 }
 export function formatBillNumber(id) {
   return id.replace(/^([A-Z]+)/, "$1 ");
