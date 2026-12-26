@@ -8,8 +8,9 @@ filled several phone screens. The maintainer asked for bars next to each other a
 four layouts, then six styles of the one picked.
 
 ## Decision
-- In a chart with no stacked bar, the label sits on its bar, rows are 2px apart and equally high (a label that wraps must not make its bar thicker), and the values share a column on the
-  right. The bar is pale with a dark foot line, so the text keeps its contrast and the bar's end stays easy to see.
+- In a chart with no stacked bar, the label sits on its bar, rows are 2px apart and equally high (a label that wraps
+  must not make its bar thicker), and the values share a column on the right. The bar is pale with a dark foot line,
+  so the text keeps its contrast and the bar's end stays easy to see.
 - The foot line is slate for budgeted, blue for proposed and deep blue for an estimate, whose fill is also striped. The
   label still names the kind of figure.
 - No gridlines: every bar carries its value, and lines would run through the labels. The longest bar fills its column and
@@ -17,7 +18,8 @@ four layouts, then six styles of the one picked.
 - A value leaves out its unit when the unit line above names it ("Billions of dollars"). Screen readers still get it.
 - A chart with a stacked bar keeps labels above and gridlines, because its parts are listed under each bar. `broad`,
   `added` and `part-1` to `part-4` are only for a chart with a stacked bar, and the check says so.
-- It is a table in the HTML, one row per bar, laid out as one grid, so every bar shares one scale and one thickness.
+- It is a table in the HTML, one row per bar, with ARIA roles because the CSS lays it out as one grid. Every bar shares one
+  scale and one thickness.
 
 ## Options weighed
 Where the label goes:
