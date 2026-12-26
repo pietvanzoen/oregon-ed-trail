@@ -61,7 +61,7 @@ import { countText } from "./list-core.js";
       if (!e.target.closest("button")) return;
       g.open = !g.open;
       update();
-      if (!g.open) g.section.scrollIntoView({ block: "start" }); // the button moved up with the rows it hid
+      if (!g.open) g.more.scrollIntoView({ block: "center" }); // the button, still focused, moved up with the rows it hid
     });
   box.hidden = false;
   update();
