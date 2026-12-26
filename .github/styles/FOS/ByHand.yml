@@ -1,0 +1,6 @@
+extends: existence
+message: "Say who did it or what was done, not '%s' (STYLE.md, Terms for people)."
+level: suggestion
+ignorecase: true
+tokens:
+  - by hand

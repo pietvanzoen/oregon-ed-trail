@@ -64,7 +64,8 @@ the added or changed sentences in those files, in our own words: skip quotes, ci
    terms of art are spelled out or described as `STYLE.md` says, and defined in a few words on first use on the
    page. A term with an `analysis/glossary.csv` row is written as the row's term or full name, so the site links it;
    flag variants ("the 2027 legislative session" for "the 2027 session").
-7. **House style.** Names, money, numbers and dates as in `STYLE.md`. These are `style` unless they change meaning.
+7. **House style.** Names, terms for people (`STYLE.md`, "Terms for people"), money, numbers and dates as in `STYLE.md`.
+   These are `style` unless they change meaning, as when a poverty figure doesn't say whose count it is.
    For a legislator's party, district and the district's area, look them up in `analysis/people/people.csv`
    (`party`, `district`, `area`). Each page should say where a legislator's district is at least once, and the
    area in the text should match `area` (the official label from the member page; compass abbreviations like N/NE

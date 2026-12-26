@@ -8,7 +8,7 @@ covers something this file doesn't, follow AP. Why these choices: `adr/20261122-
 The mechanical rules are checked by Vale on pull requests (`.github/styles/FOS/`, added lines only, never
 blocking); the clarity reviewer checks the rest.
 
-Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#weight-and-certainty) · [Names](#names) · [Abbreviations and terms](#abbreviations-and-terms) · [Numbers and dates (AP)](#numbers-and-dates-ap)
+Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#weight-and-certainty) · [Names](#names) · [Terms for people](#terms-for-people) · [Abbreviations and terms](#abbreviations-and-terms) · [Numbers and dates (AP)](#numbers-and-dates-ap)
 
 ## Voice
 
@@ -287,6 +287,32 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   which years it covers: "R-District 28 in 2021-22".
 - **Agencies and groups:** full name, then a plain short form: "the Department of Administrative Services … the
   department", "the Quality Education Commission … the commission".
+
+## Terms for people
+
+These rules also cover text written into the site's own pages, such as the calculator and the bills tracker.
+
+- **A law's or agency's wording for a group stays in quotes.** Our own sentences, summaries of a law included, use plain
+  words that put the person first.
+  - Yes: "State law adds 0.25 for each student from a family in poverty."
+  - No: "State law adds 0.25 for each student in a poverty family." (ORS 327.013's phrase is "in poverty families".)
+- **Name the measure.** Two sources can count the same group differently, so say whose count a figure is, on first
+  use in each section.
+- **One term per group.** Use the term in this table. A document's exact name for a measure or program stays as printed.
+
+  | Write | Not | When |
+  |---|---|---|
+  | students from families in poverty | poverty families, poor students | in general |
+  | students counted in poverty | students in poverty | the State School Fund formula's count, based on Census data |
+  | Students Experiencing Poverty | | only the Oregon Department of Education's measure of that name, explained on first use |
+  | English learners | ELLs, limited English proficient students | |
+  | students with disabilities | disabled students, special needs students | the group as a whole |
+  | students in special education | special education students, SPED students | students counted for special education services |
+  | students in foster care | foster children | |
+
+- **Not "by hand".** Say who did it or what was done: "we add a few others" on a page that may say "we", or "the archive
+  leaves out bills about colleges". Notes for maintainers and code comments may use it.
+- Why: `adr/20261226-1559-terms-for-people.md`.
 
 ## Abbreviations and terms
 
