@@ -51,7 +51,8 @@ students who cost more to serve [SRC:legislature/ors/ors327.html].
 ### What share of the money a sponsor can keep
 
 By law a sponsoring district must pass on at least 80% of its General Purpose Grant per weighted student for
-kindergarten through grade 8, and 95% for high school, so it can keep up to 20% and 5%. The same minimums apply to charters that teach in person
+kindergarten through grade 8, and 95% for high school, so, outside special education, it can keep up to 20% for
+the lower grades and 5% for high school. The same minimums apply to charters that teach in person
 [SRC:legislature/ors/ors338.html] (ORS 338.155(2)). For students in special education the minimums are lower, at 40%
 and 47.5%, unless the two sides negotiate a different split. The district must identify and evaluate those students
 [SRC:legislature/ors/ors338.html] (ORS 338.165).
@@ -117,12 +118,12 @@ The archived documents don't show how large any of these is.
 
 ### Sponsors' incentives are debated; 2025 online charter bills died
 
-The oversight fees, the share sponsors keep, rise with enrollment, "providing an incentive for districts to allow the
-schools to grow", a 2017 audit by the Secretary of State found
-[SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.37]. The audit looked at three statewide online
-charters that contracted with for-profit firms [SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.36]. It cited
-warnings that this may dissuade districts from holding the schools accountable for low performance
-[SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.37].
+A 2017 audit by the Secretary of State found that the oversight fees, the share sponsors keep, rise with enrollment,
+"providing an incentive for districts to allow the schools to grow"
+[SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.37]. It cited warnings that the fees may dissuade
+districts from holding the schools accountable for low performance
+[SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.37]. These findings are about three statewide online
+charters that contracted with for-profit firms [SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.36].
 
 District officials told the auditors the fees also benefit students who don't attend the online schools
 [SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.36]

@@ -80,7 +80,7 @@ reported a department estimate that waivers cover about 36.9% of funding needs, 
 The [formula calculator](/tools/formula-calculator/) lists each district's child count, its weight under 11% and its
 waiver weight.
 
-### What weight for the unweighted students would be worth
+### What full special education weight would be worth
 
 At 2026-27 rates, weight for the 17,527 unweighted students [DER:special_education_cap/students_unweighted] would come to
 about $204.0 million a year, by our estimate, 2.7% of all districts' General Purpose Grants [DER:special_education_cap/unweighted_value_year]
