@@ -20,22 +20,22 @@ Figures copied from sources:
 
 ## Analysis
 
-By the state's own estimate, Oregon schools need about $16.2 billion of state money in 2027-29 to meet the state's
-goals, and about $13.8 billion to keep the services they had in 2025-27 [SRC:ode/qec/2026_qem_report.pdf p.117]. Gov.
-Tina Kotek's recommended budget would put $12.61 billion in the State School Fund, the main state money for schools
-[SRC:gov/budget/2027-29_gb_education.pdf p.2]. By our estimate, which rests on [two
-assumptions](grb-2027-29.md#what-the-budget-documents-dont-say-yet), that is $47.6 million more than the cost of
-keeping the fund's existing programs going [DER:grb_2027_29/grb_ssf_minus_csl]. Both of the state's estimates also
-count state money outside the fund [SRC:ode/qec/2026_qem_report.pdf p.101] [SRC:ode/qec/2026_qem_report.pdf p.103], so
-subtracting $12.61 billion from either one doesn't show whether state money falls short, or by how much. The archive
-can't yet say how much of either difference state grants would cover.
+The Quality Education Model is the state's own estimate of what it would cost for Oregon's public schools to meet the
+goals set in law [SRC:legislature/ors/ors327.html]. For 2027-29 it says schools need about $16.2 billion of state
+money, about $2.4 billion more than keeping the services they had in 2025-27 [SRC:ode/qec/2026_qem_report.pdf p.117].
+The estimate doesn't send money to schools [SRC:ode/qec/minutes/2026-10-21.pdf p.1]. The Legislature decides the
+amount, and the constitution tells it to report why if that isn't enough
+[SRC:legislature/constitution/oregon-constitution.html].
+
+Gov. Tina Kotek's recommended budget would put $12.61 billion in the State School Fund, the main state money for
+schools [SRC:gov/budget/2027-29_gb_education.pdf p.2]. The model also counts state money outside that fund
+[SRC:ode/qec/2026_qem_report.pdf p.101], so the difference between the two isn't the shortfall. The archive can't yet
+say how much of it state grants would cover.
 
 ### The model estimates what schools need; the Legislature decides what they get
 
-The Quality Education Model works out what it would cost for Oregon's public schools to meet the quality goals set in
-law [SRC:legislature/ors/ors327.html]. It prices three prototype schools (an elementary, a middle and a high school),
-composites rather than actual schools [SRC:ode/qec/2026_qem_report.pdf p.93], and scales the result to the whole
-state. The Quality Education Commission, whose members the governor appoints, decides what goes into it, and the
+The model prices three prototype schools (an elementary, a middle and a high school), composites rather than actual
+schools [SRC:ode/qec/2026_qem_report.pdf p.93], and scales the result to the whole state. The Quality Education Commission, whose members the governor appoints, decides what goes into it, and the
 Oregon Department of Education runs it [SRC:legislature/olis/2026R1/313103_sb1555-genesis-memo.pdf p.1]. A new report
 comes out every even-numbered year [SRC:legislature/ors/ors327.html].
 
@@ -73,7 +73,8 @@ The status quo's difference is not a gap in the fund itself, because the status 
 [SRC:ode/qec/2026_qem_report.pdf p.101], is the full model's difference.
 
 Measured against the fund alone, the recommendation is $47.6 million, or 0.38%, above the fund's current service
-level, by our estimate [DER:grb_2027_29/grb_ssf_minus_csl] [DER:grb_2027_29/grb_ssf_minus_csl_pct]. So the status
+level, by our estimate, which rests on [two assumptions](grb-2027-29.md#what-the-budget-documents-dont-say-yet)
+[DER:grb_2027_29/grb_ssf_minus_csl] [DER:grb_2027_29/grb_ssf_minus_csl_pct]. So the status
 quo's $1.17 billion above the recommendation is the about $1.2 billion of state money outside the fund that the status
 quo counts [SRC:ode/qec/2026_qem_report.pdf p.103], less those $47.6 million. The budget page covers [whether the
 current service level keeps today's services](grb-2027-29.md#whether-the-current-service-level-keeps-todays-services).
