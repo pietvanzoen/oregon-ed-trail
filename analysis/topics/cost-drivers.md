@@ -114,20 +114,14 @@ only higher costs per person. From 2013-14 to 2023-24, teacher full-time equival
 reporting contracted support staff more fully [SRC:ode/accountability/2023_statewide-report-card_2022-23.pdf p.19].
 
 Teachers' average salary about kept pace with inflation from 2015-16 to 2025-26. Adjusted with the West Region
-consumer price index, in 2012-13 dollars, the Department of Education's statewide average went from $56,995 to
-$57,227 [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21]. Over 2014-15 to 2024-25 the teacher
-average fell, from $57,358 to $55,886 [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.21]. The
-chart's after-inflation view is our own adjustment. These are average salaries; the department reports benefits
-and pension costs apart from them [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.25], so they
-don't show what a district's staff cost in all.
+consumer price index, in 2012-13 dollars, the Department of Education's statewide average went from $56,995 to $57,227
+[SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21]. Over 2014-15 to 2024-25 the teacher average
+fell, from $57,358 to $55,886 [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.21]. These are average
+salaries; the department reports benefits and pension costs apart from them
+[SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.25], so they don't show what a district's staff cost
+in all.
 
 <!-- site: visual staff-salaries-history -->
-
-In Portland Public Schools, staff other than teachers, educational assistants and administrators rose from 2,048.1
-to 2,607.5 full-time equivalents, all funds, from fiscal 2019 to fiscal 2025, while teachers went from 2,697.3 to
-2,665.7. The district says two state grant programs, the Student Investment Account and High School Success, are
-"funding sources that became available after 2019" and fund many positions; the count leaves out contracted staff
-[SRC:districts/pps/board/2026-10-06_14493920_board-questions-and-answers.pdf p.13].
 
 ### One district: Portland Public Schools
 
@@ -155,8 +149,7 @@ PERS from July 2027, by roughly the size of its expiring credit, before any chan
 
 Budget writers start from the current service level, the state's estimate of what it costs to continue today's
 programs: $12.56 billion for the State School Fund in 2027-29 [SRC:ode/qec/2026_qem_report.pdf p.103]. It assumes
-health costs rise 3.4% a year [SRC:ode/qec/2026_qem_report.pdf p.111]. For 2025-27 it assumed a PERS rate of 20.45%
-[SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.3]. We don't have the rate it assumes for
+health costs rise 3.4% a year [SRC:ode/qec/2026_qem_report.pdf p.111]. We don't have the PERS rate it assumes for
 2027-29, so we can't say how much of the July 2027 rise the $12.56 billion covers.
 
 ### Still to find
@@ -167,7 +160,6 @@ Our sources leave these open:
   higher pay.
 - How much of a given district's budget gap comes from pensions, health care or pay.
 - Most districts' pension bond payments by year.
-- What increases insurers first proposed for 2020-21 to 2025-26.
 
 ## What the sources say
 
