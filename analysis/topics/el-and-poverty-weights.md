@@ -2,11 +2,11 @@
 title: >
   English learner and poverty weights in the formula
 description: >
-  Oregon's school funding formula weights English learners and poor students; by our estimate, doubling the poverty
-  weight would move $28 million among districts.
+  Oregon's school funding formula gives extra for English learners and students in poverty; by our estimate, doubling the
+  poverty weight would move $28 million.
 summary: >
-  Oregon's school funding formula gives extra money for English learners and for students in poor families, as Census
-  data estimate them. A 2025 study for the Legislature found state and local spending per student barely changes with district poverty.
+  Oregon's school funding formula gives extra money for English learners and for students counted in poverty, based on
+  Census data. A 2025 study for the Legislature found state and local spending per student barely changes with district poverty.
 group: How it's shared
 parent: formula
 mechanisms:
@@ -28,7 +28,7 @@ and local spending per student barely changes with a district's poverty rate [SR
 The formula pays each district by its number of students and counts some students as more than one, because they need more
 services and their schools may cost more to run [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59]. That extra is called a
 weight. State law adds 0.5 for each student in an English language learner program, and 0.25 for each student from a
-family in poverty, each child in foster care and each child in a facility for neglected and delinquent children
+family in poverty, each student in foster care and each student in a facility for "neglected and delinquent children"
 [SRC:legislature/ors/ors327.html]. About two-thirds of the money comes from the state and the rest from local revenue,
 mainly property taxes [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59].
 
@@ -115,7 +115,7 @@ The [formula calculator](/tools/formula-calculator/) runs other weights the same
 
 ### Three bills to double the poverty weight have died in committee
 
-The archive has three bills that would have raised the poverty weight, and none passed. Senate Bill 401 (2025) would have
+Three bills in [our sources](/sources/) would have raised the poverty weight, and none passed. Senate Bill 401 (2025) would have
 doubled it and left foster care and neglected and delinquent children at 0.25 [SRC:legislature/bills/2025R1_SB401_introduced.pdf p.2]. In 2021, House Bill 2501 proposed the
 same doubling [SRC:legislature/bills/2021R1_HB2501_introduced.pdf p.2], and Senate Bill 444 would have doubled the
 foster care and neglected and delinquent weights too [SRC:legislature/bills/2021R1_SB444_introduced.pdf p.2]. All three were
@@ -151,7 +151,7 @@ The Legislature decides: the weights are in state law [SRC:legislature/ors/ors32
   [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59].
 - ADMw adds "0.5 for each student in average daily membership eligible for and enrolled in an English language learner
   program" and 0.25 times the sum of students from families in poverty (as the department determines under State Board
-  rules that use Census Bureau poverty data, district student data and other data), children in foster homes and
+  rules that use Census Bureau poverty data, district student data and other data), students in foster care and
   children in facilities for neglected and delinquent children [SRC:legislature/ors/ors327.html].
 - The target grant per weighted student is $4,500, raised or lowered by $25 for each year a district's average teacher
   experience is above or below the statewide average [SRC:legislature/ors/ors327.html].
@@ -268,7 +268,7 @@ The Legislature decides: the weights are in state law [SRC:legislature/ors/ors32
 - The Oregonian (July 9, 2026) reports that some experts and Rep. Hudson favor a full rewrite rather than fixing the
   poverty count alone, and that his goal is legislation in 2027 with changes in effect by 2029-30 [NEWS:NEWS-20260709-oregonian-1].
 - It says Oregon spends about $11,200 on a student with no special needs whose teachers' experience matches state
-  averages and adds about $2,800, a 25% boost, for a student recognized as being from a poor family. It reports a Salem-Keizer model in
+  averages and adds about $2,800, a 25% boost, for a student recognized as being from a family in poverty. It reports a Salem-Keizer model in
   which adding all directly certified students at that extra amount, at the same total, would reduce the base by about $400 per student;
   Salem-Keizer, Medford, Springfield, Reynolds, Gresham and David Douglas would gain $1.5 million to $2.7 million, while
   Portland and Beaverton would lose nearly $5 million and $7 million [NEWS:NEWS-20260709-oregonian-1].
