@@ -51,7 +51,7 @@ function buildTable(rows, key) {
 const LABELS = {
   poverty: "Students counted in poverty",
   el: "English learners",
-  sped: "Special education students",
+  sped: "Students in special education",
   all: "All resident students",
 };
 

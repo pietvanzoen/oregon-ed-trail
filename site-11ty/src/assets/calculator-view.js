@@ -234,7 +234,7 @@ export function buildWorkedExample(d, x, ratio, law, lawRatio, docs, deptRatio =
   return [
     ...years.map((y) => ({
       name: `sped_counted_${y}`,
-      label: `Special education students counted, ${year[y]}`,
+      label: `Students in special education counted, ${year[y]}`,
       note: "The department's count, or more where a higher cap counts more",
       law: formatTwoPlaces(law.spedCounted[y]),
       value: formatTwoPlaces(x.spedCounted[y]),
@@ -403,7 +403,7 @@ const STUDENT_NAMES = {
   all: { row: "All resident students", bullet: "All resident students" },
   poverty: { row: "Counted in poverty", bullet: "Students counted in poverty" },
   el: { row: "English learners", bullet: "English learners" },
-  sped: { row: "Special education", bullet: "Special education students" },
+  sped: { row: "Special education", bullet: "Students in special education" },
 };
 function formatCount(v) {
   return Math.round(v).toLocaleString("en-US");

@@ -1,7 +1,7 @@
 {
   "id": "special-education-weight-split",
   "kind": "bars",
-  "title": "About one in five counted special education students carries no special education weight",
+  "title": "About one in five students counted in special education carries no special education weight",
   "description": "Stacked bar chart: Oregon's 2026-27 special education child count by weight: under the 11% cap, waiver weight, and no weight.",
   "column": "value",
   "unit": "students",
