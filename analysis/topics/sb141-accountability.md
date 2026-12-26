@@ -13,7 +13,7 @@ parent: results
 mechanisms:
   - sb141-targets
 ---
-# The Education Accountability Act (Senate Bill 141): targets, progress and what happens to districts that miss them
+# The Education Accountability Act (Senate Bill 141)
 
 Standing research: what the money buys (#71). Figures copied from sources: `data/sb141_targets.csv`. Our
 calculations: `derived/sb141.csv`. Related: `topics/results.md`, `topics/student-investment-account.md`.

@@ -53,12 +53,13 @@ say" only to see where moved text would land.
    status section. If the before list is an error or missing (a base older than `--lengths`), give the before totals
    as "not counted". A page past 1,300 words needs a trim; say how many words to cut. A page under the limit can still
    have sentences that fail check 2.
-2. **The test.** For each `###` section, take the answer its heading states. A sentence stays only if removing it
+2. **The test.** For each `###` section, take the answer its first sentences state. A sentence stays only if removing it
    would change that answer for the reader. Keep everything on the "Always keep" list in `STYLE.md`, "Length", and
    history that passes its rule there. Flag each sentence that fails, with its kind from the "Move or delete" table
    and where it goes.
-3. **Headings.** A `###` heading that names a topic instead of stating its answer leaves the test nothing to judge
-   against: suggest the answer it should state, from facts already in the section. Flag a second history section; what happened
+3. **Headings.** Check each `###` heading against `STYLE.md`, "Subheadings": a label, a heading over 70 characters, or
+   one that carries a figure, estimate or caveat is a finding; a "What…", "How…" or "Whether…" phrase isn't. For these, suggest
+   a shorter heading from facts already in the section. Flag a section whose first sentences don't state its answer. Flag a second history section; what happened
    to earlier bills, in the section on bills, doesn't count as one.
 4. **Leftovers.** Pointers ("(below)", "(see … below)"), a figure or term only a cut sentence introduced, and a
    `[DER:…]` tag whose only sentence your cuts would remove (it stays in "Derived figures").

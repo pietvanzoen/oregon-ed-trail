@@ -110,13 +110,25 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   - No: a section that lists the three trigger tests and each forecast's figures but never says where things stand
     or when that could change.
 - **Analysis sections a reader can scan.** Readers scan a page before they read it. A topic's `## Analysis` longer
-  than about 250 words gets `###` subheadings, one per question it answers. A subheading says what that part covers
-  or finds ("What a draw needs", "Whether a trigger is met"), not a label ("Background", "Other issues"). Use `###`
+  than about 250 words gets `###` subheadings, one per question it answers ("Subheadings", below). Use `###`
   only: never add a `##` (`.claude/rules/analysis.md` rule 4), and if two levels aren't enough, simplify the text.
   Each subsection opens with its answer, as above.
   - **Paragraphs** have no more than 5 sentences, one idea each (GOV.UK; Vale `FOS.ParagraphLength`).
-  - **Subheadings** about every 3 to 5 paragraphs (GOV.UK); no tool checks this, so whoever writes the section
-    places them.
+  - **Subheadings** are at most 70 characters; aim for under 60 (Vale `FOS.HeadingLength`). That limit covers every
+    heading in reader-facing files: page titles (`#`), guide steps (`##`) and every `###`, What the sources say
+    included. The points below are for `###` only; a page title names its subject and needs no finding.
+    Chart titles aren't covered: each states a takeaway and stands alone on its chart's page.
+    - State the finding in a few words, key words first. Use a "What…", "How…" or "Whether…" phrase when the answer
+      will change (a status section) or doesn't fit. Never a label ("Background", "Other issues"); the closing list of
+      what isn't known ("Still to find") is the exception.
+    - Leave figures, estimates and caveats to the section's first sentences, which give the full answer. A legal limit
+      that names the subject ("the 11% cap") can stay.
+    - Yes: "Most districts are over the 11% cap"; "What a draw needs"; "Whether an economic trigger is met".
+    - No: "In 2026-27, 161 of 197 districts count more than 11%, and about 17,500 counted students carry no special
+      education weight".
+    - Place one about every 3 to 5 paragraphs (GOV.UK); no tool checks this, so whoever writes the section places
+      them. Rewording one changes its link address, so update links to it.
+    - Why: `adr/20261226-1842-short-subheadings.md`.
   - **Bullets** only for parallel items (conditions, options, open questions): at least two, after a lead-in
     sentence, and each bullet keeps its own citations. An argument or an if/then chain stays in prose. Don't put
     several lists close together.
@@ -151,8 +163,8 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   - **Lasting or status:** a status section is one whose answer a known coming event (a forecast, a report, a vote)
     will replace. A lasting section stays true after that event: how a mechanism works, how a decision gets made,
     history. A section on what the archive doesn't have yet is neither: it goes to the page's closing list (below).
-  - **The test:** a sentence stays only if removing it would change the answer to its section's question. Each
-    `###` subheading states that answer, so the test has something to judge against.
+  - **The test:** a sentence stays only if removing it would change the answer to its section's question. The
+    section's first sentences state that answer, so the test has something to judge against.
   - **Always keep:** the opening's three parts ("A topic page's opening"); what the thing is and how it works, including where its money comes from; the baseline a figure
     is compared with; one assumption sentence for each estimate; who said something and when, where the statement is
     the point; the steps of a mechanism (SB 141's ladder of consequences); a gap sentence that stops a comparison
