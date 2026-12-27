@@ -30,8 +30,10 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
   each bill's step, its four progress marks and "what's next" from `analysis/data/bill_status/<session>.json`, and
   `src/_includes/archive/pages/bills.js` builds the pages. The sessions are at `/tools/bills/`, a session's list at
   `/tools/bills/<year>/`, and a bill at `/tools/bills/<year>/hb-2953/`. Our own text on a funding bill is
-  `analysis/bills/<session>-<bill>.md` (RUNBOOK, "Bill status"). To see a session under way, copy the 2025 file to a
+  `analysis/bills/<session>-<bill>.md` (RUNBOOK, "Bill status"). `src/_includes/archive/bill-mentions.js` finds bill names in any page's text and
+  `Page.linkBills` links them by year (`adr/20261227-1250-bill-names-link-by-year.md`); topic and people pages list their bills with `renderBillRows`. To see a session under way, copy the 2025 file to a
   2027 one, cut its histories at a date and build; don't commit it.
+- The timeline is listed on `/tools/` but stays at `/timeline/` (`adr/20261227-1030-timeline-listed-under-tools.md`).
 - Calculators are at `/tools/<slug>/` (`adr/20261209-1246-tools-pages-for-calculators.md`): the formula calculator's
   math is `src/assets/ssf-formula.js`, which its page script `calculator.js` and the build check
   `src/_includes/formula-check.js` both import, so the build fails if it stops giving back ODE's printed grants, General Purpose Grants, ADMw and transportation

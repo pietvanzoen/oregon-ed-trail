@@ -513,12 +513,12 @@ What the calculation leaves out is listed under [What it leaves out](${URL_PATH}
   pages.push(m);
 
   const t = new Page(ctx, "tools", "/tools/", "Tools");
-  t.body = `<ul class="topic-list box"><li><a class="list-link" href="${p.url}">${escapeHtml(p.title)}</a><p>${escapeHtml(p.description)}</p></li><li><a class="list-link" href="${LIST}">Education bill tracker</a><p>Where each school bill is or how it ended, by session, with a page for every bill.</p></li></ul>`;
+  t.body = `<ul class="topic-list box"><li><a class="list-link" href="${p.url}">${escapeHtml(p.title)}</a><p>${escapeHtml(p.description)}</p></li><li><a class="list-link" href="${LIST}">Education bill tracker</a><p>Where each school bill is or how it ended, by session, with a page for every bill.</p></li><li><a class="list-link" href="/timeline/">Timeline</a><p>What has happened and what is scheduled in Oregon school funding, with calendars you can subscribe to.</p></li></ul>`;
   Object.assign(t, {
     sourceFile: "site-11ty/src/_includes/archive/pages/tools.js",
     seo: "Tools for exploring Oregon school funding",
     description:
-      "Tools for exploring Oregon school funding: a calculator for the state funding formula and a tracker of education bills in the Legislature.",
+      "Tools for exploring Oregon school funding: a formula calculator, a tracker of education bills in the Legislature, and a timeline of key dates.",
   });
   pages.push(t);
 }

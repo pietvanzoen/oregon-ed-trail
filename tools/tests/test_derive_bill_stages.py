@@ -68,6 +68,17 @@ class DeriveBillStages(ArchiveTest):
             assert got[f"stage_{stage}_2025"] == 1, (stage, got)
         assert sum(v for k, v in got.items() if k.startswith("stage_")) == got["actions_2025"], got
 
+    def test_consent_calendar_wording_of_2023(self):
+        self.history(
+            [
+                ("SB", 1, "Rules suspended, taken from 05-24 Calendar and placed on Consent Calendar for 05-25."),
+                ("SB", 1, "By order of the Speaker, SB 1 is hereby removed from the Consent Calendar."),
+                ("SB", 1, "Read third time under Consent Calendar. Passed."),
+            ]
+        )
+        got = {k: r["value"] for k, r in self.derive("bill_stages").items()}
+        assert (got["stage_procedural_2025"], got["stage_floor_passed_2025"]) == (2, 1), got
+
     def test_unmatched_fails(self):
         self.history([("SB", 1, "Something new.")])
         r = self.run_tool("derive_bill_stages.py")

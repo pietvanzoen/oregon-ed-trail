@@ -288,17 +288,17 @@ million balance projected for the end of 2025-27 in the December 2026 forecast [
   approved in the February 2010 special session, moved in May 2011. The $100 million was set for October 2011 and then
   changed to June 2012, and the $82.2 million was set for May 2013 [SRC:fiscal/lfo/2015-11_stabilization-funds.pdf p.3]. It also says the Legislature authorized no transfer in the 2013,
   2014 or 2015 sessions [SRC:fiscal/lfo/2015-11_stabilization-funds.pdf p.4].
-- The 2020 transfer was House Bill 4303, passed in the second special session of 2020. It was offset by reductions
+- The 2020 transfer was House Bill 4303 (2020), passed in the second special session of 2020. It was offset by reductions
   from the General Fund, lottery money and the Fund for Student Success, keeping the 2019-21 State School Fund at
   $9.0 billion [SRC:fiscal/lro/2021-10_2021-measures-passed.pdf p.55]. The fund's projected balance at the end of
   2019-21 fell from $800.1 million (June 2020 forecast) to $424.4 million (September 2020 forecast), mainly because of
   the transfer [SRC:fiscal/lfo/2020-09_budget-reserve-funds.pdf p.4].
 - In 2021, House and Senate Democrats' school funding plan "hinges on the utilization of $200 million in funding from
   the Education Stability Fund" [SRC:legislature/press/2021-05-11_democrats-9.3b-school-funding-plan.pdf p.1];
-  Senate Bill 226 carried the transfer [SRC:legislature/press/2021-05-11_democrats-9.3b-school-funding-plan.pdf p.2].
+  Senate Bill 226 (2021) carried the transfer [SRC:legislature/press/2021-05-11_democrats-9.3b-school-funding-plan.pdf p.2].
   Committee staff wrote that the fund "has been accessed nine times" and that the transfer would bring the State
   School Fund to $9.3 billion [SRC:legislature/olis/2021R1/241974_sb226-staff-measure-summary.pdf p.1]. The State
-  School Fund budget bill, Senate Bill 5514, assumed the transfer
+  School Fund budget bill, Senate Bill 5514 (2021), assumed the transfer
   [SRC:legislature/olis/2021R1/61116_sb5514-budget-report.pdf p.2].
 - Gov. Kate Brown objected in a May 10, 2021, letter, calling the plan "a potentially unconstitutional use of
   Education Stability Funds in the K-12 school budget"; a Legislative Counsel opinion argued that a trigger met once
@@ -308,12 +308,12 @@ million balance projected for the end of 2025-27 in the December 2026 forecast [
   [SRC:legislature/laws/2021orlaw0289.pdf p.1]. Her veto letter, as quoted by The Oregonian, pointed to "the limited
   circumstances in which the Legislature can access the principal"; the fund held about $415 million in mid-May 2021.
   House Republican Leader Christine Drazan criticized the veto [NEWS:NEWS-20210617-eastoregonian-1].
-- The $200 million section "did not take effect". House Bill 5006 instead raised lottery spending ($219 million) and
+- The $200 million section "did not take effect". House Bill 5006 (2021) instead raised lottery spending ($219 million) and
   Fund for Student Success spending, and reduced the General Fund appropriation ($27.8 million), keeping the State School Fund at $9.3
   billion [SRC:fiscal/lro/2021-10_2021-measures-passed.pdf p.28].
 - The Legislative Fiscal Office's lottery tables show no Education Stability Fund withdrawal in 2021-23 or 2023-25
   [SRC:legislature/olis/2023R1/276164_hb5029-revenue-allocations.pdf p.3], or in 2025-27 as of the March 2026
-  allocation bill, Senate Bill 5703 [SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.3].
+  allocation bill, Senate Bill 5703 (2026) [SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.3].
 
 ### Portland Public Schools' 2026 request
 

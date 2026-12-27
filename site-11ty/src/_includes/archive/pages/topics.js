@@ -2,10 +2,25 @@
 // The topic pages and the /topics/ list.
 
 import { escapeHtml } from "../../../assets/html.js";
+import { getMechanisms } from "../bills.js";
 import { findOwnStance } from "../data.js";
 import { TOPIC_GROUPS } from "../entities.js";
 import { formatApAnyDate, formatBothSources } from "../format.js";
 import { Page, renderNumberTiles } from "../page.js";
+import { renderBillRows } from "./bills.js";
+
+const SHOWN_BILLS = 10; // as many as Related pages shows
+
+// A topic's bills; past SHOWN_BILLS, the older ones go behind "See N more bills"
+export function renderTopicBills(ctx, bills) {
+  const more = bills.slice(SHOWN_BILLS);
+  return (
+    renderBillRows(ctx, bills.slice(0, SHOWN_BILLS)) +
+    (more.length
+      ? `<details class="read-more"><summary>See ${more.length} more bills</summary>${renderBillRows(ctx, more)}</details>`
+      : "")
+  );
+}
 
 export function buildTopicPages(ctx, pages) {
   const { topicFiles, entities } = ctx;
@@ -13,9 +28,17 @@ export function buildTopicPages(ctx, pages) {
     const e = entities[`topic:${f.slice(0, -3)}`];
     const p = new Page(ctx, `topic:${f.slice(0, -3)}`, e.url, e.title);
     p.summaryHtml = e.summary && p.render(e.summary, `topics/${f}`); // before the body: the summary comes first on the page
-    // the generated positions go after Our analysis, as their own card
-    const pos = renderPositionsMarkdown(ctx, e.mechanisms);
-    p.body = p.render(renderNumberTiles(addPositionsMarkdown(e.text, pos)), `topics/${f}`);
+    // the generated positions and bills go after Our analysis, as their own cards. The bills' rows go in after the
+    // rendering, so that their links don't count as the first mention of a bill
+    const bills = filterTopicBills(ctx, e.mechanisms);
+    const cards = [
+      renderPositionsMarkdown(ctx, e.mechanisms),
+      bills.length ? "## Bills {#bills}\n\n<!--bills-->\n" : "",
+    ];
+    const text = addCardsMarkdown(e.text, cards.filter(Boolean).join("\n"));
+    p.body = p
+      .render(renderNumberTiles(text), `topics/${f}`)
+      .replace("<!--bills-->", () => renderTopicBills(ctx, bills));
     Object.assign(p, { summary: e.summary, line: e.summary, seo: e.seo, description: e.description });
     p.sourceFile = `analysis/topics/${f}`;
     const up = entities[e.parent];
@@ -101,8 +124,13 @@ export function renderPositionsMarkdown({ people, positions, proposals, mechanis
   return `## Positions on record {#positions}\n\n${rows.map(line).join("\n")}\n`;
 }
 
-// The card goes before What the sources say, or at the end of a page without that section
-export function addPositionsMarkdown(text, pos) {
+// The tracked bills on the page's mechanisms (bills.csv)
+export function filterTopicBills({ tracked, bills }, mechIds) {
+  return tracked.filter(({ session, b }) => getMechanisms(bills, session, b).some((m) => mechIds.includes(m)));
+}
+
+// The cards go before What the sources say, or at the end of a page without that section
+export function addCardsMarkdown(text, pos) {
   if (!pos) return text;
   const at = text.search(/^## What the sources say/m);
   return at < 0 ? `${text}\n${pos}` : `${text.slice(0, at)}${pos}\n${text.slice(at)}`;

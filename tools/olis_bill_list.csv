@@ -19,6 +19,16 @@ session,bill,list,reason
 2025R1,SB804,include,"Teacher Standards and Practices Commission penalties, sent to another committee"
 2025R1,SB849,include,"School Districts Unfunded Liability Fund (pension costs), sent to another committee"
 2025R1,SB904,include,"School districts as self-insured employers, sent to another committee"
+2025R1,HB2033,include,"Would repeal the Corporate Activity Tax, which the Student Success Act dedicated to education"
+2025R1,HB2039,include,Would raise the Corporate Activity Tax's threshold for every business; the Student Success Act dedicated the tax to education
+2025R1,HB2176,include,"Would repeal the Corporate Activity Tax, which the Student Success Act dedicated to education"
+2025R1,HB2177,include,Would raise the Corporate Activity Tax's threshold for every business; the Student Success Act dedicated the tax to education
+2025R1,HB2190,include,"Would send a third of Corporate Activity Tax money, which the Student Success Act dedicated to education, to highways"
+2025R1,SB381,include,Would raise the Corporate Activity Tax's threshold for every business; the Student Success Act dedicated the tax to education
+2025R1,SB394,include,"Would send Corporate Activity Tax money, which the Student Success Act dedicated to education, to pension debt for 10 years"
+2025R1,SB487,include,"Would repeal the Corporate Activity Tax, which the Student Success Act dedicated to education"
+2025R1,SB490,include,Would raise the Corporate Activity Tax's threshold for every business; the Student Success Act dedicated the tax to education
+2025R1,SB762,include,"Would repeal the Corporate Activity Tax, which the Student Success Act dedicated to education"
 2025R1,HB2421,exclude,College admissions
 2025R1,HB2551,exclude,University campus security officers
 2025R1,HB2556,exclude,Portland State University's designation
@@ -72,3 +82,117 @@ session,bill,list,reason
 2026R1,HB4131,exclude,Mobile pharmacies
 2026R1,SB1535,exclude,Child care subsidies
 2026R1,SB1537,exclude,Community college boards
+2023R1,HB2372,include,"Duties of the Youth Development Council and Division, sent to another committee"
+2023R1,HB2682,include,"Teacher apprenticeships, sent to another committee"
+2023R1,HB2704,include,"Metal detectors at schools whose boards limit concealed guns, sent to another committee"
+2023R1,HB2708,include,"Classified School Employees Week, sent to another committee"
+2023R1,HB2866,include,"Study of health benefits for education workers, sent to another committee"
+2023R1,HB2883,include,"Naloxone given by school employees, sent to another committee"
+2023R1,HB3036,include,"Cameras on school buses, sent to another committee"
+2023R1,HB3203,include,"Economic interest filings by school board members, sent to another committee"
+2023R1,HB3206,include,"Voting at 16 in school district elections, sent to another committee"
+2023R1,HB3353,include,"Definition of sexual conduct involving students, sent to another committee"
+2023R1,HB3398,include,"Study of the adequacy of public schools, sent to another committee"
+2023R1,HB3399,include,"Study of the adequacy of public schools, sent to another committee"
+2023R1,HB3486,include,"New school buildings as earthquake shelters, sent to another committee"
+2023R1,HB3552,include,"Keeping education board members' addresses private, sent to another committee"
+2023R1,HB3627,include,"Money for the State School Fund, sent to another committee"
+2023R1,SB105,include,"Restraint and seclusion of adult students in public education programs, sent to another committee"
+2023R1,SB106,include,"Restraint and seclusion of students in youth corrections, sent to another committee"
+2023R1,SB574,include,"School districts' money for placing students out of state, sent to another committee"
+2023R1,SB577,include,"Use of force on students, sent to another committee"
+2023R1,SB773,include,"Repaying parents for costs of abbreviated school days, sent to another committee"
+2023R1,SB790,include,"Founded reports of abuse in public education programs, sent to another committee"
+2023R1,SB896,include,"COVID-19 vaccination as a condition of attending school, sent to another committee"
+2023R1,SB987,include,"Charter schools' pension costs, sent to another committee"
+2023R1,SB995,include,"Approval of restraint and seclusion training for schools, sent to another committee"
+2023R1,SB1024,include,"Records of restraint and seclusion of students, sent to another committee"
+2023R1,SB1031,include,"School board elections every year, sent to another committee"
+2023R1,SB1034,include,"State School Fund money for the Oregon Military Department's education program, sent to another committee"
+2023R1,HB5029,include,"Lottery and Fund for Student Success allocations; our pages cite its budget memo"
+2023R1,HB2119,include,"Would repeal the Corporate Activity Tax, which the Student Success Act dedicated to education"
+2023R1,HB2433,include,Would raise the Corporate Activity Tax's threshold for every business; the Student Success Act dedicated the tax to education
+2023R1,HB2797,include,Would raise the Corporate Activity Tax's threshold for every business; the Student Success Act dedicated the tax to education
+2023R1,HB2798,include,Would raise the Corporate Activity Tax's threshold for every business; the Student Success Act dedicated the tax to education
+2023R1,SB127,include,Would raise the Corporate Activity Tax's threshold for every business; the Student Success Act dedicated the tax to education
+2023R1,SB459,include,"Would repeal the Corporate Activity Tax, which the Student Success Act dedicated to education"
+2023R1,SB731,include,"Would repeal the Corporate Activity Tax, which the Student Success Act dedicated to education"
+2023R1,HB2049,exclude,Cybersecurity center at public universities
+2023R1,HB2504,exclude,Early childhood workforce
+2023R1,HB2611,exclude,Health benefits for part-time college faculty
+2023R1,HB2645,exclude,Penalties for possessing fentanyl
+2023R1,HB2683,exclude,Child care subsidies
+2023R1,HB2717,exclude,Outdoor preschool and child care licensing
+2023R1,HB2727,exclude,Child care facilities
+2023R1,HB2740,exclude,Pensions of part-time college faculty
+2023R1,HB2802,exclude,Jobs for public university students
+2023R1,HB2961,exclude,College financial aid
+2023R1,HB3005,exclude,Child care facilities
+2023R1,HB3300,exclude,Permits for counselors and therapists
+2023R1,HB3435,exclude,"Oregon prekindergarten, which the Department of Early Learning and Care runs"
+2023R1,HB3456,exclude,Survey on sexual misconduct at colleges
+2023R1,HB3560,exclude,Lawsuits against the Higher Education Coordinating Commission over psilocybin
+2023R1,HB3561,exclude,Scholarships for early childhood workers
+2023R1,HB3563,exclude,Youth workforce programs run by the Higher Education Coordinating Commission
+2023R1,HB3564,exclude,Members of the Higher Education Coordinating Commission
+2023R1,HB3565,exclude,College grants for members of Oregon tribes
+2023R1,HB5007,exclude,Another agency's budget (chiropractors)
+2023R1,HB5011,exclude,Another agency's budget (dentistry)
+2023R1,HB5013,exclude,Department of Early Learning and Care budget
+2023R1,HB5023,exclude,Other agencies' budgets (health licensing boards)
+2023R1,HB5024,exclude,Other agencies' budgets (counselors and psychologists)
+2023R1,HB5025,exclude,Higher Education Coordinating Commission budget
+2023R1,HB5044,exclude,Another agency's fees (dentistry)
+2023R1,SB17,exclude,College credit for police academy training
+2023R1,SB50,exclude,Tax credit for gifts to youth activity groups
+2023R1,SB71,exclude,Income tax deduction for child care
+2023R1,SB87,exclude,Oregon State University farm program
+2023R1,SB122,exclude,Community college construction money
+2023R1,SB129,exclude,Tax credit for gifts to college grants (Oregon Opportunity Grant)
+2023R1,SB217,exclude,Cosmetology schools
+2023R1,SB253,exclude,College tuition for disabled veterans and their families
+2023R1,SB262,exclude,College grants (Oregon Promise)
+2023R1,SB263,exclude,Study of jobs for college graduates
+2023R1,SB265,exclude,Study of college funding
+2023R1,SB266,exclude,Study of college funding
+2023R1,SB267,exclude,Child care study
+2023R1,SB268,exclude,Study of early childhood services
+2023R1,SB269,exclude,College programs in prisons
+2023R1,SB270,exclude,College programs in prisons
+2023R1,SB272,exclude,College tuition for refugees
+2023R1,SB273,exclude,Public university boards
+2023R1,SB274,exclude,Study of college funding
+2023R1,SB295,exclude,Crime of patronizing a trafficked child
+2023R1,SB407,exclude,Free books for young children
+2023R1,SB415,exclude,Workforce development system
+2023R1,SB416,exclude,Pay of part-time college faculty
+2023R1,SB423,exclude,Oregon Health and Science University's board
+2023R1,SB424,exclude,College transcripts
+2023R1,SB427,exclude,Department of Early Learning and Care's account
+2023R1,SB449,exclude,College tuition waivers for former foster children
+2023R1,SB458,exclude,Money for Oregon State University programs
+2023R1,SB482,exclude,Community college funding
+2023R1,SB490,exclude,Training for family doctors at Oregon Health and Science University
+2023R1,SB517,exclude,Professional licenses for people with convictions
+2023R1,SB523,exclude,Nursing degrees at community colleges
+2023R1,SB572,exclude,College program for people with disabilities
+2023R1,SB600,exclude,Money for a University of Oregon office
+2023R1,SB740,exclude,Due process at public colleges
+2023R1,SB741,exclude,College course syllabi
+2023R1,SB761,exclude,College budgets
+2023R1,SB826,exclude,Public university governance
+2023R1,SB827,exclude,Public university boards
+2023R1,SB885,exclude,Broadband at libraries
+2023R1,SB1082,exclude,College and apprenticeships for people leaving prison
+2023R1,SB5517,exclude,Another agency's budget (licensed social workers)
+2023R1,SB5529,exclude,Another agency's budget (pharmacy)
+2023R1,SB5546,exclude,Another agency's fees (pharmacy)
+2024R1,HB4054,include,"School sports by biological sex, sent to another committee"
+2024R1,HB4057,include,"Strikes by teachers, sent to another committee"
+2024R1,HB4070,include,"Grants for school-based health centers, sent to another committee"
+2024R1,HB4143,include,"School sports by biological sex, sent to another committee"
+2024R1,HB4055,include,Would raise the Corporate Activity Tax's threshold for every business; the Student Success Act dedicated the tax to education
+2024R1,SB1542,include,Would raise the Corporate Activity Tax's threshold for every business and exempt some health care payments; the Student Success Act dedicated the tax to education
+2024R1,HB4164,exclude,Sexual misconduct at colleges
+2024R1,SB1551,exclude,College grants (Oregon Promise)
+2024R1,SB1592,exclude,Money for colleges to train behavioral health workers

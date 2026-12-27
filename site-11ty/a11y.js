@@ -81,6 +81,17 @@ const STATES = [
   ],
   [BILLS_2025, "bills, a group opened", (p) => p.locator(".bill-more:not([hidden]) button").first().click()],
   ["/tools/bills/2025/sb-5516/", "bill, full history open", (p) => p.getByText(/^See all \d+ actions$/).click()],
+  [
+    "/topics/school-revenue/",
+    "a topic's bills, all shown",
+    (p) => p.locator("[aria-labelledby=bills] summary").click(),
+  ],
+  ["/people/wright/", "a legislator's bills, all shown", (p) => p.getByText(/^Show all \d+/).click()],
+  [
+    "/topics/special-education-cap/",
+    "a bill's card open",
+    (p) => p.locator("p a[data-card='bill:2025R1-HB2953']").first().focus(),
+  ],
 ];
 const WORKERS = 4; // pages scanned at once: GitHub's runner has 4 cores
 const DESKTOP = { viewport: { width: 1280, height: 900 } };

@@ -60,7 +60,7 @@ seven subcommittees [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.
   [SRC:legislature/press/2025-03-19_jwm-framework.pdf p.1] [SRC:fiscal/lfo/2025-10_budget-highlights-2025-27.pdf p.7].
   It fully funded the Governor's request of $11.4 billion for the State School Fund, assuming oversight and
   accountability measures were adopted [SRC:legislature/press/2025-03-19_jwm-framework.pdf p.1].
-- **Hearings.** The Education Subcommittee heard testimony on the State School Fund bill, Senate Bill 5516, on
+- **Hearings.** The Education Subcommittee heard testimony on the State School Fund bill, Senate Bill 5516 (2025), on
   March 27 [SRC:legislature/olis/2025R1/recordinglog_jwmed_2025-03-27.pdf p.1]. The full committee also held
   community hearings on the whole budget in six cities from March 22 to April 25
   [SRC:fiscal/lfo/2025-10_budget-highlights-2025-27.pdf p.6].
