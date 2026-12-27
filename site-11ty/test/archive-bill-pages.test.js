@@ -134,6 +134,48 @@ describe("bill pages: the sessions", () => {
   });
 });
 
+describe("bill pages: a session with no bills yet", () => {
+  const row = (event, start, end, status) => ({ event, start, end, status, source: "" });
+  const dataRows = {
+    "data/budget_calendar/session-2027": row("Longest session", "2027-01-19", "2027-06-27", "set by law"),
+    "data/budget_calendar/intro-deadline-2027": row("Bill introduction deadline", "2027-02-23", "", "tentative"),
+  };
+  const { "2025R1.json": past, "2027R1.json": now } = base.billStatus;
+  const before = { dataRows, today: "2026-12-27", billStatus: { "2025R1.json": past } };
+  const toText = (html) => html.replace(/<[^>]+>/g, "");
+  it("has a page at its list's address, with its dates and the earlier sessions", () => {
+    const p = build(before)["/tools/bills/2027/"];
+    assert.equal(p.title, "Education bills in the 2027 session");
+    const text = toText(p.body);
+    assert.match(text, /No 2027 bills are listed yet\. The session starts Jan\. 19, 2027\./);
+    assert.match(text, /Feb\. 23, 2027: Deadline to introduce bills/);
+    assert.match(text, /June 27, 2027: Last day/);
+    assert.match(text, /aren't final/);
+    assert.match(p.body, /<a href="\/tools\/bills\/2025\/">2025 session<\/a>: 2 bills, 0 became law/);
+  });
+  it("comes first among the sessions, with no numbers", () => {
+    const [card, next] = build(before)["/tools/bills/"].body.split("<section").slice(1);
+    assert.match(card, /<a href="\/tools\/bills\/2027\/">2027 session<\/a>/);
+    assert.match(card, /No bills listed yet/);
+    assert.doesNotMatch(card, /bill-stats/);
+    assert.match(next, /2025 session/);
+  });
+  it("says the session started once it has, and drops the note when the dates are adopted", () => {
+    const adopted = { ...dataRows["data/budget_calendar/intro-deadline-2027"], status: "set by law" };
+    const rows = { ...dataRows, "data/budget_calendar/intro-deadline-2027": adopted };
+    const text = toText(build({ ...before, today: "2027-01-19", dataRows: rows })["/tools/bills/2027/"].body);
+    assert.match(text, /The session started Jan\. 19, 2027\./);
+    assert.doesNotMatch(text, /aren't final/);
+  });
+  it("gives way to the real list when the session's file arrives", () => {
+    const pages = [];
+    buildBillPages({ ...base, ...before, texts: {}, billStatus: { "2025R1.json": past, "2027R1.json": now } }, pages);
+    const at = pages.filter((p) => p.url === "/tools/bills/2027/");
+    assert.equal(at.length, 1);
+    assert.match(at[0].body, /bill-group/);
+  });
+});
+
 describe("bill pages: sections", () => {
   it("leaves out the sections a bill has nothing for", () =>
     assert.deepEqual(headings(build()["/tools/bills/2025/hb-1/"]), ["Sponsors", "What has happened"]));

@@ -179,6 +179,11 @@ function renderFilters(bills) {
   );
 }
 
+const LIST_CRUMBS = [
+  ["Home", "/"],
+  ["Tools", "/tools/"],
+  ["Bills", LIST],
+];
 function buildListPage(t) {
   const { ctx, session, stages, groups, file } = t;
   const name = formatSession(session);
@@ -197,11 +202,7 @@ function buildListPage(t) {
     sourceFile: [`analysis/data/bill_status/${session}.json`, "tools/olis_bill_list.csv"],
     seo: `Oregon education bills, ${name}`,
     description: `Every education bill in the Oregon Legislature's ${name}, grouped by step: where each one is, its last action and how far it got.`,
-    crumbs: [
-      ["Home", "/"],
-      ["Tools", "/tools/"],
-      ["Bills", LIST],
-    ],
+    crumbs: LIST_CRUMBS,
     module: "bills",
     sideTop: renderPath(p, groups, isOver(bills, stages)),
   });
@@ -209,6 +210,11 @@ function buildListPage(t) {
 }
 
 // ------------------------------------------------------------- the sessions
+
+// newest first ("2027S1", a special session, sorts after "2027R1")
+function sortSessions(sessions) {
+  return [...sessions].sort((a, b) => b.session.localeCompare(a.session));
+}
 
 function renderSessionCard(t) {
   const { session, groups, file } = t;
@@ -230,8 +236,86 @@ function renderSessionCard(t) {
   );
 }
 
-// /tools/bills/: every session, newest first ("2027S1", a special session, sorts after "2027R1")
-function buildSessionsPage(ctx, sessions) {
+// ------------------------------------------------------------- a session with no bills yet
+
+// budget_calendar.csv's rows by id, without the year, in words for a reader new to the Legislature
+const KEY_DATES = {
+  "first-reading": "First reading of bills filed before the session",
+  "intro-deadline": "Deadline to introduce bills",
+  "first-chamber-deadline": "Deadline for most committees to vote on bills in their first chamber",
+  "second-chamber-deadline": "Deadline for most committees to vote on bills in their second chamber",
+  "target-end": "Target date to finish",
+};
+// The regular sessions in budget_calendar.csv that have no file in bill_status/ yet: { ctx, session, year, dates }.
+// The daily refresh writes the file once a bill is on the list, and the list then takes over the page's address
+function buildUpcoming(ctx) {
+  const find = (id) => ctx.dataRows[`data/budget_calendar/${id}`];
+  const tracked = new Set(Object.values(ctx.billStatus).map((f) => f.session));
+  return Object.keys(ctx.dataRows)
+    .flatMap((ref) => ref.match(/^data\/budget_calendar\/session-(\d{4})$/)?.[1] || [])
+    .filter((year) => !tracked.has(`${year}R1`))
+    .map((year) => {
+      const { start, end, source } = find(`session-${year}`);
+      const dates = [
+        { event: "Session starts", start, source },
+        ...Object.entries(KEY_DATES).flatMap(([id, event]) => {
+          const row = find(`${id}-${year}`);
+          return row ? { ...row, event } : [];
+        }),
+        { event: "Last day, unless two-thirds of each chamber votes for more time", start: end, source },
+      ].sort((a, b) => a.start.localeCompare(b.start));
+      return { ctx, session: `${year}R1`, year, dates, starts: formatStart(start, ctx.today) };
+    });
+}
+function formatStart(start, today) {
+  return `${start > today ? "starts" : "started"} ${formatApDate(start)}`;
+}
+
+function renderUpcomingCard({ session, starts }) {
+  const id = `s-${getSessionSlug(session)}`;
+  return (
+    `<section class="box bill-session" aria-labelledby="${id}"><h2 id="${id}"><a href="${getListUrl(session)}">${formatSession(session)}</a></h2>` +
+    `<p>No bills listed yet. The session ${starts}.</p></section>`
+  );
+}
+
+function buildUpcomingPage({ ctx, session, year, dates, starts }, sessions) {
+  const name = formatSession(session);
+  const p = new Page(ctx, `tool:bills-${year}`, getListUrl(session), `Education bills in the ${name}`);
+  const past = sortSessions(sessions).map((t) => {
+    const total = t.groups.reduce((n, g) => n + g.bills.length, 0);
+    const [law] = computeTally(t.groups, t.stages);
+    return `- [${formatSession(t.session)}](${getListUrl(t.session)}): ${formatBills(total)}, ${law.n} ${law.label}`;
+  });
+  const box = (id, title, text) =>
+    `<section class="box" aria-labelledby="${id}"><h2 id="${id}">${title}</h2>${p.render(text, "data/budget_calendar.csv")}</section>`;
+  const what = `A bill joins this list once it's sent to an education committee ([how bills get on the list](${LIST}#how-h)). In 2023 and 2025, the first ones got there in the week before the session started. The list is then updated daily.
+
+For each bill you'll see:
+
+- where it is on [the way to becoming law](/visuals/how-a-bill-moves/), and its next hearing
+- what it would do, in the Legislature's summary
+- who sponsored it, and how committee members voted`;
+  const when = dates.map((d) => `- **${formatApDate(d.start)}:** ${d.event} ${d.source}`).join("\n");
+  const tentative = dates.some((d) => d.status === "tentative")
+    ? "\n\nThe first reading, the deadlines and the target date aren't final until the Legislature adopts them."
+    : "";
+  p.body =
+    `<p>No ${year} bills are listed yet. The session ${starts}.</p>` +
+    box("what-h", "What will be here", what) +
+    box("dates-h", "Key dates", when + tentative) +
+    box("past-h", "Earlier sessions", past.join("\n"));
+  Object.assign(p, {
+    sourceFile: "analysis/data/budget_calendar.csv",
+    seo: `Oregon education bills, ${name}`,
+    description: `Where the education bills in the Oregon Legislature's ${name} will be listed: what the list will show, the session's key dates and the bills from earlier sessions.`,
+    crumbs: LIST_CRUMBS,
+  });
+  return p;
+}
+
+// /tools/bills/: every session, newest first
+function buildSessionsPage(ctx, sessions, upcoming) {
   const p = new Page(ctx, "tool:bills", LIST, "Oregon education bill tracker");
   const how = p.render(
     `Each list has every House bill (HB) and Senate bill (SB) sent to the House or Senate education committee or to the Ways and Means Education Subcommittee. We add a few others that matter to schools, and leave out bills only about colleges, universities or other agencies. A bill counts as school funding if its summary names the State School Fund, or if we've marked it as changing school funding or how schools are judged. Each bill's place comes from our reading of its history in the Legislature's records.
@@ -242,10 +326,8 @@ Want an email when a bill moves? The Legislature has [free bill alerts](${ALERTS
     "bills.csv",
   );
   p.body =
-    [...sessions]
-      .sort((a, b) => b.session.localeCompare(a.session))
-      .map(renderSessionCard)
-      .join("") +
+    upcoming.map(renderUpcomingCard).join("") +
+    sortSessions(sessions).map(renderSessionCard).join("") +
     `<section class="box" aria-labelledby="how-h"><h2 id="how-h">How bills get on these lists</h2>${how}</section>`;
   Object.assign(p, {
     sourceFile: ["analysis/data/bill_status", "tools/olis_bill_list.csv"],
@@ -478,7 +560,8 @@ export function buildBillPages(ctx, pages) {
     const groups = buildBillList(file, ctx.bills, stages, ctx.today);
     return { ctx, file, session: file.session, stages, texts, groups };
   });
-  pages.push(buildSessionsPage(ctx, sessions));
+  const upcoming = buildUpcoming(ctx);
+  pages.push(buildSessionsPage(ctx, sessions, upcoming), ...upcoming.map((u) => buildUpcomingPage(u, sessions)));
   for (const t of sessions)
     pages.push(buildListPage(t), ...t.groups.flatMap((g) => g.bills.map((b) => buildBillPage(t, b))));
 }
