@@ -136,11 +136,20 @@ describe("bill pages: the sessions", () => {
 
 describe("bill pages: sections", () => {
   it("leaves out the sections a bill has nothing for", () =>
-    assert.deepEqual(headings(build()["/tools/bills/2025/hb-1/"]), [
-      "The Legislature's summary",
-      "Sponsors",
-      "What has happened",
-    ]));
+    assert.deepEqual(headings(build()["/tools/bills/2025/hb-1/"]), ["Sponsors", "What has happened"]));
+  it("puts the Legislature's summary above the status, unless our name for the bill already says what it does", () => {
+    const [ours, other] = ["hb-1", "sb-20"].map(
+      (b) => build({ billTexts: { "2025R1-HB1.md": TEXT } })[`/tools/bills/2025/${b}/`],
+    );
+    assert.match(other.lead, /^<section [^>]*><h2 id="summary-h">The Legislature's summary<.*bill-status/);
+    assert.doesNotMatch(ours.lead, /summary-h/);
+    assert.equal(headings(ours)[0], "The Legislature's summary");
+  });
+  it("says what's next only while a bill can still move", () => {
+    const pages = build();
+    assert.match(pages["/tools/bills/2027/hb-1/"].lead, /What's next/);
+    assert.doesNotMatch(pages["/tools/bills/2025/hb-1/"].lead, /What's next/);
+  });
   it("says what a stopped bill would have done, and what a live one does", () => {
     const pages = build({ billTexts: { "2025R1-HB1.md": TEXT, "2027R1-HB1.md": TEXT } });
     assert.ok(headings(pages["/tools/bills/2025/hb-1/"]).includes("What the bill would have done"));
@@ -158,7 +167,7 @@ describe("bill pages: sections", () => {
       bills: [bill({ catch_line: "<b>Schools</b> & more." })],
     };
     const p = build({ billStatus: { "2025R1.json": file } })["/tools/bills/2025/hb-1/"];
-    assert.match(p.body, /&#60;b&#62;Schools&#60;\/b&#62; &#38; more\./);
+    assert.match(p.lead, /&#60;b&#62;Schools&#60;\/b&#62; &#38; more\./);
   });
 });
 
@@ -196,8 +205,11 @@ describe("bill pages: what a bill's records and ours add", () => {
   const text = body.replace(/<[^>]+>/g, "");
   it("names chief sponsors, then the others", () =>
     assert.match(text, /Chief sponsors: Rep\. RuizAlso sponsored by: Sen\. D\.B\. Smith/));
-  it("lists a committee's votes as Yes, No, then the rest", () =>
-    assert.match(text, /Yes \(2\): Rep\. Ruiz, Rep\. WrightNo \(1\): Rep\. DobsonExcused \(1\): Rep\. Cate/));
+  it("counts a committee's votes as Yes, No, then the rest, with the names behind them", () =>
+    assert.match(
+      text,
+      /Yes 2, No 1, Excused 1See how each member voted in the House Committee on EducationYes \(2\): Rep\. Ruiz, Rep\. WrightNo \(1\): Rep\. DobsonExcused \(1\): Rep\. Cate/,
+    ));
   it("puts the bill's own text first and numbers documents with the same name", () =>
     assert.match(text, /Bill as introducedFiscal on the introduced billFiscal on the introduced bill, 2$/));
   it("shows a quote tagged with the bill, whatever year it was said, and not one that only names its number", () => {

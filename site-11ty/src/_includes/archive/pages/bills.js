@@ -285,7 +285,12 @@ function renderVotes(p, votes) {
         (k) =>
           `<li><strong>${escapeHtml(VOTE[k] || k)} (${v.votes[k].length}):</strong> ${renderMembers(p, v.votes[k])}</li>`,
       );
-      return `<h3>${escapeHtml(v.committee)}, ${formatApDate(v.date)}</h3><ul>${li.join("")}</ul>`;
+      const counts = kinds.map((k) => `${VOTE[k] || k} ${v.votes[k].length}`).join(", ");
+      const committee = escapeHtml(v.committee);
+      return (
+        `<h3>${committee}, ${formatApDate(v.date)}</h3><p>${escapeHtml(counts)}</p>` +
+        `<details class="read-more"><summary>See how each member voted<span class="vh"> in the ${committee}</span></summary><ul>${li.join("")}</ul></details>`
+      );
     })
     .join("");
 }
@@ -375,16 +380,18 @@ function renderStatusBox(t, b) {
       ? `<dt>So far</dt><dd>On ${formatApDate(b.steps.committee)}, one committee sent the bill on${b.committee ? `. It then went to the ${escapeHtml(b.committee)}` : ""}.</dd>`
       : "";
   const ended = b.status === "stopped" ? `<dt>How it ended</dt><dd>${escapeHtml(formatStop(b, stages))}</dd>` : "";
+  const next = isFinished(b) ? "" : `<dt>What's next</dt><dd>${escapeHtml(formatNext(b, ctx.today))}</dd>`;
   const last = b.last_action
     ? `<dt>Last action</dt><dd>${formatApDate(b.last_action.date)}: ${escapeHtml(b.last_action.text)}</dd>`
     : "";
   return (
     `<section class="box bill-status" aria-label="Status"><p class="bill-now"><span class="bill-pill is-${b.status}">${renderIcon(icon)}${pill}</span> <span>${where}</span></p>${renderTrack(t, b, true)}` +
-    `<dl class="bill-dl">${first}${ended}${last}<dt>What's next</dt><dd>${escapeHtml(formatNext(b, session, ctx.today))}</dd></dl>` +
+    `<dl class="bill-dl">${first}${ended}${last}${next}</dl>` +
     `<p class="bill-asof">Updated ${formatApDate(file.refreshed)} · <a href="${getOlisUrl(session, b.bill)}">${formatBillNumber(b.bill)} on the Legislature's site</a></p></section>`
   );
 }
 
+const SUMMARY = "The Legislature's summary";
 function buildBillPage(t, b) {
   const { ctx, session, texts } = t;
   const id = `${session}-${b.bill}`;
@@ -399,26 +406,28 @@ function buildBillPage(t, b) {
   );
   const mechs = getMechanisms(ctx.bills, session, b);
   const stopped = b.status === "stopped";
+  const summary = `${p.linkMentions(`<p>${escapeHtml(b.catch_line)}</p>`)}<p class="box-note bill-after">Written by the Legislature's staff, not the sponsors.${stopped ? " It describes what the bill would have done: it didn't become law." : ""}</p>`;
   const sections = [
-    [
-      `The Legislature's summary`,
-      `${p.linkMentions(`<p>${escapeHtml(b.catch_line)}</p>`)}<p class="box-note bill-after">Written by the Legislature's staff, not the sponsors.${stopped ? " It describes what the bill would have done: it didn't become law." : ""}</p>`,
-    ],
+    [text && SUMMARY, summary],
     [`What the bill ${stopped ? "would have done" : "does"}`, text ? p.render(text.detail, `bills/${id}.md`) : ""],
     ["Topics it touches", renderTopics(p, mechs)],
     ["Sponsors", renderSponsors(p, b.sponsors)],
-    ["Committee votes", renderVotes(p, b.committee_votes)],
     ["What they've said", renderQuotes(p, id)],
     ["Positions on record", renderPositions(p, id)],
     ["What has happened", renderActions(t, b)],
+    ["Committee votes", renderVotes(p, b.committee_votes)],
     ["Related bills", text ? renderRelated(t, id, text.related) : ""],
     ["Documents", renderDocuments(b.documents)],
   ];
-  p.lead = renderStatusBox(t, b);
+  // a title that is only a number doesn't say what the bill does, so the Legislature's summary goes first
+  const first = text
+    ? ""
+    : `<section class="box" aria-labelledby="summary-h"><h2 id="summary-h">${SUMMARY}</h2>${summary}</section>`;
+  p.lead = first + renderStatusBox(t, b);
   p.summary = text?.short;
   p.summaryHtml = text && p.render(text.short, `bills/${id}.md`);
   p.body = sections
-    .filter(([, html]) => html)
+    .filter(([title, html]) => title && html)
     .map(([title, html]) => `<h2>${title}</h2>${html}`)
     .join("");
   const files = [`analysis/data/bill_status/${session}.json`, text && `analysis/bills/${id}.md`];

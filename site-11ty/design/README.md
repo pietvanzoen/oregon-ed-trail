@@ -96,7 +96,7 @@ says its state by shape as well as colour, with the state in words for screen re
 Deep blue ring (now here), Muted square with a bar (stopped here), white square with an exclamation mark (past the
 deadline) and an empty circle (not reached). A bill both chambers passed in versions they never agreed on has three ticks and no stop
 mark: it stopped between steps, and the line beside the pill says where. These are progress marks, not icons, so the no-ticks rule above doesn't
-apply. A bill page opens with a status card (pill, the steps at 34px with dates, last action, what's next), then In
+apply. A bill page with no name of ours opens with the Legislature's summary. Then comes a status card (pill, the steps at 34px with dates, how it ended or what's next, last action), then In
 short when we've written one. A group shows six bills until "Show all". On phones the steps go under the text.
 
 Sankey (`.sk-*`, `kind: sankey`; `adr/20261216-2324-sankey-visuals.md`): Deep blue 12px nodes, bands in Deep blue at 28%

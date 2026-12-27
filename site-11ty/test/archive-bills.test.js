@@ -79,17 +79,19 @@ describe("computeTally: a session's numbers", () => {
   });
   const vetoed = bill({ status: "stopped", chamber: null, steps, history: acts("Governor vetoed.") });
   const waiting = bill({ committee });
+  const late = bill({ status: "past-deadline", committee });
   const second = bill({ committee, chamber: "S", steps: { committee: "2027-02-24", first_chamber: "2027-03-01" } });
   const ended = bill({ status: "stopped", committee, history: acts("In committee upon adjournment.") });
   const tally = (...bills) => {
     const file = { session: "2027R1", refreshed: "2027-06-12", bills };
     return computeTally(buildBillList(file, [], stages, "2027-06-12"), stages).map((x) => `${x.n} ${x.label}`);
   };
-  it("counts during a session how many are law, with the Governor and waiting for a hearing", () =>
-    assert.deepEqual(tally(law, signed, waiting, second, vetoed), [
+  it("counts during a session how many are law, with the Governor, waiting for a hearing and past the deadline", () =>
+    assert.deepEqual(tally(law, signed, waiting, second, late, vetoed), [
       "1 law so far",
       "1 with the Governor",
       "2 waiting for a hearing",
+      "1 past the deadline",
     ]));
   it("counts after it how many became law, were vetoed and stopped, which add up to all of them", () =>
     assert.deepEqual(tally(law, vetoed, ended, ended), ["1 became law", "1 vetoed", "2 stopped"]));
@@ -234,21 +236,18 @@ it("formatOutcome: says how a bill ended, or that it hasn't", () => {
 
 describe("formatNext", () => {
   it("says what's left for a bill both chambers passed: agreement, then the Governor once both officers signed", () => {
-    const next = (...texts) =>
-      formatNext(bill({ status: "passed-both", history: acts(...texts) }), "2027R1", "2027-06-10");
+    const next = (...texts) => formatNext(bill({ status: "passed-both", history: acts(...texts) }), "2027-06-10");
     assert.match(next("Speaker signed."), /^If the second chamber changed/);
     assert.match(next("Speaker signed.", "President signed."), /^The Governor can sign it/);
   });
   const meeting = { date: "2027-02-03T13:00", committee: "House Committee on Education", type: "Public Hearing" };
   it("puts a scheduled meeting first, with its day and time", () =>
     assert.match(
-      formatNext(bill({ next_meeting: meeting }), "2027R1", "2027-02-03"),
+      formatNext(bill({ next_meeting: meeting }), "2027-02-03"),
       /^Public hearing Feb\. 3, 2027, at 1 p\.m\., House Committee on Education\. /,
     ));
   it("drops a meeting that has passed", () =>
-    assert.doesNotMatch(formatNext(bill({ next_meeting: meeting }), "2027R1", "2027-02-04"), /Public hearing Feb/));
-  it("says a stopped bill has nothing more in its session", () =>
-    assert.equal(formatNext(bill({ status: "stopped" }), "2025R1", "2027-01-01"), "Nothing more in the 2025 session."));
+    assert.doesNotMatch(formatNext(bill({ next_meeting: meeting }), "2027-02-04"), /Public hearing Feb/));
 });
 
 describe("members", () => {

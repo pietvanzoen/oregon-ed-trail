@@ -7,7 +7,7 @@ import { formatApDate } from "./format.js";
 export const LIST = "/tools/bills/";
 export const CHAMBER = { H: "House", S: "Senate" };
 
-// A bill's status in the data file: the short label and icon on its page and what can happen next
+// A bill's status in the data file: the short label and icon on its page and, until it's finished, what can happen next
 export const STATUS = {
   "passed-both": {
     pill: "Passed both chambers",
@@ -43,8 +43,8 @@ export const STATUS = {
     next: () =>
       "It can still move if it's sent to a committee the deadline doesn't cover, such as Ways and Means, Revenue or Rules.",
   },
-  law: { pill: "Law", icon: "law", next: () => "Nothing more in the Legislature. The bill is law." },
-  stopped: { pill: "Stopped", icon: "stop", next: (_, session) => `Nothing more in the ${formatSession(session)}.` },
+  law: { pill: "Law", icon: "law" },
+  stopped: { pill: "Stopped", icon: "stop" },
 };
 
 // The How a bill becomes law diagram's steps. [heading, note] of a step's group: for bills waiting there, and stopped there
@@ -264,10 +264,10 @@ function formatTime(time) {
   const [h, m] = time.split(":").map(Number);
   return `${h % 12 || 12}${m ? `:${String(m).padStart(2, "0")}` : ""} ${h < 12 ? "a.m." : "p.m."}`;
 }
-export function formatNext(b, session, today) {
+export function formatNext(b, today) {
   const m = getMeeting(b, today);
   const meeting = m ? `${formatMeeting(m)}, at ${formatTime(m.date.slice(11))}, ${m.committee}. ` : "";
-  return meeting + STATUS[b.status].next(b, session);
+  return meeting + STATUS[b.status].next(b);
 }
 
 // A legislator as the API writes them ("Rep Smith G", "Sen President Wagner"): chamber, last name and initials, or
@@ -437,6 +437,7 @@ export function computeTally(groups, stages) {
         { n: law, icon: "law", label: "law so far" },
         { n: governor, icon: "signed", label: "with the Governor" },
         { n: hearing, icon: "hearing", label: "waiting for a hearing" },
+        { n: count("first-deadline"), icon: "clock", label: "past the deadline" },
       ];
   return facts.filter((x, i) => !i || x.n);
 }
