@@ -141,7 +141,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
    gives one sentence on where they stand at most; `make check` warns on a heading or bold-lead bullet that names
    positions or stances). It may have a section that explains what bills and proposals would change (`STYLE.md`, "Bills
    and proposals"). Each topic page lists the rows on its `mechanisms` in a generated "Positions on record" card
-   (`adr/20261220-1241-topic-positions-from-the-csvs.md`).
+   (`adr/20261220-1241-topic-positions-from-the-csvs.md`), and the tracked bills on them (`bills.csv`) in a "Bills" card.
 10\. **Independent fact-check before a PR is ready.** When a session adds research (new or changed files in
     `analysis/`, new news records, new quotes), it starts a separate fact-checker agent before asking for a merge.
     The fact-checker starts fresh: it gets the branch, the rule files its prompt names and a neutral checklist, not the session's reasoning
@@ -214,7 +214,8 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      proposal that isn't a bill yet)?
   7. **Key dates:** anything else on a fixed date (session dates, deadlines, reports released, informational meetings).
   A request for money that changes nothing yet is not Money: a district's ask is Districts, a legislator's idea is Statements)
-- `analysis/updates.csv` — What's new for readers (`date, text, page, pr, kind`; `kind` is `correction`,
+- `analysis/updates.csv` — What's new for readers (`date, text, page, pr, kind`; `page` names every page the change
+  is on, split by `;`, and both What's new and the home page's cards link them: `adr/20261227-1829-whats-new-links-every-page.md`; `kind` is `correction`,
   `research` or `site`: `adr/20261124-2210-whats-new-kinds.md`; the site shows it newest first with site changes
   last, the overview the latest three that aren't `site`). A PR that changes reader-facing files must add a row with its number (CI checks;
   label `no-update` to waive). CI also fails a PR that drops a citation from every topic page (`check_citations.py

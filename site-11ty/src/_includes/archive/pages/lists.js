@@ -8,6 +8,7 @@ import { BLOB, CONTACT, REPO, RESEARCH_ISSUES } from "../../site.js";
 import { formatApAnyDate, formatApDate, formatApMonth } from "../format.js";
 import { Page } from "../page.js";
 import { parseTimelineRows, renderFeedBox, renderTypeLabel, toIcsCalendar } from "../timeline.js";
+import { formatUpdateLinks } from "../updates.js";
 
 // A Markdown table; cells may hold Markdown and citation tags
 function renderMarkdownTable(head, rows) {
@@ -272,18 +273,18 @@ function buildSourcesPage(ctx, pages) {
 }
 
 // What's new: updates.csv, newest first (same date: the later row first)
-function buildUpdatesPage({ updates }, listPage) {
-  const updatesSorted = updates
+function buildUpdatesPage(ctx, listPage) {
+  const updatesSorted = ctx.updates
     .map((r, i) => [r, i])
     .sort((a, b) => b[0].date.localeCompare(a[0].date) || b[1] - a[1])
     .map(([r]) => r);
   const updateItem = (r) =>
-    `- **${formatApDate(r.date)}:** ${r.text}${r.page ? ` → \`${r.page}\`` : ""}${r.pr ? ` · [#${r.pr}](${REPO}/pull/${r.pr})` : ""}`;
+    `- **${formatApDate(r.date)}:** ${r.text}${r.page ? ` → ${formatUpdateLinks(ctx, r.page)}` : ""}${r.pr ? ` · [#${r.pr}](${REPO}/pull/${r.pr})` : ""}`;
   listPage(
     "updates",
     "/updates/",
     "What's new",
-    "New research, data and corrections on this site, newest first. Each entry says what changed for readers, links to it and to the change on GitHub. Changes to how the site looks and works are listed at the end.\n\n" +
+    "New research, data and corrections on this site, newest first. Each entry says what changed for readers, links to the pages it changed and to the change on GitHub. Changes to how the site looks and works are listed at the end.\n\n" +
       Object.entries(
         Object.groupBy(
           updatesSorted.filter((r) => r.kind !== "site"),

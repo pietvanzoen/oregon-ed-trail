@@ -6,6 +6,7 @@ import markdownIt from "markdown-it";
 import { escapeHtml } from "../../assets/html.js";
 import { renderIcon } from "../icons.js";
 import { BLOB, REPO } from "../site.js";
+import { findBillId, parseBillMentions } from "./bill-mentions.js";
 import { buildCiteCard, formatCardMeta, formatShortTitle } from "./cite.js";
 import { LINKS, PAGE_FILES } from "./entities.js";
 import { escapeRegex, formatApDate, TAG_RE, toTermSlug } from "./format.js";
@@ -61,7 +62,7 @@ function renderCiteRun(self, run) {
 
 export class Page {
   constructor(ctx, id, url, title) {
-    Object.assign(this, { ctx, id, url, title, refs: new Set(), terms: new Set(), cards: {} });
+    Object.assign(this, { ctx, id, url, title, refs: new Set(), terms: new Set(), cards: {}, billYears: {} });
   }
 
   card(id, data) {
@@ -124,7 +125,7 @@ export class Page {
 
   // Cards on existing entity links; first mention of each person and abbreviation gets a link or <abbr>
   linkMentions(html) {
-    const { entities, termRes } = this.ctx;
+    const { entities, termRes, billIds } = this.ctx;
     this.seen = this.seen || new Set([this.id]); // first mention per page, across every render call
     const seen = this.seen;
     html = html.replace(/<a href="(\/[^"#]*)(#[^"]*)?"/g, (m, url, anchor = "") => {
@@ -135,6 +136,8 @@ export class Page {
       this.card(id, entities[id]);
       return `<a href="${url}${anchor}" data-card="${id}"`;
     });
+    for (const { bill, year } of parseBillMentions(html.replace(/<[^>]+>/g, "")))
+      if (year) this.billYears[bill] = new Set(this.billYears[bill]).add(year);
     // One pass per text run, longest name first: "QEM gap" wins over "QEM", and inserted markup is never rescanned
     const words = Object.entries(entities).flatMap(([id, e]) =>
       [
@@ -178,17 +181,44 @@ export class Page {
           this.refs.add(id);
         }
       }
-      parts[i] = parts[i].replace(any, (m, pre, w) => {
-        const ci = byWord.get(w.toLowerCase());
-        const [id, e] = byWord.get(w) || (ci?.[2] ? ci : []); // names and acronyms match only in their own case
-        if (!id || seen.has(id)) return m;
-        seen.add(id);
-        this.card(id, e);
-        this.refs.add(id);
-        return `${pre}<a${e.term ? ' class="gl"' : ""} href="${e.url}" data-card="${id}">${w}</a>`;
-      });
+      const linkWords = (text) =>
+        text.replace(any, (m, pre, w) => {
+          const ci = byWord.get(w.toLowerCase());
+          const [id, e] = byWord.get(w) || (ci?.[2] ? ci : []); // names and acronyms match only in their own case
+          if (!id || seen.has(id)) return m;
+          seen.add(id);
+          this.card(id, e);
+          this.refs.add(id);
+          return `${pre}<a${e.term ? ' class="gl"' : ""} href="${e.url}" data-card="${id}">${w}</a>`;
+        });
+      const after = parts
+        .slice(i + 1, i + 5)
+        .filter((next) => !next.startsWith("<"))
+        .join("");
+      // a bill's name waits for linkBills(); one whose session has no pages here stays text
+      parts[i] = parseBillMentions(parts[i], after)
+        .map(({ text, bill, year }) =>
+          bill && (year ? billIds[bill]?.[year] : billIds[bill])
+            ? `<a data-bill="${bill}" data-year="${year}">${text}</a>`
+            : linkWords(text),
+        )
+        .join("");
     }
     return parts.join("");
+  }
+
+  // Links each bill's first mention, once all of the page's text is rendered: a name without a year takes the year
+  // another mention on the page gives it (bill-mentions.js)
+  linkBills(html) {
+    const { entities, billIds } = this.ctx;
+    return html.replace(/<a data-bill="(\w+)" data-year="(\d*)">([^<]*)<\/a>/g, (_, bill, year, text) => {
+      const id = findBillId(billIds, { bill, year }, [...(this.billYears[bill] || [])]);
+      if (!id || this.seen.has(id)) return text;
+      this.seen.add(id);
+      this.card(id, entities[id]);
+      this.refs.add(id);
+      return `<a href="${entities[id].url}" data-card="${id}">${text}</a>`;
+    });
   }
 }
 

@@ -8,7 +8,6 @@ import { escapeHtml } from "../../../assets/html.js";
 import { renderIcon } from "../../icons.js";
 import {
   buildBillList,
-  buildStages,
   CHAMBER,
   computeSteps,
   computeTally,
@@ -24,6 +23,7 @@ import {
   formatSession,
   formatStop,
   formatWhere,
+  getBillUrl,
   getListUrl,
   getMechanisms,
   getSessionLength,
@@ -32,7 +32,6 @@ import {
   isOver,
   LIST,
   PATH,
-  parseBillText,
   STATUS,
   sortDocuments,
 } from "../bills.js";
@@ -41,9 +40,6 @@ import { Page } from "../page.js";
 
 const ALERTS = "https://www.oregonlegislature.gov/citizen_engagement/Pages/e-Subscribe.aspx";
 
-function getBillUrl(session, id) {
-  return `${getListUrl(session)}${id.replace(/(\d+)/, "-$1").toLowerCase()}/`;
-}
 function getOlisUrl(session, id) {
   return `https://olis.oregonlegislature.gov/liz/${session}/Measures/Overview/${id}`;
 }
@@ -87,20 +83,32 @@ function renderTags({ ctx, session }, b) {
   if (!names.length && b.funding) names.push("State School Fund");
   return names.map((n) => `<span class="pos-tag">${escapeHtml(n)}</span>`).join("");
 }
-// t: { ctx, session, stages, texts, groups }, what every part of a session's pages reads
-function renderRow(t, b) {
+// t: { ctx, session, stages, texts, groups }, what every part of a session's pages reads. On a page that mixes sessions,
+// mixed holds what else the row says: { facts }, and its number gets the year
+function renderRow(t, b, mixed) {
   const { session, stages } = t;
   const tags = [b.funding && "funding", b.recent && "recent", b.bill[0] === "H" ? "house" : "senate"].filter(Boolean);
   const facts = [
+    ...(mixed?.facts || []).map((f) => `<span>${escapeHtml(f)}</span>`),
     b.next_meeting &&
       `<span class="bill-next">${renderIcon("calendar")}${escapeHtml(formatMeeting(b.next_meeting))}</span>`,
     `<span>${escapeHtml(formatWhere(b, session, stages))}</span>`,
-    b.last_action && `<span>Last action ${formatApDate(b.last_action.date)}</span>`,
+    b.last_action &&
+      `<span>Last action ${formatApDate(b.last_action.date)}${mixed ? `: ${escapeHtml(b.last_action.text)}` : ""}</span>`,
   ];
+  const year = mixed ? ` (${getSessionSlug(session)})` : "";
   return (
-    `<li class="bill-row" data-tags="${tags.join(" ")}"><div class="bill-main"><p class="bill-head"><a class="list-link" href="${getBillUrl(session, b.bill)}">${formatBillNumber(b.bill)}</a>${renderTags(t, b)}</p>` +
+    `<li class="bill-row" data-tags="${tags.join(" ")}"><div class="bill-main"><p class="bill-head"><a class="list-link" href="${getBillUrl(session, b.bill)}">${formatBillNumber(b.bill)}${year}</a>${renderTags(t, b)}</p>` +
     `<p class="bill-sum">${escapeHtml(formatSummary(t, `${session}-${b.bill}`, b))}</p><p class="bill-facts">${facts.filter(Boolean).join(" ")}</p></div>${renderTrack(t, b)}</li>`
   );
+}
+
+// The tracked bills a topic or person page lists: rows are { session, b, facts }
+export function renderBillRows(ctx, rows) {
+  const li = rows.map(({ session, b, facts }) =>
+    renderRow({ ctx, session, stages: ctx.stages, texts: ctx.texts }, b, { facts }),
+  );
+  return `<ul class="bill-list">${li.join("")}</ul>`;
 }
 
 function renderGroup(t, p, { id, heading, note, icon, quiet, bills }) {
@@ -269,6 +277,9 @@ function renderMembers(p, names) {
 function renderSponsors(p, { chief, regular }) {
   if (!chief.length && !regular.length)
     return "<p>The Legislature's records name no legislator or committee as sponsor. A bill can be filed at the request of an agency or someone else.</p>";
+  // a sponsor's page lists the bill among its related pages; a committee member's vote alone doesn't make it one
+  for (const person of [...chief, ...regular].map((name) => findMember(name, p.ctx.people)))
+    if (person) p.refs.add(`person:${person.id}`);
   const li = [
     chief.length && `<li><strong>Chief sponsors:</strong> ${renderMembers(p, chief)}</li>`,
     regular.length &&
@@ -319,6 +330,7 @@ function renderTopics(p, mechs) {
   if (!topics.length) return "";
   const li = topics.map(([id, e]) => {
     p.card(id, e);
+    p.refs.add(id);
     return `<li><a class="list-link" href="${e.url}" data-card="${id}">${escapeHtml(e.title)}</a><p>${escapeHtml(e.lines[0])}</p></li>`;
   });
   return `<ul class="topic-list">${li.join("")}</ul>`;
@@ -354,11 +366,12 @@ function renderQuotes(p, id) {
   return li.length ? `<ul class="bill-quotes">${li.join("")}</ul>` : "";
 }
 
-function renderRelated(t, id, related) {
+function renderRelated(p, t, id, related) {
   const bills = t.groups.flatMap((g) => g.bills);
   const rows = related.map((n) => {
     const b = bills.find((x) => x.bill === n);
     if (!b) throw new Error(`analysis/bills/${id}.md: related bill ${n} isn't on the ${t.session} list`);
+    p.refs.add(`bill:${t.session}-${n}`);
     return renderRow(t, b);
   });
   return rows.length ? `<ul class="bill-list">${rows.join("")}</ul>` : "";
@@ -420,7 +433,7 @@ function buildBillPage(t, b) {
     ["Positions on record", renderPositions(p, id)],
     ["What has happened", renderActions(t, b)],
     ["Committee votes", renderVotes(p, b.committee_votes)],
-    ["Related bills", text ? renderRelated(t, id, text.related) : ""],
+    ["Related bills", text ? renderRelated(p, t, id, text.related) : ""],
     ["Documents", renderDocuments(b.documents)],
   ];
   // a title that is only a number doesn't say what the bill does, so the Legislature's summary goes first
@@ -452,10 +465,7 @@ function buildBillPage(t, b) {
 }
 
 export function buildBillPages(ctx, pages) {
-  const texts = Object.fromEntries(
-    Object.entries(ctx.billTexts).map(([f, text]) => [f.slice(0, -3), parseBillText(`analysis/bills/${f}`, text)]),
-  );
-  const stages = buildStages(ctx.billStages);
+  const { texts, stages } = ctx;
   const files = Object.values(ctx.billStatus);
   const known = new Set(files.flatMap((f) => f.bills.map((b) => `${f.session}-${b.bill}`)));
   const named = [

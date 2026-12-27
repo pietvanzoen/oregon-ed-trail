@@ -22,7 +22,7 @@ export function findColumnProblems(notes, headers) {
 }
 
 // The rows of What's new that name the formula calculator, newest first (a later row first on the same date, as the
-// What's new page orders them). A match on the text, not the page or PR columns, which most of these rows leave empty.
+// What's new page orders them). A match on the text, so a row counts even if its page column leaves the calculator out.
 export function filterCalculatorChanges(updates) {
   return updates
     .map((r, i) => [r, i])
