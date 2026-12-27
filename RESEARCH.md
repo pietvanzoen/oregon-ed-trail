@@ -178,7 +178,7 @@ cells mean the archived sources don't show it. `status` and `status_date` come f
 outcome. Where every education bill (HB or SB) of the session stands, listed or not, is in `analysis/data/bill_status/<session>.json`, refreshed daily from the Legislature's API (RUNBOOK, "Bill status")
 by the rule in `adr/20261224-0819-olis-api-bill-tracking.md`: referred to the House or Senate Education committee or
 assigned to Ways and Means' Education subcommittee, plus the bills already in this file, then a reviewed include and
-exclude list, `tools/olis_bill_list.csv` (in: school bills sent to other committees and revenue bills that change a listed mechanism, such as a repeal of the corporate activity tax but not an exemption for one industry; out: higher
+exclude list, `tools/olis_bill_list.csv` (in: school bills sent to other committees and revenue bills that change a listed mechanism, such as a repeal of the Corporate Activity Tax but not an exemption for one industry; out: higher
 education and other agencies' bills) where each entry records its reason. A bill's mechanisms are optional; they give its page in the bills tracker (`/tools/bills/`) its topics, and a row here counts the bill as school funding there.
 
 ### `positions.csv`
