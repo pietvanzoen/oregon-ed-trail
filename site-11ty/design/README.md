@@ -124,7 +124,7 @@ Slack and iMessage show them.
 
 Topic page, top to bottom: breadcrumbs; title; **In short** card (blue header bar, white body, 21px text) from the
 topic file's front matter `summary`; **Our analysis** card (the `## Analysis` section, yellow, with
-"Our interpretation, not a source"); **What the documents say** card; the generated **Positions on record** and **Bills** cards, when the topic's `mechanisms` have rows; **Our calculations** (`## Derived figures`)
+"Our interpretation, not a source"); **What the documents say** card; the generated **Positions on record** and **Bills** (ten, the last to move first, then "See N more bills"; all of them print) cards, when the topic's `mechanisms` have rows; **Our calculations** (`## Derived figures`)
 as tiles when there are at most 4 rows with short values, otherwise a plain table in the card. Side column: "On this
 page", "Related pages" (backlinks, each with its kind's icon, see Icons) and "Terms on this page" (every `glossary.csv` row the page uses, each linking
 to its term page with a preview card; past 10, the rest behind "See N more") cards; on phones, "On this page" goes

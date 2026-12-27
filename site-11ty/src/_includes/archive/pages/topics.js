@@ -9,6 +9,19 @@ import { formatApAnyDate, formatBothSources } from "../format.js";
 import { Page, renderNumberTiles } from "../page.js";
 import { renderBillRows } from "./bills.js";
 
+const SHOWN_BILLS = 10; // as many as Related pages shows
+
+// A topic's bills; past SHOWN_BILLS, the older ones go behind "See N more bills"
+export function renderTopicBills(ctx, bills) {
+  const more = bills.slice(SHOWN_BILLS);
+  return (
+    renderBillRows(ctx, bills.slice(0, SHOWN_BILLS)) +
+    (more.length
+      ? `<details class="read-more"><summary>See ${more.length} more bills</summary>${renderBillRows(ctx, more)}</details>`
+      : "")
+  );
+}
+
 export function buildTopicPages(ctx, pages) {
   const { topicFiles, entities } = ctx;
   for (const f of topicFiles) {
@@ -23,7 +36,9 @@ export function buildTopicPages(ctx, pages) {
       bills.length ? "## Bills {#bills}\n\n<!--bills-->\n" : "",
     ];
     const text = addCardsMarkdown(e.text, cards.filter(Boolean).join("\n"));
-    p.body = p.render(renderNumberTiles(text), `topics/${f}`).replace("<!--bills-->", () => renderBillRows(ctx, bills));
+    p.body = p
+      .render(renderNumberTiles(text), `topics/${f}`)
+      .replace("<!--bills-->", () => renderTopicBills(ctx, bills));
     Object.assign(p, { summary: e.summary, line: e.summary, seo: e.seo, description: e.description });
     p.sourceFile = `analysis/topics/${f}`;
     const up = entities[e.parent];
