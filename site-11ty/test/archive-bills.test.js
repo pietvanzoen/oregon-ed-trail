@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   buildBillList,
-  buildSessionLists,
   buildStages,
   computeSteps,
+  computeTally,
   filterMainActions,
   findMember,
   findPathStep,
@@ -65,19 +65,31 @@ describe("sessions", () => {
   });
 });
 
-describe("buildSessionLists", () => {
-  it("puts the newest session first, at the tracker's own address, and the rest under their years", () => {
-    const files = {
-      "2025R1.json": { session: "2025R1" },
-      "2027S1.json": { session: "2027S1" },
-      "2027R1.json": { session: "2027R1" },
-    };
-    assert.deepEqual(buildSessionLists(files), [
-      { session: "2027S1", url: "/tools/bills/", title: "Education bills in the 2027 special session 1" },
-      { session: "2027R1", url: "/tools/bills/2027/", title: "Education bills in the 2027 session" },
-      { session: "2025R1", url: "/tools/bills/2025/", title: "Education bills in the 2025 session" },
-    ]);
+describe("computeTally: a session's numbers", () => {
+  const steps = { committee: "2027-02-24", first_chamber: "2027-03-01", second_chamber: "2027-05-01" };
+  const committee = "House Committee on Education";
+  const law = bill({ status: "law", steps });
+  const signed = bill({
+    status: "passed-both",
+    chamber: null,
+    steps,
+    history: acts("Speaker signed.", "President signed."),
   });
+  const vetoed = bill({ status: "stopped", chamber: null, steps, history: acts("Governor vetoed.") });
+  const waiting = bill({ committee });
+  const ended = bill({ status: "stopped", committee, history: acts("In committee upon adjournment.") });
+  const say = (...bills) => computeTally(bills, stages).map((x) => x.say);
+  it("says during a session how many are law, with the Governor and waiting for a first hearing", () =>
+    assert.deepEqual(say(law, signed, waiting, waiting, vetoed), [
+      "1 of 5 bills is law",
+      "1 is with the Governor",
+      "2 are waiting for a first hearing",
+    ]));
+  it("says after it how many became law, were vetoed and stopped, which add up to all of them", () =>
+    assert.deepEqual(say(law, vetoed, ended, ended), ["1 of 4 bills became law", "1 was vetoed", "2 stopped"]));
+  it("counts the bills the Governor still has once the Legislature adjourns", () =>
+    assert.deepEqual(say(law, signed, ended), ["1 of 3 bills became law", "1 could still become law", "1 stopped"]));
+  it("leaves out a zero, except for laws", () => assert.deepEqual(say(ended), ["0 of 1 bill became law", "1 stopped"]));
 });
 
 describe("computeSteps: the four steps in the order the bill travels", () => {

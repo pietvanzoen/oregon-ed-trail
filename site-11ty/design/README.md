@@ -83,20 +83,20 @@ with a dashed Muted border and its label under it. The `rule` is a 2px dashed In
 it never runs through text. A key under the plot names the shapes. Below 720px of figure width the plot gives way to the
 dated list (tentative and expected items get a dashed left edge).
 
-Bills tracker (`.bill-*`, `/tools/bills/`; `adr/20261226-1256-bills-tracker-pages.md`): the search box and filters, then three cards with the
-steps of the How a bill becomes law diagram (First chamber, Second chamber, Final steps), side by side from 640px of column width and stacked below it.
-A step is a 36px Blue ring with its icon, its name as an underlined link and its number of bills; a step with none is grey and not a link, and shrinks to
-a 14px ring when the cards stack. Under a dashed line, in Muted: Past the deadline and Stopped, where bills leave the route during a session. Once the Legislature
-adjourns, each stopped bill counts at the step where it stopped, or under Stopped while another bill still waits at that step. A filter hides the steps and cards with no match. The list below has a card per step, those
-furthest along first (law first once the session is over). A row is the number (link), grey topic tags, the
+Bills tracker (`.bill-*`, `/tools/bills/`; `adr/20261226-1256-bills-tracker-pages.md`): the sessions page has a card per session, newest
+first: its name (link), length, numbers at 30px Deep blue over a Muted label, and a link to its school funding bills. A session's list opens with those numbers
+as one sentence, then the search box, the filters and a card per step, those furthest along first (law first once the session is over). Bills by step, the side card,
+counts the steps of the How a bill becomes law diagram: a 28px Blue ring with its icon, the name as an underlined link and the number of bills; a step with none
+is Muted, not a link, with a 12px ring. In Muted under them: Past the deadline and Stopped, where bills leave the route during a session. Once the Legislature
+adjourns, each stopped bill counts at the step where it stopped, or under Stopped while another bill still waits at that step. A filter hides the steps with no match.
+When the columns stack, the card is a closed row above the list. A row is the number (link), grey topic tags, the
 summary at 17px, a Muted line of facts and the four steps (Committee, first chamber, second chamber, Governor). A step's mark
 says its state by shape as well as colour, with the state in words for screen readers: Blue circle with a tick (done), thick
 Deep blue ring (now here), Muted square with a bar (stopped here), white square with an exclamation mark (past the
 deadline) and an empty circle (not reached). A bill both chambers passed in versions they never agreed on has three ticks and no stop
 mark: it stopped between steps, and the line beside the pill says where. These are progress marks, not icons, so the no-ticks rule above doesn't
 apply. A bill page opens with a status card (pill, the steps at 34px with dates, last action, what's next), then In
-short when we've written one. A group shows six bills until "Show all". A Sessions card opens the side column
-(when the columns stack, one plain line of links right under the title), and the Tools page lists earlier sessions under the newest as a topic's parts are. On phones the steps go under the text.
+short when we've written one. A group shows six bills until "Show all". On phones the steps go under the text.
 
 Sankey (`.sk-*`, `kind: sankey`; `adr/20261216-2324-sankey-visuals.md`): Deep blue 12px nodes, bands in Deep blue at 28%
 opacity, widths to one scale with a 1px minimum; 14px labels (600) with the amount (400) under them, on a Ground halo.

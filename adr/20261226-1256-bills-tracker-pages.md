@@ -9,15 +9,15 @@ page for every bill, that only funding bills get our own summary, that "Past the
 bill's address carries its session, because numbers start again each session.
 
 ## Decision
-- **Addresses:** the newest session's list is `/tools/bills/`; an older session's moves to `/tools/bills/<year>/`. A bill
-  is always at `/tools/bills/<year>/<bill>/`, so its address never changes. The lists link to each other from a Sessions card, which
-  names each regular session as short or long. The year decides that (Oregon Constitution, Article IV, section 10), so it isn't stored.
+- **Addresses:** `/tools/bills/` is a page of the sessions with each one's numbers; a session's list is `/tools/bills/<year>/` and a
+  bill `/tools/bills/<year>/<bill>/`, so no address changes when a new session starts. The breadcrumbs lead back through them (the maintainer's choice).
+  The sessions page names a regular session as short or long. The year decides that (Oregon Constitution, Article IV, section 10), so it isn't stored.
 - **Funding bills:** a bill whose summary names the State School Fund, or that is in `analysis/bills.csv`. In 2025 that is 15 bills.
 - **Our text** is only for the few funding bills that matter most (the maintainer's choice, Dec. 26): each one has to be written, read and
   kept up when the bill changes. It is one Markdown file per bill, `analysis/bills/<session>-<bill>.md`, checked for citations like the rest of
   `analysis/`. A file whose bill, or a related bill, isn't on the list fails the build.
-- **Steps:** the list opens with the steps of the How a bill becomes law diagram on three cards, and is grouped by them (the
-  maintainer's choice). A step's count and its group always hold the same bills. Agreement on amendments and the presiding officers' signatures
+- **Steps:** the list is grouped by the steps of the How a bill becomes law diagram, and a side card counts them (the
+  maintainer's choice, over three cards at the top, which pushed the bills off the first screen). A step's count and its group always hold the same bills. Agreement on amendments and the presiding officers' signatures
   share a step, because the records don't always show which one a bill waits for. Once the Legislature adjourns, a stopped
   bill is grouped by where it stopped, even while the Governor still has others, unless another bill still waits at the same step: one "Stopped" group held 241 of 2025's 290 bills.
 - **Search:** bill pages are in the site search as a fifth kind, Bills. The list has its own search and filters.
@@ -31,6 +31,8 @@ bill's address carries its session, because numbers start again each session.
 ## Options weighed
 - **A page per bill (chosen):** each bill can be linked, searched and shared. It adds about 290 pages a session: the build goes
   from 3.3 to 4 seconds, `_site/` from 12 to 20 MB, the search index from 1.3 to 2.9 MB in all (a search loads only the parts it needs).
+- **The newest session's list at `/tools/bills/`:** one click fewer, but its address moves when the next session starts, and every list
+  needs links to the others.
 - **Bills opening inside the list:** one page, but no address for a bill and nothing for topics to link to.
 - **Keeping bill pages out of site search:** a smaller index, but a reader who types "HB 2953" would find only pages that
   mention it.

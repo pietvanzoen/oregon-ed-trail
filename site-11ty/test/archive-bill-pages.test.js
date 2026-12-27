@@ -2,7 +2,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { buildBillPages } from "../src/_includes/archive/pages/bills.js";
-import { renderBillsEntry } from "../src/_includes/archive/pages/tools.js";
 
 const bill = (b) => ({
   bill: "HB1",
@@ -54,48 +53,60 @@ const build = (ctx = {}) => {
 const headings = (p) => [...p.body.matchAll(/<h2>(.*?)<\/h2>/g)].map((m) => m[1]);
 
 describe("bill pages: addresses", () => {
-  it("puts the newest session's list at /tools/bills/, an older one's under its year, and the session in every bill's", () =>
+  it("puts the sessions at /tools/bills/, each session's list under its year, and the session in every bill's", () =>
     assert.deepEqual(Object.keys(build()).sort(), [
       "/tools/bills/",
       "/tools/bills/2025/",
       "/tools/bills/2025/hb-1/",
       "/tools/bills/2025/sb-20/",
+      "/tools/bills/2027/",
       "/tools/bills/2027/hb-1/",
     ]));
-  it("links each session's list to the others", () => {
+  it("leads a list's breadcrumb to the sessions, and a bill's to its own session's list too", () => {
     const pages = build();
-    const links = (url) => [...pages[url].sideTop.matchAll(/<li>(.*?)<\/li>/g)].map((m) => m[1]);
-    assert.deepEqual(links("/tools/bills/"), [
-      '<strong aria-current="page">2027 (long)</strong>',
-      '<a href="/tools/bills/2025/">2025 (long)</a>',
-    ]);
-    assert.deepEqual(links("/tools/bills/2025/"), [
-      '<a href="/tools/bills/">2027 (long)</a>',
-      '<strong aria-current="page">2025 (long)</strong>',
+    assert.deepEqual(pages["/tools/bills/2025/"].crumbs.at(-1), ["Bills", "/tools/bills/"]);
+    assert.deepEqual(pages["/tools/bills/2025/hb-1/"].crumbs.slice(-2), [
+      ["Bills", "/tools/bills/"],
+      ["2025 session", "/tools/bills/2025/"],
     ]);
   });
-  it("names the session in the title and in the Sessions card, even when it is the only one", () => {
-    const one = build({ billStatus: { "2025R1.json": base.billStatus["2025R1.json"] } })["/tools/bills/"];
-    assert.equal(one.title, "Education bills in the 2025 session");
-    assert.match(one.body.split('id="how-h"')[1], /This is a long session: in odd-numbered years .* up to 160 days/);
-    assert.match(one.sideTop, /<li><strong aria-current="page">2025 \(long\)<\/strong><\/li><\/ul>/);
+});
+
+describe("bill pages: the sessions", () => {
+  const cards = (p) => p.body.split("<section").slice(1, -1);
+  it("lists every session, newest first, with its length and its numbers", () => {
+    const [now, past, ...rest] = cards(build()["/tools/bills/"]);
+    assert.equal(rest.length, 0);
+    assert.match(
+      now,
+      /<a href="\/tools\/bills\/2027\/">2027 session<\/a>.*Long session, up to 160 days · Updated March 1, 2027/,
+    );
+    assert.match(now, /<strong>1<\/strong> bill<.*<strong>1<\/strong> waiting for a first hearing/);
+    assert.match(past, /2025 session<\/a><\/h2><p class="box-note">Long session, up to 160 days<\/p>/);
+    assert.match(past, /<strong>2<\/strong> bills<.*<strong>0<\/strong> became law<.*<strong>2<\/strong> stopped/);
   });
-  it("says how fresh the list is at the top only while a bill can still move, and always at the bottom", () => {
+  it("gives a special session no length, and links the school funding bills when there are any", () => {
+    const bills = [bill({ catch_line: "Raises the State School Fund." })];
+    const file = { session: "2025S1", refreshed: "2025-12-25", bills };
+    const [card] = cards(build({ billStatus: { "2025S1.json": file } })["/tools/bills/"]);
+    assert.doesNotMatch(card, /box-note/);
+    assert.match(card, /href="\/tools\/bills\/2025s1\/\?show=funding">See the school funding bills \(1\)/);
+    assert.doesNotMatch(cards(build()["/tools/bills/"])[0], /show=funding/);
+  });
+  it("sums up a session in a sentence on its list, linking the numbers that match one group", () => {
     const pages = build();
-    const parts = (url) => pages[url].body.split('id="how-h"').map((x) => /class="bill-asof">Updated /.test(x));
-    assert.deepEqual(parts("/tools/bills/"), [true, true]);
-    assert.deepEqual(parts("/tools/bills/2025/"), [false, true]);
+    const tally = (url) => pages[url].body.match(/<p class="bill-tally">(.*?)<\/p>/)[1];
+    assert.equal(tally("/tools/bills/2025/"), "0 of 2 bills became law and 2 stopped.");
+    assert.equal(
+      tally("/tools/bills/2027/"),
+      '0 of 1 bill are law and <a href="#first-hearing">1 is waiting for a first hearing</a>.',
+    );
   });
-  it("lists the newest session on the Tools page, with earlier ones under it when there are any", () => {
-    const both = renderBillsEntry(base.billStatus);
-    assert.match(both, /^<li><a class="list-link" href="\/tools\/bills\/">Education bills in the 2027 session<\/a>/);
-    assert.match(both, /Earlier sessions<\/p><ul class="parts".*<a href="\/tools\/bills\/2025\/">2025 session<\/a>/);
-    assert.doesNotMatch(renderBillsEntry({ "2025R1.json": base.billStatus["2025R1.json"] }), /Earlier sessions/);
-  });
-  it("leads a bill's breadcrumb to its own session's list", () => {
+  it("says how fresh a list is at the top only while a bill can still move, and always at the bottom", () => {
     const pages = build();
-    assert.equal(pages["/tools/bills/2025/hb-1/"].crumbs.at(-1)[1], "/tools/bills/2025/");
-    assert.equal(pages["/tools/bills/2027/hb-1/"].crumbs.at(-1)[1], "/tools/bills/");
+    const count = (url) => pages[url].body.match(/class="bill-asof">Updated /g).length;
+    assert.equal(count("/tools/bills/2027/"), 2);
+    assert.equal(count("/tools/bills/2025/"), 1);
   });
 });
 
@@ -174,7 +185,7 @@ describe("bill pages: what a bill's records and ours add", () => {
     assert.doesNotMatch(text, /something else/);
   });
   it("offers only the filters that match a bill", () => {
-    const list = pages["/tools/bills/"].body;
+    const list = pages["/tools/bills/2025/"].body;
     assert.deepEqual(
       [...list.matchAll(/data-filter="(\w+)"/g)].map((m) => m[1]),
       ["house", "senate"],
@@ -194,26 +205,27 @@ describe("bill pages: what stops the build", () => {
     ));
 });
 
-describe("bill pages: the path's cards", () => {
+describe("bill pages: the path's steps", () => {
   const file = { ...base.billStatus["2027R1.json"], bills: [] };
   const read = (...statuses) => {
     file.bills = statuses.map((status, i) => bill({ bill: `HB${i}`, status, history: [] }));
-    const { body } = build({ billStatus: { "2027R1.json": file } })["/tools/bills/"];
+    const { body, sideTop } = build({ billStatus: { "2027R1.json": file } })["/tools/bills/2027/"];
     return {
       body,
-      totals: [...body.matchAll(/<span class="bill-total">(.*?)<\/span>/g)].map((m) => m[1]),
-      links: [...body.matchAll(/<a href="#([\w-]+)"><span class="bill-dot">/g)].map((m) => m[1]),
+      sideTop,
+      totals: [...sideTop.matchAll(/<span class="bill-total">(.*?)<\/span>/g)].map((m) => m[1]),
+      links: [...sideTop.matchAll(/<a href="#([\w-]+)"><span class="bill-dot">/g)].map((m) => m[1]),
     };
   };
-  it("counts each card's bills and links only the steps that have any, each to its group", () => {
+  it("counts each part's bills and links only the steps that have any, each to its group", () => {
     const { body, totals, links } = read("hearing", "hearing", "past-deadline", "law", "stopped");
     assert.deepEqual(totals, ["3 bills", "0 bills", "2 bills"]);
     assert.deepEqual(links, ["first-hearing", "first-deadline", "final-law", "final-stopped"]);
     for (const id of links) assert.match(body, new RegExp(`<section [^>]*id="${id}"`));
   });
   it("has no Stopped or Past the deadline step once the session is over", () => {
-    const { body, links } = read("law", "stopped");
+    const { sideTop, links } = read("law", "stopped");
     assert.deepEqual(links, ["first-hearing", "final-law"]);
-    assert.doesNotMatch(body, /Past the deadline|Stopped<\/span>/);
+    assert.doesNotMatch(sideTop, /Past the deadline|Stopped<\/span>/);
   });
 });

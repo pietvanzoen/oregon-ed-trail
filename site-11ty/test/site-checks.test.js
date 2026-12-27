@@ -16,6 +16,7 @@ test("findBrokenLinks: resolves root and relative links, skips outside links and
   const html = [
     '<a href="/topics/">',
     '<a href="/topics/a/#x">',
+    '<a href="/topics/a/?show=x">',
     '<a href="../">',
     '<a href="a/">',
     '<a href="/assets/site.css">',

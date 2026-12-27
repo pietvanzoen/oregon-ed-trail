@@ -2,6 +2,7 @@
 // The bills tracker's logic: what a bill's record in analysis/data/bill_status/<session>.json (written by
 // tools/olis_bills.py) says in words. pages/bills.js turns it into pages. Tested in test/archive-bills.test.js.
 
+import { formatBills } from "../../assets/bill-filter-core.js";
 import { formatApDate } from "./format.js";
 
 export const LIST = "/tools/bills/";
@@ -154,17 +155,9 @@ export function getSessionLength(session) {
   const odd = Number(session.slice(0, 4)) % 2 === 1;
   return odd ? { name: "long", years: "odd", days: 160 } : { name: "short", years: "even", days: 35 };
 }
-// analysis/data/bill_status/'s files, newest session first ("2027S1", a special session, sorts after "2027R1"). The
-// newest has the tracker's own address, so a link to it always shows the latest session
-export function buildSessionLists(files) {
-  return Object.values(files)
-    .map((f) => f.session)
-    .sort((a, b) => b.localeCompare(a))
-    .map((session, i) => ({
-      session,
-      url: i ? `${LIST}${getSessionSlug(session)}/` : LIST,
-      title: `Education bills in the ${formatSession(session)}`,
-    }));
+// A session's own list. /tools/bills/ is the page that links them all
+export function getListUrl(session) {
+  return `${LIST}${getSessionSlug(session)}/`;
 }
 export function formatBillNumber(id) {
   return id.replace(/^([A-Z]+)/, "$1 ");
@@ -406,6 +399,47 @@ export function buildBillList({ session, refreshed, bills }, rows, stages, today
   return [...order, "final-stopped"]
     .filter((id) => at.has(id))
     .map((id) => ({ id, bills: at.get(id), ...formatGroup(id, at.get(id)) }));
+}
+
+// The numbers that sum up a session: { n, label, say } in the order they read, label for a number on its own and say for
+// a sentence; group is the id of the step's group that holds those bills
+export function computeTally(bills, stages) {
+  const at = (id) => bills.filter((b) => findPathStep(b, stages) === id).length;
+  const be = (n) => (n === 1 ? "is" : "are");
+  const law = at("final-law");
+  if (!isOver(bills, stages)) {
+    const governor = bills.filter((b) => !isFinished(b) && findPathStep(b, stages) === "final-governor").length;
+    const hearing = bills.filter((b) => !isFinished(b) && findPathStep(b, stages) === "first-hearing").length;
+    return [
+      {
+        n: law,
+        label: "law so far",
+        group: "final-law",
+        say: `${law} of ${formatBills(bills.length)} ${be(law)} law`,
+      },
+      {
+        n: governor,
+        label: "with the Governor",
+        group: "final-governor",
+        say: `${governor} ${be(governor)} with the Governor`,
+      },
+      {
+        n: hearing,
+        label: "waiting for a first hearing",
+        group: "first-hearing",
+        say: `${hearing} ${be(hearing)} waiting for a first hearing`,
+      },
+    ].filter((x, i) => !i || x.n);
+  }
+  const vetoed = bills.filter((b) => b.status === "stopped" && isVetoed(b)).length;
+  const open = bills.filter((b) => !isFinished(b)).length;
+  const stopped = bills.length - law - vetoed - open;
+  return [
+    { n: law, label: "became law", group: "final-law", say: `${law} of ${formatBills(bills.length)} became law` },
+    { n: open, label: "could still become law", say: `${open} could still become law` },
+    { n: vetoed, label: "vetoed", group: "final-governor", say: `${vetoed} ${vetoed === 1 ? "was" : "were"} vetoed` },
+    { n: stopped, label: "stopped", say: `${stopped} stopped` },
+  ].filter((x, i) => !i || x.n);
 }
 
 // analysis/bills/<id>.md, our own text on a funding bill: a name, two cited sections and the numbers of related bills

@@ -25,8 +25,9 @@ import { countText } from "./list-core.js";
     shown: 0,
   }));
 
-  // the path's cards: while a filter is on, only the steps with a match show
-  const cards = [...document.querySelectorAll(".bill-cards > section")].map((card) => ({
+  // the path's parts: while a filter is on, only the steps with a match show
+  const path = document.querySelector(".bill-path");
+  const cards = [...path.querySelectorAll("section")].map((card) => ({
     card,
     total: card.querySelector(".bill-total"),
     none: [...card.querySelectorAll(".is-none")],
@@ -87,6 +88,21 @@ import { countText } from "./list-core.js";
       update();
       if (!g.open) g.more.scrollIntoView({ block: "center" }); // the button, still focused, moved up with the rows it hid
     });
+  // one column: the steps sit closed above the list, not in the side column that would come after it
+  const side = path.parentElement;
+  const narrow = matchMedia("(max-width:900px)");
+  function setPath() {
+    if (narrow.matches) box.after(path);
+    else side.prepend(path);
+    path.querySelector("details").open = !narrow.matches;
+    path.classList.add("is-placed");
+  }
+  narrow.addEventListener("change", setPath);
+  setPath();
+
+  // a link from the sessions page can turn a filter on: ?show=funding
+  const show = new URLSearchParams(location.search).get("show");
+  filters.find((b) => b.dataset.filter === show)?.setAttribute("aria-pressed", "true");
   box.hidden = false;
   update();
 })();

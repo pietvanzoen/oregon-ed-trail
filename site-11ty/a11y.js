@@ -10,9 +10,8 @@ import { AXE_TAGS, buildPageUrls, formatReport, getFilePath } from "./a11y-core.
 const AXE = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 const ORIGIN = "http://site.test";
 
-// The finished 2025 session's bills list: it moves here from /tools/bills/ once a newer session has bills, and a new session
-// starts with too few bills for a filter or "Show all"
-const BILLS_2025 = existsSync("_site/tools/bills/2025/index.html") ? "/tools/bills/2025/" : "/tools/bills/";
+// The finished 2025 session's bills list: a new session starts with too few bills for a filter or "Show all"
+const BILLS_2025 = "/tools/bills/2025/";
 
 // The states a page script makes, which a scan of the built HTML can't reach. Add one when a page gains a control,
 // card or view (.claude/rules/code.md, "Linters"). Each runs at desktop and phone width.

@@ -1,5 +1,6 @@
 // pattern: functional core
-// The bills tracker (/tools/bills/): a list of each session's education bills grouped by step, and a page for every bill.
+// The bills tracker: the sessions (/tools/bills/), each session's education bills grouped by step (/tools/bills/2026/)
+// and a page for every bill.
 // The logic is in ../bills.js; the data in analysis/data/bill_status/ and, for the bills we write about, analysis/bills/.
 
 import { formatBills, formatShowAll, SHOWN } from "../../../assets/bill-filter-core.js";
@@ -7,10 +8,10 @@ import { escapeHtml } from "../../../assets/html.js";
 import { renderIcon } from "../../icons.js";
 import {
   buildBillList,
-  buildSessionLists,
   buildStages,
   CHAMBER,
   computeSteps,
+  computeTally,
   filterMainActions,
   findMember,
   formatBillNumber,
@@ -20,6 +21,7 @@ import {
   formatNext,
   formatSession,
   formatWhere,
+  getListUrl,
   getMechanisms,
   getSessionLength,
   getSessionSlug,
@@ -37,7 +39,7 @@ import { Page } from "../page.js";
 const ALERTS = "https://www.oregonlegislature.gov/citizen_engagement/Pages/e-Subscribe.aspx";
 
 function getBillUrl(session, id) {
-  return `${LIST}${getSessionSlug(session)}/${id.replace(/(\d+)/, "-$1").toLowerCase()}/`;
+  return `${getListUrl(session)}${id.replace(/(\d+)/, "-$1").toLowerCase()}/`;
 }
 function getOlisUrl(session, id) {
   return `https://olis.oregonlegislature.gov/liz/${session}/Measures/Overview/${id}`;
@@ -110,7 +112,8 @@ function renderGroup(t, p, { id, heading, note, icon, quiet, bills }) {
   );
 }
 
-// The cards that count the bills at each step of the path and link to each step's group
+// The side card that counts the bills at each step of the path and links to each step's group. bills.js moves it above
+// the list on phones, closed
 function renderPath(groups, over) {
   const done = groups.every((g) => g.bills.every(isFinished));
   const ended = `Where bills ${done ? "stopped" : "stopped or are waiting"}, and how many became law`;
@@ -121,14 +124,30 @@ function renderPath(groups, over) {
     const mark = isOff ? "is-quiet" : "is-none";
     return `<li class="${n && !isOff ? "" : mark}">${n ? `<a href="#${id}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
   };
-  const cards = PATH.map(({ id, name, steps, off }) => {
+  const parts = PATH.map(({ id, name, steps, off }) => {
     const items = (set) => Object.entries(set).map(([key, s]) => [`${id}-${key}`, s]);
     const left = items(off).filter(([k]) => count(k));
     const total = [...items(steps), ...left].reduce((n, [k]) => n + count(k), 0);
     const list = (set, isOff) => set.map(([k, s]) => step(k, s, isOff)).join("");
-    return `<section class="box" aria-labelledby="path-${id}"><h2 id="path-${id}">${name} <span class="bill-total">${formatBills(total)}</span></h2><ol>${list(items(steps), false)}</ol>${left.length ? `<ul>${list(left, true)}</ul>` : ""}</section>`;
+    return `<section aria-labelledby="path-${id}"><h3 id="path-${id}">${name} <span class="bill-total">${formatBills(total)}</span></h3><ol>${list(items(steps), false)}</ol>${left.length ? `<ul>${list(left, true)}</ul>` : ""}</section>`;
   });
-  return `<nav class="bill-path" aria-labelledby="path-h"><p><strong id="path-h">${over ? ended : "How many bills are waiting at each step"}</strong> <a href="/visuals/how-a-bill-moves/">How a bill becomes law</a></p><div class="bill-cards">${cards.join("")}</div></nav>`;
+  return (
+    `<nav class="box side-box side-top bill-path" aria-labelledby="path-h"><details open><summary><h2 class="side-title" id="path-h">Bills by step</h2></summary>` +
+    `<p class="bill-path-note">${over ? ended : "How many bills are waiting at each step"}</p>${parts.join("")}<p class="bill-path-note"><a href="/visuals/how-a-bill-moves/">How a bill becomes law</a></p></details></nav>`
+  );
+}
+
+// "10 of 19 bills became law and 9 stopped.", each number linked when one group below holds exactly those bills
+function renderTally(t) {
+  const { groups, stages } = t;
+  const facts = computeTally(
+    groups.flatMap((g) => g.bills),
+    stages,
+  ).map(({ n, group, say }) =>
+    groups.some((g) => g.id === group && g.bills.length === n) ? `<a href="#${group}">${say}</a>` : say,
+  );
+  const last = facts.pop();
+  return `<p class="bill-tally">${facts.length ? `${facts.join(", ")} and ${last}` : last}.</p>`;
 }
 
 // The filters that match at least one bill: none changed in the past week once a session is over
@@ -151,59 +170,84 @@ function renderFilters(bills) {
   );
 }
 
-// The side card that links the sessions' lists
-function renderSessionsBox(lists, session) {
-  const li = lists.map((s) => {
-    const length = getSessionLength(s.session);
-    const name = length ? `${getSessionSlug(s.session)} (${length.name})` : formatSession(s.session);
-    return `<li>${s.session === session ? `<strong aria-current="page">${name}</strong>` : `<a href="${s.url}">${name}</a>`}</li>`;
+function buildListPage(t) {
+  const { ctx, session, stages, groups, file } = t;
+  const name = formatSession(session);
+  const id = `tool:bills-${getSessionSlug(session)}`;
+  const p = new Page(ctx, id, getListUrl(session), `Education bills in the ${name}`);
+  const bills = groups.flatMap((g) => g.bills);
+  const updated = `Updated ${formatApDate(file.refreshed)}`;
+  p.body =
+    renderTally(t) +
+    // how fresh the list is matters at the top only while a bill can still move
+    (bills.every(isFinished) ? "" : `<p class="bill-asof">${updated}</p>`) +
+    renderFilters(bills) +
+    groups.map((g) => renderGroup(t, p, g)).join("") +
+    `<p class="bill-asof">${updated}, from the Legislature's records. <a href="${LIST}#how-h">How bills get on this list</a></p>`;
+  p.refs.add("visual:how-a-bill-moves");
+  Object.assign(p, {
+    sourceFile: [`analysis/data/bill_status/${session}.json`, "tools/olis_bill_list.csv"],
+    seo: `Oregon education bills, ${name}`,
+    description: `Every education bill in the Oregon Legislature's ${name}, grouped by step: where each one is, its last action and how far it got.`,
+    crumbs: [
+      ["Home", "/"],
+      ["Tools", "/tools/"],
+      ["Bills", LIST],
+    ],
+    module: "bills",
+    sideTop: renderPath(groups, isOver(bills, stages)),
   });
-  return `<nav class="box side-box side-top bill-sessions" aria-labelledby="ses"><h2 class="side-title" id="ses">Sessions</h2><ul class="side-list">${li.join("")}</ul></nav>`;
+  return p;
 }
 
-// How long the session could last: why a short session's list is so much shorter than a long one's
-function renderSessionLength(p, session) {
+// ------------------------------------------------------------- the sessions
+
+function renderSessionCard({ session, stages, groups, file }) {
+  const bills = groups.flatMap((g) => g.bills);
   const length = getSessionLength(session);
-  if (!length) return "";
-  const { name, years, days } = length;
-  return p.render(
-    `This is a ${name} session: in ${years}-numbered years the Legislature can meet for up to ${days} days, unless two-thirds of each chamber votes for more time. [SRC:legislature/constitution/oregon-constitution.html]`,
-    "bills.csv",
+  const url = getListUrl(session);
+  const id = `s-${getSessionSlug(session)}`;
+  const stats = [{ n: bills.length, label: bills.length === 1 ? "bill" : "bills" }, ...computeTally(bills, stages)];
+  const funding = bills.filter((b) => b.funding).length;
+  const notes = [
+    length && `${length.name === "long" ? "Long" : "Short"} session, up to ${length.days} days`,
+    !bills.every(isFinished) && `Updated ${formatApDate(file.refreshed)}`,
+  ].filter(Boolean);
+  return (
+    `<section class="box bill-session" aria-labelledby="${id}"><h2 id="${id}"><a href="${url}">${formatSession(session)}</a></h2>` +
+    (notes.length ? `<p class="box-note">${notes.join(" · ")}</p>` : "") +
+    `<ul class="bill-stats">${stats.map(({ n, label }) => `<li><strong>${n}</strong> ${label}</li>`).join("")}</ul>` +
+    (funding ? `<p><a href="${url}?show=funding">See the school funding bills (${funding})</a></p>` : "") +
+    `</section>`
   );
 }
 
-function buildListPage(t, lists) {
-  const { ctx, session, groups, file } = t;
-  const { url, title } = lists.find((s) => s.session === session);
-  const newest = url === LIST;
-  const p = new Page(ctx, newest ? "tool:bills" : `tool:bills-${getSessionSlug(session)}`, url, title);
-  const bills = groups.flatMap((g) => g.bills);
-  const over = isOver(bills, t.stages);
+// /tools/bills/: every session, newest first ("2027S1", a special session, sorts after "2027R1")
+function buildSessionsPage(ctx, sessions) {
+  const p = new Page(ctx, "tool:bills", LIST, "Education bills by session");
   const how = p.render(
-    `The list has every House and Senate bill sent to the House or Senate education committee or to the Ways and Means Education Subcommittee. We add a few others that matter to schools, and leave out bills only about colleges, universities or other agencies. A bill counts as school funding if its summary names the State School Fund, or if we've marked it as changing school funding or how schools are judged. Each bill's place comes from our reading of its history in the Legislature's records.
+    `Each list has every House and Senate bill sent to the House or Senate education committee or to the Ways and Means Education Subcommittee. We add a few others that matter to schools, and leave out bills only about colleges, universities or other agencies. A bill counts as school funding if its summary names the State School Fund, or if we've marked it as changing school funding or how schools are judged. Each bill's place comes from our reading of its history in the Legislature's records.
+
+A short session has fewer bills. In even-numbered years the Legislature can meet for up to ${getSessionLength("2026R1").days} days and in odd-numbered years for up to ${getSessionLength("2025R1").days}, unless two-thirds of each chamber votes for more time [SRC:legislature/constitution/oregon-constitution.html].
 
 Want an email when a bill moves? The Legislature has [free bill alerts](${ALERTS}).`,
     "bills.csv",
   );
-  const updated = `Updated ${formatApDate(file.refreshed)}`;
   p.body =
-    // how fresh the list is matters at the top only while a bill can still move
-    (bills.every(isFinished) ? "" : `<p class="bill-asof">${updated}</p>`) +
-    renderFilters(bills) +
-    renderPath(groups, over) +
-    groups.map((g) => renderGroup(t, p, g)).join("") +
-    `<section class="box" aria-labelledby="how-h"><h2 id="how-h">How bills get on this list</h2>${how}${renderSessionLength(p, session)}<p class="bill-asof">${updated}, from the Legislature's records</p></section>`;
-  p.refs.add("visual:how-a-bill-moves");
+    [...sessions]
+      .sort((a, b) => b.session.localeCompare(a.session))
+      .map(renderSessionCard)
+      .join("") +
+    `<section class="box" aria-labelledby="how-h"><h2 id="how-h">How bills get on these lists</h2>${how}</section>`;
   Object.assign(p, {
-    sourceFile: [`analysis/data/bill_status/${session}.json`, "tools/olis_bill_list.csv"],
-    seo: newest ? "Oregon education bill tracker" : `Oregon education bills, ${formatSession(session)}`,
-    description: `Every education bill in the Oregon Legislature's ${formatSession(session)}, grouped by step: where each one is, its last action and how far it got.`,
+    sourceFile: ["analysis/data/bill_status", "tools/olis_bill_list.csv"],
+    seo: "Oregon education bill tracker",
+    description:
+      "Every education bill in the Oregon Legislature, by session: how many became law, how many stopped, and where each one is.",
     crumbs: [
       ["Home", "/"],
       ["Tools", "/tools/"],
     ],
-    module: "bills",
-    sideTop: renderSessionsBox(lists, session),
   });
   return p;
 }
@@ -342,7 +386,7 @@ function renderStatusBox(t, b) {
   );
 }
 
-function buildBillPage(t, b, listUrl) {
+function buildBillPage(t, b) {
   const { ctx, session, texts } = t;
   const id = `${session}-${b.bill}`;
   const text = texts[id];
@@ -388,7 +432,8 @@ function buildBillPage(t, b, listUrl) {
     crumbs: [
       ["Home", "/"],
       ["Tools", "/tools/"],
-      ["Bills", listUrl],
+      ["Bills", LIST],
+      [formatSession(session), getListUrl(session)],
     ],
   });
   return p;
@@ -400,7 +445,6 @@ export function buildBillPages(ctx, pages) {
   );
   const stages = buildStages(ctx.billStages);
   const files = Object.values(ctx.billStatus);
-  const lists = buildSessionLists(ctx.billStatus);
   const known = new Set(files.flatMap((f) => f.bills.map((b) => `${f.session}-${b.bill}`)));
   const named = [
     ...Object.keys(texts).map((id) => [`analysis/bills/${id}.md`, id]),
@@ -408,10 +452,11 @@ export function buildBillPages(ctx, pages) {
   ];
   for (const [file, id] of named)
     if (!known.has(id)) throw new Error(`${file}: ${id}: no such bill in analysis/data/bill_status/`);
-  for (const file of files) {
+  const sessions = files.map((file) => {
     const groups = buildBillList(file, ctx.bills, stages, ctx.today);
-    const t = { ctx, file, session: file.session, stages, texts, groups };
-    const list = buildListPage(t, lists);
-    pages.push(list, ...groups.flatMap((g) => g.bills.map((b) => buildBillPage(t, b, list.url))));
-  }
+    return { ctx, file, session: file.session, stages, texts, groups };
+  });
+  pages.push(buildSessionsPage(ctx, sessions));
+  for (const t of sessions)
+    pages.push(buildListPage(t), ...t.groups.flatMap((g) => g.bills.map((b) => buildBillPage(t, b))));
 }
