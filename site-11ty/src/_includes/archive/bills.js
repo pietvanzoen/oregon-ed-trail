@@ -481,14 +481,21 @@ export function parseBillText(file, text) {
   return { name, short, detail, related: related.split(",").flatMap((n) => n.replace(/\s/g, "") || []) };
 }
 
+// Every file of them, by bill: { "2025R1-HB1": { name, ... } }
+export function parseBillTexts(billTexts) {
+  return Object.fromEntries(
+    Object.entries(billTexts).map(([f, text]) => [f.slice(0, -3), parseBillText(`analysis/bills/${f}`, text)]),
+  );
+}
+
 // Every session's bills in one list, the last to move first, for the pages that aren't a session's own: { id, session, b }
-export function buildTrackedBills(billStatus, rows) {
+export function buildTrackedBills(billStatus, rows, today) {
   return Object.values(billStatus)
     .flatMap(({ session, bills }) =>
       bills.map((b) => ({
         id: `${session}-${b.bill}`,
         session,
-        b: { ...b, funding: isFunding(rows, session, b) },
+        b: { ...b, next_meeting: getMeeting(b, today), funding: isFunding(rows, session, b) },
       })),
     )
     .sort((x, y) => (y.b.last_action?.date || "").localeCompare(x.b.last_action?.date || ""));
@@ -496,7 +503,7 @@ export function buildTrackedBills(billStatus, rows) {
 
 // "Voted yes in the House Committee on Education, Feb. 19, 2025", for each committee vote a legislator took on a bill
 const VOTED = { Aye: "Voted yes", Nay: "Voted no" };
-function formatVotes(b, isPerson) {
+function buildVoteFacts(b, isPerson) {
   return b.committee_votes.flatMap(({ committee, date, votes }) =>
     Object.entries(votes)
       .filter(([, names]) => names.some(isPerson))
@@ -509,7 +516,7 @@ export function filterSponsoredBills(tracked, person, people) {
   const role = ({ chief, regular }) =>
     (chief.some(isPerson) && "Chief sponsor") || (regular.some(isPerson) && "Sponsor");
   return tracked
-    .map((t) => ({ ...t, role: role(t.b.sponsors), votes: formatVotes(t.b, isPerson) }))
+    .map((t) => ({ ...t, role: role(t.b.sponsors), votes: buildVoteFacts(t.b, isPerson) }))
     .filter((t) => t.role)
     .sort((x, y) => y.b.funding - x.b.funding);
 }

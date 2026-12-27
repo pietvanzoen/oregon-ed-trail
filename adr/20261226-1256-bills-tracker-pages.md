@@ -12,7 +12,7 @@ bill's address carries its session, because numbers start again each session.
 - **Addresses:** `/tools/bills/` is a page of the sessions with each one's numbers; a session's list is `/tools/bills/<year>/` and a
   bill `/tools/bills/<year>/<bill>/`, so no address changes when a new session starts. The breadcrumbs lead back through them (the maintainer's choice).
   The sessions page names a regular session as short or long. The year decides that (Oregon Constitution, Article IV, section 10), so it isn't stored.
-- **Funding bills:** a bill whose summary names the State School Fund, or that is in `analysis/bills.csv`. In 2025 that is 15 bills.
+- **Funding bills:** a bill whose summary names the State School Fund, or that is in `analysis/bills.csv`. In 2025 that was 15 bills when the pages opened.
 - **Our text** is only for the few funding bills that matter most (the maintainer's choice, Dec. 26): each one has to be written, read and
   kept up when the bill changes. It is one Markdown file per bill, `analysis/bills/<session>-<bill>.md`, checked for citations like the rest of
   `analysis/`. A file whose bill, or a related bill, isn't on the list fails the build.
@@ -22,8 +22,8 @@ bill's address carries its session, because numbers start again each session.
   bill is grouped by where it stopped, even while the Governor still has others, unless another bill still waits at the same step: one "Stopped" group held 241 of 2025's 290 bills.
 - **Search:** bill pages are in the site search as a fifth kind, Bills. The list has its own search and filters.
   Results load 20 at a time: "education" now matches 386 pages, 279 of them bills, and each result is its own file.
-- **Related pages:** bill pages are left out of other pages' Related lists until #600 decides which topics and people show
-  bills. Otherwise a sponsor of 30 bills would get 30 links.
+- **Related pages:** bill pages are left out of the Related lists of topics and people, which list their bills in a section of their own
+  (`20261227-1250-bill-names-link-by-year.md`). Otherwise a sponsor of 30 bills would get 30 links.
 - **Quotes** show on a bill's page when their record names it (`bills`). Matching the number in the quote's context would put a
   2027 quote about 2025's SB 141 on the 2027 session's SB 141.
 - **Accessibility check:** `a11y.js` still scans every page, bill pages included, now four at a time.

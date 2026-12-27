@@ -8,7 +8,6 @@ import { escapeHtml } from "../../../assets/html.js";
 import { renderIcon } from "../../icons.js";
 import {
   buildBillList,
-  buildStages,
   CHAMBER,
   computeSteps,
   computeTally,
@@ -36,7 +35,6 @@ import {
   STATUS,
   sortDocuments,
 } from "../bills.js";
-import { parseBillTexts } from "../entities.js";
 import { formatApAnyDate, formatApDate, truncate } from "../format.js";
 import { Page } from "../page.js";
 
@@ -462,8 +460,7 @@ function buildBillPage(t, b) {
 }
 
 export function buildBillPages(ctx, pages) {
-  const texts = parseBillTexts(ctx.billTexts);
-  const stages = buildStages(ctx.billStages);
+  const { texts, stages } = ctx;
   const files = Object.values(ctx.billStatus);
   const known = new Set(files.flatMap((f) => f.bills.map((b) => `${f.session}-${b.bill}`)));
   const named = [

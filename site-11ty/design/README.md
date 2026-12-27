@@ -124,7 +124,7 @@ Slack and iMessage show them.
 
 Topic page, top to bottom: breadcrumbs; title; **In short** card (blue header bar, white body, 21px text) from the
 topic file's front matter `summary`; **Our analysis** card (the `## Analysis` section, yellow, with
-"Our interpretation, not a source"); **What the documents say** card; **Our calculations** (`## Derived figures`)
+"Our interpretation, not a source"); **What the documents say** card; the generated **Positions on record** and **Bills** cards, when the topic's `mechanisms` have rows; **Our calculations** (`## Derived figures`)
 as tiles when there are at most 4 rows with short values, otherwise a plain table in the card. Side column: "On this
 page", "Related pages" (backlinks, each with its kind's icon, see Icons) and "Terms on this page" (every `glossary.csv` row the page uses, each linking
 to its term page with a preview card; past 10, the rest behind "See N more") cards; on phones, "On this page" goes
@@ -134,13 +134,14 @@ Term page (`/glossary/<slug>/`, often where a search lands): title, the cited de
 (`.readmore`, blue left border): the term's main topic page (the first of its `glossary.csv` `topics`) with that
 page's description, the others under "Also explained in", and a line pointing to a guide (the one that walks through
 the main topic, else the first). Its "Related pages" card is grouped by kind under small uppercase labels (`.side-k`):
-Topics, Guides, Charts and diagrams, People, Terms, Other pages.
+Topics, Guides, Charts and diagrams, People, Terms, Bills (ten, then "See N more"), Other pages.
 
 Person page: back link, name, a white summary card built from `people.csv` (office and district, party, area, the
 2027 role with a "2027" tag), then the profile. People get no prose summary: their card stays factual. Without a
-profile: "We don't have a profile of this person yet. Here's their role and the pages that mention them."
+profile: "We don't have a profile of this person yet." Then **Bills sponsored** for a
+legislator: school funding bills first with their committee votes, the rest behind "Show all N".
 
-Preview card: kind label with icon, title, one or two lines, actions. Desktop: a floating card on hover or focus.
+Preview card: kind label with icon, title, one or two lines (a bill has three: what it does, its stage, its last action), actions. Desktop: a floating card on hover or focus.
 Phone: a bottom sheet on first tap, with a full-width "Open document" / "Open page" button, "Close", and "Archived
 copy" as a text link below when there is one. Topic cards show the topic's `summary`; every other kind is built from
 its data row.

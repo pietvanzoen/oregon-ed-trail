@@ -142,7 +142,7 @@ function renderSideList(li, max) {
 }
 
 function renderRelatedBox(ctx, p) {
-  const ul = (bs) =>
+  const ul = (bs, max = bs.length) =>
     renderSideList(
       bs
         .sort((a, b) => a.title.localeCompare(b.title, "en", { numeric: true }))
@@ -150,14 +150,14 @@ function renderRelatedBox(ctx, p) {
           (b) =>
             `<li><a class="with-i" href="${b.url}" data-card="${b.id}">${renderIcon(getPageIcon(ctx, b.id))}<span>${escapeHtml(b.title)}</span></a></li>`,
         ),
-      bs[0]?.id.startsWith("bill:") ? 10 : bs.length, // a common term is in the summaries of dozens of bills
+      max,
     );
   // A term's page is often where a search lands, so its related pages are grouped, topics first
   const kind = (b) => RELATED_KINDS.findIndex(([k]) => b.id.startsWith(k));
   const list = p.id.startsWith("glossary:")
     ? RELATED_KINDS.map(([, label], i) => [label, p.backlinks.filter((b) => kind(b) === i)])
         .filter(([, bs]) => bs.length)
-        .map(([label, bs]) => `<h3 class="side-k">${label}</h3>${ul(bs)}`)
+        .map(([label, bs]) => `<h3 class="side-k">${label}</h3>${ul(bs, label === "Bills" ? 10 : undefined)}`) // a common term is in dozens of bills' summaries
         .join("")
     : ul(p.backlinks);
   return `<section class="box side-box" aria-labelledby="rel"><h2 class="side-title" id="rel">Related pages</h2>${list}</section>`;

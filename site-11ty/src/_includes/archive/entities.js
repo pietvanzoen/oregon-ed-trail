@@ -9,7 +9,7 @@ import {
   formatWhere,
   getBillUrl,
   getSessionSlug,
-  parseBillText,
+  parseBillTexts,
   STATUS,
 } from "./bills.js";
 import { escapeRegex, formatApDate, toPlainText, toTermSlug, truncate } from "./format.js";
@@ -216,12 +216,6 @@ function buildBillIds(tracked) {
   return ids;
 }
 
-export function parseBillTexts(billTexts) {
-  return Object.fromEntries(
-    Object.entries(billTexts).map(([f, text]) => [f.slice(0, -3), parseBillText(`analysis/bills/${f}`, text)]),
-  );
-}
-
 export function buildRegistry(archive) {
   const { people, topics, topicFiles, guides, guideFiles, glossaryAll, visuals } = archive;
   const entities = {};
@@ -235,7 +229,7 @@ export function buildRegistry(archive) {
 
   const stages = buildStages(archive.billStages);
   const texts = parseBillTexts(archive.billTexts);
-  const tracked = buildTrackedBills(archive.billStatus, archive.bills);
+  const tracked = buildTrackedBills(archive.billStatus, archive.bills, archive.today);
   for (const t of tracked) entities[`bill:${t.id}`] = buildBillEntity(t, stages, texts);
 
   // Analysis file path -> entity id, for backticked references like `people/kotek.md#esf`

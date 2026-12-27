@@ -415,7 +415,7 @@ def main():
                             "positions.csv",
                             "proposals.csv",
                         ):  # pages show a row alone
-                            check_bill_years(f"{rel}:{n}", "\n\n".join(v or "" for v in row.values()), warnings)
+                            check_bill_years(f"{rel}:{n}", "\n\n".join(strings(row)), warnings)
                         for col in (c for c in rd.fieldnames if c.endswith("source")):
                             for m in TAG_RE.finditer(row.get(col) or ""):
                                 check_tag(f"{rel}:{n}", m.group(1), m.group(2))

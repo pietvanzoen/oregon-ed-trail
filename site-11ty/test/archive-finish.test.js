@@ -73,7 +73,7 @@ describe("chart grouping", () => {
 
 describe("bill pages among related pages", () => {
   const bills = Array.from({ length: 12 }, (_, i) =>
-    page(`bill:b${i + 1}`, `HB ${i + 1} (2025)`, ["glossary:t", "topic:a", "person:p"]),
+    page(`bill:b${i + 1}`, `HB ${i + 1} (2025)`, ["glossary:t", "topic:a", "person:p", "visual:x"]),
   );
   const pages = build(bills);
   it("are listed on a term's page, but not on a topic's or a person's, which list bills in a section", () => {
@@ -87,6 +87,8 @@ describe("bill pages among related pages", () => {
     assert.deepEqual(numbers(shown), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
     assert.deepEqual(numbers(more), [11, 12]);
   });
+  it("aren't cut on a chart's page, where kinds share one list", () =>
+    assert.ok(!pages["visual:x"].aside.includes("<summary>See")));
 });
 
 describe("related pages on a term's page", () => {

@@ -60,6 +60,15 @@ it("puts every session's bills in one list, latest action first", () => {
   assert.ok(tracked.every((t) => t.b.funding));
 });
 
+it("drops a meeting that has passed", () => {
+  const status = [
+    { session: "2027R1", bills: [{ ...bill("HB1", "2027-02-01"), next_meeting: { date: "2027-02-03T08:00" } }] },
+  ];
+  const meeting = (today) => buildTrackedBills(status, [], today)[0].b.next_meeting;
+  assert.equal(meeting("2027-02-03").date, "2027-02-03T08:00");
+  assert.equal(meeting("2027-02-05"), null);
+});
+
 describe("a topic's bills", () => {
   it("are the tracked bills on its mechanisms", () => {
     assert.deepEqual(ids(filterTopicBills(ctx, ["ssf"])), ["2026R1-HB1", "2025R1-HB2"]); // HB 9's session isn't tracked

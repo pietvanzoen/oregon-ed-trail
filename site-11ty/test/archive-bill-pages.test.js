@@ -1,6 +1,7 @@
 // The bills tracker's pages (src/_includes/archive/pages/bills.js), on two small made-up sessions
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { buildStages, parseBillTexts } from "../src/_includes/archive/bills.js";
 import { buildBillPages } from "../src/_includes/archive/pages/bills.js";
 
 const bill = (b) => ({
@@ -38,16 +39,15 @@ const base = {
   quotes: [],
   files: [],
   bills: [],
-  billTexts: {},
-  billStages: [{ stage: "ended", pattern: "upon adjournment" }],
+  stages: buildStages([{ stage: "ended", pattern: "upon adjournment" }]),
   billStatus: {
     "2025R1.json": { session: "2025R1", refreshed: "2025-12-25", bills: [bill({}), bill({ bill: "SB20" })] },
     "2027R1.json": { session: "2027R1", refreshed: "2027-03-01", bills: [bill({ status: "hearing", history: [] })] },
   },
 };
-const build = (ctx = {}) => {
+const build = ({ billTexts = {}, ...ctx } = {}) => {
   const pages = [];
-  buildBillPages({ ...base, ...ctx }, pages);
+  buildBillPages({ ...base, texts: parseBillTexts(billTexts), ...ctx }, pages);
   return Object.fromEntries(pages.map((p) => [p.url, p]));
 };
 const headings = (p) => [...p.body.matchAll(/<h2>(.*?)<\/h2>/g)].map((m) => m[1]);

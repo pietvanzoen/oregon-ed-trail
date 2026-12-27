@@ -66,6 +66,10 @@ class CheckCitations(ArchiveTest):
         src = "[SRC:gov/test_page.html]"
         rows = f"term,tooltip,definition,source\nA,Tip,SB 5 (2025) did it,{src}\nB,Tip,SB 5 did it,{src}\n"
         assert warned(rows, "analysis/glossary.csv") == [("analysis/glossary.csv:3", "SB 5")]
+        # a row with a field too many (an unquoted comma) still gets checked
+        assert warned(f"{rows}C,Tip,SB 6 did it,{src},extra\n", "analysis/glossary.csv")[1:] == [
+            ("analysis/glossary.csv:4", "SB 6")
+        ]
 
     def test_people_and_positions(self):
         # people.csv area must be on the member page it cites (zero-width spaces ignored; no page, no check);
