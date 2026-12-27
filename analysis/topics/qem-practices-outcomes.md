@@ -1,6 +1,4 @@
 ---
-title: >
-  What the Quality Education Model is meant to buy
 description: >
   The Quality Education Model prices full funding from a set list of staff and programs, such as smaller
   elementary classes, counselors and summer school.
@@ -11,7 +9,7 @@ summary: >
 group: How much
 parent: quality-education-model
 ---
-# What full funding is meant to buy: the Quality Education Model's practices and outcomes
+# What the Quality Education Model is meant to buy
 
 How the Quality Education Commission links its Quality Education Model to practices in schools and to
 student outcomes, and what research it cites for that link. The dollar figures are in `topics/quality-education-model.md`

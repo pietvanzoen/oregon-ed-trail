@@ -1,6 +1,4 @@
 ---
-title: >
-  The Student Investment Account: what it funds
 description: >
   Student Investment Account grants, on top of regular state school funding, went mostly to staff; state reports
   alone can't show if they changed results.
@@ -13,7 +11,7 @@ order: 2
 mechanisms:
   - student-investment-account
 ---
-# The Student Investment Account: what the money funds and what the Oregon Department of Education reports it did
+# The Student Investment Account: what the money funds
 
 Standing research on what the money buys. Figures copied from sources: `data/sia_spending.csv`.
 Our sums: `derived/sia.csv`. Audits and outside reviews are still to come (#57).

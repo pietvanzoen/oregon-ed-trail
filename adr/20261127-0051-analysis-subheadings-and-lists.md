@@ -1,6 +1,6 @@
 # Long Analysis sections get specific subheadings, paragraphs of at most 5 sentences and lists only for parallel items
 
-Status: accepted (2026-11-27, PR #217)
+Status: accepted (2026-11-27, PR #217). Amended by [20261226-1842-short-subheadings.md](20261226-1842-short-subheadings.md) (subheading length and form)
 
 ## Context
 No rule covered paragraph length, subheadings or bullets inside a topic's `## Analysis`. Seven of eight topic

@@ -59,7 +59,7 @@ white rounded square with a dotted trail in blue ending in a gold dot (see the m
   guide, question, term (glossary), person, chart, diagram (pages without a kind of their own, such as the
   timeline or What's new, keep the topic bookmark); the home page's four entry points decision, dollar,
   share and school; calendar (coming-up date); capitol (an act or vote of the Legislature), signed (an official's signed declaration
-  or order) and trigger (an economic trigger), first on the Education Stability Fund diagram; bill (a bill), hearing (a public hearing), committee (a committee's work session and vote) and law (an Oregon Laws chapter), first on the How a bill moves diagram; stop (a solid grey octagon before each flow stop line, where a path stops; one page, and grey so it doesn't read as a warning, both kept at the maintainer's request); up, down, diff and divide (calculator only, always with a signed
+  or order) and trigger (an economic trigger), first on the Education Stability Fund diagram; bill (a bill), hearing (a public hearing), committee (a committee's work session and vote) and law (an Oregon Laws chapter), first on the How a bill moves diagram; stop (a solid grey octagon before each flow stop line, where a path stops; one page, and grey so it doesn't read as a warning, both kept at the maintainer's request; also on the bills tracker's steps and group heading, and in a stopped bill's status label, white on grey); conferees (members of both chambers in a conference committee), onward (passed both chambers) and clock (past a deadline), on the bills tracker's steps, its group headings and each bill's status label; conferees is also on the How a bill becomes law diagram; up, down, diff and divide (calculator only, always with a signed
   number and its word); reset, send and download (the calculator's Back to current law, Share and CSV buttons, added at the
   maintainer's request on one page); search, chevron and close (controls).
 - **No icon marks a stance, a rating or a judgement**: no ticks, crosses, warning signs, stars, scales or targets,
@@ -82,6 +82,22 @@ borders, months across with Line gridlines. A one-day event is an 11px Deep blue
 with a dashed Muted border and its label under it. The `rule` is a 2px dashed Ink line; labels sit on a white ground so
 it never runs through text. A key under the plot names the shapes. Below 720px of figure width the plot gives way to the
 dated list (tentative and expected items get a dashed left edge).
+
+Bills tracker (`.bill-*`, `/tools/bills/`; `adr/20261226-1256-bills-tracker-pages.md`): the sessions page has a card per session, newest
+first: its name (link), length, numbers at 28px Deep blue over a Muted label, each beside its step's icon in a 40px Blue ring
+(Muted for vetoed and stopped), and a link to its school funding bills. A session's list opens with those
+same numbers, then the search box (search icon inside, except on the narrowest phones), the filters and a card per step, those furthest along first (law first once the session is over). Bills by step, the side card,
+counts the steps of the How a bill becomes law diagram: a 28px Blue ring with its icon, the name as an underlined link and the number of bills; a step with none
+is Muted, not a link, with a 12px ring. In Muted under them: Past the deadline and Stopped, where bills leave the route during a session. Once the Legislature
+adjourns, each stopped bill counts at the step where it stopped, or under Stopped while another bill still waits at that step. A filter hides the steps with no match.
+When the columns stack, the card is a closed row above the list. A row is the number (link), grey topic tags, the
+summary at 17px, a Muted line of facts and the four steps (Committee, first chamber, second chamber, Governor). A step's mark
+says its state by shape as well as colour, with the state in words for screen readers: Blue circle with a tick (done), thick
+Deep blue ring (now here), Muted square with a bar (stopped here), white square with an exclamation mark (past the
+deadline) and an empty circle (not reached). A bill both chambers passed in versions they never agreed on has three ticks and no stop
+mark: it stopped between steps, and the line beside the pill says where. These are progress marks, not icons, so the no-ticks rule above doesn't
+apply. A bill page with no name of ours opens with the Legislature's summary. Then comes a status card (pill, the steps at 34px with dates, how it ended or what's next, last action), then In
+short when we've written one. In its history, the actions that move a bill carry their step's icon and the rest a grey dot. A group shows six bills until "Show all". On phones the steps go under the text.
 
 Sankey (`.sk-*`, `kind: sankey`; `adr/20261216-2324-sankey-visuals.md`): Deep blue 12px nodes, bands in Deep blue at 28%
 opacity, widths to one scale with a 1px minimum; 14px labels (600) with the amount (400) under them, on a Ground halo.
@@ -150,10 +166,11 @@ Search (`search/`, #159): the GOV.UK pattern. A search icon button at the right 
 (phones: next to Menu) opens a white panel under the masthead: "Search Oregon Ed Trail", a large field, a blue button
 and the hint line. The button becomes a white Close tab with an X (`aria-expanded="true"`), focus moves to the field,
 and Escape or Close shuts it. Without JavaScript it's a link to the search page. The search page has its own field,
-the count in a live region, filter pills by kind with counts (All, Topics, People, Terms; the mockup's Documents pill waits until documents are indexed; `aria-current` on the active one; on phones they scroll
+the count in a live region, filter pills by kind with counts (All, Guides, Topics, People, Terms, Bills; the mockup's Documents pill waits until documents are indexed; `aria-current` on the active one; on phones they scroll
 sideways), and one white card per result: kind label with icon, title link, one line (a topic's `summary`, a
 person's office and area, a term's tooltip, else the matching passage with the term highlighted in `#fff4cc`). With no
-results it says so and points to the topic list and Who decides.
+results it says so and points to the topic list and Who decides. Results load 20 at a time; "Show more results" adds the next
+20 and moves focus to the first of them.
 
 Bars (`.viz-*` in `site.css`): `budgeted` is slate, `proposed` blue, `estimate` a pale fill with a deep-blue outline, `broad`
 hatched and `added` dotted; each means something (STYLE.md names the figure kind in the label). `part-1` to `part-4`

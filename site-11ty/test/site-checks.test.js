@@ -16,6 +16,7 @@ test("findBrokenLinks: resolves root and relative links, skips outside links and
   const html = [
     '<a href="/topics/">',
     '<a href="/topics/a/#x">',
+    '<a href="/topics/a/?show=x">',
     '<a href="../">',
     '<a href="a/">',
     '<a href="/assets/site.css">',
@@ -63,6 +64,10 @@ test("toRelativeLinks: root links climb to the site root and name index.html", (
   assert.equal(
     toRelativeLinks(html, "/topics/a/"),
     '<a href="../../index.html">h</a><a href="../../topics/index.html#x">t</a><img src="../../assets/a.png"><a href="//cdn.example.org/">c</a>',
+  );
+  assert.equal(
+    toRelativeLinks('<a href="/topics/?show=x">', "/topics/a/"),
+    '<a href="../../topics/index.html?show=x">',
   );
   // a file URL sits at its folder's depth; the home page links from ./
   assert.equal(toRelativeLinks('<form action="/search/">', "/404.html"), '<form action="./search/index.html">');

@@ -9,6 +9,7 @@ export const KINDS = [
   ["Topic", "Topics", "topic"],
   ["Person", "People", "person"],
   ["Term", "Terms", "glossary"],
+  ["Bill", "Bills", "bill"],
 ];
 
 // A page's kind, from its id ("glossary:adm" is a Term); list pages and one-off pages ("glossary", "quotes") have none
@@ -26,13 +27,16 @@ export function getKind(d) {
   return d.filters.kind?.[0] || "";
 }
 
-export function filterDocs(docs, kind) {
-  return docs.filter((d) => !kind || getKind(d) === kind);
+// total: every result; byKind: Pagefind's own counts, which leave out a kind with none; kinds: each pill's, "" for All
+export function countByKind(total, byKind, kinds) {
+  return Object.fromEntries(kinds.map((k) => [k, k ? byKind[k] || 0 : total]));
 }
 
-// kinds: each pill's kind, "" for All
-export function countByKind(docs, kinds) {
-  return Object.fromEntries(kinds.map((k) => [k, filterDocs(docs, k).length]));
+const PAGE = 20;
+// The page of results from start: where it ends and whether more are left
+export function computePage(total, start) {
+  const end = Math.min(start + PAGE, total);
+  return { end, hasMore: end < total };
 }
 
 // label: the filter pill's text ("Topics"), or "" for all kinds
