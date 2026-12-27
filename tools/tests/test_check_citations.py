@@ -489,6 +489,18 @@ class CheckCitations(ArchiveTest):
         assert "bad-flow.json: arrow a -> nope: no box nope" in out and "unknown NEWS id NEWS-9" in out, out
         assert "bad-flow.json: arrow 'y' has no citation" in out and "renamed.json: id must be 'renamed'" in out, out
 
+    def test_visual_title_length(self):
+        # a chart title may be 120 characters; a longer one warns and doesn't fail
+        self.write("analysis/data/h.csv", "id,amount,source\na,11.36,[SRC:gov/test_page.html]\n")
+        bars = {"kind": "bars", "description": "D", "column": "amount", "unit": "billion"}
+        bars["bars"] = [{"ref": "data/h/a", "label": "2025-27", "group": "Adopted"}]
+        for name, n in (("fits", 120), ("long", 121)):
+            self.write(f"analysis/visuals/{name}.json", json.dumps({"id": name, "title": "t" * n, **bars}))
+        out = self.run_tool("check_citations.py")
+        assert out.returncode == 0, out.stdout
+        assert "visuals/long.json: title is 121 characters, past 120" in out.stdout, out.stdout
+        assert "visuals/fits.json" not in out.stdout, out.stdout
+
     def test_visual_sankey(self):
         # a sankey: nodes in columns, links from a column to a later one, each a row; a middle node's ins match its outs
         self.write(

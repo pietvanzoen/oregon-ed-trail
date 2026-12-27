@@ -27,7 +27,7 @@ legislature/members/ page its row cites, and a district label in analysis text (
 must match some people.csv row's party, district and area or the district line of a legislature/members/ page cited in its
 paragraph (not checked: that the row is the named person, or the chamber). Tags in any *source column are checked.
 Visuals (analysis/visuals/<id>.json; adr/20261125-0411-visuals-as-derived-entities.md): the id matches the file name,
-a known kind, a title and a description; a flow's rows hold groups (containers) whose spans fit its `columns`, a box's `icon` is in icons.js and its `stop` has a label and a cite, an arrow's `tag` is short and only on an arrow into another row; every bar points to a data row by id (data/<file>/<id>, the file's `id`
+a known kind, a title (past 120 characters warns) and a description; a flow's rows hold groups (containers) whose spans fit its `columns`, a box's `icon` is in icons.js and its `stop` has a label and a cite, an arrow's `tag` is short and only on an arrow into another row; every bar points to a data row by id (data/<file>/<id>, the file's `id`
 column) or a derived row (derived/<topic>/<id>) with a number; bars sit in `bars` (no panels, lines or annotations),
 with a known style, in the visual's `column` or its own; a bar's `parts` add up to it (a stacked bar without a `ref` shows its parts and no total); a pie's slices add up to their group and its groups to its `total`, and a `share` is its value over the total; {data/...} and {derived/...} in text point to
 rows with numbers; a link in a note goes to a heading in a topics/ or people/ file; every note, box and arrow is cited (or, for a box or
@@ -417,6 +417,11 @@ def main():
 
     for name, (rel, v) in sorted(visuals.items()):
         check_visual(rel, name, v, data_rows, derived, check_tag, errors)
+        n = len(str(v.get("title") or "")) if isinstance(v, dict) else 0
+        if n > CHART_TITLE_MAX:
+            warnings.append(
+                f"{rel}: title is {n} characters, past {CHART_TITLE_MAX}; keep one finding, notes hold the rest"
+            )
     check_topic_parents(topic_meta, errors)
     for where, v in markers:
         if v not in visuals:
@@ -1279,6 +1284,7 @@ def check_glossary(rel, lines, glossary, warnings):
 
 # Search results cut a title at about 60 characters (ours gets " · Oregon Ed Trail") and a description at about 160
 TITLE_MAX, DESC_MAX = 55, 160
+CHART_TITLE_MAX = 120  # a chart's title carries its finding, so longer than a heading. adr/20261226-1949-chart-titles-120-characters.md
 SUMMARY_WORDS_MAX, SUMMARY_SENTENCE_WORDS_MAX = 40, 25  # STYLE.md "In short": about 35 words, 25 a sentence
 ABBREVIATIONS = re.compile(r"\b(?:Gov|Sen|Rep|Dr|St|No|U\.S|Jan|Feb|Aug|Sept|Oct|Nov|Dec)\.$")
 
