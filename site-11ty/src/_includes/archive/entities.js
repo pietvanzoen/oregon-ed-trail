@@ -1,8 +1,18 @@
 // pattern: functional core
-// The registry of everything that gets a card (people, topics, guides, terms, visuals), plus the glossary matchers and link tables.
+// The registry of everything that gets a card (people, topics, guides, terms, visuals, bills), plus the glossary matchers and link tables.
 // buildRegistry(d) is pure: it takes the indexed archive (data.js) and returns what the build adds to it.
 
-import { escapeRegex, toPlainText, toTermSlug, truncate } from "./format.js";
+import {
+  buildStages,
+  buildTrackedBills,
+  formatBillNumber,
+  formatWhere,
+  getBillUrl,
+  getSessionSlug,
+  parseBillTexts,
+  STATUS,
+} from "./bills.js";
+import { escapeRegex, formatApDate, toPlainText, toTermSlug, truncate } from "./format.js";
 import { DIAGRAMS } from "./visuals/rows.js";
 
 export function formatTermTitle(g) {
@@ -188,7 +198,35 @@ function buildVisualEntity(v) {
   };
 }
 
-export function buildRegistry({ people, topics, topicFiles, guides, guideFiles, glossaryAll, visuals }) {
+// A bill's card: what it does, where it is and its last action, for its name in any page's text
+function buildBillEntity({ id, session, b }, stages, texts) {
+  const last = b.last_action;
+  return {
+    kind: "Bill",
+    icon: "bill",
+    title: `${formatBillNumber(b.bill)} (${getSessionSlug(session)})`,
+    url: getBillUrl(session, b.bill),
+    lines: [
+      texts[id]?.name || truncate(b.catch_line, 160),
+      `${STATUS[b.status].pill}: ${formatWhere(b, session, stages)}`,
+      last && `Last action ${formatApDate(last.date)}: ${last.text}`,
+    ].filter(Boolean),
+  };
+}
+// { SB141: { 2025: "bill:2025R1-SB141" } }: a bill's page by its number and year. A year whose regular and special
+// session both have the number means neither, so it's left out
+function buildBillIds(tracked) {
+  const ids = {};
+  for (const { id, session, b } of tracked) {
+    const year = session.slice(0, 4);
+    ids[b.bill] ??= {};
+    ids[b.bill][year] = year in ids[b.bill] ? undefined : `bill:${id}`;
+  }
+  return ids;
+}
+
+export function buildRegistry(archive) {
+  const { people, topics, topicFiles, guides, guideFiles, glossaryAll, visuals } = archive;
   const entities = {};
   for (const p of people) entities[`person:${p.id}`] = buildPersonEntity(p);
   for (const f of topicFiles) entities[`topic:${f.slice(0, -3)}`] = buildTopicEntity(f, topics[f]);
@@ -197,6 +235,11 @@ export function buildRegistry({ people, topics, topicFiles, guides, guideFiles, 
   for (const f of guideFiles) entities[`guide:${f.slice(0, -3)}`] = buildGuideEntity(f, guides[f]);
   for (const g of glossaryAll.filter((g) => g.kind !== "label")) entities[`term:${g.term}`] = buildTermEntity(g);
   for (const v of Object.values(visuals)) entities[`visual:${v.id}`] = buildVisualEntity(v);
+
+  const stages = buildStages(archive.billStages);
+  const texts = parseBillTexts(archive.billTexts);
+  const tracked = buildTrackedBills(archive.billStatus, archive.bills, archive.today);
+  for (const t of tracked) entities[`bill:${t.id}`] = buildBillEntity(t, stages, texts);
 
   // Analysis file path -> entity id, for backticked references like `people/kotek.md#esf`
   const FILE_ENTITY = Object.fromEntries([
@@ -212,5 +255,5 @@ export function buildRegistry({ people, topics, topicFiles, guides, guideFiles, 
       ? [buildWordRegex(g.term, ""), g.full_name && buildWordRegex(g.full_name, "i")].filter(Boolean)
       : [buildWordRegex(g.term, "i")],
   ]);
-  return { entities, topicOrder, FILE_ENTITY, termRes };
+  return { entities, topicOrder, FILE_ENTITY, termRes, tracked, stages, texts, billIds: buildBillIds(tracked) };
 }

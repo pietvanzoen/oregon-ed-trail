@@ -2,11 +2,32 @@
 // The person pages and the Who decides page.
 
 import { escapeHtml, STACK } from "../../../assets/html.js";
+import { filterSponsoredBills, LIST } from "../bills.js";
 import { findOwnStance } from "../data.js";
 import { formatBothSources, truncate } from "../format.js";
 import { Page, renderTable } from "../page.js";
+import { renderBillRows } from "./bills.js";
 
 const PARTY = { D: "Democrat", R: "Republican", I: "Independent" };
+
+// The education bills a legislator sponsored: school funding bills, then the rest behind "Show all"
+export function renderSponsoredBills(ctx, person) {
+  const all = filterSponsoredBills(ctx.tracked, person, ctx.people);
+  if (!all.length) return "";
+  const rows = all.map((t) => ({ ...t, facts: [t.role, ...t.votes] }));
+  const funding = rows.filter((t) => t.b.funding);
+  const rest = rows.slice(funding.length);
+  const years = [...new Set(all.map((t) => t.session.slice(0, 4)))].sort();
+  const sessions = `${new Intl.ListFormat("en-US").format(years)} session${years.length > 1 ? "s" : ""}`;
+  const which = funding.length ? "School funding bills come first." : "None is marked as a school funding bill.";
+  const more = funding.length ? `Show all ${all.length}: the other ${rest.length}` : `Show all ${all.length}`;
+  return (
+    `<h2>Bills sponsored</h2><p>${all.length} of the education bills in our <a href="${LIST}">bill tracker</a>, from the ${sessions}. ${which} ` +
+    `Committee votes are shown; votes of the full House or Senate aren't.</p>` +
+    (funding.length ? renderBillRows(ctx, funding) : "") +
+    (rest.length ? `<details class="read-more"><summary>${more}</summary>${renderBillRows(ctx, rest)}</details>` : "")
+  );
+}
 
 export function buildPeoplePages(ctx, pages) {
   const { mechanisms, people, positions, profiles, proposals, entities } = ctx;
@@ -59,12 +80,11 @@ export function buildPeoplePages(ctx, pages) {
         );
     p.body = p.render(
       [h1, "", "<!--summary-->", ...rest].join("\n") +
-        (has
-          ? ""
-          : `\n\n<p class="box no-profile">We don't have a profile of this person yet. Here's their role and the pages that mention them.</p>`) +
+        (has ? "" : `\n\n<p class="box no-profile">We don't have a profile of this person yet.</p>`) +
         gen,
       `people/${person.id}.md`,
     );
+    p.body += renderSponsoredBills(ctx, person);
     // People get a factual card from people.csv, never a prose summary
     const r = person;
     const office = [r.office + (r.district ? `, District ${r.district}` : ""), PARTY[r.party] || r.party]

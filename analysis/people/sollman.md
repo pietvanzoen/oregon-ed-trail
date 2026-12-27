@@ -26,7 +26,7 @@ current debate over the Quality Education Model.
 - Same release: "Over the years, Oregon has made significant investments into our K-12 schools, but success stories
   remain too few and far between" [SRC:legislature/press/2025-05-28_record-k12-funding.pdf p.2].
 - Co-chaired the joint committee when it reported that 2025-27 funding "effectively closes the funding gap"
-  [SRC:legislature/olis/2025I1/310695_jpea.pdf p.4]. Led Senate Bill 1555 with Rep. Ricki Ruiz, D-District 50
+  [SRC:legislature/olis/2025I1/310695_jpea.pdf p.4]. Led Senate Bill 1555 (2026) with Rep. Ricki Ruiz, D-District 50
   (Gresham) [SRC:legislature/members/ruiz.html] (see `ruiz.md`).
 - June 2026: joined Republicans in voting against three of Gov. Tina Kotek's Quality Education Commission nominees:
   "The question before us isn't whether these are good people, it's about process." [NEWS:NEWS-20260617-occ-1]
