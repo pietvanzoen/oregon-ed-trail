@@ -136,6 +136,13 @@ class Status(unittest.TestCase):
         assert status("Second reading.", failed) == "floor-vote"
         assert status(passed, "S:" + passed, "S:Governor signed.", "Motion to table carried.") == "law"
 
+    def test_a_bill_that_ends_at_the_desk_has_left_its_committee(self):
+        held = ("Referred to Education.", "Work Session held.")
+        for last, committee in (("At President's desk upon adjournment.", None), ("In committee upon adjournment.", "HED")):
+            with self.subTest(last=last):
+                w = walk(entries(*held, last), "H", STAGES, COMMITTEES)
+                assert (w["status"], w["chamber"], w["committee"]) == ("stopped", "H", committee), w
+
     def test_unknown_wording_fails(self):
         for text in (
             "Something new.",
