@@ -11,13 +11,13 @@ import { renderBillRows } from "./bills.js";
 
 const SHOWN_BILLS = 10; // as many as Related pages shows
 
-// A topic's bills; past SHOWN_BILLS, the older ones go behind "See N more"
+// A topic's bills; past SHOWN_BILLS, the older ones go behind "See N more bills"
 export function renderTopicBills(ctx, bills) {
   const more = bills.slice(SHOWN_BILLS);
   return (
     renderBillRows(ctx, bills.slice(0, SHOWN_BILLS)) +
     (more.length
-      ? `<details class="read-more"><summary>See ${more.length} more</summary>${renderBillRows(ctx, more)}</details>`
+      ? `<details class="read-more"><summary>See ${more.length} more bills</summary>${renderBillRows(ctx, more)}</details>`
       : "")
   );
 }

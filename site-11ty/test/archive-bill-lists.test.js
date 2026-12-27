@@ -98,14 +98,20 @@ describe("a topic's bills", () => {
     assert.match(card, /Last action March 6, 2026: In committee upon adjournment\./);
     assert.equal(card.match(/class="bill-track"/g).length, 2);
   });
-  it("show ten, the rest behind See more", () => {
+  it("show the first ten, the rest behind See more", () => {
     const [row] = filterTopicBills(ctx, ["ssf"]);
-    const list = (n) => Array.from({ length: n }, (_, i) => ({ ...row, id: `2026R1-HB${i}` }));
-    const countRows = (html) => html.match(/class="bill-track"/g).length;
+    const list = (n) => Array.from({ length: n }, (_, i) => ({ ...row, b: { ...row.b, bill: `HB${i + 1}` } }));
+    const names = (html) => [...html.matchAll(/>HB (\d+) \(2026\)</g)].map((m) => Number(m[1]));
     const [shown, more] = renderTopicBills(ctx, list(12)).split(
-      '<details class="read-more"><summary>See 2 more</summary>',
+      '<details class="read-more"><summary>See 2 more bills</summary>',
     );
-    assert.deepEqual([countRows(shown), countRows(more)], [10, 2]);
+    assert.deepEqual(
+      [names(shown), names(more)],
+      [
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+        [11, 12],
+      ],
+    );
     assert.ok(!renderTopicBills(ctx, list(10)).includes("<details"));
   });
   it("don't take the first mention's link from the text", () => assert.match(build(["ssf"]), /<a data-bill="HB2"/));

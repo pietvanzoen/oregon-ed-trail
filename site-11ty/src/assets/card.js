@@ -196,10 +196,10 @@ import { buildCardView, buildNumberedCards, buildPrintEntry, computeCardPosition
     textContent: `Printed from ${location.href}`,
   });
   document.querySelector(".foot .wrap")?.prepend(src);
-  // Chart notes (and a worked example's reference table) print open; the reader's own open or closed state comes back after
+  // Chart notes, a worked example's reference table and a topic's older bills print open; the reader's own open or closed state comes back after
   let closed = [];
   addEventListener("beforeprint", () => {
-    closed = [...document.querySelectorAll("details.viz-fns:not([open])")];
+    closed = [...document.querySelectorAll("details.viz-fns:not([open]), [aria-labelledby=bills] details:not([open])")];
     for (const d of closed) d.open = true;
   });
   addEventListener("afterprint", () => {

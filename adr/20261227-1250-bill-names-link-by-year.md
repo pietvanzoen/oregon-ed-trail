@@ -1,6 +1,6 @@
 # A bill's name links to its page by the year written with it
 
-Status: accepted (2026-12-27, PR for #600). Settles what `20261226-1256-bills-tracker-pages.md` left open on Related pages
+Status: accepted (2026-12-27, PR for #600). Settles what `20261226-1256-bills-tracker-pages.md` left open on Related pages. The Bills card's length is now `20261227-1920-topic-bills-card-shows-ten.md`
 
 ## Context
 Every bill of a tracked session has a page (`20261226-1256-bills-tracker-pages.md`). Topic, people, glossary and guide pages name
