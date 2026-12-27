@@ -81,6 +81,11 @@ const STATES = [
   ],
   [BILLS_2025, "bills, a group opened", (p) => p.locator(".bill-more:not([hidden]) button").first().click()],
   ["/tools/bills/2025/sb-5516/", "bill, full history open", (p) => p.getByText(/^See all \d+ actions$/).click()],
+  [
+    "/topics/school-revenue/",
+    "a topic's bills, all shown",
+    (p) => p.locator("[aria-labelledby=bills] summary").click(),
+  ],
   ["/people/wright/", "a legislator's bills, all shown", (p) => p.getByText(/^Show all \d+/).click()],
   [
     "/topics/special-education-cap/",
