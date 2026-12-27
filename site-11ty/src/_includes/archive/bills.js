@@ -185,6 +185,13 @@ function isVetoed(b) {
   return b.history.some((a) => a.text.startsWith("Governor vetoed"));
 }
 
+// How a bill ended, for its search description; the lasting facts only, as a search result can be weeks old
+export function formatOutcome(b) {
+  if (b.status === "law") return "became law";
+  if (b.status !== "stopped") return "is before the Legislature";
+  return isVetoed(b) ? "was vetoed" : "didn't become law";
+}
+
 // Calendar moves, readings and signatures stay in the full history
 const MINOR = new Set(["procedural", "second-reading", "third-reading", "signed-by-officers"]);
 export function filterMainActions(history, stages) {

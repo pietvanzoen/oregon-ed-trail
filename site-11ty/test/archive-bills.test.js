@@ -12,6 +12,7 @@ import {
   formatDocumentName,
   formatMember,
   formatNext,
+  formatOutcome,
   formatSession,
   formatWhere,
   getSessionLength,
@@ -202,6 +203,16 @@ describe("formatWhere", () => {
       "Senate, not assigned to a committee",
     );
   });
+});
+
+it("formatOutcome: says how a bill ended, or that it hasn't", () => {
+  const veto = [{ date: "2025-08-01", chamber: "H", text: "Governor vetoed." }];
+  assert.deepEqual(
+    [{ status: "law" }, { status: "stopped", history: veto }, { status: "stopped" }, { status: "hearing" }].map((b) =>
+      formatOutcome(bill(b)),
+    ),
+    ["became law", "was vetoed", "didn't become law", "is before the Legislature"],
+  );
 });
 
 describe("formatNext", () => {

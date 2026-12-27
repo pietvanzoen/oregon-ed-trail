@@ -80,6 +80,16 @@ describe("bill pages: addresses", () => {
   });
 });
 
+it("bill pages: the search title has our name for the bill when there is one, the description how it ended", () => {
+  const pages = build({ billTexts: { "2025R1-HB1.md": TEXT } });
+  const [ours, other] = ["hb-1", "sb-20"].map((b) => pages[`/tools/bills/2025/${b}/`]);
+  assert.deepEqual(
+    [ours.seo, other.seo],
+    ["Oregon HB 1 (2025): A study of schools", "Oregon SB 20 (2025): status and votes"],
+  );
+  assert.match(other.description, /^Oregon SB 20 \(2025\) didn't become law\. Summary: /);
+});
+
 describe("bill pages: the sessions", () => {
   const cards = (p) => p.body.split("<section").slice(1, -1);
   it("lists every session, newest first, with its length and its numbers", () => {

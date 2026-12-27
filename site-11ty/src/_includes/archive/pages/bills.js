@@ -19,6 +19,7 @@ import {
   formatMeeting,
   formatMember,
   formatNext,
+  formatOutcome,
   formatSession,
   formatWhere,
   getListUrl,
@@ -224,7 +225,7 @@ function renderSessionCard({ session, stages, groups, file }) {
 
 // /tools/bills/: every session, newest first ("2027S1", a special session, sorts after "2027R1")
 function buildSessionsPage(ctx, sessions) {
-  const p = new Page(ctx, "tool:bills", LIST, "Education bills by session");
+  const p = new Page(ctx, "tool:bills", LIST, "Oregon education bill tracker");
   const how = p.render(
     `Each list has every House bill (HB) and Senate bill (SB) sent to the House or Senate education committee or to the Ways and Means Education Subcommittee. We add a few others that matter to schools, and leave out bills only about colleges, universities or other agencies. A bill counts as school funding if its summary names the State School Fund, or if we've marked it as changing school funding or how schools are judged. Each bill's place comes from our reading of its history in the Legislature's records.
 
@@ -241,7 +242,6 @@ Want an email when a bill moves? The Legislature has [free bill alerts](${ALERTS
     `<section class="box" aria-labelledby="how-h"><h2 id="how-h">How bills get on these lists</h2>${how}</section>`;
   Object.assign(p, {
     sourceFile: ["analysis/data/bill_status", "tools/olis_bill_list.csv"],
-    seo: "Oregon education bill tracker",
     description:
       "Every education bill in the Oregon Legislature, by session: how many became law, how many stopped, and where each one is.",
     crumbs: [
@@ -426,9 +426,9 @@ function buildBillPage(t, b) {
   Object.assign(p, {
     boxes: true,
     sourceFile: files.filter(Boolean),
-    seo: `Oregon ${number} (${year}): status, votes, documents`,
+    seo: `Oregon ${number} (${year}): ${text?.name || "status and votes"}`,
     line: truncate(text?.name || b.catch_line, 160),
-    description: truncate(`${number} (${year}) in the Oregon Legislature: ${text?.name || b.catch_line}`, 155),
+    description: truncate(`Oregon ${number} (${year}) ${formatOutcome(b)}. Summary: ${b.catch_line}`, 155),
     crumbs: [
       ["Home", "/"],
       ["Tools", "/tools/"],

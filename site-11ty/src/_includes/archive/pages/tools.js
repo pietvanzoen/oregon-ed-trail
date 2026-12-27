@@ -513,7 +513,7 @@ What the calculation leaves out is listed under [What it leaves out](${URL_PATH}
   pages.push(m);
 
   const t = new Page(ctx, "tools", "/tools/", "Tools");
-  t.body = `<ul class="topic-list box"><li><a class="list-link" href="${p.url}">${escapeHtml(p.title)}</a><p>${escapeHtml(p.description)}</p></li><li><a class="list-link" href="${LIST}">Education bills</a><p>Where each school bill is or how it ended, by session, with a page for every bill.</p></li></ul>`;
+  t.body = `<ul class="topic-list box"><li><a class="list-link" href="${p.url}">${escapeHtml(p.title)}</a><p>${escapeHtml(p.description)}</p></li><li><a class="list-link" href="${LIST}">Education bill tracker</a><p>Where each school bill is or how it ended, by session, with a page for every bill.</p></li></ul>`;
   Object.assign(t, {
     sourceFile: "site-11ty/src/_includes/archive/pages/tools.js",
     seo: "Tools for exploring Oregon school funding",
