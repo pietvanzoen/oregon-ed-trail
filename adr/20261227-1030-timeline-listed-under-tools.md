@@ -1,6 +1,6 @@
 # The timeline is listed under Tools but stays at /timeline/
 
-Status: accepted (2026-12-27, PR #PRNUM)
+Status: accepted (2026-12-27, PR #622)
 
 ## Context
 The timeline was in neither the top menu nor the footer: readers reached it mainly from the home page's Coming up card,
