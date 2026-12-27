@@ -113,7 +113,9 @@ After the digest, the `watch-sources` Action refreshes `analysis/data/bill_statu
 `watch/feeds.csv`, with its status, steps passed, last action, next meeting, sponsors, committee votes, documents and
 history from the Legislature's API. It is pushed to `main` without review, and the push starts a site build. Don't edit
 the file by hand: the next run replaces it. Each session has its own file, and the first run that finds bills for a new
-session creates it. An earlier session's file stays as its last run left it.
+session creates it. An earlier session's file stays as its last run left it. Until a regular session has its file, a
+`session-<year>` row in `analysis/data/budget_calendar.csv` gives it a page at the list's address (`/tools/bills/2027/`)
+with what the list will show and the session's dates; the list replaces it when the file arrives.
 
 - **Which bills:** those with a referral to Education or to Ways and Means' Education subcommittee, plus
   `analysis/bills.csv`, plus the `include` rows of `tools/olis_bill_list.csv`, minus its `exclude` rows. Change that list

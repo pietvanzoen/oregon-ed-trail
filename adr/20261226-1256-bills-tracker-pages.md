@@ -11,6 +11,8 @@ bill's address carries its session, because numbers start again each session.
 ## Decision
 - **Addresses:** `/tools/bills/` is a page of the sessions with each one's numbers; a session's list is `/tools/bills/<year>/` and a
   bill `/tools/bills/<year>/<bill>/`, so no address changes when a new session starts. The breadcrumbs lead back through them (the maintainer's choice).
+  Until a regular session has a file in `bill_status/`, its address holds a page built from its `session-<year>` row in
+  `analysis/data/budget_calendar.csv` (Dec. 27), so it can be linked before any bill is listed. The list replaces it with no edit.
   The sessions page names a regular session as short or long. The year decides that (Oregon Constitution, Article IV, section 10), so it isn't stored.
 - **Funding bills:** a bill whose summary names the State School Fund, or that is in `analysis/bills.csv`. In 2025 that was 15 bills when the pages opened.
 - **Our text** is only for the few funding bills that matter most (the maintainer's choice, Dec. 26): each one has to be written, read and
