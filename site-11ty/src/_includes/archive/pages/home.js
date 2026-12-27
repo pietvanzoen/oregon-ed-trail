@@ -117,8 +117,8 @@ export function buildHome(ctx) {
       : "") +
     `<section class="home-sec" aria-labelledby="go-deeper"><h2 id="go-deeper">Go deeper</h2><ul class="start-cards">${starts.join("")}</ul><p class="sec-more"><a href="/topics/">All topics</a></p></section>` +
     `<section class="home-sec" aria-labelledby="latest-updates"><h2 id="latest-updates">What's new</h2><ol class="updates">${ups.join("")}</ol><p class="sec-more"><a href="/updates/">All updates</a></p></section>`;
-  p.html = renderScrollTables(p.html, p.title);
-  p.hero = hero;
+  p.hero = p.linkBills(hero);
+  p.html = renderScrollTables(p.linkBills(p.html), p.title);
   p.meta = renderPageMeta(ctx, ["analysis/START.md"]);
   return p;
 }

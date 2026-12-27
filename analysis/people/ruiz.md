@@ -21,9 +21,9 @@ Speaker nominee Ben Bowman's Dec. 18, 2026, assignments take effect once the Hou
 co-chair is Sen. Kate Lieber, D-District 14 (Beaverton & Southwest Portland) [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.4] [SRC:legislature/members/lieber.html].
 
 ## Role in K-12 budget decisions
-- Presiding co-chair at the subcommittee's March 27, 2025, public hearing on Senate Bill 5516, the 2025-27 State
+- Presiding co-chair at the subcommittee's March 27, 2025, public hearing on Senate Bill 5516 (2025), the 2025-27 State
   School Fund bill [SRC:legislature/olis/2025R1/recordinglog_jwmed_2025-03-27.pdf p.1].
-- On the full Ways and Means Committee he voted yes on Senate Bill 141's budget [SRC:legislature/bills/2025R1_SB141_budget-report.pdf p.1].
+- On the full Ways and Means Committee he voted yes on the budget for Senate Bill 141 (2025) [SRC:legislature/bills/2025R1_SB141_budget-report.pdf p.1].
 - Co-chaired the joint committee when it adopted its November 2025 report, which states that 2025-27 state funding "effectively
   closes the funding gap and allows for the full implementation of the QEM" [SRC:legislature/olis/2025I1/310695_jpea.pdf p.4].
   The same report criticizes the Quality Education Model's method: goals lacking specificity, a costing approach that doesn't meet best

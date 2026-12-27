@@ -158,7 +158,7 @@ We don't have an answer from these or other groups to the 80% figure itself.
   [SRC:legislature/press/2025-02-05_senate-republicans_paying-more.pdf p.1]. Bonham represented District 26 and
   resigned from the Senate later in 2025
   [SRC:legislature/press/2025-10-23_senate-republicans-drazan-appointed-sd26.pdf p.1].
-- **Oregon Business & Industry**, testimony supporting House Bill 4050, a letter dated Feb. 10, 2025, and filed in the
+- **Oregon Business & Industry**, testimony supporting House Bill 4050 (2026), a letter dated Feb. 10, 2025, and filed in the
   Legislature's 2026 session: "Despite record funding over the last 20 years, outcomes have fallen." It says teachers
   grew 18%, administrators over 30% and support staff almost 60% between 2013 and 2023, "despite 30,000 fewer
   students" between 2018 and 2023, and that state school spending rose 80% over the last decade

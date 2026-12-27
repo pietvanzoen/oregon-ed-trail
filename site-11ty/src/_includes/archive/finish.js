@@ -12,13 +12,15 @@ import { getPageIcon, renderPageMeta } from "./page.js";
 // List pages long enough to need the "On this page" box
 const LIST_TOC = new Set(["sources", "timeline", "updates"]);
 
-// Related pages on a term's page, by kind: a page takes the first prefix its id starts with ("" takes the rest)
+// Related pages by kind, where they're grouped, with the most shown before "See N more": a page takes the first prefix
+// its id starts with ("" takes the rest)
 const RELATED_KINDS = [
   ["topic:", "Topics"],
   ["guide:", "Guides"],
   ["visual:", "Charts and diagrams"],
   ["person:", "People"],
   ["glossary:", "Terms"],
+  ["bill:", "Bills", 10],
   ["", "Other pages"],
 ];
 
@@ -28,16 +30,20 @@ const SECTIONS = {
   analysis: ["box-analysis", "think", "Our analysis", "Our interpretation, not a source"],
   "what-the-sources-say": ["box-docs", "doc", "What the documents say"],
   "derived-figures": ["box-numbers", "calc", "Our calculations"],
+  bills: ["box-plain", "bill", "Bills", "Where each one is in the Legislature, latest action first"],
   positions: ["box-plain", "person", "Positions on record", "Stances and proposals we've recorded, newest first"],
 };
 
-// Backlinks: every page that links to or first-mentions an entity
+// Backlinks: every page that links to or first-mentions an entity. A bill is also listed on the pages that name it
 function addBacklinks(byId, pages, start) {
-  for (const p of pages) p.backlinks = [];
-  // a noindex stub (a retired page) isn't a related page, and neither is one of 300 bill pages until #600 picks which
-  for (const p of pages)
-    if (!p.noindex && !p.id.startsWith("bill:"))
-      for (const id of p.refs) if (byId[id] && id !== p.id) byId[id].backlinks.push(p);
+  const links = Object.fromEntries(pages.map((p) => [p.id, new Set()]));
+  for (const p of pages.filter((p) => !p.noindex)) // a noindex stub (a retired page) isn't a related page
+    for (const id of p.refs)
+      if (byId[id] && id !== p.id) {
+        links[id].add(p);
+        if (id.startsWith("bill:")) links[p.id].add(byId[id]);
+      }
+  for (const p of pages) p.backlinks = [...links[p.id]];
   // The home page is built last, from START.md, so its visuals are found here
   for (const [, id] of start.matchAll(/<!-- site: visual ([\w-]+) -->/g))
     byId[`visual:${id}`]?.backlinks.push({ id: "home", url: "/", title: "Start here" });
@@ -54,7 +60,7 @@ function buildVisualsList(ctx, pages, byId) {
   const groups = new Map();
   for (const v of Object.values(visuals)) {
     const home = byId[`visual:${v.id}`].backlinks
-      .filter((b) => b.id !== "visuals")
+      .filter((b) => b.id !== "visuals" && (b.id === "home" || b.refs.has(`visual:${v.id}`))) // not a bill the chart names
       .sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title))[0];
     const key = home ? home.url : "";
     if (!groups.has(key)) groups.set(key, { home, rank: home ? rank(home) : 300, items: [] });
@@ -126,23 +132,37 @@ function renderTocBox(heads) {
   return `<nav class="box side-box side-top" aria-labelledby="otp"><h2 class="side-title" id="otp">On this page</h2><ul class="side-list">${heads.map(([id, t]) => `<li><a href="#${id}">${escapeHtml(t)}</a></li>`).join("")}</ul></nav>`;
 }
 
+// Past max items, the rest go behind "See N more"
+function renderSideList(li, max) {
+  const more = li.slice(max);
+  return (
+    `<ul class="side-list">${li.slice(0, max).join("")}</ul>` +
+    (more.length
+      ? `<details class="read-more"><summary>See ${more.length} more</summary><ul class="side-list">${more.join("")}</ul></details>`
+      : "")
+  );
+}
+
 function renderRelatedBox(ctx, p) {
-  const ul = (bs) =>
-    `<ul class="side-list">${bs
-      .sort((a, b) => a.title.localeCompare(b.title))
-      .map(
-        (b) =>
-          `<li><a class="with-i" href="${b.url}" data-card="${b.id}">${renderIcon(getPageIcon(ctx, b.id))}<span>${escapeHtml(b.title)}</span></a></li>`,
-      )
-      .join("")}</ul>`;
-  // A term's page is often where a search lands, so its related pages are grouped, topics first
+  const ul = (bs, max = bs.length) =>
+    renderSideList(
+      bs
+        .sort((a, b) => a.title.localeCompare(b.title, "en", { numeric: true }))
+        .map(
+          (b) =>
+            `<li><a class="with-i" href="${b.url}" data-card="${b.id}">${renderIcon(getPageIcon(ctx, b.id))}<span>${escapeHtml(b.title)}</span></a></li>`,
+        ),
+      max,
+    );
+  // Grouped, topics first, on a term's page, often where a search lands, and wherever there are bills, which can be dozens
   const kind = (b) => RELATED_KINDS.findIndex(([k]) => b.id.startsWith(k));
-  const list = p.id.startsWith("glossary:")
-    ? RELATED_KINDS.map(([, label], i) => [label, p.backlinks.filter((b) => kind(b) === i)])
-        .filter(([, bs]) => bs.length)
-        .map(([label, bs]) => `<h3 class="side-k">${label}</h3>${ul(bs)}`)
-        .join("")
-    : ul(p.backlinks);
+  const list =
+    p.id.startsWith("glossary:") || p.backlinks.some((b) => b.id.startsWith("bill:"))
+      ? RELATED_KINDS.map(([, label, max], i) => [label, p.backlinks.filter((b) => kind(b) === i), max])
+          .filter(([, bs]) => bs.length)
+          .map(([label, bs, max]) => `<h3 class="side-k">${label}</h3>${ul(bs, max)}`)
+          .join("")
+      : ul(p.backlinks);
   return `<section class="box side-box" aria-labelledby="rel"><h2 class="side-title" id="rel">Related pages</h2>${list}</section>`;
 }
 
@@ -154,13 +174,7 @@ function renderTermsBox(p) {
       const id = p.card(`glossary:${toTermSlug(g.term)}`, buildTermCard(g));
       return `<li><a href="/glossary/${toTermSlug(g.term)}/" data-card="${id}">${escapeHtml(formatTermTitle(g))}</a></li>`;
     });
-  return (
-    `<section class="box side-box" aria-labelledby="gls"><h2 class="side-title" id="gls">Terms on this page</h2><ul class="side-list">${li.slice(0, 10).join("")}</ul>` +
-    (li.length > 10
-      ? `<details class="read-more"><summary>See ${li.length - 10} more</summary><ul class="side-list">${li.slice(10).join("")}</ul></details>`
-      : "") +
-    `</section>`
-  );
+  return `<section class="box side-box" aria-labelledby="gls"><h2 class="side-title" id="gls">Terms on this page</h2>${renderSideList(li, 10)}</section>`;
 }
 
 // Registers the hover card of each page that links here
@@ -190,6 +204,10 @@ export function findBackLink(p, walk) {
 export function updatePages(ctx, pages) {
   const { entities, start } = ctx;
   const byId = Object.fromEntries(pages.map((p) => [p.id, p]));
+  // in reading order, so the first mention is the one linked
+  for (const p of pages)
+    for (const part of ["lead", "summaryHtml", "personCard", "body", "sideTop", "sideEnd"])
+      if (p[part]) p[part] = p.linkBills(p[part]);
   addBacklinks(byId, pages, start);
   buildVisualsList(ctx, pages, byId);
 

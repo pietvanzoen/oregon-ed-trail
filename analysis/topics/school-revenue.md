@@ -170,7 +170,7 @@ revenue over time.
   56, chapter 122, Oregon Laws 2019, and the operation of ORS 317A.100 to 317A.158" [SRC:legislature/ors/ors327.html]
   (ORS 327.001(4)(a)). "There is established within the State School Fund a High Cost Disabilities Account," from
   which the department pays high cost disabilities grants [SRC:legislature/ors/ors327.html] (ORS 327.348).
-- The Legislative Fiscal Office's Fund for Student Success cash flow summary for SB 5703 (March 3, 2026) lists
+- The Legislative Fiscal Office's Fund for Student Success cash flow summary for SB 5703 (2026), dated March 3, 2026, lists
   "Transfer to the High Cost Disabilities Account - ORS 327.001(4)(a)(A)" at $40,000,000 in both the 2025-27
   legislatively adopted budget (May 2025) and the legislatively approved budget (March 2026), and "Transfer to the
   State School Fund - ORS 327.001(4)(a)(B)" at $799,625,392 adopted and $792,442,261 approved [SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.8].

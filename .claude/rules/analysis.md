@@ -141,7 +141,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
    gives one sentence on where they stand at most; `make check` warns on a heading or bold-lead bullet that names
    positions or stances). It may have a section that explains what bills and proposals would change (`STYLE.md`, "Bills
    and proposals"). Each topic page lists the rows on its `mechanisms` in a generated "Positions on record" card
-   (`adr/20261220-1241-topic-positions-from-the-csvs.md`).
+   (`adr/20261220-1241-topic-positions-from-the-csvs.md`), and the tracked bills on them (`bills.csv`) in a "Bills" card.
 10\. **Independent fact-check before a PR is ready.** When a session adds research (new or changed files in
     `analysis/`, new news records, new quotes), it starts a separate fact-checker agent before asking for a merge.
     The fact-checker starts fresh: it gets the branch, the rule files its prompt names and a neutral checklist, not the session's reasoning

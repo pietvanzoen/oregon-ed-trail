@@ -21,7 +21,7 @@ Part of the Portland delegation.
 - Co-chaired the 2025-27 budget with Sen. Kate Lieber, D-District 14 (Beaverton & Southwest Portland)
   [SRC:legislature/members/lieber.html], including the co-chairs' framework for $11.4 billion for the State School Fund
   [SRC:fiscal/lfo/2025-03_co-chair-budget-framework.pdf p.2] [SRC:legislature/press/2025-03-19_jwm-framework.pdf p.1].
-- On the full Ways and Means Committee she voted yes on Senate Bill 141's budget [SRC:legislature/bills/2025R1_SB141_budget-report.pdf p.1].
+- On the full Ways and Means Committee she voted yes on the budget for Senate Bill 141 (2025) [SRC:legislature/bills/2025R1_SB141_budget-report.pdf p.1].
 - Co-led the 2026 rebalance [SRC:legislature/press/2026-03-01_jwm-rebalance.pdf p.1].
 
 ## On revenue and the budget
