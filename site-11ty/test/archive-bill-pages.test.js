@@ -53,6 +53,14 @@ const build = (ctx = {}) => {
 const headings = (p) => [...p.body.matchAll(/<h2>(.*?)<\/h2>/g)].map((m) => m[1]);
 
 describe("bill pages: addresses", () => {
+  it("gives the diagram's link on a list its hover card", () => {
+    const id = "visual:how-a-bill-moves";
+    const card = { title: "How a bill becomes law" };
+    const p = build({ entities: { [id]: card } })["/tools/bills/2025/"];
+    assert.ok(p.sideTop.includes(`data-card="${id}"`));
+    assert.equal(p.cards[id], card);
+  });
+
   it("puts the sessions at /tools/bills/, each session's list under its year, and the session in every bill's", () =>
     assert.deepEqual(Object.keys(build()).sort(), [
       "/tools/bills/",

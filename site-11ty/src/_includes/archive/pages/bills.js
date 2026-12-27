@@ -112,6 +112,8 @@ function renderGroup(t, p, { id, heading, note, icon, quiet, bills }) {
   );
 }
 
+const DIAGRAM = "visual:how-a-bill-moves";
+
 // The side card that counts the bills at each step of the path and links to each step's group. bills.js moves it above
 // the list on phones, closed
 function renderPath(groups, over) {
@@ -133,7 +135,7 @@ function renderPath(groups, over) {
   });
   return (
     `<nav class="box side-box side-top bill-path" aria-labelledby="path-h"><details open><summary><h2 class="side-title" id="path-h">Bills by step</h2></summary>` +
-    `<p class="bill-path-note">${over ? ended : "How many bills are waiting at each step"}</p>${parts.join("")}<p class="bill-path-note"><a href="/visuals/how-a-bill-moves/">How a bill becomes law</a></p></details></nav>`
+    `<p class="bill-path-note">${over ? ended : "How many bills are waiting at each step"}</p>${parts.join("")}<p class="bill-path-note"><a href="/visuals/how-a-bill-moves/" data-card="${DIAGRAM}">How a bill becomes law</a></p></details></nav>`
   );
 }
 
@@ -178,7 +180,8 @@ function buildListPage(t) {
     renderFilters(bills) +
     groups.map((g) => renderGroup(t, p, g)).join("") +
     `<p class="bill-asof">${updated}, from the Legislature's records. <a href="${LIST}#how-h">How bills get on this list</a></p>`;
-  p.refs.add("visual:how-a-bill-moves");
+  p.refs.add(DIAGRAM);
+  p.card(DIAGRAM, ctx.entities[DIAGRAM]);
   Object.assign(p, {
     sourceFile: [`analysis/data/bill_status/${session}.json`, "tools/olis_bill_list.csv"],
     seo: `Oregon education bills, ${name}`,
