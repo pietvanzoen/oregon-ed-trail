@@ -33,15 +33,16 @@ const SECTIONS = {
   positions: ["box-plain", "person", "Positions on record", "Stances and proposals we've recorded, newest first"],
 };
 
-// Backlinks: every page that links to or first-mentions an entity
+// Backlinks: every page that links to or first-mentions an entity. A bill is also listed on the pages that name it
 function addBacklinks(byId, pages, start) {
-  for (const p of pages) p.backlinks = [];
-  // a noindex stub (a retired page) isn't a related page. A topic or person lists its bills in a section of its own, so
-  // bill pages aren't among its related pages
-  const isListed = (p, id) => p.id.startsWith("bill:") && /^(topic|person):/.test(id);
-  for (const p of pages)
-    if (!p.noindex)
-      for (const id of p.refs) if (byId[id] && id !== p.id && !isListed(p, id)) byId[id].backlinks.push(p);
+  const links = Object.fromEntries(pages.map((p) => [p.id, new Set()]));
+  for (const p of pages.filter((p) => !p.noindex)) // a noindex stub (a retired page) isn't a related page
+    for (const id of p.refs)
+      if (byId[id] && id !== p.id) {
+        links[id].add(p);
+        if (id.startsWith("bill:")) links[p.id].add(byId[id]);
+      }
+  for (const p of pages) p.backlinks = [...links[p.id]];
   // The home page is built last, from START.md, so its visuals are found here
   for (const [, id] of start.matchAll(/<!-- site: visual ([\w-]+) -->/g))
     byId[`visual:${id}`]?.backlinks.push({ id: "home", url: "/", title: "Start here" });
@@ -152,14 +153,15 @@ function renderRelatedBox(ctx, p) {
         ),
       max,
     );
-  // A term's page is often where a search lands, so its related pages are grouped, topics first
+  // Grouped, topics first, on a term's page, often where a search lands, and wherever there are bills, which can be dozens
   const kind = (b) => RELATED_KINDS.findIndex(([k]) => b.id.startsWith(k));
-  const list = p.id.startsWith("glossary:")
-    ? RELATED_KINDS.map(([, label], i) => [label, p.backlinks.filter((b) => kind(b) === i)])
-        .filter(([, bs]) => bs.length)
-        .map(([label, bs]) => `<h3 class="side-k">${label}</h3>${ul(bs, label === "Bills" ? 10 : undefined)}`) // a common term is in dozens of bills' summaries
-        .join("")
-    : ul(p.backlinks);
+  const list =
+    p.id.startsWith("glossary:") || p.backlinks.some((b) => b.id.startsWith("bill:"))
+      ? RELATED_KINDS.map(([, label], i) => [label, p.backlinks.filter((b) => kind(b) === i)])
+          .filter(([, bs]) => bs.length)
+          .map(([label, bs]) => `<h3 class="side-k">${label}</h3>${ul(bs, label === "Bills" ? 10 : undefined)}`)
+          .join("")
+      : ul(p.backlinks);
   return `<section class="box side-box" aria-labelledby="rel"><h2 class="side-title" id="rel">Related pages</h2>${list}</section>`;
 }
 

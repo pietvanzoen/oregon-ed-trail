@@ -277,6 +277,9 @@ function renderMembers(p, names) {
 function renderSponsors(p, { chief, regular }) {
   if (!chief.length && !regular.length)
     return "<p>The Legislature's records name no legislator or committee as sponsor. A bill can be filed at the request of an agency or someone else.</p>";
+  // a sponsor's page lists the bill among its related pages; a committee member's vote alone doesn't make it one
+  for (const person of [...chief, ...regular].map((name) => findMember(name, p.ctx.people)))
+    if (person) p.refs.add(`person:${person.id}`);
   const li = [
     chief.length && `<li><strong>Chief sponsors:</strong> ${renderMembers(p, chief)}</li>`,
     regular.length &&
@@ -327,6 +330,7 @@ function renderTopics(p, mechs) {
   if (!topics.length) return "";
   const li = topics.map(([id, e]) => {
     p.card(id, e);
+    p.refs.add(id);
     return `<li><a class="list-link" href="${e.url}" data-card="${id}">${escapeHtml(e.title)}</a><p>${escapeHtml(e.lines[0])}</p></li>`;
   });
   return `<ul class="topic-list">${li.join("")}</ul>`;

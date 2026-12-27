@@ -203,6 +203,15 @@ describe("bill pages: what a bill's records and ours add", () => {
   const pages = build(ctx);
   const { body } = pages["/tools/bills/2025/hb-1/"];
   const text = body.replace(/<[^>]+>/g, "");
+  it("is related to its sponsors' pages, not to those of members who only voted", () => {
+    const people = [
+      { id: "ruiz", name: "Ricki Ruiz", office: "House" },
+      { id: "wright", name: "Boomer Wright", office: "House" },
+    ];
+    const entities = Object.fromEntries(people.map((p) => [`person:${p.id}`, { title: p.name, url: "/", lines: [] }]));
+    const { refs } = build({ ...ctx, people, entities })["/tools/bills/2025/hb-1/"];
+    assert.deepEqual([...refs], ["person:ruiz"]);
+  });
   it("names chief sponsors, then the others", () =>
     assert.match(text, /Chief sponsors: Rep\. RuizAlso sponsored by: Sen\. D\.B\. Smith/));
   it("counts a committee's votes as Yes, No, then the rest, with the names behind them", () =>

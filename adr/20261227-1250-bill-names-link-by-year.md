@@ -17,8 +17,8 @@ The maintainer decided the rule on #600 (Dec. 26, 2026).
   action. No status in the text.
 - **Topic pages** get a Bills card after Positions on record, matched by `mechanisms` like that card. **People pages** get the
   bills a legislator sponsored, with their committee votes on them: school funding bills, then the rest behind "Show all".
-- **Related pages:** a bill page is listed on the pages of terms, guides and charts it mentions; a term's page shows ten, then "See more". It isn't
-  listed on topics and people, which have their own section.
+- **Related pages:** a bill is listed on every page that names it or that its own page names, in a Bills group of ten, then "See more".
+  Topics on its mechanisms and its sponsors get it too, besides their own section; members who only voted on it don't (the maintainer's choice, Dec. 27).
 - **People** are matched by `findMember` (chamber, last name and initials). The names it has to tell apart are in a checked
   list in `test/archive-bill-lists.test.js`. A name it can't match shows as text on the bill's page.
 

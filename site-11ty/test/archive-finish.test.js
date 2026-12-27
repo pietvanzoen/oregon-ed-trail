@@ -76,19 +76,19 @@ describe("bill pages among related pages", () => {
     page(`bill:b${i + 1}`, `HB ${i + 1} (2025)`, ["glossary:t", "topic:a", "person:p", "visual:x"]),
   );
   const pages = build(bills);
-  it("are listed on a term's page, but not on a topic's or a person's, which list bills in a section", () => {
-    assert.equal(ids(pages["glossary:t"]).filter((id) => id.startsWith("bill:")).length, 12);
-    assert.deepEqual([ids(pages["topic:a"]), ids(pages["person:p"])], [[], []]);
+  for (const id of ["glossary:t", "topic:a", "person:p", "visual:x"])
+    it(`show ten in number order on ${id}, the rest behind See more`, () => {
+      const [, group] = pages[id].aside.split('<h3 class="side-k">Bills</h3>');
+      const [shown, more] = group.split('<details class="read-more"><summary>See 2 more</summary>');
+      const numbers = (html) => [...html.matchAll(/HB (\d+)/g)].map((m) => Number(m[1]));
+      assert.deepEqual(numbers(shown), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+      assert.deepEqual(numbers(more), [11, 12]);
+    });
+  it("are listed on a page that names them, once, even when the bill's page names it back", () => {
+    const named = build([page("guide:n", "Names", ["bill:b1"]), page("bill:b1", "HB 1 (2025)", ["guide:n"])]);
+    assert.deepEqual([ids(named["guide:n"]), ids(named["bill:b1"])], [["bill:b1"], ["guide:n"]]);
   });
-  it("show ten in number order, the rest behind See more", () => {
-    const [, group] = pages["glossary:t"].aside.split('<h3 class="side-k">Bills</h3>');
-    const [shown, more] = group.split('<details class="read-more"><summary>See 2 more</summary>');
-    const numbers = (html) => [...html.matchAll(/HB (\d+)/g)].map((m) => Number(m[1]));
-    assert.deepEqual(numbers(shown), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-    assert.deepEqual(numbers(more), [11, 12]);
-  });
-  it("aren't cut on a chart's page, where kinds share one list", () =>
-    assert.ok(!pages["visual:x"].aside.includes("<summary>See")));
+  it("leave the list ungrouped on a topic with none", () => assert.ok(!build()["topic:b"].aside.includes("side-k")));
 });
 
 describe("related pages on a term's page", () => {
