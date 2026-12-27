@@ -200,6 +200,23 @@ export function filterMainActions(history, stages) {
   });
 }
 
+// The icon of the step an action belongs to, as on the path card; none for readings, referrals and work sessions
+const ACTION_ICON = {
+  hearing: "hearing",
+  "committee-report": "committee",
+  "floor-passed": "capitol",
+  "floor-failed": "capitol",
+  tabled: "stop",
+  conference: "conferees",
+  concurrence: "onward",
+  governor: "signed",
+  law: "law",
+  ended: "stop",
+};
+export function findActionIcon(text, stages) {
+  return /^(Governor vetoed|Veto sustained)/.test(text) ? "stop" : ACTION_ICON[findStage(text, stages)];
+}
+
 // Which of the four steps the bill is at (4: past them all). A bill a first committee passed is still at the
 // committee step while a second committee has it
 function findStepAt(b, stages) {

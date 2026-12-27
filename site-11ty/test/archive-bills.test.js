@@ -7,6 +7,7 @@ import {
   computeSteps,
   computeTally,
   filterMainActions,
+  findActionIcon,
   findMember,
   findPathStep,
   formatDocumentName,
@@ -44,6 +45,7 @@ const stages = buildStages([
   { stage: "floor-passed", pattern: "Third reading.*Passed\\." },
   { stage: "second-reading", pattern: "^Second reading" },
   { stage: "introduced", pattern: "^First reading" },
+  { stage: "committee-report", pattern: "^Recommendation" },
   { stage: "referred", pattern: "^Referred to\\b" },
   { stage: "hearing", pattern: "^Public Hearing held" },
   { stage: "conference", pattern: "conferees" },
@@ -320,6 +322,23 @@ describe("filterMainActions", () => {
       ).map((a) => a.text),
       ["First reading.", "Third reading. Passed."],
     ));
+});
+
+describe("findActionIcon", () => {
+  const icon = (text) => findActionIcon(text, stages);
+  it("gives an action its step's icon", () =>
+    assert.deepEqual(
+      ["Public Hearing held.", "Recommendation: Do pass.", "Third reading. Passed.", "Governor signed."].map(icon),
+      ["hearing", "committee", "capitol", "signed"],
+    ));
+  it("marks a veto and the end of the session as stops", () =>
+    assert.deepEqual(["Governor vetoed.", "Veto sustained.", "In committee upon adjournment."].map(icon), [
+      "stop",
+      "stop",
+      "stop",
+    ]));
+  it("has none for a reading or a referral", () =>
+    assert.deepEqual(["First reading.", "Referred to Education."].map(icon), [undefined, undefined]));
 });
 
 describe("findPathStep: where a bill sits on the path", () => {

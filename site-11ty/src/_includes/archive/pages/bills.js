@@ -13,6 +13,7 @@ import {
   computeSteps,
   computeTally,
   filterMainActions,
+  findActionIcon,
   findMember,
   formatBillNumber,
   formatDocumentName,
@@ -296,8 +297,11 @@ function renderVotes(p, votes) {
 }
 
 function renderActions(t, b) {
-  const li = (a) =>
-    `<li><span class="bill-day">${formatApDate(a.date)}</span> <span class="bill-ch">${CHAMBER[a.chamber] || ""}</span> <span>${escapeHtml(a.text)}</span></li>`;
+  const li = (a) => {
+    const icon = findActionIcon(a.text, t.stages);
+    const kind = icon ? (icon === "stop" ? ' class="is-stop"' : "") : ' class="is-none"';
+    return `<li${kind}><span class="bill-dot">${icon ? renderIcon(icon) : ""}</span> <span class="bill-day">${formatApDate(a.date)}</span> <span class="bill-ch">${CHAMBER[a.chamber] || ""}</span> <span>${escapeHtml(a.text)}</span></li>`;
+  };
   const list = (acts) => `<ol class="bill-acts">${[...acts].reverse().map(li).join("")}</ol>`;
   const main = filterMainActions(b.history, t.stages);
   const all =
