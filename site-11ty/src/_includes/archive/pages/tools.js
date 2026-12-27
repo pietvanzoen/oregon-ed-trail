@@ -38,6 +38,7 @@ import { computeSum, KEYS, LAW_CAP } from "../../../assets/ssf-formula.js";
 import { checkFormula } from "../../formula-check.js";
 import { renderIcon } from "../../icons.js";
 import { BLOB, REPO, SITE } from "../../site.js";
+import { LIST } from "../bills.js";
 import { buildCiteCard } from "../cite.js";
 import { escapeRegex, formatAmount } from "../format.js";
 import { Page } from "../page.js";
@@ -512,12 +513,12 @@ What the calculation leaves out is listed under [What it leaves out](${URL_PATH}
   pages.push(m);
 
   const t = new Page(ctx, "tools", "/tools/", "Tools");
-  t.body = `<ul class="topic-list box"><li><a class="list-link" href="${p.url}">${escapeHtml(p.title)}</a><p>${escapeHtml(p.description)}</p></li></ul>`;
+  t.body = `<ul class="topic-list box"><li><a class="list-link" href="${p.url}">${escapeHtml(p.title)}</a><p>${escapeHtml(p.description)}</p></li><li><a class="list-link" href="${LIST}">Education bill tracker</a><p>Where each school bill is or how it ended, by session, with a page for every bill.</p></li></ul>`;
   Object.assign(t, {
     sourceFile: "site-11ty/src/_includes/archive/pages/tools.js",
     seo: "Tools for exploring Oregon school funding",
     description:
-      "Interactive tools for exploring how Oregon school funding could change, each labelled as our own work.",
+      "Tools for exploring Oregon school funding: a calculator for the state funding formula and a tracker of education bills in the Legislature.",
   });
   pages.push(t);
 }

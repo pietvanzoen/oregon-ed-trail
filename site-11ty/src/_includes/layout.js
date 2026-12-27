@@ -63,7 +63,7 @@ const MASTHEAD = `${SPRITE}
   <form class="wrap" role="search" action="/search/" method="get">
     <label for="q-top" class="search-label">Search Oregon Ed Trail</label>
     <div class="search"><input id="q-top" name="q" type="search" autocomplete="off" aria-describedby="q-top-hint"><button type="submit" class="search-go">${renderIcon("search")}<span class="vh">Search</span></button></div>
-    <p id="q-top-hint" class="search-hint">Topics, people and terms, for example "PERS" or "Lieber"</p>
+    <p id="q-top-hint" class="search-hint">Topics, people, terms and bills, for example "PERS" or "Lieber"</p>
   </form>
 </div>
 `;
