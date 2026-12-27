@@ -179,12 +179,24 @@ export function renderTimelineMarkdown(text, today) {
 
 // The timeline page, and its calendar feeds of key rows ahead, all and committee meetings only (written by src/files.11ty.js, adr/20261218-0636-build-written-files.md)
 function buildTimelinePage({ timeline, today, files }, listPage) {
-  listPage("timeline", "/timeline/", "Timeline", renderTimelineMarkdown(timeline, today), ["analysis/timeline.md"], {
-    seo: "Oregon K-12 funding timeline",
-    wide: true,
-    description:
-      "Dated events in Oregon school funding: budgets, revenue forecasts, Quality Education Model reports, executive orders and the 2027-29 budget process.",
-  });
+  const p = listPage(
+    "timeline",
+    "/timeline/",
+    "Timeline",
+    renderTimelineMarkdown(timeline, today),
+    ["analysis/timeline.md"],
+    {
+      seo: "Oregon K-12 funding timeline",
+      wide: true,
+      description:
+        "Dated events in Oregon school funding: budgets, revenue forecasts, Quality Education Model reports, executive orders and the 2027-29 budget process.",
+    },
+  );
+  // listed under Tools at its own address (adr/20261227-1030-timeline-listed-under-tools.md)
+  p.crumbs = [
+    ["Home", "/"],
+    ["Tools", "/tools/"],
+  ];
   const rows = parseTimelineRows(timeline);
   files.push({ path: "/timeline.ics", text: toIcsCalendar(rows, today) });
   const meetings = rows.filter((r) => r.type === "Public meeting");
