@@ -128,7 +128,7 @@ function renderPath(groups, over) {
     const list = (set, isOff) => set.map(([k, s]) => step(k, s, isOff)).join("");
     return `<section class="box" aria-labelledby="path-${id}"><h2 id="path-${id}">${name} <span class="bill-total">${formatBills(total)}</span></h2><ol>${list(items(steps), false)}</ol>${left.length ? `<ul>${list(left, true)}</ul>` : ""}</section>`;
   });
-  return `<nav class="bill-path" aria-labelledby="path-h"><p id="path-h">${over ? ended : "How many bills are waiting at each step"}</p><div class="bill-cards">${cards.join("")}</div></nav>`;
+  return `<nav class="bill-path" aria-labelledby="path-h"><p><strong id="path-h">${over ? ended : "How many bills are waiting at each step"}</strong> <a href="/visuals/how-a-bill-moves/">How a bill becomes law</a></p><div class="bill-cards">${cards.join("")}</div></nav>`;
 }
 
 // The filters that match at least one bill: none changed in the past week once a session is over
@@ -155,10 +155,10 @@ function renderFilters(bills) {
 function renderSessionsBox(lists, session) {
   const li = lists.map((s) => {
     const length = getSessionLength(s.session);
-    const name = `${formatSession(s.session)}${length ? ` (${length.name})` : ""}`;
+    const name = length ? `${getSessionSlug(s.session)} (${length.name})` : formatSession(s.session);
     return `<li>${s.session === session ? `<strong aria-current="page">${name}</strong>` : `<a href="${s.url}">${name}</a>`}</li>`;
   });
-  return `<nav class="box side-box side-top" aria-labelledby="ses"><h2 class="side-title" id="ses">Sessions</h2><ul class="side-list">${li.join("")}</ul></nav>`;
+  return `<nav class="box side-box side-top bill-sessions" aria-labelledby="ses"><h2 class="side-title" id="ses">Sessions</h2><ul class="side-list">${li.join("")}</ul></nav>`;
 }
 
 // How long the session could last: why a short session's list is so much shorter than a long one's
@@ -185,18 +185,14 @@ function buildListPage(t, lists) {
 Want an email when a bill moves? The Legislature has [free bill alerts](${ALERTS}).`,
     "bills.csv",
   );
+  const updated = `Updated ${formatApDate(file.refreshed)}`;
   p.body =
-    `<p class="lead">${
-      over
-        ? "What happened to each school bill in the session, which is over."
-        : "Which school bills are moving, where each one is and what can happen next."
-    } New to this? See <a href="/visuals/how-a-bill-moves/">how a bill becomes law</a>.</p>` +
-    renderSessionLength(p, session) +
-    `<p class="bill-asof">Updated ${formatApDate(file.refreshed)}, from the Legislature's records</p>` +
+    // how fresh the list is matters at the top only while a bill can still move
+    (bills.every(isFinished) ? "" : `<p class="bill-asof">${updated}</p>`) +
     renderFilters(bills) +
     renderPath(groups, over) +
     groups.map((g) => renderGroup(t, p, g)).join("") +
-    `<section class="box" aria-labelledby="how-h"><h2 id="how-h">How bills get on this list</h2>${how}</section>`;
+    `<section class="box" aria-labelledby="how-h"><h2 id="how-h">How bills get on this list</h2>${how}${renderSessionLength(p, session)}<p class="bill-asof">${updated}, from the Legislature's records</p></section>`;
   p.refs.add("visual:how-a-bill-moves");
   Object.assign(p, {
     sourceFile: [`analysis/data/bill_status/${session}.json`, "tools/olis_bill_list.csv"],

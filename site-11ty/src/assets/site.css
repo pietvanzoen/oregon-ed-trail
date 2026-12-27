@@ -684,7 +684,9 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 
 /* bills tracker: the list (/tools/bills/) and each bill's page */
 .bill-asof{color:var(--muted);font-size:15px;margin:0 0 18px}
-.bill-path{container-type:inline-size;margin:0 0 28px}.bill-path>p{font-size:16px;font-weight:600;margin:0 0 8px}
+/* the session links: a card in the side column, one plain line under the title when the columns stack */
+@media(max-width:900px){.bill-sessions.box{padding:0;background:none}.bill-sessions.box::after{display:none}.bill-sessions.box .side-title,.bill-sessions.box ul{display:inline;font-size:15px;margin:0}.bill-sessions.box .side-title,.bill-sessions li:not(:last-child){margin-right:10px}.bill-sessions li{display:inline-block}}
+.bill-path{container-type:inline-size;margin:0 0 28px}.bill-path>p{font-size:16px;margin:0 0 8px}.bill-path>p strong{font-weight:600;margin-right:8px}.bill-path>p a{display:inline-block}
 .bill-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.bill-cards>section{margin:0;padding:14px 18px 0}
 .bill-cards h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:18px;line-height:1.3;margin:0 0 8px}.bill-total{font-size:15px;font-weight:400;color:var(--muted)}
 main article .bill-cards :is(ol,ul){list-style:none;margin:0;padding:0}main article .bill-cards ul{border-top:1px dashed #768692;margin-top:6px;padding-top:4px}
@@ -695,7 +697,7 @@ main article .bill-cards :is(ol,ul){list-style:none;margin:0;padding:0}main arti
 .bill-n{font-size:21px;font-weight:700;color:var(--deep)}.is-none :is(.bill-dot,.bill-step-name,.bill-n),.is-quiet :is(.bill-dot,.bill-n),.bill-group.is-quiet .h-icon{color:var(--muted)}.is-none .bill-dot{border-color:#aeb7bd}.is-none .bill-n{font-size:16px;font-weight:400}.is-quiet .bill-dot{border-color:transparent}
 .bill-cards :is(section,li)[hidden],.bill-row[hidden],.bill-more[hidden]{display:none}
 @container (max-width:640px){.bill-cards{grid-template-columns:1fr;gap:10px}.bill-cards .is-none>*{min-height:28px}.is-none .bill-dot{width:14px;height:14px;margin-left:11px}.is-none .bill-dot .i{display:none}}
-.bill-filter .list-filter{margin:0 0 14px}.bill-filter ul{margin-bottom:12px}#bill-n{margin:0 0 18px;min-height:1.6em}
+.bill-filter .list-filter{margin:0 0 14px}.bill-filter ul{margin-bottom:12px}#bill-n{margin:0 0 18px}#bill-n:empty{margin:0}
 .bill-group{scroll-margin-top:12px}.bill-group>h2{flex-wrap:wrap}.bill-group .box-note{max-width:46rem}
 .bill-count{background:var(--ground);border-radius:999px;padding:2px 12px;font-size:16px}
 main article .bill-list{list-style:none;padding:0;margin:0;max-width:none}

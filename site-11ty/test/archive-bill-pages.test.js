@@ -66,19 +66,25 @@ describe("bill pages: addresses", () => {
     const pages = build();
     const links = (url) => [...pages[url].sideTop.matchAll(/<li>(.*?)<\/li>/g)].map((m) => m[1]);
     assert.deepEqual(links("/tools/bills/"), [
-      '<strong aria-current="page">2027 session (long)</strong>',
-      '<a href="/tools/bills/2025/">2025 session (long)</a>',
+      '<strong aria-current="page">2027 (long)</strong>',
+      '<a href="/tools/bills/2025/">2025 (long)</a>',
     ]);
     assert.deepEqual(links("/tools/bills/2025/"), [
-      '<a href="/tools/bills/">2027 session (long)</a>',
-      '<strong aria-current="page">2025 session (long)</strong>',
+      '<a href="/tools/bills/">2027 (long)</a>',
+      '<strong aria-current="page">2025 (long)</strong>',
     ]);
   });
   it("names the session in the title and in the Sessions card, even when it is the only one", () => {
     const one = build({ billStatus: { "2025R1.json": base.billStatus["2025R1.json"] } })["/tools/bills/"];
     assert.equal(one.title, "Education bills in the 2025 session");
-    assert.match(one.body, /This is a long session: in odd-numbered years .* up to 160 days/);
-    assert.match(one.sideTop, /<li><strong aria-current="page">2025 session \(long\)<\/strong><\/li><\/ul>/);
+    assert.match(one.body.split('id="how-h"')[1], /This is a long session: in odd-numbered years .* up to 160 days/);
+    assert.match(one.sideTop, /<li><strong aria-current="page">2025 \(long\)<\/strong><\/li><\/ul>/);
+  });
+  it("says how fresh the list is at the top only while a bill can still move, and always at the bottom", () => {
+    const pages = build();
+    const parts = (url) => pages[url].body.split('id="how-h"').map((x) => /class="bill-asof">Updated /.test(x));
+    assert.deepEqual(parts("/tools/bills/"), [true, true]);
+    assert.deepEqual(parts("/tools/bills/2025/"), [false, true]);
   });
   it("lists the newest session on the Tools page, with earlier ones under it when there are any", () => {
     const both = renderBillsEntry(base.billStatus);
