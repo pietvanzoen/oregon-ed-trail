@@ -1,7 +1,8 @@
 // pattern: functional core
 // The bills tracker: the sessions (/tools/bills/), each session's education bills grouped by step (/tools/bills/2026/)
 // and a page for every bill.
-// The logic is in ../bills.js; the data in analysis/data/bill_status/ and, for the bills we write about, analysis/bills/.
+// The logic is in ../bills.js; the data in analysis/data/bill_status/ and, for the bills we write about, analysis/bills/;
+// a session with no bills yet takes its dates from analysis/data/budget_calendar.csv.
 
 import { formatBills, formatShowAll, SHOWN } from "../../../assets/bill-filter-core.js";
 import { escapeHtml } from "../../../assets/html.js";
@@ -241,13 +242,12 @@ function renderSessionCard(t) {
 // budget_calendar.csv's rows by id, without the year, in words for a reader new to the Legislature
 const KEY_DATES = {
   "first-reading": "First reading of bills filed before the session",
-  "intro-deadline": "Deadline to introduce bills",
+  "intro-deadline": "Deadline to introduce bills, except a few per legislator",
   "first-chamber-deadline": "Deadline for most committees to vote on bills in their first chamber",
   "second-chamber-deadline": "Deadline for most committees to vote on bills in their second chamber",
   "target-end": "Target date to finish",
 };
-// The regular sessions in budget_calendar.csv that have no file in bill_status/ yet: { ctx, session, year, dates }.
-// The daily refresh writes the file once a bill is on the list, and the list then takes over the page's address
+// The daily refresh writes a session's file once a bill is on its list, and the list then takes over this page's address
 function buildUpcoming(ctx) {
   const find = (id) => ctx.dataRows[`data/budget_calendar/${id}`];
   const tracked = new Set(Object.values(ctx.billStatus).map((f) => f.session));
@@ -289,16 +289,16 @@ function buildUpcomingPage({ ctx, session, year, dates, starts }, sessions) {
   });
   const box = (id, title, text) =>
     `<section class="box" aria-labelledby="${id}"><h2 id="${id}">${title}</h2>${p.render(text, "data/budget_calendar.csv")}</section>`;
-  const what = `A bill joins this list once it's sent to an education committee ([how bills get on the list](${LIST}#how-h)). In 2023 and 2025, the first ones got there in the week before the session started. The list is then updated daily.
+  const what = `A bill joins this list once it's sent to an education committee ([how bills get on the list](${LIST}#how-h)). In the long sessions of 2023 and 2025, the first ones got there in the week before the session started. The list is then updated daily.
 
 For each bill you'll see:
 
 - where it is on [the way to becoming law](/visuals/how-a-bill-moves/), and its next hearing
 - what it would do, in the Legislature's summary
 - who sponsored it, and how committee members voted`;
-  const when = dates.map((d) => `- **${formatApDate(d.start)}:** ${d.event} ${d.source}`).join("\n");
+  const when = dates.map((d) => `- **${formatApDate(d.start)}:** ${d.event}${d.status === "tentative" ? " (not final)" : ""} ${d.source}`).join("\n");
   const tentative = dates.some((d) => d.status === "tentative")
-    ? "\n\nThe first reading, the deadlines and the target date aren't final until the Legislature adopts them."
+    ? "\n\nThe dates marked “not final” can change until the Legislature adopts its calendar."
     : "";
   p.body =
     `<p>No ${year} bills are listed yet. The session ${starts}.</p>` +

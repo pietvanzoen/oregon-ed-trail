@@ -148,9 +148,10 @@ describe("bill pages: a session with no bills yet", () => {
     assert.equal(p.title, "Education bills in the 2027 session");
     const text = toText(p.body);
     assert.match(text, /No 2027 bills are listed yet\. The session starts Jan\. 19, 2027\./);
-    assert.match(text, /Feb\. 23, 2027: Deadline to introduce bills/);
+    assert.match(text, /Feb\. 23, 2027: Deadline to introduce bills, except a few per legislator \(not final\)/);
     assert.match(text, /June 27, 2027: Last day/);
-    assert.match(text, /aren't final/);
+    assert.match(text, /can change until/);
+    assert.doesNotMatch(text, /Session starts \(not final\)/);
     assert.match(p.body, /<a href="\/tools\/bills\/2025\/">2025 session<\/a>: 2 bills, 0 became law/);
   });
   it("comes first among the sessions, with no numbers", () => {
@@ -165,7 +166,7 @@ describe("bill pages: a session with no bills yet", () => {
     const rows = { ...dataRows, "data/budget_calendar/intro-deadline-2027": adopted };
     const text = toText(build({ ...before, today: "2027-01-19", dataRows: rows })["/tools/bills/2027/"].body);
     assert.match(text, /The session started Jan\. 19, 2027\./);
-    assert.doesNotMatch(text, /aren't final/);
+    assert.doesNotMatch(text, /not final/);
   });
   it("gives way to the real list when the session's file arrives", () => {
     const pages = [];
