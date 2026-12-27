@@ -1,6 +1,6 @@
 # A topic's Bills card shows ten bills, then "See N more bills"
 
-Status: accepted (2026-12-27, PR #PRNUM). Follows `20261227-1250-bill-names-link-by-year.md`, which said to look again past about 20 rows
+Status: accepted (2026-12-27, PR #627). Follows `20261227-1250-bill-names-link-by-year.md`, which said to look again past about 20 rows
 
 ## Context
 The School revenue page's Bills card went from 3 to 22 rows when 19 Corporate Activity Tax bills joined the tracker (PR #625). On a
