@@ -59,8 +59,8 @@ describe("sessions", () => {
     assert.equal(formatSession("2027S2"), "2027 special session 2");
   });
   it("tells a long session from a short one by its year, and gives a special session no limit", () => {
-    assert.deepEqual(getSessionLength("2025R1"), { name: "long", years: "odd", days: 160 });
-    assert.deepEqual(getSessionLength("2026R1"), { name: "short", years: "even", days: 35 });
+    assert.deepEqual(getSessionLength("2025R1"), { name: "long", days: 160 });
+    assert.deepEqual(getSessionLength("2026R1"), { name: "short", days: 35 });
     assert.equal(getSessionLength("2027S2"), null);
   });
 });
@@ -78,12 +78,15 @@ describe("computeTally: a session's numbers", () => {
   const vetoed = bill({ status: "stopped", chamber: null, steps, history: acts("Governor vetoed.") });
   const waiting = bill({ committee });
   const ended = bill({ status: "stopped", committee, history: acts("In committee upon adjournment.") });
-  const say = (...bills) => computeTally(bills, stages).map((x) => x.say);
-  it("says during a session how many are law, with the Governor and waiting for a first hearing", () =>
+  const say = (...bills) => {
+    const file = { session: "2027R1", refreshed: "2027-06-12", bills };
+    return computeTally(buildBillList(file, [], stages, "2027-06-12"), stages).map((x) => x.say);
+  };
+  it("says during a session how many are law, with the Governor and waiting for a hearing", () =>
     assert.deepEqual(say(law, signed, waiting, waiting, vetoed), [
       "1 of 5 bills is law",
       "1 is with the Governor",
-      "2 are waiting for a first hearing",
+      "2 are waiting for a hearing",
     ]));
   it("says after it how many became law, were vetoed and stopped, which add up to all of them", () =>
     assert.deepEqual(say(law, vetoed, ended, ended), ["1 of 4 bills became law", "1 was vetoed", "2 stopped"]));

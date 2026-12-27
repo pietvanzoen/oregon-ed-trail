@@ -70,6 +70,15 @@ const STATES = [
       await p.locator("#bill-n", { hasText: "of" }).waitFor();
     },
   ],
+  // closed on phones; set rather than clicked, which would close it on a wide screen
+  [
+    BILLS_2025,
+    "bills, the steps open",
+    (p) =>
+      p.locator(".bill-path.is-placed details").evaluate((d) => {
+        d.open = true;
+      }),
+  ],
   [BILLS_2025, "bills, a group opened", (p) => p.locator(".bill-more:not([hidden]) button").first().click()],
   ["/tools/bills/2025/sb-5516/", "bill, full history open", (p) => p.getByText(/^See all \d+ actions$/).click()],
 ];

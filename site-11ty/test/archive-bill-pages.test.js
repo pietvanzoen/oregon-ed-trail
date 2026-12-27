@@ -81,7 +81,7 @@ describe("bill pages: the sessions", () => {
       now,
       /<a href="\/tools\/bills\/2027\/">2027 session<\/a>.*Long session, up to 160 days · Updated March 1, 2027/,
     );
-    assert.match(now, /<strong>1<\/strong> bill<.*<strong>1<\/strong> waiting for a first hearing/);
+    assert.match(now, /<strong>1<\/strong> bill<.*<strong>1<\/strong> waiting for a hearing/);
     assert.match(past, /2025 session<\/a><\/h2><p class="box-note">Long session, up to 160 days<\/p>/);
     assert.match(past, /<strong>2<\/strong> bills<.*<strong>0<\/strong> became law<.*<strong>2<\/strong> stopped/);
   });
@@ -93,14 +93,11 @@ describe("bill pages: the sessions", () => {
     assert.match(card, /href="\/tools\/bills\/2025s1\/\?show=funding">See the school funding bills \(1\)/);
     assert.doesNotMatch(cards(build()["/tools/bills/"])[0], /show=funding/);
   });
-  it("sums up a session in a sentence on its list, linking the numbers that match one group", () => {
+  it("sums up a session in a sentence on its list", () => {
     const pages = build();
     const tally = (url) => pages[url].body.match(/<p class="bill-tally">(.*?)<\/p>/)[1];
     assert.equal(tally("/tools/bills/2025/"), "0 of 2 bills became law and 2 stopped.");
-    assert.equal(
-      tally("/tools/bills/2027/"),
-      '0 of 1 bill are law and <a href="#first-hearing">1 is waiting for a first hearing</a>.',
-    );
+    assert.equal(tally("/tools/bills/2027/"), "0 of 1 bill is law and 1 is waiting for a hearing.");
   });
   it("says how fresh a list is at the top only while a bill can still move, and always at the bottom", () => {
     const pages = build();

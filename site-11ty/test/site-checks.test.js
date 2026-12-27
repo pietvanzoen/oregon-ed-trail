@@ -65,6 +65,10 @@ test("toRelativeLinks: root links climb to the site root and name index.html", (
     toRelativeLinks(html, "/topics/a/"),
     '<a href="../../index.html">h</a><a href="../../topics/index.html#x">t</a><img src="../../assets/a.png"><a href="//cdn.example.org/">c</a>',
   );
+  assert.equal(
+    toRelativeLinks('<a href="/topics/?show=x">', "/topics/a/"),
+    '<a href="../../topics/index.html?show=x">',
+  );
   // a file URL sits at its folder's depth; the home page links from ./
   assert.equal(toRelativeLinks('<form action="/search/">', "/404.html"), '<form action="./search/index.html">');
   assert.equal(toRelativeLinks('<a href="/about/">', "/"), '<a href="./about/index.html">');

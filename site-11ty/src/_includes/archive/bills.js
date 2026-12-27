@@ -153,7 +153,7 @@ export function formatSession(session) {
 export function getSessionLength(session) {
   if (!/^\d{4}R1$/.test(session)) return null;
   const odd = Number(session.slice(0, 4)) % 2 === 1;
-  return odd ? { name: "long", years: "odd", days: 160 } : { name: "short", years: "even", days: 35 };
+  return odd ? { name: "long", days: 160 } : { name: "short", days: 35 };
 }
 // A session's own list. /tools/bills/ is the page that links them all
 export function getListUrl(session) {
@@ -401,45 +401,32 @@ export function buildBillList({ session, refreshed, bills }, rows, stages, today
     .map((id) => ({ id, bills: at.get(id), ...formatGroup(id, at.get(id)) }));
 }
 
-// The numbers that sum up a session: { n, label, say } in the order they read, label for a number on its own and say for
-// a sentence; group is the id of the step's group that holds those bills
-export function computeTally(bills, stages) {
-  const at = (id) => bills.filter((b) => findPathStep(b, stages) === id).length;
+// The numbers that sum up a session's groups: { n, label, say } in the order they read, label for a number on its own and
+// say for a sentence. A zero is left out, except for laws
+export function computeTally(groups, stages) {
+  const bills = groups.flatMap((g) => g.bills);
+  const count = (id) => groups.find((g) => g.id === id)?.bills.length || 0;
   const be = (n) => (n === 1 ? "is" : "are");
-  const law = at("final-law");
-  if (!isOver(bills, stages)) {
-    const governor = bills.filter((b) => !isFinished(b) && findPathStep(b, stages) === "final-governor").length;
-    const hearing = bills.filter((b) => !isFinished(b) && findPathStep(b, stages) === "first-hearing").length;
-    return [
-      {
-        n: law,
-        label: "law so far",
-        group: "final-law",
-        say: `${law} of ${formatBills(bills.length)} ${be(law)} law`,
-      },
-      {
-        n: governor,
-        label: "with the Governor",
-        group: "final-governor",
-        say: `${governor} ${be(governor)} with the Governor`,
-      },
-      {
-        n: hearing,
-        label: "waiting for a first hearing",
-        group: "first-hearing",
-        say: `${hearing} ${be(hearing)} waiting for a first hearing`,
-      },
-    ].filter((x, i) => !i || x.n);
-  }
+  const law = count("final-law");
+  const all = formatBills(bills.length);
+  const governor = count("final-governor");
+  const hearing = count("first-hearing") + count("second-hearing");
   const vetoed = bills.filter((b) => b.status === "stopped" && isVetoed(b)).length;
   const open = bills.filter((b) => !isFinished(b)).length;
   const stopped = bills.length - law - vetoed - open;
-  return [
-    { n: law, label: "became law", group: "final-law", say: `${law} of ${formatBills(bills.length)} became law` },
-    { n: open, label: "could still become law", say: `${open} could still become law` },
-    { n: vetoed, label: "vetoed", group: "final-governor", say: `${vetoed} ${vetoed === 1 ? "was" : "were"} vetoed` },
-    { n: stopped, label: "stopped", say: `${stopped} stopped` },
-  ].filter((x, i) => !i || x.n);
+  const facts = isOver(bills, stages)
+    ? [
+        { n: law, label: "became law", say: `${law} of ${all} became law` },
+        { n: open, label: "could still become law", say: `${open} could still become law` },
+        { n: vetoed, label: "vetoed", say: `${vetoed} ${vetoed === 1 ? "was" : "were"} vetoed` },
+        { n: stopped, label: "stopped", say: `${stopped} stopped` },
+      ]
+    : [
+        { n: law, label: "law so far", say: `${law} of ${all} ${be(bills.length === 1 ? 1 : law)} law` },
+        { n: governor, label: "with the Governor", say: `${governor} ${be(governor)} with the Governor` },
+        { n: hearing, label: "waiting for a hearing", say: `${hearing} ${be(hearing)} waiting for a hearing` },
+      ];
+  return facts.filter((x, i) => !i || x.n);
 }
 
 // analysis/bills/<id>.md, our own text on a funding bill: a name, two cited sections and the numbers of related bills

@@ -137,15 +137,9 @@ function renderPath(groups, over) {
   );
 }
 
-// "10 of 19 bills became law and 9 stopped.", each number linked when one group below holds exactly those bills
-function renderTally(t) {
-  const { groups, stages } = t;
-  const facts = computeTally(
-    groups.flatMap((g) => g.bills),
-    stages,
-  ).map(({ n, group, say }) =>
-    groups.some((g) => g.id === group && g.bills.length === n) ? `<a href="#${group}">${say}</a>` : say,
-  );
+// "10 of 19 bills became law and 9 stopped."
+function renderTally({ groups, stages }) {
+  const facts = computeTally(groups, stages).map((x) => x.say);
   const last = facts.pop();
   return `<p class="bill-tally">${facts.length ? `${facts.join(", ")} and ${last}` : last}.</p>`;
 }
@@ -207,7 +201,7 @@ function renderSessionCard({ session, stages, groups, file }) {
   const length = getSessionLength(session);
   const url = getListUrl(session);
   const id = `s-${getSessionSlug(session)}`;
-  const stats = [{ n: bills.length, label: bills.length === 1 ? "bill" : "bills" }, ...computeTally(bills, stages)];
+  const stats = [{ n: bills.length, label: bills.length === 1 ? "bill" : "bills" }, ...computeTally(groups, stages)];
   const funding = bills.filter((b) => b.funding).length;
   const notes = [
     length && `${length.name === "long" ? "Long" : "Short"} session, up to ${length.days} days`,
@@ -228,7 +222,7 @@ function buildSessionsPage(ctx, sessions) {
   const how = p.render(
     `Each list has every House and Senate bill sent to the House or Senate education committee or to the Ways and Means Education Subcommittee. We add a few others that matter to schools, and leave out bills only about colleges, universities or other agencies. A bill counts as school funding if its summary names the State School Fund, or if we've marked it as changing school funding or how schools are judged. Each bill's place comes from our reading of its history in the Legislature's records.
 
-A short session has fewer bills. In even-numbered years the Legislature can meet for up to ${getSessionLength("2026R1").days} days and in odd-numbered years for up to ${getSessionLength("2025R1").days}, unless two-thirds of each chamber votes for more time [SRC:legislature/constitution/oregon-constitution.html].
+A short session has fewer bills. In even-numbered years the Legislature can meet for up to 35 days and in odd-numbered years for up to 160, unless two-thirds of each chamber votes for more time [SRC:legislature/constitution/oregon-constitution.html].
 
 Want an email when a bill moves? The Legislature has [free bill alerts](${ALERTS}).`,
     "bills.csv",

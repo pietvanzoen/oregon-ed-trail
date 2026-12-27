@@ -682,7 +682,7 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 :is(.calc-field,.calc-dock-f) :is(input,select).calc-up{border-color:var(--blue);background:#e8f1fa;color:var(--deep);font-weight:700}:is(.calc-field,.calc-dock-f) :is(input,select).calc-up:not(:focus-visible){outline:2px solid var(--blue)}
 :is(.calc-field,.calc-dock-f) :is(input,select).calc-down{border-color:#b35900;background:#fdebdc;color:#7a3300;font-weight:700}:is(.calc-field,.calc-dock-f) :is(input,select).calc-down:not(:focus-visible){outline:2px solid #b35900}
 
-/* bills tracker: the list (/tools/bills/) and each bill's page */
+/* bills tracker: the sessions (/tools/bills/), a session's list and each bill's page */
 .bill-asof{color:var(--muted);font-size:15px;margin:0 0 18px}
 .bill-tally{font-size:19px;line-height:1.5;margin:0 0 14px}
 /* a session on /tools/bills/ */
