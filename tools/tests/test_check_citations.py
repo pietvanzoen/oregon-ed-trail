@@ -727,7 +727,7 @@ class CheckCitations(ArchiveTest):
         topic = "---\nsummary: >\n  S. T.\ndescription: >\n  D.\ngroup: What it buys\n---\n# {}\n\n## Analysis\n\nA.\n\n## What the sources say\n\n- F costs $5 million [SRC:gov/test_page.html]\n\n## Derived figures\n\nNone.\n"
         self.write("analysis/topics/a.md", topic.format("A"))
         self.write("analysis/topics/b.md", topic.format("B"))
-        head = "---\nsummary: >\n  S. T.\ndescription: >\n  D.\ntopics:\n  - a\n  - b\n---\n# G\n\n"
+        head = "---\nsummary: >\n  S. T.\ndescription: >\n  D.\nmenu: M.\ntopics:\n  - a\n  - b\n---\n# G\n\n"
         good = (
             head + "## One\n\nCosts $5 million [SRC:gov/test_page.html]; see [A](topics/a.md#x).\n\n"
             "## Two\n\nSee [B](topics/b.md) [SRC:gov/test_page.html].\n"
@@ -762,6 +762,13 @@ class CheckCitations(ArchiveTest):
         assert "x.md: only topic files" in out and "h.md: no topic c" in out, out
         assert "h.md: topic b is listed in `topics` but the body doesn't link topics/b.md" in out, out
         assert "h.md: topic c is listed" in out and "i.md: the first links to topics must come in the order" in out, out
+        # the header menu's line is required
+        for name in ("h.md", "i.md"):
+            self.write(f"analysis/guides/{name}", good)
+        self.write("analysis/x.md", "X\n")
+        self.write("analysis/guides/g.md", good.replace("menu: M.\n", ""))
+        out = self.run_tool("check_citations.py").stdout
+        assert out.count("ERROR") == 1 and "g.md" in out and "menu" in out, out
         # topics as a plain value, a topic listed twice, a list where text goes
         self.write("analysis/x.md", "X\n")
         self.write("analysis/guides/g.md", head.replace("topics:\n  - a\n  - b", "topics: a") + "## One\n")
@@ -783,7 +790,7 @@ class CheckCitations(ArchiveTest):
         self.write("analysis/topics/a.md", topic)
         self.write(
             "analysis/guides/g.md",
-            "---\nsummary: >\n  S. T.\ndescription: >\n  D.\ntopics:\n  - a\n---\n# G\n\n## One {#one}\n\nSee [A](topics/a.md) [SRC:gov/test_page.html].\n",
+            "---\nsummary: >\n  S. T.\ndescription: >\n  D.\nmenu: M.\ntopics:\n  - a\n---\n# G\n\n## One {#one}\n\nSee [A](topics/a.md) [SRC:gov/test_page.html].\n",
         )
         self.write("analysis/a.md", "x [SRC:gov/test_page.html]\n")
         self.write("analysis/updates.csv", "date,text,page,pr,kind\n2026-11-21,Ok,a.md,5,research\n")

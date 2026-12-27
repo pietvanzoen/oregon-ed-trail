@@ -5,6 +5,7 @@ description: >
 summary: >
   The Governor proposes a budget built on a revenue forecast; the Legislature writes its own. Its budget committee
   takes up the State School Fund bill, then both chambers vote. Districts adopt budgets for the year starting July 1.
+menu: From the revenue forecast to district budgets, in five steps.
 topics:
   - school-revenue
   - grb-2027-29

@@ -11,7 +11,7 @@ a DER figure outside topics/ without "our sum"/"our estimate" in its sentence;
 a topic file without an uncited `summary` and `description` in its front matter, a person profile without a
 `description`, a `title` or `description` too long for search results (or no `title` when the H1 is), front matter
 outside topics/, people/ and guides/ or beyond `key: value`, folded `>` and `  - item` lists; a guide
-(analysis/guides/<slug>.md) without `summary`, `description` and a `topics` list of existing topic files, each listed
+(analysis/guides/<slug>.md) without `summary`, `description`, `menu` and a `topics` list of existing topic files, each listed
 once, linked in the body (topics/<slug>.md) and first linked in the list's order; any `<!-- site: summary <slug> -->`
 marker in analysis/ (guides write their own step text, adr/20261205-2242-guides-write-their-own-step-text.md); a topic file without the three sections in order (Analysis first), or a line under
 "What the sources say" with no source citation or with "Analysis:"; a topic or guide `summary` that isn't 2 or 3
@@ -373,7 +373,7 @@ def main():
                 elif os.path.dirname(full) == os.path.join(ANALYSIS, "people"):
                     check_front_matter(rel, meta, body, {"description"}, errors, warnings)
                 elif os.path.dirname(full) == os.path.join(ANALYSIS, "guides"):
-                    check_front_matter(rel, meta, body, {"summary", "description", "topics"}, errors, warnings)
+                    check_front_matter(rel, meta, body, {"summary", "description", "menu", "topics"}, errors, warnings)
                     guide_steps[rel] = check_guide(rel, meta, body, errors, warnings)
                 elif meta:
                     errors.append(

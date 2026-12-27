@@ -8,6 +8,6 @@ export const data = {
   eleventyComputed: { title: (d) => d.entry.title },
 };
 
-export function render({ entry: e }) {
-  return renderLayout({ ...e, body: e.html, crumbs: e.back ? [] : e.crumbs });
+export function render({ entry: e, archive }) {
+  return renderLayout({ ...e, body: e.html, crumbs: e.back ? [] : e.crumbs, menu: archive.menu });
 }
