@@ -9,7 +9,8 @@ import { countText } from "./list-core.js";
   if (!box) return;
   const input = box.querySelector("input");
   const count = document.getElementById("bill-n");
-  const filters = [...box.querySelectorAll("button")];
+  const filters = [...box.querySelectorAll("[data-filter]")];
+  const none = box.querySelector(".bill-none");
   const items = [...document.querySelectorAll(".bill-row")];
   const rows = items.map((li) => ({
     text: li.querySelector(".bill-main").textContent,
@@ -68,6 +69,8 @@ import { countText } from "./list-core.js";
       c.total.textContent = formatBills(view.count);
       for (const li of c.none) li.hidden = filtered;
     }
+    none.hidden = hits.size > 0;
+    path.hidden = !hits.size;
     count.textContent = countText(hits.size, items.length, filtered);
   }
 
@@ -81,6 +84,12 @@ import { countText } from "./list-core.js";
       b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
       update();
     });
+  none.querySelector("button").addEventListener("click", () => {
+    input.value = "";
+    for (const b of filters) b.setAttribute("aria-pressed", "false");
+    update();
+    input.focus(); // the button is hidden again
+  });
   for (const g of groups)
     g.more?.addEventListener("click", (e) => {
       if (!e.target.closest("button")) return;

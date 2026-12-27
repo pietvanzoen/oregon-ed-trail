@@ -14,6 +14,7 @@ import {
   formatNext,
   formatOutcome,
   formatSession,
+  formatStop,
   formatWhere,
   getSessionLength,
   getSessionSlug,
@@ -78,13 +79,14 @@ describe("computeTally: a session's numbers", () => {
   });
   const vetoed = bill({ status: "stopped", chamber: null, steps, history: acts("Governor vetoed.") });
   const waiting = bill({ committee });
+  const second = bill({ committee, chamber: "S", steps: { committee: "2027-02-24", first_chamber: "2027-03-01" } });
   const ended = bill({ status: "stopped", committee, history: acts("In committee upon adjournment.") });
   const tally = (...bills) => {
     const file = { session: "2027R1", refreshed: "2027-06-12", bills };
     return computeTally(buildBillList(file, [], stages, "2027-06-12"), stages).map((x) => `${x.n} ${x.label}`);
   };
   it("counts during a session how many are law, with the Governor and waiting for a hearing", () =>
-    assert.deepEqual(tally(law, signed, waiting, waiting, vetoed), [
+    assert.deepEqual(tally(law, signed, waiting, second, vetoed), [
       "1 law so far",
       "1 with the Governor",
       "2 waiting for a hearing",
@@ -128,9 +130,12 @@ describe("computeSteps: the four steps in the order the bill travels", () => {
       ["done", "done", "now", "todo"],
     );
   });
-  it("is at the Governor once both chambers passed it, and done when it's law", () => {
+  it("is at the Governor once both chambers passed it and their leaders signed it, and done when it's law", () => {
     const steps = { committee: "2027-02-24", first_chamber: "2027-03-01", second_chamber: "2027-05-01" };
-    assert.deepEqual(states({ status: "passed-both", steps }), ["done", "done", "done", "now"]);
+    const signed = acts("Speaker signed.", "President signed.");
+    assert.deepEqual(states({ status: "passed-both", steps, history: signed }), ["done", "done", "done", "now"]);
+    // not signed yet: the first chamber may still have to agree
+    assert.deepEqual(states({ status: "passed-both", steps }), ["done", "done", "done", "todo"]);
     assert.deepEqual(states({ status: "law", steps }), ["done", "done", "done", "done"]);
     assert.deepEqual(states({ status: "stopped", chamber: null, steps, history: acts("Governor vetoed.") }), [
       "done",
@@ -168,6 +173,18 @@ describe("computeSteps: the four steps in the order the bill travels", () => {
       ),
       ["", "", "", ""],
     ));
+});
+
+it("formatStop: says where a bill stopped and what that means", () => {
+  const stop = (b) => formatStop(bill({ status: "stopped", ...b }), stages);
+  const committee = "House Committee on Education";
+  assert.match(
+    stop({ committee, history: acts("In committee upon adjournment.") }),
+    /^Stopped without a hearing\. Assigned/,
+  );
+  assert.match(stop({ committee, history: acts("Public Hearing held.") }), /^Heard, but stopped in committee\. /);
+  const steps = { committee: "2027-02-24", first_chamber: "2027-03-01", second_chamber: "2027-05-01" };
+  assert.equal(stop({ steps, history: acts("Governor vetoed.") }), "Vetoed by the Governor.");
 });
 
 describe("formatWhere", () => {
@@ -211,7 +228,7 @@ it("formatOutcome: says how a bill ended, or that it hasn't", () => {
     [{ status: "law" }, { status: "stopped", history: veto }, { status: "stopped" }, { status: "hearing" }].map((b) =>
       formatOutcome(bill(b)),
     ),
-    ["became law", "was vetoed", "didn't become law", "is before the Legislature"],
+    ["became law", "was vetoed", "didn't become law", "hasn't become law yet"],
   );
 });
 

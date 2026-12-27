@@ -55,7 +55,7 @@ const headings = (p) => [...p.body.matchAll(/<h2>(.*?)<\/h2>/g)].map((m) => m[1]
 describe("bill pages: addresses", () => {
   it("gives the diagram's link on a list its hover card", () => {
     const id = "visual:how-a-bill-moves";
-    const card = { title: "How a bill becomes law" };
+    const card = { title: "How a bill becomes law", url: "/visuals/how-a-bill-moves/" };
     const p = build({ entities: { [id]: card } })["/tools/bills/2025/"];
     assert.ok(p.sideTop.includes(`data-card="${id}"`));
     assert.equal(p.cards[id], card);

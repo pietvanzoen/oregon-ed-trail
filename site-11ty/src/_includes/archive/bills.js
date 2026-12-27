@@ -187,7 +187,7 @@ function isVetoed(b) {
 // How a bill ended, for its search description; the lasting facts only, as a search result can be weeks old
 export function formatOutcome(b) {
   if (b.status === "law") return "became law";
-  if (b.status !== "stopped") return "is before the Legislature";
+  if (b.status !== "stopped") return "hasn't become law yet";
   return isVetoed(b) ? "was vetoed" : "didn't become law";
 }
 
@@ -218,8 +218,9 @@ export function computeSteps(b, stages) {
   const names = ["Committee", CHAMBER[first], CHAMBER[first === "H" ? "S" : "H"], "Governor"];
   const dates = [b.steps.committee, b.steps.first_chamber, b.steps.second_chamber, b.steps.governor];
   const at = findStepAt(b, stages);
-  // both chambers passed it but never agreed on one text: it stopped between them and the Governor, so no step stopped it
-  const between = b.status === "stopped" && at === 3 && !isVetoed(b);
+  // both chambers passed it, but they haven't agreed on one text and signed it, or never did: it's between them and the
+  // Governor, at no step
+  const between = at === 3 && !isVetoed(b) && (b.status === "stopped" || !isSigned(b));
   const here = between ? "todo" : { stopped: "stop", "past-deadline": "late" }[b.status] || "now";
   return names.map((name, i) => {
     const state = i < at ? "done" : i === at ? here : "todo";
@@ -349,6 +350,13 @@ export function findPathStep(b, stages) {
   const stopped = b.status === "stopped";
   if (b.committee) return `${part}-${stopped && isHeard(b, stages) ? "vote" : "hearing"}`;
   return `${part}-${stopped && !isUnassigned(findLastStage(b, stages)) ? "floor" : "introduced"}`;
+}
+
+// Where a stopped bill stopped and what that means, in its group's words
+export function formatStop(b, stages) {
+  const [part, key] = findPathStep(b, stages).split("-");
+  const [label, note] = PATH.find((p) => p.id === part).steps[key].stopped;
+  return note ? `${label}. ${note}` : `${label}.`;
 }
 
 export function isFinished(b) {

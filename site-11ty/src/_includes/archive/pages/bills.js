@@ -21,6 +21,7 @@ import {
   formatNext,
   formatOutcome,
   formatSession,
+  formatStop,
   formatWhere,
   getListUrl,
   getMechanisms,
@@ -113,11 +114,9 @@ function renderGroup(t, p, { id, heading, note, icon, quiet, bills }) {
   );
 }
 
-const DIAGRAM = "visual:how-a-bill-moves";
-
 // The side card that counts the bills at each step of the path and links to each step's group. bills.js moves it above
 // the list on phones, closed
-function renderPath(groups, over) {
+function renderPath(p, groups, over) {
   const done = groups.every((g) => g.bills.every(isFinished));
   const ended = `Where bills ${done ? "stopped" : "stopped or are waiting"}, and how many became law`;
   const count = (id) => groups.find((g) => g.id === id)?.bills.length || 0;
@@ -136,7 +135,7 @@ function renderPath(groups, over) {
   });
   return (
     `<nav class="box side-box side-top bill-path" aria-labelledby="path-h"><details open><summary><h2 class="side-title" id="path-h">Bills by step</h2></summary>` +
-    `<p class="bill-path-note">${over ? ended : "How many bills are waiting at each step"}</p>${parts.join("")}<p class="bill-path-note"><a href="/visuals/how-a-bill-moves/" data-card="${DIAGRAM}">How a bill becomes law</a></p></details></nav>`
+    `<p class="bill-path-note">${over ? ended : "How many bills are waiting at each step"}</p>${parts.join("")}${p.linkMentions(`<p class="bill-path-note"><a href="/visuals/how-a-bill-moves/">How a bill becomes law</a></p>`)}</details></nav>`
   );
 }
 
@@ -167,7 +166,7 @@ function renderFilters(bills) {
     );
   return (
     `<div class="bill-filter" hidden><p class="list-filter"><label for="bill-q">Find a bill</label><span class="bill-q-box">${renderIcon("search")}<input id="bill-q" type="search" autocomplete="off" placeholder="Number or words, such as 2953" aria-describedby="bill-hint"></span><span id="bill-hint" class="vh">A number or words, such as 2953 or special education</span></p>` +
-    `<div class="filters quote-filter" role="group" aria-label="Filter bills"><ul>${buttons.join("")}</ul></div><p class="list-filter-n" id="bill-n" aria-live="polite"></p></div>`
+    `<div class="filters quote-filter" role="group" aria-label="Filter bills"><ul>${buttons.join("")}</ul></div><p class="list-filter-n" id="bill-n" aria-live="polite"></p><p class="bill-none" hidden>No bills match. <button type="button" class="btn-2">Clear the search and filters</button></p></div>`
   );
 }
 
@@ -185,8 +184,6 @@ function buildListPage(t) {
     renderFilters(bills) +
     groups.map((g) => renderGroup(t, p, g)).join("") +
     `<p class="bill-asof">${updated}, from the Legislature's records. <a href="${LIST}#how-h">How bills get on this list</a></p>`;
-  p.refs.add(DIAGRAM);
-  p.card(DIAGRAM, ctx.entities[DIAGRAM]);
   Object.assign(p, {
     sourceFile: [`analysis/data/bill_status/${session}.json`, "tools/olis_bill_list.csv"],
     seo: `Oregon education bills, ${name}`,
@@ -197,7 +194,7 @@ function buildListPage(t) {
       ["Bills", LIST],
     ],
     module: "bills",
-    sideTop: renderPath(groups, isOver(bills, stages)),
+    sideTop: renderPath(p, groups, isOver(bills, stages)),
   });
   return p;
 }
@@ -375,14 +372,15 @@ function renderStatusBox(t, b) {
   // the steps show the committee step as open while a second committee has the bill, so the first one's date goes here
   const first =
     b.steps.committee && computeSteps(b, stages)[0].state !== "done"
-      ? `<dt>So far</dt><dd>On ${formatApDate(b.steps.committee)}, a committee sent the bill on.</dd>`
+      ? `<dt>So far</dt><dd>On ${formatApDate(b.steps.committee)}, one committee sent the bill on${b.committee ? `. It then went to the ${escapeHtml(b.committee)}` : ""}.</dd>`
       : "";
+  const ended = b.status === "stopped" ? `<dt>How it ended</dt><dd>${escapeHtml(formatStop(b, stages))}</dd>` : "";
   const last = b.last_action
     ? `<dt>Last action</dt><dd>${formatApDate(b.last_action.date)}: ${escapeHtml(b.last_action.text)}</dd>`
     : "";
   return (
     `<section class="box bill-status" aria-label="Status"><p class="bill-now"><span class="bill-pill is-${b.status}">${renderIcon(icon)}${pill}</span> <span>${where}</span></p>${renderTrack(t, b, true)}` +
-    `<dl class="bill-dl">${first}${last}<dt>What's next</dt><dd>${escapeHtml(formatNext(b, session, ctx.today))}</dd></dl>` +
+    `<dl class="bill-dl">${first}${ended}${last}<dt>What's next</dt><dd>${escapeHtml(formatNext(b, session, ctx.today))}</dd></dl>` +
     `<p class="bill-asof">Updated ${formatApDate(file.refreshed)} · <a href="${getOlisUrl(session, b.bill)}">${formatBillNumber(b.bill)} on the Legislature's site</a></p></section>`
   );
 }
