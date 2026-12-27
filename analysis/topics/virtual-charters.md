@@ -9,6 +9,8 @@ summary: >
   money for their students goes first to that district, which must pass on a minimum share and can keep the rest.
 group: How it's shared
 parent: formula
+mechanisms:
+  - virtual-charters
 ---
 # Online charters: State School Fund money that follows students
 
@@ -144,7 +146,7 @@ In 2025, six bills would have changed online charters' rules or funding. None le
 proposed amendments, five would have widened access or funding, and House Bill 2144 would have changed how the 3% rule
 is administered [SRC:legislature/bills/2025R1_HB2144_introduced.pdf p.1]. The five:
 
-- Senate Bills 562 and 633 would have removed the 3% rule [SRC:legislature/bills/2025R1_SB562_introduced.pdf p.1]
+- Senate Bill 562 and Senate Bill 633 would have removed the 3% rule [SRC:legislature/bills/2025R1_SB562_introduced.pdf p.1]
   [SRC:legislature/bills/2025R1_SB633_introduced.pdf p.1], and Senate Bill 647 would have raised it to 5%
   [SRC:legislature/bills/2025R1_SB647_introduced.pdf p.1].
 - Two proposed amendments to House Bill 3444 would have raised the minimum through grade 8 from 80% to 95%, the high
@@ -231,16 +233,16 @@ names no online charter item in its education section or summary book [SRC:gov/b
   [SRC:legislature/ors/ors327.html] (ORS 327.180(2)).
 - The history note for ORS 338.155 lists its 1999 enactment and amendments through 2025, the three most recent being
   2021 c.494, 2023 c.571 and 2025 c.386 [SRC:legislature/ors/ors338.html].
-- **2021 (Senate Bill 743, chapter 494).** Added the separate weighted-count calculation for a virtual charter when
+- **Senate Bill 743 (2021), chapter 494.** Added the separate weighted-count calculation for a virtual charter when
   the sponsoring district, leaving out the charter, "had a decrease in ADM compared to the previous school year". For
   the 2021-22 and 2022-23 school years only, for a sponsor of a virtual charter "that had a decrease in ADM for the
   current school year compared to the previous school year", it also set the sponsor's weighted count at the greater
   of its current or previous year's count (leaving out the charter) and the charter's at its current weighted count
   plus 10% of the difference between the two years. It applied from 2021-22 distributions
   [SRC:legislature/laws/2021orlaw0494.pdf p.1] [SRC:legislature/laws/2021orlaw0494.pdf p.2].
-- **2023 (Senate Bill 278, chapter 571).** Made the trigger "a decrease in ADM or ADMw" (the student count or the weighted count), applying from 2022-23
+- **Senate Bill 278 (2023), chapter 571.** Made the trigger "a decrease in ADM or ADMw" (the student count or the weighted count), applying from 2022-23
   distributions [SRC:legislature/laws/2023orlaw0571.pdf p.1].
-- **2025 (House Bill 3038, chapter 386).** Added ORS 338.155(1)(d): students of a charter that is an approved
+- **House Bill 3038 (2025), chapter 386.** Added ORS 338.155(1)(d): students of a charter that is an approved
   recovery school are not counted as residents of its district for State School Fund purposes and are funded under
   ORS 336.680. It made the same exception in ORS 338.165, first applying to 2024-25
   [SRC:legislature/laws/2025orlaw0386.pdf p.3] [SRC:legislature/laws/2025orlaw0386.pdf p.4]. The Legislative Policy
@@ -435,12 +437,12 @@ names no online charter item in its education section or summary book [SRC:gov/b
   [SRC:legislature/bills/2025R1_HB2144_overview.html] [SRC:legislature/bills/2025R1_SB562_overview.html]
   [SRC:legislature/bills/2025R1_SB633_overview.html] [SRC:legislature/bills/2025R1_SB647_overview.html].
 
-- **House Bill 3444**, sponsored by Rep. Wright (the Legislature's member listing has one, Rep. Boomer Wright, R-District 9 (Coos Bay) [SRC:legislature/members/representatives-all.html] [SRC:legislature/members/wright.html]): As introduced, it would have raised the minimum pass-through to 95% for non-virtual charters only (virtual charters stay at 80% K-8 / 95% 9-12), loosened Student Investment Account eligibility for non-virtual charters only, let sponsors keep unpaid amounts but required them to be spent on charter administration, and entitled charters to local, state and federal moneys and transportation grants on the same basis as district schools, except that virtual charters would get no share of local revenues. The -1 and -2 amendments would have set 95% for all charters, virtual included, and opened Student Investment Account grants to virtual charters. The staff summary lists a House Education Committee meeting on March 12, 2025. [SRC:legislature/bills/2025R1_HB3444_introduced.pdf p.1] [SRC:legislature/olis/2025R1/294106_hb3444-staff-measure-summary.pdf p.1] [SRC:legislature/olis/2025R1/294106_hb3444-staff-measure-summary.pdf p.2] [SRC:legislature/bills/2025R1_HB3444_overview.html]
-- **House Bill 2583**, sponsored by Rep. Emily McIntire, R-District 56: It would have made virtual charters without a for-profit operator eligible for Student Investment Account grants; the -1 amendment would have opened the grants to all virtual charters that meet the demographic tests. The staff summary lists House Education Committee meetings on April 2 and April 7, 2025. [SRC:legislature/bills/2025R1_HB2583_introduced.pdf p.1] [SRC:legislature/olis/2025R1/297340_hb2583-staff-measure-summary.pdf p.1] [SRC:legislature/bills/2025R1_HB2583_overview.html] [SRC:legislature/members/mcintire.html]
-- **House Bill 2144**, sponsored by Rep. McIntire: It would have changed timelines for the 3% rule and had the department collect virtual charter enrollment data for districts' calculations. [SRC:legislature/bills/2025R1_HB2144_introduced.pdf p.1] [SRC:legislature/bills/2025R1_HB2144_overview.html]
-- **Senate Bill 562**, sponsored by Sen. Dick Anderson, R-District 5 (Lincoln City): It would have removed the 3% approval rule. [SRC:legislature/bills/2025R1_SB562_introduced.pdf p.1] [SRC:legislature/bills/2025R1_SB562_overview.html] [SRC:legislature/members/anderson.html]
-- **Senate Bill 633**, sponsored by Sen. Daniel Bonham, R-District 26, who resigned from the Senate in 2025: It would have removed the 3% approval rule (same summary as SB 562). [SRC:legislature/bills/2025R1_SB633_introduced.pdf p.1] [SRC:legislature/bills/2025R1_SB633_overview.html] [SRC:legislature/bills/2025R1_SB562_introduced.pdf p.1] [SRC:legislature/press/2025-10-23_senate-republicans-drazan-appointed-sd26.pdf p.1]
-- **Senate Bill 647**, sponsored by Bonham, at the request of former Sen. Dennis Linthicum, R-District 28 in 2021-22, whose Senate term ended in January 2025: It would have raised the 3% threshold to 5%. [SRC:legislature/bills/2025R1_SB647_introduced.pdf p.1] [SRC:legislature/bills/2025R1_SB647_overview.html] [SRC:legislature/members/2021-22_house-districts-to-senate-districts.pdf p.1] [SRC:legislature/press/2025-01-13_senate-republicans-new-senators-sworn-in.pdf p.1]
+- **House Bill 3444** (2025), sponsored by Rep. Wright (the Legislature's member listing has one, Rep. Boomer Wright, R-District 9 (Coos Bay) [SRC:legislature/members/representatives-all.html] [SRC:legislature/members/wright.html]): As introduced, it would have raised the minimum pass-through to 95% for non-virtual charters only (virtual charters stay at 80% K-8 / 95% 9-12), loosened Student Investment Account eligibility for non-virtual charters only, let sponsors keep unpaid amounts but required them to be spent on charter administration, and entitled charters to local, state and federal moneys and transportation grants on the same basis as district schools, except that virtual charters would get no share of local revenues. The -1 and -2 amendments would have set 95% for all charters, virtual included, and opened Student Investment Account grants to virtual charters. The staff summary lists a House Education Committee meeting on March 12, 2025. [SRC:legislature/bills/2025R1_HB3444_introduced.pdf p.1] [SRC:legislature/olis/2025R1/294106_hb3444-staff-measure-summary.pdf p.1] [SRC:legislature/olis/2025R1/294106_hb3444-staff-measure-summary.pdf p.2] [SRC:legislature/bills/2025R1_HB3444_overview.html]
+- **House Bill 2583** (2025), sponsored by Rep. Emily McIntire, R-District 56: It would have made virtual charters without a for-profit operator eligible for Student Investment Account grants; the -1 amendment would have opened the grants to all virtual charters that meet the demographic tests. The staff summary lists House Education Committee meetings on April 2 and April 7, 2025. [SRC:legislature/bills/2025R1_HB2583_introduced.pdf p.1] [SRC:legislature/olis/2025R1/297340_hb2583-staff-measure-summary.pdf p.1] [SRC:legislature/bills/2025R1_HB2583_overview.html] [SRC:legislature/members/mcintire.html]
+- **House Bill 2144** (2025), sponsored by Rep. McIntire: It would have changed timelines for the 3% rule and had the department collect virtual charter enrollment data for districts' calculations. [SRC:legislature/bills/2025R1_HB2144_introduced.pdf p.1] [SRC:legislature/bills/2025R1_HB2144_overview.html]
+- **Senate Bill 562** (2025), sponsored by Sen. Dick Anderson, R-District 5 (Lincoln City): It would have removed the 3% approval rule. [SRC:legislature/bills/2025R1_SB562_introduced.pdf p.1] [SRC:legislature/bills/2025R1_SB562_overview.html] [SRC:legislature/members/anderson.html]
+- **Senate Bill 633** (2025), sponsored by Sen. Daniel Bonham, R-District 26, who resigned from the Senate in 2025: It would have removed the 3% approval rule (same summary as SB 562). [SRC:legislature/bills/2025R1_SB633_introduced.pdf p.1] [SRC:legislature/bills/2025R1_SB633_overview.html] [SRC:legislature/bills/2025R1_SB562_introduced.pdf p.1] [SRC:legislature/press/2025-10-23_senate-republicans-drazan-appointed-sd26.pdf p.1]
+- **Senate Bill 647** (2025), sponsored by Bonham, at the request of former Sen. Dennis Linthicum, R-District 28 in 2021-22, whose Senate term ended in January 2025: It would have raised the 3% threshold to 5%. [SRC:legislature/bills/2025R1_SB647_introduced.pdf p.1] [SRC:legislature/bills/2025R1_SB647_overview.html] [SRC:legislature/members/2021-22_house-districts-to-senate-districts.pdf p.1] [SRC:legislature/press/2025-01-13_senate-republicans-new-senators-sworn-in.pdf p.1]
 
 - The Legislature's 2025 education session summary marks HB 3444 and HB 2583 as not enacted
   [SRC:legislature/lpro/2025_education-legislative-summary.pdf p.12]
@@ -451,7 +453,7 @@ names no online charter item in its education section or summary book [SRC:gov/b
   virtual school bill
   [SRC:ode/legislation/2026_summary-enacted-education-legislation.pdf p.1] (cover page cited; the claim covers the
   whole document).
-- The same page of the Legislative Policy and Research Office summary lists House Bill 3953 as enacted under "K-12:
+- The same page of the Legislative Policy and Research Office summary lists House Bill 3953 (2025) as enacted under "K-12:
   Charter Schools": federally recognized Tribes may apply to the State Board to sponsor a charter school
   [SRC:legislature/lpro/2025_education-legislative-summary.pdf p.12].
 

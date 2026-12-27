@@ -158,6 +158,9 @@ export function getSessionLength(session) {
 export function getListUrl(session) {
   return `${LIST}${getSessionSlug(session)}/`;
 }
+export function getBillUrl(session, id) {
+  return `${getListUrl(session)}${id.replace(/(\d+)/, "-$1").toLowerCase()}/`;
+}
 export function formatBillNumber(id) {
   return id.replace(/^([A-Z]+)/, "$1 ");
 }
@@ -337,6 +340,11 @@ export function getMechanisms(rows, session, b) {
   return getBillRow(rows, session, b)?.mechanisms.split(/;\s*/).filter(Boolean) || [];
 }
 
+// Its summary names the State School Fund, or we've listed it in analysis/bills.csv
+function isFunding(rows, session, b) {
+  return !!getBillRow(rows, session, b) || b.catch_line.includes("State School Fund");
+}
+
 const HEARD = new Set(["hearing", "work-session", "committee-report"]);
 // Heard in the chamber that has the bill, or by the joint committee that has it: a joint committee's hearing is recorded
 // under the chamber that had the bill then, and serves both
@@ -409,7 +417,7 @@ export function buildBillList({ session, refreshed, bills }, rows, stages, today
     return {
       ...b,
       next_meeting: getMeeting(b, today),
-      funding: !!getBillRow(rows, session, b) || b.catch_line.includes("State School Fund"),
+      funding: isFunding(rows, session, b),
       recent: Date.parse(refreshed) - Date.parse(b.last_action?.date) <= WEEK,
     };
   });
@@ -471,4 +479,44 @@ export function parseBillText(file, text) {
     if (!value) throw new Error(`${file}: no ${what}`);
   if (Object.keys(rest).length) throw new Error(`${file}: unknown section ${Object.keys(rest).join(", ")}`);
   return { name, short, detail, related: related.split(",").flatMap((n) => n.replace(/\s/g, "") || []) };
+}
+
+// Every file of them, by bill: { "2025R1-HB1": { name, ... } }
+export function parseBillTexts(billTexts) {
+  return Object.fromEntries(
+    Object.entries(billTexts).map(([f, text]) => [f.slice(0, -3), parseBillText(`analysis/bills/${f}`, text)]),
+  );
+}
+
+// Every session's bills in one list, the last to move first, for the pages that aren't a session's own: { id, session, b }
+export function buildTrackedBills(billStatus, rows, today) {
+  return Object.values(billStatus)
+    .flatMap(({ session, bills }) =>
+      bills.map((b) => ({
+        id: `${session}-${b.bill}`,
+        session,
+        b: { ...b, next_meeting: getMeeting(b, today), funding: isFunding(rows, session, b) },
+      })),
+    )
+    .sort((x, y) => (y.b.last_action?.date || "").localeCompare(x.b.last_action?.date || ""));
+}
+
+// "Voted yes in the House Committee on Education, Feb. 19, 2025", for each committee vote a legislator took on a bill
+const VOTED = { Aye: "Voted yes", Nay: "Voted no" };
+function buildVoteFacts(b, isPerson) {
+  return b.committee_votes.flatMap(({ committee, date, votes }) =>
+    Object.entries(votes)
+      .filter(([, names]) => names.some(isPerson))
+      .map(([kind]) => `${VOTED[kind] || `${kind} from the vote`} in the ${committee}, ${formatApDate(date)}`),
+  );
+}
+// The bills a legislator sponsored: { id, session, b, role, votes }, school funding bills first
+export function filterSponsoredBills(tracked, person, people) {
+  const isPerson = (name) => findMember(name, people)?.id === person.id;
+  const role = ({ chief, regular }) =>
+    (chief.some(isPerson) && "Chief sponsor") || (regular.some(isPerson) && "Sponsor");
+  return tracked
+    .map((t) => ({ ...t, role: role(t.b.sponsors), votes: buildVoteFacts(t.b, isPerson) }))
+    .filter((t) => t.role)
+    .sort((x, y) => y.b.funding - x.b.funding);
 }

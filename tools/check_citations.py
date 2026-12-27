@@ -45,6 +45,8 @@ A sankey has a `column` and a `unit`, nodes with a label (no digits) and a `col`
 column, each a row with a number in $M; a node with links in and out takes in what it sends out, give or take rounding.
 Optional `streams` (at most five, each an id and a label) colour the bands by their source node's `stream`.
 A data file with an `id` column needs a unique id on every row.
+A House or Senate bill a page names without ever giving its year warns, unless the name is in a quote: the site links a bill by
+its number and year (adr/20261227-1250-bill-names-link-by-year.md).
 Length (STYLE.md, "Length"; prose words in ## Analysis, tags, comments and link targets left out) warns, for now: an
 overview page's section (or its text before the first ### subheading) past 600 words (trim it; split only a lasting
 section), a page past 1,300 words, and a
@@ -349,6 +351,8 @@ def main():
                     para = text[text.rfind("\n\n", 0, m.start()) + 1 : (text.find("\n\n", m.end()) + 1 or len(text))]
                     labels.append((f"{rel}:{text.count(chr(10), 0, m.start()) + 1}", para, m))
                 check_der_figures(rel, body_lines, derived, errors)
+                own = text.partition("\n## Related bills\n")[0]  # a bill file's list of numbers, not prose
+                check_bill_years(lambda at, rel=rel, own=own: f"{rel}:{own.count(chr(10), 0, at) + 1}", own, warnings)
                 check_glossary(rel, lines, glossary, warnings)  # the summary too: STYLE.md allows no abbreviations
                 if os.path.dirname(full) == os.path.join(ANALYSIS, "topics"):
                     check_front_matter(
@@ -386,6 +390,7 @@ def main():
                 continue  # checked above
             elif full == UPDATES:
                 check_updates(rel, errors)
+                check_bill_years(rel, "\n\n".join(r["text"] for r in read_updates()[1]), warnings)
             elif dirpath == VISUALS and f.endswith(".json"):
                 try:
                     visuals[f[:-5]] = (rel, json.load(open(full, encoding="utf-8")))
@@ -405,10 +410,18 @@ def main():
                             data_rows[key] = row
                         if not (row.get("source") or "").strip():
                             errors.append(f"{rel}:{n}: row has no source")
+                        if f in (
+                            "glossary.csv",
+                            "mechanisms.csv",
+                            "positions.csv",
+                            "proposals.csv",
+                        ):  # pages show a row alone
+                            check_bill_years(f"{rel}:{n}", "\n\n".join(strings(row)), warnings)
                         for col in (c for c in rd.fieldnames if c.endswith("source")):
                             for m in TAG_RE.finditer(row.get(col) or ""):
                                 check_tag(f"{rel}:{n}", m.group(1), m.group(2))
             elif f.endswith(".jsonl"):
+                check_bill_years(rel, "\n\n".join(q.get("context") or "" for q in read_jsonl(full)), warnings)
                 for n, q in enumerate(read_jsonl(full), 1):
                     for k in ("person", "date", "quote", "cite"):
                         if full == QUOTES and not q.get(k):
@@ -418,6 +431,7 @@ def main():
 
     for name, (rel, v) in sorted(visuals.items()):
         check_visual(rel, name, v, data_rows, derived, check_tag, errors)
+        check_bill_years(rel, "\n\n".join(strings(v)), warnings)
         n = len(str(v.get("title") or "")) if isinstance(v, dict) else 0
         if n > CHART_TITLE_MAX:
             warnings.append(
@@ -1282,6 +1296,42 @@ def check_glossary(rel, lines, glossary, warnings):
                 continue
             seen.add(w)
             warnings.append(f"{rel}:{n}: {w} isn't in analysis/glossary.csv (.claude/rules/analysis.md rule 11)")
+
+
+# A bill's name and the year after it, as site-11ty/src/_includes/archive/bill-mentions.js reads them
+BILL_NAME = re.compile(r"(?<![\w-])(?:(Senate|House)\s+Bill|(S|H)B)\s+(\d{1,4})(?![\w-])")
+BILL_YEAR = re.compile(r"(?:\s+[A-E])?\**\s+(?:\((?:Oregon\s+Laws\s+)?|of\s+)\d{4}(?![\d-])")
+
+
+def undated_bills(text):
+    """Bills a page names without ever giving a year, as {"SB 141": offset of the first mention}. Numbers start again
+    each session, so the site can't link these. A mention in a quote can't be edited, so it never counts."""
+    # blanked, not cut, so that offsets stay the text's own
+    text = re.sub(r"`[^`]*`", lambda m: " " * len(m[0]), TAG_RE.sub(lambda m: " " * len(m[0]), text))
+    quoted = [m.span() for m in re.finditer(r'"(?:[^"\n]|\n(?!\s*\n))*"|“[^”]*”', text)]
+    dated, found = set(), {}
+    for m in BILL_NAME.finditer(text):
+        name = f"{(m[1] or m[2])[0]}B {m[3]}"
+        if BILL_YEAR.match(text, m.end()):
+            dated.add(name)
+        elif not any(a < m.start() < b for a, b in quoted):
+            found.setdefault(name, m.start())
+    return {name: at for name, at in found.items() if name not in dated}
+
+
+def check_bill_years(where, text, warnings):
+    """where: a page's file, or a function from an offset in its text to "file:line"."""
+    for name, at in undated_bills(text).items():
+        place = where(at) if callable(where) else where
+        warnings.append(f"{place}: {name} has no year on this page; add one after the number, as in ({name} of 2025)")
+
+
+def strings(value):
+    """Every string in a parsed JSON value."""
+    if isinstance(value, str):
+        return [value]
+    items = value.values() if isinstance(value, dict) else value if isinstance(value, list) else []
+    return [s for v in items for s in strings(v)]
 
 
 # Search results cut a title at about 60 characters (ours gets " · Oregon Ed Trail") and a description at about 160

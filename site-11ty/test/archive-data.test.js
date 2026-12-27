@@ -51,6 +51,15 @@ describe("buildIndex", () => {
 
 describe("buildRegistry", () => {
   const topic = (group, title) => ({ data: { group }, content: `# ${title}\n\nBody.\n` });
+  const bill = (id) => ({
+    bill: id,
+    catch_line: "Studies schools.",
+    status: "stopped",
+    chamber: "H",
+    committee: "House Committee on Education",
+    last_action: { date: "2025-06-27", chamber: "H", text: "In committee upon adjournment." },
+    history: [],
+  });
   const base = {
     people: [{ id: "jo", name: "Jo Doe", office: "Senate", role_2027: "Chair" }],
     topics: {
@@ -65,11 +74,19 @@ describe("buildRegistry", () => {
     visuals: { v: { id: "v", kind: "bars", title: "V", description: "dv" } },
     topicFiles: ["a.md", "b.md", "c.md"],
     guideFiles: ["g.md"],
+    bills: [],
+    billStages: [{ stage: "ended", pattern: "upon adjournment" }],
+    billTexts: { "2025R1-HB2.md": "# Our name\n\n## In short\n\nS.\n\n## What the bill does\n\nD.\n" },
+    billStatus: {
+      "2025R1.json": { session: "2025R1", bills: [bill("HB1"), bill("HB2")] },
+      "2025S1.json": { session: "2025S1", bills: [bill("HB2")] },
+      "2027R1.json": { session: "2027R1", bills: [bill("HB1")] },
+    },
   };
   const r = buildRegistry(base);
   it("orders topics by group, then title without a leading The", () =>
     assert.deepEqual(r.topicOrder, ["topic:a", "topic:b", "topic:c"]));
-  it("keeps entity keys in the order people, topics, guides, terms, visuals", () =>
+  it("keeps entity keys in the order people, topics, guides, terms, visuals, bills", () =>
     assert.deepEqual(Object.keys(r.entities), [
       "person:jo",
       "topic:a",
@@ -78,7 +95,32 @@ describe("buildRegistry", () => {
       "guide:g",
       "term:ADM",
       "visual:v",
+      "bill:2025R1-HB1",
+      "bill:2025R1-HB2",
+      "bill:2025S1-HB2",
+      "bill:2027R1-HB1",
     ]));
+  it("gives a bill a card with what it does, where it is and its last action", () => {
+    const { title, url, lines } = r.entities["bill:2025R1-HB1"];
+    assert.deepEqual(
+      [title, url, lines],
+      [
+        "HB 1 (2025)",
+        "/tools/bills/2025/hb-1/",
+        [
+          "Studies schools.",
+          "Stopped: House Committee on Education",
+          "Last action June 27, 2025: In committee upon adjournment.",
+        ],
+      ],
+    );
+    assert.equal(r.entities["bill:2025R1-HB2"].lines[0], "Our name");
+  });
+  it("finds a bill by number and year, and none when two sessions of a year share the number", () =>
+    assert.deepEqual(r.billIds, {
+      HB1: { 2025: "bill:2025R1-HB1", 2027: "bill:2027R1-HB1" },
+      HB2: { 2025: undefined },
+    }));
   it("maps analysis paths to entity ids", () =>
     assert.deepEqual(r.FILE_ENTITY, {
       "people/jo.md": "person:jo",
