@@ -32,7 +32,8 @@ export const TOPIC_GROUPS = {
   "How it's shared": "The funding formula, its weights and caps.",
   "What it buys": "Results, outcome targets and accountability.",
 };
-// Files with a page of their own that isn't a topic or person: [link text, where it goes]
+// Files with a page of their own that isn't a topic or person, and pages with no file under analysis/, which a row of
+// updates.csv names by address: [link text, where it goes]
 export const LINKS = {
   "timeline.md": ["timeline", "/timeline/"],
   "START.md": ["start here", "/"],
@@ -44,6 +45,13 @@ export const LINKS = {
   "data/qem_gap.csv": ["the numbers", "/numbers/"],
   "data/ssf_history.csv": ["the numbers", "/numbers/"],
   "data/reserves.csv": ["the numbers", "/numbers/"],
+  "/about/": ["about this site", "/about/"],
+  "/sources/": ["sources", "/sources/"],
+  "/topics/": ["topics", "/topics/"],
+  "/visuals/": ["charts and diagrams", "/visuals/"],
+  "/tools/bills/": ["bills tracker", "/tools/bills/"],
+  "/tools/formula-calculator/": ["formula calculator", "/tools/formula-calculator/"],
+  "/tools/formula-calculator/method/": ["formula calculator: method and data", "/tools/formula-calculator/method/"],
 };
 // Plain Markdown links in website/about.md name pages by their old MkDocs file names
 export const PAGE_FILES = {
@@ -194,6 +202,7 @@ export function buildRegistry({ people, topics, topicFiles, guides, guideFiles, 
     ...people.map((p) => [`people/${p.id}.md`, `person:${p.id}`]),
     ...topicFiles.map((f) => [`topics/${f}`, `topic:${f.slice(0, -3)}`]),
     ...guideFiles.map((f) => [`guides/${f}`, `guide:${f.slice(0, -3)}`]),
+    ...Object.values(visuals).map((v) => [`visuals/${v.id}.json`, `visual:${v.id}`]),
   ]);
   // Every row, found in page text for "Terms on this page" and its term page's backlinks
   const termRes = glossaryAll.map((g) => [

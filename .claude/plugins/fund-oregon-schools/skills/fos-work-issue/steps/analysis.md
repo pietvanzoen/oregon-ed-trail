@@ -83,8 +83,9 @@ Then, as the issue needs:
   right after you open the PR (step 7), because it needs the PR's number: `date` (today), `text` (what changed,
   in plain words for a parent, one or two sentences; name pages by the title the site shows, their H1, e.g.
   "The funding formula", not by what they're about: #137's first row named "the current service level page",
-  which doesn't exist), `page` (the analysis file readers should open, e.g.
-  `topics/reserves.md`), `pr`, `kind` (`correction` if it corrects anything the
+  which doesn't exist), `page` (every page the change is on, the main one first, split by
+  `;`: the analysis file, e.g. `topics/reserves.md;timeline.md`, or for a page with no file its address, e.g.
+  `/tools/bills/`; empty only when no one page shows the change), `pr`, `kind` (`correction` if it corrects anything the
   archive said before, else `research` for new findings, documents or figures, else `site` for how pages look, read
   or are found; `site` rows stay off the overview). Append it at the end; the site sorts. CI fails
   a PR that changes reader-facing files (anything in `analysis/` except `updates.csv`, or the news index) without a
