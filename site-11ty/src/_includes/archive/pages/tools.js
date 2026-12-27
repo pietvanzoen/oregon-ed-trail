@@ -38,6 +38,7 @@ import { computeSum, KEYS, LAW_CAP } from "../../../assets/ssf-formula.js";
 import { checkFormula } from "../../formula-check.js";
 import { renderIcon } from "../../icons.js";
 import { BLOB, REPO, SITE } from "../../site.js";
+import { LIST } from "../bills.js";
 import { buildCiteCard } from "../cite.js";
 import { escapeRegex, formatAmount } from "../format.js";
 import { Page } from "../page.js";
@@ -251,7 +252,7 @@ export function buildToolPages(ctx, pages) {
   const sort = (key, label) => `<button type="button" class="calc-sort" data-sort="${key}">${label}</button>`;
   p.body =
     p.render(
-      `This calculator changes the extra weight the State School Fund formula gives some students, or its cap on special education students, and shows how each school district's 2026-27 grant would change, with the total the state shares out held where it is ${ORS}. It starts from the Oregon Department of Education's Nov. 16, 2026, estimate of every district's grant ${E} ${B}.
+      `This calculator changes the extra weight the State School Fund formula gives some students, or its cap on students in special education, and shows how each school district's 2026-27 grant would change, with the total the state shares out held where it is ${ORS}. It starts from the Oregon Department of Education's Nov. 16, 2026, estimate of every district's grant ${E} ${B}.
 
 The results are our own illustrative calculation, not department figures. Student counts stay as the department counted them; only the weights and the special education cap change.`,
       "tools/formula-calculator",
@@ -473,7 +474,7 @@ ${renderCheckedMarkdown(f)}
 
 ## Data
 
-The calculator reads three data files in the archive, and its CSV holds every step. The data files are these.
+The calculator reads three of our data files, and its CSV holds every step. The data files are these.
 
 - **Every district's figures:** [\`${DATA}\`](${BLOB}${DATA})
 - **Statewide figures and weights:** [\`${STATE}\`](${BLOB}${STATE})
@@ -512,12 +513,12 @@ What the calculation leaves out is listed under [What it leaves out](${URL_PATH}
   pages.push(m);
 
   const t = new Page(ctx, "tools", "/tools/", "Tools");
-  t.body = `<ul class="topic-list box"><li><a class="list-link" href="${p.url}">${escapeHtml(p.title)}</a><p>${escapeHtml(p.description)}</p></li></ul>`;
+  t.body = `<ul class="topic-list box"><li><a class="list-link" href="${p.url}">${escapeHtml(p.title)}</a><p>${escapeHtml(p.description)}</p></li><li><a class="list-link" href="${LIST}">Education bill tracker</a><p>Where each school bill is or how it ended, by session, with a page for every bill.</p></li></ul>`;
   Object.assign(t, {
     sourceFile: "site-11ty/src/_includes/archive/pages/tools.js",
     seo: "Tools for exploring Oregon school funding",
     description:
-      "Interactive tools for exploring how Oregon school funding could change, each labelled as our own work.",
+      "Tools for exploring Oregon school funding: a calculator for the state funding formula and a tracker of education bills in the Legislature.",
   });
   pages.push(t);
 }

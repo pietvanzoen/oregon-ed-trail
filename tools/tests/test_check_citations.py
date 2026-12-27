@@ -30,6 +30,15 @@ class CheckCitations(ArchiveTest):
         assert "updates.csv:4: same date, pr, page and kind as line 2" in r.stdout, r.stdout
         assert "updates.csv:6: more fields" in r.stdout and "Traceback" not in r.stderr, r.stdout + r.stderr
         assert r.returncode == 1 and r.stdout.count("ERROR") == 8 and "no 'source'" not in r.stdout, r.stdout
+        # page: several pages split by ";", each a file under analysis/ or, for a page with no file, its address on the site
+        head = "date,text,page,pr,kind\n"
+        self.write("analysis/updates.csv", head + "2026-11-21,Ok,a.md#x; /tools/bills/;/,5,site\n")
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 0, r.stdout
+        self.write("analysis/updates.csv", head + "2026-11-21,Ok,a.md;nope.md;/tools/bills,5,site\n")
+        r = self.run_tool("check_citations.py")
+        assert "updates.csv:2: page nope.md isn't" in r.stdout and "page /tools/bills isn't" in r.stdout, r.stdout
+        assert r.stdout.count("ERROR") == 2, r.stdout
         self.write("analysis/updates.csv", "date,text,page,pr,kind\n2026-11-21,Ok,a.md,5,research\n")
         git = ["git", "-C", self.root, "-c", "user.email=t@t", "-c", "user.name=t"]
         subprocess.run(git + ["init", "-q", "-b", "main"], check=True)
@@ -489,6 +498,18 @@ class CheckCitations(ArchiveTest):
         assert "bad-flow.json: arrow a -> nope: no box nope" in out and "unknown NEWS id NEWS-9" in out, out
         assert "bad-flow.json: arrow 'y' has no citation" in out and "renamed.json: id must be 'renamed'" in out, out
 
+    def test_visual_title_length(self):
+        # a chart title may be 120 characters; a longer one warns and doesn't fail
+        self.write("analysis/data/h.csv", "id,amount,source\na,11.36,[SRC:gov/test_page.html]\n")
+        bars = {"kind": "bars", "description": "D", "column": "amount", "unit": "billion"}
+        bars["bars"] = [{"ref": "data/h/a", "label": "2025-27", "group": "Adopted"}]
+        for name, n in (("fits", 120), ("long", 121)):
+            self.write(f"analysis/visuals/{name}.json", json.dumps({"id": name, "title": "t" * n, **bars}))
+        out = self.run_tool("check_citations.py")
+        assert out.returncode == 0, out.stdout
+        assert "visuals/long.json: title is 121 characters, past 120" in out.stdout, out.stdout
+        assert "visuals/fits.json" not in out.stdout, out.stdout
+
     def test_visual_sankey(self):
         # a sankey: nodes in columns, links from a column to a later one, each a row; a middle node's ins match its outs
         self.write(
@@ -550,6 +571,48 @@ class CheckCitations(ArchiveTest):
         assert "no-links.json: a sankey needs nodes and links" in out and "no-links.json: node z has no links" in out, (
             out
         )
+
+    def test_visual_strip(self):
+        # a strip: one dot per row of a district file, each with a derived row for its value, and one for the state
+        page = "[SRC:gov/test_page.html]"
+        self.write("analysis/data/d.csv", f"id,district,county,students,source\n1,A,X,10,{page}\n2,B,Y,5.5,{page}\n")
+        self.write("analysis/data/e.csv", f"id,district,county,students,source\n1,A,,10,{page}\n9,B,Y,few,{page}\n")
+        head = "id,value,unit,kind,label,method,inputs,assumptions\n"
+        rows = [f"{i},{n},$,derived,L,m,data/d.csv,\n" for i, n in (("per", 7), ("per_1", 5), ("per_2", 9))]
+        self.write("analysis/derived/z.csv", head + "".join(rows))
+        ok = {
+            "id": "ok-strip",
+            "kind": "strip",
+            "title": "T",
+            "description": "D",
+            "unit": "$",
+            "districts": "d",
+            "size": "students",
+            "size_label": "Students",
+            "value": "derived/z/per",
+            "value_label": "Money per student",
+            "notes": [f"N {page}."],
+        }
+        visual = lambda v: self.write(f"analysis/visuals/{v['id']}.json", json.dumps(v))
+        visual(ok)
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 0 and "0 errors" in r.stdout, r.stdout
+        visual(dict(ok, id="bad-rows", districts="e"))
+        visual(dict(ok, id="no-file", districts="nope"))
+        visual(dict(ok, id="no-label", size_label="", unit="%"))
+        out = self.run_tool("check_citations.py").stdout
+        assert "bad-rows.json: district 1 needs a district and a county name" in out, out
+        assert "bad-rows.json: district 'data/e/9' doesn't point to a row with a number in it" in out, out
+        assert "bad-rows.json: district value 'derived/z/per_9' doesn't point to a row with a number in it" in out, out
+        assert "no-file.json: analysis/data/nope.csv has no district rows" in out, out
+        assert "no-label.json: a strip needs `size_label`" in out, out
+        assert "no-label.json: a strip needs the unit $" in out, out
+        assert out.count("ERROR") == 6, out
+        for bad in ("bad-rows", "no-file", "no-label"):
+            os.remove(os.path.join(self.root, f"analysis/visuals/{bad}.json"))
+        self.write("analysis/derived/z.csv", head + rows[0] + rows[1].replace(",$,", ",%,") + rows[2])
+        out = self.run_tool("check_citations.py").stdout
+        assert out.count("ERROR") == 1 and "ok-strip.json: derived/z/per_1 isn't in $" in out, out
 
     def test_conditions_visuals(self):
         # a conditions visual: all/any groups of cited boxes, optional items and seats, a result; no digits in labels

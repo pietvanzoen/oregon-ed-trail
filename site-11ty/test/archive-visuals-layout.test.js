@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   buildSankeyLayout,
+  buildStripLayout,
   computeLineLabels,
   computeRingAngles,
   computeSpread,
@@ -142,4 +143,51 @@ describe("buildSankeyLayout", () => {
         ["m", out[2].x + NW, out[3].x, +(30 * k).toFixed(6)],
       ],
     ));
+});
+
+describe("buildStripLayout", () => {
+  const d = (value, students) => ({ value, students });
+  // 20 districts: 95% of the way through the sorted list is the 19th value, $28,000. The step is the round number
+  // at or above (28,000 - 11,000) / 4 = 4,250, so $5,000: the scale runs from $10,000 to $30,000
+  const list = [...Array.from({ length: 18 }, (_, i) => d(11000 + i * 500, 100)), d(28000, 10), d(90000, 1)];
+  const at = buildStripLayout(list, 14000, 640);
+  it("rounds the scale out to steps, and fits all but the last 5% of districts", () => {
+    assert.deepEqual([at.from, at.to], [10000, 30000]);
+    assert.deepEqual(
+      at.ticks.map((t) => t.value),
+      [10000, 15000, 20000, 25000, 30000],
+    );
+  });
+  it("places a value along the scale in proportion", () => {
+    // 12px margins on 640: $10,000 at 12, $30,000 at 628, so $20,000 is halfway at 320
+    assert.deepEqual(
+      at.ticks.map((t) => t.x),
+      [12, 166, 320, 474, 628],
+    );
+    assert.ok(Math.abs(at.average - (12 + (4000 / 20000) * 616)) < 1e-9);
+  });
+  it("puts a value past the end on the edge and marks it", () => {
+    const past = at.placed.filter((x) => x.past);
+    assert.deepEqual(
+      past.map((x) => [x.d.value, x.cx]),
+      [[90000, 628]],
+    );
+  });
+  it("drops every other label on a narrow plot when there are more than four", () => {
+    assert.deepEqual(
+      buildStripLayout(list, 14000, 320).ticks.map((t) => t.label),
+      [true, false, true, false, true],
+    );
+    // 11,000 to 28,000 and 40,000: the 95% value is $40,000, so the step is (40,000 - 11,000) / 4 = 7,250 -> 10,000
+    const four = buildStripLayout([...list.slice(0, 18), d(40000, 10), d(90000, 1)], 14000, 320);
+    assert.deepEqual(
+      four.ticks.map((t) => [t.value, t.label]),
+      [
+        [10000, true],
+        [20000, true],
+        [30000, true],
+        [40000, true],
+      ],
+    );
+  });
 });

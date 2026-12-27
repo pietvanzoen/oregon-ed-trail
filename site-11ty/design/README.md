@@ -59,7 +59,7 @@ white rounded square with a dotted trail in blue ending in a gold dot (see the m
   guide, question, term (glossary), person, chart, diagram (pages without a kind of their own, such as the
   timeline or What's new, keep the topic bookmark); the home page's four entry points decision, dollar,
   share and school; calendar (coming-up date); capitol (an act or vote of the Legislature), signed (an official's signed declaration
-  or order) and trigger (an economic trigger), first on the Education Stability Fund diagram; bill (a bill), hearing (a public hearing), committee (a committee's work session and vote) and law (an Oregon Laws chapter), first on the How a bill moves diagram; stop (a solid grey octagon before each flow stop line, where a path stops; one page, and grey so it doesn't read as a warning, both kept at the maintainer's request); up, down, diff and divide (calculator only, always with a signed
+  or order) and trigger (an economic trigger), first on the Education Stability Fund diagram; bill (a bill), hearing (a public hearing), committee (a committee's work session and vote) and law (an Oregon Laws chapter), first on the How a bill moves diagram; stop (a solid grey octagon before each flow stop line, where a path stops; one page, and grey so it doesn't read as a warning, both kept at the maintainer's request; also on the bills tracker's steps and group heading, and in a stopped bill's status label, white on grey); conferees (members of both chambers in a conference committee), onward (passed both chambers) and clock (past a deadline), on the bills tracker's steps, its group headings and each bill's status label; conferees is also on the How a bill becomes law diagram; up, down, diff and divide (calculator only, always with a signed
   number and its word); reset, send and download (the calculator's Back to current law, Share and CSV buttons, added at the
   maintainer's request on one page); search, chevron and close (controls).
 - **No icon marks a stance, a rating or a judgement**: no ticks, crosses, warning signs, stars, scales or targets,
@@ -83,11 +83,33 @@ with a dashed Muted border and its label under it. The `rule` is a 2px dashed In
 it never runs through text. A key under the plot names the shapes. Below 720px of figure width the plot gives way to the
 dated list (tentative and expected items get a dashed left edge).
 
+Bills tracker (`.bill-*`, `/tools/bills/`; `adr/20261226-1256-bills-tracker-pages.md`): the sessions page has a card per session, newest
+first: its name (link), length, numbers at 28px Deep blue over a Muted label, each beside its step's icon in a 40px Blue ring
+(Muted for vetoed and stopped), and a link to its school funding bills. A session's list opens with those
+same numbers, then the search box (search icon inside, except on the narrowest phones), the filters and a card per step, those furthest along first (law first once the session is over). Bills by step, the side card,
+counts the steps of the How a bill becomes law diagram: a 28px Blue ring with its icon, the name as an underlined link and the number of bills; a step with none
+is Muted, not a link, with a 12px ring. In Muted under them: Past the deadline and Stopped, where bills leave the route during a session. Once the Legislature
+adjourns, each stopped bill counts at the step where it stopped, or under Stopped while another bill still waits at that step. A filter hides the steps with no match.
+When the columns stack, the card is a closed row above the list. A row is the number (link), grey topic tags, the
+summary at 17px, a Muted line of facts and the four steps (Committee, first chamber, second chamber, Governor). A step's mark
+says its state by shape as well as colour, with the state in words for screen readers: Blue circle with a tick (done), thick
+Deep blue ring (now here), Muted square with a bar (stopped here), white square with an exclamation mark (past the
+deadline) and an empty circle (not reached). A bill both chambers passed in versions they never agreed on has three ticks and no stop
+mark: it stopped between steps, and the line beside the pill says where. These are progress marks, not icons, so the no-ticks rule above doesn't
+apply. A bill page with no name of ours opens with the Legislature's summary. Then comes a status card (pill, the steps at 34px with dates, how it ended or what's next, last action), then In
+short when we've written one. In its history, the actions that move a bill carry their step's icon and the rest a grey dot. A group shows six bills until "Show all". On phones the steps go under the text.
+
 Sankey (`.sk-*`, `kind: sankey`; `adr/20261216-2324-sankey-visuals.md`): Deep blue 12px nodes, bands in Deep blue at 28%
 opacity, widths to one scale with a 1px minimum; 14px labels (600) with the amount (400) under them, on a Ground halo.
 With `streams`, each band takes its source node's stream colour at 38% opacity, in order Deep blue, `#7a3f9d`,
 `#8a5a00`, `#c05600` and Muted (no green or red), and a key above the plot names them; the labels and the text version name every
 source, so colour is a second cue.
+
+Strip (`.strip-*`, `kind: strip`; `adr/20261226-1117-strip-charts-one-dot-per-district.md`): one Deep blue dot per district at 50% opacity with a
+white edge, its area growing with students; a dashed Ink line and a 13px label (600) for the state average; Line gridlines
+at each step. Dots past the end of the scale sit on its edge with an Ink outline and are named under the plot. Drawn at
+760px and 320px wide; the figure shows the narrow one below 600px. Hovering or tapping turns the nearest dot solid with an Ink outline and shows its note
+(`.dot-note`, the calculator chart's white box). The table scrolls inside a 420px box with its header fixed.
 
 ## Link-preview cards
 
@@ -116,20 +138,20 @@ Topics, Guides, Charts and diagrams, People, Terms, Other pages.
 
 Person page: back link, name, a white summary card built from `people.csv` (office and district, party, area, the
 2027 role with a "2027" tag), then the profile. People get no prose summary: their card stays factual. Without a
-profile: "The archive has no profile of this person yet. Here's their role and the pages that mention them." (STYLE.md: never a bare "we")
+profile: "We don't have a profile of this person yet. Here's their role and the pages that mention them."
 
 Preview card: kind label with icon, title, one or two lines, actions. Desktop: a floating card on hover or focus.
 Phone: a bottom sheet on first tap, with a full-width "Open document" / "Open page" button, "Close", and "Archived
 copy" as a text link below when there is one. Topic cards show the topic's `summary`; every other kind is built from
 its data row.
 
-Inline analysis in a list of facts: a yellow highlight starting with **Our analysis:**. (STYLE.md: "our analysis", never a bare "we".)
+Inline analysis in a list of facts: a yellow highlight starting with **Our analysis:**. (STYLE.md, "Voice".)
 
 Menu and footer (`chrome/`): on screens up to 880px wide (where the links no longer fit on one row) the four nav links go behind a
 **Menu** button in the masthead (white tab with an up chevron when open, `aria-expanded`, `aria-controls`), opening a
 white list under the masthead: Guides, Topics, Who decides, Tools, a divider, then **About this site**. Desktop keeps the nav links inline, with no
 About link. Without JavaScript the list stays open. The footer has a row of links (About this site, What's new,
-Contact: hello@oregonedtrail.org with the address shown as text, Research archive on GitHub), the one-line explainer
+Contact: hello@oregonedtrail.org with the address shown as text, Data and code on GitHub), the one-line explainer
 with pills, and "Run by Oregon public school parents. Text and data CC BY 4.0, code MIT, archived documents belong to their publishers (terms)", linking to `LICENSE-content.md`.
 
 Home page (`home/`), built from `analysis/START.md`: a white top band (title, description, two buttons from START.md's
@@ -137,17 +159,18 @@ paragraph of links, the first one blue; an image paragraph
 in START.md, `![alt](/assets/...)`, becomes an illustration to the right of the text, above it on phones); a
 **Coming up** banner for the next dated row of `timeline.md`; **Start with a guide**, a card per guide with its step
 count, reading time (200 words a minute), description and numbered steps; **Go deeper** as four cards from START.md's
-entry points, with line icons, and an All topics link; **What's new** (latest three from `updates.csv`). Search is in the masthead. Text the
+entry points, with line icons, and an All topics link; **What's new** (latest three from `updates.csv`, each linking the pages it changed). Search is in the masthead. Text the
 layout needs goes in START.md, cited, never in the template.
 
 Search (`search/`, #159): the GOV.UK pattern. A search icon button at the right of the masthead, after a thin divider
 (phones: next to Menu) opens a white panel under the masthead: "Search Oregon Ed Trail", a large field, a blue button
 and the hint line. The button becomes a white Close tab with an X (`aria-expanded="true"`), focus moves to the field,
 and Escape or Close shuts it. Without JavaScript it's a link to the search page. The search page has its own field,
-the count in a live region, filter pills by kind with counts (All, Topics, People, Terms; the mockup's Documents pill waits until documents are indexed; `aria-current` on the active one; on phones they scroll
+the count in a live region, filter pills by kind with counts (All, Guides, Topics, People, Terms, Bills; the mockup's Documents pill waits until documents are indexed; `aria-current` on the active one; on phones they scroll
 sideways), and one white card per result: kind label with icon, title link, one line (a topic's `summary`, a
 person's office and area, a term's tooltip, else the matching passage with the term highlighted in `#fff4cc`). With no
-results it says so and points to the topic list and Who decides.
+results it says so and points to the topic list and Who decides. Results load 20 at a time; "Show more results" adds the next
+20 and moves focus to the first of them.
 
 Bars (`.viz-*` in `site.css`): `budgeted` is slate, `proposed` blue, `estimate` a pale fill with a deep-blue outline, `broad`
 hatched and `added` dotted; each means something (STYLE.md names the figure kind in the label). `part-1` to `part-4`

@@ -15,7 +15,7 @@ Standing research: what state funding buys, and the outcome goals and mandates a
 
 ## Analysis
 
-The archive so far covers mostly how much is spent; what the money buys is the least-researched part. Still to
+Our research so far covers mostly how much is spent; what the money buys is the least-researched part. Still to
 research: Student Investment Account audits and reviews (spending and the department's outcome reports are in
 `topics/student-investment-account.md`), outcomes over time set against funding, research
 on whether funding changes outcomes, and unfunded mandates. Where cost increases go (pensions, health care and staff)

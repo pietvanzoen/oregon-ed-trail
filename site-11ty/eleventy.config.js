@@ -53,7 +53,7 @@ export default function (cfg) {
     const problems = findMetaProblems(pages);
     if (problems.length) throw new Error(problems.join("\n"));
 
-    // Search index: Pagefind reads the built pages marked data-pagefind-body (topics, people, terms)
+    // Search index: Pagefind reads the built pages marked data-pagefind-body (search-core.js, KINDS)
     const { index, errors } = await pagefind.createIndex();
     if (errors.length) throw new Error(`Pagefind: ${errors.join("; ")}`);
     const added = await index.addDirectory({ path: out });

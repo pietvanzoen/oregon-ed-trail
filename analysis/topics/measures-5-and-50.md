@@ -86,8 +86,8 @@ By our estimate, the per-student limit is between $2,534 and $2,610 per weighted
 [DER:measures_5_and_50/local_option_limit_2025_26_first_raise_2019_20]
 [DER:measures_5_and_50/local_option_limit_2025_26_first_raise_2018_19]. It is a range because the law, as amended by
 HB 4117, sets the $2,000 starting with 2018-19 [SRC:legislature/laws/2018orlaw0033.pdf p.1] and raises it 3% a year
-[SRC:legislature/ors/ors327.html]. It doesn't say whether the first increase came in 2018-19 or 2019-20, and no
-source in the archive prints a recent dollar figure. The Oregon Department of Education's 2025-26 State School Fund
+[SRC:legislature/ors/ors327.html]. It doesn't say whether the first increase came in 2018-19 or 2019-20, and none
+of the documents we've collected prints a recent dollar figure. The Oregon Department of Education's 2025-26 State School Fund
 estimates (as of May 1, 2026) don't print the limit either [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.143].
 
 The Legislative Revenue Office's February 2026 Basic Facts report says the increase begins in 2018-19
@@ -140,7 +140,7 @@ same 20% and $1,000 as the cap did before House Bill 4117. A levy at or above th
 the levy.
 
 The Legislative Revenue Office's 2008-09 start year is for the cap's old $1,000
-[SRC:legislature/olis/2018R1/146437_lro-school-local-option.pdf p.4]; no source in the archive says from which year the grant's own $1,000 is raised or prints it
+[SRC:legislature/olis/2018R1/146437_lro-school-local-option.pdf p.4]; none of the documents we've collected says from which year the grant's own $1,000 is raised or prints it
 in dollars for a recent year, so how far apart the two per-student limits are in dollars is not known.
 
 ### How the grant is paid for

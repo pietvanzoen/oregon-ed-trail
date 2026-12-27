@@ -78,6 +78,7 @@ erDiagram
     MECHANISM { file csv "analysis/mechanisms.csv: id, name, kind, set_by, baseline, term, page" }
     BILL { file csv "analysis/bills.csv: number, session, sponsors, status, mechanisms" }
     BILL_STATUS { file json "analysis/data/bill_status/*.json: one per session, where each bill stands, by tools/olis_bills.py" }
+    BILL_TEXT { file md "analysis/bills/*.md: our text on a funding bill, for its page" }
     PROPOSAL { file csv "analysis/proposals.csv: every proposal on record, with formality" }
     POSITION { file csv "analysis/positions.csv: one row per stance" }
     PERSON { file csv "analysis/people/people.csv; profile in people/*.md" }
@@ -94,6 +95,9 @@ erDiagram
     MECHANISM ||--|{ CITATION : "source column"
     BILL ||--|{ CITATION : "source column"
     BILL |o--o| BILL_STATUS : "same session and number"
+    BILL_TEXT |o--|| BILL_STATUS : "same session and number"
+    BILL_TEXT ||--|{ CITATION : carries
+    QUOTE }o--o{ BILL_STATUS : "bills list, by id"
     PROPOSAL ||--|{ CITATION : "source column"
     POSITION ||--|{ CITATION : "source column"
     PERSON ||--|{ CITATION : "source column"
@@ -175,7 +179,7 @@ outcome. Where every education bill (HB or SB) of the session stands, listed or 
 by the rule in `adr/20261224-0819-olis-api-bill-tracking.md`: referred to the House or Senate Education committee or
 assigned to Ways and Means' Education subcommittee, plus the bills already in this file, then a reviewed include and
 exclude list, `tools/olis_bill_list.csv` (in: school bills sent to other committees and revenue bills that change a listed mechanism; out: higher
-education and other agencies' bills) where each entry records its reason. A bill's mechanisms are optional.
+education and other agencies' bills) where each entry records its reason. A bill's mechanisms are optional; they give its page in the bills tracker (`/tools/bills/`) its topics, and a row here counts the bill as school funding there.
 
 ### `positions.csv`
 

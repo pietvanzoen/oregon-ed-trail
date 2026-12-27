@@ -28,20 +28,16 @@ const SECTIONS = {
   analysis: ["box-analysis", "think", "Our analysis", "Our interpretation, not a source"],
   "what-the-sources-say": ["box-docs", "doc", "What the documents say"],
   "derived-figures": ["box-numbers", "calc", "Our calculations"],
-  positions: [
-    "box-plain",
-    "person",
-    "Positions on record",
-    "Stances and proposals from the archive's records, newest first",
-  ],
+  positions: ["box-plain", "person", "Positions on record", "Stances and proposals we've recorded, newest first"],
 };
 
 // Backlinks: every page that links to or first-mentions an entity
 function addBacklinks(byId, pages, start) {
   for (const p of pages) p.backlinks = [];
-  // a noindex stub (a retired page) isn't a related page
+  // a noindex stub (a retired page) isn't a related page, and neither is one of 300 bill pages until #600 picks which
   for (const p of pages)
-    if (!p.noindex) for (const id of p.refs) if (byId[id] && id !== p.id) byId[id].backlinks.push(p);
+    if (!p.noindex && !p.id.startsWith("bill:"))
+      for (const id of p.refs) if (byId[id] && id !== p.id) byId[id].backlinks.push(p);
   // The home page is built last, from START.md, so its visuals are found here
   for (const [, id] of start.matchAll(/<!-- site: visual ([\w-]+) -->/g))
     byId[`visual:${id}`]?.backlinks.push({ id: "home", url: "/", title: "Start here" });
@@ -205,7 +201,7 @@ export function updatePages(ctx, pages) {
     p.html = renderScrollTables(p.html, p.title);
     const heads = setHeadingIds(p);
     if (p.id.startsWith("topic:")) setTopicCards(p);
-    p.aside = "";
+    p.aside = p.sideTop || ""; // a page's own first side box, such as the bills list's steps
     const walk = p.id.startsWith("guide:");
     // topics, guides, tool pages and the long list pages get the "On this page" box
     if ((/^(topic|tool|guide):/.test(p.id) || LIST_TOC.has(p.id)) && heads.length > 1) p.aside += renderTocBox(heads);
@@ -219,8 +215,9 @@ export function updatePages(ctx, pages) {
         /<h2 id="([^"]+)">[\s\S]*?(?=<h2 id=|$)/g,
         (sec, id) => `<section class="box" aria-labelledby="${id}">${sec}</section>`,
       );
-    if (walk && p.summary)
+    if ((walk || p.lead) && p.summary)
       p.html = `<section class="box box-short" aria-labelledby="in-short"><h2 id="in-short">In short</h2>${p.summaryHtml}</section>${p.html}`;
+    if (p.lead) p.html = p.lead + p.html; // a bill's status box goes above In short
     p.meta = (p.note || "") + renderPageMeta(ctx, [p.sourceFile].flat());
     p.back = findBackLink(p, walk);
     p.kind = getPageKind(p.id);

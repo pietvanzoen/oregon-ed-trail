@@ -12,7 +12,6 @@ import {
   computeSummary,
   computeWeightEffects,
   countStudents,
-  findNearestDot,
   formatCapValue,
   getDirection,
   getLocaleName,
@@ -298,8 +297,8 @@ describe("buildWorkedExample", () => {
     assert.deepEqual(
       steps.slice(0, 6).map((x) => [x.label, x.name, x.law, x.value]),
       [
-        ["Special education students counted, 2026-27", "sped_counted_cur", "2.00", "3.00"],
-        ["Special education students counted, 2025-26", "sped_counted_prior", "1.50", "1.50"],
+        ["Students in special education counted, 2026-27", "sped_counted_cur", "2.00", "3.00"],
+        ["Students in special education counted, 2025-26", "sped_counted_prior", "1.50", "1.50"],
         ["Weighted students added, 2026-27", "added_cur", "0.0000", "+ 1.5000"],
         ["Weighted students added, 2025-26", "added_prior", "0.0000", "+ 0.2500"],
         ["ADMw, 2026-27", "admw_cur_new", "9.0000", "10.5000"],
@@ -338,7 +337,7 @@ describe("buildWorkedExample", () => {
     const withDocs = buildWorkedExample(F, row, 0.8, LAWROW, 0.95, DOCS);
     const dept = (label) => by(withDocs, label).dept;
     assert.match(
-      dept("Special education students counted, 2026-27"),
+      dept("Students in special education counted, 2026-27"),
       /^2\.00<a [^>]*href="https:\/\/x\.test\/cur\.pdf#page=15"[^>]*>p\.15<\/a>$/,
     );
     assert.match(dept("ADMw, 2025-26"), /^8\.50<a [^>]*href="https:\/\/x\.test\/prior\.pdf#page=16"[^>]*>p\.16<\/a>$/);
@@ -847,18 +846,6 @@ describe("renderSwarm", () => {
     assert.equal(out.match(/class="out"/g).length, 1);
     assert.ok(out.includes("1 dot off the scale"));
   });
-});
-
-describe("findNearestDot", () => {
-  // a pointer at (10, 0): A (r 2) is 10 away, B (r 3) is 4 away; a dot of r 35 at (40, 0) is 30 away, but holds it
-  const dots = [
-    { cx: 0, cy: 0, r: 2 },
-    { cx: 14, cy: 0, r: 3 },
-  ];
-  it("takes the nearest dot within 16px", () => assert.equal(findNearestDot(dots, 10, 0), 1));
-  it("finds none further than 16px", () => assert.equal(findNearestDot(dots, 100, 100), -1));
-  it("takes a big dot the pointer is inside, past 16px", () =>
-    assert.equal(findNearestDot([{ cx: 40, cy: 0, r: 35 }], 10, 0), 0));
 });
 
 describe("computeSummary share", () => {

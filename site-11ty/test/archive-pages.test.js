@@ -165,7 +165,7 @@ describe("people", () => {
   const p = pages.find((x) => x.id === "person:jo");
   it("boxes a person with no profile and marks the page a stub", () => {
     assert.ok(p.stub);
-    assert.ok(p.body.includes('<p class="box no-profile">The archive has no profile of this person yet.'));
+    assert.ok(p.body.includes('<p class="box no-profile">We don\'t have a profile of this person yet.'));
     assert.equal(p.sourceFile, "analysis/people/people.csv");
   });
   it("describes them from people.csv", () =>
@@ -377,6 +377,38 @@ describe("What's new", () => {
     const at = ["Newest", "Same day later row", "Same day first row", "Oldest"].map((t) => html.indexOf(t));
     assert.ok(at[0] > 0 && at.every((n, i) => i === 0 || n > at[i - 1]), at.join());
   });
+  // A row's page column: files and site addresses, on What's new and on the home page's cards
+  const linked = (page) => ({
+    ...base,
+    start: "# T\n\nIntro.\n\n- x **A:** a → `topics/a.md`\n",
+    FILE_ENTITY: { "topics/a.md": "topic:a", "visuals/v.json": "visual:v" },
+    entities: {
+      "topic:a": { kind: "Topic", icon: "topic", title: "Alpha", url: "/topics/a/", lines: [] },
+      "visual:v": { kind: "Chart", icon: "chart", title: "A chart", url: "/visuals/v/", lines: [] },
+    },
+    updates: [{ date: "2026-02-01", kind: "research", text: "Changed.", page, pr: "7" }],
+  });
+  const updatesBody = (ctx) => {
+    const pages = [];
+    buildListPages(ctx, pages);
+    return pages.find((x) => x.id === "updates").body;
+  };
+  const LINKED =
+    /→ <a href="\/topics\/a\/#sec" data-card="topic:a">Alpha<\/a>, <a href="\/visuals\/v\/" data-card="visual:v">A chart<\/a>, <a href="\/timeline\/">Timeline<\/a>, <a href="\/tools\/bills\/">Bills tracker<\/a>/;
+  const PAGES = "topics/a.md#sec; visuals/v.json;timeline.md;/tools/bills/";
+  it("links every page a row names, then its pull request", () =>
+    assert.match(updatesBody(linked(PAGES)), new RegExp(`${LINKED.source} · <a href="[^"]+/pull/7">#7</a>`)));
+  it("links the same pages on the home page's card", () =>
+    assert.match(
+      buildHome(linked(PAGES)).html,
+      new RegExp(`<p>Changed\\.</p><p class="up-links">${LINKED.source}</p>`),
+    ));
+  it("leaves the links out for a row with no page", () => {
+    assert.ok(!updatesBody(linked("")).includes("→"));
+    assert.ok(!buildHome(linked("")).html.includes("up-links"));
+  });
+  it("throws on a page the site doesn't have", () =>
+    assert.throws(() => updatesBody(linked("/nope/")), /analysis\/updates\.csv: \/nope\/ has no page/));
 });
 
 describe("home", () => {

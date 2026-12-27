@@ -12,7 +12,7 @@ export function findBrokenLinks(pages, files, { cards }) {
     const html = page.html.replace(`og:image" content="${SITE}`, 'og:image" content="');
     for (const [, href] of html.matchAll(cards ? /(?:href|og:image" content)="([^"#]+)/g : /href="([^"#]+)/g)) {
       if (/^(https?:|mailto:|webcal:|\/\/)/.test(href)) continue;
-      const target = path.join(href.startsWith("/") ? "." : path.dirname(page.path), href);
+      const target = path.join(href.startsWith("/") ? "." : path.dirname(page.path), href.replace(/\?.*/, ""));
       if (!files.has(/\.\w+$/.test(target) ? target : path.join(target, "index.html")))
         broken.push(`${page.path} -> ${href}`);
     }
@@ -73,7 +73,7 @@ export function toRelativeLinks(html, url) {
     .filter(Boolean).length; // a file URL (/404.html) sits at its folder's depth
   const up = "../".repeat(depth) || "./";
   return html.replace(
-    /(href|src|action)="\/(?!\/)([^"#]*)(#[^"]*)?"/g,
+    /(href|src|action)="\/(?!\/)([^"#?]*)([?#][^"]*)?"/g,
     (_, attr, p, hash = "") => `${attr}="${up}${p}${p === "" || p.endsWith("/") ? "index.html" : ""}${hash}"`,
   );
 }

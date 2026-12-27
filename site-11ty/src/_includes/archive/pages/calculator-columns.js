@@ -100,7 +100,7 @@ export const COLUMN_NOTES = {
       "sped_dept",
       "The department's special education count at the cap in {year}, plus the students it approved above the cap.",
     ),
-    ...buildPerYear(CUR, "capped", "Special education students the department counted in {year} at the 11% cap."),
+    ...buildPerYear(CUR, "capped", "Students in special education the department counted in {year} at the 11% cap."),
     ...buildPerYear(CUR, "child", "Students in special education in {year}, before the cap."),
     ...Object.assign({}, ...Object.entries(COUNTED).map(([k, text]) => buildPerYear(CUR, `${k}_dept`, text))),
     ...buildPerYear(CUR, "admr", "Resident students (ADMr) in {year}, the students who live in the district."),
@@ -114,7 +114,11 @@ export const COLUMN_NOTES = {
     revenue_adjustment: "The department's Revenue Adjustment, blank as 0 where it prints none.",
     local_before_cap:
       "Local revenue before the department's cap on a $0-grant district's local revenue, by our reading: local_revenue less revenue_adjustment.",
-    ...buildPerYear(CUR, "sped_counted", "Special education students counted in {year} at the weights and cap used."),
+    ...buildPerYear(
+      CUR,
+      "sped_counted",
+      "Students in special education counted in {year} at the weights and cap used.",
+    ),
     ...buildPerYear(CUR, "added", "Weighted students added in {year} by the weights and cap used."),
     admw_cur_new: "ADMw for 2026-27 at the weights and cap used.",
     admw_prior_new: "ADMw for 2025-26 at the weights and cap used.",

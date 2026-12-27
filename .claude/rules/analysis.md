@@ -61,7 +61,8 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      A visual holds no numbers of its own: a bar points to a row (`data/<file>/<id>`, by the data file's `id`
      column, or `derived/<topic>/<id>`; a bar reads the visual's `column` unless it names its own `column`), and a value we calculate gets a derive row first. Every note, diagram box
      and arrow carries its own citation; a path no archived source confirms is marked `open` (with why) or left
-     out, and the maintainer chooses which. A bar chart shows one comparison at a glance: a title, a unit line,
+     out, and the maintainer chooses which. A visual's title is at most 120
+     characters and keeps to one finding; `make check` warns past that (`adr/20261226-1949-chart-titles-120-characters.md`). A bar chart shows one comparison at a glance: a title, a unit line,
      and for each bar a label that says what kind of figure it is (adopted, recommendation, estimate) and its value
      (when every bar is the same kind, the unit line says it once instead);
      colour is never the only way to tell bars apart. Its bars sit in `bars`; a bar may take a `style` (`budgeted`,
@@ -115,6 +116,12 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      are to one scale (the thinnest drawn as hairlines) and a node that money passes through takes in what it sends out (to within half a unit of each figure's last digit),
      so the figures that meet at a node come from one budget stage. Optional `streams` (up to five, id and label) colour
      each band by its source node's `stream`, named in a key. The table of links is the text version. Why: `adr/20261216-2324-sankey-visuals.md`.
+     How a figure is spread across districts is `kind: strip`: `districts` names a data file (`district`, `county`), and each
+     of its rows is one dot, placed by the derived row `value` plus `_<id>` and sized by the file's `size` column. The row
+     `value` itself is the state average, drawn as a line. `size_label` and `value_label` head the table of every district,
+     which is the text version, and label each dot's note (keep them short: the note doesn't wrap); the unit is `$`. The scale is set from the data: it needn't start at $0 (dots are read by position), and
+     about the highest 5% sit on its edge, named under the plot. The notes cite the documents the figures come from.
+     Why: `adr/20261226-1117-strip-charts-one-dot-per-district.md`.
      Before review, check a new or changed visual, rendered at desktop and phone widths, against the checklist in
      `fos-work-issue/reviewers/visuals.md`; a visuals reviewer runs the same checks. Why: `adr/20261217-0619-visuals-reviewer-and-checklist.md`.
    - Guides walk through topics in order: one `##` section per step, written in our own words and cited like any
@@ -175,8 +182,9 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
 - `analysis/people/people.csv` — everyone with a role in the budget (`id` used by proposals and positions)
 - `analysis/data/*.csv` — SSF history, QEM gap, forecasts, reserves: values copied from sources only (or same-row sums, above)
 - `analysis/data/bill_status/<session>.json` — where each education bill of that session stands, written daily by `tools/olis_bills.py` (never by hand). Its status, steps and committee are our reading of the Legislature's history entries: cite an archived source for a bill, not this file
+- `analysis/bills/<session>-<bill>.md` — our cited text on one of the few funding bills that matter most, shown on its page in the bills tracker (RUNBOOK, "Bill status")
 - `analysis/derived/<topic>.csv` — every value we calculated, written by `tools/derive_<topic>.py` (never by hand)
-- `analysis/visuals/<id>.json` — charts (`kind: bars`, `kind: pie`, `kind: line`, `kind: calendar` for dated steps and `kind: sankey` for money between accounts, drawn with the site's own CSS) and diagrams (`kind: flow`, where a box may carry an `icon` from `icons.js` and a cited `stop`, a line inside it on where a path can end, and an arrow into another row a short `tag` (20 characters at most) naming its branch, drawn beside its head (`adr/20261224-1741-flow-stop-lines.md`); a flow or worked example is titled by the process it shows ("How a bill becomes law"), and the other kinds by their takeaway; `kind: steps` for a worked example; `kind: conditions` for a rule's all/any conditions): each
+- `analysis/visuals/<id>.json` — charts (`kind: bars`, `kind: pie`, `kind: line`, `kind: calendar` for dated steps, `kind: sankey` for money between accounts and `kind: strip` for a spread across districts, drawn with the site's own CSS) and diagrams (`kind: flow`, where a box may carry an `icon` from `icons.js` and a cited `stop`, a line inside it on where a path can end, and an arrow into another row a short `tag` (20 characters at most) naming its branch, drawn beside its head (`adr/20261224-1741-flow-stop-lines.md`); a flow or worked example is titled by the process it shows ("How a bill becomes law"), and the other kinds by their takeaway; `kind: steps` for a worked example; `kind: conditions` for a rule's all/any conditions): each
   has its own page at `/visuals/<id>/` with a generated text version, its notes and its sources (all listed at
   `/visuals/`); `id` columns in
   `analysis/data/*.csv` exist for the rows visuals point to
@@ -206,7 +214,8 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      proposal that isn't a bill yet)?
   7. **Key dates:** anything else on a fixed date (session dates, deadlines, reports released, informational meetings).
   A request for money that changes nothing yet is not Money: a district's ask is Districts, a legislator's idea is Statements)
-- `analysis/updates.csv` — What's new for readers (`date, text, page, pr, kind`; `kind` is `correction`,
+- `analysis/updates.csv` — What's new for readers (`date, text, page, pr, kind`; `page` names every page the change
+  is on, split by `;`, and both What's new and the home page's cards link them: `adr/20261227-1829-whats-new-links-every-page.md`; `kind` is `correction`,
   `research` or `site`: `adr/20261124-2210-whats-new-kinds.md`; the site shows it newest first with site changes
   last, the overview the latest three that aren't `site`). A PR that changes reader-facing files must add a row with its number (CI checks;
   label `no-update` to waive). CI also fails a PR that drops a citation from every topic page (`check_citations.py

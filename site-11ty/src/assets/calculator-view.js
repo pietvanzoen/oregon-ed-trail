@@ -25,6 +25,7 @@ import {
   LAW_CAP,
   POSTGRAD,
 } from "./ssf-formula.js";
+import { renderDotNote } from "./swarm.js";
 
 const MARK = ' <a class="calc-fn" href="#calc-zero" aria-label="Why $0">*</a>';
 
@@ -234,7 +235,7 @@ export function buildWorkedExample(d, x, ratio, law, lawRatio, docs, deptRatio =
   return [
     ...years.map((y) => ({
       name: `sped_counted_${y}`,
-      label: `Special education students counted, ${year[y]}`,
+      label: `Students in special education counted, ${year[y]}`,
       note: "The department's count, or more where a higher cap counts more",
       law: formatTwoPlaces(law.spedCounted[y]),
       value: formatTwoPlaces(x.spedCounted[y]),
@@ -403,7 +404,7 @@ const STUDENT_NAMES = {
   all: { row: "All resident students", bullet: "All resident students" },
   poverty: { row: "Counted in poverty", bullet: "Students counted in poverty" },
   el: { row: "English learners", bullet: "English learners" },
-  sped: { row: "Special education", bullet: "Special education students" },
+  sped: { row: "Special education", bullet: "Students in special education" },
 };
 function formatCount(v) {
   return Math.round(v).toLocaleString("en-US");
@@ -421,7 +422,13 @@ export function renderStudentRows(list) {
 
 // the chart's hover and tap note for one dot
 export function renderTip(p) {
-  return `<strong>${escapeHtml(p.name)}</strong><span>${formatSignedUsd(p.change)}, ${formatPct(p.y, 1)} of funding</span><span>Weighted students ${formatPct(p.x, 1)}</span>`;
+  return renderDotNote(
+    [
+      p.name,
+      `${formatSignedUsd(p.change)}, ${formatPct(p.y, 1)} of funding`,
+      `Weighted students ${formatPct(p.x, 1)}`,
+    ].join("\n"),
+  );
 }
 
 // "Who gains and loses" chart: draws buildSwarmLayout()'s dots, scale and labels as SVG

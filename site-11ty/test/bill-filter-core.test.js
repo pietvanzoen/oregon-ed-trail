@@ -1,0 +1,55 @@
+// The bills list's filter with no page (src/assets/bill-filter-core.js)
+import assert from "node:assert/strict";
+import { it } from "node:test";
+import {
+  computeCardView,
+  computeGroupView,
+  filterBillRows,
+  formatBills,
+  formatShowAll,
+} from "../src/assets/bill-filter-core.js";
+
+const rows = [
+  { text: "HB 2953 State School Fund Remove the special education cap", tags: ["funding", "house"] },
+  { text: "SB 317 Special education cap", tags: ["funding", "senate", "recent"] },
+  { text: "HB 2007 Summer learning", tags: ["house", "recent"] },
+];
+const hits = (query, on = []) =>
+  filterBillRows(rows, query, on)
+    .map((shown, i) => (shown ? i : -1))
+    .filter((i) => i >= 0);
+
+it("matches every word, in any order and case", () => {
+  assert.deepEqual(hits(""), [0, 1, 2]);
+  assert.deepEqual(hits("cap SPECIAL"), [0, 1]);
+  assert.deepEqual(hits("cap summer"), []);
+});
+it("finds a number with or without its space or letters", () => {
+  assert.deepEqual(hits("hb2953"), [0]);
+  assert.deepEqual(hits("HB 2953"), [0]);
+  assert.deepEqual(hits("2953"), [0]);
+});
+it("needs every filter that is on, but either chamber when both are", () => {
+  assert.deepEqual(hits("", ["funding"]), [0, 1]);
+  assert.deepEqual(hits("", ["funding", "recent"]), [1]);
+  assert.deepEqual(hits("", ["house", "senate"]), [0, 1, 2]);
+  assert.deepEqual(hits("", ["funding", "senate"]), [1]);
+});
+it("words the button by what it does next, and a count of bills", () => {
+  assert.equal(formatShowAll(241, false), "Show all 241");
+  assert.equal(formatShowAll(241, true), "Show fewer");
+  assert.deepEqual([0, 1, 2].map(formatBills), ["0 bills", "1 bill", "2 bills"]);
+});
+it("shows six of a group's bills until it's opened", () => {
+  const view = (n, open) => computeGroupView([false, ...Array(n).fill(true)], open);
+  const six = Array(6).fill("show");
+  assert.deepEqual(view(6, false), { states: ["out", ...six], count: 6, hasMore: false });
+  assert.deepEqual(view(7, false), { states: ["out", ...six, "over"], count: 7, hasMore: true });
+  assert.deepEqual(view(7, true), { states: ["out", ...six, "show"], count: 7, hasMore: true });
+  assert.deepEqual(view(0, false), { states: ["out"], count: 0, hasMore: false });
+});
+it("adds up a card's groups, and hides it only when a filter leaves it none", () => {
+  assert.deepEqual(computeCardView([2, 0, 3], true), { count: 5, hidden: false });
+  assert.deepEqual(computeCardView([0, 0], true), { count: 0, hidden: true });
+  assert.deepEqual(computeCardView([], false), { count: 0, hidden: false });
+});

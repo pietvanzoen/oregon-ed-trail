@@ -95,6 +95,8 @@ scrambled, or text below a `--- OCR of this page` line (machine OCR of a picture
     session is `expected`, a deadline in law is `set by law`), and each event sits in the lane of the body that acts.
     A `sankey` visual (money between accounts): each link's row against its cited page, each node's label named by a
     source, and the rows that meet at a node from one budget stage (an adopted figure beside a later forecast is an error).
+    A `strip` visual (one dot per district): spot-check the districts named under the plot, the lowest one and five more
+    against their derived rows and the documents its notes cite.
     Notes are checked like any sentence. Read the generated text version (the
     site build writes it from the file; `cd site-11ty && npm ci && npx eleventy`, then `_site/visuals/<id>/`) and
     report anything in it that misstates the file.

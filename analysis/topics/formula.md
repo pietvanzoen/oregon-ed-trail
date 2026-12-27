@@ -21,8 +21,8 @@ Open research: #18, #25.
 ## Analysis
 
 Gov. Tina Kotek's 2027-29 recommended budget, released Dec. 1, 2026, "provides $27.0 million to increase the special
-education funding cap from 11% to 12%" [SRC:gov/budget/2027-29_gb_education.pdf p.2]. As of that date the archive has
-no bill, budget item or design from Kotek that would replace or change enrollment as the formula's basis. On Dec. 1 Kotek said she
+education funding cap from 11% to 12%" [SRC:gov/budget/2027-29_gb_education.pdf p.2]. As of that date we don't
+have a bill, budget item or design from Kotek that would replace or change enrollment as the formula's basis. On Dec. 1 Kotek said she
 is "supportive of revisiting the formula" [VID:gov/video/2026-12-01_kotek-budget-presentation@0:31:33] and called a change "probably a year to two year conversation"
 [VID:gov/video/2026-12-01_kotek-budget-presentation@0:40:55].
 
@@ -73,7 +73,7 @@ The two-thirds counts formula revenue alone. Counted against all operating reven
 service districts, federal money included, the state share was 59.4% in the 2024-25 school year [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24], the year before the
 2025-27 budget.
 
-### Formula revenue, not adjusted for inflation, rose in every two-year budget but one since 2003-05
+### Formula dollars have risen in nearly every budget since 2003-05
 
 Formula revenue, the State School Fund plus local revenue, rose in every two-year budget from 2003-05 to 2025-27
 except 2009-11, in dollars not adjusted for inflation [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23]. For one budget, 2015-17, the rise rests on the Legislative
@@ -96,6 +96,25 @@ follows each step, from the district's weighted students to its State School Fun
 The [formula calculator](/tools/formula-calculator/) reruns the same estimate for every district with other weights,
 at the same total, as our own illustrative calculation.
 
+### How much formula money districts get per student
+
+Oregon's 197 school districts get $14,584 of formula money for each resident student in 2026-27, taken together, by
+our calculation [DER:formula/gpg_per_student_2026_27]. The middle district gets $15,295 [DER:formula/gpg_per_student_2026_27_median]. The 39
+districts that get more than $20,000 [DER:formula/gpg_per_student_over_20k_districts] each have 245 students or fewer
+[DER:formula/gpg_per_student_over_20k_most_students], and together they have 0.6% of the state's students
+[DER:formula/gpg_per_student_over_20k_student_share]. These figures count the General Purpose Grant, the formula's
+amount before a transportation grant is added and local revenue is subtracted [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13].
+
+<!-- site: visual formula-money-per-student -->
+
+The formula starts from the same dollar amount for each weighted student and adjusts it for teachers' experience [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13].
+So most of the difference between districts comes from how many weighted students each one counts for every student it
+has. The law adds weighted students for remote small elementary schools and small high schools [SRC:legislature/ors/ors327.html], which changes the
+figure most where a district has few students. Frenchglen School District 16 in Harney County has one student and
+counts 26.97 weighted students, 25.54 of them for a remote elementary school [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.78], so its figure is
+the highest, $345,979 [DER:formula/gpg_per_student_2026_27_2020]. Malheur County School District 51 also has one student but no such addition
+[SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.145], and its figure is the lowest, $11,929 [DER:formula/gpg_per_student_2026_27_2112].
+
 ### Special education weight stops at 11% of a district's students
 
 The formula adds weight for each student in special education only up to 11% of a district's enrollment without the
@@ -107,7 +126,7 @@ statewide figures, what the waivers cover and the bills to change the cap.
 
 ### Union high and elementary district weights
 
-The archive doesn't yet show whether or how the Department of Education applies two weights in state law. The law
+None of [our sources](/sources/) shows whether or how the Department of Education applies two weights in state law. The law
 adds 0.2 to the weighted student count for each student in a union high school district and subtracts 0.1 for each
 student in an elementary district that runs kindergarten through grade 6 or 8 [SRC:legislature/ors/ors327.html]. By
 our reading, nine Harney County districts are the kind these weights name. Eight are elementary districts for
@@ -199,6 +218,23 @@ any district's page [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf].
   revenue of $12,085,451.76, of which $11,650,000.00 is property taxes; and a State School Fund grant of $24,769,850.82, the formula revenue minus the local
   revenue [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]. The page's formula revenue leaves out the high-cost disability grant [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]. The department's breakout of the
   district's weighted students is on another page [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.15].
+
+### Formula money per student
+
+- The Department of Education's 2026-27 estimate (Nov. 16, 2026) works out each district's General Purpose Grant in
+  the same way: the difference between the district's and the state's average teacher experience, times $25, plus $4,500,
+  times the district's extended weighted students, times one funding ratio for all districts
+  [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]. It then adds the transportation grant and subtracts local
+  revenue [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13].
+- State law adds to a district's weighted student count for each remote small elementary school and each small high
+  school [SRC:legislature/ors/ors327.html]. It bases the grant on this year's or the prior year's weighted count,
+  "whichever is greater" [SRC:legislature/ors/ors327.html].
+- For Frenchglen School District 16 in Harney County, the department estimates a General Purpose Grant of $345,978.88
+  [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.70] from 1.00 resident student and 26.97 weighted students, 25.54
+  of them on the line "Remote Elementary School Correction" [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.78].
+- For Malheur County School District 51, it estimates $11,928.83
+  [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.126] from 1.00 resident student and 1.03 weighted students, with
+  nothing on the remote elementary or small high school lines [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.145].
 
 ### District numbers and boundaries
 
@@ -332,5 +368,12 @@ In the table, House members' roles take effect once the House elects Bowman spea
 | Share of 2025-27 formula revenue: Common School Fund (our share) | 0.9% | [DER:formula/lfo_2025_27_share_common_school_fund] |
 | Share of 2025-27 formula revenue: County School Fund (our share) | 0.2% | [DER:formula/lfo_2025_27_share_county_school_fund] |
 | Share of 2025-27 formula revenue: state timber (our share) | 0.3% | [DER:formula/lfo_2025_27_share_state_timber] |
+| General Purpose Grant per resident student, 2026-27, all districts together | $14,584 | [DER:formula/gpg_per_student_2026_27] |
+| General Purpose Grant per resident student, 2026-27, the middle district | $15,295 | [DER:formula/gpg_per_student_2026_27_median] |
+| General Purpose Grant per resident student, 2026-27, Frenchglen SD 16 (highest) | $345,979 | [DER:formula/gpg_per_student_2026_27_2020] |
+| General Purpose Grant per resident student, 2026-27, Malheur County SD 51 (lowest) | $11,929 | [DER:formula/gpg_per_student_2026_27_2112] |
+| Districts with more than $20,000 per resident student, 2026-27 | 39 districts | [DER:formula/gpg_per_student_over_20k_districts] |
+| Students in the largest of those districts | 245 students | [DER:formula/gpg_per_student_over_20k_most_students] |
+| Those districts' share of all resident students | 0.6% | [DER:formula/gpg_per_student_over_20k_student_share] |
 
 Online charter figures are in `topics/virtual-charters.md`.

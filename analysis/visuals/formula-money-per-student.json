@@ -1,0 +1,19 @@
+{
+  "id": "formula-money-per-student",
+  "kind": "strip",
+  "title": "The districts with the most formula money per student in 2026-27 are all small",
+  "description": "Dot chart: each of Oregon's 197 school districts by its 2026-27 formula money per student, with the state average and a table of every district.",
+  "subtitle": "General Purpose Grant, the main part of a district's formula money, for each resident student (ADMr) in 2026-27.",
+  "unit": "$",
+  "districts": "ssf_districts_2026-27",
+  "size": "admr_2026_27",
+  "size_label": "Students (ADMr)",
+  "value": "derived/formula/gpg_per_student_2026_27",
+  "value_label": "Formula money per student",
+  "notes": [
+    "Each figure is our calculation: a district's General Purpose Grant [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf] divided by its resident students, counted as average daily membership before any extra weights. Charter school students count in the district that sponsors their school [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf]. Both are the Oregon Department of Education's Nov. 16, 2026, estimates.",
+    "The General Purpose Grant is a district's formula amount before its transportation grant is added and its local revenue is subtracted [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]. Local taxes pay part of it, so it isn't the state's payment to the district.",
+    "The state average is all districts' grants divided by all their students, so large districts count for more in it. The middle district, with half the districts above it and half below, gets {derived/formula/gpg_per_student_2026_27_median} per student [DER:formula/gpg_per_student_2026_27_median].",
+    "A district is paid on the larger of this year's and last year's weighted students [SRC:legislature/ors/ors327.html], so a district that has lost students since last year can show a higher figure."
+  ]
+}

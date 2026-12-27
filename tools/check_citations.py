@@ -20,14 +20,15 @@ Warnings also flag a number under "What the sources say" that isn't in the text 
 guide step whose dollar amount or percentage isn't on the topic page it links (the step may have fallen out of step
 with the topic). With --pr, a warning for each guide step built from a topic file the PR changes while the guide is unchanged.
 analysis/updates.csv (What's new) has its own columns instead of a source: date, text, page, pr, kind
-(research, correction or site).
+(research, correction or site). page may name several, split by ";": a file under analysis/, or the site address
+(/tools/bills/) of a page with no file there; the site build fails on an address it has no link for.
 A position's actor is a people.csv id or an organization's name, its venue and date are known forms, and its mechanisms and `about`
 exist (mechanisms, proposals and bills point at each other by id; RESEARCH.md, "The model"). A people.csv area must appear on a
 legislature/members/ page its row cites, and a district label in analysis text ("D-District 14 (Beaverton & Southwest Portland)")
 must match some people.csv row's party, district and area or the district line of a legislature/members/ page cited in its
 paragraph (not checked: that the row is the named person, or the chamber). Tags in any *source column are checked.
 Visuals (analysis/visuals/<id>.json; adr/20261125-0411-visuals-as-derived-entities.md): the id matches the file name,
-a known kind, a title and a description; a flow's rows hold groups (containers) whose spans fit its `columns`, a box's `icon` is in icons.js and its `stop` has a label and a cite, an arrow's `tag` is short and only on an arrow into another row; every bar points to a data row by id (data/<file>/<id>, the file's `id`
+a known kind, a title (past 120 characters warns) and a description; a flow's rows hold groups (containers) whose spans fit its `columns`, a box's `icon` is in icons.js and its `stop` has a label and a cite, an arrow's `tag` is short and only on an arrow into another row; every bar points to a data row by id (data/<file>/<id>, the file's `id`
 column) or a derived row (derived/<topic>/<id>) with a number; bars sit in `bars` (no panels, lines or annotations),
 with a known style, in the visual's `column` or its own; a bar's `parts` add up to it (a stacked bar without a `ref` shows its parts and no total); a pie's slices add up to their group and its groups to its `total`, and a `share` is its value over the total; {data/...} and {derived/...} in text point to
 rows with numbers; a link in a note goes to a heading in a topics/ or people/ file; every note, box and arrow is cited (or, for a box or
@@ -417,6 +418,11 @@ def main():
 
     for name, (rel, v) in sorted(visuals.items()):
         check_visual(rel, name, v, data_rows, derived, check_tag, errors)
+        n = len(str(v.get("title") or "")) if isinstance(v, dict) else 0
+        if n > CHART_TITLE_MAX:
+            warnings.append(
+                f"{rel}: title is {n} characters, past {CHART_TITLE_MAX}; keep one finding, notes hold the rest"
+            )
     check_topic_parents(topic_meta, errors)
     for where, v in markers:
         if v not in visuals:
@@ -637,9 +643,10 @@ def check_updates(rel, errors):
             errors.append(f"{rel}:{n}: date must be YYYY-MM-DD")
         if not r["text"].strip():
             errors.append(f"{rel}:{n}: no text")
-        page = r["page"].split("#")[0]
-        if page and not os.path.exists(os.path.join(ANALYSIS, page)):
-            errors.append(f"{rel}:{n}: page {page} isn't a file under analysis/")
+        for page in (p.split("#")[0].strip() for p in r["page"].split(";")):
+            if re.fullmatch(r"/([\w-]+/)*", page) or os.path.exists(os.path.join(ANALYSIS, page)):
+                continue
+            errors.append(f"{rel}:{n}: page {page} isn't a file under analysis/ or a site address like /tools/bills/")
         if r["pr"] and not r["pr"].isdigit():
             errors.append(f"{rel}:{n}: pr must be a PR number")
         if r["kind"] not in UPDATE_KINDS:
@@ -778,6 +785,75 @@ def check_flow_boxes(rel, boxes, errors):
     return [(f"stop {st.get('label')!r}", st.get("cite", "")) for st in stops if isinstance(st, dict)]
 
 
+def check_sankey(rel, v, derived, value, errors):
+    """A sankey: nodes in columns, and links that are each a row from a node to one in a later column."""
+    if not v.get("column") or v.get("unit") != "$M":  # the site writes sankey amounts in millions and billions
+        errors.append(f"{rel}: a sankey needs a column and the unit $M")
+    if not v.get("nodes") or not v.get("links"):
+        errors.append(f"{rel}: a sankey needs nodes and links")
+    ids = [x.get("id") for x in v.get("nodes") or []]
+    for i in {i for i in ids if not i or ids.count(i) > 1}:
+        errors.append(f"{rel}: node id {i!r} is missing or used twice")
+    nodes = {x.get("id"): x for x in v.get("nodes") or []}
+    for x in nodes.values():
+        if not x.get("label") or not isinstance(x.get("col"), int) or x["col"] < 0:
+            errors.append(f"{rel}: node {x.get('id')} needs a label and a `col` (0 or more)")
+        elif re.search(r"\d", x["label"]):  # its amount is filled from its links' rows
+            errors.append(f"{rel}: node {x['label']!r}: a label types a number")
+    streams = [s.get("id") for s in v.get("streams") or [] if s.get("label")]  # band colours: the site has five
+    if len(streams) != len(v.get("streams") or []) or len(streams) > 5:
+        errors.append(f"{rel}: sankey streams need an id and a label each, at most five")
+    for x in nodes.values():
+        if x.get("stream") is not None and x["stream"] not in streams:
+            errors.append(f"{rel}: node {x.get('id')}: stream {x['stream']!r} isn't in `streams`")
+    ins, outs = {}, {}
+    for ln in v.get("links") or []:
+        a, b, ref = ln.get("from"), ln.get("to"), ln.get("ref", "")
+        amount = value(ref, "link")
+        if ref.startswith("derived/"):
+            topic, _, did = ref[len("derived/") :].partition("/")
+            if (derived.get(topic, {}).get(did) or {}).get("unit") not in (None, "$M"):
+                errors.append(f"{rel}: link {a} -> {b}: {ref} isn't in $M")
+        if a not in nodes or b not in nodes:
+            errors.append(f"{rel}: link {a} -> {b}: no node {b if a in nodes else a}")
+        elif nodes[a].get("col", 0) >= nodes[b].get("col", 0):
+            errors.append(f"{rel}: link {a} -> {b}: a link goes to a later column")
+        elif amount is not None:  # a middle node's ins and outs are compared only over valid links
+            outs.setdefault(a, []).append(amount)
+            ins.setdefault(b, []).append(amount)
+    ends = {e for ln in v.get("links") or [] for e in (ln.get("from"), ln.get("to"))}
+    for i in nodes:
+        if i not in ends:
+            errors.append(f"{rel}: node {i} has no links")
+        if i in ins and i in outs:  # each figure is rounded: allow half a unit of its last digit per figure
+            tol = sum(Decimal("0.5").scaleb(d.as_tuple().exponent) for d in ins[i] + outs[i])
+            if abs(sum(ins[i]) - sum(outs[i])) > tol:
+                errors.append(f"{rel}: node {i}: in {sum(ins[i])} but out {sum(outs[i])}")
+
+
+def check_strip(rel, v, data_rows, derived, value, errors):
+    """A strip: a dot per row of a district file, each with its own derived row (`value` plus the district's id)."""
+    if v.get("unit") != "$":  # the site writes a strip's figures in whole dollars
+        errors.append(f"{rel}: a strip needs the unit $")
+    for key in ("size", "size_label", "value_label"):
+        if not v.get(key):
+            errors.append(f"{rel}: a strip needs `{key}`")
+    topic, _, state = v.get("value", "").removeprefix("derived/").partition("/")
+    value(v.get("value", ""), "state value")
+    file = f"data/{v.get('districts')}/"
+    rows = {ref: r for ref, r in data_rows.items() if ref.startswith(file)}
+    if not rows:
+        errors.append(f"{rel}: analysis/data/{v.get('districts')}.csv has no district rows")
+    for ref, r in rows.items():
+        if not r.get("district") or not r.get("county"):
+            errors.append(f"{rel}: district {r['id']} needs a district and a county name")
+        value(ref, "district", v.get("size"))
+        value(f"{v.get('value')}_{r['id']}", "district value")
+    for did in [state] + [f"{state}_{r['id']}" for r in rows.values()]:
+        if (derived.get(topic, {}).get(did) or {}).get("unit") not in (None, "$"):
+            errors.append(f"{rel}: derived/{topic}/{did} isn't in $")
+
+
 def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
     """A visual holds no numbers of its own: bars point to rows, and every text in it is cited (.claude/rules/analysis.md, Key files)."""
     if not isinstance(v, dict) or v.get("id") != name:
@@ -819,7 +895,7 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             if spec and not re.fullmatch(r"[M#]?\d?", spec):
                 errors.append(f"{rel}: {{{ref}|{spec}}}: a display spec is decimals (2), millions (M2) or no unit (#)")
 
-    if v.get("kind") in ("bars", "pie"):
+    if v.get("kind") in ("bars", "pie", "sankey", "strip"):
         for n in v.get("notes", []):
             refs_in(n)
     if v.get("kind") == "pie" and (not v.get("column") or not v.get("unit")):
@@ -1111,53 +1187,11 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             )
         cited += [("note", n) for n in v.get("notes", [])]
     elif v.get("kind") == "sankey":  # adr/20261216-2324-sankey-visuals.md
-        if not v.get("column") or v.get("unit") != "$M":  # the site writes sankey amounts in millions and billions
-            errors.append(f"{rel}: a sankey needs a column and the unit $M")
-        if not v.get("nodes") or not v.get("links"):
-            errors.append(f"{rel}: a sankey needs nodes and links")
-        ids = [x.get("id") for x in v.get("nodes") or []]
-        for i in {i for i in ids if not i or ids.count(i) > 1}:
-            errors.append(f"{rel}: node id {i!r} is missing or used twice")
-        nodes = {x.get("id"): x for x in v.get("nodes") or []}
-        for x in nodes.values():
-            if not x.get("label") or not isinstance(x.get("col"), int) or x["col"] < 0:
-                errors.append(f"{rel}: node {x.get('id')} needs a label and a `col` (0 or more)")
-            elif re.search(r"\d", x["label"]):  # its amount is filled from its links' rows
-                errors.append(f"{rel}: node {x['label']!r}: a label types a number")
-        streams = [s.get("id") for s in v.get("streams") or [] if s.get("label")]  # band colours: the site has five
-        if len(streams) != len(v.get("streams") or []) or len(streams) > 5:
-            errors.append(f"{rel}: sankey streams need an id and a label each, at most five")
-        for x in nodes.values():
-            if x.get("stream") is not None and x["stream"] not in streams:
-                errors.append(f"{rel}: node {x.get('id')}: stream {x['stream']!r} isn't in `streams`")
-        ins, outs = {}, {}
-        for ln in v.get("links") or []:
-            a, b, ref = ln.get("from"), ln.get("to"), ln.get("ref", "")
-            amount = value(ref, "link")
-            if ref.startswith("derived/"):
-                topic, _, did = ref[len("derived/") :].partition("/")
-                if (derived.get(topic, {}).get(did) or {}).get("unit") not in (None, "$M"):
-                    errors.append(f"{rel}: link {a} -> {b}: {ref} isn't in $M")
-            if a not in nodes or b not in nodes:
-                errors.append(f"{rel}: link {a} -> {b}: no node {b if a in nodes else a}")
-            elif nodes[a].get("col", 0) >= nodes[b].get("col", 0):
-                errors.append(f"{rel}: link {a} -> {b}: a link goes to a later column")
-            elif amount is not None:  # a middle node's ins and outs are compared only over valid links
-                outs.setdefault(a, []).append(amount)
-                ins.setdefault(b, []).append(amount)
-        ends = {e for ln in v.get("links") or [] for e in (ln.get("from"), ln.get("to"))}
-        for i in nodes:
-            if i not in ends:
-                errors.append(f"{rel}: node {i} has no links")
-            if i in ins and i in outs:  # each figure is rounded: allow half a unit of its last digit per figure
-                tol = sum(Decimal("0.5").scaleb(d.as_tuple().exponent) for d in ins[i] + outs[i])
-                if abs(sum(ins[i]) - sum(outs[i])) > tol:
-                    errors.append(f"{rel}: node {i}: in {sum(ins[i])} but out {sum(outs[i])}")
-        for n in v.get("notes", []):
-            refs_in(n)
-        cited += [("note", n) for n in v.get("notes", [])]
+        check_sankey(rel, v, derived, value, errors)
+    elif v.get("kind") == "strip":  # adr/20261226-1117-strip-charts-one-dot-per-district.md
+        check_strip(rel, v, data_rows, derived, value, errors)
     else:
-        errors.append(f"{rel}: kind must be bars, pie, line, flow, steps, conditions, calendar or sankey")
+        errors.append(f"{rel}: kind must be bars, pie, line, flow, steps, conditions, calendar, sankey or strip")
     for what, text in cited:
         tags = TAG_RE.findall(text or "")
         if not tags:
@@ -1252,6 +1286,7 @@ def check_glossary(rel, lines, glossary, warnings):
 
 # Search results cut a title at about 60 characters (ours gets " · Oregon Ed Trail") and a description at about 160
 TITLE_MAX, DESC_MAX = 55, 160
+CHART_TITLE_MAX = 120  # a chart's title carries its finding, so longer than a heading. adr/20261226-1949-chart-titles-120-characters.md
 SUMMARY_WORDS_MAX, SUMMARY_SENTENCE_WORDS_MAX = 40, 25  # STYLE.md "In short": about 35 words, 25 a sentence
 ABBREVIATIONS = re.compile(r"\b(?:Gov|Sen|Rep|Dr|St|No|U\.S|Jan|Feb|Aug|Sept|Oct|Nov|Dec)\.$")
 

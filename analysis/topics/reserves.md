@@ -40,8 +40,8 @@ State law pays all of the fund's declared earnings out, 75% to the Oregon Educat
 payments on education lottery bonds, and 25% to the Oregon Opportunity Grant, financial aid for college students; any
 part of the Education Fund's share that the director of the Department of Administrative Services finds is more than
 needed goes to the grant as well [SRC:legislature/ors/ors348.html]. The December 2026 revenue forecast projects $116.1
-million in interest earnings for the 2027-29 budget, all of it going to the grant [SRC:fiscal/oea/2026-12_forecast.pdf p.1] [SRC:fiscal/oea/2026-12_forecast.pdf p.73]. The archive
-has no proposal on record to redirect the earnings.
+million in interest earnings for the 2027-29 budget, all of it going to the grant [SRC:fiscal/oea/2026-12_forecast.pdf p.1] [SRC:fiscal/oea/2026-12_forecast.pdf p.73]. We
+don't have a proposal on record to redirect the earnings.
 
 The December 2026 forecast projects the balance a draw would come from at $1,273.3 million for the end of 2025-27
 [SRC:fiscal/oea/2026-12_forecast.pdf p.73]. In its reserve table, which starts with 2021-23, the fund pays out about
@@ -52,11 +52,11 @@ deposits, set at 18% of net lottery proceeds until the fund reaches its cap [SRC
 
 Withdrawals from the Education Stability Fund must go to public education [SRC:fiscal/lro/2025-11_reserve-funds.pdf p.1],
 which the Legislative Fiscal Office describes as K-12 and post-secondary education [SRC:fiscal/lfo/2020-09_budget-reserve-funds.pdf p.2].
-The archive has no source that says whether paying down districts' pension costs counts.
+We don't have a source that says whether paying down districts' pension costs counts.
 
 ### Whether an economic trigger is met
 
-No forecast has met either revenue trigger, and the archive can't tell whether the jobs trigger is met. The
+No forecast has met either revenue trigger, and [our sources](/sources/) don't show whether the jobs trigger is met. The
 constitution sets three economic triggers [SRC:legislature/constitution/oregon-constitution.html]:
 
 - **The 2% test:** a quarterly forecast puts General Fund revenue for the current budget at least 2% below the
@@ -75,10 +75,10 @@ General Fund appropriations, by our estimate, which leaves out the beginning bal
 The state's forecasters, the Office of Economic Analysis, first estimated that payroll jobs fell in January-March and
 again in April-June 2026, two quarters in a row [SRC:fiscal/oea/2026-06_forecast.pdf p.48]
 [SRC:fiscal/oea/2026-09_forecast.pdf p.47]. The September 2026 forecast raised the January-March figure and has no
-figure for the quarter before it [SRC:fiscal/oea/2026-09_forecast.pdf p.49], so the archive can't say whether
+figure for the quarter before it [SRC:fiscal/oea/2026-09_forecast.pdf p.49], so we can't say whether
 January-March still shows a decline. The test counts declines "in the last 12 months"
-[SRC:legislature/constitution/oregon-constitution.html], and January-March 2026 ended March 31, 2026; the archive has
-no source on how those months are counted for a finding in the 2027 session.
+[SRC:legislature/constitution/oregon-constitution.html], and January-March 2026 ended March 31, 2026; we don't have
+a source on how those months are counted for a finding in the 2027 session.
 
 The next forecasts can settle the revenue tests: either can meet the 2% test, and the June 2027 forecast (the May 12
 release), the period's last, decides the 3% test. They are set for Feb. 24 and May 12, 2027, dates the forecasters
@@ -110,7 +110,7 @@ spending the Legislature has budgeted from the fund.
 
 ### What a draw for budget gaps would cost
 
-What a one-time draw for districts' budget gaps would cost statewide isn't known. The archive has no statewide total
+What a one-time draw for districts' budget gaps would cost statewide isn't known. We don't have a statewide total
 of district budget gaps for 2027-28; the only district figure is Portland Public Schools' own projection of a $65
 million gap. The district's $500 million request for all districts' pension rates would be about 39% of the $1,273.3
 million balance projected for the end of 2025-27 in the December 2026 forecast [SRC:fiscal/oea/2026-12_forecast.pdf p.73]
@@ -254,7 +254,7 @@ million balance projected for the end of 2025-27 in the December 2026 forecast [
   [SRC:fiscal/oea/2026-06_forecast.pdf p.12]. In September 2026 it wrote: "With recent revisions going back to April
   2025, there has been little change in the direction or magnitude of Oregon's labor market"
   [SRC:fiscal/oea/2026-09_forecast.pdf p.13]. The earliest quarter in any archived forecast's employment table is April-June
-  2025 [SRC:fiscal/oea/2025-09_forecast.pdf p.46], so the archive has no figure for January-March 2025. In
+  2025 [SRC:fiscal/oea/2025-09_forecast.pdf p.46], so none covers January-March 2025. In
   December 2026 the office wrote that September 2026 data showed the first
   year-over-year job gain since February 2025 [SRC:fiscal/oea/2026-12_forecast.pdf p.13].
 

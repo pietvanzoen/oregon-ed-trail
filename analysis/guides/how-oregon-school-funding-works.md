@@ -55,7 +55,7 @@ step 2 covers how.
 
 The Legislature sets the State School Fund amount in each two-year budget; for 2025-27 it adopted $11.36 billion
 [SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1]. The State School Fund's current service level, the amount needed
-to continue existing programs, is the baseline this archive compares 2027-29 proposals
+to continue existing programs, is the baseline we compare 2027-29 proposals
 against [SRC:gov/press/2024_ssf-csl-proposal.html]. The Department of Administrative Services' 2027-29 figure is
 $12.56 billion, the estimate available when the Quality Education Commission published its 2026 report in August 2026
 [SRC:ode/qec/2026_qem_report.pdf p.1] [SRC:ode/qec/2026_qem_report.pdf p.103] [SRC:ode/qec/2026_qem_report.pdf p.117].
@@ -165,4 +165,4 @@ revenue forecasts to district budgets, with the dates.
 
 - [The Governor's recommended budget](topics/grb-2027-29.md): what it recommends for schools in 2027-29 and what the Legislature decides next.
 - [Who decides](people/people.csv): the officials and committees with a role in it.
-- [Research in progress](https://github.com/pietvanzoen/oregon-ed-trail/issues?q=is%3Aissue+is%3Aopen+label%3Aresearch): what the archive is still looking for.
+- [Research in progress](https://github.com/pietvanzoen/oregon-ed-trail/issues?q=is%3Aissue+is%3Aopen+label%3Aresearch): what we're still looking for.

@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Write analysis/derived/formula.csv: our sums and shares of the money the school funding formula shares out
-(state and local), for topics/formula.md, and the steps of the worked example in visuals/formula-worked-example."""
+(state and local), for topics/formula.md, the steps of the worked example in visuals/formula-worked-example and each
+district's formula money per student, for visuals/formula-money-per-student."""
 
 import csv
 import os
+import statistics
 
 from common import ROOT
 
@@ -217,6 +219,87 @@ for k, name in SHARES.items():
             "",
         )
     )
+# Each district's General Purpose Grant (the formula's amount before transportation and before local revenue is
+# subtracted) per resident student, for the strip chart (visuals/formula-money-per-student)
+DIST = "data/ssf_districts_2026-27.csv"
+districts = [
+    (r["id"], r["district"], float(r["general_purpose_grant"]), float(r["admr_2026_27"]))
+    for r in csv.DictReader(open(os.path.join(ROOT, "analysis", DIST), newline="", encoding="utf-8"))
+]
+per_student = {i: grant / students for i, _, grant, students in districts}
+all_students = sum(students for *_, students in districts)
+OVER = 20000
+over = [students for i, _, _, students in districts if per_student[i] > OVER]
+PER = "gpg_per_student_2026_27"
+OVER_ID = "gpg_per_student_over_20k"
+METHOD = "General Purpose Grant / resident students (ADMr)"
+INPUTS = f"{DIST}: general_purpose_grant, admr_2026_27"
+EST = "ODE's Nov. 16, 2026, estimates of both"
+out += [
+    (
+        PER,
+        round(sum(grant for _, _, grant, _ in districts) / all_students),
+        "$",
+        "derived",
+        f"General Purpose Grant per resident student, 2026-27: all {len(districts)} districts together",
+        "sum of General Purpose Grants / sum of resident students (ADMr)",
+        INPUTS,
+        EST,
+    ),
+    (
+        f"{PER}_median",
+        round(statistics.median(per_student.values())),
+        "$",
+        "derived",
+        "General Purpose Grant per resident student, 2026-27: the middle district",
+        f"median over districts of {METHOD}",
+        INPUTS,
+        EST,
+    ),
+    (
+        f"{OVER_ID}_districts",
+        len(over),
+        "districts",
+        "derived",
+        f"Districts with more than ${OVER:,} of General Purpose Grant per resident student, 2026-27",
+        f"count of districts where {METHOD} > {OVER}",
+        INPUTS,
+        EST,
+    ),
+    (
+        f"{OVER_ID}_most_students",
+        max(over),
+        "students",
+        "derived",
+        f"Resident students in the largest district with more than ${OVER:,} of General Purpose Grant each, 2026-27",
+        f"largest ADMr where {METHOD} > {OVER}",
+        INPUTS,
+        EST,
+    ),
+    (
+        f"{OVER_ID}_student_share",
+        round(100 * sum(over) / all_students, 1),
+        "%",
+        "derived",
+        f"Share of resident students in districts with more than ${OVER:,} of General Purpose Grant each, 2026-27",
+        "their ADMr / all districts' ADMr",
+        INPUTS,
+        EST,
+    ),
+]
+out += [
+    (
+        f"{PER}_{i}",
+        round(per_student[i]),
+        "$",
+        "derived",
+        f"General Purpose Grant per resident student, 2026-27: {name}",
+        METHOD,
+        f"{DIST}: {i}",
+        EST,
+    )
+    for i, name, _, _ in districts
+]
 
 with open(OUT, "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")
