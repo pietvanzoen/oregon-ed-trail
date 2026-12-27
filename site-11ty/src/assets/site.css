@@ -55,7 +55,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 /* wide screens: a group's button opens its panel, which hangs from the masthead's bottom edge (18px below the 44px button) */
 @media screen and (min-width:941px){
   .js .menu-head{display:none}
-  .js .menu-top{display:inline-flex;align-items:center;gap:5px;min-height:44px;margin:0 -10px;padding:0 10px;border:0;background:transparent;color:#fff;font:inherit;cursor:pointer}
+  .js .menu-top{display:inline-flex}
+  .menu-top{align-items:center;gap:5px;min-height:44px;margin:0 -10px;padding:0 10px;border:0;background:transparent;color:#fff;font:inherit;cursor:pointer} /* no .js: the shared focus style must win */
   .menu-top .i{width:14px;height:14px;stroke-width:2.5}
   .js .menu-top[aria-expanded=true]{background:#fff;color:var(--blue);border-radius:0;box-shadow:0 18px 0 #fff,0 -18px 0 #fff}
   .menu-top[aria-expanded=true] .i{transform:rotate(180deg)}

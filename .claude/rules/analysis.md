@@ -7,7 +7,7 @@ paths:
 Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inference kept apart; the topic-file layout), 5 (advocacy), 8 (structured files), 10 (independent review), 11 (glossary); Key files.
 
 2. `analysis/` is derived. Every factual claim carries a citation, with one exception: front matter (rule 4: a
-   topic's or guide's `summary`, `description` and `title`, a profile's `description` and `title`) has no citations, and every
+   topic's or guide's `summary`, `description` and `title`, a guide's `menu`, a profile's `description` and `title`) has no citations, and every
    sentence in it restates a cited line further down the same page:
    - Archived file: `[SRC:<path under sources/> p.<page>]` (page = PDF page; `.pdf.txt` separates pages with \f).
      Omit `p.` for HTML pages, and for a claim about a whole PDF ("mentions no charter bill"). Path conventions: `.claude/rules/sources.md`.

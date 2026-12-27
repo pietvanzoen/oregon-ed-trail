@@ -1379,7 +1379,7 @@ def check_front_matter(rel, meta, body, required, errors, warnings, optional=fro
         errors.append(
             f"{rel}: front matter key {k} isn't used; this file holds only {', '.join(sorted(required | optional | {'title'}))}"
         )
-    for k in sorted(meta.keys() & {"summary", "description", "title"}):
+    for k in sorted(meta.keys() & {"summary", "description", "menu", "title"}):
         if not isinstance(meta[k], str):
             errors.append(f"{rel}: the {k} is text (`{k}: >` and indented lines), not a list")
             continue

@@ -7,15 +7,29 @@ import { GUIDES_LEDE, TOPIC_GROUPS, TOPICS_LEDE } from "./archive/entities.js";
 import { toSlug } from "./archive/format.js";
 import { renderIcon } from "./icons.js";
 
-const TOOLS = [
+// Every tool, in the menu (`text`) and on /tools/ (`more`)
+export const TOOLS = [
   {
     url: "/tools/formula-calculator/",
     title: "Formula calculator",
     text: "Change the formula's weights and see each district's share.",
+    more: "Change the State School Fund formula's student weights or special education cap and see each Oregon school district's 2026-27 grant, at the same total.",
     icon: "calc",
   },
-  { url: "/tools/bills/", title: "Bill tracker", text: "Where each education bill is, or how it ended.", icon: "bill" },
-  { url: "/timeline/", title: "Timeline", text: "What has happened, and the dates ahead.", icon: "calendar" },
+  {
+    url: "/tools/bills/",
+    title: "Bill tracker",
+    text: "Where each education bill is, or how it ended.",
+    more: "Where each school bill is or how it ended, by session, with a page for every bill.",
+    icon: "bill",
+  },
+  {
+    url: "/timeline/",
+    title: "Timeline",
+    text: "What has happened, and the dates ahead.",
+    more: "What has happened and what is scheduled in Oregon school funding, with calendars you can subscribe to.",
+    icon: "calendar",
+  },
 ];
 
 function buildGuideItem(f, { url, title, menu }) {

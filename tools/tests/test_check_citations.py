@@ -769,6 +769,9 @@ class CheckCitations(ArchiveTest):
         self.write("analysis/guides/g.md", good.replace("menu: M.\n", ""))
         out = self.run_tool("check_citations.py").stdout
         assert out.count("ERROR") == 1 and "g.md" in out and "menu" in out, out
+        self.write("analysis/guides/g.md", good.replace("menu: M.", "menu: M [SRC:gov/test_page.html]."))
+        out = self.run_tool("check_citations.py").stdout
+        assert out.count("ERROR") == 1 and "g.md: the menu carries no citations" in out, out
         # topics as a plain value, a topic listed twice, a list where text goes
         self.write("analysis/x.md", "X\n")
         self.write("analysis/guides/g.md", head.replace("topics:\n  - a\n  - b", "topics: a") + "## One\n")

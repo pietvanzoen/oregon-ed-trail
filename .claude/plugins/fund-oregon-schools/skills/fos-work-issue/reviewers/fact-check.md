@@ -49,7 +49,7 @@ scrambled, or text below a `--- OCR of this page` line (machine OCR of a picture
    $50", and if the source caps only the subsidy, that is an error. Quotes nearby that match word for word don't
    clear the paraphrase.
 4. **Uncited claims**: any factual sentence with no citation. The one exception is front matter (`.claude/rules/analysis.md` rule 2:
-   a topic's or guide's `summary`, `description` and `title`, a person profile's `description` and `title`): it carries no
+   a topic's or guide's `summary`, `description` and `title`, a guide's `menu`, a person profile's `description` and `title`): it carries no
    citations, but **each sentence in it must be backed by a cited line further down the same page**. For each
    summary or description sentence, name the cited line(s) that back it and check those
    against their sources as usual. A summary sentence with no backing line, or one that says more than its backing
@@ -107,7 +107,7 @@ scrambled, or text below a `--- OCR of this page` line (machine OCR of a picture
 12. **Guides** (`analysis/guides/*.md`; `adr/20261205-2242-guides-write-their-own-step-text.md`): for each new or
     changed guide, check **every sentence** of its steps like any claim above, and check **every visual it embeds**
     (`<!-- site: visual <id> -->`) as in item 10, whether or not the visual changed in this branch. Also check that
-    the guide's front-matter `summary` and `description` say nothing its cited sentences don't back. When a PR
+    the guide's front-matter `summary`, `description` and `menu` say nothing its cited sentences don't back. When a PR
     changes a topic file, find the guides that link it (`grep -lF "topics/<slug>.md" analysis/guides/*.md`), read each step
     built from it, and report any step that no longer agrees with the topic (a finding, `should`).
 
