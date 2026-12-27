@@ -8,6 +8,7 @@ import { LINKS } from "../entities.js";
 import { formatApDate, TAG_RE, toPlainText } from "../format.js";
 import { Page, renderPageMeta } from "../page.js";
 import { parseTimelineRows } from "../timeline.js";
+import { formatUpdateLinks } from "../updates.js";
 
 const START_ICONS = ["decision", "dollar", "share", "school"]; // START.md's four entry points, in order
 
@@ -85,7 +86,10 @@ export function buildHome(ctx) {
       (b[0].date + String(b[1]).padStart(5, "0")).localeCompare(a[0].date + String(a[1]).padStart(5, "0")),
     )
     .slice(0, 3)
-    .map(([r]) => `<li class="box update"><p class="up-date">${formatApDate(r.date)}</p><p>${inline(r.text)}</p></li>`);
+    .map(([r]) => {
+      const links = r.page ? `<p class="up-links">→ ${inline(formatUpdateLinks(ctx, r.page))}</p>` : "";
+      return `<li class="box update"><p class="up-date">${formatApDate(r.date)}</p><p>${inline(r.text)}</p>${links}</li>`;
+    });
 
   // Start with a guide: every guide, with its numbered steps and a reading time at 200 words a minute
   const guides = Object.entries(entities)

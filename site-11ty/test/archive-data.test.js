@@ -127,6 +127,7 @@ describe("buildRegistry", () => {
       "topics/a.md": "topic:a",
       "topics/b.md": "topic:b",
       "topics/c.md": "topic:c",
+      "visuals/v.json": "visual:v",
       "guides/g.md": "guide:g",
     }));
   it("matches an acronym in its own case or as its full name in any case", () => {
