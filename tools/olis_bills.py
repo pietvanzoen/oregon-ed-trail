@@ -204,7 +204,10 @@ class Walk:
     def stage_tabled(self, text, chamber, day):
         self.status = "stopped"
 
-    stage_ended = stage_tabled
+    def stage_ended(self, text, chamber, day):
+        if text.startswith("At "):  # a desk: the committee is done with it, though the clerks entered no report
+            self.committee = self.subcommittee = None
+        self.status = "stopped"
 
 
 def walk(actions, origin, stages, committees):
