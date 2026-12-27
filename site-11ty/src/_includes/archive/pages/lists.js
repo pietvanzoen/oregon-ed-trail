@@ -178,17 +178,24 @@ export function renderTimelineMarkdown(text, today) {
 
 // The timeline page, and its calendar feeds of key rows ahead, all and committee meetings only (written by src/files.11ty.js, adr/20261218-0636-build-written-files.md)
 function buildTimelinePage({ timeline, today, files }, listPage) {
-  listPage("timeline", "/timeline/", "Timeline", renderTimelineMarkdown(timeline, today), ["analysis/timeline.md"], {
-    seo: "Oregon K-12 funding timeline",
-    wide: true,
-    // listed under Tools at its own address (adr/20261227-1030-timeline-listed-under-tools.md)
-    crumbs: [
-      ["Home", "/"],
-      ["Tools", "/tools/"],
-    ],
-    description:
-      "Dated events in Oregon school funding: budgets, revenue forecasts, Quality Education Model reports, executive orders and the 2027-29 budget process.",
-  });
+  const p = listPage(
+    "timeline",
+    "/timeline/",
+    "Timeline",
+    renderTimelineMarkdown(timeline, today),
+    ["analysis/timeline.md"],
+    {
+      seo: "Oregon K-12 funding timeline",
+      wide: true,
+      description:
+        "Dated events in Oregon school funding: budgets, revenue forecasts, Quality Education Model reports, executive orders and the 2027-29 budget process.",
+    },
+  );
+  // listed under Tools at its own address (adr/20261227-1030-timeline-listed-under-tools.md)
+  p.crumbs = [
+    ["Home", "/"],
+    ["Tools", "/tools/"],
+  ];
   const rows = parseTimelineRows(timeline);
   files.push({ path: "/timeline.ics", text: toIcsCalendar(rows, today) });
   const meetings = rows.filter((r) => r.type === "Public meeting");
@@ -339,18 +346,11 @@ function buildRetiredPages(listPage) {
 
 export function buildListPages(ctx, pages) {
   // One generated page: Markdown through the same rendering as topics, sections as cards
-  function listPage(
-    id,
-    url,
-    title,
-    text,
-    files,
-    { seo, description, crumbs, boxes = true, wide = false, srcFile } = {},
-  ) {
+  function listPage(id, url, title, text, files, { seo, description, boxes = true, wide = false, srcFile } = {}) {
     const p = new Page(ctx, id, url, title);
     // the chart's citation tags stay raw here: render turns them into pills with the rest of the page
     p.body = p.render(text, srcFile || path.posix.relative("analysis", files[0]));
-    Object.assign(p, { sourceFile: files, seo, description, crumbs, boxes, wide });
+    Object.assign(p, { sourceFile: files, seo, description, boxes, wide });
     pages.push(p);
     return p;
   }

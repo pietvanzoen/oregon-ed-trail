@@ -3,8 +3,8 @@
 Status: accepted (2026-12-27, PR #PRNUM)
 
 ## Context
-The timeline was in neither the top menu nor the footer: readers reached it from the home page's Coming up card, the
-About page and the budget guide. Tools is in the top menu and, since the bills tracker
+The timeline was in neither the top menu nor the footer: readers reached it mainly from the home page's Coming up card,
+the About page and the budget guide. Tools is in the top menu and, since the bills tracker
 (`20261226-1256-bills-tracker-pages.md`), holds more than calculators. The maintainer decided this on Dec. 26, 2026.
 
 ## Decision
