@@ -23,7 +23,7 @@ bill's address carries its session, because numbers start again each session.
 - **Search:** bill pages are in the site search as a fifth kind, Bills. The list has its own search and filters.
   Results load 20 at a time: "education" now matches 386 pages, 279 of them bills, and each result is its own file.
 - **Related pages:** bill pages are in a group of their own, ten and then "See more", so a sponsor of 30 bills doesn't get 30 links
-  (`20261227-1250-bill-names-link-by-year.md`). Otherwise a sponsor of 30 bills would get 30 links.
+  (`20261227-1250-bill-names-link-by-year.md`).
 - **Quotes** show on a bill's page when their record names it (`bills`). Matching the number in the quote's context would put a
   2027 quote about 2025's SB 141 on the 2027 session's SB 141.
 - **Accessibility check:** `a11y.js` still scans every page, bill pages included, now four at a time.

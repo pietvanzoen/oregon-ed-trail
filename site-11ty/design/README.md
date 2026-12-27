@@ -134,7 +134,7 @@ Term page (`/glossary/<slug>/`, often where a search lands): title, the cited de
 (`.readmore`, blue left border): the term's main topic page (the first of its `glossary.csv` `topics`) with that
 page's description, the others under "Also explained in", and a line pointing to a guide (the one that walks through
 the main topic, else the first). Its "Related pages" card is grouped by kind under small uppercase labels (`.side-k`):
-Topics, Guides, Charts and diagrams, People, Terms, Bills (ten, then "See N more"), Other pages. Any page that bills link to is grouped the same way.
+Topics, Guides, Charts and diagrams, People, Terms, Bills (ten, then "See N more"), Other pages. Any page with a bill among its related pages is grouped the same way.
 
 Person page: back link, name, a white summary card built from `people.csv` (office and district, party, area, the
 2027 role with a "2027" tag), then the profile. People get no prose summary: their card stays factual. Without a

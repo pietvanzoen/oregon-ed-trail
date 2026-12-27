@@ -12,14 +12,15 @@ import { getPageIcon, renderPageMeta } from "./page.js";
 // List pages long enough to need the "On this page" box
 const LIST_TOC = new Set(["sources", "timeline", "updates"]);
 
-// Related pages on a term's page, by kind: a page takes the first prefix its id starts with ("" takes the rest)
+// Related pages by kind, where they're grouped, with the most shown before "See N more": a page takes the first prefix
+// its id starts with ("" takes the rest)
 const RELATED_KINDS = [
   ["topic:", "Topics"],
   ["guide:", "Guides"],
   ["visual:", "Charts and diagrams"],
   ["person:", "People"],
   ["glossary:", "Terms"],
-  ["bill:", "Bills"],
+  ["bill:", "Bills", 10],
   ["", "Other pages"],
 ];
 
@@ -59,7 +60,7 @@ function buildVisualsList(ctx, pages, byId) {
   const groups = new Map();
   for (const v of Object.values(visuals)) {
     const home = byId[`visual:${v.id}`].backlinks
-      .filter((b) => b.id !== "visuals")
+      .filter((b) => b.id !== "visuals" && (b.id === "home" || b.refs.has(`visual:${v.id}`))) // not a bill the chart names
       .sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title))[0];
     const key = home ? home.url : "";
     if (!groups.has(key)) groups.set(key, { home, rank: home ? rank(home) : 300, items: [] });
@@ -157,9 +158,9 @@ function renderRelatedBox(ctx, p) {
   const kind = (b) => RELATED_KINDS.findIndex(([k]) => b.id.startsWith(k));
   const list =
     p.id.startsWith("glossary:") || p.backlinks.some((b) => b.id.startsWith("bill:"))
-      ? RELATED_KINDS.map(([, label], i) => [label, p.backlinks.filter((b) => kind(b) === i)])
+      ? RELATED_KINDS.map(([, label, max], i) => [label, p.backlinks.filter((b) => kind(b) === i), max])
           .filter(([, bs]) => bs.length)
-          .map(([label, bs]) => `<h3 class="side-k">${label}</h3>${ul(bs, label === "Bills" ? 10 : undefined)}`)
+          .map(([label, bs, max]) => `<h3 class="side-k">${label}</h3>${ul(bs, max)}`)
           .join("")
       : ul(p.backlinks);
   return `<section class="box side-box" aria-labelledby="rel"><h2 class="side-title" id="rel">Related pages</h2>${list}</section>`;

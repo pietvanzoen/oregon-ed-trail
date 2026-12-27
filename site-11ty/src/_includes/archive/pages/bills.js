@@ -366,11 +366,12 @@ function renderQuotes(p, id) {
   return li.length ? `<ul class="bill-quotes">${li.join("")}</ul>` : "";
 }
 
-function renderRelated(t, id, related) {
+function renderRelated(p, t, id, related) {
   const bills = t.groups.flatMap((g) => g.bills);
   const rows = related.map((n) => {
     const b = bills.find((x) => x.bill === n);
     if (!b) throw new Error(`analysis/bills/${id}.md: related bill ${n} isn't on the ${t.session} list`);
+    p.refs.add(`bill:${t.session}-${n}`);
     return renderRow(t, b);
   });
   return rows.length ? `<ul class="bill-list">${rows.join("")}</ul>` : "";
@@ -432,7 +433,7 @@ function buildBillPage(t, b) {
     ["Positions on record", renderPositions(p, id)],
     ["What has happened", renderActions(t, b)],
     ["Committee votes", renderVotes(p, b.committee_votes)],
-    ["Related bills", text ? renderRelated(t, id, text.related) : ""],
+    ["Related bills", text ? renderRelated(p, t, id, text.related) : ""],
     ["Documents", renderDocuments(b.documents)],
   ];
   // a title that is only a number doesn't say what the bill does, so the Legislature's summary goes first

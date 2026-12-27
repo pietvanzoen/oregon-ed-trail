@@ -88,6 +88,13 @@ describe("bill pages among related pages", () => {
     const named = build([page("guide:n", "Names", ["bill:b1"]), page("bill:b1", "HB 1 (2025)", ["guide:n"])]);
     assert.deepEqual([ids(named["guide:n"]), ids(named["bill:b1"])], [["bill:b1"], ["guide:n"]]);
   });
+  it("aren't where a chart that names them is shown", () => {
+    const list = (more) => build(more).visuals.body.split("<h2>Not on a page yet</h2>")[1];
+    ctx.visuals.y = { id: "y", title: "Why", description: "dy" };
+    const html = list([page("visual:y", "Why", ["bill:b1"]), page("bill:b1", "HB 1 (2025)")]);
+    delete ctx.visuals.y;
+    assert.ok(html.includes('href="/visuals/y/"'));
+  });
   it("leave the list ungrouped on a topic with none", () => assert.ok(!build()["topic:b"].aside.includes("side-k")));
 });
 
