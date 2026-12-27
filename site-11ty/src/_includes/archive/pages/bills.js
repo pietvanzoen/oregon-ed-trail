@@ -162,7 +162,7 @@ function renderFilters(bills) {
         `<li><button type="button" data-filter="${key}" aria-pressed="false">${label} (${n})</button></li>`,
     );
   return (
-    `<div class="bill-filter" hidden><p class="list-filter"><label for="bill-q">Find a bill</label><input id="bill-q" type="search" autocomplete="off" aria-describedby="bill-hint"><span id="bill-hint" class="list-filter-n">A number or words, such as 2953 or special education</span></p>` +
+    `<div class="bill-filter" hidden><p class="list-filter"><label for="bill-q">Find a bill</label><input id="bill-q" type="search" autocomplete="off" placeholder="Number or words, such as 2953" aria-describedby="bill-hint"><span id="bill-hint" class="vh">A number or words, such as 2953 or special education</span></p>` +
     `<div class="filters quote-filter" role="group" aria-label="Filter bills"><ul>${buttons.join("")}</ul></div><p class="list-filter-n" id="bill-n" aria-live="polite"></p></div>`
   );
 }

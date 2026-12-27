@@ -700,7 +700,7 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 .is-none .bill-dot{width:12px;height:12px;margin-left:8px;border-color:#aeb7bd}.is-none .bill-dot .i{display:none}.is-quiet .bill-dot{border-color:transparent}
 .bill-path :is(section,li)[hidden],.bill-row[hidden],.bill-more[hidden]{display:none}
 @media(max-width:900px){.js .bill-path:not(.is-placed){display:none}.bill-path.box{padding-block:4px}.bill-path summary{min-height:44px;line-height:44px}.bill-path details[open]{padding-bottom:10px}.bill-path li:not(.is-none)>*{min-height:44px}}
-.bill-filter .list-filter{margin:0 0 14px}.bill-filter ul{margin-bottom:12px}#bill-n{margin:0 0 18px}#bill-n:empty{margin:0}
+.bill-filter .list-filter{margin:0 0 14px}#bill-q::placeholder{color:var(--muted);font-size:16px;opacity:1}.bill-filter ul{margin-bottom:12px}#bill-n{margin:0 0 18px}#bill-n:empty{margin:0}
 .bill-group{scroll-margin-top:12px}.bill-group>h2{flex-wrap:wrap}.bill-group .box-note{max-width:46rem}
 .bill-count{background:var(--ground);border-radius:999px;padding:2px 12px;font-size:16px}
 main article .bill-list{list-style:none;padding:0;margin:0;max-width:none}
