@@ -1,6 +1,6 @@
 # A What's new row names every page it changed, by file or site address
 
-Status: accepted (2026-12-27)
+Status: accepted (2026-12-27). Amends [20261121-1646-whats-new-from-a-csv.md](20261121-1646-whats-new-from-a-csv.md) (the `page` column)
 
 ## Context
 A row in `analysis/updates.csv` could name one file under `analysis/`. Pages with no file there (the formula
@@ -13,7 +13,8 @@ home page's cards had no links to the changed pages.
 the site address of a page with no file there, listed in `LINKS` (`entities.js`). What's new and the home page's
 cards show them with the same function, `formatUpdateLinks` (`updates.js`). `check_citations.py` checks the files
 and an address's form; the site build fails on an address that isn't in `LINKS`. `page` stays empty when no one page
-shows the change (printing, the site's name).
+shows the change (printing, the site's name). A change to one bill names `/tools/bills/`: bill pages aren't in
+`LINKS`.
 
 ## Options weighed
 - **Several pages in the `page` column** (chosen): every row keeps one place for its links, and old rows can be filled

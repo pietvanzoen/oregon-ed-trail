@@ -45,6 +45,7 @@ export const LINKS = {
   "data/qem_gap.csv": ["the numbers", "/numbers/"],
   "data/ssf_history.csv": ["the numbers", "/numbers/"],
   "data/reserves.csv": ["the numbers", "/numbers/"],
+  "/": ["home page", "/"],
   "/about/": ["about this site", "/about/"],
   "/sources/": ["sources", "/sources/"],
   "/topics/": ["topics", "/topics/"],
