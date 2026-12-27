@@ -2,7 +2,6 @@
 // The bills tracker's logic: what a bill's record in analysis/data/bill_status/<session>.json (written by
 // tools/olis_bills.py) says in words. pages/bills.js turns it into pages. Tested in test/archive-bills.test.js.
 
-import { formatBills } from "../../assets/bill-filter-core.js";
 import { formatApDate } from "./format.js";
 
 export const LIST = "/tools/bills/";
@@ -408,14 +407,12 @@ export function buildBillList({ session, refreshed, bills }, rows, stages, today
     .map((id) => ({ id, bills: at.get(id), ...formatGroup(id, at.get(id)) }));
 }
 
-// The numbers that sum up a session's groups: { n, icon, label, say } in the order they read, icon and label for a number on
-// its own and say for a sentence. Each icon is the one its step has. A zero is left out, except for laws
+// The numbers that sum up a session's groups: { n, icon, label } in the order they read, each
+// with the icon of its step. A zero is left out, except for laws
 export function computeTally(groups, stages) {
   const bills = groups.flatMap((g) => g.bills);
   const count = (id) => groups.find((g) => g.id === id)?.bills.length || 0;
-  const be = (n) => (n === 1 ? "is" : "are");
   const law = count("final-law");
-  const all = formatBills(bills.length);
   const governor = count("final-governor");
   const hearing = count("first-hearing") + count("second-hearing");
   const vetoed = bills.filter((b) => b.status === "stopped" && isVetoed(b)).length;
@@ -423,25 +420,15 @@ export function computeTally(groups, stages) {
   const stopped = bills.length - law - vetoed - open;
   const facts = isOver(bills, stages)
     ? [
-        { n: law, icon: "law", label: "became law", say: `${law} of ${all} became law` },
-        { n: open, icon: "signed", label: "could still become law", say: `${open} could still become law` },
-        { n: vetoed, icon: "stop", label: "vetoed", say: `${vetoed} ${vetoed === 1 ? "was" : "were"} vetoed` },
-        { n: stopped, icon: "stop", label: "stopped", say: `${stopped} stopped` },
+        { n: law, icon: "law", label: "became law" },
+        { n: open, icon: "signed", label: "could still become law" },
+        { n: vetoed, icon: "stop", label: "vetoed" },
+        { n: stopped, icon: "stop", label: "stopped" },
       ]
     : [
-        { n: law, icon: "law", label: "law so far", say: `${law} of ${all} ${be(bills.length === 1 ? 1 : law)} law` },
-        {
-          n: governor,
-          icon: "signed",
-          label: "with the Governor",
-          say: `${governor} ${be(governor)} with the Governor`,
-        },
-        {
-          n: hearing,
-          icon: "hearing",
-          label: "waiting for a hearing",
-          say: `${hearing} ${be(hearing)} waiting for a hearing`,
-        },
+        { n: law, icon: "law", label: "law so far" },
+        { n: governor, icon: "signed", label: "with the Governor" },
+        { n: hearing, icon: "hearing", label: "waiting for a hearing" },
       ];
   return facts.filter((x, i) => !i || x.n);
 }

@@ -79,21 +79,21 @@ describe("computeTally: a session's numbers", () => {
   const vetoed = bill({ status: "stopped", chamber: null, steps, history: acts("Governor vetoed.") });
   const waiting = bill({ committee });
   const ended = bill({ status: "stopped", committee, history: acts("In committee upon adjournment.") });
-  const say = (...bills) => {
+  const tally = (...bills) => {
     const file = { session: "2027R1", refreshed: "2027-06-12", bills };
-    return computeTally(buildBillList(file, [], stages, "2027-06-12"), stages).map((x) => x.say);
+    return computeTally(buildBillList(file, [], stages, "2027-06-12"), stages).map((x) => `${x.n} ${x.label}`);
   };
-  it("says during a session how many are law, with the Governor and waiting for a hearing", () =>
-    assert.deepEqual(say(law, signed, waiting, waiting, vetoed), [
-      "1 of 5 bills is law",
-      "1 is with the Governor",
-      "2 are waiting for a hearing",
+  it("counts during a session how many are law, with the Governor and waiting for a hearing", () =>
+    assert.deepEqual(tally(law, signed, waiting, waiting, vetoed), [
+      "1 law so far",
+      "1 with the Governor",
+      "2 waiting for a hearing",
     ]));
-  it("says after it how many became law, were vetoed and stopped, which add up to all of them", () =>
-    assert.deepEqual(say(law, vetoed, ended, ended), ["1 of 4 bills became law", "1 was vetoed", "2 stopped"]));
+  it("counts after it how many became law, were vetoed and stopped, which add up to all of them", () =>
+    assert.deepEqual(tally(law, vetoed, ended, ended), ["1 became law", "1 vetoed", "2 stopped"]));
   it("counts the bills the Governor still has once the Legislature adjourns", () =>
-    assert.deepEqual(say(law, signed, ended), ["1 of 3 bills became law", "1 could still become law", "1 stopped"]));
-  it("leaves out a zero, except for laws", () => assert.deepEqual(say(ended), ["0 of 1 bill became law", "1 stopped"]));
+    assert.deepEqual(tally(law, signed, ended), ["1 became law", "1 could still become law", "1 stopped"]));
+  it("leaves out a zero, except for laws", () => assert.deepEqual(tally(ended), ["0 became law", "1 stopped"]));
 });
 
 describe("computeSteps: the four steps in the order the bill travels", () => {

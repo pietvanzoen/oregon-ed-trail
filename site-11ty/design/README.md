@@ -85,8 +85,8 @@ dated list (tentative and expected items get a dashed left edge).
 
 Bills tracker (`.bill-*`, `/tools/bills/`; `adr/20261226-1256-bills-tracker-pages.md`): the sessions page has a card per session, newest
 first: its name (link), length, numbers at 28px Deep blue over a Muted label, each beside its step's icon in a 40px Blue ring
-(Muted for vetoed and stopped), and a link to its school funding bills. A session's list opens with those numbers
-as one sentence, then the search box, the filters and a card per step, those furthest along first (law first once the session is over). Bills by step, the side card,
+(Muted for vetoed and stopped), and a link to its school funding bills. A session's list opens with those
+same numbers, then the search box (search icon inside, except on the narrowest phones), the filters and a card per step, those furthest along first (law first once the session is over). Bills by step, the side card,
 counts the steps of the How a bill becomes law diagram: a 28px Blue ring with its icon, the name as an underlined link and the number of bills; a step with none
 is Muted, not a link, with a 12px ring. In Muted under them: Past the deadline and Stopped, where bills leave the route during a session. Once the Legislature
 adjourns, each stopped bill counts at the step where it stopped, or under Stopped while another bill still waits at that step. A filter hides the steps with no match.

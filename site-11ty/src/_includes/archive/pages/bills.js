@@ -140,20 +140,24 @@ function renderPath(groups, over) {
   );
 }
 
-// "10 of 19 bills became law and 9 stopped."
-function renderTally({ groups, stages }) {
-  const facts = computeTally(groups, stages).map((x) => x.say);
-  const last = facts.pop();
-  return `<p class="bill-tally">${facts.length ? `${facts.join(", ")} and ${last}` : last}.</p>`;
+// The number of bills and what became of them, each beside its step's icon
+function renderStats({ groups, stages }) {
+  const total = groups.reduce((n, g) => n + g.bills.length, 0);
+  const stats = [{ n: total, icon: "bill", label: total === 1 ? "bill" : "bills" }, ...computeTally(groups, stages)];
+  const li = stats.map(
+    ({ n, icon, label }) =>
+      `<li${icon === "stop" ? ' class="is-stop"' : ""}><span class="bill-dot">${renderIcon(icon)}</span><span><strong>${n}</strong> ${label}</span></li>`,
+  );
+  return `<ul class="bill-stats">${li.join("")}</ul>`;
 }
 
 // The filters that match at least one bill: none changed in the past week once a session is over
 function renderFilters(bills) {
   const FILTERS = [
     ["funding", "School funding", (b) => b.funding],
-    ["recent", "Changed in the past week", (b) => b.recent],
-    ["house", "Started in the House", (b) => b.bill[0] === "H"],
-    ["senate", "Started in the Senate", (b) => b.bill[0] === "S"],
+    ["recent", "Changed this week", (b) => b.recent],
+    ["house", "House bills", (b) => b.bill[0] === "H"],
+    ["senate", "Senate bills", (b) => b.bill[0] === "S"],
   ];
   const buttons = FILTERS.map(([key, label, has]) => [key, label, bills.filter(has).length])
     .filter(([, , n]) => n)
@@ -162,7 +166,7 @@ function renderFilters(bills) {
         `<li><button type="button" data-filter="${key}" aria-pressed="false">${label} (${n})</button></li>`,
     );
   return (
-    `<div class="bill-filter" hidden><p class="list-filter"><label for="bill-q">Find a bill</label><input id="bill-q" type="search" autocomplete="off" placeholder="Number or words, such as 2953" aria-describedby="bill-hint"><span id="bill-hint" class="vh">A number or words, such as 2953 or special education</span></p>` +
+    `<div class="bill-filter" hidden><p class="list-filter"><label for="bill-q">Find a bill</label><span class="bill-q-box">${renderIcon("search")}<input id="bill-q" type="search" autocomplete="off" placeholder="Number or words, such as 2953" aria-describedby="bill-hint"></span><span id="bill-hint" class="vh">A number or words, such as 2953 or special education</span></p>` +
     `<div class="filters quote-filter" role="group" aria-label="Filter bills"><ul>${buttons.join("")}</ul></div><p class="list-filter-n" id="bill-n" aria-live="polite"></p></div>`
   );
 }
@@ -175,7 +179,7 @@ function buildListPage(t) {
   const bills = groups.flatMap((g) => g.bills);
   const updated = `Updated ${formatApDate(file.refreshed)}`;
   p.body =
-    renderTally(t) +
+    renderStats(t) +
     // how fresh the list is matters at the top only while a bill can still move
     (bills.every(isFinished) ? "" : `<p class="bill-asof">${updated}</p>`) +
     renderFilters(bills) +
@@ -200,15 +204,12 @@ function buildListPage(t) {
 
 // ------------------------------------------------------------- the sessions
 
-function renderSessionCard({ session, stages, groups, file }) {
+function renderSessionCard(t) {
+  const { session, groups, file } = t;
   const bills = groups.flatMap((g) => g.bills);
   const length = getSessionLength(session);
   const url = getListUrl(session);
   const id = `s-${getSessionSlug(session)}`;
-  const stats = [
-    { n: bills.length, icon: "bill", label: bills.length === 1 ? "bill" : "bills" },
-    ...computeTally(groups, stages),
-  ];
   const funding = bills.filter((b) => b.funding).length;
   const notes = [
     length && `${length.name === "long" ? "Long" : "Short"} session, up to ${length.days} days`,
@@ -217,7 +218,7 @@ function renderSessionCard({ session, stages, groups, file }) {
   return (
     `<section class="box bill-session" aria-labelledby="${id}"><h2 id="${id}"><a href="${url}">${formatSession(session)}</a></h2>` +
     (notes.length ? `<p class="box-note">${notes.join(" · ")}</p>` : "") +
-    `<ul class="bill-stats">${stats.map(({ n, icon, label }) => `<li${icon === "stop" ? ' class="is-stop"' : ""}><span class="bill-dot">${renderIcon(icon)}</span><span><strong>${n}</strong> ${label}</span></li>`).join("")}</ul>` +
+    renderStats(t) +
     (funding ? `<p><a href="${url}?show=funding">See the school funding bills (${funding})</a></p>` : "") +
     `</section>`
   );

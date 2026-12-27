@@ -120,11 +120,11 @@ describe("bill pages: the sessions", () => {
     assert.match(card, /href="\/tools\/bills\/2025s1\/\?show=funding">See the school funding bills \(1\)/);
     assert.doesNotMatch(cards(build()["/tools/bills/"])[0], /show=funding/);
   });
-  it("sums up a session in a sentence on its list", () => {
+  it("opens a session's list with the numbers on its card", () => {
     const pages = build();
-    const tally = (url) => pages[url].body.match(/<p class="bill-tally">(.*?)<\/p>/)[1];
-    assert.equal(tally("/tools/bills/2025/"), "0 of 2 bills became law and 2 stopped.");
-    assert.equal(tally("/tools/bills/2027/"), "0 of 1 bill is law and 1 is waiting for a hearing.");
+    const stats = (html) => html.match(/<ul class="bill-stats">.*?<\/ul>/)[0];
+    const [card] = cards(pages["/tools/bills/"]);
+    assert.equal(stats(pages["/tools/bills/2027/"].body), stats(card));
   });
   it("says how fresh a list is at the top only while a bill can still move, and always at the bottom", () => {
     const pages = build();
