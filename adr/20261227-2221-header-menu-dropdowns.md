@@ -1,6 +1,6 @@
 # The header menu opens short lists of guides, tools and topic groups
 
-Status: accepted (2026-12-27, PR #PRNUM)
+Status: accepted (2026-12-27, PR #629)
 
 ## Context
 The menu linked four list pages, so a guide or the calculator was two page loads away and its name showed only on the

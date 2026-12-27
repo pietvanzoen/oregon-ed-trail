@@ -61,6 +61,7 @@ export const LINKS = {
   "/": ["home page", "/"],
   "/about/": ["about this site", "/about/"],
   "/sources/": ["sources", "/sources/"],
+  "/guides/": ["guides", "/guides/"],
   "/topics/": ["topics", "/topics/"],
   "/visuals/": ["charts and diagrams", "/visuals/"],
   "/tools/bills/": ["bills tracker", "/tools/bills/"],
