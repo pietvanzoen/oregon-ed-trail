@@ -61,7 +61,8 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      A visual holds no numbers of its own: a bar points to a row (`data/<file>/<id>`, by the data file's `id`
      column, or `derived/<topic>/<id>`; a bar reads the visual's `column` unless it names its own `column`), and a value we calculate gets a derive row first. Every note, diagram box
      and arrow carries its own citation; a path no archived source confirms is marked `open` (with why) or left
-     out, and the maintainer chooses which. A bar chart shows one comparison at a glance: a title, a unit line,
+     out, and the maintainer chooses which. A visual's title is at most 120
+     characters and keeps to one finding; `make check` warns past that (`adr/20261226-1949-chart-titles-120-characters.md`). A bar chart shows one comparison at a glance: a title, a unit line,
      and for each bar a label that says what kind of figure it is (adopted, recommendation, estimate) and its value
      (when every bar is the same kind, the unit line says it once instead);
      colour is never the only way to tell bars apart. Its bars sit in `bars`; a bar may take a `style` (`budgeted`,
@@ -213,7 +214,8 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      proposal that isn't a bill yet)?
   7. **Key dates:** anything else on a fixed date (session dates, deadlines, reports released, informational meetings).
   A request for money that changes nothing yet is not Money: a district's ask is Districts, a legislator's idea is Statements)
-- `analysis/updates.csv` — What's new for readers (`date, text, page, pr, kind`; `kind` is `correction`,
+- `analysis/updates.csv` — What's new for readers (`date, text, page, pr, kind`; `page` names every page the change
+  is on, split by `;`, and both What's new and the home page's cards link them: `adr/20261227-1829-whats-new-links-every-page.md`; `kind` is `correction`,
   `research` or `site`: `adr/20261124-2210-whats-new-kinds.md`; the site shows it newest first with site changes
   last, the overview the latest three that aren't `site`). A PR that changes reader-facing files must add a row with its number (CI checks;
   label `no-update` to waive). CI also fails a PR that drops a citation from every topic page (`check_citations.py

@@ -20,14 +20,15 @@ Warnings also flag a number under "What the sources say" that isn't in the text 
 guide step whose dollar amount or percentage isn't on the topic page it links (the step may have fallen out of step
 with the topic). With --pr, a warning for each guide step built from a topic file the PR changes while the guide is unchanged.
 analysis/updates.csv (What's new) has its own columns instead of a source: date, text, page, pr, kind
-(research, correction or site).
+(research, correction or site). page may name several, split by ";": a file under analysis/, or the site address
+(/tools/bills/) of a page with no file there; the site build fails on an address it has no link for.
 A position's actor is a people.csv id or an organization's name, its venue and date are known forms, and its mechanisms and `about`
 exist (mechanisms, proposals and bills point at each other by id; RESEARCH.md, "The model"). A people.csv area must appear on a
 legislature/members/ page its row cites, and a district label in analysis text ("D-District 14 (Beaverton & Southwest Portland)")
 must match some people.csv row's party, district and area or the district line of a legislature/members/ page cited in its
 paragraph (not checked: that the row is the named person, or the chamber). Tags in any *source column are checked.
 Visuals (analysis/visuals/<id>.json; adr/20261125-0411-visuals-as-derived-entities.md): the id matches the file name,
-a known kind, a title and a description; a flow's rows hold groups (containers) whose spans fit its `columns`, a box's `icon` is in icons.js and its `stop` has a label and a cite, an arrow's `tag` is short and only on an arrow into another row; every bar points to a data row by id (data/<file>/<id>, the file's `id`
+a known kind, a title (past 120 characters warns) and a description; a flow's rows hold groups (containers) whose spans fit its `columns`, a box's `icon` is in icons.js and its `stop` has a label and a cite, an arrow's `tag` is short and only on an arrow into another row; every bar points to a data row by id (data/<file>/<id>, the file's `id`
 column) or a derived row (derived/<topic>/<id>) with a number; bars sit in `bars` (no panels, lines or annotations),
 with a known style, in the visual's `column` or its own; a bar's `parts` add up to it (a stacked bar without a `ref` shows its parts and no total); a pie's slices add up to their group and its groups to its `total`, and a `share` is its value over the total; {data/...} and {derived/...} in text point to
 rows with numbers; a link in a note goes to a heading in a topics/ or people/ file; every note, box and arrow is cited (or, for a box or
@@ -417,6 +418,11 @@ def main():
 
     for name, (rel, v) in sorted(visuals.items()):
         check_visual(rel, name, v, data_rows, derived, check_tag, errors)
+        n = len(str(v.get("title") or "")) if isinstance(v, dict) else 0
+        if n > CHART_TITLE_MAX:
+            warnings.append(
+                f"{rel}: title is {n} characters, past {CHART_TITLE_MAX}; keep one finding, notes hold the rest"
+            )
     check_topic_parents(topic_meta, errors)
     for where, v in markers:
         if v not in visuals:
@@ -637,9 +643,10 @@ def check_updates(rel, errors):
             errors.append(f"{rel}:{n}: date must be YYYY-MM-DD")
         if not r["text"].strip():
             errors.append(f"{rel}:{n}: no text")
-        page = r["page"].split("#")[0]
-        if page and not os.path.exists(os.path.join(ANALYSIS, page)):
-            errors.append(f"{rel}:{n}: page {page} isn't a file under analysis/")
+        for page in (p.split("#")[0].strip() for p in r["page"].split(";")):
+            if re.fullmatch(r"/([\w-]+/)*", page) or os.path.exists(os.path.join(ANALYSIS, page)):
+                continue
+            errors.append(f"{rel}:{n}: page {page} isn't a file under analysis/ or a site address like /tools/bills/")
         if r["pr"] and not r["pr"].isdigit():
             errors.append(f"{rel}:{n}: pr must be a PR number")
         if r["kind"] not in UPDATE_KINDS:
@@ -1279,6 +1286,7 @@ def check_glossary(rel, lines, glossary, warnings):
 
 # Search results cut a title at about 60 characters (ours gets " · Oregon Ed Trail") and a description at about 160
 TITLE_MAX, DESC_MAX = 55, 160
+CHART_TITLE_MAX = 120  # a chart's title carries its finding, so longer than a heading. adr/20261226-1949-chart-titles-120-characters.md
 SUMMARY_WORDS_MAX, SUMMARY_SENTENCE_WORDS_MAX = 40, 25  # STYLE.md "In short": about 35 words, 25 a sentence
 ABBREVIATIONS = re.compile(r"\b(?:Gov|Sen|Rep|Dr|St|No|U\.S|Jan|Feb|Aug|Sept|Oct|Nov|Dec)\.$")
 
