@@ -296,7 +296,11 @@ For each bill you'll see:
 - where it is on [the way to becoming law](/visuals/how-a-bill-moves/), and its next hearing
 - what it would do, in the Legislature's summary
 - who sponsored it, and how committee members voted`;
-  const when = dates.map((d) => `- **${formatApDate(d.start)}:** ${d.event}${d.status === "tentative" ? " (not final)" : ""} ${d.source}`).join("\n");
+  const when = dates
+    .map(
+      (d) => `- **${formatApDate(d.start)}:** ${d.event}${d.status === "tentative" ? " (not final)" : ""} ${d.source}`,
+    )
+    .join("\n");
   const tentative = dates.some((d) => d.status === "tentative")
     ? "\n\nThe dates marked “not final” can change until the Legislature adopts its calendar."
     : "";
