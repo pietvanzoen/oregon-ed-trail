@@ -22,7 +22,7 @@ Senate President Rob Wagner appointed her Ways and Means co-chair for 2027 on De
 - Co-chaired the 2025-27 budget: the co-chairs' March 2025 framework proposed $11.4 billion for the State School Fund, assuming
   oversight and accountability measures were adopted [SRC:fiscal/lfo/2025-03_co-chair-budget-framework.pdf p.2]
   [SRC:legislature/press/2025-03-19_jwm-framework.pdf p.1].
-- On the full Ways and Means Committee she voted yes on Senate Bill 141's budget [SRC:legislature/bills/2025R1_SB141_budget-report.pdf p.1].
+- On the full Ways and Means Committee she voted yes on the budget for Senate Bill 141 (2025) [SRC:legislature/bills/2025R1_SB141_budget-report.pdf p.1].
 - Co-led the 2026 rebalance after what the co-chairs call federal budget cuts; the co-chairs say it maintains critical state services
   [SRC:legislature/press/2026-03-01_jwm-rebalance.pdf p.1].
 

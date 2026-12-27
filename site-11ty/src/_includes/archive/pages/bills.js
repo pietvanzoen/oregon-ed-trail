@@ -24,6 +24,7 @@ import {
   formatSession,
   formatStop,
   formatWhere,
+  getBillUrl,
   getListUrl,
   getMechanisms,
   getSessionLength,
@@ -32,18 +33,15 @@ import {
   isOver,
   LIST,
   PATH,
-  parseBillText,
   STATUS,
   sortDocuments,
 } from "../bills.js";
+import { parseBillTexts } from "../entities.js";
 import { formatApAnyDate, formatApDate, truncate } from "../format.js";
 import { Page } from "../page.js";
 
 const ALERTS = "https://www.oregonlegislature.gov/citizen_engagement/Pages/e-Subscribe.aspx";
 
-function getBillUrl(session, id) {
-  return `${getListUrl(session)}${id.replace(/(\d+)/, "-$1").toLowerCase()}/`;
-}
 function getOlisUrl(session, id) {
   return `https://olis.oregonlegislature.gov/liz/${session}/Measures/Overview/${id}`;
 }
@@ -87,20 +85,32 @@ function renderTags({ ctx, session }, b) {
   if (!names.length && b.funding) names.push("State School Fund");
   return names.map((n) => `<span class="pos-tag">${escapeHtml(n)}</span>`).join("");
 }
-// t: { ctx, session, stages, texts, groups }, what every part of a session's pages reads
-function renderRow(t, b) {
+// t: { ctx, session, stages, texts, groups }, what every part of a session's pages reads. On a page that mixes sessions,
+// mixed holds what else the row says: { facts }, and its number gets the year
+function renderRow(t, b, mixed) {
   const { session, stages } = t;
   const tags = [b.funding && "funding", b.recent && "recent", b.bill[0] === "H" ? "house" : "senate"].filter(Boolean);
   const facts = [
+    ...(mixed?.facts || []).map((f) => `<span>${escapeHtml(f)}</span>`),
     b.next_meeting &&
       `<span class="bill-next">${renderIcon("calendar")}${escapeHtml(formatMeeting(b.next_meeting))}</span>`,
     `<span>${escapeHtml(formatWhere(b, session, stages))}</span>`,
-    b.last_action && `<span>Last action ${formatApDate(b.last_action.date)}</span>`,
+    b.last_action &&
+      `<span>Last action ${formatApDate(b.last_action.date)}${mixed ? `: ${escapeHtml(b.last_action.text)}` : ""}</span>`,
   ];
+  const year = mixed ? ` (${getSessionSlug(session)})` : "";
   return (
-    `<li class="bill-row" data-tags="${tags.join(" ")}"><div class="bill-main"><p class="bill-head"><a class="list-link" href="${getBillUrl(session, b.bill)}">${formatBillNumber(b.bill)}</a>${renderTags(t, b)}</p>` +
+    `<li class="bill-row" data-tags="${tags.join(" ")}"><div class="bill-main"><p class="bill-head"><a class="list-link" href="${getBillUrl(session, b.bill)}">${formatBillNumber(b.bill)}${year}</a>${renderTags(t, b)}</p>` +
     `<p class="bill-sum">${escapeHtml(formatSummary(t, `${session}-${b.bill}`, b))}</p><p class="bill-facts">${facts.filter(Boolean).join(" ")}</p></div>${renderTrack(t, b)}</li>`
   );
+}
+
+// The tracked bills a topic or person page lists: rows are { session, b, facts }
+export function renderBillRows(ctx, rows) {
+  const li = rows.map(({ session, b, facts }) =>
+    renderRow({ ctx, session, stages: ctx.stages, texts: ctx.texts }, b, { facts }),
+  );
+  return `<ul class="bill-list">${li.join("")}</ul>`;
 }
 
 function renderGroup(t, p, { id, heading, note, icon, quiet, bills }) {
@@ -452,9 +462,7 @@ function buildBillPage(t, b) {
 }
 
 export function buildBillPages(ctx, pages) {
-  const texts = Object.fromEntries(
-    Object.entries(ctx.billTexts).map(([f, text]) => [f.slice(0, -3), parseBillText(`analysis/bills/${f}`, text)]),
-  );
+  const texts = parseBillTexts(ctx.billTexts);
   const stages = buildStages(ctx.billStages);
   const files = Object.values(ctx.billStatus);
   const known = new Set(files.flatMap((f) => f.bills.map((b) => `${f.session}-${b.bill}`)));

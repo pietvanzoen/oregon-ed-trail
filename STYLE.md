@@ -381,4 +381,6 @@ These rules also cover text written into the site's own pages, such as the calcu
   month name). After that, "the December 2026
   forecast". Never two names for the same document, on one page or across the site.
 - **Budget periods:** 2027-29, "the 2027-29 budget" (two years). Avoid "biennium" in text except in quotes.
-- **Bills:** "Senate Bill 1555" on first mention, then "SB 1555".
+- **Bills:** "Senate Bill 1555" on first mention, then "SB 1555". Give the year once on each page, right after the number:
+  "Senate Bill 1555 (2026)" or "SB 1555 of 2026". Numbers start again each session, so the site links a bill only when the page gives its year
+  (`make check` warns; `adr/20261227-1250-bill-names-link-by-year.md`). Never add one inside a quote.

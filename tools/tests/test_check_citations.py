@@ -48,6 +48,25 @@ class CheckCitations(ArchiveTest):
         subprocess.run(git + ["commit", "-qam", "row"], check=True)
         assert self.run_tool("check_citations.py", "--pr", "7", "--base", "main").returncode == 0
 
+    def test_bill_years(self):
+        # a bill no mention on the page gives a year warns, once, at its first line; one inside a quote never does
+        def warned(text, path="analysis/a.md"):
+            self.write(path, text)
+            out = self.run_tool("check_citations.py").stdout
+            return re.findall(r"warn  (\S+): ([SH]B \d+) has no year", out)
+
+        assert warned("One.\n\nSenate\nBill 5 passed. SB 5 too.\n") == [("analysis/a.md:3", "SB 5")]
+        assert warned("SB 5 passed.\n\n**Senate Bill 5** (2025) and HB 6 of 2023.\n") == []
+        assert warned("SB 5 (Oregon Laws 2018, chapter 3), HB 6 B (2025, chapter 4).\n") == []
+        assert warned("SB 5 (2025-27 budget).\n") == [("analysis/a.md:1", "SB 5")]
+        assert warned('They said "we back SB 5" and “HB 6”.\n\n`SB 7` [SRC:gov/SB 8.pdf]\n') == []
+        assert warned("Text.\n\n## Related bills\n\nHB 6\n") == []
+        self.write("analysis/a.md", "Text.\n")
+        # a glossary row is a page of its own: another row's year doesn't date it
+        src = "[SRC:gov/test_page.html]"
+        rows = f"term,tooltip,definition,source\nA,Tip,SB 5 (2025) did it,{src}\nB,Tip,SB 5 did it,{src}\n"
+        assert warned(rows, "analysis/glossary.csv") == [("analysis/glossary.csv:3", "SB 5")]
+
     def test_people_and_positions(self):
         # people.csv area must be on the member page it cites (zero-width spaces ignored; no page, no check);
         # a position's actor is a people.csv id or an organization's name, with a known venue and a date

@@ -58,7 +58,7 @@ Governor's Recommended Budget for 2027-29 in December [NEWS:NEWS-2026-salemrepor
   existing budget" [SRC:gov/eo/eo-26-06_faq.pdf p.2].
 - The same FAQ: "the Governor's Office recognizes these dollars may not be sufficient for some school districts to
   cover increasing costs" [SRC:gov/eo/eo-26-06_faq.pdf p.2].
-- Introduced Senate Bill 141, the 2025 Education Accountability Act [SRC:ode/accountability/2025-12_sb141-progress-report.pdf p.5].
+- Introduced Senate Bill 141 (2025), the Education Accountability Act [SRC:ode/accountability/2025-12_sb141-progress-report.pdf p.5].
 
 ## On the funding formula
 - Her 2027-29 recommended budget provides $27.0 million to raise the special education funding cap from 11% to 12%

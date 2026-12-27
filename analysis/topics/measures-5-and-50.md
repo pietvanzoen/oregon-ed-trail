@@ -348,7 +348,7 @@ general elections) for some elections; and how the kicker has affected school fu
 - **Funding in budget summaries.** The Legislative Policy and Research Office says the grant "is funded at $4 million
   for 2025-2027" [SRC:legislature/lpro/2025-08_k12-education-funding-background.pdf p.5]. The Legislative Fiscal Office's budget highlights give $600,000 General Fund for 2001-03
   [SRC:fiscal/lfo/2001-10_budget-highlights-2001-03.pdf p.14], $400,000 for 2003-05
-  [SRC:fiscal/lfo/2003-09_budget-highlights-2003-05.pdf p.24], $1.2 million for 2005-07 (House Bill 5023)
+  [SRC:fiscal/lfo/2003-09_budget-highlights-2003-05.pdf p.24], $1.2 million for 2005-07 (House Bill 5023 of 2005)
   [SRC:fiscal/lfo/2005-10_budget-highlights-2005-07.pdf p.31] and, in a separate list of special purpose
   appropriations to the Emergency Board, $0.8 million [SRC:fiscal/lfo/2005-10_budget-highlights-2005-07.pdf p.55]
   [SRC:fiscal/lfo/2005-10_budget-highlights-2005-07.pdf p.56] (the summary doesn't say whether this is part of the

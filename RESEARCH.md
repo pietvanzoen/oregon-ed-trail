@@ -179,7 +179,7 @@ outcome. Where every education bill (HB or SB) of the session stands, listed or 
 by the rule in `adr/20261224-0819-olis-api-bill-tracking.md`: referred to the House or Senate Education committee or
 assigned to Ways and Means' Education subcommittee, plus the bills already in this file, then a reviewed include and
 exclude list, `tools/olis_bill_list.csv` (in: school bills sent to other committees and revenue bills that change a listed mechanism; out: higher
-education and other agencies' bills) where each entry records its reason. A bill's mechanisms are optional; they give its page in the bills tracker (`/tools/bills/`) its topics, and a row here counts the bill as school funding there.
+education and other agencies' bills) where each entry records its reason. A bill's mechanisms are optional; they give its page in the bills tracker (`/tools/bills/`) its topics and put it in those topics' Bills card, and a row here counts the bill as school funding there.
 
 ### `positions.csv`
 
@@ -304,7 +304,7 @@ issues to it in the order they should run, and agents take the first free one.
 |---|---|---|
 | Start here (the home page) | `analysis/START.md` | A landing page with no figures: the guides first, then the main topics and what's new |
 | Guides (`/guides/`) | `analysis/guides/*.md`, placing each linked topic's `summary` | Walk a new reader through how the parts fit, step by step, each step linked to the topic with its evidence |
-| Topics | `analysis/topics/*.md`, plus the `positions.csv` and `proposals.csv` rows on each page's `mechanisms` | The evidence on one subject, and the dated stances and proposals on it |
+| Topics | `analysis/topics/*.md`, plus the `positions.csv`, `proposals.csv` and `bills.csv` rows on each page's `mechanisms` | The evidence on one subject, and the dated stances, proposals and bills on it |
 | Who decides, and each person's page | `people.csv`, `positions.csv`, `proposals.csv`, `analysis/people/*.md` | Roles, plus each person's dated stances and the proposals they made |
 | What they've said, The numbers, Timeline, Glossary, Sources | as named | Reference |
 | Charts and diagrams (`/visuals/`), each with its own page | `analysis/visuals/*.json` | Show a comparison or a flow at a glance, embedded in any page; each visual's page gives its text version, notes and sources |

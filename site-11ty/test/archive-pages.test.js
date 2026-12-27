@@ -5,7 +5,7 @@ import { buildGlossaryPages } from "../src/_includes/archive/pages/glossary.js";
 import { buildHome } from "../src/_includes/archive/pages/home.js";
 import { buildListPages, renderTimelineMarkdown } from "../src/_includes/archive/pages/lists.js";
 import { buildPeoplePages } from "../src/_includes/archive/pages/people.js";
-import { addPositionsMarkdown, renderPositionsMarkdown } from "../src/_includes/archive/pages/topics.js";
+import { addCardsMarkdown, renderPositionsMarkdown } from "../src/_includes/archive/pages/topics.js";
 
 const base = {
   srcInfo: {},
@@ -28,6 +28,8 @@ const base = {
   timeline: "| Date | Type | Event | Source |\n|---|---|---|---|\n| 2026-12-10 | Key dates | Past | note |",
   updates: [],
   people: [],
+  tracked: [],
+  billIds: {},
   profiles: {},
   positions: [],
   proposals: [],
@@ -585,11 +587,11 @@ describe("topic positions", () => {
     ));
   it("puts the card before What the sources say, or at the end without it", () => {
     assert.equal(
-      addPositionsMarkdown("# T\n\n## Analysis\n\nA\n\n## What the sources say\n\nB\n", "P\n"),
+      addCardsMarkdown("# T\n\n## Analysis\n\nA\n\n## What the sources say\n\nB\n", "P\n"),
       "# T\n\n## Analysis\n\nA\n\nP\n\n## What the sources say\n\nB\n",
     );
-    assert.equal(addPositionsMarkdown("# T\n\nA\n", "P\n"), "# T\n\nA\n\nP\n");
-    assert.equal(addPositionsMarkdown("# T\n", ""), "# T\n");
+    assert.equal(addCardsMarkdown("# T\n\nA\n", "P\n"), "# T\n\nA\n\nP\n");
+    assert.equal(addCardsMarkdown("# T\n", ""), "# T\n");
   });
   it("is empty for a page with no matching rows", () => assert.equal(renderPositionsMarkdown(ctx, ["qem"]), ""));
   it("is empty for a page with no mechanisms", () => assert.equal(renderPositionsMarkdown(ctx, []), ""));

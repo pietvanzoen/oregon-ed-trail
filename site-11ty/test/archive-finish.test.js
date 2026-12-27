@@ -23,7 +23,7 @@ const page = (id, title, refs = []) => {
   p.sourceFile = "f.md";
   return p;
 };
-const build = () => {
+const build = (more = []) => {
   const pages = [
     page("topic:a", "Topic A", ["topic:a", "topic:b", "visual:v"]),
     page("topic:b", "Topic B", ["topic:b", "visual:v", "glossary:t"]),
@@ -34,6 +34,7 @@ const build = () => {
     page("numbers", "The numbers", ["glossary:t"]),
     page("person:p", "A person", ["glossary:t"]),
     Object.assign(page("retired", "Retired", ["topic:a"]), { noindex: true }),
+    ...more,
   ];
   updatePages(ctx, pages);
   return Object.fromEntries(pages.map((p) => [p.id, p]));
@@ -68,6 +69,24 @@ describe("chart grouping", () => {
     assert.deepEqual(heads, ["On Topic B", "On Start here", "Not on a page yet"]));
   it("lists the unshown visual under Not on a page yet", () =>
     assert.ok(html.split("<h2>Not on a page yet</h2>")[1].includes('href="/visuals/x/"')));
+});
+
+describe("bill pages among related pages", () => {
+  const bills = Array.from({ length: 12 }, (_, i) =>
+    page(`bill:b${i + 1}`, `HB ${i + 1} (2025)`, ["glossary:t", "topic:a", "person:p"]),
+  );
+  const pages = build(bills);
+  it("are listed on a term's page, but not on a topic's or a person's, which list bills in a section", () => {
+    assert.equal(ids(pages["glossary:t"]).filter((id) => id.startsWith("bill:")).length, 12);
+    assert.deepEqual([ids(pages["topic:a"]), ids(pages["person:p"])], [[], []]);
+  });
+  it("show ten in number order, the rest behind See more", () => {
+    const [, group] = pages["glossary:t"].aside.split('<h3 class="side-k">Bills</h3>');
+    const [shown, more] = group.split('<details class="read-more"><summary>See 2 more</summary>');
+    const numbers = (html) => [...html.matchAll(/HB (\d+)/g)].map((m) => Number(m[1]));
+    assert.deepEqual(numbers(shown), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    assert.deepEqual(numbers(more), [11, 12]);
+  });
 });
 
 describe("related pages on a term's page", () => {
