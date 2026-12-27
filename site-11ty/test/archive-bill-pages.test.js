@@ -92,6 +92,15 @@ describe("bill pages: the sessions", () => {
     assert.match(now, /<strong>1<\/strong> bill<.*<strong>1<\/strong> waiting for a hearing/);
     assert.match(past, /2025 session<\/a><\/h2><p class="box-note">Long session, up to 160 days<\/p>/);
     assert.match(past, /<strong>2<\/strong> bills<.*<strong>0<\/strong> became law<.*<strong>2<\/strong> stopped/);
+    const icons = (s) =>
+      [...s.matchAll(/<li( class="is-stop")?>.*?#i-(\w+)/g)].map((m) => m[2] + (m[1] ? ", quiet" : ""));
+    assert.deepEqual(
+      [icons(now), icons(past)],
+      [
+        ["bill", "law", "hearing"],
+        ["bill", "law", "stop, quiet"],
+      ],
+    );
   });
   it("gives a special session no length, and links the school funding bills when there are any", () => {
     const bills = [bill({ catch_line: "Raises the State School Fund." })];

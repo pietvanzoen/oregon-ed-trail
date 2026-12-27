@@ -204,7 +204,10 @@ function renderSessionCard({ session, stages, groups, file }) {
   const length = getSessionLength(session);
   const url = getListUrl(session);
   const id = `s-${getSessionSlug(session)}`;
-  const stats = [{ n: bills.length, label: bills.length === 1 ? "bill" : "bills" }, ...computeTally(groups, stages)];
+  const stats = [
+    { n: bills.length, icon: "bill", label: bills.length === 1 ? "bill" : "bills" },
+    ...computeTally(groups, stages),
+  ];
   const funding = bills.filter((b) => b.funding).length;
   const notes = [
     length && `${length.name === "long" ? "Long" : "Short"} session, up to ${length.days} days`,
@@ -213,7 +216,7 @@ function renderSessionCard({ session, stages, groups, file }) {
   return (
     `<section class="box bill-session" aria-labelledby="${id}"><h2 id="${id}"><a href="${url}">${formatSession(session)}</a></h2>` +
     (notes.length ? `<p class="box-note">${notes.join(" · ")}</p>` : "") +
-    `<ul class="bill-stats">${stats.map(({ n, label }) => `<li><strong>${n}</strong> ${label}</li>`).join("")}</ul>` +
+    `<ul class="bill-stats">${stats.map(({ n, icon, label }) => `<li${icon === "stop" ? ' class="is-stop"' : ""}><span class="bill-dot">${renderIcon(icon)}</span><span><strong>${n}</strong> ${label}</span></li>`).join("")}</ul>` +
     (funding ? `<p><a href="${url}?show=funding">See the school funding bills (${funding})</a></p>` : "") +
     `</section>`
   );
@@ -223,7 +226,7 @@ function renderSessionCard({ session, stages, groups, file }) {
 function buildSessionsPage(ctx, sessions) {
   const p = new Page(ctx, "tool:bills", LIST, "Education bills by session");
   const how = p.render(
-    `Each list has every House and Senate bill sent to the House or Senate education committee or to the Ways and Means Education Subcommittee. We add a few others that matter to schools, and leave out bills only about colleges, universities or other agencies. A bill counts as school funding if its summary names the State School Fund, or if we've marked it as changing school funding or how schools are judged. Each bill's place comes from our reading of its history in the Legislature's records.
+    `Each list has every House bill (HB) and Senate bill (SB) sent to the House or Senate education committee or to the Ways and Means Education Subcommittee. We add a few others that matter to schools, and leave out bills only about colleges, universities or other agencies. A bill counts as school funding if its summary names the State School Fund, or if we've marked it as changing school funding or how schools are judged. Each bill's place comes from our reading of its history in the Legislature's records.
 
 A short session has fewer bills. In even-numbered years the Legislature can meet for up to 35 days and in odd-numbered years for up to 160, unless two-thirds of each chamber votes for more time [SRC:legislature/constitution/oregon-constitution.html].
 

@@ -401,8 +401,8 @@ export function buildBillList({ session, refreshed, bills }, rows, stages, today
     .map((id) => ({ id, bills: at.get(id), ...formatGroup(id, at.get(id)) }));
 }
 
-// The numbers that sum up a session's groups: { n, label, say } in the order they read, label for a number on its own and
-// say for a sentence. A zero is left out, except for laws
+// The numbers that sum up a session's groups: { n, icon, label, say } in the order they read, icon and label for a number on
+// its own and say for a sentence. Each icon is the one its step has. A zero is left out, except for laws
 export function computeTally(groups, stages) {
   const bills = groups.flatMap((g) => g.bills);
   const count = (id) => groups.find((g) => g.id === id)?.bills.length || 0;
@@ -416,15 +416,25 @@ export function computeTally(groups, stages) {
   const stopped = bills.length - law - vetoed - open;
   const facts = isOver(bills, stages)
     ? [
-        { n: law, label: "became law", say: `${law} of ${all} became law` },
-        { n: open, label: "could still become law", say: `${open} could still become law` },
-        { n: vetoed, label: "vetoed", say: `${vetoed} ${vetoed === 1 ? "was" : "were"} vetoed` },
-        { n: stopped, label: "stopped", say: `${stopped} stopped` },
+        { n: law, icon: "law", label: "became law", say: `${law} of ${all} became law` },
+        { n: open, icon: "signed", label: "could still become law", say: `${open} could still become law` },
+        { n: vetoed, icon: "stop", label: "vetoed", say: `${vetoed} ${vetoed === 1 ? "was" : "were"} vetoed` },
+        { n: stopped, icon: "stop", label: "stopped", say: `${stopped} stopped` },
       ]
     : [
-        { n: law, label: "law so far", say: `${law} of ${all} ${be(bills.length === 1 ? 1 : law)} law` },
-        { n: governor, label: "with the Governor", say: `${governor} ${be(governor)} with the Governor` },
-        { n: hearing, label: "waiting for a hearing", say: `${hearing} ${be(hearing)} waiting for a hearing` },
+        { n: law, icon: "law", label: "law so far", say: `${law} of ${all} ${be(bills.length === 1 ? 1 : law)} law` },
+        {
+          n: governor,
+          icon: "signed",
+          label: "with the Governor",
+          say: `${governor} ${be(governor)} with the Governor`,
+        },
+        {
+          n: hearing,
+          icon: "hearing",
+          label: "waiting for a hearing",
+          say: `${hearing} ${be(hearing)} waiting for a hearing`,
+        },
       ];
   return facts.filter((x, i) => !i || x.n);
 }
