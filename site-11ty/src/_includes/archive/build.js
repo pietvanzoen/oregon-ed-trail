@@ -53,7 +53,7 @@ export function build(archive) {
 
   return {
     files: ctx.files,
-    menu: buildMenu(ctx),
+    menu: buildMenu({ ...ctx, starts: home.starts }),
     pages: pages.map((p) => ({
       url: p.url,
       title: p.title,

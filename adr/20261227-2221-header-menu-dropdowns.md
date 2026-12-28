@@ -2,6 +2,9 @@
 
 Status: accepted (2026-12-27, PR #629)
 
+Update (2026-12-28): the maintainer asked that each topic group open the page of the home page card with its name
+(`analysis/START.md`), not its section of `/topics/`.
+
 ## Context
 The menu linked four list pages, so a guide or the calculator was two page loads away and its name showed only on the
 list. The maintainer asked for a menu that names them, chose dropdowns from four mockups on Dec. 27, 2026, and asked

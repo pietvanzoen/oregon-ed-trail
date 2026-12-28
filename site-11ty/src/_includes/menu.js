@@ -4,7 +4,6 @@
 // a heading. Without JavaScript the groups are links to their list pages. Why: adr/20261227-2221-header-menu-dropdowns.md
 import { escapeHtml } from "../assets/html.js";
 import { TOPIC_GROUPS } from "./archive/entities.js";
-import { toSlug } from "./archive/format.js";
 import { renderIcon } from "./icons.js";
 
 // Every tool, in the menu (`text`) and on /tools/ (`more`)
@@ -34,7 +33,15 @@ function buildGuideItem(f, { url, title, menu }) {
   return { url, title, text: menu };
 }
 
-export function buildMenu({ guideFiles, entities }) {
+// A topic group opens the page its home page card opens (START.md)
+function buildGroupItem(starts, title, text) {
+  const card = starts.find((x) => x.name === title);
+  if (!card) throw new Error(`analysis/START.md: no entry point named "${title}" for the header menu's topic group`);
+  return { url: card.url, title, text };
+}
+
+// starts: the home page's cards, from buildHome
+export function buildMenu({ guideFiles, entities, starts }) {
   return [
     {
       label: "Guides",
@@ -49,7 +56,7 @@ export function buildMenu({ guideFiles, entities }) {
       icon: "topic",
       url: "/topics/",
       lede: "Understand each part in depth.",
-      items: Object.entries(TOPIC_GROUPS).map(([title, text]) => ({ url: `/topics/#${toSlug(title)}`, title, text })),
+      items: Object.entries(TOPIC_GROUPS).map(([title, text]) => buildGroupItem(starts, title, text)),
     },
   ];
 }
