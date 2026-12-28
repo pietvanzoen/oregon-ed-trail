@@ -5,7 +5,7 @@
 [Guides](/guides/) and [tools](/tools/) to help you understand where Oregon's school money comes from, how it's shared,
 and how it could change.
 
-[Start with the basics](guides/how-oregon-school-funding-works.md) · [The 2027-29 budget, step by step](guides/how-the-2027-29-budget-gets-made.md)
+[Start with the basics](guides/how-oregon-school-funding-works.md) · [Track education bills](/tools/bills/)
 
 ![](/assets/hero.svg)
 
