@@ -33,11 +33,11 @@ function buildGuideItem(f, { url, title, menu }) {
   return { url, title, text: menu };
 }
 
-// A topic group opens the page its home page card opens (START.md)
-function buildGroupItem(starts, title, text) {
+// A topic group has the page and the words of its home page card (START.md)
+function buildGroupItem(starts, title) {
   const card = starts.find((x) => x.name === title);
   if (!card) throw new Error(`analysis/START.md: no entry point named "${title}" for the header menu's topic group`);
-  return { url: card.url, title, text };
+  return { url: card.url, title, text: `${card.text}.` };
 }
 
 // starts: the home page's cards, from buildHome
@@ -56,7 +56,7 @@ export function buildMenu({ guideFiles, entities, starts }) {
       icon: "topic",
       url: "/topics/",
       lede: "Understand each part in depth.",
-      items: Object.entries(TOPIC_GROUPS).map(([title, text]) => buildGroupItem(starts, title, text)),
+      items: Object.keys(TOPIC_GROUPS).map((title) => buildGroupItem(starts, title)),
     },
   ];
 }

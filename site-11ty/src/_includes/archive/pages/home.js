@@ -64,7 +64,7 @@ export function buildHome(ctx) {
     : "";
 
   // Go deeper: START.md's four entry points as cards
-  p.starts = []; // each card's name and page, for the header menu
+  p.startLinks = []; // each card's name, page and text, for the header menu
   const starts = start
     .split(/^- /m)
     .slice(1, 5)
@@ -76,7 +76,7 @@ export function buildHome(ctx) {
       const ent = FILE_ENTITY[ref] && entities[FILE_ENTITY[ref]];
       const url = ent ? ent.url : (LINKS[ref] || throwStartError(`entry point ${ref} has no page`))[1];
       if (ent) p.card(FILE_ENTITY[ref], ent);
-      p.starts.push({ name, url });
+      p.startLinks.push({ name, url, text: toPlainText(toCapitalized(desc)) });
       return `<li class="start-card"><a href="${url}"${ent ? ` data-card="${FILE_ENTITY[ref]}"` : ""}>${renderIcon(START_ICONS[i] || "topic", "i start-icon")}${escapeHtml(name)}</a><p>${inline(toCapitalized(desc))}</p></li>`;
     });
 

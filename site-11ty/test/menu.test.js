@@ -10,10 +10,10 @@ const ctx = {
     "guide:b": { title: "B & C", url: "/guides/b/", menu: "About B." },
   },
   starts: [
-    { name: "The budget", url: "/topics/budget/" },
-    { name: "How much", url: "/topics/need/" },
-    { name: "How it's shared", url: "/topics/sharing/" },
-    { name: "What it buys", url: "/topics/outcomes/" },
+    { name: "The budget", url: "/topics/budget/", text: "What comes next" },
+    { name: "How much", url: "/topics/need/", text: "What schools need" },
+    { name: "How it's shared", url: "/topics/sharing/", text: "The formula" },
+    { name: "What it buys", url: "/topics/outcomes/", text: "Results" },
   ],
 };
 const menu = buildMenu(ctx);
@@ -37,6 +37,11 @@ describe("buildMenu", () => {
       ["/topics/need/", "/topics/sharing/", "/topics/outcomes/"],
     );
   });
+  it("describes a topic group in its card's words", () =>
+    assert.deepEqual(
+      menu[2].items.map((x) => x.text),
+      ["What schools need.", "The formula.", "Results."],
+    ));
   it("gives each group its own icon", () =>
     assert.deepEqual(
       menu.map((x) => x.icon),
