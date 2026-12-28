@@ -40,15 +40,15 @@ export function buildMenu({ guideFiles, entities }) {
       label: "Guides",
       icon: "guide",
       url: "/guides/",
-      lede: "How Oregon school funding works, step by step",
+      lede: "How it works",
       items: guideFiles.map((f) => buildGuideItem(f, entities[`guide:${f.slice(0, -3)}`])),
     },
-    { label: "Tools", icon: "tool", url: "/tools/", lede: "Follow what's changing", items: TOOLS },
+    { label: "Tools", icon: "tool", url: "/tools/", lede: "What's changing", items: TOOLS },
     {
       label: "Topics",
       icon: "topic",
       url: "/topics/",
-      lede: "Each part of school funding, in depth",
+      lede: "What each part does",
       items: Object.entries(TOPIC_GROUPS).map(([title, text]) => ({ url: `/topics/#${toSlug(title)}`, title, text })),
     },
   ];
