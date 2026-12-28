@@ -44,8 +44,9 @@ Education Initiatives Account's payments to education service districts [SRC:leg
 
 ### State and local money barely rises with poverty
 
-The American Institutes for Research (AIR), which did the 2025 study for the Legislature's research office, reported three
-findings that point the same way:
+Higher-poverty districts don't get much more state and local money per student than other districts, and the neediest are
+furthest from what the 2025 study says they need. The American Institutes for Research (AIR), which did that study for
+the Legislature's research office, reported three findings that point the same way:
 
 - State and local spending per student barely moved with district Census child poverty in 2022-23 (a correlation of
   0.005) [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.20], and AIR concluded that the distribution "is not
@@ -64,11 +65,21 @@ measures need with an index that mixes Census poverty, neighborhood income, regi
 Black students [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.13] [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.27],
 while the formula counts students.
 
-### A study suggests more for districts with many English learners
+The Education Law Center, a school-funding advocacy group, grades states on how their state and local funding varies
+with Census poverty. In its 2026 report, on 2024 data, it predicted that an Oregon district with 30% Census poverty
+gets 5% less state and local money per student than one with 5%, ranked Oregon 37th of 48
+and graded it F [SRC:orgs/elc/2026-11_making-the-grade-2026.pdf p.19].
 
-In a district where 10% of students are English learners and no other weights apply, the formula adds 5.0% per student
-[DER:el_and_poverty_weights/el_formula_uplift_10] and AIR's model 5.3% [DER:el_and_poverty_weights/el_air_uplift_10], by our
-comparison. At 45%, the formula adds 22.5% [DER:el_and_poverty_weights/el_formula_uplift_45] and AIR's model 26.4%
+### The English learner weight is close to a study's estimate
+
+The 2025 study also estimated how much more districts with English learners need to spend to reach its target for student
+results [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.35] [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.36]. By our comparison, the formula's extra is close to that estimate in a
+district with an average share of English learners, and lower in one with many.
+
+For every $100 per student in a district with no English learners, the formula adds $5
+[DER:el_and_poverty_weights/el_formula_uplift_10] where 10% are English learners, and the study's estimate is $5.30
+[DER:el_and_poverty_weights/el_air_uplift_10]. Where 45% are, the formula adds $22.50
+[DER:el_and_poverty_weights/el_formula_uplift_45], and the study's estimate is $26.40
 [DER:el_and_poverty_weights/el_air_uplift_45].
 
 ### Oregon uses one flat weight for each group
@@ -79,11 +90,6 @@ learners. For each group, 19 states use a single weight or dollar amount, and Or
 Some states, such as Nebraska and New Jersey, give more per student where poverty is more concentrated
 [SRC:legislature/lpro/2024-10_air_funding-alternatives.pdf p.10]. Oregon's formula doesn't
 [SRC:legislature/lpro/2024-10_air_funding-alternatives.pdf p.35].
-
-The Education Law Center, a school-funding advocacy group, grades states on how their state and local funding varies
-with Census poverty. In its 2026 report, on 2024 data, it predicted that an Oregon district with 30% Census poverty
-gets 5% less state and local money per student than one with 5%, ranked Oregon 37th of 48
-and graded it F [SRC:orgs/elc/2026-11_making-the-grade-2026.pdf p.19].
 
 ### Doubling the poverty weight would shift money among districts
 
