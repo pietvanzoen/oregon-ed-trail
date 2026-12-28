@@ -28,9 +28,8 @@ and local spending per student barely changes with a district's poverty rate [SR
 The formula pays each district by its number of students and counts some students as more than one, because they need more
 services and their schools may cost more to run [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59]. That extra is called a
 weight. State law adds 0.5 for each student in an English language learner program, and 0.25 for each student from a
-family in poverty, each student in foster care and each student in a facility for "neglected and delinquent children"
-[SRC:legislature/ors/ors327.html]. About two-thirds of the money comes from the state and the rest from local revenue,
-mainly property taxes [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59].
+family in poverty, each student in foster care and each child in a state-recognized facility because of neglect or a
+juvenile court case ("neglected and delinquent children" in the law) [SRC:legislature/ors/ors327.html].
 
 For 2026-27, each English learner brings a district about $5,819 more [DER:el_and_poverty_weights/el_extra_per_student] and
 each student counted in poverty about $2,909 more [DER:el_and_poverty_weights/poverty_extra_per_student], on top of the
@@ -116,9 +115,9 @@ The [formula calculator](/tools/formula-calculator/) runs other weights the same
 ### Bills to double the poverty weight have died in committee
 
 Three bills in [our sources](/sources/) would have raised the poverty weight, and none passed. Senate Bill 401 (2025) would have
-doubled it and left foster care and neglected and delinquent children at 0.25 [SRC:legislature/bills/2025R1_SB401_introduced.pdf p.2]. In 2021, House Bill 2501 proposed the
+doubled it and left the weights for foster care and for children in state-recognized facilities at 0.25 [SRC:legislature/bills/2025R1_SB401_introduced.pdf p.2]. In 2021, House Bill 2501 proposed the
 same doubling [SRC:legislature/bills/2021R1_HB2501_introduced.pdf p.2], and Senate Bill 444 would have doubled the
-foster care and neglected and delinquent weights too [SRC:legislature/bills/2021R1_SB444_introduced.pdf p.2]. All three were
+other two weights too [SRC:legislature/bills/2021R1_SB444_introduced.pdf p.2]. All three were
 still in committee when their sessions adjourned [SRC:legislature/bills/2025R1_SB401_history.json]
 [SRC:legislature/bills/2021R1_HB2501_history.json] [SRC:legislature/bills/2021R1_SB444_history.json].
 
@@ -152,10 +151,10 @@ The Legislature decides: the weights are in state law [SRC:legislature/ors/ors32
 - ADMw adds "0.5 for each student in average daily membership eligible for and enrolled in an English language learner
   program" and 0.25 times the sum of students from families in poverty (as the department determines under State Board
   rules that use Census Bureau poverty data, district student data and other data), students in foster care and
-  children in facilities for neglected and delinquent children [SRC:legislature/ors/ors327.html].
+  children in state-recognized facilities because of neglect or a juvenile court case [SRC:legislature/ors/ors327.html].
 - The target grant per weighted student is $4,500, raised or lowered by $25 for each year a district's average teacher
   experience is above or below the statewide average [SRC:legislature/ors/ors327.html].
-- The total extra weight for any student may not exceed 2.0, not counting the weights for poverty, foster care, neglected and delinquent children and small schools
+- The total extra weight for any student may not exceed 2.0, not counting the weights for poverty, foster care, children in state-recognized facilities and small schools
   [SRC:legislature/ors/ors327.html].
 - Student Investment Account grants use ADMw "except that the additional amount allowed for students who are in
   poverty families ... shall be 0.5" [SRC:legislature/ors/ors327.html]; so do the Statewide Education Initiatives
@@ -237,7 +236,7 @@ The Legislature decides: the weights are in state law [SRC:legislature/ors/ors32
 - The 2027 session convenes Jan. 19, 2027 [SRC:legislature/ors/ors171.html].
 - SB 401 (2025), sponsored by Sen. Fred Girod [SRC:legislature/members/senators-all.html]: "Increases the weight allotted for children in poverty"
   [SRC:legislature/bills/2025R1_SB401_introduced.pdf p.1]; changes "[0.25] 0.5" for students from families in poverty and
-  keeps 0.25 for foster care and neglected and delinquent children [SRC:legislature/bills/2025R1_SB401_introduced.pdf p.2].
+  keeps 0.25 for foster care and for children in state-recognized facilities [SRC:legislature/bills/2025R1_SB401_introduced.pdf p.2].
   Current location: in Senate Committee, Senate Committee On Education [SRC:legislature/bills/2025R1_SB401_overview.html].
 - The Legislative Fiscal Office's April 9, 2025 statement on SB 401 is "for the purpose of transmitting the measure from
   the Senate Committee on Education to the Joint Committee on Ways and Means"; "A more complete fiscal analysis on the
