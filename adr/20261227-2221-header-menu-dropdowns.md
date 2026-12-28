@@ -2,7 +2,7 @@
 
 Status: accepted (2026-12-27, PR #629)
 
-Update (2026-12-28): the maintainer asked that each topic group open the page of the home page card with its name
+Update (2026-12-28, PR #632): the maintainer asked that each topic group open the page of the home page card with its name
 (`analysis/START.md`), not its section of `/topics/`. Its line is the card's too, so that it describes that page.
 
 ## Context

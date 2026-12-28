@@ -156,3 +156,4 @@ date,text,page,pr,kind
 2026-12-27,"The bill tracker has a page for the 2027 session, which starts Jan. 19. It has the session's key dates, and education bills will be listed there once they reach a committee.",/tools/bills/2027/;/tools/bills/,628,site
 2026-12-27,"The menu at the top of every page now names each guide and tool, so you can open one without going through a list. It also shows the three groups of topics, and says how guides and topics differ.",/;/guides/;/topics/,629,site
 2026-12-27,"The second button at the top of the home page now opens the bill tracker. The 2027-29 budget guide it used to open is still on the home page, under ""Start with a guide"".",/;/tools/bills/,630,site
+2026-12-28,"The three groups under Topics in the menu now open the same overview pages as the home page cards with the same names. They used to open sections of the topics list.",/;/topics/,632,site
