@@ -150,7 +150,7 @@ Inline analysis in a list of facts: a yellow highlight starting with **Our analy
 
 Menu and footer (`chrome/`): Guides, Tools, Topics, Who decides (`src/_includes/menu.js`;
 `adr/20261227-2221-header-menu-dropdowns.md`). Each has its icon, 20px, before its name; the entries inside have none. Above 1010px, Guides, Tools and Topics are buttons with a chevron, each opening a
-360px white panel under the masthead: a few words on what the group holds, each entry's name and a
+360px white panel under the masthead: one line on what the group holds, each entry's name and a
 short line, then **All guides** (or tools, topics). One panel at a time; Escape, a click elsewhere or focus leaving the
 nav closes it. The current section is underlined. Up to 1010px (where the links no longer fit on one row) they go behind
 a **Menu** button in the masthead (white tab with an up chevron when open, `aria-expanded`, `aria-controls`), opening a

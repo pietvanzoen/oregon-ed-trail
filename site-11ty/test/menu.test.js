@@ -39,7 +39,11 @@ describe("buildMenu", () => {
   it("says in a line what each group holds", () =>
     assert.deepEqual(
       menu.map((x) => x.lede),
-      ["Step by step", "Follow what's changing", "In depth"],
+      [
+        "How Oregon school funding works, step by step",
+        "Follow what's changing",
+        "Each part of school funding, in depth",
+      ],
     ));
   it("throws on a guide with no menu line, naming the file", () => {
     const entities = { ...ctx.entities, "guide:a": { title: "Guide A", url: "/guides/a/", menu: "" } };
