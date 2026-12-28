@@ -115,22 +115,6 @@ describe("computeLineLabels", () => {
       [2, 146],
       [3, 176],
     ]));
-  it("ignores a label too far along the axis to touch", () =>
-    // B starts at the last of 3 points, half the plot or more from A's label: both go above their points (190 and 192)
-    assert.deepEqual(
-      computeLineLabels(
-        [
-          [95, 50, 50],
-          [null, null, 96],
-        ],
-        ["A", "B"],
-        200,
-      ).starts.map(({ j, y }) => [j, y]),
-      [
-        [0, 190],
-        [1, 192],
-      ],
-    ));
   it("clears a line that is already running where another starts", () =>
     // A passes 80 where B starts at 84: above B (62 to 78) would cover A's dot (76 to 84), so B goes below, at 84 + 28
     assert.deepEqual(

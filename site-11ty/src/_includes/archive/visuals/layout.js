@@ -19,8 +19,8 @@ export function computeRingAngles(values, file) {
 
 // A line chart's x label at index i of n: the first and last sit flush with the plot's edges; at most about 11 show at
 // any width (every stride-th, none crowding the first or last); up to two between show at article width ("" here,
-// "minor" hides at article width); first and last only where the plot is
-// 300px or narrower. Every point keeps its tick, and 5 points or fewer are too far apart to crowd
+// "minor" hides at article width); first and last only where the plot is 300px or narrower. Every point keeps its tick,
+// and 5 points or fewer are too far apart to crowd
 export function getTickClass(i, n) {
   const stride = Math.ceil((n - 1) / 12);
   const every = stride * Math.ceil((n - 1) / 3 / stride);
@@ -64,18 +64,18 @@ export function computeLineLabels(ys, names, height) {
 }
 
 // `y` is where the CSS hangs a label from: its 16px end 6px above y, so a label below its point has the point's y plus 28
-// shortcut: labels starting a third of the plot apart are taken not to touch, until a longer value does; then measure
+// shortcut: labels far apart along the axis count as touching, until a chart loses a value that way; then measure widths
 function computeStartLabels(ys, height) {
   const placed = [];
-  const points = ys.map((s, j) => {
+  const px = ys.map((s) => s.map((y) => (y === null ? null : (y / 100) * height)));
+  const points = px.map((s, j) => {
     const i = s.findIndex((y) => y !== null);
-    return { j, i, y: (s[i] / 100) * height };
+    return { j, i, y: s[i] };
   });
   for (const p of points.sort((a, b) => a.y - b.y)) {
-    const dots = ys.filter((s, j) => j !== p.j && s[p.i] !== null).map((s) => (s[p.i] / 100) * height);
-    const near = placed.filter((o) => Math.abs(o.i - p.i) < (ys[0].length - 1) / 3 || o.i === p.i);
+    const dots = px.map((s) => s[p.i]).filter((y) => y !== null);
     const isClear = (y) =>
-      y - 6 <= height && !dots.some((d) => d > y - 26 && d < y - 2) && !near.some((o) => Math.abs(o.y - y) < 17);
+      y - 6 <= height && !dots.some((d) => d > y - 26 && d < y - 2) && !placed.some((o) => Math.abs(o.y - y) < 17);
     const y = [p.y, p.y + 28].find(isClear);
     if (y !== undefined) placed.push({ ...p, y, below: y !== p.y });
   }
