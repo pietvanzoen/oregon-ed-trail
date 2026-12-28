@@ -40,15 +40,15 @@ export function buildMenu({ guideFiles, entities }) {
       label: "Guides",
       icon: "guide",
       url: "/guides/",
-      lede: "How it works",
+      lede: "Learn how it works, step by step.",
       items: guideFiles.map((f) => buildGuideItem(f, entities[`guide:${f.slice(0, -3)}`])),
     },
-    { label: "Tools", icon: "tool", url: "/tools/", lede: "What's changing", items: TOOLS },
+    { label: "Tools", icon: "tool", url: "/tools/", lede: "Follow what's changing.", items: TOOLS },
     {
       label: "Topics",
       icon: "topic",
       url: "/topics/",
-      lede: "What each part does",
+      lede: "Understand each part in depth.",
       items: Object.entries(TOPIC_GROUPS).map(([title, text]) => ({ url: `/topics/#${toSlug(title)}`, title, text })),
     },
   ];

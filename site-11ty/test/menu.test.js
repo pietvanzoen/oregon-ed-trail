@@ -39,7 +39,7 @@ describe("buildMenu", () => {
   it("says in a line what each group holds", () =>
     assert.deepEqual(
       menu.map((x) => x.lede),
-      ["How it works", "What's changing", "What each part does"],
+      ["Learn how it works, step by step.", "Follow what's changing.", "Understand each part in depth."],
     ));
   it("throws on a guide with no menu line, naming the file", () => {
     const entities = { ...ctx.entities, "guide:a": { title: "Guide A", url: "/guides/a/", menu: "" } };
