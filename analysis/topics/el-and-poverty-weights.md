@@ -23,7 +23,7 @@ Oregon's funding formula shares state and local school money among districts. It
 English learner and each student counted in poverty. Even with that extra, a 2025 study for the Legislature found that state
 and local spending per student barely changes with a district's poverty rate [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.20].
 
-### The formula adds half a student for each English learner and a quarter for each student counted in poverty
+### English learners and students in poverty count extra
 
 The formula pays each district by its number of students and counts some students as more than one, because they need more
 services and their schools may cost more to run [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59]. That extra is called a
@@ -49,7 +49,7 @@ poverty in 2024-25 [SRC:ode/qec/2026_qem_report.pdf p.20].
 Two other state grants use a poverty weight of 0.5: the Student Investment Account's grants to districts and the Statewide
 Education Initiatives Account's payments to education service districts [SRC:legislature/ors/ors327.html].
 
-### State and local money in Oregon does not rise much with poverty
+### State and local money barely rises with poverty
 
 The American Institutes for Research (AIR), which did the 2025 study for the Legislature's research office, reported three
 findings that point the same way:
@@ -71,14 +71,14 @@ measures need with an index that mixes Census poverty, neighborhood income, regi
 Black students [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.13] [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.27],
 while the formula counts students.
 
-### The study's English learner figure is near the formula's where English learners are few and higher where they are many
+### A study suggests more for districts with many English learners
 
 In a district where 10% of students are English learners and no other weights apply, the formula adds 5.0% per student
 [DER:el_and_poverty_weights/el_formula_uplift_10] and AIR's model 5.3% [DER:el_and_poverty_weights/el_air_uplift_10], by our
 comparison. At 45%, the formula adds 22.5% [DER:el_and_poverty_weights/el_formula_uplift_45] and AIR's model 26.4%
 [DER:el_and_poverty_weights/el_air_uplift_45].
 
-### Most states weight both groups; Oregon uses one flat weight for each
+### Oregon uses one flat weight for each group
 
 AIR's 2024 50-state summary lists 45 states that add money for economically disadvantaged students and 48 for English
 learners. For each group, 19 states use a single weight or dollar amount, and Oregon is on both lists
@@ -92,7 +92,7 @@ with Census poverty. In its 2026 report, on 2024 data, it predicted that an Oreg
 gets 5% less state and local money per student than one with 5%, ranked Oregon 37th of 48
 and graded it F [SRC:orgs/elc/2026-11_making-the-grade-2026.pdf p.19].
 
-### By our estimate, doubling the poverty weight would move about $28 million among districts
+### Doubling the poverty weight would shift money among districts
 
 Raising the poverty weight from 0.25 to 0.5 without adding money would raise 90 districts' grants
 [DER:el_and_poverty_weights/sb401_districts_up] by about $28.0 million in all [DER:el_and_poverty_weights/sb401_gain_m] and lower
@@ -113,7 +113,7 @@ estimates [DER:el_and_poverty_weights/sb401_outside_m].
 
 The [formula calculator](/tools/formula-calculator/) runs other weights the same way.
 
-### Three bills to double the poverty weight have died in committee
+### Bills to double the poverty weight have died in committee
 
 Three bills in [our sources](/sources/) would have raised the poverty weight, and none passed. Senate Bill 401 (2025) would have
 doubled it and left foster care and neglected and delinquent children at 0.25 [SRC:legislature/bills/2025R1_SB401_introduced.pdf p.2]. In 2021, House Bill 2501 proposed the
