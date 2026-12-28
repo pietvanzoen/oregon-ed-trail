@@ -20,8 +20,8 @@ Our calculations: `derived/el_and_poverty_weights.csv`, written by
 ## Analysis
 
 Oregon's funding formula shares state and local school money among districts. It gives a district extra for each
-English learner and each student counted in poverty. Even with that extra, a 2025 study for the Legislature found that state
-and local spending per student barely changes with a district's poverty rate [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.20].
+English learner and each student counted in poverty. Even with that extra, a 2025 study for the Legislature by
+the American Institutes for Research (AIR) found that state and local spending per student barely changes with a district's poverty rate [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.20].
 
 ### English learners and students in poverty count extra
 
@@ -45,8 +45,8 @@ Education Initiatives Account's payments to education service districts [SRC:leg
 ### State and local money barely rises with poverty
 
 Higher-poverty districts don't get much more state and local money per student than other districts, and the neediest are
-furthest from what the 2025 study says they need. The American Institutes for Research (AIR), which did that study for
-the Legislature's research office, reported three findings that point the same way:
+furthest from what the 2025 study says they need. AIR, which did that study for the Legislature's research office,
+reported three findings that point the same way:
 
 - State and local spending per student barely moved with district Census child poverty in 2022-23 (a correlation of
   0.005) [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.20], and AIR concluded that the distribution "is not
