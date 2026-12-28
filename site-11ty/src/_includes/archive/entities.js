@@ -58,6 +58,7 @@ export const LINKS = {
   "/": ["home page", "/"],
   "/about/": ["about this site", "/about/"],
   "/sources/": ["sources", "/sources/"],
+  "/guides/": ["guides", "/guides/"],
   "/topics/": ["topics", "/topics/"],
   "/visuals/": ["charts and diagrams", "/visuals/"],
   "/tools/bills/": ["bills tracker", "/tools/bills/"],
@@ -160,6 +161,7 @@ function buildGuideEntity(f, { data, content: text }) {
     summary,
     text,
     topics: data.topics || [],
+    menu: String(data.menu || "").trim(),
     seo: data.title?.trim(),
     description: data.description?.trim(),
   };

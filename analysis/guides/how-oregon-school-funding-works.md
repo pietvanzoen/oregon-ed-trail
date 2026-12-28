@@ -6,6 +6,7 @@ summary: >
   The State School Fund, the state's part, pays about two-thirds of what the school funding formula counts. The
   formula divides it among districts. Up to a cap, districts keep extra property taxes their voters approve without
   losing state money.
+menu: Where the money comes from and how it's shared, in six steps.
 topics:
   - school-revenue
   - formula

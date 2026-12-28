@@ -1,6 +1,7 @@
 // pattern: functional core
 import { escapeHtml } from "../assets/html.js";
 import { renderIcon, SPRITE } from "./icons.js";
+import { renderMenu } from "./menu.js";
 import { CARD, MARK_SVG, toCardPath } from "./og-layout.js";
 import { BLOB, CONTACT, NOINDEX, RESEARCH_ISSUES, SITE, TAGLINE } from "./site.js";
 
@@ -48,13 +49,14 @@ function renderMainAttrs(aside, wide, search) {
   return `class="${aside ? "grid" : wide ? "" : "narrow"}"${search ? ` data-pagefind-body data-pagefind-filter="kind:${search.kind}" data-pagefind-meta="line[data-line]" data-line="${escapeHtml(search.line)}"` : ""}`;
 }
 
-const MASTHEAD = `${SPRITE}
+function renderMasthead(menu, url) {
+  return `${SPRITE}
 <a class="skip" href="#content">Skip to main content</a>
 <header class="masthead">
   <div class="wrap masthead-row">
     <a class="brand" href="/">${MARK}<span><span class="brand-name">Oregon Ed Trail</span><span class="brand-tag">${TAGLINE}</span></span></a>
     <button type="button" id="menu-button" class="menu-button" aria-expanded="false" aria-controls="menu">${renderIcon("chevron")}Menu</button>
-    <nav id="menu" class="topnav" aria-label="Main"><ul><li><a href="/guides/">Guides</a></li><li><a href="/topics/">Topics</a></li><li><a href="/who-decides/">Who decides</a></li><li><a href="/tools/">Tools</a></li><li class="menu-about"><a href="/about/">About this site</a></li></ul></nav>
+    ${renderMenu(menu, url)}
     <span class="mast-divider" aria-hidden="true"></span>
     <a href="/search/" id="search-toggle" class="search-toggle" aria-label="Search">${renderIcon("search")}</a>
   </div>
@@ -67,6 +69,7 @@ const MASTHEAD = `${SPRITE}
   </form>
 </div>
 `;
+}
 
 const FOOT_LINKS = [
   ["About this site", "/about/"],
@@ -108,7 +111,7 @@ const FOOTER = `<footer class="foot">
 </div>
 `;
 
-// seo: the <title> and link-preview title when it differs from the H1. module: a page script in /assets/, loaded as a module
+// menu: archive.menu (menu.js). seo: the <title> and link-preview title when it differs from the H1. module: a page script in /assets/, loaded as a module
 export function renderLayout({
   url,
   title,
@@ -125,6 +128,7 @@ export function renderLayout({
   cards,
   wide = false,
   noindex = false,
+  menu,
 }) {
   const name = seo || title;
   return `<!DOCTYPE html>
@@ -144,7 +148,7 @@ ${renderMetaTags({ url, name, description, noindex })}
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-${MASTHEAD}${hero}
+${renderMasthead(menu, url)}${hero}
 <div class="wrap">
 ${renderTrail(crumbs, back)}
 <main id="content" ${renderMainAttrs(aside, wide, search)}>

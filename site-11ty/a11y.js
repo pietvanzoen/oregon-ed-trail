@@ -157,6 +157,10 @@ for (const [context, width] of [
   [phone, "phone"],
 ])
   for (const [url, state, act] of STATES) tasks.push(() => readScan(context, url, `${url} (${state}, ${width})`, act));
+for (const id of ["guides", "tools", "topics"])
+  tasks.push(() =>
+    readScan(desktop, "/topics/", `/topics/ (${id} menu open, desktop)`, (p) => p.click(`[aria-controls=menu-${id}]`)),
+  );
 tasks.push(() => readScan(phone, "/topics/", "/topics/ (menu open, phone)", (p) => p.click("#menu-button")));
 const scans = await readAll(tasks);
 await browser.close();

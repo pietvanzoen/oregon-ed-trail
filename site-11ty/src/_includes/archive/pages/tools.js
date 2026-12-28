@@ -37,8 +37,8 @@ import { escapeHtml } from "../../../assets/html.js";
 import { computeSum, KEYS, LAW_CAP } from "../../../assets/ssf-formula.js";
 import { checkFormula } from "../../formula-check.js";
 import { renderIcon } from "../../icons.js";
+import { TOOLS } from "../../menu.js";
 import { BLOB, REPO, SITE } from "../../site.js";
-import { LIST } from "../bills.js";
 import { buildCiteCard } from "../cite.js";
 import { escapeRegex, formatAmount } from "../format.js";
 import { Page } from "../page.js";
@@ -369,8 +369,7 @@ The [method page](${METHOD_URL}) gives [every step as a spreadsheet formula](${M
     sideEnd: `<section class="box side-box calc-dock" aria-labelledby="dock-h"><h2 class="side-title" id="dock-h">Change weights and cap</h2><div id="calc-dock">${dock}</div><p class="calc-actions calc-dock-a"><button type="button" id="calc-dock-reset" class="btn btn-2">${renderIcon("reset")}Reset</button><button type="button" id="calc-dock-share" class="btn btn-2 btn-blue btn-icon" aria-label="Share this calculation" data-tip="Share this calculation">${renderIcon("send")}</button><button type="button" id="calc-dock-csv" class="btn btn-2 btn-line btn-icon" aria-label="Download as CSV" data-tip="Download as CSV">${renderIcon("download")}</button><span id="calc-dock-status" class="calc-hint" aria-hidden="true"></span></p></section>`,
     sourceFile: [DATA, STATE, IDS, "site-11ty/src/assets/ssf-formula.js"],
     seo: "Oregon school funding formula calculator",
-    description:
-      "Change the State School Fund formula's student weights or special education cap and see each Oregon school district's 2026-27 grant, at the same total.",
+    description: TOOLS.find((x) => x.url === URL_PATH).more,
     boxes: true,
     wide: true,
     crumbs: [
@@ -513,7 +512,7 @@ What the calculation leaves out is listed under [What it leaves out](${URL_PATH}
   pages.push(m);
 
   const t = new Page(ctx, "tools", "/tools/", "Tools");
-  t.body = `<ul class="topic-list box"><li><a class="list-link" href="${p.url}">${escapeHtml(p.title)}</a><p>${escapeHtml(p.description)}</p></li><li><a class="list-link" href="${LIST}">Education bill tracker</a><p>Where each school bill is or how it ended, by session, with a page for every bill.</p></li><li><a class="list-link" href="/timeline/">Timeline</a><p>What has happened and what is scheduled in Oregon school funding, with calendars you can subscribe to.</p></li></ul>`;
+  t.body = `<ul class="topic-list box">${TOOLS.map((x) => `<li><a class="list-link" href="${x.url}">${escapeHtml(x.title)}</a><p>${escapeHtml(x.more)}</p></li>`).join("")}</ul>`;
   Object.assign(t, {
     sourceFile: "site-11ty/src/_includes/archive/pages/tools.js",
     seo: "Tools for exploring Oregon school funding",
