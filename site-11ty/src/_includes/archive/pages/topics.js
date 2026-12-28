@@ -56,7 +56,7 @@ export function buildTopicsListPage(ctx, pages) {
   const { entities, topicOrder } = ctx;
   // Topics: the list the old placeholder home page held, now its own page
   const topicsPage = new Page(ctx, "topics", "/topics/", "Topics");
-  topicsPage.body = Object.entries(TOPIC_GROUPS)
+  const groups = Object.entries(TOPIC_GROUPS)
     .map(
       ([group, lede]) =>
         `<h2>${escapeHtml(group)}</h2><p class="list-lede">${escapeHtml(lede)}</p><ul class="topic-list box">${topicOrder
@@ -79,6 +79,7 @@ export function buildTopicsListPage(ctx, pages) {
           .join("")}</ul>`,
     )
     .join("");
+  topicsPage.body = `<p>One subject at a time, in depth, with sources.</p>${groups}`;
   topicsPage.sourceFile = "analysis/topics";
   Object.assign(topicsPage, {
     seo: "Oregon K-12 funding topics",

@@ -1,6 +1,7 @@
 // pattern: functional core
 // Builds the site data in today's push order: every page, then the layout pass, the home page and nav.
 
+import { buildMenu } from "../menu.js";
 import { buildIndex } from "./data.js";
 import { buildRegistry } from "./entities.js";
 import { updatePages } from "./finish.js";
@@ -52,6 +53,7 @@ export function build(archive) {
 
   return {
     files: ctx.files,
+    menu: buildMenu(ctx),
     pages: pages.map((p) => ({
       url: p.url,
       title: p.title,

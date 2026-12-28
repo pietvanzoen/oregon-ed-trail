@@ -8,6 +8,7 @@ const ICONS = {
   video: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>',
   archive: '<path d="M3 4h18v4H3z"/><path d="M5 8v12h14V8M10 12h4"/>',
   person: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+  tool: '<path d="M20.4 7.2a5 5 0 0 1-6.6 6.2l-6.7 6.8a2.2 2.2 0 0 1-3.2-3.1l6.8-6.8A5 5 0 0 1 17 3.8l-3.1 3.1.4 2.9 2.9.4z"/>',
   topic: '<path d="M6 3h12v18l-6-4-6 4z"/>',
   term: '<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',
   guide:

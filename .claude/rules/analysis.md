@@ -7,7 +7,7 @@ paths:
 Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inference kept apart; the topic-file layout), 5 (advocacy), 8 (structured files), 10 (independent review), 11 (glossary); Key files.
 
 2. `analysis/` is derived. Every factual claim carries a citation, with one exception: front matter (rule 4: a
-   topic's or guide's `summary`, `description` and `title`, a profile's `description` and `title`) has no citations, and every
+   topic's or guide's `summary`, `description` and `title`, a guide's `menu`, a profile's `description` and `title`) has no citations, and every
    sentence in it restates a cited line further down the same page:
    - Archived file: `[SRC:<path under sources/> p.<page>]` (page = PDF page; `.pdf.txt` separates pages with \f).
      Omit `p.` for HTML pages, and for a claim about a whole PDF ("mentions no charter bill"). Path conventions: `.claude/rules/sources.md`.
@@ -36,7 +36,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      and search results; at most 55); and a `group`, the question it sits under on the site's topic list: `How much`,
      `How it's shared` or `What it buys` (`adr/20261210-2250-list-pages-grouped-and-jump-links.md`). A part page also names its overview page in `parent` (same group; the overview has no parent of its own), and an overview page may set `order`, a whole number, for its place in its group on the topic list (`adr/20261213-2348-overview-and-part-topic-pages.md`). `tools/check_citations.py` and the site build enforce the required keys, both lengths, a summary's sentence count and length, the group's value, and `parent` and `order`. Person profiles (`analysis/people/<id>.md`) hold a `description` and may hold
      a `title`; people keep factual cards from `people.csv`, never a summary. Guides (`analysis/guides/<slug>.md`) hold
-     a `summary`, a `description`, an optional `title` and `topics`, the ordered list of topics whose pages their steps
+     a `summary`, a `description`, `menu` (one short line under the guide's name in the header menu), an optional `title` and `topics`, the ordered list of topics whose pages their steps
      are built from (below). Write each text as `key: >` with indented
      lines. Like the summary, a description or title carries no citations and says nothing the cited lines below
      don't. Only `key: value`, folded `>` and a block list (`key:` then `  - item` lines) are read (no YAML library),
@@ -189,7 +189,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
   `/visuals/`); `id` columns in
   `analysis/data/*.csv` exist for the rows visuals point to
 - `analysis/topics/<topic>.md` — topic files: `summary`, `description`, `group` (and `title` if the H1 is long; `parent` on a part page, `order` optionally on an overview page) in front matter, then the three sections; each is published on the website automatically
-- `analysis/guides/<slug>.md` — guides: `summary`, `description`, `topics` in front matter, then one section per
+- `analysis/guides/<slug>.md` — guides: `summary`, `description`, `menu`, `topics` in front matter, then one section per
   step, written in our own words, cited and linking its topic page; published at `/guides/<slug>/`
 - `analysis/glossary.csv` — abbreviations and terms: full name, hover tooltip, cited definition, and `topics` (optional:
   the topic pages that explain it, `;`-separated, main one first, shown under Read more on its page)

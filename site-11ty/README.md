@@ -22,6 +22,7 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
   `load.js` (`test/archive-*.test.js`, `adr/20261212-2130-site-build-functional-core.md`).
 - `test/build-smoke.test.js` builds the real archive and names every page builder or visual that throws and every
   page without a description; `make test` runs it (after `npm ci`).
+- `src/_includes/menu.js` builds the header menu from the guides (their `menu` front matter), the tools (its `TOOLS` list: `/tools/` shows the same list) and the topic groups
 - `src/_includes/layout.js` is the frame of every page: masthead, search panel, footer, preview card, page metadata (title and description from a file's front matter, or set or built in `src/_includes/archive/`)
   and Umami analytics. `src/*.11ty.js` are the templates; `src/assets/` the CSS and scripts.
 - The build fails on a broken internal link, a link to a `#section` its page doesn't have (`findBrokenAnchors`), an unknown `[[id]]` or an indexable page with no meta description or with a title or description another page uses (`eleventy.config.js` reads the built pages and runs the checks in `src/_includes/site-checks.js`), then Pagefind indexes
@@ -29,7 +30,7 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
 - The bills tracker is at `/tools/bills/` (`adr/20261226-1256-bills-tracker-pages.md`): `src/_includes/archive/bills.js` works out
   each bill's step, its four progress marks and "what's next" from `analysis/data/bill_status/<session>.json`, and
   `src/_includes/archive/pages/bills.js` builds the pages. The sessions are at `/tools/bills/`, a session's list at
-  `/tools/bills/<year>/`, and a bill at `/tools/bills/<year>/hb-2953/`. Our own text on a funding bill is
+  `/tools/bills/<year>/` (until its file exists, a page with its dates from `budget_calendar.csv`), and a bill at `/tools/bills/<year>/hb-2953/`. Our own text on a funding bill is
   `analysis/bills/<session>-<bill>.md` (RUNBOOK, "Bill status"). `src/_includes/archive/bill-mentions.js` finds bill names in any page's text and
   `Page.linkBills` links them by year (`adr/20261227-1250-bill-names-link-by-year.md`); topic and people pages list their bills with `renderBillRows`. To see a session under way, copy the 2025 file to a
   2027 one, cut its histories at a date and build; don't commit it.

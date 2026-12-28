@@ -61,10 +61,10 @@ white rounded square with a dotted trail in blue ending in a gold dot (see the m
   share and school; calendar (coming-up date); capitol (an act or vote of the Legislature), signed (an official's signed declaration
   or order) and trigger (an economic trigger), first on the Education Stability Fund diagram; bill (a bill), hearing (a public hearing), committee (a committee's work session and vote) and law (an Oregon Laws chapter), first on the How a bill moves diagram; stop (a solid grey octagon before each flow stop line, where a path stops; one page, and grey so it doesn't read as a warning, both kept at the maintainer's request; also on the bills tracker's steps and group heading, and in a stopped bill's status label, white on grey); conferees (members of both chambers in a conference committee), onward (passed both chambers) and clock (past a deadline), on the bills tracker's steps, its group headings and each bill's status label; conferees is also on the How a bill becomes law diagram; up, down, diff and divide (calculator only, always with a signed
   number and its word); reset, send and download (the calculator's Back to current law, Share and CSV buttons, added at the
-  maintainer's request on one page); search, chevron and close (controls).
+  maintainer's request on one page); tool (the Tools group, in the header menu); search, chevron and close (controls).
 - **No icon marks a stance, a rating or a judgement**: no ticks, crosses, warning signs, stars, scales or targets,
   and never red and green. Direction arrows are blue (more) and orange (less).
-- **Not icons:** navigation, units ($ and % are their own symbols), venues, stances and promise ratings stay text;
+- **Not icons:** navigation (except the top level of the header menu: guide, tool, topic and person), units ($ and % are their own symbols), venues, stances and promise ratings stay text;
   option kinds and status are label pills.
 - From here on, a new icon is added only for a meaning that recurs on three or more pages. The current drawings are placeholders
   for a commissioned set; swap the paths in `icons.js` and keep the names.
@@ -85,7 +85,7 @@ dated list (tentative and expected items get a dashed left edge).
 
 Bills tracker (`.bill-*`, `/tools/bills/`; `adr/20261226-1256-bills-tracker-pages.md`): the sessions page has a card per session, newest
 first: its name (link), length, numbers at 28px Deep blue over a Muted label, each beside its step's icon in a 40px Blue ring
-(Muted for vetoed and stopped), and a link to its school funding bills. A session's list opens with those
+(Muted for vetoed and stopped), and a link to its school funding bills. A session with no bills yet has a card with its start date, and a page of plain cards: what the list will show, key dates and the earlier sessions. A session's list opens with those
 same numbers, then the search box (search icon inside, except on the narrowest phones), the filters and a card per step, those furthest along first (law first once the session is over). Bills by step, the side card,
 counts the steps of the How a bill becomes law diagram: a 28px Blue ring with its icon, the name as an underlined link and the number of bills; a step with none
 is Muted, not a link, with a 12px ring. In Muted under them: Past the deadline and Stopped, where bills leave the route during a session. Once the Legislature
@@ -148,10 +148,15 @@ its data row.
 
 Inline analysis in a list of facts: a yellow highlight starting with **Our analysis:**. (STYLE.md, "Voice".)
 
-Menu and footer (`chrome/`): on screens up to 880px wide (where the links no longer fit on one row) the four nav links go behind a
-**Menu** button in the masthead (white tab with an up chevron when open, `aria-expanded`, `aria-controls`), opening a
-white list under the masthead: Guides, Topics, Who decides, Tools, a divider, then **About this site**. Desktop keeps the nav links inline, with no
-About link. Without JavaScript the list stays open. The footer has a row of links (About this site, What's new,
+Menu and footer (`chrome/`): Guides, Tools, Topics, Who decides (`src/_includes/menu.js`;
+`adr/20261227-2221-header-menu-dropdowns.md`). Each has its icon, 20px, before its name; the entries inside have none. Above 1010px, Guides, Tools and Topics are buttons with a chevron, each opening a
+360px white panel under the masthead: one line on what the group holds, each entry's name and a
+short line, then **All guides** (or tools, topics). One panel at a time; Escape, a click elsewhere or focus leaving the
+nav closes it. The current section is underlined. Up to 1010px (where the links no longer fit on one row) they go behind
+a **Menu** button in the masthead (white tab with an up chevron when open, `aria-expanded`, `aria-controls`), opening a
+white list under the masthead: each group's heading links to its list page, its entries show by name, then Who decides,
+a divider and **About this site**. Without JavaScript the names are plain links to the list pages.
+The footer has a row of links (About this site, What's new,
 Contact: hello@oregonedtrail.org with the address shown as text, Data and code on GitHub), the one-line explainer
 with pills, and "Run by Oregon public school parents. Text and data CC BY 4.0, code MIT, archived documents belong to their publishers (terms)", linking to `LICENSE-content.md`.
 

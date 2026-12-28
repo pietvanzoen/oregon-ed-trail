@@ -21,7 +21,7 @@ describe("link-preview card", () => {
   });
 });
 
-const page = (o) => renderLayout({ url: "/topics/a/", title: "A", body: "", cards: {}, ...o });
+const page = (o) => renderLayout({ url: "/topics/a/", title: "A", body: "", cards: {}, menu: [], ...o });
 
 describe("renderLayout", () => {
   it("only the home title carries the domain", () => {

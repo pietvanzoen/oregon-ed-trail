@@ -10,7 +10,7 @@ export const data = { permalink: "/search/" };
 // Filter pills, in this order. A Documents pill joins them when the archived documents are indexed
 const PILLS = [["", "All"], ...KINDS];
 
-export function render() {
+export function render({ archive }) {
   const body = `<form class="search search-page" role="search" action="/search/" method="get">
 <label class="vh" for="q-page">Search topics, people, terms and bills</label>
 <input id="q-page" name="q" type="search" autocomplete="off"><button type="submit" class="search-go">${renderIcon("search")}<span class="vh">Search</span></button>
@@ -33,5 +33,6 @@ export function render() {
     module: "search",
     cards: {},
     noindex: true,
+    menu: archive.menu,
   });
 }

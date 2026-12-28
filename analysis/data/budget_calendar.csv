@@ -1,6 +1,7 @@
 id,event,start,end,status,source
 forecast-2026-12,December 2026 forecast,2026-11-18,,happened,[SRC:fiscal/oea/2026-12_forecast.pdf p.1]
 grb-2027-29,Governor's recommended budget,2026-12-01,,happened,[SRC:gov/press/2026-12-01_unveils-2027-29-budget.html]
+first-reading-2027,First reading of bills filed early,2027-01-11,,tentative,[SRC:legislature/calendar/2027_session-calendar.pdf p.1]
 session-2027,Longest possible 2027 session,2027-01-19,2027-06-27,set by law,[SRC:legislature/ors/ors171.html] [SRC:legislature/constitution/oregon-constitution.html]
 intro-deadline-2027,Bill introduction deadline,2027-02-23,,tentative,[SRC:legislature/calendar/2027_session-calendar.pdf p.1]
 forecast-2027-02,Revenue forecast,2027-02-24,,tentative,[SRC:fiscal/oea/2027_forecast-calendar.pdf p.1]
