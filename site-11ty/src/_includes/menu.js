@@ -1,10 +1,8 @@
 // pattern: functional core
-// The header menu: its groups, from the guides, the tools and the topic groups, and its markup. On wide screens each
+// The header menu: its groups, from the guides, the tools and the home page cards, and its markup. On wide screens each
 // group is a button that opens a panel (masthead.js); on phones, behind the Menu button, the panels show in full under
 // a heading. Without JavaScript the groups are links to their list pages. Why: adr/20261227-2221-header-menu-dropdowns.md
 import { escapeHtml } from "../assets/html.js";
-import { TOPIC_GROUPS } from "./archive/entities.js";
-import { toSlug } from "./archive/format.js";
 import { renderIcon } from "./icons.js";
 
 // Every tool, in the menu (`text`) and on /tools/ (`more`)
@@ -34,7 +32,8 @@ function buildGuideItem(f, { url, title, menu }) {
   return { url, title, text: menu };
 }
 
-export function buildMenu({ guideFiles, entities }) {
+// starts: the home page's "Go deeper" cards (START.md), from buildHome
+export function buildMenu({ guideFiles, entities, starts }) {
   return [
     {
       label: "Guides",
@@ -49,7 +48,7 @@ export function buildMenu({ guideFiles, entities }) {
       icon: "topic",
       url: "/topics/",
       lede: "Understand each part in depth.",
-      items: Object.entries(TOPIC_GROUPS).map(([title, text]) => ({ url: `/topics/#${toSlug(title)}`, title, text })),
+      items: starts.map(({ name, url, text }) => ({ url, title: name, text: `${text}.` })),
     },
   ];
 }

@@ -9,6 +9,12 @@ const ctx = {
     "guide:a": { title: "Guide A", url: "/guides/a/", menu: "About A." },
     "guide:b": { title: "B & C", url: "/guides/b/", menu: "About B." },
   },
+  starts: [
+    { name: "The budget", url: "/topics/budget/", text: "What comes next" },
+    { name: "How much", url: "/topics/need/", text: "What schools need" },
+    { name: "How it's shared", url: "/topics/sharing/", text: "The formula" },
+    { name: "What it buys", url: "/topics/outcomes/", text: "Results" },
+  ],
 };
 const menu = buildMenu(ctx);
 const html = (url) => renderMenu(menu, url);
@@ -16,7 +22,7 @@ const html = (url) => renderMenu(menu, url);
 const current = (url) => html(url).match(/<(?:a|button)[^>]*aria-current[^>]*>/g) ?? [];
 
 describe("buildMenu", () => {
-  it("lists every guide in file order, then the tools and the topic groups", () => {
+  it("lists every guide in file order, then the tools and the home page cards' pages", () => {
     const [guides, tools, topics] = menu;
     assert.deepEqual(
       guides.items.map((x) => x.url),
@@ -28,9 +34,19 @@ describe("buildMenu", () => {
     );
     assert.deepEqual(
       topics.items.map((x) => x.url),
-      ["/topics/#how-much", "/topics/#how-its-shared", "/topics/#what-it-buys"],
+      ["/topics/budget/", "/topics/need/", "/topics/sharing/", "/topics/outcomes/"],
     );
   });
+  it("names and describes a topic in its card's words", () =>
+    assert.deepEqual(
+      menu[2].items.map((x) => `${x.title}: ${x.text}`),
+      [
+        "The budget: What comes next.",
+        "How much: What schools need.",
+        "How it's shared: The formula.",
+        "What it buys: Results.",
+      ],
+    ));
   it("gives each group its own icon", () =>
     assert.deepEqual(
       menu.map((x) => x.icon),
