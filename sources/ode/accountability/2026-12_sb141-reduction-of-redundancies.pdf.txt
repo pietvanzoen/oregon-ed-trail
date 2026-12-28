@@ -1,0 +1,1060 @@
+Reduction of
+Redundancies
+Report to the Oregon Legislature
+Pursuant to Senate Bill 141 (2025),
+Section 28
+December 2026
+
+Reduction of Redundancies
+
+Contents
+Executive Summary ....................................................................................................................... 2
+I. Introduction ............................................................................................................................... 4
+II. Inventory of Reporting Requirements ....................................................................................... 4
+III. Streamlining and Aligning Reporting Requirements................................................................. 5
+Phase I: Unified Application Pilot — Spring 2026 ............................................................................................. 5
+Phase II: Statewide Implementation — Spring 2027 ........................................................................................ 6
+Next steps ......................................................................................................................................................... 8
+
+IV. Recommendations for Statutory Changes ............................................................................... 9
+Recommendation 1. Grant Consolidation and Modernization......................................................................... 9
+Current Funding Environment .................................................................................................................... 10
+Guiding Principles ....................................................................................................................................... 10
+Proposed Funding Architecture .................................................................................................................. 10
+Outcome-Based Investment Strands .......................................................................................................... 11
+Distribution System Modernization ............................................................................................................ 11
+Distribution Methodology Analysis............................................................................................................. 12
+Accountability and Performance Framework ............................................................................................. 13
+Organizational Implications and Capacity Reallocation .............................................................................. 13
+Federal Flexibility Workstream ................................................................................................................... 14
+Proposal Implementation ........................................................................................................................... 17
+Recommendation 2. Align Planning Requirements ........................................................................................ 20
+Recommendation 3. Remove Outdated or Duplicative Requirements .......................................................... 21
+Recommendation 4. Small Districts Flexibility ................................................................................................ 22
+Appendix A: Senate Bill 141 (2025), Section 28 – Reduction of Redundancies .............................................. 24
+
+1
+
+Reduction of Redundancies
+
+Executive Summary
+Overview
+In response to Senate Bill 141 (2025), Section 28, ODE reviewed state reporting, grant
+application, and planning requirements to identify opportunities to reduce administrative
+burden. This report presents ODE’s findings, recommendations, and progress toward
+implementing the Oregon Unified Grant Application (OUGA) to streamline processes and
+improve coordination across education programs.
+
+Inventory of District Reporting Requirements
+ODE completed the 2026–27 Required District Monthly Submission Calendar, establishing a
+baseline inventory of reporting and submission requirements applicable to school districts. The
+inventory identifies 164 required submissions, including data collections, grant applications,
+school nutrition submissions, and other reporting requirements. This inventory provides a
+foundation for evaluating opportunities to decrease, eliminate, consolidate, or better align
+requirements across state and federally funded programs.
+
+Streamlining and Aligning State Reporting Requirements
+As an initial step toward reducing redundancies, ODE piloted the Oregon Unified Grant
+Application (OUGA) with 34 school districts in Spring 2026. Building on lessons learned, ODE will
+implement OUGA statewide in Spring 2027, expanding participating grants and incorporating
+additional federal requirements, including IDEA.
+OUGA streamlines grant applications and planning requirements by reducing duplication, using
+existing data, and tailoring questions to district needs. The application also incorporates ODE,
+Tribal, and state policymakers’ priorities for improving student outcomes. The long-term goal is
+One Application, One Submission Window, and One Platform, creating a more coordinated
+approach to planning, budgeting, grant administration, and accountability.
+
+Recommendations for Statutory Changes
+ODE's review identified several opportunities for legislative action to further reduce
+administrative redundancy, improve alignment across programs, and strengthen the
+connection between state investments and student outcomes. The report presents four
+recommendations that may be considered and implemented independently.
+
+Recommendation 1. Grant Consolidation and Modernization
+ODE recommends exploring opportunities to consolidate related state-funded grants into
+broader, outcome-based investment strands. This approach would organize funding around
+common student outcomes rather than individual grant programs and modernize funding
+distribution through more predictable, formula-based payments where appropriate.
+2
+
+Reduction of Redundancies
+
+The proposed approach would reduce separate applications, agreements, reimbursement
+processes, and reporting requirements while increasing local flexibility and maintaining fiscal
+and outcome accountability. It would also allow ODE to shift organizational capacity from
+transactional grant administration toward technical assistance, coaching, implementation
+support, and continuous improvement.
+
+Recommendation 2. Consolidate Statutory Planning Requirements and Center
+Performance Growth Targets
+ODE recommends consolidating statutory planning requirements for High School Success, SIA,
+Early Literacy, and CIP into the Oregon Unified Grant Application to reduce duplication, align
+district priorities with strategies, targets, and investments, and strengthen outcome-based
+monitoring and accountability.
+
+Recommendation 3. Remove Outdated or Duplicative Requirements
+ODE recommends modernizing or eliminating outdated statutory requirements to reduce
+administrative burden, including simplifying High School Success requirements, integrating the
+Summer Program Grant into the Oregon Unified Grant Application, removing unnecessary
+approvals, increasing reporting flexibility for smaller districts, and aligning requirements across
+education providers.
+
+Recommendation 4. Provide Small Districts Flexibility from Program-Specific
+Spending Requirements
+ODE recommends greater flexibility for small districts facing challenges meeting statutory
+spending requirements due to size, staffing, geography, or provider availability. Eligible districts
+could seek approval for alternative evidence-based strategies aligned with grant purposes,
+district priorities, and Performance Growth Targets.
+
+Next Steps/Conclusion
+ODE will build on the successful Phase I Pilot of the Oregon Unified Grant Application through
+statewide implementation in Spring 2027 to further streamline reporting, monitoring, and grant
+administration. If the Legislature enacts the recommended statutory changes, ODE will take the
+necessary steps to implement them, further reducing administrative burden, improving
+coordination across programs, and strengthening accountability for student outcomes.
+
+3
+
+Reduction of Redundancies
+
+I. Introduction
+This report is submitted in fulfillment of the Reducing Redundancies requirement established in
+Senate Bill 141, Section 28 (2025). The legislation directs the Oregon Department of Education
+(ODE) to review state reporting requirements applicable to school districts and identify
+opportunities to decrease, eliminate, or consolidate requirements, including opportunities to
+better align state and federal reporting requirements.
+In response to this requirement, ODE conducted a comprehensive review of reporting, grant
+application, and planning requirements across state- and federally funded programs. The
+review focused on identifying requirements and opportunities to streamline processes while
+maintaining appropriate levels of fiscal, programmatic, and student outcome accountability.
+As part of this effort, ODE developed and piloted the Oregon Unified Grant Application with 34
+school districts. The pilot tested a more coordinated approach to state and federal grant
+applications and related planning requirements, with the goal of reducing repetitive requests
+for information, improving alignment across programs, and creating a more efficient process for
+both districts and ODE.
+This report summarizes ODE’s findings and recommendations for reducing redundancies and
+describes how the Oregon Unified Grant Application can serve as a foundation for continued
+alignment and simplification of grant application and planning processes. As a next step, ODE
+will apply a similar review process to monitoring and mid-cycle reporting requirements to
+identify additional opportunities to reduce redundancy and streamline district reporting.
+
+II. Inventory of Reporting Requirements
+Senate Bill 141, Section 28 (2) As part of the study conducted under this section, the department
+shall identify:
+(a) Requirements for school districts to report to the department;
+To fulfill the requirement to identify reporting requirements, the Oregon Department of
+Education (ODE) completed the 2026–27 Required District Monthly Submission Calendar,
+which provides an inventory of the core reporting and submission requirements applicable to
+school districts during the July 1, 2026–June 30, 2027 reporting year. The calendar identifies
+164 required district submissions.
+The calendar inventory includes:
+• 102 data collections, including:
+o 58 initial collections
+o 23 reviews
+o 21 validations
+• 33 grant submissions, including the Oregon Unified Grant Application
+• 17 school nutrition submissions
+• 12 other required submissions
+4
+
+Reduction of Redundancies
+
+The calendar inventory does not include: (as these are either optional, non-submission, or
+uncommon district requirements)
+•
+•
+•
+•
+
+Optional surveys or other optional submissions;
+School district statutory requirements that do not require a submission to ODE;
+Competitive grant submissions; or
+Submissions related to Juvenile Detention Education Program (JDEP) and Youth
+Corrections Education Program (YCEP) grants
+
+This inventory establishes a baseline of the reporting and submission requirements districts are
+expected to fulfill and provides a foundation for identifying opportunities to decrease,
+eliminate, consolidate, or better align requirements across state and federally funded
+programs.
+
+III. Streamlining and Aligning Reporting Requirements
+Senate Bill 141, Section 28 (2) As part of the study conducted under this section, the department
+shall identify:
+(b) State reporting requirements that can be decreased in frequency, eliminated or
+consolidated;
+(c) State reporting requirements that can be aligned with federal reporting requirements,
+including any necessary changes to state programs to align with federal programs;
+
+Phase I: Unified Application Pilot — Spring 2026
+In Spring 2026, ODE launched the Oregon Unified Grant Application Phase I Pilot as an initial
+step toward reducing administrative burden and better aligning grant processes with district
+planning and student outcome priorities. Thirty-four school districts participated in the pilot,
+representing small, medium, and large district contexts.
+
+Guiding Principles
+The Unified Application is designed around the following principles:
+•
+•
+•
+•
+
+Ask only what is necessary. Include only questions that directly support improved
+student outcomes or are legally required.
+Make the purpose clear. ODE should be able to tell districts precisely how responses are
+being used.
+Use information ODE already has. Prepopulate responses using previously submitted
+information whenever possible and do not request information ODE already has.
+Tailor the application. Adjust the application to each district's grant portfolio, size, and
+context, including different district configurations such as K–8, K–12, and other
+configurations.
+5
+
+Reduction of Redundancies
+•
+
+•
+
+One Application, One Submission Window. Consolidate requirements into one
+application to the greatest extent possible and establish one coordinated submission
+window, reducing the number of separate applications, deadlines, and submission
+processes districts must manage.
+Progress over perfection. Continue to improve the application and user experience
+based on district feedback, while balancing near-term improvements with longer-term
+technology considerations.
+
+The Phase I Unified Application pilot included 18 grants and a maximum of 72 application
+questions, along with four supplemental uploads and one budget table. The 72 questions
+included:
+•
+•
+•
+•
+•
+
+Federal ESEA Title: 36 (15 narrative)
+Priority Questions: 15 (1 narrative)
+State and FSI Compliance: 8 (2 narrative)
+Perkins: 6 (6 narrative)
+Tribal Consultation: 7 (7 narrative)
+
+The Phase I application included most major state and federal grant programs available to
+school districts, with the exception of the Individuals with Disabilities Education Act (IDEA)
+program, which provides federal funding to support the education of students with disabilities
+and help districts meet federal special education requirements. IDEA operated alongside the
+Unified Application pilot as a separate application and process. This approach allowed ODE to
+learn from the IDEA process and identify opportunities to incorporate IDEA requirements into
+the statewide Unified Application while maintaining the distinct programmatic and federal
+requirements associated with the program.
+As a result, districts participating in the broader Phase I environment navigated three
+applications/platforms—Pilot Excel, CIP Budget Narrative, and IDEA Excel—across three
+submission windows and four submission portals. The pilot provided ODE with an opportunity
+to test a more unified approach while maintaining existing program and funding requirements
+and to gather direct feedback from districts about the application experience.
+Lessons from Phase I are informing the design, technology, and implementation of the
+statewide Unified Application, with a focus on simplifying questions, prepopulating information
+whenever possible, tailoring requirements to district context, and reducing the number of
+separate applications, submission windows, and portals.
+
+Phase II: Statewide Implementation — Spring 2027
+Building on the Phase I pilot and the lessons learned from the IDEA process, ODE will launch the
+Oregon Unified Grant Application statewide in Spring 2027 for all school districts and other
+eligible applicants, including charter schools, Oregon School for the Deaf, and education
+programs such as YCEP and JDEP programs.
+6
+
+Reduction of Redundancies
+
+Phase II will expand the Unified Application to 24 grants and up to 94 application questions. The
+questions will include:
+•
+•
+•
+•
+•
+•
+
+Federal ESEA Title & GEPA: 40 (19 narrative)
+Priority Questions: 11 (1 narrative)
+State and FSI Compliance: 8 (3 narrative)
+Perkins: 6 (6 narrative)
+Tribal Consultation: 7 (7 narrative)
+IDEA: 22 (0 narrative)
+
+In addition to compliance questions, the application includes priority questions designed to
+reflect ODE, Tribal, and state policymakers’ priorities for improving student outcomes while
+gathering information on key strategies, resources, and statewide strengths and needs. The
+statewide application will also include six supplemental uploads and one budget table.
+Although the maximum number of questions increases from 72 in the Phase I pilot to 94 in
+Phase II, this reflects the expansion from 18 to 24 grants and the incorporation of IDEA
+requirements. ODE's guiding principles remain to include only questions that directly support
+improved student outcomes or are legally required, avoid requesting information ODE already
+has, and prepopulate information whenever possible. ODE will also continue to use district
+feedback to identify opportunities to simplify the application and improve the user experience.
+Phase II will make a significant improvement in the overall submission experience. Districts will
+move from three applications/platforms, three submission windows, and four submission
+portals in the Phase I environment to two applications/platforms, one submission window, and
+one district portal. This moves ODE closer to the goal of One Application, One Submission
+Window, while recognizing that some separate systems and processes will remain during the
+transition.
+
+Phase I and Phase II at a Glance
+Phase I: Pilot — Spring
+2026
+
+Phase II: Statewide — Spring 2027
+
+Participants
+
+34 school districts
+
+All school districts, charter schools, and
+other eligible applicants
+
+Grants
+
+18
+
+24, including IDEA
+
+Maximum
+Questions
+
+72
+
+94
+
+7
+
+Reduction of Redundancies
+
+Question
+Breakdown
+
+Federal ESEA Title: 36
+Priority Questions: 15
+State & FSI Compliance:
+8
+Perkins: 6
+Tribal Consultation: 7
+
+Federal ESEA Title & GEPA: 40
+Priority Questions: 11
+State & FSI Compliance: 8
+Perkins: 6
+Tribal Consultation: 7
+IDEA: 22
+
+Applications /
+Platforms
+
+3: Pilot Excel, CIPBN,
+IDEA Excel
+
+2: OUGA and CIPBN
+
+Supplemental
+Uploads
+
+4
+
+6
+
+Budget Tables
+
+1
+
+1
+
+Submission
+Windows
+
+3
+
+1
+
+Submission Portals
+
+4
+
+1 district portal
+
+Next steps
+Ultimately, the Unified Application is intended to shift grant administration from a collection of
+separate program transactions to a coordinated planning and accountability process. The next
+phase of implementation will focus on bringing additional grant programs into the Unified
+Application, continuing the transition toward a single application platform, and further refining
+application questions and requirements based on district feedback and experience. As
+legislative recommendations are considered and implemented, ODE will also evaluate
+opportunities to eliminate, consolidate, or further streamline questions and requirements that
+are no longer necessary, while maintaining required state and federal accountability.
+By continuing to move toward One Application, One Submission Window, and ultimately One
+Platform, ODE can reduce duplicative processes and administrative burden while creating a
+more coordinated approach to planning, budgeting, grant administration, and accountability.
+This ongoing refinement will allow ODE to better align funding and supports with district
+context and state priorities, keeping the focus where it belongs: improving student outcomes.
+
+8
+
+Reduction of Redundancies
+
+IV. Recommendations for Statutory Changes
+Senate Bill 141, Section 28 (2) As part of the study conducted under this section, the department
+shall identify:
+(d) Statutory changes that would provide for the alignment of grants, programs, planning,
+reporting and monitoring processes
+Based on ODE’s review of state reporting, planning, grant application, and oversight
+requirements, ODE recommends that the Legislature consider the following actions to reduce
+administrative redundancy, improve alignment across programs, and strengthen the
+connection between state investments and student outcomes. Each recommendation is a
+standalone proposal and may be considered and implemented independently; the
+recommendations are not intended to be interdependent or contingent on one another.
+
+Recommendation 1. Grant Consolidation and Modernization
+The Oregon Department of Education currently administers numerous grants, contracts, and
+funding mechanisms intended to improve student outcomes across literacy, mathematics,
+attendance, student engagement, belonging, wellness, and other statewide educational
+priorities. While these investments were developed over time in response to specific legislative
+and policy objectives, the cumulative result is a funding environment that requires recipients
+and ODE staff to manage numerous separate funding streams, applications, agreements,
+reporting requirements, monitoring activities, and reimbursement processes.
+This initiative explores opportunities to modernize educational investments by:
+• Aligning funding around common student outcomes.
+• Reducing administrative burden for districts, ESDs, tribes, charter schools, and
+community partners.
+• Increasing local flexibility.
+• Improving coherence among state-funded initiatives.
+• Enhancing accountability for results.
+• Redirecting agency capacity from transactional grant administration toward
+implementation support, technical assistance, coaching, and continuous improvement.
+For programs suitable for direct distribution, the proposed future state would replace individual
+grant and contract processes with strand-specific allocation models and scheduled electronic
+payments more closely aligned in form and timing with the State School Fund.
+The initiative contemplates a phased implementation beginning with selected state-funded
+programs and exploring future opportunities to align federally funded programs through
+emerging federal flexibility authorities and pilot opportunities.
+
+9
+
+Reduction of Redundancies
+
+Current Funding Environment
+ODE currently administers a substantial number of grants and contracts that support a
+relatively small number of statewide student outcomes. While each grant may serve a distinct
+purpose, recipients often interact with multiple funding streams simultaneously, creating
+layered administrative responsibilities that include:
+• Separate applications.
+• Individual grant agreements.
+• Separate financial and programmatic reporting.
+• Cost reimbursement invoicing and accounting.
+• Program-centric monitoring activities.
+• Grant-level closeout processes.
+The administrative effort associated with managing funding mechanisms can reduce the time
+and resources available for direct implementation of improvement strategies. Likewise, ODE
+dedicates significant organizational capacity to administering individual funding streams,
+limiting opportunities to focus resources on district support, implementation assistance,
+intervention activities, and outcome improvement efforts.
+ODE proposes to redesign these investments to shift focus from a compliance-based model to a
+consolidated, outcome-focused distribution-based approach that reduces administrative
+burden and refocuses accountability on student outcomes.
+
+Guiding Principles
+The following principles guided development of this proposal:
+1. Tie investments to student outcomes and demonstrate measurable return on
+investment.
+2. Reduce administrative burden for both recipients and ODE.
+3. Focus resources where need is greatest.
+4. Shift ODE’s role from transaction management and compliance oversight toward
+support, coaching, technical assistance, and continuous improvement.
+5. Create greater coherence among statewide educational priorities.
+6. Preserve legislative intent and accountability expectations while increasing flexibility.
+7. Maintain transparency regarding student outcomes and investment effectiveness.
+
+Proposed Funding Architecture
+The current educational funding environment consists of numerous grants, contracts, and
+funding mechanisms developed over time to address specific policy priorities, legislative
+directives, and educational needs. While these investments support important work, many
+ultimately contribute to a common set of statewide outcomes for students. As individual
+funding streams have accumulated, recipients and ODE have assumed increasing administrative
+responsibilities associated with applications, agreements, reporting, monitoring, and fiscal
+administration.
+10
+
+Reduction of Redundancies
+
+The proposed funding architecture seeks to organize investments around common student
+outcomes rather than individual funding mechanisms. Under this model, programs with aligned
+objectives may be administered through broader outcome-based investment strands that
+provide a more coherent framework for planning, implementation, accountability, and support.
+This approach is intended to reduce administrative burden, improve coordination among
+related initiatives, and increase the ability of recipients to implement integrated strategies that
+respond to local needs while remaining aligned to statewide priorities.
+Outcome-based investment strands are intended to establish a stronger connection between
+state investments and desired student outcomes. Rather than managing numerous
+independent programs with separate administrative processes, recipients would be encouraged
+to develop an approach that would most effectively improve strand outcomes. ODE’s role
+would similarly evolve toward supporting implementation, monitoring outcomes, and providing
+tailored, responsive district support rather than administering individual funding mechanisms.
+
+Outcome-Based Investment Strands
+The proposed strand consolidation is based upon groupings of programs that contribute toward
+a common educational outcome or strategy. A shift in the manner proposed would require
+diligent and intentional design, development, and execution of implementation plans
+considerate of fiscal, legal, operational, and stakeholder analysis. Therefore, ODE proposes a
+phased approach, focusing initially on the following Phase I strands.
+Proposed Phase I Strands
+
+Literacy. Programs primarily intended to improve reading proficiency, literacy instruction,
+multilingual learner support, and early literacy outcomes.
+Mathematics. Programs intended to improve mathematics achievement, instructional quality,
+STEM-aligned mathematics initiatives, and related academic outcomes.
+Attendance & Engagement. Programs intended to improve attendance, reduce chronic
+absenteeism, support engagement, and strengthen student connection to school.
+Wellness & Supports. Programs supporting extended learning opportunities, culturally
+responsive student success initiatives, enrichment programs, opportunity-gap reduction efforts,
+and related interventions. This strand may include existing student success plan investments
+and associated programs.
+Nutrition & Student Well-Being. Programs supporting student nutrition, food security, school
+meal access, and related wellness objectives.
+
+Distribution System Modernization
+A primary objective of consolidation is to simplify how funding reaches recipients.
+11
+
+Reduction of Redundancies
+
+Current State - Many programs operate through:
+• Individual contracts or agreements.
+• Program-specific applications.
+• Cost-reimbursement invoicing.
+• Program-by-program fiscal review.
+• Separate monitoring structures.
+Legacy grant administration relies heavily on a multitude of programs, and program-specific
+mechanisms. Most participating programs currently operate through individual contracts and a
+heavy reliance on cost-reimbursement invoicing. Under this transactional framework, recipients
+must submit granular financial documentation for every reimbursement claim. ODE staff
+simultaneously review individual claims, conduct program-by-program fiscal reviews, separate
+risk-based audits, and independent monitoring structures for each funding stream. While this
+compliance-heavy model provides tight expenditure tracking at the micro-level, it introduces
+significant administrative burden to both grant recipients, and the Department.
+
+Future State
+
+Modernizing the distribution system requires transitioning away from the program-focus
+toward outcome-based strand resourcing, and from reimbursement-driven micro-management
+toward a streamlined, predictable, and cohesive funding architecture. The future state
+envisions a shift toward formula-based distributions mapped directly to the established
+outcome-based investment strands (e.g., Literacy, Mathematics, Attendance & Engagement).
+
+•
+
+•
+
+•
+
+•
+
+Predictable Allocation Schedules: Moving from frequent, burdensome costreimbursement claims to scheduled, predictable disbursements (such as fiscal period,
+quarterly or semi-annual advances aligned with proper fiscal safeguards), drastically
+reducing invoicing friction.
+Direct, Scheduled Distribution: For eligible recipients and programs, replace individual
+grant agreements and cost-reimbursement invoicing with scheduled electronic
+payments determined through approved strand allocation models. Payment timing
+would be predictable and coordinated, where practicable, with existing state education
+funding cycles.
+Strand-Level Fiscal Accountability: Replace routine program-by-program reimbursement
+review with appropriate accounting requirements, consolidated financial reporting,
+audit controls, risk-based review, and targeted intervention.
+Flexibility with Accountability: Empowering local leadership to deploy resources with
+greater agility to meet localized student needs, backed by transparent reporting on
+student progress rather than bureaucratic compliance checklists.
+
+The future state proposes granting resources to recipients largely based upon distribution
+models developed specific to each strand.
+
+Distribution Methodology Analysis
+12
+
+Reduction of Redundancies
+
+To operationalize strand-based funding, ODE must evaluate and design equitable distribution
+methodologies that replace historical, siloed allocations without creating unintended fiscal
+shocks. As part of the proposed Phase I approach, ODE would work with partners to develop a
+distribution model and methodology that operationalizes the funding distribution component
+of the consolidated grant approach.
+The Department recognizes that existing distribution methodologies reflect longstanding
+legislative, policy, and programmatic decisions intended to address student needs and provide
+funding stability. These methodologies provide important context and valuable information
+that should inform future strand allocation models. While historical distributions and existing
+formulas warrant careful consideration, the Department recommends future funding models
+increasingly align resources with demonstrated student and community need, strand-specific
+priorities, and desired educational outcomes.
+
+Accountability and Performance Framework
+Consolidation will require a shift from program-specific compliance monitoring toward
+outcome-focused accountability accompanied by holistic district support. Public reporting
+would present the school-level measures used in each allocation model, the resulting
+distribution, and the outcomes associated with each strand. Reporting would be designed to
+provide transparent information for planning, evaluation, and continuous improvement.
+Measures would be interpreted over time and in context, rather than used as isolated
+judgments of individual schools or recipients.
+Under the current state, oversight activities frequently focus on expenditure review, contract
+compliance, budget amendments, fiscal documentation, and reimbursement eligibility. Under
+the envisioned future state, oversight would increasingly focus on student outcomes, progress
+toward performance growth targets, student engagement, and continuous improvement
+planning.
+ODE would continue to maintain applicable fiscal oversight responsibilities while increasing
+emphasis on support, coaching, intervention, and implementation assistance.
+
+Organizational Implications and Capacity Reallocation
+This initiative is intended to shift a greater share of agency capacity toward activities directly
+connected to student outcomes. As funding administration becomes more streamlined,
+opportunities may emerge to expand:
+• Literacy coaching.
+• Mathematics implementation support.
+• Attendance improvement support.
+• District improvement planning.
+• Regional technical assistance.
+• Implementation monitoring.
+• Continuous improvement efforts.
+13
+
+Reduction of Redundancies
+
+The proposal does not assume staffing reductions. Rather, it anticipates a gradual evolution of
+agency capacity through workforce planning, vacancy management, budget development, and
+organizational realignment processes to strengthen the Department coaching support and
+outcomes improvement efforts associated with SB 141.
+
+Federal Flexibility Workstream
+While initial implementation focuses on state-funded investments, ODE will pursue a parallel
+workstream examining opportunities to modernize administration of federally funded programs
+that have been piloted elsewhere, i.e. consolidation of specific administrative and
+programmatic directed resources.
+Areas for Analysis
+1. Federal administrative consolidation opportunities.
+2. Consolidated planning and application processes.
+3. Federal waiver authorities.
+4. Pilot participation opportunities.
+5. Program braiding and alignment strategies.
+6. Future federal flexibility initiatives.
+Recent developments in states including Ohio Department of Education and Workforce suggest
+emerging opportunities for increased flexibility in administration of selected federal education
+funds through federally approved waiver mechanisms. Oregon should evaluate opportunities to
+participate in similar initiatives when legally and operationally feasible.
+
+Desired Future State
+
+Oregon’s educational investments would be organized around student outcomes rather than
+individual funding mechanisms.
+Success would be characterized by:
+• Fewer individual funding streams and unique programs.
+• Reduced administrative burden.
+• Greater local flexibility.
+• Increased coherence across investments.
+• Stronger accountability for results.
+• More agency capacity dedicated to implementation support and continuous
+improvement.
+• Improved student outcomes aligned with statewide priorities.
+
+Distribution Model Development
+
+A central Phase 1 activity will be the development and evaluation of strand-specific allocation
+models. The emerging concept would use school-level information to identify student and
+community needs, calculate the resources associated with those needs, and aggregate the
+14
+
+Reduction of Redundancies
+
+resulting allocations for payment to the district or other legally eligible recipient. The schoollevel calculation would provide greater precision than a districtwide measure while recognizing
+that payment, fiscal accountability, and implementation responsibility may remain with the
+district or ESD.
+Each allocation model should be aligned as closely as practicable with the purpose of its strand.
+Literacy resources might consider third-grade English language arts proficiency, multilingual
+learner needs, enrollment, and poverty. Mathematics resources might consider eighth-grade
+mathematics proficiency, enrollment, and socioeconomic need. Attendance and Engagement
+resources might consider K-2 attendance, K-12 regular attendance, graduation, completion, or
+other relevant indicators. Wellness & Supports may require a broader combination of ninthgrade on-track data, opportunity indicators, student-group needs, and access measures.
+Nutrition may require a distinct model reflecting meal participation, student eligibility, food
+insecurity, federal reimbursement structures, and other operational factors. The statewide
+performance growth targets provide a possible starting point for this alignment, but they
+should not be presumed to constitute the complete formula for every strand.
+Data exists that may enable a school-level model developed to include several potential
+variables, including enrollment, poverty indicators, literacy and mathematics proficiency,
+attendance, and other potential data and metrics. A model may also include other factors
+tailored to the amount of current or future funding, such as thresholds of performance and
+outcomes, capped or otherwise reasonably focused as well as reasonably material in addressing
+need. A model remains exploratory and will require additional analysis, development and
+testing before it can support specific policy recommendations.
+Model considerations have included, but not been limited to:
+• The balance among enrollment, poverty, strand-specific need, and other student
+characteristics.
+• Whether a threshold or prioritized cohort of recipients demonstrating the greatest need
+generates a materially impactful distribution per ADM.
+• Whether allocations should include minimum awards, funding caps, small-school
+protections, or regional adjustments.
+• How long should a school or recipient retain an allocation after qualifying, including a
+possible three-year allocation period to support predictability and sustained
+implementation.
+• Whether and how demonstrated improvement should affect future allocations without
+creating instability or withdrawing support immediately after progress occurs.
+• How suppressed, missing, volatile, or statistically unreliable school-level data should be
+treated.
+The purpose of using school-level performance and need information would be to direct
+resources transparently toward the conditions each strand is intended to address. Public
+reporting would describe the measures, calculation, distribution, and subsequent outcomes.
+The model metrics and reporting itself will become a tool of transparency and accountability,
+15
+
+Reduction of Redundancies
+
+while not characterizing individual schools or districts as successful or unsuccessful based on a
+single indicator. A multi-year approach, contextual factors, and transparent methodology will
+be necessary to distinguish resource targeting from performance judgment.
+
+Direct-Payment and Accountability Design
+
+The proposed payment structure should be developed as an apportionment-style distribution,
+not merely as an advance-payment version of the current grant process. If the existing
+application, individual agreement, reimbursement, amendment, and closeout requirements
+remain largely intact, ODE and recipients may incur the cost of operating both systems without
+realizing the intended benefits.
+Phase I design work should therefore establish which current grant requirements can be
+eliminated, which can be consolidated at the strand level, and which must remain because of
+statutory, constitutional, federal, audit, or other legal requirements. This work should also
+determine:
+• The legally eligible recipients of direct payments.
+• The frequency and timing of payments.
+• The accounting structure needed to preserve each strand’s purpose.
+• Allowable use and carryover provisions.
+• Recovery or adjustment procedures for payment errors or material noncompliance.
+• The relationship among financial reporting, statewide outcome reporting, risk
+assessment, and targeted review.
+• The responsibilities of districts when a school-level allocation forms part of the district’s
+payment.
+Direct payment should not be represented as an absence of accountability. Rather,
+accountability would move from program- and transaction-specific compliance review toward a
+priority-focused, outcome-based oversight model supported by transparent allocation,
+auditable accounting, public outcome reporting, and responsive intervention.
+
+Treatment of Community-Based Organizations and Other Exceptions
+
+The State School Fund comparison is most directly applicable to districts and ESDs. Communitybased organizations, tribes, nonprofit service providers, higher education institutions, and
+other entities may not fit an apportionment-style distribution in the same manner. Some
+current services may also depend on specialized statewide providers or narrowly directed
+statutory purposes. The initiative will evaluate multiple approaches regarding participation by
+community-based organizations (CBOs).
+Potential approaches include:
+• Continuation of discrete contracts/grants (no change).
+• Dedicated strand set-asides.
+• Competitive grant components.
+• District-led partnership models.
+• Hybrid approaches.
+16
+
+Reduction of Redundancies
+
+Further analysis will examine administrative impacts, accountability implications, and servicedelivery considerations. Initial analysis considers the likelihood of CBOs being the outlier and
+exception that would benefit from the administrative oversight that grant and contract
+instruments allow. Direct engagement and partner input is warranted for both CBOs and other
+possible anomalies to the general approach.
+Phase 1 should therefore distinguish between programs that can move fully to direct
+distribution and programs that require a different delivery method. Potential treatments
+include a dedicated set-aside within a strand, a limited competitive process, a statewide service
+contract, direct awards to specially eligible entities, or district-led partnership arrangements.
+Exceptions should be deliberate and limited so that individual legacy processes do not
+unintentionally recreate the administrative fragmentation the initiative is intended to address.
+
+Proposal Implementation
+The Grant Modernization Initiative has evolved from a proposal to consolidate related
+programs into a broader effort to modernize both the organization of educational investments
+and the method by which resources are distributed in alignment with the overall evolving
+approach to establish an outcome-based accountability framework rather than a system overly
+focused on program-specific regulatory compliance. Under the emerging approach, selected
+programs would be consolidated into outcome-based investment strands, and resources would
+be distributed through strand-specific allocation models using a direct-payment structure more
+closely aligned in form and timing with the State School Fund.
+This represents a more significant change than merely combining grants under common
+agreements. The objective is to reduce the volume of applications, agreements, reimbursement
+claims, amendments, and grant closeout activities currently required of districts, ESDs, and
+ODE. The current proposal identifies 26 programs, approximately 2,133 recipient awards, and
+$339.2 million in 2025-27 Phase 1 investments under consideration for five outcome-based
+strands.
+The proposed structure would retain fiscal stewardship and public accountability, but change
+their primary focus. ODE would continue to establish allowable uses, maintain appropriate
+accounting and audit requirements, and oversee compliance with governing law. However,
+routine administration would rely less on transaction-by-transaction reimbursement review and
+more on transparent allocation methodologies, scheduled payments, consolidated fiscal
+monitoring, and public reporting of strand-related needs and outcomes. This is consistent with
+the proposal’s broader objective of moving agency capacity from transaction management
+toward coaching, technical assistance, implementation support, improvement planning,
+intervention, and continuous improvement.
+Continuous Evaluation of Opportunities to Accelerate Implementation
+While full implementation may ultimately align with the 2029-2031 biennium, ODE will
+continuously evaluate opportunities to acquire authority and advance specific components of
+17
+
+Reduction of Redundancies
+
+the initiative where appropriate authority, readiness, and stakeholder support exist. Such
+opportunities may include strand-specific implementation activities, distribution-model pilots,
+administrative simplification efforts, accountability frameworks, or other modernization
+elements that can be deployed independently of full-scale program consolidation.
+Phased Implementation to Coincide with Biennial Processes
+The 2027-29 biennium would serve as the principal design, authorization, and preparation
+period for Phase I. This period is needed to analyze, amend, and align statutes and
+administrative rules, finalize participating programs, develop and model allocation formulas,
+quantify recipient impacts, establish accounting and payment processes, prepare information
+systems, and ensure full integration with the evolved accountability framework established by
+Senate Bill 141 (2025). The primary planning assumption is incorporation into the 2029-31
+Agency Request Budget; however, ODE will evaluate whether specific authorities, budget
+actions, operational readiness, or individual strands may support earlier implementation
+opportunities during the latter portion of the 2027-29 biennium.
+Key Phase I work would include:
+• Finalizing the programs and resources included in each strand in partnership with the
+Oregon Legislature
+• Evaluating phased implementation options, including opportunities for earlier
+implementation of specific strands, distribution components, or supporting authorities
+where statutory, budgetary, operational, and system readiness conditions have been
+satisfied
+• Developing, testing, and communicating strand-specific allocation models.
+• Preparing statutory, rule, budget, and program changes needed to authorize direct
+distribution
+• Designing payment, accounting, reporting, audit, and risk-based monitoring processes.
+• Assessing impacts on districts, ESDs, schools, community-based organizations, and other
+recipients
+• Preparing ODE systems, staffing, and organizational capacity for implementation
+• Continuing the parallel federal flexibility workstream
+Illustrative Phase I Consolidation Analysis
+Preliminary analysis of existing grant programs illustrates the potential scope of consolidation
+within the proposed Phase I investment strands. The following summary identifies programs,
+grant awards, and associated 2025-27 funding currently under consideration, providing an
+indication of the scale of the proposed modernization effort.
+
+18
+
+Reduction of Redundancies
+
+The preliminary analysis identifies approximately $339 million in 2025-27 investments
+administered through more than 2,100 individual grant awards. These investments represent a
+substantial opportunity to reduce the number of individual funding mechanisms while
+establishing a more coordinated approach to resource distribution, administration, and
+accountability. Phase 2 would encompass the remaining grant consolidation work, including the
+analysis of federal grants that may be in some fashion consolidated, and/or report the
+exceptions outside of grant consolidation (i.e. sole recipients and community benefit
+organizations, uniquely specific grant activity, etc.) including considerations and reasoning.
+Literacy Strand Illustration
+The proposed Literacy Strand provides an example of how existing programs supporting similar
+educational objectives might be consolidated. The following summary illustrates the range of
+literacy-related investments currently administered through separate grant programs, including
+their associated funding and recipient relationships.
+
+The literacy example illustrates the potential to align approximately $126 million in existing
+investments within a common outcome-based funding structure. Under the proposed
+approach, resources could be distributed through a strand-specific allocation model that
+considers student enrollment, literacy proficiency, poverty, and other indicators of educational
+need. Such an approach would support more targeted investments while reducing the
+administrative requirements associated with multiple individual grant programs.
+
+19
+
+Reduction of Redundancies
+
+Note: Illustrative program groupings and funding amounts reflect preliminary analysis of 2025-27 grant
+activity and may be refined through subsequent program, fiscal, and statutory review.
+
+The timing of the first payment may require further analysis because of the required legislative,
+rule work required as well as wind-down of existing grants and programs. District planning
+cycles, school-level data availability, legislative adoption, system readiness, and the timing of
+State School Fund-style payment calculations also require additional analysis. These factors
+should be resolved before the payment schedule is established. The current proposal
+anticipates Phase 1 development throughout the 2027-2029 biennium, with implementation
+timing dependent upon further analysis discussed herein. While the working assumption
+remains incorporated within the 2029-2031 implementation cycle, opportunities for earlier
+deployment of individual strands or supporting components may be evaluated as the proposal
+evolves and development work progresses.
+While Phase I is being developed and implemented, ODE would analyze the remaining statefunded programs to determine which are most appropriate for inclusion within a strand as part
+of a subsequent Phase in the 2031-2033 biennium. Phase II would be informed by the
+allocation, legal, operational, accountability, and stakeholder lessons learned through Phase I.
+Federal programs would continue as a parallel workstream focused initially on administrative
+consolidation and, where federal authority permits, broader alignment or flexibility.
+
+Recommendation 2. Align Planning Requirements
+ODE recommends consolidation of overlapping statutory planning requirements for High School
+Success (HSS), Student Investment Account (SIA), Early Literacy, and Continuous Improvement
+Planning (CIP) by establishing the Oregon Unified Grant Application as the district’s
+comprehensive plan. The Unified Application provides a single framework for districts to
+identify priorities, align strategies and investments toward local performance growth targets,
+and demonstrate progress toward improvement of student outcomes.
+This would reduce duplicative planning and documentation while creating a clearer connection
+between district priorities, Performance Growth Targets, strategies, and investments.
+The Legislature should consider:
+•
+
+Amending statute to designate the Unified Application as the sole statutory planning
+requirement for HSS, SIA, Early Literacy, and CIP, consolidating existing planning
+requirements into one application that includes state priority questions, Performance
+Growth Targets, and a unified grant budget.
+
+Consolidating the statutory plan requirements would:
+
+20
+
+Reduction of Redundancies
+•
+
+•
+
+•
+
+Establish the Unified Application as the framework for district planning and funding
+decisions centered on Performance Growth Targets. Districts would identify how their
+district consolidated plan is connected to their Performance Growth Targets.
+Align grant budgets with the unified plan. Districts would align their consolidated plan
+to the grant budgets in the Unified Application. This would create a clearer connection
+between the district unified plan, performance targets and the allocation of grant funds.
+Provide a foundation for streamlined post-application monitoring, reporting, and
+support. Consolidated plan information established through the Unified Application
+could, where appropriate, serve as the foundation for subsequent monitoring,
+reporting, and support. This would provide ODE with a more consistent view of district
+priorities, investments, implementation, and progress, strengthening the agency’s
+ability to identify challenges, understand district needs, and provide targeted technical
+assistance and support.
+
+Recommendation 3. Remove Outdated or Duplicative Requirements
+The Legislature should consider modernizing or removing statutory requirements that are
+outdated, duplicative, or no longer reflect how programs are administered today. As ODE
+moves toward a more integrated approach to planning, funding, and accountability through the
+Unified Application, the Legislature should consider providing greater flexibility to eliminate
+requirements that add administrative burden without strengthening accountability and to allow
+districts to sustain effective programs and services.
+The Legislature should consider:
+•
+
+•
+
+•
+
+Removing the date-specific supplement-not-supplant requirement for High School
+Success (HSS) funds to allow districts to sustain effective programs and services. When
+HSS was established in 2017, ORS 327.874 appropriately focused on ensuring funds
+were used to establish or expand programs rather than maintain programs established
+before December 8, 2016. Nearly a decade later, many HSS-funded programs are
+established components of districts’ high school systems. Removing the historical date
+restriction would allow districts to sustain effective programs while maintaining
+accountability through the Unified Application, Performance Growth Targets, and
+ongoing monitoring and reporting;
+Eliminating the biennial High School Success (Measure 98) audit requirement and
+incorporating oversight of HSS funds into the Unified Application’s planning,
+monitoring, and reporting framework. As ODE has increasingly integrated program
+requirements and funding streams, a stand-alone audit of HSS every two years is no
+longer the most effective approach to ensuring accountability.
+Converting the Summer Program Grant to a noncompetitive grant and incorporating it
+into the Unified Application, allowing districts to include summer programming in their
+unified planning and budgeting. This would eliminate the need for a separate
+competitive application while strengthening alignment between summer programming
+and other district grant programs.
+21
+
+Reduction of Redundancies
+•
+
+•
+
+•
+
+Remove statutory board approval requirements for individual state grant applications.
+Program application requirements and submission windows do not always align with
+local school board meeting schedules and approval requirements, creating unnecessary
+delays in providing grant funding to districts and, ultimately, supporting students.
+Allowing districts to establish local review and approval processes that align with their
+governance policies, board schedules, and budget cycles would provide greater
+flexibility and reduce delays while maintaining accountability through existing local fiscal
+oversight, monitoring, audit, and reporting requirements.
+Expand the provisions enacted by HB 3037 (2025) to include all ODE reporting
+requirements, not just grant reporting, allowing the agency to modify or streamline
+reporting requirements for smaller districts. This would provide greater flexibility to
+tailor reporting requirements to district size and capacity while maintaining appropriate
+accountability. (Nearly two-thirds of Oregon school districts are 1,650 students or
+fewer.)
+Aligning grant eligibility and other requirements for charter schools, specialized
+programs, and the Oregon School for the Deaf. Greater alignment across statutory and
+program requirements would also allow ODE to design the application around a
+consistent structure and shared expectations, rather than building workarounds to
+accommodate conflicting or inconsistent requirements. This would create a more
+coherent application experience for districts while improving ODE’s ability to collect and
+use information efficiently.
+
+Recommendation 4. Small Districts Flexibility
+For school districts with 1,650 ADMr or less, the Legislature should consider providing greater
+flexibility from program-specific spending requirements when those state requirements are not
+feasible because of district size, staffing, enrollment, geography, or access to qualified
+providers. While districts should remain accountable for the statutory purpose and intended
+outcomes of each grant, they should not be required to implement a specific activity when an
+alternative evidence-based strategy would better meet the needs of their students.
+The Legislature should consider:
+•
+•
+
+•
+
+Allowing ODE to approve an alternative use of funds when a specific Oregon statutory
+spending requirement is not feasible for the district.
+Requiring the district to demonstrate that the alternative:
+o advances the statutory purpose of the grant;
+o is aligned with the district’s Unified Application and Performance Growth
+Targets; and
+o is supported by evidence or a demonstrated local need.
+Holding small districts accountable for outcomes and appropriate use of state funds,
+rather than requiring small districts to replicate program models designed for larger
+districts.
+
+22
+
+Reduction of Redundancies
+
+For example:
+Current:
+A small district receives Early Literacy funds and cannot reasonably provide high-dosage
+tutoring because it has 20 eligible students spread across a large geographic area and cannot
+recruit qualified tutors. The district may have an excellent alternative literacy strategy—but the
+district still has to navigate the statutory Early Literacy requirements.
+Proposed:
+The district could request approval to use that portion of funding for an alternative literacy
+strategy—for example, additional literacy coaching, intervention staffing, instructional
+materials, or another evidence-based approach—because the prescribed model isn't feasible at
+that district's scale.
+
+Next Steps/Conclusion
+ODE will build on the successful Phase I Pilot of the Oregon Unified Grant Application through
+statewide implementation in Spring 2027 to further streamline reporting, monitoring, and grant
+administration. If the Legislature enacts the recommended statutory changes, ODE will take the
+necessary steps to implement them, further reducing administrative burden, improving
+coordination across programs, and strengthening accountability for student outcomes.
+
+23
+
+Reduction of Redundancies
+
+Appendix A: Senate Bill 141 (2025), Section 28 – Reduction of
+Redundancies
+Oregon Laws 2025, ch. 406, § 28.
+
+(1) The Department of Education shall study the reporting requirements imposed on school
+districts, as defined in section 2 of this 2025 Act.
+(2) As part of the study conducted under this section, the department shall identify:
+(a) Requirements for school districts to report to the department;
+(b) State reporting requirements that can be decreased in frequency, eliminated or
+consolidated;
+(c) State reporting requirements that can be aligned with federal reporting
+requirements, including any necessary changes to state programs to align with federal
+programs; and
+(d) Statutory changes that would provide for the alignment of grants, programs,
+planning, reporting and monitoring processes.
+(3) The department shall submit a report on the study conducted under this section in the
+manner provided by ORS 192.245, and may include recommendations for legislation, to the
+interim committees of the Legislative Assembly related to education no later than December
+15, 2026.
+
+24
+
+
