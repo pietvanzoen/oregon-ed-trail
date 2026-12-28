@@ -27,17 +27,11 @@ and local spending per student barely changes with a district's poverty rate [SR
 
 The formula pays each district by its number of students and counts some students as more than one, because they need more
 services and their schools may cost more to run [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59]. That extra is called a
-weight. State law adds 0.5 for each student in an English language learner program, and 0.25 for each student from a
-family in poverty, each student in foster care and each child in a state-recognized facility because of neglect or a
-juvenile court case ("neglected and delinquent children" in the law) [SRC:legislature/ors/ors327.html].
-
-For 2026-27, each English learner brings a district about $5,819 more [DER:el_and_poverty_weights/el_extra_per_student] and
-each student counted in poverty about $2,909 more [DER:el_and_poverty_weights/poverty_extra_per_student], on top of the
-$11,638 for every weighted student [DER:el_and_poverty_weights/per_weighted_student]. Those amounts are before each district's
-teacher experience adjustment [SRC:legislature/ors/ors327.html]. By our rough estimate, the English learner weight directs about $336 million
-[DER:el_and_poverty_weights/el_gpg_m] of 2026-27 formula money and the poverty weight about $168 million
-[DER:el_and_poverty_weights/poverty_gpg_m]. They make up 4.4% [DER:el_and_poverty_weights/el_share_admw] and 2.2%
-[DER:el_and_poverty_weights/poverty_share_admw] of all districts' weighted count.
+weight. State law adds 0.5 for each student in an English language learner program. It adds 0.25 for each student from
+a family in poverty, each student in foster care and each child in a state-recognized facility because of neglect or a
+juvenile court case ("neglected and delinquent children" in the law) [SRC:legislature/ors/ors327.html]. For the
+2026-27 school year, that comes to about $5,819 more [DER:el_and_poverty_weights/el_extra_per_student] for each English learner and $2,909
+[DER:el_and_poverty_weights/poverty_extra_per_student] for each student counted in poverty.
 
 The poverty count rests on U.S. Census Bureau data [SRC:legislature/ors/ors327.html], at 100% of the federal poverty level
 [SRC:legislature/olis/2025I1/317452_hed-new-mexico-family-income-index-staff-chart.pdf p.1]. In 2026-27 it counts 11.0% of
