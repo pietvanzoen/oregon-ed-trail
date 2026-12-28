@@ -4,7 +4,7 @@
 import { escapeHtml } from "../../../assets/html.js";
 import { getMechanisms } from "../bills.js";
 import { findOwnStance } from "../data.js";
-import { TOPIC_GROUPS, TOPICS_LEDE } from "../entities.js";
+import { TOPIC_GROUPS } from "../entities.js";
 import { formatApAnyDate, formatBothSources } from "../format.js";
 import { Page, renderNumberTiles } from "../page.js";
 import { renderBillRows } from "./bills.js";
@@ -79,7 +79,7 @@ export function buildTopicsListPage(ctx, pages) {
           .join("")}</ul>`,
     )
     .join("");
-  topicsPage.body = `<p>${escapeHtml(TOPICS_LEDE)}</p>${groups}`;
+  topicsPage.body = `<p>One subject at a time, in depth, with sources.</p>${groups}`;
   topicsPage.sourceFile = "analysis/topics";
   Object.assign(topicsPage, {
     seo: "Oregon K-12 funding topics",

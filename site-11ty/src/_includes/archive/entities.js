@@ -42,9 +42,6 @@ export const TOPIC_GROUPS = {
   "How it's shared": "The funding formula, its weights and caps.",
   "What it buys": "Results, outcome targets and accountability.",
 };
-// What each list page holds, on the page and in the header menu (menu.js)
-export const GUIDES_LEDE = "New here? Start with a short walkthrough.";
-export const TOPICS_LEDE = "One subject at a time, in depth, with sources.";
 // Files with a page of their own that isn't a topic or person, and pages with no file under analysis/, which a row of
 // updates.csv names by address: [link text, where it goes]
 export const LINKS = {

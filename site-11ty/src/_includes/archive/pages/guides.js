@@ -2,7 +2,6 @@
 // The guide pages and the /guides/ list.
 
 import { escapeHtml } from "../../../assets/html.js";
-import { GUIDES_LEDE } from "../entities.js";
 import { Page } from "../page.js";
 
 export function buildGuidePages(ctx, pages) {
@@ -26,7 +25,7 @@ export function buildGuidePages(ctx, pages) {
   }
   {
     const p = new Page(ctx, "guides", "/guides/", "Guides");
-    p.body = `<p>${escapeHtml(GUIDES_LEDE)}</p><ul class="topic-list box">${guideFiles
+    p.body = `<p>New here? Start with a short walkthrough.</p><ul class="topic-list box">${guideFiles
       .map((f) => {
         const id = p.card(`guide:${f.slice(0, -3)}`, entities[`guide:${f.slice(0, -3)}`]);
         const e = entities[id];

@@ -24,7 +24,7 @@ describe("buildMenu", () => {
     );
     assert.deepEqual(
       tools.items.map((x) => x.url),
-      ["/tools/formula-calculator/", "/tools/bills/", "/timeline/"],
+      ["/tools/bills/", "/timeline/", "/tools/formula-calculator/"],
     );
     assert.deepEqual(
       topics.items.map((x) => x.url),
@@ -35,6 +35,11 @@ describe("buildMenu", () => {
     assert.deepEqual(
       menu.map((x) => x.icon),
       ["guide", "tool", "topic"],
+    ));
+  it("says in a line what each group holds", () =>
+    assert.deepEqual(
+      menu.map((x) => x.lede),
+      ["Step by step", "Follow what's changing", "In depth"],
     ));
   it("throws on a guide with no menu line, naming the file", () => {
     const entities = { ...ctx.entities, "guide:a": { title: "Guide A", url: "/guides/a/", menu: "" } };
