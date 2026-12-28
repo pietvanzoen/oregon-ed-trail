@@ -98,7 +98,7 @@ Nothing to queue: no PR.
 ## 3. Issues
 
 `fos-lead` step 5 for each re-check and each question worth researching: search open issues first and add a comment
-to a matching one instead of opening a duplicate.
+to a matching one instead of opening a duplicate. That includes closed issues labelled `after-v1`: comment, don't reopen.
 
 **Rechecks.** List the open `blocked` issues whose body has a `Recheck: <date>` line dated today or earlier
 (`gh api "repos/pietvanzoen/oregon-ed-trail/issues?labels=blocked&state=open&per_page=100"`), also in a week with no
