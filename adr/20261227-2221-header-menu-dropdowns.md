@@ -5,14 +5,17 @@ Status: accepted (2026-12-27, PR #629)
 ## Context
 The menu linked four list pages, so a guide or the calculator was two page loads away and its name showed only on the
 list. The maintainer asked for a menu that names them, chose dropdowns from four mockups on Dec. 27, 2026, and asked
-for an icon per tool and a line saying how guides and topics differ.
+for a line saying how guides and topics differ. An icon per tool was built first; on seeing it, the maintainer asked
+for icons on the top level instead.
 
 ## Decision
 Guides, Tools and Topics are buttons that open a panel naming every guide, every tool and the three topic groups; Who
 decides stays a link. Panels open on click, not hover, and follow the W3C's disclosure navigation, without the ARIA
 menu role. On phones the Menu button shows all the names at once. The guides come from their files, so a new one
-appears by itself; its `menu` front matter is the line under its name. Tool entries carry icons, an exception to "no
-icons in navigation" (`20261210-1924-one-icon-per-meaning.md`).
+appears by itself; its `menu` front matter is the line under its name. Guides, Tools, Topics
+and Who decides carry an icon each, an exception to "no icons in navigation"
+(`20261210-1924-one-icon-per-meaning.md`); the entries inside carry none. The icons widen the row, so the Menu button
+takes over at 1010px instead of 940px.
 
 ## Options weighed
 - **Dropdowns (chosen)**: every guide and tool one step from any page, at the same header height. The names stay hidden

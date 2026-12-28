@@ -31,11 +31,11 @@ describe("buildMenu", () => {
       ["/topics/#how-much", "/topics/#how-its-shared", "/topics/#what-it-buys"],
     );
   });
-  it("gives each tool its own icon", () => {
-    const icons = menu[1].items.map((x) => x.icon);
-    assert.equal(new Set(icons).size, 3);
-    assert.ok(icons.every(Boolean));
-  });
+  it("gives each group its own icon", () =>
+    assert.deepEqual(
+      menu.map((x) => x.icon),
+      ["guide", "tool", "topic"],
+    ));
   it("throws on a guide with no menu line, naming the file", () => {
     const entities = { ...ctx.entities, "guide:a": { title: "Guide A", url: "/guides/a/", menu: "" } };
     assert.throws(() => buildMenu({ ...ctx, entities }), /guides\/a\.md.*menu/);

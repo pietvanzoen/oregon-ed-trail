@@ -14,21 +14,18 @@ export const TOOLS = [
     title: "Formula calculator",
     text: "Change the formula's weights and see each district's share.",
     more: "Change the State School Fund formula's student weights or special education cap and see each Oregon school district's 2026-27 grant, at the same total.",
-    icon: "calc",
   },
   {
     url: "/tools/bills/",
     title: "Bill tracker",
     text: "Where each education bill is, or how it ended.",
     more: "Where each school bill is or how it ended, by session, with a page for every bill.",
-    icon: "bill",
   },
   {
     url: "/timeline/",
     title: "Timeline",
     text: "What has happened, and the dates ahead.",
     more: "What has happened and what is scheduled in Oregon school funding, with calendars you can subscribe to.",
-    icon: "calendar",
   },
 ];
 
@@ -41,13 +38,15 @@ export function buildMenu({ guideFiles, entities }) {
   return [
     {
       label: "Guides",
+      icon: "guide",
       url: "/guides/",
       lede: GUIDES_LEDE,
       items: guideFiles.map((f) => buildGuideItem(f, entities[`guide:${f.slice(0, -3)}`])),
     },
-    { label: "Tools", url: "/tools/", items: TOOLS },
+    { label: "Tools", icon: "tool", url: "/tools/", items: TOOLS },
     {
       label: "Topics",
+      icon: "topic",
       url: "/topics/",
       lede: TOPICS_LEDE,
       items: Object.entries(TOPIC_GROUPS).map(([title, text]) => ({ url: `/topics/#${toSlug(title)}`, title, text })),
@@ -60,19 +59,20 @@ function renderCurrent(page, url, isSection = false) {
   return page === url ? ' aria-current="page"' : isSection ? ' aria-current="true"' : "";
 }
 
-function renderGroup({ label, url, lede, items }, page) {
+function renderGroup({ label, icon, url, lede, items }, page) {
   const inside = [url, ...items.map((x) => x.url)].some((u) => page.startsWith(u));
   const id = `menu-${label.toLowerCase()}`;
+  const name = `${renderIcon(icon)}<span>${label}</span>`;
   const links = items
     .map(
       (x) =>
-        `<li><a href="${x.url}"${renderCurrent(page, x.url)}>${x.icon ? renderIcon(x.icon) : ""}<span class="menu-title">${escapeHtml(x.title)}</span><span class="menu-text">${escapeHtml(x.text)}</span></a></li>`,
+        `<li><a href="${x.url}"${renderCurrent(page, x.url)}><span class="menu-title">${escapeHtml(x.title)}</span><span class="menu-text">${escapeHtml(x.text)}</span></a></li>`,
     )
     .join("");
-  return `<li class="menu-group"><button type="button" class="menu-top" aria-expanded="false" aria-controls="${id}"${inside ? ' aria-current="true"' : ""}><span>${label}</span>${renderIcon("chevron")}</button><a class="menu-head" href="${url}"${renderCurrent(page, url, inside)}>${label}</a><div class="menu-panel" id="${id}">${lede ? `<p class="menu-lede">${escapeHtml(lede)}</p>` : ""}<ul>${links}<li class="menu-all"><a href="${url}"${renderCurrent(page, url)}>All ${label.toLowerCase()}</a></li></ul></div></li>`;
+  return `<li class="menu-group"><button type="button" class="menu-top" aria-expanded="false" aria-controls="${id}"${inside ? ' aria-current="true"' : ""}>${name}${renderIcon("chevron", "i menu-chevron")}</button><a class="menu-head" href="${url}"${renderCurrent(page, url, inside)}>${name}</a><div class="menu-panel" id="${id}">${lede ? `<p class="menu-lede">${escapeHtml(lede)}</p>` : ""}<ul>${links}<li class="menu-all"><a href="${url}"${renderCurrent(page, url)}>All ${label.toLowerCase()}</a></li></ul></div></li>`;
 }
 
 export function renderMenu(menu, page = "") {
   const deciding = page.startsWith("/people/");
-  return `<nav id="menu" class="topnav" aria-label="Main"><ul>${menu.map((g) => renderGroup(g, page)).join("")}<li><a href="/who-decides/"${renderCurrent(page, "/who-decides/", deciding)}>Who decides</a></li><li class="menu-about"><a href="/about/"${renderCurrent(page, "/about/")}>About this site</a></li></ul></nav>`;
+  return `<nav id="menu" class="topnav" aria-label="Main"><ul>${menu.map((g) => renderGroup(g, page)).join("")}<li><a href="/who-decides/"${renderCurrent(page, "/who-decides/", deciding)}>${renderIcon("person")}<span>Who decides</span></a></li><li class="menu-about"><a href="/about/"${renderCurrent(page, "/about/")}>About this site</a></li></ul></nav>`;
 }

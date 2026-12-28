@@ -61,10 +61,10 @@ white rounded square with a dotted trail in blue ending in a gold dot (see the m
   share and school; calendar (coming-up date); capitol (an act or vote of the Legislature), signed (an official's signed declaration
   or order) and trigger (an economic trigger), first on the Education Stability Fund diagram; bill (a bill), hearing (a public hearing), committee (a committee's work session and vote) and law (an Oregon Laws chapter), first on the How a bill moves diagram; stop (a solid grey octagon before each flow stop line, where a path stops; one page, and grey so it doesn't read as a warning, both kept at the maintainer's request; also on the bills tracker's steps and group heading, and in a stopped bill's status label, white on grey); conferees (members of both chambers in a conference committee), onward (passed both chambers) and clock (past a deadline), on the bills tracker's steps, its group headings and each bill's status label; conferees is also on the How a bill becomes law diagram; up, down, diff and divide (calculator only, always with a signed
   number and its word); reset, send and download (the calculator's Back to current law, Share and CSV buttons, added at the
-  maintainer's request on one page); search, chevron and close (controls).
+  maintainer's request on one page); tool (the Tools group, in the header menu); search, chevron and close (controls).
 - **No icon marks a stance, a rating or a judgement**: no ticks, crosses, warning signs, stars, scales or targets,
   and never red and green. Direction arrows are blue (more) and orange (less).
-- **Not icons:** navigation (except the Tools entries in the header menu: calc, bill, and calendar for the timeline), units ($ and % are their own symbols), venues, stances and promise ratings stay text;
+- **Not icons:** navigation (except the top level of the header menu: guide, tool, topic and person), units ($ and % are their own symbols), venues, stances and promise ratings stay text;
   option kinds and status are label pills.
 - From here on, a new icon is added only for a meaning that recurs on three or more pages. The current drawings are placeholders
   for a commissioned set; swap the paths in `icons.js` and keep the names.
@@ -149,10 +149,10 @@ its data row.
 Inline analysis in a list of facts: a yellow highlight starting with **Our analysis:**. (STYLE.md, "Voice".)
 
 Menu and footer (`chrome/`): Guides, Tools, Topics, Who decides (`src/_includes/menu.js`;
-`adr/20261227-2221-header-menu-dropdowns.md`). Above 940px, Guides, Tools and Topics are buttons with a chevron, each opening a
+`adr/20261227-2221-header-menu-dropdowns.md`). Each has its icon, 20px, before its name; the entries inside have none. Above 1010px, Guides, Tools and Topics are buttons with a chevron, each opening a
 360px white panel under the masthead: one line on what the group holds (Guides and Topics), each entry's name and a
 short line, then **All guides** (or tools, topics). One panel at a time; Escape, a click elsewhere or focus leaving the
-nav closes it. The current section is underlined. Up to 940px (where the links no longer fit on one row) they go behind
+nav closes it. The current section is underlined. Up to 1010px (where the links no longer fit on one row) they go behind
 a **Menu** button in the masthead (white tab with an up chevron when open, `aria-expanded`, `aria-controls`), opening a
 white list under the masthead: each group's heading links to its list page, its entries show by name, then Who decides,
 a divider and **About this site**. Without JavaScript the names are plain links to the list pages.
