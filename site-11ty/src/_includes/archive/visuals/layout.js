@@ -19,8 +19,8 @@ export function computeRingAngles(values, file) {
 
 // A line chart's x label at index i of n: the first and last sit flush with the plot's edges; at most about 11 show at
 // any width (every stride-th, none crowding the first or last); up to two between show at article width ("" here,
-// "minor" hides at article width); first and last only on a phone. With 5 points or fewer none can crowd. Every point keeps
-// its tick
+// "minor" hides at article width); first and last only where the plot is
+// 300px or narrower. Every point keeps its tick, and 5 points or fewer are too far apart to crowd
 export function getTickClass(i, n) {
   const stride = Math.ceil((n - 1) / 12);
   const every = stride * Math.ceil((n - 1) / 3 / stride);
@@ -56,30 +56,27 @@ export function countWrappedLines(t) {
 export function computeLineLabels(ys, names, height) {
   const px = (j, i) => (ys[j][i] / 100) * height;
   const ends = ys.map((s) => s.findLastIndex((y) => y !== null));
-  const firsts = ys.map((s) => s.findIndex((y) => y !== null));
   const endLabels = computeSpread(
     ys.map((_, j) => ({ j, i: ends[j], y: px(j, ends[j]), h: (countWrappedLines(names[j]) + 1) * 16 })),
     height,
   );
-  return {
-    ends: endLabels,
-    starts: computeStartLabels(
-      ys.map((_, j) => ({ j, i: firsts[j], y: px(j, firsts[j]) })),
-      height,
-    ),
-  };
+  return { ends: endLabels, starts: computeStartLabels(ys, height) };
 }
 
-// Each line's first value goes above its first point, or below it where above would cover another line's first point or a
-// label already placed, from the top down; it's left out where neither fits. `y` is where the CSS hangs a label from:
-// the 16px label ends 6px above it, so a label below its point (`below`) has the point's y plus 28
-function computeStartLabels(points, height) {
+// `y` is where the CSS hangs a label from: its 16px end 6px above y, so a label below its point has the point's y plus 28
+// shortcut: labels starting a third of the plot apart are taken not to touch, until a longer value does; then measure
+function computeStartLabels(ys, height) {
   const placed = [];
-  for (const p of points.toSorted((a, b) => a.y - b.y)) {
+  const points = ys.map((s, j) => {
+    const i = s.findIndex((y) => y !== null);
+    return { j, i, y: (s[i] / 100) * height };
+  });
+  for (const p of points.sort((a, b) => a.y - b.y)) {
+    const dots = ys.filter((s, j) => j !== p.j && s[p.i] !== null).map((s) => (s[p.i] / 100) * height);
+    const near = placed.filter((o) => Math.abs(o.i - p.i) < (ys[0].length - 1) / 3 || o.i === p.i);
     const isClear = (y) =>
-      !points.some((o) => o !== p && o.i === p.i && o.y > y - 26 && o.y < y - 2) &&
-      !placed.some((o) => Math.abs(o.y - y) < 17);
-    const y = [p.y, p.y + 28].find((at) => isClear(at) && at - 6 <= height);
+      y - 6 <= height && !dots.some((d) => d > y - 26 && d < y - 2) && !near.some((o) => Math.abs(o.y - y) < 17);
+    const y = [p.y, p.y + 28].find(isClear);
     if (y !== undefined) placed.push({ ...p, y, below: y !== p.y });
   }
   return placed;
