@@ -2,8 +2,9 @@
 
 Status: accepted (2026-12-27, PR #629)
 
-Update (2026-12-28, PR #632): the maintainer asked that each topic group open the page of the home page card with its name
-(`analysis/START.md`), not its section of `/topics/`. Its line is the card's too, so that it describes that page.
+Update (2026-12-28, PR #632): the maintainer asked that Topics list the home page's four "Go deeper" cards
+(`analysis/START.md`), the 2027-29 budget included, each opening its card's page. Before, it listed the three topic
+groups, each opening its section of `/topics/`.
 
 ## Context
 The menu linked four list pages, so a guide or the calculator was two page loads away and its name showed only on the

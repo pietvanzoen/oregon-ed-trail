@@ -22,7 +22,7 @@ const html = (url) => renderMenu(menu, url);
 const current = (url) => html(url).match(/<(?:a|button)[^>]*aria-current[^>]*>/g) ?? [];
 
 describe("buildMenu", () => {
-  it("lists every guide in file order, then the tools and the topic groups, each at its home page card's page", () => {
+  it("lists every guide in file order, then the tools and the home page cards' pages", () => {
     const [guides, tools, topics] = menu;
     assert.deepEqual(
       guides.items.map((x) => x.url),
@@ -34,13 +34,18 @@ describe("buildMenu", () => {
     );
     assert.deepEqual(
       topics.items.map((x) => x.url),
-      ["/topics/need/", "/topics/sharing/", "/topics/outcomes/"],
+      ["/topics/budget/", "/topics/need/", "/topics/sharing/", "/topics/outcomes/"],
     );
   });
-  it("describes a topic group in its card's words", () =>
+  it("names and describes a topic in its card's words", () =>
     assert.deepEqual(
-      menu[2].items.map((x) => x.text),
-      ["What schools need.", "The formula.", "Results."],
+      menu[2].items.map((x) => `${x.title}: ${x.text}`),
+      [
+        "The budget: What comes next.",
+        "How much: What schools need.",
+        "How it's shared: The formula.",
+        "What it buys: Results.",
+      ],
     ));
   it("gives each group its own icon", () =>
     assert.deepEqual(
@@ -56,8 +61,6 @@ describe("buildMenu", () => {
     const entities = { ...ctx.entities, "guide:a": { title: "Guide A", url: "/guides/a/", menu: "" } };
     assert.throws(() => buildMenu({ ...ctx, entities }), /guides\/a\.md.*menu/);
   });
-  it("throws on a topic group with no home page card, naming the group", () =>
-    assert.throws(() => buildMenu({ ...ctx, starts: ctx.starts.slice(0, 3) }), /START\.md.*What it buys/));
 });
 
 describe("renderMenu", () => {
