@@ -300,6 +300,10 @@ describe("people", () => {
     assert.match(now, /1 member: 1 Democrat\..*\/people\/jo\/.*Vice chair/);
     assert.match(before, /Earlier members since 2023 \(1\).*\/people\/al\/.*Chair\. Listed in the 2023 session/);
   });
+  it("puts a committee's breadcrumbs one step below its list's", () => {
+    const list = committeePages.find((x) => x.url === "/committees/");
+    assert.deepEqual(sed.crumbs, [...list.crumbs, ["Committees", "/committees/"]]);
+  });
   it("says so when none of our bills was sent to a committee", () =>
     assert.match(sed.body, /None of the bills in our .* was sent to this committee/));
   it("lists an earlier member once, with every session they sat in and the highest title they held", () => {

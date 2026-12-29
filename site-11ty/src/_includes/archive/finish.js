@@ -202,7 +202,6 @@ function addBacklinkCards(ctx, p) {
 // The page's "back to" link: its label and URL, or null
 export function findBackLink(p, walk) {
   if (p.id.startsWith("person:")) return ["Who decides", "/people/"];
-  if (p.id.startsWith("committee:")) return ["Committees", "/committees/"];
   if (p.id.startsWith("glossary:")) return ["Glossary", "/glossary/"];
   if (p.id.startsWith("visual:")) return ["Charts and diagrams", "/visuals/"];
   return walk ? ["Guides", "/guides/"] : null;

@@ -15,6 +15,10 @@ const FILES = [
   "analysis/data/legislature/committees.json",
   "analysis/data/legislature/committee_memberships.json",
 ];
+const LIST_CRUMBS = [
+  ["Home", "/"],
+  ["Who decides", "/people/"],
+];
 const SHOWN = 5; // bills shown before "Show all"
 const FEW = 10; // members past the chairs shown without a closed box
 const LISTS = new Intl.ListFormat("en-US");
@@ -113,6 +117,7 @@ function buildCommitteePage(ctx, pages, c) {
     summary: c.what,
     summaryHtml: p.render(`${c.what} ${c.source}`, "committee_notes.csv"),
     boxes: true,
+    crumbs: [...LIST_CRUMBS, ["Committees", "/committees/"]],
     sourceFile: FILES,
     line: c.what, // in search results
     description: `What the ${c.short} does for Oregon schools, who sits on it and the education bills sent to it since 2023.`,
@@ -146,10 +151,7 @@ function buildCommitteeList(ctx, pages) {
     seo: "Oregon legislative committees on schools",
     description:
       "The committees of the Oregon Legislature that decide the school budget, school policy and taxes, with their chairs and the education bills sent to each.",
-    crumbs: [
-      ["Home", "/"],
-      ["Who decides", "/people/"],
-    ],
+    crumbs: LIST_CRUMBS,
   });
   pages.push(p);
 }

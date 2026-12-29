@@ -151,9 +151,9 @@ with a role first, "The other N members" in a closed box) and **All legislators*
 search and House, Senate, Democrats and Republicans filters). The address keeps the view (`#all`). Without JavaScript both views show, one after the
 other, with no pills or filters. A row (`.person-row`) is the name, a grey line (party, chamber and district) and, to its right on a
 desktop, what the list is about: in Who decides the 2025-26 and 2027 roles, each with its year tag; in All legislators the committees we have pages for; on a
-committee page the title.
+committee page the title. The line between rows is drawn only below another row that shows, never above the first.
 
-Committee page: "In short" with what the committee does, **Members** in the latest session (chairs first; past ten others, a closed
+Committee page: breadcrumbs through Who decides and Committees, "In short" with what the committee does, **Members** in the latest session (chairs first; past ten others, a closed
 box), earlier members in a closed box, and **Education bills sent here**, five and then "Show all N".
 
 Preview card: kind label with icon, title, one or two lines (a bill has three: what it does, its stage, its last action), actions. Desktop: a floating card on hover or focus.
