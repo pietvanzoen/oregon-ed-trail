@@ -348,7 +348,7 @@ function buildRetiredPages(listPage) {
   stub(
     "tools/bills",
     "Bill tracker",
-    "The bill tracker has moved to [oregonedtrail.org/bills/](/bills/). Each bill's page moved with it, so a saved link to one bill no longer works: open its session there to find it.",
+    "The bill tracker has moved to [oregonedtrail.org/bills/](/bills/). Old links to a single bill no longer work. To find a bill, open its session in the tracker.",
     MOVED,
   );
 }
