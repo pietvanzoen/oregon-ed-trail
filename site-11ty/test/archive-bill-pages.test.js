@@ -101,7 +101,7 @@ describe("bill pages: the sessions", () => {
     );
     assert.match(now, /<strong>1<\/strong> bill<.*<strong>1<\/strong> waiting for a hearing/);
     assert.match(past, /2025 session<\/a><\/h2><p class="box-note">Long session, up to 160 days<\/p>/);
-    assert.match(past, /<strong>2<\/strong> bills<.*<strong>0<\/strong> became law<.*<strong>2<\/strong> stopped/);
+    assert.match(past, /<strong>2<\/strong> bills<.*<strong>0<\/strong> became law<.*<strong>2<\/strong> died/);
     const icons = (s) =>
       [...s.matchAll(/<li( class="is-stop")?>.*?#i-(\w+)/g)].map((m) => m[2] + (m[1] ? ", quiet" : ""));
     assert.deepEqual(
@@ -125,6 +125,15 @@ describe("bill pages: the sessions", () => {
     const stats = (html) => html.match(/<ul class="bill-stats">.*?<\/ul>/)[0];
     const [card] = cards(pages["/tools/bills/"]);
     assert.equal(stats(pages["/tools/bills/2027/"].body), stats(card));
+  });
+  it("explains died above a list that counts bills that did, and only there", () => {
+    const pages = build();
+    const explained = (url) => /Died means/.test(pages[url].body);
+    assert.deepEqual(["/tools/bills/2025/", "/tools/bills/2027/", "/tools/bills/"].map(explained), [
+      true,
+      false,
+      false,
+    ]);
   });
   it("says how fresh a list is at the top only while a bill can still move, and always at the bottom", () => {
     const pages = build();
@@ -193,10 +202,74 @@ describe("bill pages: sections", () => {
     assert.match(pages["/tools/bills/2027/hb-1/"].lead, /What's next/);
     assert.doesNotMatch(pages["/tools/bills/2025/hb-1/"].lead, /What's next/);
   });
-  it("says what a stopped bill would have done, and what a live one does", () => {
+  it("says what a bill that died would have done, and what a live one does", () => {
     const pages = build({ billTexts: { "2025R1-HB1.md": TEXT, "2027R1-HB1.md": TEXT } });
     assert.ok(headings(pages["/tools/bills/2025/hb-1/"]).includes("What the bill would have done"));
     assert.ok(headings(pages["/tools/bills/2027/hb-1/"]).includes("What the bill does"));
+  });
+  it("lists what happened oldest first, in the main steps and in all of them, and says so", () => {
+    const history = [
+      { date: "2025-01-13", chamber: "H", text: "First reading." },
+      { date: "2025-02-19", chamber: "H", text: "Hearing held." },
+      { date: "2025-06-27", chamber: "H", text: "In committee upon adjournment." },
+    ];
+    const file = { session: "2025R1", refreshed: "2025-12-25", bills: [bill({ history })] };
+    const stages = buildStages([
+      { stage: "hearing", pattern: "^Hearing" },
+      { stage: "ended", pattern: "upon adjournment" },
+    ]);
+    const { body } = build({ stages, billStatus: { "2025R1.json": file } })["/tools/bills/2025/hb-1/"];
+    const [main, all] = body
+      .split("See all 3 actions")
+      .map((html) => [...html.matchAll(/class="bill-day">(.*?), 2025</g)].map((m) => m[1]));
+    assert.deepEqual(main, ["Feb. 19", "June 27"]);
+    assert.deepEqual(all, ["Jan. 13", "Feb. 19", "June 27"]);
+    assert.match(body, /The main steps, oldest first/);
+  });
+  it("says vetoed, not died, for a bill the Governor vetoed", () => {
+    const steps = {
+      committee: "2025-02-01",
+      first_chamber: "2025-03-01",
+      second_chamber: "2025-04-01",
+      governor: null,
+    };
+    const history = [{ date: "2025-07-01", chamber: null, text: "Governor vetoed." }];
+    const file = {
+      session: "2025R1",
+      refreshed: "2025-12-25",
+      bills: [bill({}), bill({ bill: "HB2", chamber: null, committee: null, steps, history })],
+    };
+    const pages = build({ billStatus: { "2025R1.json": file } });
+    const status = (n) => pages[`/tools/bills/2025/hb-${n}/`].lead.replace(/<[^>]+>/g, " ");
+    assert.match(status(1), /Died/);
+    assert.match(status(2), /Vetoed/);
+    assert.doesNotMatch(status(2), /[Dd]ied/);
+    const list = pages["/tools/bills/2025/"].body;
+    assert.match(list, /Governor<span class="vh">: vetoed here/);
+    assert.match(list, /Committee<span class="vh">: died here/);
+  });
+  it("says a bill voted down can be voted on again, until the session is over", () => {
+    const stages = buildStages([{ stage: "floor-failed", pattern: "Failed\\.$" }]);
+    const lost = bill({
+      committee: null,
+      history: ["Third reading. Failed.", "Lee served notice of possible reconsideration."].map((text) => ({
+        date: "2027-02-20",
+        chamber: "H",
+        text,
+      })),
+    });
+    const read = (...others) => {
+      const file = { session: "2027R1", refreshed: "2027-03-01", bills: [lost, ...others] };
+      return build({ stages, billStatus: { "2027R1.json": file } })["/tools/bills/2027/hb-1/"];
+    };
+    const open = read(bill({ bill: "HB2", status: "hearing", history: [] }));
+    const during = open.lead;
+    assert.match(open.description, /hasn't become law yet/);
+    assert.match(during, /What's next<\/dt><dd>It can move only if the House agrees to vote on it again\./);
+    assert.doesNotMatch(during, /How it ended|[Dd]ied|didn't become law/);
+    assert.match(read().lead, /How it ended<\/dt><dd>Died on the floor\./);
+    assert.doesNotMatch(read().lead, /What's next/);
+    assert.match(read().description, /didn't become law/);
   });
   it("uses our name for a bill we wrote about", () =>
     assert.equal(
@@ -290,6 +363,24 @@ describe("bill pages: what a bill's records and ours add", () => {
       ["house", "senate"],
     );
   });
+  it("filters the bills sent to Ways and Means, apart from school funding, and tags those that are both", () => {
+    const sent = { history: [{ date: "2025-03-01", chamber: "H", text: "Referred to Ways and Means." }] };
+    const fund = { catch_line: "Raises the State School Fund." };
+    const bills = [
+      bill(sent),
+      bill({ bill: "HB2", ...fund }),
+      bill({ bill: "HB3", ...sent, ...fund }),
+      bill({ bill: "HB4" }),
+    ];
+    const file = { session: "2025R1", refreshed: "2025-12-25", bills };
+    const list = build({ billStatus: { "2025R1.json": file } })["/tools/bills/2025/"].body;
+    assert.match(list, /data-filter="funding" [^>]*>School funding \(2\)/);
+    assert.match(list, /data-filter="ways-means" [^>]*>Went to Ways and Means \(2\)/);
+    const tags = Object.fromEntries(
+      [...list.matchAll(/data-tags="(.*?)".*?hb-(\d)\//g)].map((m) => [m[2], m[1].replace(" house", "")]),
+    );
+    assert.deepEqual(tags, { 1: "ways-means", 2: "funding", 3: "funding ways-means", 4: "house" });
+  });
   it("throws on a quote tagged with a bill that isn't on a list", () =>
     assert.throws(() => build({ quotes: [{ ...quote, bills: ["2025R1-HB9"] }] }), /2025R1-HB9: no such bill/));
 });
@@ -322,9 +413,9 @@ describe("bill pages: the path's steps", () => {
     assert.deepEqual(links, ["first-hearing", "first-deadline", "final-law", "final-stopped"]);
     for (const id of links) assert.match(body, new RegExp(`<section [^>]*id="${id}"`));
   });
-  it("has no Stopped or Past the deadline step once the session is over", () => {
+  it("has no Died or vetoed or Past the deadline step once the session is over", () => {
     const { sideTop, links } = read("law", "stopped");
     assert.deepEqual(links, ["first-hearing", "final-law"]);
-    assert.doesNotMatch(sideTop, /Past the deadline|Stopped<\/span>/);
+    assert.doesNotMatch(sideTop, /Past the deadline|Died or vetoed/);
   });
 });

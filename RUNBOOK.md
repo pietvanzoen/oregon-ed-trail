@@ -124,7 +124,8 @@ with what the list will show and the session's dates; the list replaces it when 
 - **Past the committee deadline:** applies once the session's `first-chamber-deadline-<year>` row in
   `analysis/data/budget_calendar.csv` is no longer `tentative` (the Legislature has adopted the dates).
 - **On the site:** each push rebuilds the bills tracker (`/tools/bills/`): the sessions, a list by step for each and a page per bill. A bill counts as
-  school funding when its summary names the State School Fund or it's in `analysis/bills.csv`.
+  school funding when its summary names the State School Fund or it's in `analysis/bills.csv`; "Went to Ways and Means" reads the
+  bill's history for a referral there, not one planned for later.
 - **Quotes on a bill's page** are the ones whose `bills` list in `analysis/people/quotes_all.jsonl` has the bill's id, such as
   `"bills": ["2025R1-SB141"]`. Add it when an official is clearly talking about that bill; the number alone isn't enough, since
   each session reuses numbers.
@@ -132,7 +133,7 @@ with what the list will show and the session's dates; the list replaces it when 
   topic pages explain, added one at a time on a PR; every other bill shows the Legislature's summary. It is `analysis/bills/<session>-<bill>.md`, such as
   `2025R1-HB2953.md`: a `# short name`, `## In short`, `## What the bill does` and, if any, `## Related bills` (numbers on
   the same session's list, separated by commas). Cite it like any analysis file, from the bill's own text where we have it. Don't say where a live bill is: the page's
-  status box does (STYLE.md, "Bills and proposals"). When the bill stops, put the text in the past ("would have"); the page
+  status box does (STYLE.md, "Bills and proposals"). When the bill dies or is vetoed, put the text in the past ("would have"); the page
   changes its own heading.
 - **Hours:** the tool runs only from 5 p.m. to 6 a.m. Pacific, when the API's use agreement allows a full refresh. A run
   that starts later leaves the file alone, with a warning on the run.

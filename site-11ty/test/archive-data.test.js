@@ -109,12 +109,20 @@ describe("buildRegistry", () => {
         "/tools/bills/2025/hb-1/",
         [
           "Studies schools.",
-          "Stopped: House Committee on Education",
+          "Died: House Committee on Education",
           "Last action June 27, 2025: In committee upon adjournment.",
         ],
       ],
     );
     assert.equal(r.entities["bill:2025R1-HB2"].lines[0], "Our name");
+    const vetoed = {
+      ...bill("HB1"),
+      committee: null,
+      history: [{ date: "2025-07-01", chamber: null, text: "Governor vetoed." }],
+    };
+    const billStatus = { "2025R1.json": { session: "2025R1", bills: [vetoed] } };
+    const [, status] = buildRegistry({ ...base, billStatus }).entities["bill:2025R1-HB1"].lines;
+    assert.equal(status, "Vetoed by the Governor");
   });
   it("finds a bill by number and year, and none when two sessions of a year share the number", () =>
     assert.deepEqual(r.billIds, {

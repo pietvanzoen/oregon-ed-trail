@@ -89,7 +89,7 @@ the State School Fund, and the Legislature adopted $11.36 billion
 [SRC:gov/press/2024-12-02_releases-2025-27-budget.html] [SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1].
 
 Like any other bill, the State School Fund bill has to pass both chambers in the same form before the Governor acts
-on it [SRC:legislature/process/how-an-idea-becomes-law_page.html]. Most bills stop short of that. By our estimate from the
+on it [SRC:legislature/process/how-an-idea-becomes-law_page.html]. Most bills die before that. By our estimate from the
 Legislature's 2025 bill histories, 2,663 of 3,304 House and Senate bills were logged as still in committee or at the
 desk when the session adjourned [DER:bill_stages/bills_2025] [DER:bill_stages/bills_ended_2025]. The desk is the
 station of the House's chief clerk or the Senate's secretary, below each chamber's podium

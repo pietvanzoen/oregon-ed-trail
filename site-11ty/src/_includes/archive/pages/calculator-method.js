@@ -264,7 +264,7 @@ ${renderWeightEffectsTable(f.effects, "method-effects")}`;
 }
 
 /**
- * "How districts are grouped": the student table, and what the summary above the chart names.
+ * "How districts are grouped": the student table, and what the summary below the tables names.
  * @param {{B: string}} f
  */
 export function renderGroupsMarkdown(f) {
@@ -285,7 +285,7 @@ A district's change per student is the change in its formula funding, the state 
 
 The money goes to the district, not to the student. The figures don't show what is spent on any student, or how a district uses its money.
 
-### What the summary at the top of "Who gains and loses" names
+### What the summary at the end of "Who gains and loses" names
 
 After you change a weight or the cap, a list of bullets names what changes for students and for kinds of district. The bullets come from fixed templates filled with the tables' rows, so the same weights and cap always give the same text. The summary shows when any district's change rounds to $1 or more.
 

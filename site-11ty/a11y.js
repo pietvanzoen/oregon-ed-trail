@@ -70,6 +70,15 @@ const STATES = [
       await p.locator("#bill-n", { hasText: "of" }).waitFor();
     },
   ],
+  [
+    BILLS_2025,
+    "bills, the school funding and Ways and Means filters on",
+    async (p) => {
+      await p.click(".bill-filter button[data-filter=funding]");
+      await p.click(".bill-filter button[data-filter=ways-means]");
+      await p.locator("#bill-n", { hasText: "of" }).waitFor();
+    },
+  ],
   // closed on phones; set rather than clicked, which would close it on a wide screen
   [
     BILLS_2025,
