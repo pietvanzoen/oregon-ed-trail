@@ -168,9 +168,9 @@ describe("people", () => {
   it("boxes a person with no profile and marks the page a stub", () => {
     assert.ok(p.stub);
     assert.ok(p.body.includes('<p class="box no-profile">We don\'t have a profile of this person yet.'));
-    assert.equal(p.sourceFile, "analysis/people/people.csv");
+    assert.equal(p.sourceFile[0], "analysis/people/people_notes.csv");
   });
-  it("describes them from people.csv", () =>
+  it("describes them from people_notes.csv", () =>
     assert.equal(
       p.description,
       "Sen. Jo Doe (Democrat, Senate District 5, Salem): Co-chair. Their part in Oregon's school budget, cited.",
@@ -293,6 +293,11 @@ describe("retired pages", () => {
       assert.match(p.body, /This page has been retired\./);
       assert.match(p.body, /<a href="\//);
     });
+  it("/tools/bills/ is a noindex stub that links to the tracker's new address", () => {
+    const p = pages.find((x) => x.url === "/tools/bills/");
+    assert.ok(p.noindex);
+    assert.match(p.body, /<a href="\/bills\/"/);
+  });
   it("/questions/ points to the open research issues on GitHub", () =>
     assert.ok(pages.find((x) => x.id === "questions").body.includes("label%3Aresearch")));
 });
@@ -396,8 +401,8 @@ describe("What's new", () => {
     return pages.find((x) => x.id === "updates").body;
   };
   const LINKED =
-    /→ <a href="\/topics\/a\/#sec" data-card="topic:a">Alpha<\/a>, <a href="\/visuals\/v\/" data-card="visual:v">A chart<\/a>, <a href="\/timeline\/">Timeline<\/a>, <a href="\/tools\/bills\/">Bills tracker<\/a>/;
-  const PAGES = "topics/a.md#sec; visuals/v.json;timeline.md;/tools/bills/";
+    /→ <a href="\/topics\/a\/#sec" data-card="topic:a">Alpha<\/a>, <a href="\/visuals\/v\/" data-card="visual:v">A chart<\/a>, <a href="\/timeline\/">Timeline<\/a>, <a href="\/bills\/">Bills tracker<\/a>/;
+  const PAGES = "topics/a.md#sec; visuals/v.json;timeline.md;/bills/";
   it("links every page a row names, then its pull request", () =>
     assert.match(updatesBody(linked(PAGES)), new RegExp(`${LINKED.source} · <a href="[^"]+/pull/7">#7</a>`)));
   it("links the same pages on the home page's card", () =>
@@ -409,6 +414,8 @@ describe("What's new", () => {
     assert.ok(!updatesBody(linked("")).includes("→"));
     assert.ok(!buildHome(linked("")).html.includes("up-links"));
   });
+  it("sends a row with the bill tracker's old address to the new one", () =>
+    assert.match(updatesBody(linked("/tools/bills/")), /<a href="\/bills\/">Bills tracker<\/a>/));
   it("throws on a page the site doesn't have", () =>
     assert.throws(() => updatesBody(linked("/nope/")), /analysis\/updates\.csv: \/nope\/ has no page/));
 });

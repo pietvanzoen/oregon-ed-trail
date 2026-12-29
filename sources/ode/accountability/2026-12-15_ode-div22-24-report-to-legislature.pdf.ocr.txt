@@ -1,0 +1,2171 @@
+Report to the Oregon
+Legislature: Review of
+Division 22 and 24
+Educational Standards
+Pursuant to Senate Bill 141 (2025)
+December 15, 2026
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+Report to the Oregon
+Legislature: Review of
+Division 22 and 24
+
+Educational Standards
+Pursuant to Senate Bill 141 (2025)
+
+December 15, 2026
+
+| DEPARTMENT OF
+EDUCATION
+
+Oregon achieves... together!
+
+Report to the Oregon Legislature: Review of Division 22 and 24 Educational Standards
+
+Contents
+Introduction .................................................................................................................................. 2
+Problem Statement ....................................................................................................................... 3
+How Division 22 accountability works today .................................................................................................... 4
+How Division 24 accountability works today .................................................................................................... 5
+
+Evidence of the problem ............................................................................................................... 5
+Proposed Solution ......................................................................................................................... 7
+I. Create a new vision for Division 22 ................................................................................................................ 7
+II. Make specific changes to Division 22............................................................................................................ 7
+III. Align reporting so ODE can play a support role, not a compliance role ...................................................... 8
+IV. Modernize Division 24.................................................................................................................................. 9
+
+Next Steps for Legislative Consideration ....................................................................................... 9
+Appendix A .................................................................................................................................... 0
+
+1
+
+Report to the Oregon Legislature: Review of Division 22 and 24 Educational Standards
+
+Introduction
+Through passage of the Education Accountability Act (Senate Bill 141, 2025), Oregon has taken
+bold steps to define and execute a vision of the K-12 system that ensures students leave
+Oregon’s public education system ready to learn, earn, and thrive. Our system, while benefiting
+from dedicated partners, committed families and communities, and students ready and willing
+to meet the challenges of tomorrow, lacks systemic coherence and clear, operable structures.
+This lack of coherence stems in part from outdated regulatory structures, an imbalanced
+oversight approach, and an absence of system-wide outcomes that define, measure, and drive
+local progress. The Oregon Legislature recognized this tension and through Senate Bill 141
+(2025) directed an external review of the State’s foundational educational framework, Divisions
+22 and 24. Division 22 and 24 are the chapters of Oregon Administrative Rule that define
+standards for School Districts and Education Service Districts (ESDs), respectively, representing
+the singular most comprehensive capture of district and ESD requirements.
+The Oregon Department of Education (ODE) proposes a bold path forward for Divisions 22 and
+24 to build greater and more shared accountability, clearer and more outcome-based oversight,
+and stronger, responsive, more data-informed district support. If successful, this bold path for
+Divisions 22 and 24, which represents one component of the broader shift in Oregon’s
+education ecosystem, sets the stage and its necessary conditions for ultimately improving
+student outcomes.
+ODE’s proposal is built from several lines of evidence:
+•
+
+Agency experience. ODE has administered the annual Division 22 assurances process,
+reviewed corrective action plans, and fielded complaints for many years. As a result,
+ODE has firsthand experience with and knowledge of opportunities that exist for
+improvement.
+
+•
+
+SB 141 implementation. ODE’s implementation of SB 141 is already changing what
+Shared Accountability looks like, how ODE holds districts accountable and provides
+support for continuous improvement. Through development and implementation of the
+Oregon Unified Grant Application, adoption of statewide and local Performance Growth
+Targets (PGTs), and refinement and maturation of the existing Continuum of Supports,
+ODE’s evolving approach to shared education accountability reflects a transition from
+programmatic compliance to more holistic, data-informed, district support. Divisions 22
+and 24 have not yet caught up with this shift. These standards still rely on yes-or-no
+assurances that exist separate from the student outcome measures, streamlined
+
+2
+
+Report to the Oregon Legislature: Review of Division 22 and 24 Educational Standards
+
+reporting, and supports SB 141 initiated. Revising these Division 22 and 24 standards is
+the next step toward a more unified, coherent system.
+•
+
+Independent standards review. As directed in SB 141, ODE partnered with the
+Northwest Comprehensive Center (NWCC) to conduct a review of Divisions 22 and 24.
+This review included an analysis of all Division 22 rules, a review of Division 24 rules
+informed by an Oregon Association of Education Service Districts analysis, a survey of
+ODE staff most closely connected to Division 22, 26 interviews and 16 focus groups with
+education partners, communities, families, and students, and a comparison of Oregon
+with 13 other states. In general, the review found that standards have accumulated for
+decades without a process to review, remove, or revisit them; that only about half of
+Division 22 standards directly affect student outcomes, while the rest are mainly
+administrative; that accountability is reactive and relies on unverified district selfreporting; and that many Division 24 standards are outdated or obsolete. 1
+
+•
+
+Stakeholder prioritization. Following completion of the NWCC report, ODE has engaged
+districts, education service districts (ESDs), educators, families, and advocates to review
+the report’s recommendations. These engagements have helped ODE decide which
+changes to prioritize and how best to operationalize these systemic shifts.
+
+This report brings that evidence together and describes ODE’s response to the review’s findings
+and to the Legislature’s charge in SB 141. It describes the problem as ODE sees it, the solution
+set ODE proposes, and actions ODE and the Legislature can each take to realize the full benefit
+of this systemic shift.
+
+Problem Statement
+Across these sources, ODE identifies a primary root cause: Oregon’s K-12 system of
+accountability and support lacks the systemic coherence it needs for districts to best support
+student outcomes. Compliance is spread across many disconnected requirements, and the
+state’s oversight and support for teaching and learning can be experienced as fragmented,
+reactive, and hyper-localized rather than proactive, sustainable, and data-informed. Division 22
+and 24 standards, grant programs and corresponding requirements and conditions, and
+reporting obligations have been added one at a time over decades, each with its own purpose,
+This standards review performed by the Northwest Comprehensive Center includes a legislative report and a
+technical report, published in July 2026. Hereinafter, these reports are collectively referred to as the “NWCC
+Report.” The Legislative Report can be found at:
+https://www.oregon.gov/ode/accountability/Documents/FINAL_Div%2022%2024%20Report.pdf.
+The Technical Report can be found at:
+https://www.oregon.gov/ode/accountability/Documents/FINAL_Div%2022%2024%20Technical%20Report.pdf.
+1
+
+3
+
+Report to the Oregon Legislature: Review of Division 22 and 24 Educational Standards
+
+timeline, compliance measure, and point of contact, but without a shared framework tying
+them to common statewide, student outcomes.
+For districts, this means time spent demonstrating compliance across parallel and sometimes
+duplicative or competing requirements, rather than concentrating resources and focus on
+improving teaching and learning for their students. For the state, it means limited ability to see
+and truly evaluate which requirements, strategies, programs, and investments are helping
+students and where additional or different support or structures are needed.
+
+How Division 22 accountability works today
+Division 22 sets 59 minimum standards for Oregon’s 197 school districts. Together they are
+meant to define the non-negotiable minimum conditions every student can expect within their
+local educational system.
+Each fall, every district reviews its compliance with the Division 22 standards, presents a report
+to its local school board, posts a community report on its website by November 1, and submits
+assurances to ODE, a yearly certification that it meets each standard. For each standard, the
+district either certifies compliance or reports noncompliance with a proposed corrective action
+plan. A district that does not return to compliance by the start of the next school year, or within
+an extension of up to 12 months, risks having a portion of its State School Fund dollars
+withheld. 2
+In practice, this system rests almost entirely on self-certification and self-attestation. Districts
+are presumed compliant until a deficiency is found or a complaint is filed; many deficiencies
+usually surface through complaints. 3 ODE’s own experience, confirmed by the ODE staff
+responsible for each rule (“rule owners”) and the independent review, shows that:
+•
+
+Rule owners documented a persistent gap between what districts assert and what data
+show, notably in health services and substance use prevention.
+
+•
+
+Several standards have no identified point of accountability at ODE after reorganizations
+and federal changes under the Every Student Succeeds Act (ESSA).
+
+•
+
+Only half of rule owners said ODE provides guidance on effective implementation;
+43.8% rated current supports as only “somewhat effective.”
+
+Oregon Department of Education. (n.d.-a). Division 22. Retrieved November 18, 2026, from
+https://www.oregon.gov/ode/rules-and-policies/StateRules/Pages/Division-22.aspx
+2
+
+3
+
+Id.
+
+4
+
+Report to the Oregon Legislature: Review of Division 22 and 24 Educational Standards
+•
+
+A single assurance checkbox often covers a rule with many sub-requirements, such as
+diploma requirements and district curriculum.
+
+How Division 24 accountability works today
+Division 24 sets 29 standards for Oregon’s 19 ESDs. ESDs are the regional infrastructure
+providing special education, school improvement, technology, and professional learning
+support, among other services. For many small and rural districts, they are the only such
+resource. Today, each ESD is held accountable mainly through a local service plan that the
+school districts it serves approve each year, along with an annual report to those districts and
+ODE required by SB 250 (2011). Yet Division 24 has not kept pace with how ESDs operate. It still
+contains governance provisions that statute eliminated as far back as 2011, reporting
+requirements that SB 250 replaced but were never updated in rule, and ratings of ESDs as
+“standard,” “conditionally standard,” or “nonstandard” that cannot meaningfully distinguish
+ESD performance and value. By its rule owners’ own assessment, the current structure gives
+ODE little useful information and does not tie ESD accountability to the outcomes of the
+districts ESDs serve (NWCC, 2026).
+
+Evidence of the problem
+Division 22 sets minimums but does not monitor quality. Division 22 is a minimum set of
+expectations. It asks whether a requirement is in place, not the quality of the actions that meet
+the requirement or how well or consistently it is carried out. NWCC found that 30 of the 59
+standards directly affect student outcomes. Yet for many of these, compliance does not
+correlate to quality, and quality may vary widely from district to district. Therefore, a district
+can certify that a program exists even when it serves students poorly or inconsistently (NWCC,
+2026). Because ODE’s structure for implementing these statutory requirements is built around
+compliance rather than continuous, data-informed support, the state has limited ability to see,
+or to help districts improve, the quality of the very requirements most closely tied to student
+success.
+Accountability runs on parallel tracks. Oregon does have common outcome measures for
+student achievement. Annual statewide assessments anchor state and federal accountability,
+and under SB 141 (2025) the State Board of Education adopted seven statewide Performance
+Growth Targets (PGTs), from K–2 attendance to five-year completion, with each district
+developing local targets aligned to them. 4 But these measures sit beside other accountability
+systems rather than organizing or aligning to them. Division 22 assurances certify compliance
+4
+Oregon Department of Education. (n.d.-b). Performance growth targets. Retrieved November 19, 2026, from
+https://www.oregon.gov/ode/accountability/pages/pgtresources.aspx
+
+5
+
+Report to the Oregon Legislature: Review of Division 22 and 24 Educational Standards
+
+without reference to student outcomes, and many of ODE’s grant-in-aid programs each define
+their own outcomes, measurements, and reporting requirements. Student Investment Account
+(SIA) grantees, for example, set separate longitudinal performance growth targets until ODE
+paused new target years in 2025 to align with SB 141. 5 Districts report to several systems that
+do not add up to a unified, coherent picture of student success.
+Individual grant programs limit flexibility and create fragmentation. ODE currently administers
+a substantial number of grant programs and individual agreements that are related to, but do
+not directly align with, a relatively small number of statewide student outcomes. While each
+grant program may serve a distinct purpose, recipients often interact with multiple funding
+streams simultaneously, creating layered administrative responsibilities and leading to
+inefficiency and duplication. This approach increases burden, contributes to systemic
+incoherence, and over-prioritizes regulatory compliance instead of outcome-based
+performance evaluation and holistic, responsive improvement support.
+Division 22 rests on two layers of law. ORS 327.103 directs the State Board of Education to set
+minimum standards for districts. Over the years, the Legislature has also passed individual
+statutes that require specific programs, plans, or policies. Many Division 22 standards exist to
+turn these statutory mandates into rules that districts certify each year. While each statute was
+written in good faith to address a real need, in aggregate they have added requirements one at
+a time, without demonstration of proof of concept, intentional alignment to evidence-based
+best practice, or a shared framework or a process for review. Over time, this approach has
+steadily narrowed districts’ discretion over time and money. Because Division 22 largely
+implements statute rather than creating these requirements organically, the changes this
+report proposes cannot be made through rulemaking alone. If a standard were removed from
+Division 22 or relocated while the underlying statute stayed in place, districts would still have to
+meet the requirement; it would simply drop out of the state’s view. For the proposed changes
+to work, the Legislature and ODE must update statute and rule together, and the governance
+process proposed in Section II would apply the same criteria to new legislation, prior to passage
+and adoption as a rule under Division 22.
+
+Oregon Department of Education. (2026). The Student Investment Account: 2026 legislative report.
+https://www.oregon.gov/ode/StudentSuccess/Documents/2026SIALegislativeReport.pdf
+
+5
+
+6
+
+Report to the Oregon Legislature: Review of Division 22 and 24 Educational Standards
+
+Proposed Solution
+ODE proposes a four-part solution set that addresses the root cause and the evidence above.
+The guiding principle is to separate what every student must be guaranteed from what every
+school should keep improving, and to hold each to the right kind of accountability.
+
+I. Create a new vision for Division 22
+Division 22 should serve as the non-negotiable minimum conditions for Oregon schools,
+distinct from broader long-term goals for student success. Setting this vision requires defining
+three core concepts:
+1. Non-negotiable minimum conditions every Oregon student should experience (e.g.,
+required instructional time, graduation requirements, licensed educators, safe facilities,
+and special education and English learner services).
+2. System coherence and how it is put into practice: which components must be in place,
+and which are essential to success but can be implemented on a spectrum with
+continuous improvement.
+3. Clear roles and responsibilities for the Legislature, ODE, ESDs, districts, and schools.
+The revised Division 22 will set the floor, not the ceiling. It will contain only the non-negotiable
+minimum conditions and the core operational and reporting requirements every district must
+meet. Improvement above that floor will be driven by the frameworks and structures Division
+22 works alongside, including Oregon’s five Student Success Priorities, the Continuum of
+Supports, the Oregon Unified Grant Application, and the statewide PGTs.
+
+II. Make specific changes to Division 22
+Authorize a standards review and governance process in statute. Without a structured,
+recurring, and predictable process to evaluate whether existing standards still serve their
+purpose or whether new ones advance student progress and success and therefore belong in
+Division 22, standards have piled up over decades. The new process will:
+•
+
+Set clear criteria for adding, revising, consolidating, relocating, or removing standards.
+
+•
+
+Retain only measurable standards that can be checked as yes-or-no and represent nonnegotiable minimum conditions. Examples include instructional time, graduation
+requirements, educator licensure, facility and athletic safety, student records, special
+education, and English learner services. Protections for safety, civil rights, and access
+remain in place. Peer states support this approach: required instructional time, special
+7
+
+Report to the Oregon Legislature: Review of Division 22 and 24 Educational Standards
+
+education, and personnel rules appear with similar requirements in all five comparison
+states.
+•
+
+Consider criteria such as student outcomes, evidence, feasibility, measurability, cost and
+burden, and equity impact.
+
+•
+
+Apply to new bills that affect standards before they pass, with regular periodic reviews
+to keep the system sustainable and current.
+
+•
+
+Include districts of all sizes and regions, educators, ESDs, families, and school boards,
+especially those with the operational and practical expertise to identify gaps in systemic
+coherence.
+
+III. Align reporting so ODE can play a support role, not a compliance role
+Create an integrated school quality framework. Standards that leave Division 22 because they
+describe quality on a continuum, such as school climate, family engagement, and instructional
+leadership, would move into a school quality framework aligned with the five Student Success
+Priorities. An example four-level rubric (Beginning to Exemplary) developed during the
+standards review offers a starting point. 6 This framework should be integrated into existing
+mechanisms rather than representing a new, stand-alone framework to be utilized on a
+separate track by school districts.
+Supplement yes-or-no assurances with an annual quality report, based on the school quality
+framework, to the local school board. In addition to the yearly assurance of compliance with
+Division 22, each district would present an annual report to its local board using a shared rubric.
+This would supplement the current checkbox certification with evidence-based reflection. It
+would build on existing mechanisms, including SB 141 performance growth targets and the
+Continuum of Supports.
+Align grant and funding structures with target outcomes. ODE will examine its grant and
+funding structures so that oversight, support, and accountability is outcome-focused and
+informed by progress toward statewide PGTs rather than individual program-specific measures.
+This examination, already underway, will consider whether consolidating grants would increase
+efficiency and enable accelerated progress toward improving student outcomes.
+
+6
+
+This example rubric can be found in the NWCC Report, Appendix F.
+
+8
+
+Report to the Oregon Legislature: Review of Division 22 and 24 Educational Standards
+
+IV. Modernize Division 24
+To bring Division 24 in line with how ESDs serve districts today and connect ESD accountability
+to district and student outcomes, ODE proposes to:
+•
+
+Remove obsolete provisions, including the boundary board function, the review of
+school district operations (inactive since 2008), and the 20-year audit retention
+requirement. Basic yes-or-no requirements stay, such as governance and public
+meetings, superintendent licensure, audit compliance, special education obligations,
+facility safety, and the SB 250 annual report.
+
+•
+
+Make the local service plan (LSP) the ESD accountability instrument: a two-year
+performance agreement with the districts the ESD serves that defines services, intended
+outcomes, performance measures, and how resources align to approved services.
+
+•
+
+Have the districts each ESD serves evaluate its services on responsiveness, quality, and
+capacity building, with results informing the next plan.
+
+•
+
+Move to a two-year LSP cycle aligned with the state budget, with a midpoint review.
+This requires targeted changes to ORS 334.175.
+
+•
+
+Clarify ODE and ESD roles, including how ESD regional services align with ODE’s
+Continuum of Supports, so support reaches districts without duplication or gaps (NWCC,
+2026).
+
+Next Steps for Legislative Consideration
+Success requires durable and aligned decision-making, intentional design, and coordinated
+action by ODE, the Oregon Legislature, and education partners. This work should be sequenced
+so that statute and rule change together, and implementation of this work as one part of the
+broader shift within Oregon’s education ecosystem is designed and executed with integrity and
+fidelity.
+Under the Legislature’s leadership, Senate Bill 141 (2025) established the vision and direction of
+this shift. Directing this review, and ODE’s study of opportunities to streamline district reporting
+and consolidate grant programs, recognized the collective opportunity to not only re-envision
+and evolve our K-12 education system, but to take collective action to make that vision a
+reality.
+ODE will reset Division 22 as one component of a coherent system of school accountability and
+support, establishing the non-negotiable minimum conditions every student should experience.
+At the same time, ODE will shift its organizational posture from compliance to support.
+9
+
+Report to the Oregon Legislature: Review of Division 22 and 24 Educational Standards
+
+What the Legislature should consider
+•
+
+Revise statutory requirements that drive Division 22 so rule and statute change
+together and district burden actually falls.
+
+•
+
+Define the Division 22 governance process in statute and begin a sunset review in
+2027, with any new proposed legislation affecting district or ESD standards screened
+against the criteria before passage.
+
+•
+
+Amend ORS 334.175 to allow a two-year ESD local service plan cycle aligned with the
+state budget.
+
+•
+
+Consolidate and direct funding streams toward shared statewide student outcomes
+aligned with statewide Performance Growth Targets, so that state funding, oversight,
+and support aligns to priority-focused, outcome-based evaluation rather than parallel,
+programmatic, or one-time compliance systems.
+
+Taken together, these steps provide districts a clear floor, a shared picture of quality, and a
+state partner focused on improvement. As educators, families, and partners across the state
+have made clear, Oregon’s students do not need a more complicated system; they need a more
+coherent one.
+
+10
+
+Appendix A
+High-Quality Learning Experiences for All Students
+Rule Number
+& Title
+
+Summary
+
+Outcome Binary
+
+Essential
+
+Determination
+
+Rationale / next step
+Credential every student
+earns; set by statute;
+credits verifiable in
+transcripts.
+Diploma pathway for
+students with disabilities;
+statutory; award is
+verifiable.
+Alternate Credential; set
+by statute; credits
+verifiable in transcripts.
+Credential pathway;
+award is verifiable.
+
+581-022-2000
+Diploma
+Requirements
+
+All requirements for a standard
+diploma.
+
+Yes
+
+Yes
+
+Yes
+
+Retain
+
+581-022-2010
+Modified
+Diploma
+
+All requirements for the Modified
+Diploma.
+
+Yes
+
+Yes
+
+Yes
+
+Retain
+
+581-022-2015
+Extended
+Diploma
+581-022-2020
+Certificate of
+Attendance
+581-022-2050
+Human
+Sexuality
+Education
+
+All requirements for the Extended
+Diploma.
+
+Yes
+
+Yes
+
+Yes
+
+Retain
+
+All requirements for the Certificate of
+Attendance.
+
+Yes
+
+Yes
+
+Yes
+
+Retain
+
+Districts must plan for and implement
+a K-12 comprehensive sexuality
+education program that meets the
+Health Education Standards, including
+providing instruction on child abuse
+prevention, healthy relationships, and
+healthy sexuality.
+Districts must have a K–12 Career
+Education plan developed in
+conjunction with the Comprehensive
+School Counseling Program and
+embedded within the district’s overall
+curriculum.
+
+Yes
+
+Yes
+
+Yes
+
+Retain
+
+Statutory health and
+safety education. Yes/no
+test: K-12 plan adopted
+and required instruction
+delivered each grade.
+
+Yes
+
+No
+
+No
+
+Relocate
+
+Consider moving to
+quality framework rubric
+
+581-022-2055
+Career
+Education
+
+Report to the Oregon Legislature: Review of Division 22 and 24 Educational Standards
+
+581-022-2263
+Physical
+Education
+Requirements
+
+581-022-2340
+Media
+Programs
+
+Grade level time requirements for PE
+instruction.
+● K-5 requirement: 150 minutes/week
+(4 day week = 120 minutes). Students
+shall participate in PE instruction each
+week throughout the entire school
+year.
+● 6-8 requirement: 150
+minutes/week, averaged over the
+course of the entire school year (4 day
+week = 120 minutes average). Must
+be taught by a licensed PE teacher.
+Districts must provide a coordinated
+K-12 media program: adopt goals for
+media instruction and support
+services; provide facilities, materials,
+equipment, and services; assign
+certificated media specialists and
+other staff to develop and supervise
+media services; and evaluate district
+and school programs. Each school
+must have an organized media center
+supervised by appropriate certificated
+personnel, with instruction in locating,
+using, and analyzing media. Whether
+staffing is appropriate is judged on six
+factors: program goals, schools and
+students served, access, staff
+certification and training, variance
+from statewide practice, and effect on
+instructional goals.
+
+Yes
+
+Yes
+
+Yes
+
+Retain
+
+Statutory weekly PE
+minutes; verifiable. Fold
+PE data reporting (2265)
+into this rule's
+verification.
+
+Yes
+
+No
+
+No
+
+Relocate
+
+Rule judges staffing
+appropriateness on six
+factors: a subjective
+quality determination.
+Consider moving to
+quality framework rubric
+
+1
+
+Report to the Oregon Legislature: Review of Division 22 and 24 Educational Standards
+
+581-022-2350
+Independent
+Adoptions of
+Instructional
+Materials
+
+581-022-2355
+Instructional
+Materials
+Adoption
+581-022-2360
+Postponement
+of Purchase of
+State-Adopted
+Instructional
+Materials
+581-022-2440
+Teacher
+Training
+Related to
+Dyslexia
+
+Requirements for conducting an
+independent adoption of instructional
+materials. Districts that use digital
+content as core curriculum for a
+course of study or any part thereof
+must complete an independent
+adoption of the digital instructional
+materials.
+Districts must follow the adoption
+cycle established by the State Board of
+Education and provide free and
+appropriate instructional materials
+that meet the NIMAS guidelines.
+Postponement of instructional
+materials adoption, based on the state
+adoption cycle, requires an
+application to the State.
+
+Yes
+
+Yes
+
+Yes
+
+Consolidate
+
+Overlaps 2355 and 2360.
+Consider merging into
+one instructional
+materials adoption rule.
+
+Yes
+
+Yes
+
+Yes
+
+Consolidate
+
+Anchor rule for a merged
+instructional materials
+adoption rule (2350,
+2355, 2360).
+
+No
+
+Yes
+
+Yes
+
+Consolidate
+
+School districts must ensure that at
+least one kindergarten through grade
+five teacher in each kindergarten
+through grade five school has received
+training related to dyslexia. The
+training must be from the
+Department’s approved list. A waiver
+may be obtained using the process
+outlined in OAR 581‐002‐1810.
+
+Yes
+
+Yes
+
+Yes
+
+Retain
+
+Implements ORS 337.120
+but is procedural.
+Consider folding into a
+merged instructional
+materials adoption rule
+with 2350 and 2355.
+Statutory; tied to early
+literacy targets; high
+compliance with clear
+approved list.
+
+2
+
+Report to the Oregon Legislature: Review of Division 22 and 24 Educational Standards
+
+581-022-2500
+Programs and
+Services for
+TAG Students
+
+581-022-2505
+Alternative
+Education
+Programs
+
+Written plan required. Must include
+identification process, services,
+district philosophy and goals,
+description of nature of services to
+meet goals, and evaluation plan.
+Districts must post the plan on their
+district website using the template
+provided by ODE. Student plans must
+address level and rate of learning.
+District TAG contact information must
+be reported to ODE annually. Other
+rule requirements defined.
+Policies and procedures relative to
+alternative education programs
+(district operated and private
+contracted).
+
+Yes
+
+No
+
+Yes
+
+Revise
+
+TAG services required by
+statute. Keep binary
+elements (plan adopted
+and posted, contact
+reported); merge 2325
+and 2330 here.
+
+Yes
+
+Yes
+
+Yes
+
+Retain
+
+Rule is mostly binary
+documentation
+(registration, IEP
+compliance, annual
+evaluation) under ORS
+336.615-665.
+
+Outcome Binary
+
+Essential
+
+Determination
+
+Rationale / next step
+Credit requirement
+domain; credit earned or
+not. Could be grouped
+with diploma rules (2000)
+in a rewrite.
+Keep required content
+areas as a binary floor.
+Consider moving
+curriculum quality to
+
+Aligned and Focused Educational Systems
+Rule Number
+& Title
+
+Summary
+
+581-022-2025
+Credit Options
+
+Elective or content credit may be
+earned based on mastery of
+recognized standards, competencies
+and skills.
+
+Yes
+
+Yes
+
+Yes
+
+Retain
+
+*581-022-2030
+District
+Curriculum
+
+Outlines all required components of a
+district’s planned K–12 instructional
+program.
+
+Yes
+
+No
+
+Yes
+
+Revise
+
+3
+
+Report to the Oregon Legislature: Review of Division 22 and 24 Educational Standards
+
+school quality framework
+rubric.
+581-022-2035
+Standard
+Curriculum
+
+581-022-2060
+Comprehensive
+School
+Counseling
+
+581-022-2100
+Administration
+of State
+Assessments
+
+Defines standard curriculum as the
+instructional materials adopted under
+581-022-2355 on the State Board
+subject-matter cycle (581-011-0165).
+Covers English language arts, math,
+science, English language proficiency,
+health, and social sciences.
+Comprehensive district and school
+counseling program at each school
+based on Oregon’s Framework for
+Comprehensive School Counseling
+Programs to support the academic,
+career, social-emotional and
+community involvement development
+of every student. Education and
+career plan and profile for all students
+in grades 7-12, that builds upon itself
+each year. Annual review of the
+district and each schools’
+comprehensive counseling program.
+Definitions and policies related to Test
+Administration.
+
+No
+
+Yes
+
+Yes
+
+Consolidate
+
+Definition only,
+implementing ORS
+337.050. Fold into the
+merged instructional
+materials adoption rule
+(2350, 2355, 2360).
+
+Yes
+
+No
+
+No
+
+Relocate
+
+Program quality is a
+spectrum. Consider
+adding to school quality
+framework rubric.
+
+No
+
+No
+
+Yes
+
+Flag for Legislature Not a district quality
+floor, but it carries out
+ORS 329.485 and is the
+legal basis for the Test
+Administration Manual.
+Recommend the
+Legislature place in a
+separate assessmentadministration rule rather
+than repeal.
+
+4
+
+Report to the Oregon Legislature: Review of Division 22 and 24 Educational Standards
+
+581-022-2110
+Exception of
+Students with
+Disabilities
+from State
+Assessments
+581-022-2115
+Assessment of
+Essential Skills
+
+581-022-2120
+Essential Skill
+Assessments
+for English
+Language
+Learners
+581-022-2130
+Community
+Informed
+Information
+Gathering
+Process at
+Kindergarten
+
+Applies to students with disabilities
+with an IEP or a Section 504 plan.
+States that a public entity cannot
+exempt a student from state testing,
+unless the parent has made a request
+for exemption.
+Policies governing the Assessment of
+Essential Skills, including diploma
+requirements and local performance
+assessments. One work sample per
+grade must be provided to students in
+grades 3-8 and one offered in high
+school, using Official State Scoring
+Guides, in the following areas: writing,
+speaking, math problem-solving, and
+scientific inquiry; or, comparable
+measure adopted by the district. Also
+defines Assessment of Essential Skills
+Review Panel (AESRP)
+policies/practices.
+Districts must adopt a policy
+delineating whether a student may
+demonstrate proficiency in the
+student’s language of origin.
+
+No
+
+Yes
+
+Yes
+
+Consolidate
+
+One-sentence protection
+under ORS 329.485 and
+659.850. Move with 2100
+into the assessmentadministration rule.
+
+No
+
+No
+
+Yes
+
+Further analysis
+
+Essential Skills graduation
+requirement is waived
+through the end of 202728 (2115(22), cited in
+2120(4)).
+
+Yes
+
+Yes
+
+Yes
+
+Further analysis
+
+Policy requirement is
+waived through 2027-28
+with 2115. Follows the
+outcome for 2115.
+
+Volunteer school districts will pilot a
+Family Conversation where an
+educator and family meet at the start
+of kindergarten. The ultimate goal is
+to begin the process of developing
+meaningful relationships between
+educators and families while also
+collecting information about
+
+No
+
+No
+
+No
+
+Remove
+
+Current text makes this
+an ODE duty; districts act
+only once ODE finds the
+process scalable. Not a
+district standard. Can
+appear as a practice in
+school quality framework
+rubric.
+
+5
+
+Report to the Oregon Legislature: Review of Division 22 and 24 Educational Standards
+
+581-022-2250
+District
+Improvement
+Plan
+
+581-0222260(3)
+Records and
+Reports:
+student
+education
+records
+581-0222260(1),(2),(4)
+Records and
+Reports: state
+reports, activity
+funds, ESD
+review
+581-022-2265
+Report on PE
+Data
+
+children’s experiences prior to
+kindergarten to address programs and
+policy at all levels.
+Definitions and guidelines for
+requirements for district CIP. Must be
+done once every 4 years, unless there
+are substantial changes, which are
+defined in the Standard. Community
+input and evaluation of the plan are
+critical components.
+Section (3): maintain education
+records of students under OAR 581021-0210 through 581-021-0440.
+
+No
+
+No
+
+Yes
+
+Flag for Legislature Implements ORS 329.095.
+Planning quality is a
+spectrum; recommend
+the statute point to the
+annual school quality
+report instead.
+
+Yes
+
+Yes
+
+Yes
+
+Consolidate
+
+Sections (1), (2) and (4): file the
+records and reports ODE requires; set
+purposes and the student role for
+student activity funds; cooperate with
+the ESD annual review of district
+operations.
+
+No
+
+No
+
+No
+
+Remove
+
+Provide data to ODE annually on PE
+minutes, as well as physical capacity
+and facilities.
+
+No
+
+Yes
+
+Yes
+
+No
+
+No
+
+Yes
+
+581-022-2300
+Outlines methods of verifying
+Standardization compliance with Division 22
+standards.
+
+6
+
+Split from 2260. A binary
+floor (student records
+and privacy), but it only
+points to OAR 581-0210210 to 0440. Replace
+with a cross-reference.
+
+Split from 2260.
+Reporting duties are set
+elsewhere; activity-fund
+policy is fiscal, not
+student-facing; section
+(4) ties districts to the
+ESD review in 581-0240228, inactive since 2008.
+Relocate
+Reporting only, required
+by ORS 329.498. Move to
+quality framework rubric;
+PE minutes still verified
+under 2263.
+Flag for Legislature Not a standard, but it
+carries out ORS 327.158
+and holds ODE authority
+to declare a district
+
+Report to the Oregon Legislature: Review of Division 22 and 24 Educational Standards
+
+581-022-2305
+District
+Assurances of
+Compliance
+with Public
+School
+Standards
+581-022-2315
+Special
+Education for
+Children with
+Disabilities
+581-022-2320
+Required
+Instructional
+Time
+
+Requirements for annual Division 22
+Standards assurances process: make
+report to board in September or
+October, report to ODE by November
+15, post community report on district
+website.
+
+No
+
+Yes
+
+No
+
+Remove
+
+Mandates a district provide an
+educational program to serve eligible
+students with disabilities in
+accordance with all applicable OARs.
+
+Yes
+
+Yes
+
+Yes
+
+Consolidate
+
+Requirements for instructional time in
+grades K-12: Grade 12 — 966 hours;
+Grades 9–11 — 990 hours; and Grades
+K–8 — 900 hours.
+
+Yes
+
+Yes
+
+Yes
+
+Retain
+
+581-022-2323
+Preserving
+Student
+Instructional
+Time
+
+As of April 16, 2026, districts may not
+further reduce scheduled student
+instructional time (bell to bell) in
+2026-27. Districts that cut time in
+2025-26, or planned cuts for 2026-27,
+must restore it to at least planned
+2024-25 levels by the start of 2027-28
+and submit a restoration plan to ODE
+for approval. Districts that do not
+restore must publicize their
+justification.
+
+Yes
+
+Yes
+
+Yes
+
+Consolidate
+
+7
+
+nonstandard. Ask the
+Legislature to move it
+into the new monitoring
+and enforcement rule
+(Rec. 4) rather than
+repeal.
+Nov. 1 board report and
+Nov. 15 ODE report
+replaced by the annual
+school quality report.
+Keep 2305(2), maintain
+evidence of compliance,
+in the monitoring rule.
+Floor is required by IDEA
+and Division 15 and
+monitored there. Keep a
+one-line cross-reference.
+Keep with confidence:
+92% of students
+districtwide and 80% per
+school scheduled for the
+minimum hours.
+Time-limited companion
+to 2320 under Executive
+Order 26-06. Binary: time
+not reduced, restored by
+2027-28, plan approved.
+Fold into 2320.
+
+Report to the Oregon Legislature: Review of Division 22 and 24 Educational Standards
+
+581-022-2325
+Identification
+of Academically
+Talented and
+Intellectually
+Gifted Students
+581-022-2335
+Daily Class Size
+581-022-2400
+Personnel
+581-022-2445
+Universal
+Screenings for
+Risk Factors of
+Dyslexia
+
+Requirements for TAG identification.
+Use of local norms and percentile
+thresholds are determined at the
+district-level. Person who is
+responsible for identification must be
+trained in accordance with the
+identification requirements.
+Must maintain class sizes that
+promote effective practices consistent
+with expected outcomes.
+
+Yes
+
+Yes
+
+Yes
+
+Consolidate
+
+Consider merging into a
+single TAG rule with 2500
+and 2330.
+
+Yes
+
+No
+
+No
+
+Relocate
+
+All teachers, specialists and
+administrators employed must be
+licensed
+School districts must universally
+screen for risk factors of dyslexia in
+kindergarten, and for students
+entering Oregon schools for the first
+time in first grade, using a screening
+test that is on the Department’s
+approved list. Districts may select a
+tool not on the approved list through
+a petition process outlined in the rule.
+If a student shows risk factors for
+reading difficulties, school districts
+must screen for a family history of
+difficulty in learning to read.
+
+Yes
+
+Yes
+
+Yes
+
+Retain
+
+No numeric threshold.
+Consider moving to
+school quality framework
+rubric.
+Keep; educator is
+licensed or not.
+
+Yes
+
+Yes
+
+Yes
+
+Retain
+
+Statutory; tied to grade 3
+reading targets;
+verifiable.
+
+Essential
+
+Determination
+
+Rationale / next step
+
+Safe & Inclusive Schools
+Rule Number
+& Title
+
+Summary
+
+Outcome Binary
+
+8
+
+Report to the Oregon Legislature: Review of Division 22 and 24 Educational Standards
+
+581-022-2045
+Substance Use
+Prevention and
+Intervention
+Plan
+
+*Updated requirements for 2024-25:
+Requires a written comprehensive
+plan for substance use prevention and
+intervention. Includes K-12 substance
+use prevention education that meets
+the Health Education Standards;
+requires a minimum of 1 ODE Opioid
+Prevention Education lesson in grades
+6, 7, and 8 and once in High School.
+The plan must also include: school
+policies and procedures on substance
+use; resources and referral processes;
+and training and procedures for staff.
+School Boards must adopt policies on
+Child Abuse Reporting. Outlines all
+requirements that the policy must
+include.
+
+Yes
+
+Yes
+
+Yes
+
+Retain
+
+Health and safety
+education. Rule owners
+report a gap between
+assurances and data:
+verify plan and lessons
+delivered.
+
+Yes
+
+Yes
+
+Yes
+
+Retain
+
+581-022-2210
+Anabolic
+Steroids and
+Performance
+Enhancing
+Substances
+
+Includes training requirements for
+coaches and athletic directors and
+utilization of evidence-based
+programs, e.g. ATLAS and ATHENA.
+
+Yes
+
+Yes
+
+Yes
+
+Retain
+
+581-022-2215
+Safety of
+School Sports–
+Concussions
+
+Definitions and policies for athletic
+participation, including training
+requirements.
+
+Yes
+
+Yes
+
+Yes
+
+Retain
+
+581-022-2220
+Health Services
+
+Policies/practices that govern district
+health programs and services.
+
+Yes
+
+No
+
+Yes
+
+Revise
+
+Implements ORS
+339.370-339.388. Binary:
+board policy adopted,
+designee posted in each
+building, annual training
+for staff and parents.
+Implements ORS 342.721
+and 342.726. Binary:
+evidence-based program
+in use and coaches
+trained every 4 years.
+Could be grouped with
+2215 as athletic safety.
+Rule already has binary
+tests (coach list, annual
+training, tracking system,
+same-day removal) under
+ORS 336.485. The gap is
+verification, not rule text.
+Keep binary elements
+(communicable disease
+
+581-022-2205
+Policies on
+Reporting of
+Child Abuse
+
+9
+
+Report to the Oregon Legislature: Review of Division 22 and 24 Educational Standards
+
+581-022-2223
+Healthy and
+Safe Schools
+Plan
+581-022-2225
+Emergency
+Plans and
+Safety
+Programs
+581-022-2230
+Asbestos
+Management
+Plans
+581-022-2267
+Annual Report
+
+Requires districts to have a
+prevention-oriented health services
+plan for all students that includes: ● a
+school-level communicable disease
+prevention and response plan
+● services for all students, including
+those who are medically fragile,
+complex, and nursing dependent
+● a process to assess student health
+needs, including availability of a nurse
+for assessment
+● guidelines for the management of
+students’ health needs across their
+school day, including in transit to and
+during school-sponsored activities
+Regulations for establishing and
+updating HASS Plans, annual
+statements/final test results re: lead
+in water tested as per ODE schedule
+outlined in the HASS plan.
+Requirements for Emergency and
+Safety Plan, which includes staff and
+student safety training. Procedure for
+Accident Reports. Required drills for
+fire, earthquake, lockdown, lockout,
+shelter in place, and evacuation.
+Asbestos Management Plan
+requirements. Training requirement
+for custodial and maintenance staffOSHA.
+Public education programs must
+submit an annual report completed
+via the ODE Restraint and Seclusion
+
+plan, nurse access,
+services for medically
+fragile students).
+
+Yes
+
+Yes
+
+Yes
+
+Retain
+
+Yes
+
+Yes
+
+Yes
+
+Retain
+
+Yes
+
+Yes
+
+No
+
+Consolidate
+
+Yes
+
+Yes
+
+Yes
+
+Retain
+
+10
+
+Implements ORS 332.331
+and 332.334. Binary:
+required fixtures tested
+on the 6-year cycle and
+annual statement issued.
+Implements ORS 339.405
+and 339.408. Binary: drills
+held (fire monthly,
+earthquake twice yearly,
+more in tsunami zones)
+and safety plan
+maintained.
+Enforced under federal
+AHERA. Replace with a
+cross-reference.
+Statutory transparency
+on a high-harm practice;
+near-universal reporting
+
+Report to the Oregon Legislature: Review of Division 22 and 24 Educational Standards
+
+on Restraint
+and Seclusion
+581-022-2308
+Agreements
+Entered Into
+with Voluntary
+Organizations
+
+581-022-2310
+Equal
+Education
+Opportunities
+581-022-2312
+Every Student
+Belongs
+
+581-022-2345
+Auxiliary
+Services
+581-022-2430
+Fingerprinting
+of Subject
+Individuals in
+
+Incidents Data Collection and the ODE
+Seclusion Rooms Data Collection.
+Reports must be available at the local
+level, including on the district website.
+Requires adoption of a policy
+governing participation in a voluntary
+organization that administers
+interscholastic activities. Voluntary
+organization must adopt and
+implement policies prohibiting
+discrimination, maintain a complaint
+process with sanctions, and
+administer an annual survey.
+Policies regarding Equal Opportunity
+and prohibition of harassment,
+intimidation, bullying, and
+cyberbullying
+Requires adoption of a policy that
+(among other things) prohibits the use
+or display of hate symbols, establishes
+procedures for addressing bias
+incidents. Districts that sponsor public
+charter schools are also assuring their
+charter schools have adopted the
+appropriate policy.
+Compliance with statute and rules
+regarding transportation, food,
+custodial, facilities, equipment and
+materials services.
+Compliance with OAR 581-021-0511
+
+through ODE data
+collection.
+No
+
+Yes
+
+Yes
+
+Consolidate
+
+Implements ORS 659.850,
+as do 2310 and 2312.
+Merge into one
+nondiscrimination rule.
+
+Yes
+
+No
+
+Yes
+
+Revise
+
+Yes
+
+No
+
+Yes
+
+Revise
+
+Civil rights floor. Update
+to current
+nondiscrimination law;
+keep policy elements
+binary.
+Keep binary policy
+elements (hate symbols,
+bias incident procedure);
+move belonging to
+quality framework rubric
+
+No
+
+No
+
+No
+
+Remove
+
+Yes
+
+Yes
+
+No
+
+Consolidate
+
+11
+
+Transportation and food
+services are governed by
+other rules and federal
+programs.
+Rule only points to OAR
+581-021-0511. Replace
+with a cross-reference.
+
+Report to the Oregon Legislature: Review of Division 22 and 24 Educational Standards
+
+Positions Not
+Requiring
+Licensure as
+Teachers,
+Administrators,
+Personnel
+Specialists,
+School Nurses
+581-022-2510
+Suicide
+Prevention
+Plan
+
+581-022-2515
+Menstrual
+Dignity for
+Students
+
+Requires adoption of a policy and plan
+for suicide prevention for students in
+K-12. The plan must include:
+1. Procedures for prevention,
+intervention, postvention, and reentry
+into school after an event.
+2. Identified school/district designee
+and flowchart for referrals
+3. Procedure to request a review of
+response.
+4. Equity and racial equity centered
+procedures to support youth who are
+at high risk of suicide, specifically
+youth from historically and currently
+underserved communities
+5. Staff training plan in suicide
+prevention
+6. Plans must be publicly available and
+posted on district website.
+Requires free and accessible
+menstrual products (tampons and
+pads) in every school bathroom K-12,
+instructions on use of menstrual
+products within bathrooms, and
+Menstrual Health education in the
+
+Yes
+
+Yes
+
+Yes
+
+Retain
+
+Statutory; well
+supported; plan adopted
+and posted is verifiable.
+
+Yes
+
+Yes
+
+Yes
+
+Consolidate
+
+Rule only points to ORS
+326.545 and OAR 581021-0590 and 0593.
+Replace with a crossreference.
+
+12
+
+Report to the Oregon Legislature: Review of Division 22 and 24 Educational Standards
+
+classroom as part of the health and
+sexuality education program.
+
+Engaged Partners and Communities
+Rule Number
+& Title
+
+Summary
+
+Outcome Binary
+
+Essential
+
+Determination
+
+Rationale / next step
+Credential set by statute;
+verifiable. Could be
+grouped with diploma
+rules (2000) in a rewrite.
+Reporting only; report
+cards also required by
+ESSA. Consider moving to
+school quality framework
+rubric
+
+581-022-2005
+Veterans
+Diploma
+
+Basic information regarding the
+requirement to offer Veterans
+Diploma.
+
+Yes
+
+Yes
+
+Yes
+
+Retain
+
+581-022-2255
+School and
+District
+Performance
+Report Criteria
+
+Definitions and required components
+of state-provided district and school
+report cards. School districts must
+make a copy of the state-provided
+district and school report available to
+parent(s) or guardian(s) by 1/15. They
+may be mailed, sent electronically, or
+posted on the school or district
+website.
+Includes requirements that districts
+establish proficiency-related
+assessment and grading systems.
+Requires that information on
+academic progress be reported to
+both teachers and parents or
+guardians.
+
+No
+
+Yes
+
+Yes
+
+Relocate
+
+Yes
+
+No
+
+Yes
+
+Revise
+
+Requires that districts establish a
+committee composed of parents,
+employees, students and community
+members to be selected by the school
+board and superintendent; outlines
+
+No
+
+Yes
+
+Yes
+
+Relocate
+
+581-022-2270
+Individual
+Student
+Assessment,
+Recordkeeping
+and Reporting
+581-022-2307
+Educational
+Equity Advisory
+Committees
+
+13
+
+Keep the binary parts:
+annual diploma-progress
+report to parents in
+grades 9-12 (section 4)
+and an adopted grading
+system. Consider moving
+the rest to the school
+quality framework.
+Committee exists or not,
+but impact is indirect.
+Consider moving to
+school quality framework
+rubric; flag the statute.
+
+Report to the Oregon Legislature: Review of Division 22 and 24 Educational Standards
+
+581-022-2330
+Rights of
+Parents of TAG
+Students
+581-022-2370
+Complaint
+Procedures
+
+guidelines for member selection and
+the duties of the committee.
+Parent right to notification at time of
+identification regarding services and
+programs offered, opportunity to
+provide input on their child’s plan.
+Parents may opt their student out at
+any time.
+Each district must have a written
+complaint policy describing the
+process; must be linked on website.
+
+No
+
+Yes
+
+Yes
+
+Consolidate
+
+Merge into a single TAG
+rule with 2500.
+
+No
+
+Yes
+
+Yes
+
+Relocate
+
+Move into the complaintprocess rule under Rec. 5.
+
+Outcome Binary
+
+Essential
+
+Determination
+
+Rationale / next step
+
+No
+
+Yes
+
+Yes
+
+Retain
+
+Elements restate statutes
+(ORS 342.143, 332.554)
+and employment law.
+Not a student-facing
+floor. Could also consider
+revision.
+
+Yes
+
+No
+
+Yes
+
+Revise
+
+Binary floor: evaluation
+system adopted and
+educators evaluated on
+cycle, using the core and
+administrator standards
+from Sept. 30, 2027.
+Move quality to quality
+
+Other
+Rule Number
+& Title
+581-022-2405
+Personnel
+Policies
+
+581-022-2410
+Teacher and
+Administrator
+Evaluation and
+Support
+
+Summary
+District must adopt personnel policies
+that include: Affirmative action, staff
+development, Equal Employment
+Opportunity, Evaluation Procedures,
+Employee Communication System,
+release of information in employee
+file for anyone convicted of a crime
+under ORS 342.143. Includes
+requirements for bonded employees.
+Districts must establish local teacher
+and administrator evaluation systems
+aligned to the requirements in the
+Oregon Framework for Teacher and
+Principal Evaluation and Support.
+
+14
+
+Report to the Oregon Legislature: Review of Division 22 and 24 Educational Standards
+
+581-022-2415
+Core Teaching
+Standards
+
+581-022-2420
+Educational
+Leadership Administrator
+Standards
+
+Core teaching standards must be used
+to evaluate teachers. There are 10
+standards in the following 4
+categories: 1. The Learner and
+Learning.
+2. Content
+3. Instructional Practice
+4. Professional Responsibility
+Administrators must be evaluated on
+adopted leadership standards aligned
+with the Professional Standards for
+Educational Leadership: and Core
+Values
+2. Ethics and Professional Norms
+3. Equity and Cultural Responsiveness
+4. Curriculum, Instruction, and
+Assessment
+5. Community of Care and Support for
+Students
+6. Professional Capacity of School
+Personnel
+7. Professional Community for
+Teachers and Staff
+8. Meaningful Engagement of Families
+and Community
+9. Operations and Management
+10. School Improvement
+**The Professional Standards for
+Educational Leadership are the same
+standards used by the Teacher
+Standards and Practices Commission
+for administrator licensure. These
+
+Yes
+
+No
+
+No
+
+Consolidate
+
+No
+
+No
+
+No
+
+Consolidate
+
+15
+
+framework,. Merge 2415
+and 2420 here.
+Used inside evaluations;
+merge into 2410.
+
+Used inside evaluations;
+merge into 2410.
+
+Report to the Oregon Legislature: Review of Division 22 and 24 Educational Standards
+
+standards have more specific, detailed
+language and a greater focus on key
+issues such as equity, talent
+development, leadership capacity, and
+instructional leadership. Districts must
+align administrator evaluations to the
+updated standards by September 30,
+2027
+
+16
+
+

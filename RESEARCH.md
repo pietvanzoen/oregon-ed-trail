@@ -56,7 +56,7 @@ no one sets, such as inflation or enrollment, stay as data in their topics.
 | Proposal | A concrete change to a mechanism, who made it, its formality | PPS: $500M to buy down PERS rates statewide | `analysis/proposals.csv` |
 | Bill | A bill that changes a mechanism, with its sponsors and status | HB 2953 (2025), the special education cap | `analysis/bills.csv` |
 | Position | One actor's dated, cited stance on a mechanism, proposal or bill | Lieber, May 2026: warned that one-time money for ongoing costs leaves a cliff | `analysis/positions.csv` |
-| Actor | A person or body with a role | Sen. Kate Lieber, Ways and Means co-chair | `analysis/people/people.csv`; `analysis/people/<id>.md` |
+| Actor | A person or body with a role | Sen. Kate Lieber, Ways and Means co-chair | `analysis/people/people_notes.csv`; `analysis/data/legislature/` for a legislator's name, seats and committees; `analysis/people/<id>.md` |
 | Question | What a reader needs to know to compare proposals | Could the stability fund pay down districts' PERS costs? | A research issue on GitHub |
 | Evidence | What sources say, what we calculated, our analysis | Fund rules, balances, PERS rates | `sources/`, `analysis/data/`, `analysis/derived/`, `analysis/topics/`, `analysis/people/` |
 
@@ -81,7 +81,11 @@ erDiagram
     BILL_TEXT { file md "analysis/bills/*.md: our text on a funding bill, for its page" }
     PROPOSAL { file csv "analysis/proposals.csv: every proposal on record, with formality" }
     POSITION { file csv "analysis/positions.csv: one row per stance" }
-    PERSON { file csv "analysis/people/people.csv; profile in people/*.md" }
+    PERSON { file csv "analysis/people/people_notes.csv, by hand; profile in people/*.md" }
+    LEGISLATOR { file json "analysis/data/legislature/people.json, by tools/olis_people.py" }
+    LEGISLATIVE_MEMBERSHIP { file json "analysis/data/legislature/legislative_memberships.json: a seat in one session" }
+    COMMITTEE { file json "analysis/data/legislature/committees.json" }
+    COMMITTEE_MEMBERSHIP { file json "analysis/data/legislature/committee_memberships.json" }
     QUOTE { file jsonl "analysis/people/quotes_all.jsonl" }
     VISUAL { file json "analysis/visuals/*.json" }
     GUIDE { file md "analysis/guides/*.md" }
@@ -122,11 +126,48 @@ erDiagram
     POSITION }o--o| BILL : about
     POSITION }o--o| PROPOSAL : about
     PERSON ||--o{ QUOTE : said
+    LEGISLATOR |o--o| PERSON : "same id"
+    LEGISLATOR ||--|{ LEGISLATIVE_MEMBERSHIP : "serves as"
+    LEGISLATOR ||--o{ COMMITTEE_MEMBERSHIP : "sits on"
+    COMMITTEE ||--o{ COMMITTEE_MEMBERSHIP : has
+    COMMITTEE |o--o{ COMMITTEE : "parent of"
+    LEGISLATIVE_MEMBERSHIP ||--o{ BILL_STATUS : "sponsors and votes, by session and label"
     TOPIC }o--o{ GLOSSARY_TERM : uses
     GLOSSARY_TERM }o--o{ TOPIC : "explained by (topics column)"
     TOPIC }o--o{ VISUAL : embeds
     GUIDE }o--|{ TOPIC : "places summaries of, in order"
     GUIDE }o--o{ VISUAL : embeds
+```
+
+**People, committees and bills are moving to the model below** (`adr/20261229-1724-generated-data-and-notes-by-hand.md`).
+A generated file comes from the Legislature's API and is never edited; a `_notes` file is written by hand, joined to it
+by id, and never repeats one of its fields. Generated: `people`, both memberships, `committees`, `bills` (with
+sponsors, votes and the session inside each session's file) and `testimony`. By hand: the `_notes` files, `quotes`,
+`positions` and `organizations`. Built so far: `people`, both memberships, `committees` and `people_notes`. The PR that
+builds another part moves it to the diagram above.
+
+```mermaid
+erDiagram
+    sessions ||--o{ legislative_memberships : has
+    sessions ||--o{ committee_memberships : has
+    sessions ||--o{ bills : has
+    people ||--o{ legislative_memberships : "serves as"
+    people ||--o{ committee_memberships : "sits on"
+    committees ||--o{ committee_memberships : has
+    committees ||--o| committee_notes : has
+    people |o--o| people_notes : has
+    people |o--o{ quotes : said
+    people |o--o{ positions : takes
+    organizations |o--o{ positions : takes
+    legislative_memberships ||--o{ bill_sponsors : sponsors
+    legislative_memberships ||--o{ votes : casts
+    bills ||--o{ bill_sponsors : has
+    bills ||--o{ votes : gets
+    bills ||--o| bill_notes : has
+    bills |o--o{ positions : "is the subject of"
+    bills }o--o{ quotes : "is named in"
+    bills ||--o{ testimony : receives
+    organizations ||--o{ testimony : gives
 ```
 
 Each table has one job. The glossary defines words for readers, mechanisms are the key everything else points at,
@@ -167,7 +208,7 @@ cites the same source.
   Revenue Office aren't proposals; what's already law is a mechanism's baseline.
 - `formality`: `bill`, `budget`, `request`, `statement` or `post`. It records how the proposal was made and doesn't
   change; a later bill goes in `bill`.
-- `proposed_by`: a `people.csv` id, or an organization's name. `mechanisms`: one or more ids, separated by `;`.
+- `proposed_by`: a `people_notes.csv` id, or an organization's name. `mechanisms`: one or more ids, separated by `;`.
 
 ### `bills.csv`
 
@@ -179,7 +220,7 @@ outcome. Where every education bill (HB or SB) of the session stands, listed or 
 by the rule in `adr/20261224-0819-olis-api-bill-tracking.md`: referred to the House or Senate Education committee or
 assigned to Ways and Means' Education subcommittee, plus the bills already in this file, then a reviewed include and
 exclude list, `tools/olis_bill_list.csv` (in: school bills sent to other committees and revenue bills that change a listed mechanism, such as a repeal of the Corporate Activity Tax but not an exemption for one industry; out: higher
-education and other agencies' bills) where each entry records its reason. A bill's mechanisms are optional; they give its page in the bills tracker (`/tools/bills/`) its topics and put it in those topics' Bills card, and a row here counts the bill as school funding there.
+education and other agencies' bills) where each entry records its reason. A bill's mechanisms are optional; they give its page in the bills tracker (`/bills/`) its topics and put it in those topics' Bills card, and a row here counts the bill as school funding there.
 
 ### `positions.csv`
 
@@ -188,7 +229,7 @@ education and other agencies' bills) where each entry records its reason. A bill
 One row per stance. A new stance gets a new row, even from someone already on record. A wrong row is corrected in
 place: the PR says what changed and why, and What's new gets a `correction` row; git keeps the history
 (`adr/20261201-0646-positions-corrected-in-place.md`). `mechanisms` is one or more mechanism ids, separated by `;` (the PPS PERS buy-down touches the Education Stability Fund and PERS rates); `about` is optional, a proposal or bill id, and stays empty for a stance on a choice with no bill or proposal yet, such as a reserve draw. A sole proposer's stance on their own proposal, dated the same day, shows on topic pages and the person's page as that proposal's row, in the stance's words (`adr/20261220-1241-topic-positions-from-the-csvs.md`).
-`actor` is a `people.csv` id or an organization's name. `date` is when the stance was stated or reported. `stance`
+`actor` is a `people_notes.csv` id or an organization's name. `date` is when the stance was stated or reported. `stance`
 can be `none stated` when someone was asked and declined. Only stances on the record.
 
 - `venue`: where the stance was made, one of `testimony` (written or oral testimony to a legislative committee,
@@ -208,8 +249,8 @@ can be `none stated` when someone was asked and declined. Only stances on the re
   - (c) the actor has a role in it: decides (Governor, legislators), formally advises (QEC, LFO, LRO), testifies to
     the deciders, or represents the people affected (districts, school boards, unions, PTA).
 
-  The archive doesn't rank organizations: weight shows through the venue and the actor's role (`office` and
-  `role_*` in `people.csv` for people; for organizations, the venue). Why: `adr/20261130-1813-which-stances-count.md`.
+  The archive doesn't rank organizations: weight shows through the venue and the actor's role (`role_*` in
+  `people_notes.csv`, and the seat, for people; for organizations, the venue). Why: `adr/20261130-1813-which-stances-count.md`.
 
 ### How neutrality is kept
 
@@ -305,7 +346,7 @@ issues to it in the order they should run, and agents take the first free one.
 | Start here (the home page) | `analysis/START.md` | A landing page with no figures: the guides first, then the main topics and what's new |
 | Guides (`/guides/`) | `analysis/guides/*.md`, placing each linked topic's `summary` | Walk a new reader through how the parts fit, step by step, each step linked to the topic with its evidence |
 | Topics | `analysis/topics/*.md`, plus the `positions.csv`, `proposals.csv` and `bills.csv` rows on each page's `mechanisms` | The evidence on one subject, and the dated stances, proposals and bills on it |
-| Who decides, and each person's page | `people.csv`, `positions.csv`, `proposals.csv`, `analysis/people/*.md` | Roles, plus each person's dated stances and the proposals they made |
+| Who decides, and each person's page | `people_notes.csv`, `analysis/data/legislature/*.json`, `positions.csv`, `proposals.csv`, `analysis/people/*.md` | Roles, plus each person's dated stances and the proposals they made |
 | What they've said, The numbers, Timeline, Glossary, Sources | as named | Reference |
 | Charts and diagrams (`/visuals/`), each with its own page | `analysis/visuals/*.json` | Show a comparison or a flow at a glance, embedded in any page; each visual's page gives its text version, notes and sources |
 | About | `website/about.md` | Who runs the site, how to read it, how to send a question |

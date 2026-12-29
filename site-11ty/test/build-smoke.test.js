@@ -162,7 +162,8 @@ describe("build: fields each page hands to the layout", () => {
   });
 
   it("marks the retired pages noindex and the live ones indexable", () => {
-    for (const url of ["/decisions/", "/questions/", "/promises/"]) assert.equal(page(url).noindex, true, url);
+    for (const url of ["/decisions/", "/questions/", "/promises/", "/tools/bills/"])
+      assert.equal(page(url).noindex, true, url);
     assert.equal(page("/topics/zz-full/").noindex, false);
     assert.equal(page("/topics/").noindex, false);
   });

@@ -345,6 +345,15 @@ function buildRetiredPages(listPage) {
   );
 }
 
+// The bill tracker's old address (adr/20261226-1256-bills-tracker-pages.md)
+function buildMovedPage(listPage) {
+  const text =
+    "The bill tracker has moved to [oregonedtrail.org/bills/](/bills/). Old links to a session or a single bill no longer work. To find a bill, open its session in the tracker.";
+  const adr = "adr/20261226-1256-bills-tracker-pages.md";
+  const p = listPage("bills-moved", "/tools/bills/", "Bill tracker", text, [adr], { boxes: false });
+  p.noindex = true;
+}
+
 export function buildListPages(ctx, pages) {
   // One generated page: Markdown through the same rendering as topics, sections as cards
   function listPage(id, url, title, text, files, { seo, description, boxes = true, wide = false, srcFile } = {}) {
@@ -356,6 +365,7 @@ export function buildListPages(ctx, pages) {
     return p;
   }
   buildRetiredPages(listPage);
+  buildMovedPage(listPage);
   buildNumbersPage(ctx, listPage);
   buildQuotesPage(ctx, pages);
   buildTimelinePage(ctx, listPage);

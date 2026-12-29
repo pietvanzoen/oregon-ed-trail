@@ -21,11 +21,11 @@ guide step whose dollar amount or percentage isn't on the topic page it links (t
 with the topic). With --pr, a warning for each guide step built from a topic file the PR changes while the guide is unchanged.
 analysis/updates.csv (What's new) has its own columns instead of a source: date, text, page, pr, kind
 (research, correction or site). page may name several, split by ";": a file under analysis/, or the site address
-(/tools/bills/) of a page with no file there; the site build fails on an address it has no link for.
-A position's actor is a people.csv id or an organization's name, its venue and date are known forms, and its mechanisms and `about`
-exist (mechanisms, proposals and bills point at each other by id; RESEARCH.md, "The model"). A people.csv area must appear on a
+(/bills/) of a page with no file there; the site build fails on an address it has no link for.
+A position's actor is a people_notes.csv id or an organization's name, its venue and date are known forms, and its mechanisms and `about`
+exist (mechanisms, proposals and bills point at each other by id; RESEARCH.md, "The model"). A people_notes.csv area must appear on a
 legislature/members/ page its row cites, and a district label in analysis text ("D-District 14 (Beaverton & Southwest Portland)")
-must match some people.csv row's party, district and area or the district line of a legislature/members/ page cited in its
+must match some people_notes.csv row's area and its person's party and district or the district line of a legislature/members/ page cited in its
 paragraph (not checked: that the row is the named person, or the chamber). Tags in any *source column are checked.
 Visuals (analysis/visuals/<id>.json; adr/20261125-0411-visuals-as-derived-entities.md): the id matches the file name,
 a known kind, a title (past 120 characters warns) and a description; a flow's rows hold groups (containers) whose spans fit its `columns`, a box's `icon` is in icons.js and its `stop` has a label and a cite, an arrow's `tag` is short and only on an arrow into another row; every bar points to a data row by id (data/<file>/<id>, the file's `id`
@@ -75,6 +75,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import (
     ANALYSIS,
     DERIVED,
+    LEGISLATURE,
     NEWS_INDEX,
     QUOTES,
     ROOT,
@@ -89,6 +90,8 @@ from common import (
     read_queue,
     text_path,
 )
+from olis_bills import read_statuses, unknown_labels
+from olis_people import session_order
 
 SECTIONS = ["Analysis", "What the sources say", "Derived figures"]
 SECTION_WORDS, PAGE_WORDS = 600, 1300  # STYLE.md "Length": ~5 min at 238 words a minute; long sections trim first
@@ -103,6 +106,7 @@ UPDATE_KINDS = {
     "site",
 }  # site rows stay off the overview (adr/20261124-2210-whats-new-kinds.md)
 UPDATES = os.path.join(ANALYSIS, "updates.csv")
+OLD_PAGES = {"people/people.csv"}  # files renamed since; old rows of updates.csv keep the name they were written with
 NOT_READER_FACING = {"analysis/updates.csv"}  # not shown on the site
 DATE_RE = re.compile(r"\d{4}(-\d{2}(-\d{2})?)?")
 VENUES = {"testimony", "letter", "official document", "press release", "remarks", "commentary", "post"}
@@ -327,7 +331,7 @@ def main():
             glossary_rows = list(csv.DictReader(fh))
         glossary = {r["term"] for r in glossary_rows}
 
-    labels = []  # (where, line, district label match), checked against people.csv after the walk
+    labels = []  # (where, line, district label match), checked against people_notes.csv after the walk
     data_rows, visuals, markers = {}, {}, []  # checked after the walk, once every data row is read
     topic_meta = {}  # topic id -> (path, front matter), for the overview and part check after the walk
     for dirpath, _, files in os.walk(ANALYSIS):
@@ -441,7 +445,8 @@ def main():
     for where, v in markers:
         if v not in visuals:
             errors.append(f"{where}: no visual {v} (analysis/visuals/{v}.json)")
-    check_people_and_positions(errors, labels)
+    check_people_and_positions(errors, warnings, labels)
+    check_labels(errors)
     check_mechanisms(topic_meta, glossary, errors)
     terms = {}
     for n, g in enumerate(glossary_rows, 2):  # a term's Read more pages
@@ -499,16 +504,63 @@ def norm_area(s):
     return " ".join(s.replace("&", " and ").replace("/", " and ").split())
 
 
-def check_people_and_positions(errors, labels):
-    """people.csv areas, district labels in text, and positions' actor, venue and date (RESEARCH.md, "The model")."""
-    rows = model_csv("people/people.csv")
+GENERATED = ("name", "office", "district", "party", "official_page")  # columns only for people the API doesn't have
+
+
+def with_seats(notes, errors, warnings):
+    """people_notes.csv's rows, each with the party and district of its person's latest seat (tools/olis_people.py)."""
+    people = {p["id"] for p in legislature("people")}
+    memberships = legislature("legislative_memberships")
+    seats = {m["person"]: m for m in memberships}  # the last row is the latest seat
+    # first listed in the newest two years, perhaps by the last daily refresh: an error would stop the site's builds
+    years = [session_order(m["session"])[0] for m in memberships]
+    listed_before = {m["person"] for m, y in zip(memberships, years) if y != years[-1]}
+    out = []
+    for n, r in enumerate(notes, 2):
+        where = f"analysis/people/people_notes.csv:{n}"
+        if r["id"] not in people:
+            if not (r.get("name") and r.get("office")):
+                errors.append(
+                    f"{where}: {r['id']} isn't in analysis/data/legislature/people.json; someone the Legislature's API "
+                    "doesn't list needs a name and an office here"
+                )
+        elif repeated := [c for c in GENERATED if r.get(c)]:
+            found = errors if r["id"] in listed_before else warnings
+            found.append(f"{where}: {r['id']} is in analysis/data/legislature/, so leave {', '.join(repeated)} empty")
+        seat = seats.get(r["id"])
+        out.append(r | {"party": seat["party"], "district": seat["district"]} if seat else r)
+    return out
+
+
+def legislature(name):
+    path = os.path.join(LEGISLATURE, f"{name}.json")
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def check_labels(errors):
+    """Every sponsor and voter on the saved bills is a legislator with a seat in that session."""
+    memberships = legislature("legislative_memberships")
+    for status in read_statuses():
+        if unknown := unknown_labels(status["session"], status["bills"], memberships):
+            errors.append(
+                f"analysis/data/bill_status/{status['session']}.json: no seat in the session for {', '.join(unknown)}; "
+                "run tools/olis_people.py, or add a row to tools/olis_left_members.csv"
+            )
+
+
+def check_people_and_positions(errors, warnings, labels):
+    """people_notes.csv areas, district labels in text, and positions' actor, venue and date (RESEARCH.md, "The model")."""
+    rows = with_seats(model_csv("people/people_notes.csv"), errors, warnings)
     people = {r["id"] for r in rows}
     for n, r in enumerate(rows, 2):
         # area is the member page's district label, copied exactly (STYLE.md, Names); catches drift on refresh.
         # Any cited members/ page may hold it: election results are filed there too
         pages = [p for p in MEMBER_PAGE.findall(r.get("source") or "") if text_path(p)]  # no page, no check
         if r.get("area") and pages and not any(r["area"] in member_text(p) for p in pages):
-            errors.append(f"analysis/people/people.csv:{n}: area {r['area']!r} isn't on {' or '.join(pages)}")
+            errors.append(f"analysis/people/people_notes.csv:{n}: area {r['area']!r} isn't on {' or '.join(pages)}")
     # shortcut: a label matches any row or cited page with its party, district and area, not the named person or
     # chamber (Senate 14 and House 14 can share a party), in .md files only, quotes included; add a name matcher
     # if a wrong-person label gets through review
@@ -522,7 +574,7 @@ def check_people_and_positions(errors, labels):
         ):
             label = " ".join(m.group(0).split())
             errors.append(
-                f"{where}: district label {label!r} matches no people/people.csv row (party, district, area) "
+                f"{where}: district label {label!r} matches no people/people_notes.csv row (area, and its person's party and district) "
                 "and no legislature/members/ page cited in its paragraph"
             )
 
@@ -531,7 +583,7 @@ def check_people_and_positions(errors, labels):
         if p.get("venue") not in VENUES:
             errors.append(f"{where}: venue must be one of {', '.join(sorted(VENUES))}")
         if re.fullmatch(r"[a-z-]+", p["actor"]) and p["actor"] not in people:
-            errors.append(f"{where}: actor {p['actor']} isn't an id in people/people.csv")
+            errors.append(f"{where}: actor {p['actor']} isn't an id in people/people_notes.csv")
         if not DATE_RE.fullmatch(p["date"]):
             errors.append(f"{where}: date must be YYYY, YYYY-MM or YYYY-MM-DD")
 
@@ -658,9 +710,9 @@ def check_updates(rel, errors):
         if not r["text"].strip():
             errors.append(f"{rel}:{n}: no text")
         for page in (p.split("#")[0].strip() for p in r["page"].split(";")):
-            if re.fullmatch(r"/([\w-]+/)*", page) or os.path.exists(os.path.join(ANALYSIS, page)):
+            if re.fullmatch(r"/([\w-]+/)*", page) or os.path.exists(os.path.join(ANALYSIS, page)) or page in OLD_PAGES:
                 continue
-            errors.append(f"{rel}:{n}: page {page} isn't a file under analysis/ or a site address like /tools/bills/")
+            errors.append(f"{rel}:{n}: page {page} isn't a file under analysis/ or a site address like /bills/")
         if r["pr"] and not r["pr"].isdigit():
             errors.append(f"{rel}:{n}: pr must be a PR number")
         if r["kind"] not in UPDATE_KINDS:

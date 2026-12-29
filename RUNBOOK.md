@@ -114,7 +114,7 @@ After the digest, the `watch-sources` Action refreshes `analysis/data/bill_statu
 history from the Legislature's API. It is pushed to `main` without review, and the push starts a site build. Don't edit
 the file by hand: the next run replaces it. Each session has its own file, and the first run that finds bills for a new
 session creates it. An earlier session's file stays as its last run left it. Until a regular session has its file, a
-`session-<year>` row in `analysis/data/budget_calendar.csv` gives it a page at the list's address (`/tools/bills/2027/`)
+`session-<year>` row in `analysis/data/budget_calendar.csv` gives it a page at the list's address (`/bills/2027/`)
 with what the list will show and the session's dates; the list replaces it when the file arrives.
 
 - **Which bills:** those with a referral to Education or to Ways and Means' Education subcommittee, plus
@@ -123,8 +123,9 @@ with what the list will show and the session's dates; the list replaces it when 
   row makes the run fail, because a bill that disappears usually means the API's answer was incomplete.
 - **Past the committee deadline:** applies once the session's `first-chamber-deadline-<year>` row in
   `analysis/data/budget_calendar.csv` is no longer `tentative` (the Legislature has adopted the dates).
-- **On the site:** each push rebuilds the bills tracker (`/tools/bills/`): the sessions, a list by step for each and a page per bill. A bill counts as
-  school funding when its summary names the State School Fund or it's in `analysis/bills.csv`.
+- **On the site:** each push rebuilds the bills tracker (`/bills/`): the sessions, a list by step for each and a page per bill. A bill counts as
+  school funding when its summary names the State School Fund or it's in `analysis/bills.csv`; "Went to Ways and Means" reads the
+  bill's history for a referral there, not one planned for later.
 - **Quotes on a bill's page** are the ones whose `bills` list in `analysis/people/quotes_all.jsonl` has the bill's id, such as
   `"bills": ["2025R1-SB141"]`. Add it when an official is clearly talking about that bill; the number alone isn't enough, since
   each session reuses numbers.
@@ -132,7 +133,7 @@ with what the list will show and the session's dates; the list replaces it when 
   topic pages explain, added one at a time on a PR; every other bill shows the Legislature's summary. It is `analysis/bills/<session>-<bill>.md`, such as
   `2025R1-HB2953.md`: a `# short name`, `## In short`, `## What the bill does` and, if any, `## Related bills` (numbers on
   the same session's list, separated by commas). Cite it like any analysis file, from the bill's own text where we have it. Don't say where a live bill is: the page's
-  status box does (STYLE.md, "Bills and proposals"). When the bill stops, put the text in the past ("would have"); the page
+  status box does (STYLE.md, "Bills and proposals"). When the bill dies or is vetoed, put the text in the past ("would have"); the page
   changes its own heading.
 - **Hours:** the tool runs only from 5 p.m. to 6 a.m. Pacific, when the API's use agreement allows a full refresh. A run
   that starts later leaves the file alone, with a warning on the run.
@@ -144,7 +145,31 @@ with what the list will show and the session's dates; the list replaces it when 
 - **A red run** at "Fail if the bills' status couldn't be refreshed": the file is unchanged. The Refresh step's log names
   the cause: the API didn't answer (the next run retries), a bill is missing from its answer, the list of measures runs to a second page, or an action has wording
   the tool can't place. For new wording, add or widen a pattern in `tools/olis_action_stages.csv` (the site build reads it as JavaScript too, so no Python-only syntax such as `(?i)`), or the rule in
-  `tools/olis_bills.py` if the pattern matched, with a test.
+  `tools/olis_bills.py` if the pattern matched, with a test. "No seat in <session> for ..." means a sponsor or voter isn't in
+  `analysis/data/legislature/`: see the next section.
+
+## Legislators and committees
+Before the bills, the same Action refreshes the four files in `analysis/data/legislature/` (`tools/olis_people.py`,
+`adr/20261229-1724-generated-data-and-notes-by-hand.md`): every legislator since 2023, the seat they held in each
+session, the committees and who sits on them. Same hours, pushed to `main` without review, never edited by hand.
+
+- **Someone new on the site** needs a row in `analysis/people/people_notes.csv` with `id` (the last part of their page's
+  address, `oregonlegislature.gov/<id>`), `area`, roles and `source`. Leave `name`, `office`, `district`, `party` and
+  `official_page` empty for a legislator: they come from the generated files.
+- **A newly elected member** is in our notes with a name and office until the API lists them. Once a refresh adds them,
+  `make check` warns ("so leave name, office ... empty"), and fails from the next regular session in an odd year: empty
+  those cells on a PR. If their id in the API isn't the one in the notes, change it there, and in `positions.csv` and
+  `proposals.csv`.
+- **A member who leaves during a session** disappears from the API's list for that session, though bills and committees
+  still name them. The refresh keeps a seat it already had while a saved bill or a committee uses it, or while it's the
+  person's only one. One it never had goes in `tools/olis_left_members.csv`, with the reason and where the seat comes
+  from.
+- **A red run** at "Fail if the legislators couldn't be refreshed": the files are unchanged, and the Refresh step's log
+  names the cause: the API didn't answer (the next run retries), a committee or session listed before is missing from
+  its answer, a committee member has no seat (add the row above), one id has two names, or one name has two ids (a
+  member's address changed: fix the row in `tools/olis_left_members.csv`). One id with two names means a new member with
+  no page address yet shares a last name with someone, or the API changed a name in some sessions only: it needs a
+  change to `person_id`.
 
 ## Committee meetings on the timeline
 The `olis-calendar` Action runs every evening, Pacific time (`tools/olis_calendar.py`,

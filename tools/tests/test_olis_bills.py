@@ -450,6 +450,28 @@ class Main(unittest.TestCase):
         assert (code, data["session"], [b["bill"] for b in data["bills"]]) == (0, "2027R1", ["HB7"]), data
         assert sum(line.startswith('{"bill"') for line in text.split("\n")) == 1, text
 
+    def test_a_sponsor_with_no_seat_fails_before_writing(self):
+        def odata(entity, filt, select=None):
+            return {
+                "MeasureHistoryActions": [a | KEY for a in entries("Referred to Education.")],
+                "Committees": COMMITTEES,
+                "MeasureSponsors": [
+                    KEY | {"LegislatoreCode": "Rep Nobody", "CommitteeCode": None, "SponsorLevel": "Chief"}
+                ],
+            }.get(entity, [])
+
+        with self.assertRaisesRegex(ValueError, "no seat in 2027R1 for Rep Nobody"):
+            self.run_main([MEASURE], odata)
+
+    def test_bill_labels(self):
+        vote = {"votes": {"Aye": ["Sen A"], "Nay": ["Rep B"]}}
+        sponsors = {"chief": ["Rep C"], "regular": ["House Committee on Education"]}
+        assert olis_bills.bill_labels([{"sponsors": sponsors, "committee_votes": [vote]}]) == {
+            "Sen A",
+            "Rep B",
+            "Rep C",
+        }
+
     def run_named(self, *texts, measures=(MEASURE,)):
         """run_main() with --session 2026R1, on a bill with this history, beside the 2025 and 2027 files."""
 

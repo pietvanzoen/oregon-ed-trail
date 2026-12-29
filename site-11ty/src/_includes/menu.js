@@ -8,7 +8,7 @@ import { renderIcon } from "./icons.js";
 // Every tool, in the menu (`text`) and on /tools/ (`more`)
 export const TOOLS = [
   {
-    url: "/tools/bills/",
+    url: "/bills/",
     title: "Bill tracker",
     text: "Where each education bill is, or how it ended.",
     more: "Where each school bill is or how it ended, by session, with a page for every bill.",

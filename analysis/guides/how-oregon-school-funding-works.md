@@ -165,5 +165,5 @@ revenue forecasts to district budgets, with the dates.
 ## Where to go next {#where-to-go-next}
 
 - [The Governor's recommended budget](topics/grb-2027-29.md): what it recommends for schools in 2027-29 and what the Legislature decides next.
-- [Who decides](people/people.csv): the officials and committees with a role in it.
+- [Who decides](people/people_notes.csv): the officials and committees with a role in it.
 - [Research in progress](https://github.com/pietvanzoen/oregon-ed-trail/issues?q=is%3Aissue+is%3Aopen+label%3Aresearch): what we're still looking for.

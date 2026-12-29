@@ -91,7 +91,7 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   - **When to edit it:** a bill that matters to the page is filed, is amended to do something different, becomes law, is
     vetoed or dies. A committee move needs no edit: the daily refresh records it. Until the weekly triage opens issues
     for these (#601), whoever works on the page or the bill makes the edit, and records a final outcome in `analysis/bills.csv`. A bill
-    with its own text (`analysis/bills/`) gets that put in the past tense if it stops (RUNBOOK, "Bill status").
+    with its own text (`analysis/bills/`) gets that put in the past tense if it dies or is vetoed (RUNBOOK, "Bill status").
   - The section isn't a status section, even with a vote coming. A status section elsewhere on the page can name a
     session deadline as its next dated event, not a bill's hearing or vote.
   - Yes: "Senate Bill 1555 (2026) would have moved the cost estimate to the Legislature's research office. It didn't
@@ -290,8 +290,9 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   - No: "We don't have a bill from her. On Dec. 1 she said …"
 - **A legislator's own page** in `analysis/people/` gives party, chamber, district number and the district's area,
   cited.
-- **Where these come from:** the `party`, `district` and `area` columns of `analysis/people/people.csv`, cited to the
-  member's official page on the Legislature's site. `area` is the place label on that page's district line, copied
+- **Where these come from:** party and district from `analysis/data/legislature/legislative_memberships.json` (the
+  person's last row) and `area` from `analysis/people/people_notes.csv`, cited to the member's official page on the
+  Legislature's site. `area` is the place label on that page's district line, copied
   exactly, so it stays in sync with the Legislature: "Democrat - District 22 - N/NE Portland" gives `N/NE Portland`
   (a role after the places, like "- Whip", isn't part of it). `tools/check_citations.py` errors if the archived page
   no longer contains it, and if a full label in the text ("D-District 14 (Beaverton & Southwest

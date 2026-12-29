@@ -6,11 +6,11 @@ import {
   buildStages,
   buildTrackedBills,
   formatBillNumber,
+  formatPill,
   formatWhere,
   getBillUrl,
   getSessionSlug,
   parseBillTexts,
-  STATUS,
 } from "./bills.js";
 import { escapeRegex, formatApDate, toPlainText, toTermSlug, truncate } from "./format.js";
 import { DIAGRAMS } from "./visuals/rows.js";
@@ -48,7 +48,8 @@ export const LINKS = {
   "timeline.md": ["timeline", "/timeline/"],
   "START.md": ["start here", "/"],
   "people/quotes_all.jsonl": ["what they've said", "/quotes/"],
-  "people/people.csv": ["who decides", "/who-decides/"],
+  "people/people_notes.csv": ["who decides", "/who-decides/"],
+  "people/people.csv": ["who decides", "/who-decides/"], // its name until #662, in older rows of updates.csv
   "updates.csv": ["what's new", "/updates/"],
   "about.md": ["about this site", "/about/"],
   "glossary.csv": ["glossary", "/glossary/"],
@@ -61,8 +62,11 @@ export const LINKS = {
   "/guides/": ["guides", "/guides/"],
   "/topics/": ["topics", "/topics/"],
   "/visuals/": ["charts and diagrams", "/visuals/"],
-  "/tools/bills/": ["bills tracker", "/tools/bills/"],
-  "/tools/bills/2027/": ["2027 education bills", "/tools/bills/2027/"],
+  "/bills/": ["bills tracker", "/bills/"],
+  "/bills/2027/": ["2027 education bills", "/bills/2027/"],
+  // the tracker's address until #661, in rows of updates.csv from before then
+  "/tools/bills/": ["bills tracker", "/bills/"],
+  "/tools/bills/2027/": ["2027 education bills", "/bills/2027/"],
   "/tools/formula-calculator/": ["formula calculator", "/tools/formula-calculator/"],
   "/tools/formula-calculator/method/": ["formula calculator: method and data", "/tools/formula-calculator/method/"],
 };
@@ -204,6 +208,8 @@ function buildVisualEntity(v) {
 // A bill's card: what it does, where it is and its last action, for its name in any page's text
 function buildBillEntity({ id, session, b }, stages, texts) {
   const last = b.last_action;
+  const pill = formatPill(b, stages);
+  const where = formatWhere(b, session, stages);
   return {
     kind: "Bill",
     icon: "bill",
@@ -211,7 +217,7 @@ function buildBillEntity({ id, session, b }, stages, texts) {
     url: getBillUrl(session, b.bill),
     lines: [
       texts[id]?.name || truncate(b.catch_line, 160),
-      `${STATUS[b.status].pill}: ${formatWhere(b, session, stages)}`,
+      where.startsWith(pill) ? where : `${pill}: ${where}`, // "Vetoed by the Governor" already says it
       last && `Last action ${formatApDate(last.date)}: ${last.text}`,
     ].filter(Boolean),
   };

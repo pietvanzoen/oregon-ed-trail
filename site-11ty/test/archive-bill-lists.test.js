@@ -91,10 +91,7 @@ describe("a topic's bills", () => {
   it("sit in a card before What the sources say, each with its year, steps and last action", () => {
     const body = build(["ssf"]);
     const card = body.slice(body.indexOf("<h2>Bills"), body.indexOf("<h2>What the sources say"));
-    assert.match(
-      card,
-      /href="\/tools\/bills\/2026\/hb-1\/">HB 1 \(2026\)<\/a>.*href="\/tools\/bills\/2025\/hb-2\/">HB 2 \(2025\)/,
-    );
+    assert.match(card, /href="\/bills\/2026\/hb-1\/">HB 1 \(2026\)<\/a>.*href="\/bills\/2025\/hb-2\/">HB 2 \(2025\)/);
     assert.match(card, /Last action March 6, 2026: In committee upon adjournment\./);
     assert.equal(card.match(/class="bill-track"/g).length, 2);
   });
@@ -156,7 +153,7 @@ describe("a legislator's bills", () => {
     assert.equal(renderSponsoredBills({ ...ctx, tracked: [] }, people[0]), ""));
 });
 
-// Checked by hand against people.csv and the 2025 and 2026 records: every API name that shares a last name with someone
+// Checked by hand against people_notes.csv and the 2025 and 2026 records: every API name that shares a last name with someone
 // who has a page here. A new name that isn't on the list still goes through findMember's rule
 it("matches the API's names to the people who have pages, and to nobody else", () => {
   const roster = [

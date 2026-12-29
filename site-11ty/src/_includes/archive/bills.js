@@ -4,7 +4,7 @@
 
 import { formatApDate } from "./format.js";
 
-export const LIST = "/tools/bills/";
+export const LIST = "/bills/";
 export const CHAMBER = { H: "House", S: "Senate" };
 
 // A bill's status in the data file: the short label and icon on its page and, until it's finished, what can happen next
@@ -44,26 +44,23 @@ export const STATUS = {
       "It can still move if it's sent to a committee the deadline doesn't cover, such as Ways and Means, Revenue or Rules.",
   },
   law: { pill: "Law", icon: "law" },
-  stopped: { pill: "Stopped", icon: "stop" },
+  stopped: { pill: "Died", icon: "stop" },
 };
 
-// The How a bill becomes law diagram's steps. [heading, note] of a step's group: for bills waiting there, and stopped there
+// The How a bill becomes law diagram's steps. [heading, note] of a step's group: for bills waiting there, and that died there
 function buildChamberSteps(first) {
   return {
     introduced: {
       name: first ? "Introduced" : "Read a first time",
       icon: "bill",
       waiting: ["Waiting to go to a committee", "Not sent to a committee yet."],
-      stopped: ["Stopped before reaching a committee", ""],
+      stopped: ["Died before reaching a committee", ""],
     },
     hearing: {
       name: "Hearing",
       icon: "hearing",
       waiting: ["Waiting for a hearing", "Assigned to a committee, which decides whether to hold a hearing."],
-      stopped: [
-        "Stopped without a hearing",
-        "Assigned to a committee that didn't hold a hearing or work session on it.",
-      ],
+      stopped: ["Died without a hearing", "Assigned to a committee that didn't hold a hearing or work session on it."],
     },
     vote: {
       name: "Committee vote",
@@ -73,15 +70,15 @@ function buildChamberSteps(first) {
         "A committee has held a hearing or work session. It can vote to send the bill on, or not take it up again.",
       ],
       stopped: [
-        "Heard, but stopped in committee",
-        "A committee held a hearing or work session. A bill that one committee sends on can still stop in the next, such as Ways and Means.",
+        "Heard, but died in committee",
+        "A committee held a hearing or work session. A bill that one committee sends on can still die in the next, such as Ways and Means.",
       ],
     },
     floor: {
       name: "Floor vote",
       icon: "capitol",
       waiting: ["Waiting for a floor vote", "Out of committee and headed for a vote of the full House or Senate."],
-      stopped: ["Stopped on the floor", "Voted down or tabled, or the session ended before a vote."],
+      stopped: ["Died on the floor", "Voted down or tabled, or the session ended before a vote."],
     },
   };
 }
@@ -91,13 +88,16 @@ const LATE = {
   // shortcut: cites the 2025 session's resolution; cite the 2027 one once it's adopted and archived (#589)
   waiting: [
     "Past the committee deadline",
-    "Still in a policy committee, or never assigned to one, after the deadline for a bill's first chamber. These bills aren't stopped: one can still be sent to a committee the deadline doesn't cover, such as Ways and Means, Revenue or Rules [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1].",
+    "Still in a policy committee, or never assigned to one, after the deadline for a bill's first chamber. These bills aren't dead: one can still be sent to a committee the deadline doesn't cover, such as Ways and Means, Revenue or Rules [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1].",
   ],
 };
 const STOPPED = {
-  name: "Stopped",
+  name: "Died or vetoed",
   icon: "stop",
-  waiting: ["Stopped", "Voted down, tabled or vetoed, or the two chambers never agreed on one version."],
+  waiting: [
+    "Died or vetoed",
+    "Voted down, tabled or vetoed, or the two chambers never agreed on one version. A bill voted down can come back only if the chamber agrees to vote again.",
+  ],
 };
 // The cards, in the order a bill travels. off: where a bill leaves the route while the session is under way
 export const PATH = [
@@ -114,7 +114,7 @@ export const PATH = [
           "In conference committee",
           "The chambers passed different versions. A committee with members from both works out one.",
         ],
-        stopped: ["Stopped in conference committee", "The chambers passed different versions and never agreed on one."],
+        stopped: ["Died in conference committee", "The chambers passed different versions and never agreed on one."],
       },
       agree: {
         name: "Agree and sign",
@@ -123,7 +123,7 @@ export const PATH = [
           "Passed both chambers",
           "If the second chamber changed the bill, the first has to agree. Then the House Speaker and Senate President sign it.",
         ],
-        stopped: ["Passed both chambers, then stopped", "The chambers never agreed on one version."],
+        stopped: ["Passed both chambers, then died", "The chambers never agreed on one version."],
       },
       governor: {
         name: "Governor",
@@ -154,7 +154,7 @@ export function getSessionLength(session) {
   const odd = Number(session.slice(0, 4)) % 2 === 1;
   return odd ? { name: "long", days: 160 } : { name: "short", days: 35 };
 }
-// A session's own list. /tools/bills/ is the page that links them all
+// A session's own list. /bills/ is the page that links them all
 export function getListUrl(session) {
   return `${LIST}${getSessionSlug(session)}/`;
 }
@@ -187,10 +187,40 @@ function isVetoed(b) {
   return b.history.some((a) => a.text.startsWith("Governor vetoed"));
 }
 
+// A vetoed bill is counted apart from those that died
+export function isDead(b) {
+  return b.status === "stopped" && !isVetoed(b);
+}
+// The last thing that happened to the bill is a lost floor vote
+function isVotedDown(b, stages) {
+  return isDead(b) && findLastStage(b, stages) === "floor-failed";
+}
+// A member served notice after the lost vote, so the chamber can still take it again, as it did on SB 726 (2025)
+export function canVoteAgain(b, over, stages) {
+  if (over || !isVotedDown(b, stages)) return false;
+  const after = b.history.slice(b.history.findLastIndex((a) => findStage(a.text, stages) === "floor-failed") + 1);
+  const has = (re) => after.some((a) => re.test(a.text));
+  return has(/notice of possible reconsideration/) && !has(/reconsider.*failed/);
+}
+// The label on a bill's status box
+export function formatPill(b, stages) {
+  if (isVotedDown(b, stages)) return "Voted down";
+  return b.status === "stopped" && isVetoed(b) ? "Vetoed" : STATUS[b.status].pill;
+}
+
+// An action that sent the bill to Ways and Means, now or before; "with subsequent referral to Ways and Means" only plans to
+export function isSentToWaysAndMeans(b) {
+  return b.history.some((a) =>
+    /^(First reading\. )?Referred to Ways and Means|^Motion to (re)?refer to (the )?(Committee on )?Ways and Means\b.*carried/.test(
+      a.text,
+    ),
+  );
+}
+
 // How a bill ended, for its search description; the lasting facts only, as a search result can be weeks old
-export function formatOutcome(b) {
+export function formatOutcome(b, again) {
   if (b.status === "law") return "became law";
-  if (b.status !== "stopped") return "hasn't become law yet";
+  if (b.status !== "stopped" || again) return "hasn't become law yet";
   return isVetoed(b) ? "was vetoed" : "didn't become law";
 }
 
@@ -296,7 +326,7 @@ function parseMember(name) {
   const m = name.match(/^(Rep|Sen) (?:Speaker |President )?(.+?)(?: ([A-Z]{1,2}))?$/);
   return m && { office: m[1] === "Rep" ? "House" : "Senate", title: `${m[1]}.`, last: m[2], initials: m[3] || "" };
 }
-// The people.csv row of that legislator. The API adds initials when two members of a chamber share a last name, so a
+// The people_notes.csv row of that legislator. The API adds initials when two members of a chamber share a last name, so a
 // name without them must match a one-word first name: "Smith" isn't Sue Rieke Smith
 export function findMember(name, people) {
   const m = parseMember(name);
@@ -450,13 +480,13 @@ export function computeTally(groups, stages) {
   const hearing = count("first-hearing") + count("second-hearing");
   const vetoed = bills.filter((b) => b.status === "stopped" && isVetoed(b)).length;
   const open = bills.filter((b) => !isFinished(b)).length;
-  const stopped = bills.length - law - vetoed - open;
+  const died = bills.filter(isDead).length;
   const facts = isOver(bills, stages)
     ? [
         { n: law, icon: "law", label: "became law" },
         { n: open, icon: "signed", label: "could still become law" },
         { n: vetoed, icon: "stop", label: "vetoed" },
-        { n: stopped, icon: "stop", label: "stopped" },
+        { n: died, icon: "stop", label: "died" },
       ]
     : [
         { n: law, icon: "law", label: "law so far" },

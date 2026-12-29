@@ -28,7 +28,7 @@
               "label": "Work session and committee vote",
               "cite": "[SRC:legislature/process/legislative-glossary_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_1.json]",
               "stop": {
-                "label": "Stops if not voted out before the session ends; policy committees face an earlier deadline",
+                "label": "Dies if not voted out before the session ends; policy committees face an earlier deadline",
                 "cite": "[SRC:legislature/olis/2025R1/api_2025r1_history_bills_5.json] [SRC:legislature/calendar/2027_session-calendar.pdf p.1] [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1]"
               },
               "icon": "committee"
@@ -38,7 +38,7 @@
               "label": "Floor vote",
               "cite": "[SRC:legislature/olis/2025R1/api_2025r1_history_bills_2.json] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_4.json]",
               "stop": {
-                "label": "Stops if it fails and isn't reconsidered, or gets no vote before the session ends",
+                "label": "Dies if it fails and isn't reconsidered, or gets no vote before the session ends",
                 "cite": "[SRC:legislature/olis/2025R1/api_2025r1_history_bills_4.json] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_5.json]"
               },
               "icon": "capitol"
@@ -70,7 +70,7 @@
               "label": "Work session and committee vote",
               "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_4.json]",
               "stop": {
-                "label": "Stops if not voted out before the session ends; policy committees face an earlier deadline",
+                "label": "Dies if not voted out before the session ends; policy committees face an earlier deadline",
                 "cite": "[SRC:legislature/olis/2025R1/api_2025r1_history_bills_5.json] [SRC:legislature/calendar/2027_session-calendar.pdf p.1] [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1]"
               },
               "icon": "committee"
@@ -80,7 +80,7 @@
               "label": "Floor vote",
               "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html]",
               "stop": {
-                "label": "Stops if it fails and isn't reconsidered, or gets no vote before the session ends",
+                "label": "Dies if it fails and isn't reconsidered, or gets no vote before the session ends",
                 "cite": "[SRC:legislature/olis/2025R1/api_2025r1_history_bills_4.json] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_5.json]"
               },
               "icon": "capitol"
@@ -101,7 +101,7 @@
               "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_3.json]",
               "icon": "conferees",
               "stop": {
-                "label": "Stops if both chambers don't pass the same version before the session ends",
+                "label": "Dies if both chambers don't pass the same version before the session ends",
                 "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/process/2025-26_house-rules_page.html] [SRC:legislature/process/2026_senate-rules.pdf p.21] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_5.json]"
               }
             },
@@ -116,7 +116,7 @@
               "label": "Governor signs, vetoes or lets it become law without signing",
               "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/constitution/oregon-constitution.html]",
               "stop": {
-                "label": "Stops if vetoed, unless two-thirds of the members present in each chamber override",
+                "label": "A veto ends it, unless two-thirds of the members present in each chamber override",
                 "cite": "[SRC:legislature/olis/2025R1/api_2025r1_history_bills_4.json] [SRC:legislature/constitution/oregon-constitution.html]"
               },
               "icon": "signed"

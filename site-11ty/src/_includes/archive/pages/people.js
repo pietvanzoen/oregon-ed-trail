@@ -8,6 +8,12 @@ import { formatBothSources, truncate } from "../format.js";
 import { Page, renderTable } from "../page.js";
 import { renderBillRows } from "./bills.js";
 
+// Our notes, and the generated files buildPeople (data.js) joins to them
+const PEOPLE_FILES = [
+  "analysis/people/people_notes.csv",
+  "analysis/data/legislature/people.json",
+  "analysis/data/legislature/legislative_memberships.json",
+];
 const PARTY = { D: "Democrat", R: "Republican", I: "Independent" };
 
 // The education bills a legislator sponsored: school funding bills, then the rest behind "Show all"
@@ -47,7 +53,7 @@ export function buildPeoplePages(ctx, pages) {
     const p = new Page(ctx, id, e.url, e.title);
     const file = `analysis/people/${person.id}.md`;
     const has = !!profiles[person.id];
-    // A profile's front matter holds its <title> and description; a person without one gets both from people.csv below
+    // A profile's front matter holds its <title> and description; a person without one gets both from their row (buildPeople in data.js) below
     const { data: fm, content } = has ? profiles[person.id] : { data: {}, content: `# ${e.title}\n` };
     const text = content.replace(/^Official page: .*\n/m, "");
     const [h1, ...rest] = text.split("\n");
@@ -85,12 +91,12 @@ export function buildPeoplePages(ctx, pages) {
       `people/${person.id}.md`,
     );
     p.body += renderSponsoredBills(ctx, person);
-    // People get a factual card from people.csv, never a prose summary
+    // People get a factual card from their row, never a prose summary
     const r = person;
     const office = [r.office + (r.district ? `, District ${r.district}` : ""), PARTY[r.party] || r.party]
       .filter(Boolean)
       .join(" · ");
-    const cites = p.render(r.source, "people/people.csv").replace(/^<p>|<\/p>\n?$/g, "");
+    const cites = p.render(r.source, "people/people_notes.csv").replace(/^<p>|<\/p>\n?$/g, "");
     p.personCard =
       `<section class="box person-card" aria-label="Office and role"><p class="pc-office">${escapeHtml(office)}</p>${r.area ? `<p>${escapeHtml(r.area)}</p>` : ""}` +
       (r.role_2027
@@ -113,7 +119,7 @@ export function buildPeoplePages(ctx, pages) {
           160,
         ),
     });
-    p.sourceFile = has ? file : "analysis/people/people.csv";
+    p.sourceFile = has ? file : PEOPLE_FILES;
     p.stub = !has;
     pages.push(p);
   }
@@ -143,7 +149,7 @@ people with a role in Oregon's school budget, with their stances and proposals o
     who.refs.add(`person:${r.id}`);
     who.card(`person:${r.id}`, entities[`person:${r.id}`]);
   });
-  who.sourceFile = "analysis/people/people.csv";
+  who.sourceFile = PEOPLE_FILES;
   Object.assign(who, {
     seo: "Who decides Oregon's K-12 budget",
     description:
