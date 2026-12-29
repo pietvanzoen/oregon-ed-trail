@@ -98,16 +98,42 @@ export function formatRole(title) {
   return title.toLowerCase().replace("vice-chair", "vice chair");
 }
 
+const MEMBER = { House: "representative", Senate: "senator" };
+// What someone is now, as their badge says it: { text, state } with state "now", "former" or "elect"
+export function getStatus(person) {
+  const { office, former, seats } = person;
+  const member = MEMBER[office.split(" ")[0]];
+  if (!member) return { text: office, state: "now" };
+  const name = member[0].toUpperCase() + member.slice(1);
+  if (former) return { text: `Former ${member}`, state: "former" };
+  return seats.length ? { text: name, state: "now" } : { text: `${name}-elect`, state: "elect" };
+}
+// The leadership roles someone has now: chair of a committee with a page, from the Legislature's list, and presiding
+// officer or caucus leader, from our notes. Those notes are for 2025-26, so they stop once the 2027 session is listed
+export function formatLeadRoles(person, committees, newest) {
+  if (person.former) return [];
+  const mine = filterSeats(person).at(-1)?.committees || [];
+  const chairs = committees.flatMap(({ code, short }) => {
+    const title = mine.find((c) => c.code === code)?.title;
+    return /^(Co-)?Chair$/.test(title)
+      ? [`${title.replace("-Chair", "-chair")}, ${short.replace(/ Committee$/, "")}`]
+      : [];
+  });
+  const [note] = person.role_2025_26.split(/;| \(/);
+  const isLeader = /^(Senate President|Speaker of the House|.*\bLeader)$/.test(note) && newest < "2027";
+  return [...(isLeader ? [note] : []), ...chairs];
+}
+
 function buildPersonEntity(p, committees) {
   const seat = [p.party && p.district ? `${p.party}-District ${p.district}` : "", p.area].filter(Boolean).join(", ");
   return {
-    kind: "Person",
+    kind: p.former ? getStatus(p).text : "Person",
     icon: "person",
-    title: `${TITLE[p.office] || ""} ${p.name}`.trim(),
+    title: p.former ? p.name : `${TITLE[p.office] || ""} ${p.name}`.trim(),
     url: `/people/${p.id}/`,
     lines: [
       seat || p.office,
-      p.former && `Former member, last listed in the ${formatSession(p.seats.at(-1).session)}`,
+      p.former && `Last listed in the ${formatSession(p.seats.at(-1).session)}`,
       p.role_2027 ? `2027: ${p.role_2027}` : !p.former && formatKeyRoles(p, committees).join("; "),
     ].filter(Boolean),
     name: p.name,

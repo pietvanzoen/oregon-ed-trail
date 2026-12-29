@@ -4,10 +4,10 @@
 import { escapeHtml } from "../../../assets/html.js";
 import { formatSession, isSentTo, LIST } from "../bills.js";
 import { getRank, isLead, sortByLastName } from "../data.js";
-import { formatRole } from "../entities.js";
+import { formatRole, getStatus } from "../entities.js";
 import { Page } from "../page.js";
 import { renderBillRows } from "./bills.js";
-import { formatSeat, renderPersonList, renderPersonRow } from "./people.js";
+import { formatSeat, renderBadge, renderPersonList, renderPersonRow } from "./people.js";
 
 const FILES = [
   "analysis/committee_notes.csv",
@@ -74,6 +74,7 @@ function renderMembers(ctx, p, { sessions }) {
   const past = filterEarlierMembers(sessions).map((m) =>
     renderPersonRow(ctx, p, m.person, {
       line: formatSeat(m.seat),
+      badge: m.person.former ? renderBadge(getStatus(m.person).text, "former") : "",
       role: escapeHtml(
         `${isLead(m.title) ? `${toCapital(formatRole(m.title))}. ` : ""}Listed in the ${LISTS.format(m.sessions.map(formatSession))}`,
       ),

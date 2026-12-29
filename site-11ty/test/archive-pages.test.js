@@ -1,7 +1,7 @@
 // The page builders (src/_includes/archive/pages/): the logic in them, on small fixtures. Not whole-page snapshots.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { formatKeyRoles } from "../src/_includes/archive/entities.js";
+import { formatKeyRoles, formatLeadRoles, getStatus } from "../src/_includes/archive/entities.js";
 import { buildCommitteePages, filterEarlierMembers, formatMakeup } from "../src/_includes/archive/pages/committees.js";
 import { buildGlossaryPages } from "../src/_includes/archive/pages/glossary.js";
 import { buildHome } from "../src/_includes/archive/pages/home.js";
@@ -254,7 +254,7 @@ describe("people", () => {
   });
   it("says when a former member was last listed, and gives someone with no seat no committees", () => {
     const card = pages.find((x) => x.id === "person:al").personCard;
-    assert.match(card, /Former member, last listed in the 2023 session/);
+    assert.match(card, /is-former">Former senator<.*Held Senate District 5.*Last listed in the 2023 session/);
     assert.ok(!pages.find((x) => x.id === "person:kim").body.includes("Seat and committees"));
   });
 
@@ -327,6 +327,34 @@ describe("people", () => {
     const [shown, before] = renderSeats(ctx, page, early).split("<details");
     assert.match(shown, /2027 session.*No committees listed.*2025 session.*Short SED/);
     assert.ok(before.includes("2023 session") && !before.includes("2024 special"));
+  });
+  it("starts a former member's committees at the last session that lists any", () => {
+    const left = {
+      ...jo,
+      former: true,
+      seats: [...jo.seats, { ...jo.seats.at(-1), session: "2025I1", committees: [] }],
+    };
+    const [shown] = renderSeats(ctx, { card() {} }, left).split("<details");
+    assert.ok(shown.includes("2025 session") && !shown.includes("interim"));
+  });
+  it("says what someone is now: in office, former or elected", () => {
+    const status = (office, seats, former = false) => Object.values(getStatus({ office, seats, former }));
+    assert.deepEqual(status("House", [{}]), ["Representative", "now"]);
+    assert.deepEqual(status("Senate", [{}], true), ["Former senator", "former"]);
+    assert.deepEqual(status("House (elected Nov. 3, 2026; unofficial results)", []), ["Representative-elect", "elect"]);
+    assert.deepEqual(status("Governor", []), ["Governor", "now"]);
+  });
+  it("names the leadership roles someone has now, and none of 2025-26's once the 2027 session is listed", () => {
+    const seat = { session: "2025R1", committees: [{ code: "JWM", title: "Co-Chair" }] };
+    const roles = (role_2025_26, over, newest = "2025I1") =>
+      formatLeadRoles({ role_2025_26, seats: [seat], former: false, ...over }, committees, newest);
+    assert.deepEqual(roles("Speaker of the House; made the assignments"), [
+      "Speaker of the House",
+      "Co-chair, Short JWM",
+    ]);
+    assert.deepEqual(roles("House Republican Leader (Nov 2026)", {}, "2027R1"), ["Co-chair, Short JWM"]);
+    assert.deepEqual(roles("Ways and Means member", { seats: jo.seats }), []); // a vice chair
+    assert.deepEqual(roles("Senate President", { former: true }), []);
   });
   it("shows a special session with no committees only when there's nothing else", () => {
     const one = { ...jo, seats: [{ ...jo.seats.at(-1), session: "2027S1", committees: [] }] };

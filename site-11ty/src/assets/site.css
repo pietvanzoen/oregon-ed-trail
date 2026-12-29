@@ -207,6 +207,9 @@ th{font-weight:600}
 .person-card p{margin:0 0 8px}
 .pc-office{font-weight:600}
 .year{display:inline-block;background:#e8f1fa;color:var(--deep);border-radius:6px;padding:1px 8px;font-weight:600;font-size:14px}
+.badge{display:inline-block;border:1px solid transparent;border-radius:6px;padding:1px 10px;font-weight:600;font-size:15px;line-height:24px}.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge.is-now{background:var(--blue);color:var(--white)}.badge.is-role{background:#e8f1fa;color:var(--deep)}.badge.is-former{background:var(--muted);color:var(--white)}.badge.is-elect{border-color:var(--deep);color:var(--deep)}
+.person-name .badge{font-size:13px;padding:0 8px;line-height:20px}
 .pc-more,.pc-src{color:var(--muted);font-size:15px}
 
 /* side column */

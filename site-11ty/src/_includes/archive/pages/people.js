@@ -5,7 +5,7 @@ import { escapeHtml, STACK } from "../../../assets/html.js";
 import { renderIcon } from "../../icons.js";
 import { filterSponsoredBills, formatSession, LIST } from "../bills.js";
 import { filterSeats, findOwnStance, isLead, sortByLastName } from "../data.js";
-import { formatKeyRoles, formatRole } from "../entities.js";
+import { formatKeyRoles, formatLeadRoles, formatRole, getStatus } from "../entities.js";
 import { formatBothSources, truncate } from "../format.js";
 import { Page, renderTable } from "../page.js";
 import { renderBillRows } from "./bills.js";
@@ -64,7 +64,16 @@ export function renderSeats(ctx, p, person) {
     const li = seat.committees.toSorted((a, b) => rank(a) - rank(b) || 0).map((c) => renderCommittee(ctx, p, c));
     return `<h3>In the ${formatSession(seat.session)}: ${escapeHtml(formatSeat(seat))}</h3>${li.length ? `<ul>${li.join("")}</ul>` : "<p>No committees listed.</p>"}`;
   };
-  const all = filterSeats(person).toReversed();
+  const seats = filterSeats(person).toReversed();
+  // someone who has left: from the last session that lists their committees
+  const all = person.former
+    ? seats.slice(
+        Math.max(
+          seats.findIndex((s) => s.committees.length),
+          0,
+        ),
+      )
+    : seats;
   // a session under way may not list its committees yet: the last one that did shows too
   const n = Math.max(all.findIndex((s) => s.committees.length) + 1, 1);
   const before = all.slice(n);
@@ -75,11 +84,11 @@ export function renderSeats(ctx, p, person) {
 }
 
 // One person in a list: their name, a line under it and what they do
-export function renderPersonRow(ctx, p, person, { line, role = "", tags }) {
+export function renderPersonRow(ctx, p, person, { line, role = "", tags, badge = "" }) {
   const id = `person:${person.id}`;
   p.card(id, ctx.entities[id]);
   return (
-    `<li class="person-row"${tags ? ` data-tags="${tags.join(" ")}"` : ""}><p class="person-name"><a class="list-link" href="/people/${person.id}/" data-card="${id}">${escapeHtml(person.name)}</a></p>` +
+    `<li class="person-row"${tags ? ` data-tags="${tags.join(" ")}"` : ""}><p class="person-name"><a class="list-link" href="/people/${person.id}/" data-card="${id}">${escapeHtml(person.name)}</a>${badge && ` ${badge}`}</p>` +
     `<p class="person-line">${escapeHtml(line)}</p>${role ? `<p class="person-role">${role}</p>` : ""}</li>`
   );
 }
@@ -218,7 +227,8 @@ function buildPeopleList(ctx, pages) {
 // Search and link-preview text for someone with no profile
 function formatPersonDescription(person, title) {
   const { office, party, district, area } = person;
-  const seat = [PARTY[party], district && `${office.split(" ")[0]} District ${district}`, area].filter(Boolean);
+  const held = person.former && [getStatus(person).text.toLowerCase(), PARTY[party], `District ${district}`];
+  const seat = held || [PARTY[party], district && `${office.split(" ")[0]} District ${district}`, area].filter(Boolean);
   const role = person.role_2025_26 || person.role_2027;
   const text = role
     ? `${role}. Their part in Oregon's school budget, cited.`
@@ -231,8 +241,12 @@ function formatPersonDescription(person, title) {
   );
 }
 
+export function renderBadge(text, state) {
+  return `<span class="badge is-${state}">${escapeHtml(text)}</span>`;
+}
+
 // Office and role, at the top of a person's page
-function renderPersonCard(p, r) {
+function renderPersonCard(ctx, p, r) {
   const office = formatOffice(r);
   const latest = r.seats.at(-1);
   const cites = r.source && p.render(r.source, "people/people_notes.csv").replace(/^<p>|<\/p>\n?$/g, "");
@@ -240,18 +254,23 @@ function renderPersonCard(p, r) {
     r.role_2025_26 && `2025-26: ${escapeHtml(r.role_2025_26)}`,
     r.official_page && !r.former && `<a href="${escapeHtml(r.official_page)}">Official page</a>`,
   ].filter(Boolean);
+  const status = getStatus(r);
+  const roles = formatLeadRoles(r, ctx.committees, ctx.sessions.at(-1));
+  const badges = [renderBadge(status.text, status.state), ...roles.map((role) => renderBadge(role, "role"))];
   const lines = [
+    office !== status.text && `<p class="pc-office">${escapeHtml(office)}</p>`,
     r.area && `<p>${escapeHtml(r.area)}</p>`,
-    r.former && `<p>Former member, last listed in the ${formatSession(latest.session)}</p>`,
+    r.former && `<p>Last listed in the ${formatSession(latest.session)}</p>`,
     r.role_2027 && `<p><span class="year">2027</span><span class="vh">: </span> ${escapeHtml(r.role_2027)}</p>`,
     more.length && `<p class="pc-more">${more.join(" · ")}</p>`,
     cites
       ? `<p class="pc-src">Sources: ${cites}</p>`
       : `<p class="pc-more">From the <a href="https://www.oregonlegislature.gov/citizen_engagement/Pages/data.aspx">Legislature's open data</a></p>`,
   ];
-  return `<section class="box person-card" aria-label="Office and role"><p class="pc-office">${escapeHtml(office)}</p>${lines.filter(Boolean).join("")}</section>`;
+  return `<section class="box person-card" aria-label="Office and role"><p class="badges">${badges.join(" ")}</p>${lines.filter(Boolean).join("")}</section>`;
 }
 function formatOffice(r) {
+  if (r.former) return `Held ${r.office} District ${r.district} · ${PARTY[r.party] || r.party}`;
   return [r.office + (r.district ? `, District ${r.district}` : ""), PARTY[r.party] || r.party]
     .filter(Boolean)
     .join(" · ");
@@ -309,7 +328,7 @@ export function buildPeoplePages(ctx, pages) {
     p.body = p.render([h1, "", "<!--summary-->", ...rest].join("\n") + gen, `people/${person.id}.md`);
     p.body += renderSeats(ctx, p, person) + renderSponsoredBills(ctx, person);
     // People get a factual card, never a prose summary
-    p.personCard = renderPersonCard(p, person);
+    p.personCard = renderPersonCard(ctx, p, person);
     p.line = [formatOffice(person), person.area].filter(Boolean).join(" · ");
     Object.assign(p, {
       seo: fm.title?.trim(),
