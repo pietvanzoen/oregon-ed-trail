@@ -1,6 +1,6 @@
 # On a narrow screen, an embedded flow diagram shows its text version instead of the picture
 
-Status: accepted (2026-12-29, #591)
+Status: accepted (2026-12-29, PR #660)
 
 ## Context
 [20261125-0411-visuals-as-derived-entities.md](20261125-0411-visuals-as-derived-entities.md) chose one drawing that
