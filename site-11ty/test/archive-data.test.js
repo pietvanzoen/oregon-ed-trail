@@ -39,13 +39,30 @@ describe("buildPeople", () => {
     people: [
       { id: "abe", name: "Abe Lee" },
       { id: "dee", name: "Ann Dee" },
+      { id: "eve", name: "Eve Fox" },
+      { id: "gus", name: "Gus Hay" },
+      { id: "ivy", name: "Ivy Jay" },
     ],
     seats: [
-      seat("dee", "2025R1", "House", "17"),
+      seat("dee", "2025R1", "House", "17"), // changed chambers during the session
+      seat("dee", "2025R1", "Senate", "9"),
+      seat("ivy", "2025R1", "House", "5"),
       seat("dee", "2027R1", "Senate", "9"),
       seat("abe", "2027R1", "House", "3"),
+      seat("eve", "2027R1", "Senate", "4"), // resigned, and Gus Hay took the seat
+      seat("gus", "2027R1", "Senate", "4"),
     ],
-    roles: [{ session: "2025R1", committee: "HED", person: "dee", title: "Chair" }],
+    committees: [
+      { code: "HED", chamber: "House" },
+      { code: "SED", chamber: "Senate" },
+      { code: "JWM", chamber: "Joint" },
+    ],
+    roles: [
+      { session: "2025R1", committee: "HED", person: "dee", title: "Chair" },
+      { session: "2025R1", committee: "JWM", person: "dee", title: "Member" },
+      { session: "2025R1", committee: "SED", person: "dee", title: "Member" },
+      { session: "2027R1", committee: "SED", person: "gus", title: "Member" },
+    ],
   });
   it("lists the people with a note first, then every other legislator", () =>
     assert.deepEqual(
@@ -54,9 +71,17 @@ describe("buildPeople", () => {
         ["dee", true],
         ["gov", true],
         ["abe", false],
+        ["eve", false],
+        ["gus", false],
+        ["ivy", false],
       ],
     ));
-  it("gives a legislator the name and latest seat the Legislature has, with each session's committees", () => {
+  it("counts as former whoever has no seat in the newest session, or was replaced in it", () =>
+    assert.deepEqual(
+      people.filter((p) => p.former).map((p) => p.id),
+      ["eve", "ivy"], // not Abe Lee: no committee yet, but nobody else in the seat
+    ));
+  it("gives a legislator the Legislature's name and latest seat, and each seat its own chamber's committees", () => {
     const { seats, ...dee } = people[0];
     assert.deepEqual(dee, {
       id: "dee",
@@ -66,18 +91,27 @@ describe("buildPeople", () => {
       district: "9",
       party: "D",
       official_page: "https://www.oregonlegislature.gov/dee",
+      former: false,
       noted: true,
     });
     assert.deepEqual(
       seats.map((s) => [s.session, s.chamber, s.committees]),
       [
         ["2025R1", "House", [{ code: "HED", title: "Chair" }]],
+        [
+          "2025R1",
+          "Senate",
+          [
+            { code: "JWM", title: "Member" },
+            { code: "SED", title: "Member" },
+          ],
+        ],
         ["2027R1", "Senate", []],
       ],
     );
   });
   it("leaves other people's rows as written, with no seats", () =>
-    assert.deepEqual(people[1], { ...governor, seats: [], noted: true }));
+    assert.deepEqual(people[1], { ...governor, former: false, seats: [], noted: true }));
 });
 
 describe("buildCommittees", () => {
@@ -113,6 +147,7 @@ describe("buildCommittees", () => {
   it("throws on a committee the Legislature doesn't list, and on a note with a gap", () => {
     assert.throws(() => build({ committee: "NO" }), /no committee NO in committees\.json/);
     assert.throws(() => build({ source: "" }), /HED has no source/);
+    assert.throws(() => buildCommittees([note], [row], [], ["2025R1"]), /HED has no members in any session/);
   });
 });
 

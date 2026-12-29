@@ -25,6 +25,13 @@ export function filterBillRows(rows, query, on) {
   });
 }
 
+// The same for people, except that a number has to be a whole one: "district 5" isn't District 15
+export function filterPeopleRows(rows, query, on) {
+  const numbers = (query.match(/\b\d+\b/g) || []).map((n) => new RegExp(`\\b${n}\\b`));
+  const shown = filterBillRows(rows, query.replace(/\b\d+\b/g, " "), on);
+  return rows.map(({ text }, i) => shown[i] && numbers.every((n) => n.test(text)));
+}
+
 // One group: each row's state (show, over: past the first six until the group is opened, out: filtered out), how many
 // match and whether "Show all" is needed
 export function computeGroupView(hits, open) {

@@ -18,27 +18,56 @@ const NO_NOTE = { area: "", role_2025_26: "", role_2027: "", source: "" };
 // Everyone with a page: people_notes.csv's rows in order, then every other legislator the API lists. A legislator takes
 // the name, chamber, district, party and official page of their latest seat, the last of their rows in
 // legislative_memberships.json; someone the API doesn't have keeps what their row says. seats: oldest first, each with
-// its committees; noted: whether they have a row
-export function buildPeople(notes, { people, seats, roles }) {
+// its committees; noted: whether they have a row; former: a legislator out of office
+export function buildPeople(notes, { people, seats, committees, roles }) {
   const seatsOf = Object.groupBy(seats, (s) => s.person);
   const rolesOf = Object.groupBy(roles, (r) => `${r.session} ${r.person}`);
+  const chamberOf = Object.fromEntries(committees.map((c) => [c.code, c.chamber]));
+  // Someone who changed chambers in a session has two seats in it: each chamber's committees go with that chamber's seat,
+  // and a joint one with the later seat
+  const getCommittees = (seat, next) =>
+    (rolesOf[`${seat.session} ${seat.person}`] || [])
+      .filter(({ committee }) => {
+        const chamber = chamberOf[committee];
+        return chamber === seat.chamber || (chamber === "Joint" && next?.session !== seat.session);
+      })
+      .map(({ committee, title }) => ({ code: committee, title }));
+  const newest = seats.at(-1)?.session; // the file is in session order
+  // Out of office: no seat in the newest session, or no committees in it while someone else with the same seat has some
+  // (a member who resigned stays on the session's list: Bonham, replaced by Drazan in 2025)
+  const isOut = ({ person, session, chamber, district }) =>
+    session !== newest ||
+    (!rolesOf[`${session} ${person}`] &&
+      seats.some(
+        (s) =>
+          s.session === session &&
+          s.chamber === chamber &&
+          s.district === district &&
+          s.person !== person &&
+          rolesOf[`${session} ${s.person}`],
+      ));
   const legislators = Object.fromEntries(
     people.map(({ id, name }) => {
-      const mine = seatsOf[id].map(({ person, ...seat }) => ({
-        ...seat,
-        committees: (rolesOf[`${seat.session} ${id}`] || []).map(({ committee, title }) => ({
-          code: committee,
-          title,
-        })),
-      }));
+      const mine = seatsOf[id];
       const { chamber, district, party } = mine.at(-1);
-      const page = `https://www.oregonlegislature.gov/${id}`;
-      return [id, { id, name, office: chamber, district, party, official_page: page, seats: mine }];
+      return [
+        id,
+        {
+          id,
+          name,
+          office: chamber,
+          district,
+          party,
+          official_page: `https://www.oregonlegislature.gov/${id}`,
+          former: isOut(mine.at(-1)),
+          seats: mine.map(({ person, ...seat }, k) => ({ ...seat, committees: getCommittees(mine[k], mine[k + 1]) })),
+        },
+      ];
     }),
   );
   const noted = new Set(notes.map((n) => n.id));
   return [
-    ...notes.map((n) => ({ ...n, seats: [], ...legislators[n.id], noted: true })),
+    ...notes.map((n) => ({ ...n, former: false, seats: [], ...legislators[n.id], noted: true })),
     ...people.filter((p) => !noted.has(p.id)).map((p) => ({ ...NO_NOTE, ...legislators[p.id], noted: false })),
   ];
 }
@@ -46,6 +75,10 @@ export function buildPeople(notes, { people, seats, roles }) {
 const LEADS = ["Co-Chair", "Chair", "Co-Vice Chair", "Vice-Chair"];
 export function isLead(title) {
   return LEADS.includes(title);
+}
+// How high a title is on its committee, 0 the highest: chairs, vice chairs, then members
+export function getRank(title) {
+  return isLead(title) ? LEADS.indexOf(title) : LEADS.length;
 }
 // The last name the Legislature files someone under, from their latest label: "Rep Boshart Davis"
 export function getLastName(person) {
@@ -63,14 +96,18 @@ export function buildCommittees(notes, committees, people, sessions) {
     if (!row) throw new Error(`analysis/committee_notes.csv: no committee ${n.committee} in committees.json`);
     for (const k of ["short_name", "what_it_does", "source"])
       if (!n[k]) throw new Error(`analysis/committee_notes.csv: ${n.committee} has no ${k}`);
-    const rank = ({ title }) => (isLead(title) ? LEADS.indexOf(title) : LEADS.length);
     const getMembers = (session) =>
       sortByLastName(people)
         .flatMap((person) => {
           const seat = person.seats.find((s) => s.session === session && s.committees.some((c) => c.code === row.code));
           return seat ? [{ person, seat, title: seat.committees.find((c) => c.code === row.code).title }] : [];
         })
-        .sort((a, b) => rank(a) - rank(b));
+        .sort((a, b) => getRank(a.title) - getRank(b.title));
+    const listed = sessions
+      .toReversed()
+      .map((session) => ({ session, members: getMembers(session) }))
+      .filter((s) => s.members.length);
+    if (!listed.length) throw new Error(`analysis/committee_notes.csv: ${n.committee} has no members in any session`);
     const slug = toSlug(n.short_name.replace(/ Committee$/, "")); // the page's address
     return {
       ...row,
@@ -78,10 +115,7 @@ export function buildCommittees(notes, committees, people, sessions) {
       what: n.what_it_does,
       source: n.source,
       url: `/committees/${slug}/`,
-      sessions: sessions
-        .toReversed()
-        .map((session) => ({ session, members: getMembers(session) }))
-        .filter((s) => s.members.length),
+      sessions: listed,
     };
   });
 }

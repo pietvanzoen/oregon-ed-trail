@@ -5,6 +5,7 @@ import {
   computeCardView,
   computeGroupView,
   filterBillRows,
+  filterPeopleRows,
   formatBills,
   formatShowAll,
 } from "../src/assets/bill-filter-core.js";
@@ -44,6 +45,13 @@ it("shows either party when both are on, still within the chamber", () => {
   ];
   assert.deepEqual(filterBillRows(members, "", ["dem", "rep"]), [true, true, true, false]);
   assert.deepEqual(filterBillRows(members, "", ["dem", "rep", "house"]), [true, true, false, false]);
+});
+it("finds a legislator's district by its whole number", () => {
+  const people = ["Ann Dee House District 5", "Bo Fox House District 15", "Cy Gee Senate District 5"];
+  const rows = people.map((text) => ({ text, tags: [] }));
+  assert.deepEqual(filterPeopleRows(rows, "district 5", []), [true, false, true]);
+  assert.deepEqual(filterPeopleRows(rows, "5 house", []), [true, false, false]);
+  assert.deepEqual(filterPeopleRows(rows, "fox", []), [false, true, false]);
 });
 it("words the button by what it does next, and a count of bills", () => {
   assert.equal(formatShowAll(241, false), "Show all 241");

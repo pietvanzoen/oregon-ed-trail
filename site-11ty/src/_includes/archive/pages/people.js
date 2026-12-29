@@ -5,7 +5,7 @@ import { escapeHtml, STACK } from "../../../assets/html.js";
 import { renderIcon } from "../../icons.js";
 import { filterSponsoredBills, formatSession, LIST } from "../bills.js";
 import { findOwnStance, isLead, sortByLastName } from "../data.js";
-import { formatKeyRoles, formatRole, isFormer } from "../entities.js";
+import { formatKeyRoles, formatRole } from "../entities.js";
 import { formatBothSources, truncate } from "../format.js";
 import { Page, renderTable } from "../page.js";
 import { renderBillRows } from "./bills.js";
@@ -64,21 +64,25 @@ export function renderSeats(ctx, p, person) {
     const li = seat.committees.toSorted((a, b) => rank(a) - rank(b) || 0).map((c) => renderCommittee(ctx, p, c));
     return `<h3>In the ${formatSession(seat.session)}: ${escapeHtml(formatSeat(seat))}</h3>${li.length ? `<ul>${li.join("")}</ul>` : "<p>No committees listed.</p>"}`;
   };
-  // a special session with no committees listed adds nothing to the regular one
-  const [now, ...before] = person.seats.toReversed().filter((s, i) => i === 0 || s.committees.length);
+  // newest first; a special session with no committees listed adds nothing to the regular one
+  const isBare = (s) => !s.committees.length;
+  const all = person.seats.filter((s) => !(isBare(s) && s.session[4] === "S")).toReversed();
+  // a session under way may not list its committees yet: the last one that did shows too
+  const n = Math.max(all.findIndex((s) => !isBare(s)) + 1, 1);
+  const before = all.slice(n);
   const past = before.length
     ? `<details class="past-box"><summary>Earlier sessions since 2023 (${before.length})</summary>${before.map(renderSeat).join("")}</details>`
     : "";
-  return `<h2>Seat and committees</h2>${renderSeat(now)}${past}`;
+  return `<h2>Seat and committees</h2>${all.slice(0, n).map(renderSeat).join("")}${past}`;
 }
 
 // One person in a list: their name, a line under it and what they do
-export function renderPersonRow(ctx, p, person, { line, role = "", tags }) {
+export function renderPersonRow(ctx, p, person, { line, role = "", tags, bills }) {
   const id = `person:${person.id}`;
   p.card(id, ctx.entities[id]);
   return (
     `<li class="person-row"${tags ? ` data-tags="${tags.join(" ")}"` : ""}><p class="person-name"><a class="list-link" href="/people/${person.id}/" data-card="${id}">${escapeHtml(person.name)}</a></p>` +
-    `<p class="person-line">${escapeHtml(line)}</p>${role ? `<p class="person-role">${role}</p>` : ""}</li>`
+    `<p class="person-line">${escapeHtml(line)}${bills ? `<span class="person-bills"> · ${bills}</span>` : ""}</p>${role ? `<p class="person-role">${role}</p>` : ""}</li>`
   );
 }
 function renderListBox(id, heading, count, html) {
@@ -92,17 +96,22 @@ export function renderPersonList(rows) {
 const DECIDING = ["JWM", "JWMED", "HED", "SED"];
 // Who decides: the Governor and the department, each deciding committee, then anyone else with a row in people_notes.csv
 function renderDeciders(ctx, p) {
+  const render2025 = (r) =>
+    r.role_2025_26 && r.role_2025_26 !== r.office && `<span class="year">2025-26</span> ${escapeHtml(r.role_2025_26)}`;
   const render2027 = (r) => r.role_2027 && `<span class="year">2027</span> ${escapeHtml(r.role_2027)}`;
-  const shown = new Set();
+  const shown = new Set(); // people under a committee
+  const listed = new Set(); // the sessions those lists are from
   const committees = DECIDING.map((code) => {
     const { short, url, sessions } = ctx.committees.find((c) => c.code === code);
     const [{ session, members }] = sessions;
     const year = formatSession(session).replace(/ (session|interim)$/, "");
+    listed.add(formatSession(session));
     const [first, rest] = [[], []];
     for (const { person, seat, title } of members) {
       shown.add(person.id);
       const lead = isLead(title) && `<span class="year">${year}</span> ${escapeHtml(formatRole(title))}`;
-      const role = [lead, render2027(person)].filter(Boolean).join("<br>");
+      const now = lead || (person.role_2025_26 !== `${short} member` && render2025(person));
+      const role = [now, render2027(person)].filter(Boolean).join("<br>");
       (lead || person.noted ? first : rest).push(renderPersonRow(ctx, p, person, { line: formatSeat(seat), role }));
     }
     const more = rest.length
@@ -123,7 +132,10 @@ function renderDeciders(ctx, p) {
           renderPersonList(
             people.map((r) => {
               const line = r.seats.length ? formatSeat(r.seats.at(-1)) : r.office;
-              return renderPersonRow(ctx, p, r, { line, role: render2027(r) || escapeHtml(r.role_2025_26) });
+              return renderPersonRow(ctx, p, r, {
+                line,
+                role: [render2025(r), render2027(r)].filter(Boolean).join("<br>"),
+              });
             }),
           ),
         )
@@ -135,7 +147,8 @@ function renderDeciders(ctx, p) {
       others.filter((r) => !isMember(r)),
     ) +
     committees.join("") +
-    renderOthers("others", "Other legislators with a role", others.filter(isMember))
+    renderOthers("others", "Other legislators with a role", others.filter(isMember)) +
+    `<p class="box-note">Committee members are as the Legislature listed them for the ${new Intl.ListFormat("en-US").format(listed)}. Someone on two committees is listed under both.</p>`
   );
 }
 
@@ -145,22 +158,19 @@ function renderLegislators(ctx, p) {
   const all = sortByLastName(ctx.people.filter((r) => r.seats.length));
   const renderRow = (r) => {
     const seat = r.seats.at(-1);
-    const former = isFormer(r, ctx.sessions);
+    const former = r.former;
     const n = filterSponsoredBills(ctx.tracked, r).length;
-    const line = [
-      formatSeat(seat),
-      former && `last listed in the ${formatSession(seat.session)}`,
-      `${n} ${n === 1 ? "bill" : "bills"}`,
-    ];
+    const line = [formatSeat(seat), former && `last listed in the ${formatSession(seat.session)}`];
     return renderPersonRow(ctx, p, r, {
       line: line.filter(Boolean).join(" · "),
+      bills: `${n} ${n === 1 ? "bill" : "bills"}`,
       role: former ? "" : escapeHtml(formatKeyRoles(r, ctx.committees).join("; ")),
       tags: [seat.chamber.toLowerCase(), { D: "dem", R: "rep" }[seat.party]].filter(Boolean),
     });
   };
   const renderGroup = (id, heading, people) =>
     people.length ? renderListBox(id, heading, people.length, renderPersonList(people.map(renderRow))) : "";
-  const inOffice = all.filter((r) => !isFormer(r, ctx.sessions));
+  const inOffice = all.filter((r) => !r.former);
   const button = (tag, label) =>
     `<li><button type="button" data-filter="${tag}" aria-pressed="false">${label}</button></li>`;
   return (
@@ -180,7 +190,7 @@ function renderLegislators(ctx, p) {
     renderGroup(
       "former",
       "Former members",
-      all.filter((r) => isFormer(r, ctx.sessions)),
+      all.filter((r) => r.former),
     ) +
     `<p class="box-note">Members are as the Legislature listed them for the ${now}. The bills are the ones each member sponsored of those in our <a href="${LIST}">bill tracker</a>.</p>`
   );
@@ -188,13 +198,12 @@ function renderLegislators(ctx, p) {
 
 function buildPeopleList(ctx, pages) {
   const p = new Page(ctx, "who", "/people/", "Who decides");
-  const now = formatSession(ctx.sessions.at(-1));
   const button = (view, label, on) =>
     `<li><button type="button" data-view="${view}" aria-pressed="${on}">${label}</button></li>`;
   p.body =
     `<p>The Governor proposes a budget; the Legislature's Ways and Means Committee writes the final one. What each committee does is on its page, under <a href="/committees/">committees</a>.</p>` +
     `<div class="filters quote-filter person-views" role="group" aria-label="Which people to show" hidden><ul>${button("who", "Who decides", true)}${button("all", "All legislators", false)}</ul></div>` +
-    `<div id="view-who">${renderDeciders(ctx, p)}<p class="box-note">Committee members are as the Legislature listed them for the ${now}. Someone on two committees is listed under both.</p></div>` +
+    `<div id="view-who">${renderDeciders(ctx, p)}</div>` +
     `<div id="view-all">${renderLegislators(ctx, p)}</div>`;
   Object.assign(p, {
     sourceFile: [...PEOPLE_FILES, "analysis/committee_notes.csv"],
@@ -223,11 +232,11 @@ function formatPersonDescription(person, title) {
 }
 
 // Office and role, at the top of a person's page
-function renderPersonCard(ctx, p, r) {
+function renderPersonCard(p, r) {
   const office = formatOffice(r);
   const latest = r.seats.at(-1);
   const cites = r.source && p.render(r.source, "people/people_notes.csv").replace(/^<p>|<\/p>\n?$/g, "");
-  const former = isFormer(r, ctx.sessions);
+  const former = r.former;
   const more = [
     r.role_2025_26 && `2025-26: ${escapeHtml(r.role_2025_26)}`,
     r.official_page && !former && `<a href="${escapeHtml(r.official_page)}">Official page</a>`,
@@ -301,7 +310,7 @@ export function buildPeoplePages(ctx, pages) {
     p.body = p.render([h1, "", "<!--summary-->", ...rest].join("\n") + gen, `people/${person.id}.md`);
     p.body += renderSeats(ctx, p, person) + renderSponsoredBills(ctx, person);
     // People get a factual card, never a prose summary
-    p.personCard = renderPersonCard(ctx, p, person);
+    p.personCard = renderPersonCard(p, person);
     p.line = [formatOffice(person), person.area].filter(Boolean).join(" · ");
     Object.assign(p, {
       seo: fm.title?.trim(),

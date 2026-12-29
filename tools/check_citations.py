@@ -415,6 +415,7 @@ def main():
                         if not (row.get("source") or "").strip():
                             errors.append(f"{rel}:{n}: row has no source")
                         if f in (
+                            "committee_notes.csv",
                             "glossary.csv",
                             "mechanisms.csv",
                             "positions.csv",

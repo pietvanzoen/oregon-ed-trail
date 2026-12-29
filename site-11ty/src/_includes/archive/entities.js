@@ -85,11 +85,10 @@ export const PAGE_FILES = {
   "glossary.md": "/glossary/",
 };
 
-// A legislator's seats on the committees we have pages for, in their latest session: "House Education Committee, vice chair"
+// A legislator's seats on the committees we have pages for, as each last listed its members: "House Education Committee, vice chair"
 export function formatKeyRoles(person, committees) {
-  const mine = person.seats.at(-1)?.committees || [];
-  return committees.flatMap(({ code, short }) => {
-    const c = mine.find((x) => x.code === code);
+  return committees.flatMap(({ short, sessions }) => {
+    const c = sessions[0].members.find((m) => m.person.id === person.id);
     return c ? [`${short}${isLead(c.title) ? `, ${formatRole(c.title)}` : ""}`] : [];
   });
 }
@@ -97,12 +96,8 @@ export function formatKeyRoles(person, committees) {
 export function formatRole(title) {
   return title.toLowerCase().replace("vice-chair", "vice chair");
 }
-// Someone who had a seat, but not in the newest session the Legislature lists
-export function isFormer(person, sessions) {
-  return person.seats.length > 0 && person.seats.at(-1).session !== sessions.at(-1);
-}
 
-function buildPersonEntity(p, { committees, sessions }) {
+function buildPersonEntity(p, committees) {
   const seat = [p.party && p.district ? `${p.party}-District ${p.district}` : "", p.area].filter(Boolean).join(", ");
   return {
     kind: "Person",
@@ -111,8 +106,8 @@ function buildPersonEntity(p, { committees, sessions }) {
     url: `/people/${p.id}/`,
     lines: [
       seat || p.office,
-      isFormer(p, sessions) && `Former member, last listed in the ${formatSession(p.seats.at(-1).session)}`,
-      p.role_2027 ? `2027: ${p.role_2027}` : !isFormer(p, sessions) && formatKeyRoles(p, committees).join("; "),
+      p.former && `Former member, last listed in the ${formatSession(p.seats.at(-1).session)}`,
+      p.role_2027 ? `2027: ${p.role_2027}` : !p.former && formatKeyRoles(p, committees).join("; "),
     ].filter(Boolean),
     name: p.name,
     row: p,
@@ -275,7 +270,7 @@ function buildBillIds(tracked) {
 export function buildRegistry(archive) {
   const { people, topics, topicFiles, guides, guideFiles, glossaryAll, visuals } = archive;
   const entities = {};
-  for (const p of people) entities[`person:${p.id}`] = buildPersonEntity(p, archive);
+  for (const p of people) entities[`person:${p.id}`] = buildPersonEntity(p, archive.committees);
   for (const c of archive.committees) entities[`committee:${c.code}`] = buildCommitteeEntity(c);
   for (const f of topicFiles) entities[`topic:${f.slice(0, -3)}`] = buildTopicEntity(f, topics[f]);
   checkTopics(entities, topicFiles);

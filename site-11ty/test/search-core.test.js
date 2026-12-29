@@ -24,7 +24,7 @@ describe("KINDS and pageKind", () => {
   it("lists the kinds with their pill labels", () =>
     assert.deepEqual(
       KINDS.map(([k, label]) => `${k}:${label}`),
-      ["Guide:Guides", "Topic:Topics", "Person:People", "Term:Terms", "Bill:Bills"],
+      ["Guide:Guides", "Topic:Topics", "Person:People", "Committee:Committees", "Term:Terms", "Bill:Bills"],
     ));
   it("names a page's kind from its id", () => {
     assert.equal(getPageKind("guide:start"), "Guide");

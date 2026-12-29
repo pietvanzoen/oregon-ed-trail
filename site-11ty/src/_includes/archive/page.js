@@ -296,6 +296,7 @@ const PAGE_ICON = {
   guides: "guide",
   visuals: "chart",
   who: "person",
+  committees: "committee",
   tool: "calc",
 };
 export function getPageIcon(ctx, id) {

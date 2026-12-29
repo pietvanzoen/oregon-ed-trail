@@ -3,7 +3,7 @@
 
 import { escapeHtml } from "../../../assets/html.js";
 import { formatSession, isSentTo, LIST } from "../bills.js";
-import { isLead, sortByLastName } from "../data.js";
+import { getRank, isLead, sortByLastName } from "../data.js";
 import { formatRole } from "../entities.js";
 import { Page } from "../page.js";
 import { renderBillRows } from "./bills.js";
@@ -37,7 +37,7 @@ export function formatMakeup(members) {
     [count("chamber", "Senate"), "from the Senate"],
   ];
   const both = chambers.every(([n]) => n) ? `; ${say(chambers)}` : "";
-  return `${members.length} members: ${parties}${both}`;
+  return `${members.length} ${members.length === 1 ? "member" : "members"}: ${parties}${both}`;
 }
 
 // Who sat on it in an earlier session but isn't on it now: { person, seat, title, sessions }, with their last seat there
@@ -52,7 +52,7 @@ export function filterEarlierMembers([now, ...before]) {
       if (!seen) past.set(m.person.id, { ...m, sessions: [session] });
       else {
         seen.sessions.unshift(session);
-        if (!isLead(seen.title) && isLead(m.title)) seen.title = m.title;
+        if (getRank(m.title) < getRank(seen.title)) seen.title = m.title;
       }
     }
   return sortByLastName([...past.values()].map((m) => m.person)).map((person) => past.get(person.id));
@@ -117,6 +117,7 @@ function buildCommitteePage(ctx, pages, c) {
     summaryHtml: p.render(`${c.what} ${c.source}`, "committee_notes.csv"),
     boxes: true,
     sourceFile: FILES,
+    line: c.what, // in search results
     description: `What the ${c.short} does for Oregon schools, who sits on it and the education bills sent to it since 2023.`,
   });
   p.body = renderMembers(ctx, p, c) + renderCommitteeBills(ctx, c.code);

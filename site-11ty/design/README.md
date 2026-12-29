@@ -145,7 +145,7 @@ Who decides (`/people/`): two pills switch between **Who decides** (a white card
 with a role first, "The other N members" in a closed box) and **All legislators** (House, Senate, Former members, with a
 search and House, Senate, Democrats and Republicans filters). The address keeps the view (`#all`). Without JavaScript both views show, one after the
 other, with no pills or filters. A row (`.person-row`) is the name, a grey line (party, chamber and district) and, to its right on a
-desktop, the role.
+desktop, the 2025-26 and 2027 roles, each with its year tag.
 
 Committee page: "In short" with what the committee does, **Members** in the latest session (chairs first; past ten others, a closed
 box), earlier members in a closed box, and **Education bills sent here**, five and then "Show all N".
@@ -181,7 +181,7 @@ Search (`search/`, #159): the GOV.UK pattern. A search icon button at the right 
 (phones: next to Menu) opens a white panel under the masthead: "Search Oregon Ed Trail", a large field, a blue button
 and the hint line. The button becomes a white Close tab with an X (`aria-expanded="true"`), focus moves to the field,
 and Escape or Close shuts it. Without JavaScript it's a link to the search page. The search page has its own field,
-the count in a live region, filter pills by kind with counts (All, Guides, Topics, People, Terms, Bills; the mockup's Documents pill waits until documents are indexed; `aria-current` on the active one; on phones they scroll
+the count in a live region, filter pills by kind with counts (All, Guides, Topics, People, Committees, Terms, Bills; the mockup's Documents pill waits until documents are indexed; `aria-current` on the active one; on phones they scroll
 sideways), and one white card per result: kind label with icon, title link, one line (a topic's `summary`, a
 person's office and area, a term's tooltip, else the matching passage with the term highlighted in `#fff4cc`). With no
 results it says so and points to the topic list and Who decides. Results load 20 at a time; "Show more results" adds the next

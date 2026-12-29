@@ -1,11 +1,11 @@
 // The page builders (src/_includes/archive/pages/): the logic in them, on small fixtures. Not whole-page snapshots.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { buildCommitteePages } from "../src/_includes/archive/pages/committees.js";
+import { buildCommitteePages, filterEarlierMembers, formatMakeup } from "../src/_includes/archive/pages/committees.js";
 import { buildGlossaryPages } from "../src/_includes/archive/pages/glossary.js";
 import { buildHome } from "../src/_includes/archive/pages/home.js";
 import { buildListPages, renderTimelineMarkdown } from "../src/_includes/archive/pages/lists.js";
-import { buildPeoplePages } from "../src/_includes/archive/pages/people.js";
+import { buildPeoplePages, renderSeats } from "../src/_includes/archive/pages/people.js";
 import { addCardsMarkdown, renderPositionsMarkdown } from "../src/_includes/archive/pages/topics.js";
 
 const base = {
@@ -176,6 +176,7 @@ describe("people", () => {
   };
   const al = {
     ...jo,
+    former: true,
     id: "al",
     name: "Al <Roe>",
     role_2025_26: "",
@@ -281,11 +282,37 @@ describe("people", () => {
   const sed = committeePages.find((x) => x.url === "/committees/sed/");
   it("gives a committee its members now, and apart from them those who have left it", () => {
     const [now, before] = sed.body.split("<details");
-    assert.match(now, /1 members?: 1 Democrat\..*\/people\/jo\/.*Vice chair/);
+    assert.match(now, /1 member: 1 Democrat\..*\/people\/jo\/.*Vice chair/);
     assert.match(before, /Earlier members since 2023 \(1\).*\/people\/al\/.*Chair\. Listed in the 2023 session/);
   });
   it("says so when none of our bills was sent to a committee", () =>
     assert.match(sed.body, /None of the bills in our .* was sent to this committee/));
+  it("lists an earlier member once, with every session they sat in and the highest title they held", () => {
+    const [ann, bo] = ["Ann", "Bo"].map((name) => ({ id: name, name, seats: [] }));
+    const on = (session, ...members) => ({ session, members: members.map(([p, title]) => ({ person: p, title })) });
+    const earlier = filterEarlierMembers([
+      on("2027R1", [bo, "Member"]),
+      on("2025R1", [ann, "Vice-Chair"], [bo, "Chair"]),
+      on("2023R1", [ann, "Chair"]),
+    ]);
+    assert.deepEqual(earlier, [{ person: ann, title: "Chair", sessions: ["2023R1", "2025R1"] }]);
+  });
+  it("counts a committee's members by party, and by chamber when it has both", () => {
+    const seat = (party, chamber) => ({ seat: { party, chamber } });
+    const [a, b, c] = [seat("D", "House"), seat("R", "House"), seat("D", "Senate")];
+    assert.equal(formatMakeup([a, b]), "2 members: 1 Democrat and 1 Republican");
+    assert.equal(
+      formatMakeup([a, b, c]),
+      "3 members: 2 Democrats and 1 Republican; 2 from the House and 1 from the Senate",
+    );
+  });
+  it("leads with the last committees listed when a session under way has none yet", () => {
+    const early = { ...jo, seats: [...jo.seats, { ...jo.seats.at(-1), session: "2027R1", committees: [] }] };
+    const page = { card() {} };
+    const [shown, before] = renderSeats(ctx, page, early).split("<details");
+    assert.match(shown, /2027 session.*No committees listed.*2025 session.*Short SED/);
+    assert.ok(before.includes("2023 session") && !before.includes("2024 special"));
+  });
   it("lists the committees with their chairs", () =>
     assert.match(committeePages[0].body, /Short SED<\/a>.*0 education bills since 2023/));
 });
