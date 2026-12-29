@@ -168,9 +168,9 @@ describe("people", () => {
   it("boxes a person with no profile and marks the page a stub", () => {
     assert.ok(p.stub);
     assert.ok(p.body.includes('<p class="box no-profile">We don\'t have a profile of this person yet.'));
-    assert.equal(p.sourceFile, "analysis/people/people.csv");
+    assert.equal(p.sourceFile[0], "analysis/people/people_notes.csv");
   });
-  it("describes them from people.csv", () =>
+  it("describes them from people_notes.csv", () =>
     assert.equal(
       p.description,
       "Sen. Jo Doe (Democrat, Senate District 5, Salem): Co-chair. Their part in Oregon's school budget, cited.",

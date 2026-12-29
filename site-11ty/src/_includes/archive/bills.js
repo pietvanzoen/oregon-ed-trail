@@ -326,7 +326,7 @@ function parseMember(name) {
   const m = name.match(/^(Rep|Sen) (?:Speaker |President )?(.+?)(?: ([A-Z]{1,2}))?$/);
   return m && { office: m[1] === "Rep" ? "House" : "Senate", title: `${m[1]}.`, last: m[2], initials: m[3] || "" };
 }
-// The people.csv row of that legislator. The API adds initials when two members of a chamber share a last name, so a
+// The people_notes.csv row of that legislator. The API adds initials when two members of a chamber share a last name, so a
 // name without them must match a one-word first name: "Smith" isn't Sue Rieke Smith
 export function findMember(name, people) {
   const m = parseMember(name);

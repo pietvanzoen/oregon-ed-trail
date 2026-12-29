@@ -25,7 +25,7 @@ points. Campaigns can use it to check facts and build their own materials.
 
 - **Explain the money.** [Guides](/guides/), topic pages, a [glossary](glossary.csv) and charts explain how Oregon pays
   for its schools to someone new to it.
-- **Show who decides.** [People pages](people/people.csv) cover the officials, legislators and committees with a role
+- **Show who decides.** [People pages](people/people_notes.csv) cover the officials, legislators and committees with a role
   in school funding, with what they've said, word for word and dated.
 - **Make every fact checkable.** Each fact links to a saved copy of its original document, each page carries its date,
   and corrections are logged.

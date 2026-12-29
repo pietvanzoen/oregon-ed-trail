@@ -136,7 +136,7 @@ page's description, the others under "Also explained in", and a line pointing to
 the main topic, else the first). Its "Related pages" card is grouped by kind under small uppercase labels (`.side-k`):
 Topics, Guides, Charts and diagrams, People, Terms, Bills (ten, then "See N more"), Other pages. Any page with a bill among its related pages is grouped the same way.
 
-Person page: back link, name, a white summary card built from `people.csv` (office and district, party, area, the
+Person page: back link, name, a white summary card built from `people_notes.csv` joined to `analysis/data/legislature/` (office and district, party, area, the
 2027 role with a "2027" tag), then the profile. People get no prose summary: their card stays factual. Without a
 profile: "We don't have a profile of this person yet." Then **Bills sponsored** for a
 legislator: school funding bills first with their committee votes, the rest behind "Show all N".

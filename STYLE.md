@@ -290,8 +290,9 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   - No: "We don't have a bill from her. On Dec. 1 she said …"
 - **A legislator's own page** in `analysis/people/` gives party, chamber, district number and the district's area,
   cited.
-- **Where these come from:** the `party`, `district` and `area` columns of `analysis/people/people.csv`, cited to the
-  member's official page on the Legislature's site. `area` is the place label on that page's district line, copied
+- **Where these come from:** party and district from `analysis/data/legislature/legislative_memberships.json` (the
+  person's last row) and `area` from `analysis/people/people_notes.csv`, cited to the member's official page on the
+  Legislature's site. `area` is the place label on that page's district line, copied
   exactly, so it stays in sync with the Legislature: "Democrat - District 22 - N/NE Portland" gives `N/NE Portland`
   (a role after the places, like "- Whip", isn't part of it). `tools/check_citations.py` errors if the archived page
   no longer contains it, and if a full label in the text ("D-District 14 (Beaverton & Southwest

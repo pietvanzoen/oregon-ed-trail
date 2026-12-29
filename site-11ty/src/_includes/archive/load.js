@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "@11ty/gray-matter";
 import { parse } from "csv-parse/sync";
-import { findNewestDate, parseGitLog } from "./data.js";
+import { buildPeople, findNewestDate, parseGitLog } from "./data.js";
 import { toLocalDate } from "./format.js";
 
 const ROOT = path.resolve(import.meta.dirname, "../../../..");
@@ -22,6 +22,9 @@ function readJsonl(p) {
     .split("\n")
     .filter((line) => line.trim())
     .map((line) => JSON.parse(line));
+}
+function readJson(p) {
+  return JSON.parse(read(p));
 }
 function readFileNames(dir, ext) {
   return fs
@@ -51,7 +54,11 @@ function readGitLog() {
 }
 
 export function load() {
-  const people = readCsv("analysis/people/people.csv");
+  const people = buildPeople(
+    readCsv("analysis/people/people_notes.csv"),
+    readJson("analysis/data/legislature/people.json"),
+    readJson("analysis/data/legislature/legislative_memberships.json"),
+  );
   const log = parseGitLog(readGitLog());
   return {
     queue: readCsv("sources/_queue.csv"),
@@ -59,13 +66,13 @@ export function load() {
     news: readJsonl("sources/news/index.jsonl"),
     derived: readEach("analysis/derived", ".csv", readCsv), // "<file>.csv" -> rows
     data: readEach("analysis/data", ".csv", readCsv),
-    visuals: Object.values(readEach("analysis/visuals", ".json", (p) => JSON.parse(read(p)))),
+    visuals: Object.values(readEach("analysis/visuals", ".json", readJson)),
     people,
     positions: readCsv("analysis/positions.csv"),
     proposals: readCsv("analysis/proposals.csv"),
     mechanisms: readCsv("analysis/mechanisms.csv"),
     bills: readCsv("analysis/bills.csv"),
-    billStatus: readEach("analysis/data/bill_status", ".json", (p) => JSON.parse(read(p))), // "<session>.json" -> file
+    billStatus: readEach("analysis/data/bill_status", ".json", readJson), // "<session>.json" -> file
     billTexts: readEach("analysis/bills", ".md", read), // "<session>-<bill>.md" -> our text on a funding bill
     billStages: readCsv("tools/olis_action_stages.csv"),
     glossary: readCsv("analysis/glossary.csv"),

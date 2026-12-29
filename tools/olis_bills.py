@@ -20,7 +20,8 @@ stage patterns in tools/olis_action_stages.csv:
     conference      in conference committee        past-deadline   past the committee deadline
 
 It exits non-zero, writing nothing, when the API doesn't answer, an action has wording it can't place, a bill
-listed before is gone, or --session names one with no bills or with a bill that has no ending. It writes nothing, and
+listed before is gone, a sponsor or voter has no seat in analysis/data/legislature/ (tools/olis_people.py), or --session
+names one with no bills or with a bill that has no ending. It writes nothing, and
 exits 0, outside the hours the API's use agreement allows a full refresh, and until the session has bills on the list.
 Other sessions' files are never touched. Runs daily in the watch-sources Action
 (adr/20261225-1247-bill-status-refresh-in-watch-sources.md).
@@ -36,7 +37,7 @@ import sys
 import zoneinfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import ANALYSIS, ROOT
+from common import ANALYSIS, LEGISLATURE, ROOT
 from derive_bill_stages import load_stages, stage_of
 from fetch_sources import download
 from olis_calendar import odata
@@ -382,6 +383,32 @@ def read_csv(path):
         return list(csv.DictReader(f))
 
 
+def is_legislator(label):
+    """Whether a sponsor or voter, as the API writes them, is a legislator ("Rep Ruiz") and not a committee."""
+    return label.startswith(("Rep ", "Sen "))
+
+
+def bill_labels(bills):
+    """Every legislator's label on the bills, as sponsor or in a committee vote."""
+    lists = [names for b in bills for names in b["sponsors"].values()]
+    lists += [names for b in bills for v in b["committee_votes"] for names in v["votes"].values()]
+    return {n for names in lists for n in names if is_legislator(n)}
+
+
+def read_statuses():
+    """Every session's data file."""
+    out = []
+    for name in sorted(os.listdir(OUT)) if os.path.isdir(OUT) else []:
+        with open(os.path.join(OUT, name), encoding="utf-8") as f:
+            out.append(json.load(f))
+    return out
+
+
+def unknown_labels(session, bills, memberships):
+    """The bills' labels with no seat in the session. memberships: legislative_memberships.json's rows."""
+    return sorted(bill_labels(bills) - {m["label"] for m in memberships if m["session"] == session})
+
+
 def adopted_deadline(session):
     """The first-chamber committee deadline of a regular session, once the Legislature has adopted it, or None."""
     row = f"first-chamber-deadline-{session[:4]}"
@@ -438,6 +465,10 @@ def main(argv=None, now=None):
         return 0
     if args.session and (still := [b["bill"] for b in new["bills"] if b["status"] not in ("law", "stopped")]):
         raise ValueError(f"no ending in the history of {', '.join(still)}; --session is for a session that is over")
+    with open(os.path.join(LEGISLATURE, "legislative_memberships.json"), encoding="utf-8") as f:
+        memberships = json.load(f)
+    if unknown := unknown_labels(session, new["bills"], memberships):
+        raise ValueError(f"no seat in {session} for {', '.join(unknown)}: add a row to tools/olis_left_members.csv")
     head = {k: v for k, v in new.items() if k != "bills"}
     # one bill per line, so a day's diff shows the bills that changed
     lines = ",\n".join(json.dumps(b, ensure_ascii=False) for b in new["bills"])

@@ -97,7 +97,7 @@ export class Page {
       const link = LINKS[key] || LINKS[ref];
       return link ? `[${link[0]}](${link[1]}${anchor})` : m;
     });
-    // Plain Markdown links to those files, e.g. [About this site](about.md) or [Who decides](people/people.csv)
+    // Plain Markdown links to those files, e.g. [About this site](about.md) or [Who decides](people/people_notes.csv)
     text = text.replace(/\]\(([\w./-]+\.(?:md|csv))(#[\w-]+)?\)/g, (_, ref, anchor = "") => {
       const ent = FILE_ENTITY[ref] || FILE_ENTITY[`topics/${ref}`];
       const url = ent ? entities[ent].url : LINKS[ref]?.[1] || PAGE_FILES[ref];

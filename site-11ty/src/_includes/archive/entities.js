@@ -48,7 +48,8 @@ export const LINKS = {
   "timeline.md": ["timeline", "/timeline/"],
   "START.md": ["start here", "/"],
   "people/quotes_all.jsonl": ["what they've said", "/quotes/"],
-  "people/people.csv": ["who decides", "/who-decides/"],
+  "people/people_notes.csv": ["who decides", "/who-decides/"],
+  "people/people.csv": ["who decides", "/who-decides/"], // its name until #662, in older rows of updates.csv
   "updates.csv": ["what's new", "/updates/"],
   "about.md": ["about this site", "/about/"],
   "glossary.csv": ["glossary", "/glossary/"],

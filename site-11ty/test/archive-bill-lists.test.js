@@ -153,7 +153,7 @@ describe("a legislator's bills", () => {
     assert.equal(renderSponsoredBills({ ...ctx, tracked: [] }, people[0]), ""));
 });
 
-// Checked by hand against people.csv and the 2025 and 2026 records: every API name that shares a last name with someone
+// Checked by hand against people_notes.csv and the 2025 and 2026 records: every API name that shares a last name with someone
 // who has a page here. A new name that isn't on the list still goes through findMember's rule
 it("matches the API's names to the people who have pages, and to nobody else", () => {
   const roster = [
