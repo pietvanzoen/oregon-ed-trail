@@ -61,8 +61,8 @@ export const LINKS = {
   "/guides/": ["guides", "/guides/"],
   "/topics/": ["topics", "/topics/"],
   "/visuals/": ["charts and diagrams", "/visuals/"],
-  "/tools/bills/": ["bills tracker", "/tools/bills/"],
-  "/tools/bills/2027/": ["2027 education bills", "/tools/bills/2027/"],
+  "/bills/": ["bills tracker", "/bills/"],
+  "/bills/2027/": ["2027 education bills", "/bills/2027/"],
   "/tools/formula-calculator/": ["formula calculator", "/tools/formula-calculator/"],
   "/tools/formula-calculator/method/": ["formula calculator: method and data", "/tools/formula-calculator/method/"],
 };

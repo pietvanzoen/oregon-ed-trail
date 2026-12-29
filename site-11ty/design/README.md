@@ -83,7 +83,7 @@ with a dashed Muted border and its label under it. The `rule` is a 2px dashed In
 it never runs through text. A key under the plot names the shapes. Below 720px of figure width the plot gives way to the
 dated list (tentative and expected items get a dashed left edge).
 
-Bills tracker (`.bill-*`, `/tools/bills/`; `adr/20261226-1256-bills-tracker-pages.md`): the sessions page has a card per session, newest
+Bills tracker (`.bill-*`, `/bills/`; `adr/20261226-1256-bills-tracker-pages.md`): the sessions page has a card per session, newest
 first: its name (link), length, numbers at 28px Deep blue over a Muted label, each beside its step's icon in a 40px Blue ring
 (Muted for vetoed and died), and a link to its school funding bills. A session with no bills yet has a card with its start date, and a page of plain cards: what the list will show, key dates and the earlier sessions. A session's list opens with those
 same numbers, then the search box (search icon inside, except on the narrowest phones), the filters and a card per step, those furthest along first (law first once the session is over). Bills by step, the side card,

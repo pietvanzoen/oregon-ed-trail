@@ -114,7 +114,7 @@ After the digest, the `watch-sources` Action refreshes `analysis/data/bill_statu
 history from the Legislature's API. It is pushed to `main` without review, and the push starts a site build. Don't edit
 the file by hand: the next run replaces it. Each session has its own file, and the first run that finds bills for a new
 session creates it. An earlier session's file stays as its last run left it. Until a regular session has its file, a
-`session-<year>` row in `analysis/data/budget_calendar.csv` gives it a page at the list's address (`/tools/bills/2027/`)
+`session-<year>` row in `analysis/data/budget_calendar.csv` gives it a page at the list's address (`/bills/2027/`)
 with what the list will show and the session's dates; the list replaces it when the file arrives.
 
 - **Which bills:** those with a referral to Education or to Ways and Means' Education subcommittee, plus
@@ -123,7 +123,7 @@ with what the list will show and the session's dates; the list replaces it when 
   row makes the run fail, because a bill that disappears usually means the API's answer was incomplete.
 - **Past the committee deadline:** applies once the session's `first-chamber-deadline-<year>` row in
   `analysis/data/budget_calendar.csv` is no longer `tentative` (the Legislature has adopted the dates).
-- **On the site:** each push rebuilds the bills tracker (`/tools/bills/`): the sessions, a list by step for each and a page per bill. A bill counts as
+- **On the site:** each push rebuilds the bills tracker (`/bills/`): the sessions, a list by step for each and a page per bill. A bill counts as
   school funding when its summary names the State School Fund or it's in `analysis/bills.csv`; "Went to Ways and Means" reads the
   bill's history for a referral there, not one planned for later.
 - **Quotes on a bill's page** are the ones whose `bills` list in `analysis/people/quotes_all.jsonl` has the bill's id, such as

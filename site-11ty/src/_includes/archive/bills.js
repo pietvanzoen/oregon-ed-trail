@@ -4,7 +4,7 @@
 
 import { formatApDate } from "./format.js";
 
-export const LIST = "/tools/bills/";
+export const LIST = "/bills/";
 export const CHAMBER = { H: "House", S: "Senate" };
 
 // A bill's status in the data file: the short label and icon on its page and, until it's finished, what can happen next
@@ -154,7 +154,7 @@ export function getSessionLength(session) {
   const odd = Number(session.slice(0, 4)) % 2 === 1;
   return odd ? { name: "long", days: 160 } : { name: "short", days: 35 };
 }
-// A session's own list. /tools/bills/ is the page that links them all
+// A session's own list. /bills/ is the page that links them all
 export function getListUrl(session) {
   return `${LIST}${getSessionSlug(session)}/`;
 }

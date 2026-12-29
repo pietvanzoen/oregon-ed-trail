@@ -85,7 +85,7 @@ Then, as the issue needs:
   "The funding formula", not by what they're about: #137's first row named "the current service level page",
   which doesn't exist), `page` (every page the change is on, the main one first, split by
   `;`: the analysis file, e.g. `topics/reserves.md;timeline.md`, or for a page with no file its address, e.g.
-  `/tools/bills/` (use it for a single bill's page too) or `/` for the home page; `LINKS` in `entities.js` lists them, and
+  `/bills/` (use it for a single bill's page too) or `/` for the home page; `LINKS` in `entities.js` lists them, and
   a file with no page on the site fails the build; empty only when no one page shows the change), `pr`, `kind` (`correction` if it corrects anything the
   archive said before, else `research` for new findings, documents or figures, else `site` for how pages look, read
   or are found; `site` rows stay off the overview). Append it at the end; the site sorts. CI fails

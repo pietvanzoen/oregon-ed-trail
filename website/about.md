@@ -31,7 +31,7 @@ points. Campaigns can use it to check facts and build their own materials.
   and corrections are logged.
 - **Show how funding could change.** The [formula calculator](/tools/formula-calculator/) lets you change the formula's
   weights and see each district's share change, at the same total, as our own illustrative calculation. The
-  [bills tracker](/tools/bills/) shows where each education bill in the Legislature is and what can happen next.
+  [bills tracker](/bills/) shows where each education bill in the Legislature is and what can happen next.
 
 ## For example
 
