@@ -160,6 +160,12 @@ class Build(unittest.TestCase):
         renamed = [*API["Legislators"], legislator("2027R1", "Rep New", "Nel", "New", "/newn", district="3")]
         got = {p["id"] for p in built(old, Legislators=renamed)["people"]}
         assert "newn" in got and "new" not in got, got
+        renamed[-1] |= {"LegislatorCode": "Rep New N"}  # and another label: the seat a bill uses moves to the new id
+        got = built(old, used=[("2027R1", "Rep New")], Legislators=renamed)
+        assert [p["id"] for p in got["people"] if p["name"] == "Nel New"] == ["newn"], got["people"]
+        assert seat("2027R1", "Rep New", "newn", "House", "3") in got["legislative_memberships"]
+        with self.assertRaisesRegex(ValueError, "Nel New is both new and newn.*olis_left_members"):
+            built(old, left=old["legislative_memberships"], Legislators=renamed)
 
     def test_a_person_whose_page_address_is_gone_keeps_their_id(self):
         lost = [legislator("2027R1", "Sen Lin", "Cy", "Lin", "")]
@@ -176,6 +182,7 @@ class Build(unittest.TestCase):
         for old in (
             {"committees": [{"code": "ZZ"}]},
             {"committee_memberships": [{"session": "2023R1"}]},
+            {"legislative_memberships": [seat("2024S1", "Rep Dee", "dee", "House", "17")]},
         ):
             with self.subTest(old=old), self.assertRaisesRegex(ValueError, "not in the API's answer"):
                 built(old)

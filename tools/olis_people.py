@@ -14,11 +14,11 @@ Four JSON files, one row a line, from the Legislature's OData API (adr/20261229-
 
 The memberships run from the oldest session to the newest, so a person's last row is their latest seat. The API drops a
 member who left during a session from that session's list, though bills and committees still use the label: a seat
-already in the file stays while they do, or while it's the person's only one, and tools/olis_left_members.csv, kept by hand, holds those who left before this
-tool first ran. It exits non-zero, writing nothing, when the API doesn't answer, a committee or session listed
-before is gone, a committee has a legislator with no seat, or two people get one id. It writes nothing, and exits 0,
-outside the hours the API's use agreement allows a full refresh. Runs daily in the watch-sources Action, before
-tools/olis_bills.py, which reads the labels.
+already in the file stays while they do, or while it's the person's only one, and tools/olis_left_members.csv, kept by
+hand, holds those who left before this tool first ran. It exits non-zero, writing nothing, when the API doesn't answer,
+a committee or session listed before is gone, a committee has a legislator with no seat, or two people get one id. It
+writes nothing, and exits 0, outside the hours the API's use agreement allows a full refresh. Runs daily in the
+watch-sources Action, before tools/olis_bills.py, which reads the labels.
 """
 
 import datetime
@@ -88,12 +88,22 @@ def build(api, old, left, used):
     seated = [m for m in api["CommitteeMembers"] if is_legislator(m["LegislatorCode"])]
     used = used | {(m["SessionKey"], m["LegislatorCode"]) for m in seated}
     by_hand = {(r["session"], r["label"]): {k: r[k] for k in SEAT} for r in left}
-    # someone whose only sessions the API dropped is kept too, so their page and our notes on them hold
-    seats = {k: m for k, m in old_seats.items() if k in used or m["person"] not in names} | by_hand | seats
     people = {p["id"]: p["name"] for p in old.get("people", [])} | names
+    ids = {name: i for i, name in names.items()}
+    # someone whose only sessions the API dropped is kept too, so their page and our notes on them hold; someone the API
+    # now lists under another id moves to it
+    kept = {
+        k: m if m["person"] in names else m | {"person": ids.get(people.get(m["person"]), m["person"])}
+        for k, m in old_seats.items()
+        if k in used or m["person"] not in names
+    }
+    seats = kept | by_hand | seats
     people = {m["person"]: people.get(m["person"]) for m in seats.values()}
     if lost := sorted(i for i, name in people.items() if not name):
         raise ValueError(f"no legislator in the API's answer has the id {', '.join(lost)}")
+    for i, name in people.items():
+        if ids.get(name, i) != i:
+            raise ValueError(f"{name} is both {i} and {ids[name]}: change the id in tools/olis_left_members.csv")
     if unknown := sorted({f"{s} {label}" for s, label in used if (s, label) not in seats}):
         raise ValueError(f"no seat for {', '.join(unknown)}: add a row to tools/olis_left_members.csv")
     committees = {}  # an interim renames some ("... (Inactive)"), so its name is used only if no session has the committee
@@ -121,8 +131,12 @@ def build(api, old, left, used):
             memberships, key=lambda m: (session_order(m["session"]), m["committee"], m["person"])
         ),
     }
-    for name, key in (("committees", "code"), ("committee_memberships", "session")):
-        if gone := {r[key] for r in old.get(name, [])} - {r[key] for r in new[name]}:
+    for name, key, now in (  # the seats' sessions in the answer itself: a kept seat could hide a missing one
+        ("legislative_memberships", "session", {r["SessionKey"] for r in api["Legislators"]}),
+        ("committees", "code", set(committees)),
+        ("committee_memberships", "session", {m["session"] for m in memberships}),
+    ):
+        if gone := {r[key] for r in old.get(name, [])} - now:
             raise ValueError(f"{name} not in the API's answer: {', '.join(sorted(gone))}")
     return new
 

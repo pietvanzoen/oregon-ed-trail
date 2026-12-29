@@ -202,10 +202,11 @@ class CheckCitations(ArchiveTest):
         out = self.run_tool("check_citations.py").stdout
         assert "people_notes.csv:2: doe is in analysis/data/legislature/, so leave name, district empty" in out, out
         assert "no seat" not in out, out
-        # someone first listed in the newest session only gets a warning, so the refresh that adds them can't stop the site
-        self.write(
-            "analysis/data/legislature/legislative_memberships.json", json.dumps([seat | {"person": "abe"}, seat])
-        )
+        # someone first listed in the newest two years only gets a warning, so the refresh that adds them can't stop the
+        # site; an interim comes last, after the even year's session
+        rows = [seat | {"person": "abe"}, seat | {"session": "2028R1"}, seat | {"session": "2027I1"}]
+        self.write("analysis/data/legislature/legislative_memberships.json", json.dumps(rows))
+        os.remove(f"{self.root}/analysis/data/bill_status/2025R1.json")
         out = self.run_tool("check_citations.py").stdout
         assert "people_notes.csv:2: doe is in" in out and "0 errors" in out, out
 

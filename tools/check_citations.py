@@ -91,6 +91,7 @@ from common import (
     text_path,
 )
 from olis_bills import read_statuses, unknown_labels
+from olis_people import session_order
 
 SECTIONS = ["Analysis", "What the sources say", "Derived figures"]
 SECTION_WORDS, PAGE_WORDS = 600, 1300  # STYLE.md "Length": ~5 min at 238 words a minute; long sections trim first
@@ -511,8 +512,9 @@ def with_seats(notes, errors, warnings):
     people = {p["id"] for p in legislature("people")}
     memberships = legislature("legislative_memberships")
     seats = {m["person"]: m for m in memberships}  # the last row is the latest seat
-    # first listed in the newest session, perhaps by the last daily refresh: an error would stop the site's builds
-    listed_before = {m["person"] for m in memberships if m["session"] != memberships[-1]["session"]}
+    # first listed in the newest two years, perhaps by the last daily refresh: an error would stop the site's builds
+    years = [session_order(m["session"])[0] for m in memberships]
+    listed_before = {m["person"] for m, y in zip(memberships, years) if y != years[-1]}
     out = []
     for n, r in enumerate(notes, 2):
         where = f"analysis/people/people_notes.csv:{n}"
