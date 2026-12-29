@@ -35,7 +35,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      (one plain sentence, at most 160 characters); a `title` when the H1 is over 55 characters (the browser tab
      and search results; at most 55); and a `group`, the question it sits under on the site's topic list: `How much`,
      `How it's shared` or `What it buys` (`adr/20261210-2250-list-pages-grouped-and-jump-links.md`). A part page also names its overview page in `parent` (same group; the overview has no parent of its own), and an overview page may set `order`, a whole number, for its place in its group on the topic list (`adr/20261213-2348-overview-and-part-topic-pages.md`). `tools/check_citations.py` and the site build enforce the required keys, both lengths, a summary's sentence count and length, the group's value, and `parent` and `order`. Person profiles (`analysis/people/<id>.md`) hold a `description` and may hold
-     a `title`; people keep factual cards from `people.csv`, never a summary. Guides (`analysis/guides/<slug>.md`) hold
+     a `title`; people keep factual cards from `people_notes.csv` and `analysis/data/legislature/`, never a summary. Guides (`analysis/guides/<slug>.md`) hold
      a `summary`, a `description`, `menu` (one short line under the guide's name in the header menu), an optional `title` and `topics`, the ordered list of topics whose pages their steps
      are built from (below). Write each text as `key: >` with indented
      lines. Like the summary, a description or title carries no citations and says nothing the cited lines below
@@ -179,7 +179,8 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
 ## Key files
 - `analysis/people/<slug>.md`, `analysis/people/quotes_all.jsonl` — what officials said, dated and cited
 - `analysis/mechanisms.csv`, `proposals.csv`, `bills.csv`, `positions.csv` — the model (mechanisms with baselines, proposals with formality, bills, dated stances keyed to mechanisms; `RESEARCH.md`, "The model"). Open questions are research issues on GitHub, not files
-- `analysis/people/people.csv` — everyone with a role in the budget (`id` used by proposals and positions)
+- `analysis/people/people_notes.csv` — everyone with a role in the budget (`id` used by proposals and positions): area, roles and source, by hand. `name`, `office`, `district`, `party` and `official_page` are only for people the Legislature's API doesn't have; `make check` fails if a legislator's row fills them
+- `analysis/data/legislature/*.json` — every legislator since 2023 (`people`), their seat in each session (`legislative_memberships`), the `committees` and who sits on them (`committee_memberships`), written daily by `tools/olis_people.py` (never by hand; RUNBOOK, "Legislators and committees"). A sponsor or voter's label ("Rep Smith G") needs its session: it can be another person in another one. Cite an archived source for a person, not these files
 - `analysis/data/*.csv` — SSF history, QEM gap, forecasts, reserves: values copied from sources only (or same-row sums, above)
 - `analysis/data/bill_status/<session>.json` — where each education bill of that session stands, written daily by `tools/olis_bills.py` (never by hand). Its status, steps and committee are our reading of the Legislature's history entries: cite an archived source for a bill, not this file
 - `analysis/bills/<session>-<bill>.md` — our cited text on one of the few funding bills that matter most, shown on its page in the bills tracker (RUNBOOK, "Bill status")

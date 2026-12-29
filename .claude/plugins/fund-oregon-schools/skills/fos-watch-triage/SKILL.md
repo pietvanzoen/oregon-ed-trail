@@ -34,7 +34,7 @@ one action and a one-line reason:
 
 - **Press release that bears on a listed mechanism or a topic** (`analysis/mechanisms.csv`, `RESEARCH.md`): a
   statement on the forecast, the budget, reserves, the State School Fund, PERS or school results by someone in
-  `analysis/people/people.csv` or an office that speaks for them. → **Queue** it (step 2). If what it says is a
+  `analysis/people/people_notes.csv` or an office that speaks for them. → **Queue** it (step 2). If what it says is a
   dated position or a proposal, also note in the issue step that `analysis/positions.csv` (or `proposals.csv`) needs a row from a
   research PR (`fos-lead` "Never": no analysis here).
 - **Press release off topic** (a keyword matched but it isn't about K-12 funding, the budget or results: a tribute,

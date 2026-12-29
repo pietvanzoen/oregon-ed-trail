@@ -8,7 +8,7 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
 
 - `src/_data/archive.js` is the only data file; it runs `build(load())` from `src/_includes/archive/`, which turns the files into pages: citation pills, "Our analysis" boxes (the files' "Analysis:"
   marker), backticked file references as links, first-mention links to people and dotted links from glossary terms to their pages, backlinks,
-  generated person pages (a stub for everyone in `people.csv` without a profile, with each person's positions and proposals from the
+  generated person pages (a stub for everyone in `people_notes.csv` without a profile, a legislator's name and seat joined on by `buildPeople` in `data.js`, with each person's positions and proposals from the
   model CSVs), the list pages (numbers, quotes, timeline, sources, What's new, glossary) and `noindex` stubs for the retired
   `/decisions/`, `/questions/` and `/promises/` and for the bill tracker's old address, `/tools/bills/`.
 - `src/_includes/archive/` holds the build's modules (outside `_data/`, where every `.js` file becomes a data key):

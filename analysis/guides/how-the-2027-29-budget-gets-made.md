@@ -126,6 +126,6 @@ from, by our reading.
 ## Who decides, and where to go next {#where-to-go-next}
 
 - [The Governor's recommended budget](topics/grb-2027-29.md): what it recommends for schools in 2027-29 and what the Legislature decides next.
-- [Who decides](people/people.csv): the officials and committees with a role in it.
+- [Who decides](people/people_notes.csv): the officials and committees with a role in it.
 - [Timeline](timeline.md): dates, past and scheduled.
 - [How Oregon school funding works](guides/how-oregon-school-funding-works.md): where the money comes from and how it's shared.

@@ -1,7 +1,7 @@
 // buildIndex (data.js) and buildRegistry (entities.js): the loaded archive indexed for lookups, and its entities, on tiny fixtures.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { buildIndex, findNewestDate, parseGitLog } from "../src/_includes/archive/data.js";
+import { buildIndex, buildPeople, findNewestDate, parseGitLog } from "../src/_includes/archive/data.js";
 import { buildRegistry, sortTopics } from "../src/_includes/archive/entities.js";
 
 const archive = {
@@ -21,6 +21,38 @@ const archive = {
   topics: { "a.md": {} },
   guides: { "g.md": {} },
 };
+
+it("joins a legislator's name and latest seat to our notes, and leaves other people's as written", () => {
+  const blank = { name: "", office: "", district: "", party: "", official_page: "" };
+  const governor = { id: "gov", area: "Statewide", name: "Gov Smith", office: "Governor", official_page: "https://g" };
+  const seat = (session, chamber, district) => ({ session, person: "dee", chamber, district, party: "D" });
+  assert.deepEqual(
+    buildPeople(
+      [{ id: "dee", area: "Salem", ...blank }, governor],
+      [
+        { id: "abe", name: "Abe Lee" },
+        { id: "dee", name: "Ann Dee" },
+      ],
+      [
+        seat("2025R1", "House", "17"),
+        seat("2027R1", "Senate", "9"),
+        { ...seat("2027R1", "House", "3"), person: "abe" },
+      ],
+    ),
+    [
+      {
+        id: "dee",
+        area: "Salem",
+        name: "Ann Dee",
+        office: "Senate",
+        district: "9",
+        party: "D",
+        official_page: "https://www.oregonlegislature.gov/dee",
+      },
+      governor,
+    ],
+  );
+});
 
 describe("buildIndex", () => {
   const d = buildIndex(archive);

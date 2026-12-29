@@ -12,6 +12,7 @@ QUEUE = os.path.join(SOURCES, "_queue.csv")
 MANIFEST = os.path.join(SOURCES, "_manifest.jsonl")
 NEWS_INDEX = os.path.join(SOURCES, "news", "index.jsonl")
 QUOTES = os.path.join(ANALYSIS, "people", "quotes_all.jsonl")
+LEGISLATURE = os.path.join(ANALYSIS, "data", "legislature")  # written by tools/olis_people.py
 DERIVED = os.path.join(ANALYSIS, "derived")
 # audio/video the transcribe Action turns into <file>.txt ("H:MM:SS text" lines), cited as [VID:...]
 MEDIA = (".mp4", ".m4a", ".mp3", ".wav", ".webm")

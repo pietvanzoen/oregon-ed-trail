@@ -67,14 +67,15 @@ the added or changed sentences in those files, in our own words: skip quotes, ci
 7. **House style.** Names, terms for people (`STYLE.md`, "Terms for people"), "we" and "our sources" ("Voice"), money,
    numbers and dates as in `STYLE.md`. A "we" that states a finding or an opinion, or means Oregonians, is `should`.
    The rest are `style` unless they change meaning, as when a poverty figure doesn't say whose count it is.
-   For a legislator's party, district and the district's area, look them up in `analysis/people/people.csv`
-   (`party`, `district`, `area`). Each page should say where a legislator's district is at least once, and the
+   For a legislator's party and district, look up the person's last row in
+   `analysis/data/legislature/legislative_memberships.json`; the district's area is `area` in
+   `analysis/people/people_notes.csv`. Each page should say where a legislator's district is at least once, and the
    area in the text should match `area` (the official label from the member page; compass abbreviations like N/NE
    are fine, and "&" may be "and"; `make check` fails a full "D-District 14 (area)" label that matches no row's
    party, district and area, but not one that matches the wrong person or chamber, so check the person). Don't flag
    a short label as understating the district: it's the official one. If the
-   person's columns are empty or the person isn't in the file, note it as `style` with "needs: party, district and
-   area in people.csv", never `must` or `should`.
+   person's `area` is empty or the person isn't in the file, note it as `style` with "needs: area in
+   people_notes.csv", never `must` or `should`.
 
 8. **In short.** For each added or changed `summary` in a topic file's front matter (it's our own words, so review
    it) against `STYLE.md`, "In short": two or three sentences, about 35 words, at most 25 a sentence, in everyday

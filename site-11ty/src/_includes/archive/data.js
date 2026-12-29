@@ -12,6 +12,18 @@ function buildById(rows, file, what = "rows") {
   return out;
 }
 
+// people_notes.csv's rows, each with the name, chamber, district, party and official page of a legislator's latest seat
+// (the last of their rows in legislative_memberships.json); people the API doesn't have keep what their row says
+export function buildPeople(notes, people, memberships) {
+  return notes.map((note) => {
+    const person = people.find((p) => p.id === note.id);
+    if (!person) return note;
+    const { chamber, district, party } = memberships.findLast((m) => m.person === note.id);
+    const officialPage = `https://www.oregonlegislature.gov/${note.id}`;
+    return { ...note, name: person.name, office: chamber, district, party, official_page: officialPage };
+  });
+}
+
 export function buildIndex(archive) {
   const { queue, topics, guides } = archive;
   const manifest = Object.fromEntries(archive.manifest.map((r) => [r.path, r]));
