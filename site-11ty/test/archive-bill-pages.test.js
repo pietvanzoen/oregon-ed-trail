@@ -252,17 +252,24 @@ describe("bill pages: sections", () => {
     const stages = buildStages([{ stage: "floor-failed", pattern: "Failed\\.$" }]);
     const lost = bill({
       committee: null,
-      history: [{ date: "2027-02-20", chamber: "H", text: "Third reading. Failed." }],
+      history: ["Third reading. Failed.", "Lee served notice of possible reconsideration."].map((text) => ({
+        date: "2027-02-20",
+        chamber: "H",
+        text,
+      })),
     });
-    const lead = (...others) => {
+    const read = (...others) => {
       const file = { session: "2027R1", refreshed: "2027-03-01", bills: [lost, ...others] };
-      return build({ stages, billStatus: { "2027R1.json": file } })["/tools/bills/2027/hb-1/"].lead;
+      return build({ stages, billStatus: { "2027R1.json": file } })["/tools/bills/2027/hb-1/"];
     };
-    const during = lead(bill({ bill: "HB2", status: "hearing", history: [] }));
+    const open = read(bill({ bill: "HB2", status: "hearing", history: [] }));
+    const during = open.lead;
+    assert.match(open.description, /hasn't become law yet/);
     assert.match(during, /What's next<\/dt><dd>It can move only if the House agrees to vote on it again\./);
-    assert.doesNotMatch(during, /How it ended|[Dd]ied/);
-    assert.match(lead(), /How it ended<\/dt><dd>Died on the floor\./);
-    assert.doesNotMatch(lead(), /What's next/);
+    assert.doesNotMatch(during, /How it ended|[Dd]ied|didn't become law/);
+    assert.match(read().lead, /How it ended<\/dt><dd>Died on the floor\./);
+    assert.doesNotMatch(read().lead, /What's next/);
+    assert.match(read().description, /didn't become law/);
   });
   it("uses our name for a bill we wrote about", () =>
     assert.equal(

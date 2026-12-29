@@ -4,6 +4,7 @@ import { describe, it } from "node:test";
 import {
   buildBillList,
   buildStages,
+  canVoteAgain,
   computeSteps,
   computeTally,
   filterMainActions,
@@ -203,6 +204,17 @@ it("formatPill: a bill that died and one the Governor vetoed have their own word
   assert.equal(pill({ status: "past-deadline" }), "Past the deadline");
 });
 
+it("canVoteAgain: only after a notice, until a motion to reconsider fails or the session ends", () => {
+  const FAILED = "Third reading. Failed.";
+  const NOTICE = "Bowman served notice of possible reconsideration.";
+  const can = (over, ...texts) => canVoteAgain(bill({ status: "stopped", history: acts(...texts) }), over, stages);
+  assert.equal(can(false, FAILED, NOTICE), true);
+  assert.equal(can(true, FAILED, NOTICE), false);
+  assert.equal(can(false, FAILED), false); // SB 233 (2025): no notice, and no second vote
+  assert.equal(can(false, FAILED, NOTICE, "Motion to reconsider failed."), false);
+  assert.equal(can(false, NOTICE, FAILED), false); // the notice was about an earlier vote
+});
+
 it("isSentToWaysAndMeans: counts a referral there, not a plan for one, a committee's advice or a failed motion", () => {
   const sent = (...texts) => isSentToWaysAndMeans(bill({ history: acts(...texts) }));
   for (const text of [
@@ -210,6 +222,7 @@ it("isSentToWaysAndMeans: counts a referral there, not a plan for one, a committ
     "Referred to Ways and Means by prior reference.",
     "First reading. Referred to Ways and Means Committee.",
     "Motion to refer to Ways and Means carried. Referred.",
+    "Motion to rerefer to Committee on Ways and Means carried.",
   ])
     assert.equal(sent("Referred to Education.", text, "Third reading. Passed."), true, text);
   for (const text of [

@@ -10,6 +10,7 @@ import { renderIcon } from "../../icons.js";
 import {
   buildBillList,
   CHAMBER,
+  canVoteAgain,
   computeSteps,
   computeTally,
   filterMainActions,
@@ -34,7 +35,6 @@ import {
   isFinished,
   isOver,
   isSentToWaysAndMeans,
-  isVotedDown,
   LIST,
   PATH,
   STATUS,
@@ -89,7 +89,7 @@ function renderTags({ ctx, session }, b) {
   if (!names.length && b.funding) names.push("State School Fund");
   return names.map((n) => `<span class="pos-tag">${escapeHtml(n)}</span>`).join("");
 }
-// t: { ctx, session, stages, texts, groups }, what every part of a session's pages reads. On a page that mixes sessions,
+// t: { ctx, session, stages, texts, groups, over }, what every part of a session's pages reads. On a page that mixes sessions,
 // mixed holds what else the row says: { facts }, and its number gets the year
 function renderRow(t, b, mixed) {
   const { session, stages } = t;
@@ -195,16 +195,15 @@ const LIST_CRUMBS = [
   ["Bills", LIST],
 ];
 function buildListPage(t) {
-  const { ctx, session, stages, groups, file } = t;
+  const { ctx, session, groups, file } = t;
   const name = formatSession(session);
   const id = `tool:bills-${getSessionSlug(session)}`;
   const p = new Page(ctx, id, getListUrl(session), `Education bills in the ${name}`);
   const bills = groups.flatMap((g) => g.bills);
   const updated = `Updated ${formatApDate(file.refreshed)}`;
-  const over = isOver(bills, stages);
   p.body =
     renderStats(t) +
-    (over && bills.some(isDead)
+    (t.over && bills.some(isDead)
       ? `<p class="bill-asof">Died means the session ended, or a vote failed, before the bill became law.</p>`
       : "") +
     // how fresh the list is matters at the top only while a bill can still move
@@ -218,7 +217,7 @@ function buildListPage(t) {
     description: `Every education bill in the Oregon Legislature's ${name}, grouped by step: where each one is, its last action and how far it got.`,
     crumbs: LIST_CRUMBS,
     module: "bills",
-    sideTop: renderPath(p, groups, over),
+    sideTop: renderPath(p, groups, t.over),
   });
   return p;
 }
@@ -495,12 +494,7 @@ function renderStatusBox(t, b) {
     b.steps.committee && computeSteps(b, stages)[0].state !== "done"
       ? `<dt>So far</dt><dd>On ${formatApDate(b.steps.committee)}, one committee sent the bill on${b.committee ? `. It then went to the ${escapeHtml(b.committee)}` : ""}.</dd>`
       : "";
-  const again =
-    isVotedDown(b, stages) &&
-    !isOver(
-      t.groups.flatMap((g) => g.bills),
-      stages,
-    );
+  const again = canVoteAgain(b, t.over, stages);
   const ended =
     b.status === "stopped" && !again ? `<dt>How it ended</dt><dd>${escapeHtml(formatStop(b, stages))}</dd>` : "";
   const coming = again
@@ -531,7 +525,8 @@ function buildBillPage(t, b) {
     text ? `${number} (${year}): ${text.name}` : `${number} (${year})`,
   );
   const mechs = getMechanisms(ctx.bills, session, b);
-  const stopped = b.status === "stopped";
+  const again = canVoteAgain(b, t.over, t.stages);
+  const stopped = b.status === "stopped" && !again;
   const summary = `${p.linkMentions(`<p>${escapeHtml(b.catch_line)}</p>`)}<p class="box-note bill-after">Written by the Legislature's staff, not the sponsors.${stopped ? " It describes what the bill would have done: it didn't become law." : ""}</p>`;
   const sections = [
     [text && SUMMARY, summary],
@@ -562,7 +557,7 @@ function buildBillPage(t, b) {
     sourceFile: files.filter(Boolean),
     seo: `Oregon ${number} (${year}): ${text?.name || "status and votes"}`,
     line: truncate(text?.name || b.catch_line, 160),
-    description: truncate(`Oregon ${number} (${year}) ${formatOutcome(b)}. Summary: ${b.catch_line}`, 155),
+    description: truncate(`Oregon ${number} (${year}) ${formatOutcome(b, again)}. Summary: ${b.catch_line}`, 155),
     crumbs: [
       ["Home", "/"],
       ["Tools", "/tools/"],
@@ -585,7 +580,7 @@ export function buildBillPages(ctx, pages) {
     if (!known.has(id)) throw new Error(`${file}: ${id}: no such bill in analysis/data/bill_status/`);
   const sessions = files.map((file) => {
     const groups = buildBillList(file, ctx.bills, stages, ctx.today);
-    return { ctx, file, session: file.session, stages, texts, groups };
+    return { ctx, file, session: file.session, stages, texts, groups, over: isOver(file.bills, stages) };
   });
   const upcoming = buildUpcoming(ctx);
   pages.push(buildSessionsPage(ctx, sessions, upcoming), ...upcoming.map((u) => buildUpcomingPage(u, sessions)));

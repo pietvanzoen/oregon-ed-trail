@@ -191,9 +191,16 @@ function isVetoed(b) {
 export function isDead(b) {
   return b.status === "stopped" && !isVetoed(b);
 }
-// The last thing that happened to the bill is a lost floor vote. The chamber can vote again while the session lasts
-export function isVotedDown(b, stages) {
+// The last thing that happened to the bill is a lost floor vote
+function isVotedDown(b, stages) {
   return isDead(b) && findLastStage(b, stages) === "floor-failed";
+}
+// A member served notice after the lost vote, so the chamber can still take it again, as it did on SB 726 (2025)
+export function canVoteAgain(b, over, stages) {
+  if (over || !isVotedDown(b, stages)) return false;
+  const after = b.history.slice(b.history.findLastIndex((a) => findStage(a.text, stages) === "floor-failed") + 1);
+  const has = (re) => after.some((a) => re.test(a.text));
+  return has(/notice of possible reconsideration/) && !has(/reconsider.*failed/);
 }
 // The label on a bill's status box
 export function formatPill(b, stages) {
@@ -204,14 +211,16 @@ export function formatPill(b, stages) {
 // An action that sent the bill to Ways and Means, now or before; "with subsequent referral to Ways and Means" only plans to
 export function isSentToWaysAndMeans(b) {
   return b.history.some((a) =>
-    /^(First reading\. )?Referred to Ways and Means|^Motion to (re)?refer to Ways and Means\b.*carried/.test(a.text),
+    /^(First reading\. )?Referred to Ways and Means|^Motion to (re)?refer to (the )?(Committee on )?Ways and Means\b.*carried/.test(
+      a.text,
+    ),
   );
 }
 
 // How a bill ended, for its search description; the lasting facts only, as a search result can be weeks old
-export function formatOutcome(b) {
+export function formatOutcome(b, again) {
   if (b.status === "law") return "became law";
-  if (b.status !== "stopped") return "hasn't become law yet";
+  if (b.status !== "stopped" || again) return "hasn't become law yet";
   return isVetoed(b) ? "was vetoed" : "didn't become law";
 }
 

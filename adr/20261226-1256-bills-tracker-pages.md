@@ -23,7 +23,7 @@ bill's address carries its session, because numbers start again each session.
   share a step, because the records don't always show which one a bill waits for. Once the Legislature adjourns, a bill that died
   is grouped by where it died, even while the Governor still has others, unless another bill still waits at the same step: one "Stopped" group held 241 of 2025's 290 bills.
 - **Words:** a bill whose session ended, or that lost a vote, before it became law "died" (the maintainer's choice, #651); a vetoed one
-  is "vetoed" and counted apart, and one that lost a floor vote says "Voted down", since a chamber can vote again (SB 726 of 2025 passed four days later). The data's status for both stays `stopped`. "What has happened" runs oldest first, like the steps above it (#653).
+  is "vetoed" and counted apart, and one that lost a floor vote says "Voted down", since a chamber can vote again (SB 726 of 2025 passed four days later). The data's status for all three stays `stopped`. "What has happened" runs oldest first, like the steps above it (#653).
 - **Went to Ways and Means** is its own filter, beside School funding (#644). Counting those bills as school funding would have taken 2025
   from 30 to 77 of 300, some with nothing about school funding in their summary.
 - **Search:** bill pages are in the site search as a fifth kind, Bills. The list has its own search and filters.
