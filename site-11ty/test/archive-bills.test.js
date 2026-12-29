@@ -14,11 +14,13 @@ import {
   formatMember,
   formatNext,
   formatOutcome,
+  formatPill,
   formatSession,
   formatStop,
   formatWhere,
   getSessionLength,
   getSessionSlug,
+  isSentToWaysAndMeans,
   parseBillText,
   sortDocuments,
 } from "../src/_includes/archive/bills.js";
@@ -95,11 +97,11 @@ describe("computeTally: a session's numbers", () => {
       "2 waiting for a hearing",
       "1 past the deadline",
     ]));
-  it("counts after it how many became law, were vetoed and stopped, which add up to all of them", () =>
-    assert.deepEqual(tally(law, vetoed, ended, ended), ["1 became law", "1 vetoed", "2 stopped"]));
+  it("counts after it how many became law, were vetoed and died, which add up to all of them", () =>
+    assert.deepEqual(tally(law, vetoed, ended, ended), ["1 became law", "1 vetoed", "2 died"]));
   it("counts the bills the Governor still has once the Legislature adjourns", () =>
-    assert.deepEqual(tally(law, signed, ended), ["1 became law", "1 could still become law", "1 stopped"]));
-  it("leaves out a zero, except for laws", () => assert.deepEqual(tally(ended), ["0 became law", "1 stopped"]));
+    assert.deepEqual(tally(law, signed, ended), ["1 became law", "1 could still become law", "1 died"]));
+  it("leaves out a zero, except for laws", () => assert.deepEqual(tally(ended), ["0 became law", "1 died"]));
 });
 
 describe("computeSteps: the four steps in the order the bill travels", () => {
@@ -179,16 +181,42 @@ describe("computeSteps: the four steps in the order the bill travels", () => {
     ));
 });
 
-it("formatStop: says where a bill stopped and what that means", () => {
+it("formatStop: says where a bill died and what that means", () => {
   const stop = (b) => formatStop(bill({ status: "stopped", ...b }), stages);
   const committee = "House Committee on Education";
   assert.match(
     stop({ committee, history: acts("In committee upon adjournment.") }),
-    /^Stopped without a hearing\. Assigned/,
+    /^Died without a hearing\. Assigned/,
   );
-  assert.match(stop({ committee, history: acts("Public Hearing held.") }), /^Heard, but stopped in committee\. /);
+  assert.match(stop({ committee, history: acts("Public Hearing held.") }), /^Heard, but died in committee\. /);
   const steps = { committee: "2027-02-24", first_chamber: "2027-03-01", second_chamber: "2027-05-01" };
   assert.equal(stop({ steps, history: acts("Governor vetoed.") }), "Vetoed by the Governor.");
+});
+
+it("formatPill: a bill that died and one the Governor vetoed have their own word", () => {
+  const pill = (b) => formatPill(bill(b));
+  assert.equal(pill({ status: "stopped", history: acts("In committee upon adjournment.") }), "Died");
+  assert.equal(pill({ status: "stopped", history: acts("Governor vetoed.") }), "Vetoed");
+  assert.equal(pill({ status: "past-deadline" }), "Past the deadline");
+});
+
+it("isSentToWaysAndMeans: counts a referral there, not a plan for one, a committee's advice or a failed motion", () => {
+  const sent = (...texts) => isSentToWaysAndMeans(bill({ history: acts(...texts) }));
+  for (const text of [
+    "Referred to Ways and Means.",
+    "Referred to Ways and Means by prior reference.",
+    "First reading. Referred to Ways and Means Committee.",
+  ])
+    assert.equal(sent("Referred to Education.", text, "Third reading. Passed."), true, text);
+  for (const text of [
+    "Referred to Education with subsequent referral to Ways and Means.",
+    "Referred to Education, then Ways and Means.",
+    "Referred to Revenue by prior reference and then Ways and Means .",
+    "Recommendation: Do pass and be referred to Ways and Means by prior reference.",
+    "Subsequent referral to Ways and Means rescinded by order of the Speaker.",
+    "Motion to refer to Ways and Means failed.",
+  ])
+    assert.equal(sent(text), false, text);
 });
 
 describe("formatWhere", () => {
@@ -413,11 +441,11 @@ describe("buildBillList", () => {
       list.map((g) => g.id),
       ["first-floor", "first-introduced", "final-law"],
     ));
-  it("puts law first once the session is over, and names where the rest stopped", () => {
+  it("puts law first once the session is over, and names where the rest died", () => {
     const bills = [bill({ status: "stopped" }), bill({ bill: "HB2", status: "law" })];
     assert.deepEqual(
       buildBillList({ ...file, bills }, [], stages, "2027-07-10").map((g) => g.heading),
-      ["Became law", "Stopped before reaching a committee, first chamber"],
+      ["Became law", "Died before reaching a committee, first chamber"],
     );
   });
   it("groups stopped bills together during the session, and by step once the Legislature adjourns", () => {
