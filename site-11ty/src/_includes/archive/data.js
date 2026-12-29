@@ -23,8 +23,7 @@ export function buildPeople(notes, { people, seats, committees, roles }) {
   const seatsOf = Object.groupBy(seats, (s) => s.person);
   const rolesOf = Object.groupBy(roles, (r) => `${r.session} ${r.person}`);
   const chamberOf = Object.fromEntries(committees.map((c) => [c.code, c.chamber]));
-  // Someone who changed chambers in a session has two seats in it: each chamber's committees go with that chamber's seat,
-  // and a joint one with the later seat
+  // someone who changed chambers in a session has two seats in it; a joint committee goes with the later one
   const getCommittees = (seat, next) =>
     (rolesOf[`${seat.session} ${seat.person}`] || [])
       .filter(({ committee }) => {
@@ -32,20 +31,19 @@ export function buildPeople(notes, { people, seats, committees, roles }) {
         return chamber === seat.chamber || (chamber === "Joint" && next?.session !== seat.session);
       })
       .map(({ committee, title }) => ({ code: committee, title }));
-  const newest = seats.at(-1)?.session; // the file is in session order
-  // Out of office: no seat in the newest session, or no committees in it while someone else with the same seat has some
-  // (a member who resigned stays on the session's list: Bonham, replaced by Drazan in 2025)
-  const isOut = ({ person, session, chamber, district }) =>
-    session !== newest ||
-    (!rolesOf[`${session} ${person}`] &&
-      seats.some(
-        (s) =>
-          s.session === session &&
-          s.chamber === chamber &&
-          s.district === district &&
-          s.person !== person &&
-          rolesOf[`${session} ${s.person}`],
-      ));
+  const sessions = [...new Set(seats.map((s) => s.session))]; // the file is in session order
+  const newest = sessions.at(-1);
+  // a member who resigned stays on the session's list beside their successor (Bonham and Drazan, 2025): the one who has
+  // held the seat longer left. shortcut: a seat new to both shows both as in office, use a hand-kept list if that happens
+  const isOut = ({ person, session, chamber, district }) => {
+    const holders = seats.filter((s) => s.chamber === chamber && s.district === district);
+    const getFirst = (id) => holders.find((s) => s.person === id).session;
+    const others = holders.filter((s) => s.session === session && s.person !== person);
+    return (
+      session !== newest ||
+      others.some((s) => sessions.indexOf(getFirst(s.person)) > sessions.indexOf(getFirst(person)))
+    );
+  };
   const legislators = Object.fromEntries(
     people.map(({ id, name }) => {
       const mine = seatsOf[id];
@@ -70,6 +68,12 @@ export function buildPeople(notes, { people, seats, committees, roles }) {
     ...notes.map((n) => ({ ...n, former: false, seats: [], ...legislators[n.id], noted: true })),
     ...people.filter((p) => !noted.has(p.id)).map((p) => ({ ...NO_NOTE, ...legislators[p.id], noted: false })),
   ];
+}
+
+// A person's seats without the special sessions that list no committees, which add nothing to the session before
+export function filterSeats({ seats }) {
+  const kept = seats.filter((s) => s.committees.length || s.session[4] !== "S");
+  return kept.length ? kept : seats;
 }
 
 const LEADS = ["Co-Chair", "Chair", "Co-Vice Chair", "Vice-Chair"];

@@ -25,11 +25,11 @@ export function filterBillRows(rows, query, on) {
   });
 }
 
-// The same for people, except that a number has to be a whole one: "district 5" isn't District 15
+// The same for people, where a number is a district's whole number: "24" isn't in "2023-24 interim" or "24 bills"
 export function filterPeopleRows(rows, query, on) {
-  const numbers = (query.match(/\b\d+\b/g) || []).map((n) => new RegExp(`\\b${n}\\b`));
+  const numbers = query.match(/\b\d+\b/g) || [];
   const shown = filterBillRows(rows, query.replace(/\b\d+\b/g, " "), on);
-  return rows.map(({ text }, i) => shown[i] && numbers.every((n) => n.test(text)));
+  return rows.map(({ text }, i) => shown[i] && numbers.every((n) => text.match(/District (\d+)/)?.[1] === n));
 }
 
 // One group: each row's state (show, over: past the first six until the group is opened, out: filtered out), how many

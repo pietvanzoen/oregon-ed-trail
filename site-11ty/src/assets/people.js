@@ -1,7 +1,7 @@
 // pattern: imperative shell
 // Who decides: the switch between the two views, and the legislators' search and filters (bill-filter-core.js holds the
 // logic). Without JavaScript the controls stay hidden and both views show
-import { computeGroupView, filterPeopleRows } from "./bill-filter-core.js";
+import { filterPeopleRows } from "./bill-filter-core.js";
 import { countText } from "./list-core.js";
 
 (() => {
@@ -13,11 +13,7 @@ import { countText } from "./list-core.js";
   const filters = [...box.querySelectorAll("[data-filter]")];
   const all = document.getElementById("view-all");
   const items = [...all.querySelectorAll(".person-row")];
-  const rows = items.map((li) => ({
-    // without the bill count: "13 bills" isn't District 13
-    text: li.textContent.replace(li.querySelector(".person-bills").textContent, " "),
-    tags: li.dataset.tags.split(" "),
-  }));
+  const rows = items.map((li) => ({ text: li.textContent, tags: li.dataset.tags.split(" ") }));
 
   function showView(view) {
     for (const b of views) {
@@ -32,10 +28,7 @@ import { countText } from "./list-core.js";
     const shown = filterPeopleRows(rows, input.value, on);
     for (const [i, li] of items.entries()) li.hidden = !shown[i];
     for (const group of all.querySelectorAll(".person-group")) {
-      const { count: n } = computeGroupView(
-        shown.filter((_, i) => group.contains(items[i])),
-        true,
-      );
+      const n = items.filter((li, i) => shown[i] && group.contains(li)).length;
       group.hidden = !n;
       group.querySelector(".bill-count").textContent = n;
     }

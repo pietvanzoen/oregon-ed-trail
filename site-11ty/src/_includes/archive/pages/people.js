@@ -4,7 +4,7 @@
 import { escapeHtml, STACK } from "../../../assets/html.js";
 import { renderIcon } from "../../icons.js";
 import { filterSponsoredBills, formatSession, LIST } from "../bills.js";
-import { findOwnStance, isLead, sortByLastName } from "../data.js";
+import { filterSeats, findOwnStance, isLead, sortByLastName } from "../data.js";
 import { formatKeyRoles, formatRole } from "../entities.js";
 import { formatBothSources, truncate } from "../format.js";
 import { Page, renderTable } from "../page.js";
@@ -64,11 +64,9 @@ export function renderSeats(ctx, p, person) {
     const li = seat.committees.toSorted((a, b) => rank(a) - rank(b) || 0).map((c) => renderCommittee(ctx, p, c));
     return `<h3>In the ${formatSession(seat.session)}: ${escapeHtml(formatSeat(seat))}</h3>${li.length ? `<ul>${li.join("")}</ul>` : "<p>No committees listed.</p>"}`;
   };
-  // newest first; a special session with no committees listed adds nothing to the regular one
-  const isBare = (s) => !s.committees.length;
-  const all = person.seats.filter((s) => !(isBare(s) && s.session[4] === "S")).toReversed();
+  const all = filterSeats(person).toReversed();
   // a session under way may not list its committees yet: the last one that did shows too
-  const n = Math.max(all.findIndex((s) => !isBare(s)) + 1, 1);
+  const n = Math.max(all.findIndex((s) => s.committees.length) + 1, 1);
   const before = all.slice(n);
   const past = before.length
     ? `<details class="past-box"><summary>Earlier sessions since 2023 (${before.length})</summary>${before.map(renderSeat).join("")}</details>`
@@ -77,12 +75,12 @@ export function renderSeats(ctx, p, person) {
 }
 
 // One person in a list: their name, a line under it and what they do
-export function renderPersonRow(ctx, p, person, { line, role = "", tags, bills }) {
+export function renderPersonRow(ctx, p, person, { line, role = "", tags }) {
   const id = `person:${person.id}`;
   p.card(id, ctx.entities[id]);
   return (
     `<li class="person-row"${tags ? ` data-tags="${tags.join(" ")}"` : ""}><p class="person-name"><a class="list-link" href="/people/${person.id}/" data-card="${id}">${escapeHtml(person.name)}</a></p>` +
-    `<p class="person-line">${escapeHtml(line)}${bills ? `<span class="person-bills"> · ${bills}</span>` : ""}</p>${role ? `<p class="person-role">${role}</p>` : ""}</li>`
+    `<p class="person-line">${escapeHtml(line)}</p>${role ? `<p class="person-role">${role}</p>` : ""}</li>`
   );
 }
 function renderListBox(id, heading, count, html) {
@@ -158,13 +156,15 @@ function renderLegislators(ctx, p) {
   const all = sortByLastName(ctx.people.filter((r) => r.seats.length));
   const renderRow = (r) => {
     const seat = r.seats.at(-1);
-    const former = r.former;
     const n = filterSponsoredBills(ctx.tracked, r).length;
-    const line = [formatSeat(seat), former && `last listed in the ${formatSession(seat.session)}`];
+    const line = [
+      formatSeat(seat),
+      r.former && `last listed in the ${formatSession(seat.session)}`,
+      `${n} ${n === 1 ? "bill" : "bills"}`,
+    ];
     return renderPersonRow(ctx, p, r, {
       line: line.filter(Boolean).join(" · "),
-      bills: `${n} ${n === 1 ? "bill" : "bills"}`,
-      role: former ? "" : escapeHtml(formatKeyRoles(r, ctx.committees).join("; ")),
+      role: r.former ? "" : escapeHtml(formatKeyRoles(r, ctx.committees).join("; ")),
       tags: [seat.chamber.toLowerCase(), { D: "dem", R: "rep" }[seat.party]].filter(Boolean),
     });
   };
@@ -236,14 +236,13 @@ function renderPersonCard(p, r) {
   const office = formatOffice(r);
   const latest = r.seats.at(-1);
   const cites = r.source && p.render(r.source, "people/people_notes.csv").replace(/^<p>|<\/p>\n?$/g, "");
-  const former = r.former;
   const more = [
     r.role_2025_26 && `2025-26: ${escapeHtml(r.role_2025_26)}`,
-    r.official_page && !former && `<a href="${escapeHtml(r.official_page)}">Official page</a>`,
+    r.official_page && !r.former && `<a href="${escapeHtml(r.official_page)}">Official page</a>`,
   ].filter(Boolean);
   const lines = [
     r.area && `<p>${escapeHtml(r.area)}</p>`,
-    former && `<p>Former member, last listed in the ${formatSession(latest.session)}</p>`,
+    r.former && `<p>Former member, last listed in the ${formatSession(latest.session)}</p>`,
     r.role_2027 && `<p><span class="year">2027</span><span class="vh">: </span> ${escapeHtml(r.role_2027)}</p>`,
     more.length && `<p class="pc-more">${more.join(" · ")}</p>`,
     cites

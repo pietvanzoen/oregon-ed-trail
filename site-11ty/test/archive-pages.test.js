@@ -1,6 +1,7 @@
 // The page builders (src/_includes/archive/pages/): the logic in them, on small fixtures. Not whole-page snapshots.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { formatKeyRoles } from "../src/_includes/archive/entities.js";
 import { buildCommitteePages, filterEarlierMembers, formatMakeup } from "../src/_includes/archive/pages/committees.js";
 import { buildGlossaryPages } from "../src/_includes/archive/pages/glossary.js";
 import { buildHome } from "../src/_includes/archive/pages/home.js";
@@ -268,6 +269,20 @@ describe("people", () => {
     );
     assert.ok(!who.includes("/people/al/"));
   });
+  it("gives a member with no title on the committee their other role, unless it says only that they're on it", () => {
+    const list = (role) => {
+      const ed = { ...jo, role_2025_26: role };
+      const only = committees.map((c) => ({
+        ...c,
+        sessions: [{ session: "2025R1", members: c.code === "SED" ? [member(ed, "Member")] : [] }],
+      }));
+      const out = [];
+      buildPeoplePages({ ...ctx, people: [ed], committees: only }, out);
+      return out.find((x) => x.url === "/people/").body.split('id="view-all"')[0];
+    };
+    assert.match(list("Senate President"), /<span class="year">2025-26<\/span> Senate President/);
+    assert.ok(!list("Short SED member").includes('class="person-role"'));
+  });
   it("lists every legislator by chamber, the former ones last, with tags for the filters", () => {
     assert.deepEqual(
       [...all.matchAll(/<h2 id="(\w+)-h">/g)].map((m) => m[1]),
@@ -312,6 +327,12 @@ describe("people", () => {
     const [shown, before] = renderSeats(ctx, page, early).split("<details");
     assert.match(shown, /2027 session.*No committees listed.*2025 session.*Short SED/);
     assert.ok(before.includes("2023 session") && !before.includes("2024 special"));
+  });
+  it("shows a special session with no committees only when there's nothing else", () => {
+    const one = { ...jo, seats: [{ ...jo.seats.at(-1), session: "2027S1", committees: [] }] };
+    assert.match(renderSeats(ctx, { card() {} }, one), /2027 special session 1.*No committees listed/);
+    assert.deepEqual(formatKeyRoles({ seats: [...jo.seats, ...one.seats] }, committees), ["Short SED, vice chair"]);
+    assert.deepEqual(formatKeyRoles({ seats: [...jo.seats, { ...one.seats[0], session: "2027R1" }] }, committees), []);
   });
   it("lists the committees with their chairs", () =>
     assert.match(committeePages[0].body, /Short SED<\/a>.*0 education bills since 2023/));

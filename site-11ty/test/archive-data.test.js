@@ -47,6 +47,8 @@ describe("buildPeople", () => {
       seat("dee", "2025R1", "House", "17"), // changed chambers during the session
       seat("dee", "2025R1", "Senate", "9"),
       seat("ivy", "2025R1", "House", "5"),
+      seat("eve", "2025R1", "Senate", "4"),
+      seat("gus", "2026R1", "Senate", "4"),
       seat("dee", "2027R1", "Senate", "9"),
       seat("abe", "2027R1", "House", "3"),
       seat("eve", "2027R1", "Senate", "4"), // resigned, and Gus Hay took the seat
@@ -61,7 +63,7 @@ describe("buildPeople", () => {
       { session: "2025R1", committee: "HED", person: "dee", title: "Chair" },
       { session: "2025R1", committee: "JWM", person: "dee", title: "Member" },
       { session: "2025R1", committee: "SED", person: "dee", title: "Member" },
-      { session: "2027R1", committee: "SED", person: "gus", title: "Member" },
+      { session: "2027R1", committee: "SED", person: "eve", title: "Member" },
     ],
   });
   it("lists the people with a note first, then every other legislator", () =>
@@ -79,7 +81,7 @@ describe("buildPeople", () => {
   it("counts as former whoever has no seat in the newest session, or was replaced in it", () =>
     assert.deepEqual(
       people.filter((p) => p.former).map((p) => p.id),
-      ["eve", "ivy"], // not Abe Lee: no committee yet, but nobody else in the seat
+      ["eve", "ivy"], // not Gus Hay, who has no committee yet
     ));
   it("gives a legislator the Legislature's name and latest seat, and each seat its own chamber's committees", () => {
     const { seats, ...dee } = people[0];

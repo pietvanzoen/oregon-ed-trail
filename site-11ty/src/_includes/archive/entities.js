@@ -13,7 +13,7 @@ import {
   getSessionSlug,
   parseBillTexts,
 } from "./bills.js";
-import { isLead } from "./data.js";
+import { filterSeats, isLead } from "./data.js";
 import { escapeRegex, formatApDate, toPlainText, toTermSlug, truncate } from "./format.js";
 import { DIAGRAMS } from "./visuals/rows.js";
 
@@ -85,10 +85,11 @@ export const PAGE_FILES = {
   "glossary.md": "/glossary/",
 };
 
-// A legislator's seats on the committees we have pages for, as each last listed its members: "House Education Committee, vice chair"
+// A legislator's seats on the committees we have pages for, in their latest session: "House Education Committee, vice chair"
 export function formatKeyRoles(person, committees) {
-  return committees.flatMap(({ short, sessions }) => {
-    const c = sessions[0].members.find((m) => m.person.id === person.id);
+  const mine = filterSeats(person).at(-1)?.committees || [];
+  return committees.flatMap(({ code, short }) => {
+    const c = mine.find((x) => x.code === code);
     return c ? [`${short}${isLead(c.title) ? `, ${formatRole(c.title)}` : ""}`] : [];
   });
 }

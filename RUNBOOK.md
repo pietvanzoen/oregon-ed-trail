@@ -168,7 +168,7 @@ session, the committees and who sits on them. Same hours, pushed to `main` witho
   those cells on a PR. If their id in the API isn't the one in the notes, change it there, and in `positions.csv` and
   `proposals.csv`.
 - **A member who resigns and is replaced** can stay on the session's list beside the new member. The site counts as former
-  the one of the two with no committees (`buildPeople` in `site-11ty/src/_includes/archive/data.js`).
+  the one who has held the seat longer (`buildPeople` in `site-11ty/src/_includes/archive/data.js`).
 - **A member who leaves during a session** disappears from the API's list for that session, though bills and committees
   still name them. The refresh keeps a seat it already had while a saved bill or a committee uses it, or while it's the
   person's only one. One it never had goes in `tools/olis_left_members.csv`, with the reason and where the seat comes

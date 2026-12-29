@@ -145,7 +145,8 @@ Who decides (`/people/`): two pills switch between **Who decides** (a white card
 with a role first, "The other N members" in a closed box) and **All legislators** (House, Senate, Former members, with a
 search and House, Senate, Democrats and Republicans filters). The address keeps the view (`#all`). Without JavaScript both views show, one after the
 other, with no pills or filters. A row (`.person-row`) is the name, a grey line (party, chamber and district) and, to its right on a
-desktop, the 2025-26 and 2027 roles, each with its year tag.
+desktop, what the list is about: in Who decides the 2025-26 and 2027 roles, each with its year tag; in All legislators the committees we have pages for; on a
+committee page the title.
 
 Committee page: "In short" with what the committee does, **Members** in the latest session (chairs first; past ten others, a closed
 box), earlier members in a closed box, and **Education bills sent here**, five and then "Show all N".
