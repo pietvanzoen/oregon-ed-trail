@@ -54,7 +54,7 @@ describe("which session's bill a name means", () => {
 });
 
 describe("a page's bill links", () => {
-  const entity = (year) => ({ title: `SB 141 (${year})`, url: `/tools/bills/${year}/sb-141/`, lines: [] });
+  const entity = (year) => ({ title: `SB 141 (${year})`, url: `/bills/${year}/sb-141/`, lines: [] });
   const ctx = {
     entities: {
       "bill:2025R1-SB141": entity(2025),
@@ -78,7 +78,7 @@ describe("a page's bill links", () => {
     updatePages(ctx, [p, visuals]);
     return p;
   };
-  const LINK = '<a href="/tools/bills/2025/sb-141/" data-card="bill:2025R1-SB141">Senate Bill 141</a>';
+  const LINK = '<a href="/bills/2025/sb-141/" data-card="bill:2025R1-SB141">Senate Bill 141</a>';
 
   it("links the first mention, with its card, and leaves the rest as text", () => {
     const p = build("Senate Bill 141 (2025) passed. Senate Bill 141 is law.");

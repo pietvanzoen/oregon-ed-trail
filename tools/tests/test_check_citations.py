@@ -32,12 +32,12 @@ class CheckCitations(ArchiveTest):
         assert r.returncode == 1 and r.stdout.count("ERROR") == 8 and "no 'source'" not in r.stdout, r.stdout
         # page: several pages split by ";", each a file under analysis/ or, for a page with no file, its address on the site
         head = "date,text,page,pr,kind\n"
-        self.write("analysis/updates.csv", head + "2026-11-21,Ok,a.md#x; /tools/bills/;/,5,site\n")
+        self.write("analysis/updates.csv", head + "2026-11-21,Ok,a.md#x; /bills/;/,5,site\n")
         r = self.run_tool("check_citations.py")
         assert r.returncode == 0, r.stdout
-        self.write("analysis/updates.csv", head + "2026-11-21,Ok,a.md;nope.md;/tools/bills,5,site\n")
+        self.write("analysis/updates.csv", head + "2026-11-21,Ok,a.md;nope.md;/bills,5,site\n")
         r = self.run_tool("check_citations.py")
-        assert "updates.csv:2: page nope.md isn't" in r.stdout and "page /tools/bills isn't" in r.stdout, r.stdout
+        assert "updates.csv:2: page nope.md isn't" in r.stdout and "page /bills isn't" in r.stdout, r.stdout
         assert r.stdout.count("ERROR") == 2, r.stdout
         self.write("analysis/updates.csv", "date,text,page,pr,kind\n2026-11-21,Ok,a.md,5,research\n")
         git = ["git", "-C", self.root, "-c", "user.email=t@t", "-c", "user.name=t"]

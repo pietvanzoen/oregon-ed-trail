@@ -179,7 +179,7 @@ outcome. Where every education bill (HB or SB) of the session stands, listed or 
 by the rule in `adr/20261224-0819-olis-api-bill-tracking.md`: referred to the House or Senate Education committee or
 assigned to Ways and Means' Education subcommittee, plus the bills already in this file, then a reviewed include and
 exclude list, `tools/olis_bill_list.csv` (in: school bills sent to other committees and revenue bills that change a listed mechanism, such as a repeal of the Corporate Activity Tax but not an exemption for one industry; out: higher
-education and other agencies' bills) where each entry records its reason. A bill's mechanisms are optional; they give its page in the bills tracker (`/tools/bills/`) its topics and put it in those topics' Bills card, and a row here counts the bill as school funding there.
+education and other agencies' bills) where each entry records its reason. A bill's mechanisms are optional; they give its page in the bills tracker (`/bills/`) its topics and put it in those topics' Bills card, and a row here counts the bill as school funding there.
 
 ### `positions.csv`
 
