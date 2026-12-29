@@ -19,6 +19,7 @@ const RELATED_KINDS = [
   ["guide:", "Guides"],
   ["visual:", "Charts and diagrams"],
   ["person:", "People"],
+  ["committee:", "Committees"],
   ["glossary:", "Terms"],
   ["bill:", "Bills", 10],
   ["", "Other pages"],
@@ -102,6 +103,17 @@ function setHeadingIds(p) {
   return heads;
 }
 
+// One section as a card. inner: its own heading, for a section SECTIONS doesn't name
+function renderTopicCard(id, inner, rest) {
+  const [cls, ic, label, note] = SECTIONS[id] || ["box-plain", "", inner];
+  const sub =
+    note ||
+    (id === "derived-figures" && rest.includes("cite-der")
+      ? "Our own calculations. Each one links to its method."
+      : "");
+  return `<section class="box ${cls}" aria-labelledby="${id}"><h2 id="${id}">${ic ? renderIcon(ic, "i h-icon") : ""}${label}</h2>${sub ? `<p class="box-note">${sub}</p>` : ""}${rest}</section>`;
+}
+
 // A topic page: the maintainers' note goes to the foot and each section becomes a card
 function setTopicCards(p) {
   // The paragraph before the first section is a note for maintainers (decision, open issues, data files): it goes to the foot
@@ -113,15 +125,9 @@ function setTopicCards(p) {
     .replace(/(^|[\s(])#(\d+)\b/g, `$1<a href="${REPO}/issues/$2">#$2</a>`);
   p.html = p.html.slice(i);
   // Each h2 and what follows it becomes one card
-  p.html = p.html.replace(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>([\s\S]*?)(?=<h2 id=|$)/g, (_, id, inner, rest) => {
-    const [cls, ic, label, note] = SECTIONS[id] || ["box-plain", "", inner];
-    const sub =
-      note ||
-      (id === "derived-figures" && rest.includes("cite-der")
-        ? "Our own calculations. Each one links to its method."
-        : "");
-    return `<section class="box ${cls}" aria-labelledby="${id}"><h2 id="${id}">${ic ? renderIcon(ic, "i h-icon") : ""}${label}</h2>${sub ? `<p class="box-note">${sub}</p>` : ""}${rest}</section>`;
-  });
+  p.html = p.html.replace(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>([\s\S]*?)(?=<h2 id=|$)/g, (_, id, inner, rest) =>
+    renderTopicCard(id, inner, rest),
+  );
   if (p.summary)
     p.html =
       `<section class="box box-short" aria-labelledby="in-short"><h2 id="in-short">In short</h2>${p.summaryHtml}</section>` +
@@ -195,7 +201,8 @@ function addBacklinkCards(ctx, p) {
 
 // The page's "back to" link: its label and URL, or null
 export function findBackLink(p, walk) {
-  if (p.id.startsWith("person:")) return ["Who decides", "/who-decides/"];
+  if (p.id.startsWith("person:")) return ["Who decides", "/people/"];
+  if (p.id.startsWith("committee:")) return ["Committees", "/committees/"];
   if (p.id.startsWith("glossary:")) return ["Glossary", "/glossary/"];
   if (p.id.startsWith("visual:")) return ["Charts and diagrams", "/visuals/"];
   return walk ? ["Guides", "/guides/"] : null;
@@ -229,11 +236,13 @@ export function updatePages(ctx, pages) {
     addBacklinkCards(ctx, p);
     if (p.boxes)
       // each section of a generated page is a white card; the text before the first one stays as the intro
-      p.html = p.html.replace(
-        /<h2 id="([^"]+)">[\s\S]*?(?=<h2 id=|$)/g,
-        (sec, id) => `<section class="box" aria-labelledby="${id}">${sec}</section>`,
+      p.html = p.html.replace(/<h2 id="([^"]+)">[\s\S]*?(?=<h2 id=|$)/g, (sec, id) =>
+        // a profile's Analysis is the yellow card, as on a topic page
+        id === "analysis" && p.id.startsWith("person:")
+          ? renderTopicCard(id, "", sec.replace(/^<h2.*?<\/h2>/, ""))
+          : `<section class="box" aria-labelledby="${id}">${sec}</section>`,
       );
-    if ((walk || p.lead) && p.summary)
+    if ((walk || p.lead || p.id.startsWith("committee:")) && p.summary)
       p.html = `<section class="box box-short" aria-labelledby="in-short"><h2 id="in-short">In short</h2>${p.summaryHtml}</section>${p.html}`;
     if (p.lead) p.html = p.lead + p.html; // a bill's status box goes above In short
     p.meta = (p.note || "") + renderPageMeta(ctx, [p.sourceFile].flat());

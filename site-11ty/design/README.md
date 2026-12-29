@@ -137,9 +137,18 @@ the main topic, else the first). Its "Related pages" card is grouped by kind und
 Topics, Guides, Charts and diagrams, People, Terms, Bills (ten, then "See N more"), Other pages. Any page with a bill among its related pages is grouped the same way.
 
 Person page: back link, name, a white summary card built from `people_notes.csv` joined to `analysis/data/legislature/` (office and district, party, area, the
-2027 role with a "2027" tag), then the profile. People get no prose summary: their card stays factual. Without a
-profile: "We don't have a profile of this person yet." Then **Bills sponsored** for a
-legislator: school funding bills first with their committee votes, the rest behind "Show all N".
+2027 role with a "2027" tag; "Former member, last listed in the …" for one who has left), then the profile, if there is one. People get no prose summary: their card stays factual. Every section is a white card, and a profile's
+Analysis the yellow "Our analysis" card, as on topic pages. For a legislator, then **Seat and committees** (the latest session; earlier ones in a closed box, `.past-box`) and
+**Bills sponsored**: school funding bills first with their committee votes, the rest behind "Show all N".
+
+Who decides (`/people/`): two pills switch between **Who decides** (a white card per committee: its chairs and the people
+with a role first, "The other N members" in a closed box) and **All legislators** (House, Senate, Former members, with a
+search and House, Senate, Democrats and Republicans filters). The address keeps the view (`#all`). Without JavaScript both views show, one after the
+other, with no pills or filters. A row (`.person-row`) is the name, a grey line (party, chamber and district) and, to its right on a
+desktop, the role.
+
+Committee page: "In short" with what the committee does, **Members** in the latest session (chairs first; past ten others, a closed
+box), earlier members in a closed box, and **Education bills sent here**, five and then "Show all N".
 
 Preview card: kind label with icon, title, one or two lines (a bill has three: what it does, its stage, its last action), actions. Desktop: a floating card on hover or focus.
 Phone: a bottom sheet on first tap, with a full-width "Open document" / "Open page" button, "Close", and "Archived

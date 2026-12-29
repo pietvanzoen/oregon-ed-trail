@@ -10,7 +10,7 @@ bill's address carries its session, because numbers start again each session.
 
 ## Decision
 - **Addresses:** every kind of page has its list at `/<name>/` and each item under it, as topics and guides do (the maintainer's
-  rule, Dec. 29, 2026, #661; the list of people is still at `/who-decides/`). So `/bills/` is a page of the sessions with each one's numbers; a session's list is `/bills/<year>/` and a
+  rule, Dec. 29, 2026, #661; people and committees: `20261229-1910-one-people-list-and-committee-pages.md`). So `/bills/` is a page of the sessions with each one's numbers; a session's list is `/bills/<year>/` and a
   bill `/bills/<year>/<bill>/`, and no address changes when a new session starts. The breadcrumbs lead back through them (the maintainer's choice),
   starting at Tools, where the tracker is still listed.
   Until a regular session has a file in `bill_status/`, its address holds a page built from its `session-<year>` row in

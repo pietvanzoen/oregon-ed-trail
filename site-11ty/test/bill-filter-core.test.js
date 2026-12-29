@@ -35,6 +35,16 @@ it("needs every filter that is on, but either chamber when both are", () => {
   assert.deepEqual(hits("", ["house", "senate"]), [0, 1, 2]);
   assert.deepEqual(hits("", ["funding", "senate"]), [1]);
 });
+it("shows either party when both are on, still within the chamber", () => {
+  const members = [
+    { text: "A", tags: ["house", "dem"] },
+    { text: "B", tags: ["house", "rep"] },
+    { text: "C", tags: ["senate", "rep"] },
+    { text: "D", tags: ["house"] }, // neither party
+  ];
+  assert.deepEqual(filterBillRows(members, "", ["dem", "rep"]), [true, true, true, false]);
+  assert.deepEqual(filterBillRows(members, "", ["dem", "rep", "house"]), [true, true, false, false]);
+});
 it("words the button by what it does next, and a count of bills", () => {
   assert.equal(formatShowAll(241, false), "Show all 241");
   assert.equal(formatShowAll(241, true), "Show fewer");

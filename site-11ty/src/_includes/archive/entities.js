@@ -1,5 +1,5 @@
 // pattern: functional core
-// The registry of everything that gets a card (people, topics, guides, terms, visuals, bills), plus the glossary matchers and link tables.
+// The registry of everything that gets a card (people, committees, topics, guides, terms, visuals, bills), plus the glossary matchers and link tables.
 // buildRegistry(d) is pure: it takes the indexed archive (data.js) and returns what the build adds to it.
 
 import {
@@ -7,11 +7,13 @@ import {
   buildTrackedBills,
   formatBillNumber,
   formatPill,
+  formatSession,
   formatWhere,
   getBillUrl,
   getSessionSlug,
   parseBillTexts,
 } from "./bills.js";
+import { isLead } from "./data.js";
 import { escapeRegex, formatApDate, toPlainText, toTermSlug, truncate } from "./format.js";
 import { DIAGRAMS } from "./visuals/rows.js";
 
@@ -48,8 +50,9 @@ export const LINKS = {
   "timeline.md": ["timeline", "/timeline/"],
   "START.md": ["start here", "/"],
   "people/quotes_all.jsonl": ["what they've said", "/quotes/"],
-  "people/people_notes.csv": ["who decides", "/who-decides/"],
-  "people/people.csv": ["who decides", "/who-decides/"], // its name until #662, in older rows of updates.csv
+  "people/people_notes.csv": ["who decides", "/people/"],
+  "committee_notes.csv": ["committees", "/committees/"],
+  "people/people.csv": ["who decides", "/people/"], // its name until #662, in older rows of updates.csv
   "updates.csv": ["what's new", "/updates/"],
   "about.md": ["about this site", "/about/"],
   "glossary.csv": ["glossary", "/glossary/"],
@@ -62,6 +65,8 @@ export const LINKS = {
   "/guides/": ["guides", "/guides/"],
   "/topics/": ["topics", "/topics/"],
   "/visuals/": ["charts and diagrams", "/visuals/"],
+  "/people/": ["who decides", "/people/"],
+  "/committees/": ["committees", "/committees/"],
   "/bills/": ["bills tracker", "/bills/"],
   "/bills/2027/": ["2027 education bills", "/bills/2027/"],
   // the tracker's address until #661, in rows of updates.csv from before then
@@ -76,20 +81,53 @@ export const PAGE_FILES = {
   "quotes.md": "/quotes/",
   "sources.md": "/sources/",
   "updates.md": "/updates/",
-  "who-decides.md": "/who-decides/",
+  "who-decides.md": "/people/",
   "glossary.md": "/glossary/",
 };
 
-function buildPersonEntity(p) {
+// A legislator's seats on the committees we have pages for, in their latest session: "House Education Committee, vice chair"
+export function formatKeyRoles(person, committees) {
+  const mine = person.seats.at(-1)?.committees || [];
+  return committees.flatMap(({ code, short }) => {
+    const c = mine.find((x) => x.code === code);
+    return c ? [`${short}${isLead(c.title) ? `, ${formatRole(c.title)}` : ""}`] : [];
+  });
+}
+// "Co-Vice Chair" -> "co-vice chair", "Vice-Chair" -> "vice chair"
+export function formatRole(title) {
+  return title.toLowerCase().replace("vice-chair", "vice chair");
+}
+// Someone who had a seat, but not in the newest session the Legislature lists
+export function isFormer(person, sessions) {
+  return person.seats.length > 0 && person.seats.at(-1).session !== sessions.at(-1);
+}
+
+function buildPersonEntity(p, { committees, sessions }) {
   const seat = [p.party && p.district ? `${p.party}-District ${p.district}` : "", p.area].filter(Boolean).join(", ");
   return {
     kind: "Person",
     icon: "person",
     title: `${TITLE[p.office] || ""} ${p.name}`.trim(),
     url: `/people/${p.id}/`,
-    lines: [seat || p.office, p.role_2027 && `2027: ${p.role_2027}`].filter(Boolean),
+    lines: [
+      seat || p.office,
+      isFormer(p, sessions) && `Former member, last listed in the ${formatSession(p.seats.at(-1).session)}`,
+      p.role_2027 ? `2027: ${p.role_2027}` : !isFormer(p, sessions) && formatKeyRoles(p, committees).join("; "),
+    ].filter(Boolean),
     name: p.name,
     row: p,
+  };
+}
+
+function buildCommitteeEntity(c) {
+  return {
+    kind: "Committee",
+    icon: "committee",
+    title: c.short,
+    url: c.url,
+    lines: [truncate(c.what, 160)],
+    name: c.short,
+    full: c.name, // the Legislature's name for it gets the card too
   };
 }
 
@@ -237,7 +275,8 @@ function buildBillIds(tracked) {
 export function buildRegistry(archive) {
   const { people, topics, topicFiles, guides, guideFiles, glossaryAll, visuals } = archive;
   const entities = {};
-  for (const p of people) entities[`person:${p.id}`] = buildPersonEntity(p);
+  for (const p of people) entities[`person:${p.id}`] = buildPersonEntity(p, archive);
+  for (const c of archive.committees) entities[`committee:${c.code}`] = buildCommitteeEntity(c);
   for (const f of topicFiles) entities[`topic:${f.slice(0, -3)}`] = buildTopicEntity(f, topics[f]);
   checkTopics(entities, topicFiles);
   const topicOrder = sortTopics(entities, topicFiles);

@@ -360,45 +360,57 @@ Want an email when a bill moves? The Legislature has [free bill alerts](${ALERTS
 // ------------------------------------------------------------- a bill's page
 
 // A member of the Legislature, linked when they have a page here
-function renderMember(p, name) {
-  const person = findMember(name, p.ctx.people);
-  if (!person) return escapeHtml(formatMember(name));
+function renderMember(p, session, name) {
+  const person = findMember(name, session, p.ctx.people);
+  if (!person) return renderCommitteeNames(p, formatMember(name));
   const id = `person:${person.id}`;
   const e = p.ctx.entities[id];
   p.card(id, e);
-  return `<a href="${e.url}" data-card="${id}">${escapeHtml(e.title)}</a>`;
+  // their title is the one they had in that session, as they may have changed chambers since
+  return `<a href="${e.url}" data-card="${id}">${name.slice(0, 3)}. ${escapeHtml(person.name)}</a>`;
 }
-function renderMembers(p, names) {
-  return names.map((n) => renderMember(p, n)).join(", ");
+function renderMembers(p, session, names) {
+  return names.map((n) => renderMember(p, session, n)).join(", ");
+}
+// Text with each committee we have a page for linked, by the name the Legislature gives it
+function renderCommitteeNames(p, text) {
+  let html = escapeHtml(text);
+  for (const { code, name, url } of p.ctx.committees) {
+    if (!html.includes(name)) continue;
+    const id = `committee:${code}`;
+    p.card(id, p.ctx.entities[id]);
+    html = html.replace(name, `<a href="${url}" data-card="${id}">${name}</a>`);
+  }
+  return html;
 }
 
-function renderSponsors(p, { chief, regular }) {
+function renderSponsors(p, session, { chief, regular }) {
   if (!chief.length && !regular.length)
     return "<p>The Legislature's records name no legislator or committee as sponsor. A bill can be filed at the request of an agency or someone else.</p>";
   // a sponsor's page lists the bill among its related pages; a committee member's vote alone doesn't make it one
-  for (const person of [...chief, ...regular].map((name) => findMember(name, p.ctx.people)))
+  for (const person of [...chief, ...regular].map((name) => findMember(name, session, p.ctx.people)))
     if (person) p.refs.add(`person:${person.id}`);
   const li = [
-    chief.length && `<li><strong>Chief sponsors:</strong> ${renderMembers(p, chief)}</li>`,
+    chief.length && `<li><strong>Chief sponsors:</strong> ${renderMembers(p, session, chief)}</li>`,
     regular.length &&
-      `<li><strong>${chief.length ? "Also sponsored by" : "Sponsors"}:</strong> ${renderMembers(p, regular)}</li>`,
+      `<li><strong>${chief.length ? "Also sponsored by" : "Sponsors"}:</strong> ${renderMembers(p, session, regular)}</li>`,
   ];
   return `<ul>${li.filter(Boolean).join("")}</ul>`;
 }
 
 const VOTE = { Aye: "Yes", Nay: "No" };
-function renderVotes(p, votes) {
+function renderVotes(p, session, votes) {
   return votes
     .map((v) => {
       const kinds = ["Aye", "Nay", ...Object.keys(v.votes).filter((k) => !VOTE[k])].filter((k) => v.votes[k]);
       const li = kinds.map(
         (k) =>
-          `<li><strong>${escapeHtml(VOTE[k] || k)} (${v.votes[k].length}):</strong> ${renderMembers(p, v.votes[k])}</li>`,
+          `<li><strong>${escapeHtml(VOTE[k] || k)} (${v.votes[k].length}):</strong> ${renderMembers(p, session, v.votes[k])}</li>`,
       );
       const counts = kinds.map((k) => `${VOTE[k] || k} ${v.votes[k].length}`).join(", ");
       const committee = escapeHtml(v.committee);
       return (
-        `<h3>${committee}, ${formatApDate(v.date)}</h3><p>${escapeHtml(counts)}</p>` +
+        `<h3>${renderCommitteeNames(p, v.committee)}, ${formatApDate(v.date)}</h3><p>${escapeHtml(counts)}</p>` +
         `<details class="read-more"><summary>See how each member voted<span class="vh"> in the ${committee}</span></summary><ul>${li.join("")}</ul></details>`
       );
     })
@@ -485,14 +497,14 @@ function renderDocuments(documents) {
   return li.length ? `<ul>${li.join("")}</ul>` : "";
 }
 
-function renderStatusBox(t, b) {
+function renderStatusBox(p, t, b) {
   const { ctx, session, stages, file } = t;
   const { icon } = STATUS[b.status];
-  const where = escapeHtml(formatWhere(b, session, stages));
+  const where = renderCommitteeNames(p, formatWhere(b, session, stages));
   // the steps show the committee step as open while a second committee has the bill, so the first one's date goes here
   const first =
     b.steps.committee && computeSteps(b, stages)[0].state !== "done"
-      ? `<dt>So far</dt><dd>On ${formatApDate(b.steps.committee)}, one committee sent the bill on${b.committee ? `. It then went to the ${escapeHtml(b.committee)}` : ""}.</dd>`
+      ? `<dt>So far</dt><dd>On ${formatApDate(b.steps.committee)}, one committee sent the bill on${b.committee ? `. It then went to the ${renderCommitteeNames(p, b.committee)}` : ""}.</dd>`
       : "";
   const again = canVoteAgain(b, t.over, stages);
   const ended =
@@ -532,11 +544,11 @@ function buildBillPage(t, b) {
     [text && SUMMARY, summary],
     [`What the bill ${stopped ? "would have done" : "does"}`, text ? p.render(text.detail, `bills/${id}.md`) : ""],
     ["Topics it touches", renderTopics(p, mechs)],
-    ["Sponsors", renderSponsors(p, b.sponsors)],
+    ["Sponsors", renderSponsors(p, session, b.sponsors)],
     ["What they've said", renderQuotes(p, id)],
     ["Positions on record", renderPositions(p, id)],
     ["What has happened", renderActions(t, b)],
-    ["Committee votes", renderVotes(p, b.committee_votes)],
+    ["Committee votes", renderVotes(p, session, b.committee_votes)],
     ["Related bills", text ? renderRelated(p, t, id, text.related) : ""],
     ["Documents", renderDocuments(b.documents)],
   ];
@@ -544,7 +556,7 @@ function buildBillPage(t, b) {
   const first = text
     ? ""
     : `<section class="box" aria-labelledby="summary-h"><h2 id="summary-h">${SUMMARY}</h2>${summary}</section>`;
-  p.lead = first + renderStatusBox(t, b);
+  p.lead = first + renderStatusBox(p, t, b);
   p.summary = text?.short;
   p.summaryHtml = text && p.render(text.short, `bills/${id}.md`);
   p.body = sections

@@ -95,6 +95,33 @@ const STATES = [
     "a topic's bills, all shown",
     (p) => p.locator("[aria-labelledby=bills] summary").click(),
   ],
+  [
+    "/people/",
+    "who decides, a committee's other members",
+    (p) =>
+      p
+        .getByText(/^The other \d+ members$/)
+        .first()
+        .click(),
+  ],
+  [
+    "/people/",
+    "all legislators, searched and filtered",
+    async (p) => {
+      await p.click("[data-view=all]");
+      await p.click("[data-filter=house]");
+      await p.fill("#person-q", "education");
+      await p.locator("#person-n", { hasText: "of" }).waitFor();
+    },
+  ],
+  ["/people/ruiz/", "a legislator's earlier sessions", (p) => p.getByText(/^Earlier sessions since 2023/).click()],
+  [
+    "/committees/ways-and-means/",
+    "a committee's members and bills, all shown",
+    async (p) => {
+      for (const summary of await p.locator("article details > summary").all()) await summary.click();
+    },
+  ],
   ["/people/wright/", "a legislator's bills, all shown", (p) => p.getByText(/^Show all \d+/).click()],
   [
     "/topics/special-education-cap/",

@@ -162,7 +162,8 @@ describe("a topic with no sections", () => {
 
 describe("findBackLink", () => {
   it("names the list a page belongs to", () => {
-    assert.deepEqual(findBackLink({ id: "person:x" }, false), ["Who decides", "/who-decides/"]);
+    assert.deepEqual(findBackLink({ id: "person:x" }, false), ["Who decides", "/people/"]);
+    assert.deepEqual(findBackLink({ id: "committee:x" }, false), ["Committees", "/committees/"]);
     assert.deepEqual(findBackLink({ id: "glossary:x" }, false), ["Glossary", "/glossary/"]);
     assert.deepEqual(findBackLink({ id: "visual:x" }, false), ["Charts and diagrams", "/visuals/"]);
     assert.deepEqual(findBackLink({ id: "guide:x" }, true), ["Guides", "/guides/"]);

@@ -156,6 +156,13 @@ session, the committees and who sits on them. Same hours, pushed to `main` witho
 - **Someone new on the site** needs a row in `analysis/people/people_notes.csv` with `id` (the last part of their page's
   address, `oregonlegislature.gov/<id>`), `area`, roles and `source`. Leave `name`, `office`, `district`, `party` and
   `official_page` empty for a legislator: they come from the generated files.
+- **Every legislator gets a page** on the site with no row: seats, committees and bills come from the generated files.
+- **A committee with a page** has a row in `analysis/committee_notes.csv`: its code in `committees.json`, the short name
+  the site uses, what it does and the sources. A new one also needs the Legislature's wording for sending it a bill in
+  `SENT_TO` (`site-11ty/src/_includes/archive/bills.js`): the build stops without it. When a session renames a committee
+  or gives it a new code (the House calls its education committee P-12 Education from 2027), check its row, its
+  `SENT_TO` wording and, for the committees on `/people/`, `DECIDING` in `pages/people.js`: under an old code the page
+  stays on the last session that code had members.
 - **A newly elected member** is in our notes with a name and office until the API lists them. Once a refresh adds them,
   `make check` warns ("so leave name, office ... empty"), and fails from the next regular session in an odd year: empty
   those cells on a PR. If their id in the API isn't the one in the notes, change it there, and in `positions.csv` and

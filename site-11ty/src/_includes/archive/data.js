@@ -2,6 +2,8 @@
 // The archive as the build reads it: load()'s files, indexed for lookups. Pure; build() calls it with load()'s result.
 // Also the git log's parsing and newest-date choice, for "Last updated" (load.js runs git).
 
+import { toSlug } from "./format.js";
+
 // One id per row: two rows with one id would silently keep the last, which can put the wrong figure on a chart
 function buildById(rows, file, what = "rows") {
   const out = {};
@@ -12,20 +14,82 @@ function buildById(rows, file, what = "rows") {
   return out;
 }
 
-// people_notes.csv's rows, each with the name, chamber, district, party and official page of a legislator's latest seat
-// (the last of their rows in legislative_memberships.json); people the API doesn't have keep what their row says
-export function buildPeople(notes, people, memberships) {
-  return notes.map((note) => {
-    const person = people.find((p) => p.id === note.id);
-    if (!person) return note;
-    const { chamber, district, party } = memberships.findLast((m) => m.person === note.id);
-    const officialPage = `https://www.oregonlegislature.gov/${note.id}`;
-    return { ...note, name: person.name, office: chamber, district, party, official_page: officialPage };
+const NO_NOTE = { area: "", role_2025_26: "", role_2027: "", source: "" };
+// Everyone with a page: people_notes.csv's rows in order, then every other legislator the API lists. A legislator takes
+// the name, chamber, district, party and official page of their latest seat, the last of their rows in
+// legislative_memberships.json; someone the API doesn't have keeps what their row says. seats: oldest first, each with
+// its committees; noted: whether they have a row
+export function buildPeople(notes, { people, seats, roles }) {
+  const seatsOf = Object.groupBy(seats, (s) => s.person);
+  const rolesOf = Object.groupBy(roles, (r) => `${r.session} ${r.person}`);
+  const legislators = Object.fromEntries(
+    people.map(({ id, name }) => {
+      const mine = seatsOf[id].map(({ person, ...seat }) => ({
+        ...seat,
+        committees: (rolesOf[`${seat.session} ${id}`] || []).map(({ committee, title }) => ({
+          code: committee,
+          title,
+        })),
+      }));
+      const { chamber, district, party } = mine.at(-1);
+      const page = `https://www.oregonlegislature.gov/${id}`;
+      return [id, { id, name, office: chamber, district, party, official_page: page, seats: mine }];
+    }),
+  );
+  const noted = new Set(notes.map((n) => n.id));
+  return [
+    ...notes.map((n) => ({ ...n, seats: [], ...legislators[n.id], noted: true })),
+    ...people.filter((p) => !noted.has(p.id)).map((p) => ({ ...NO_NOTE, ...legislators[p.id], noted: false })),
+  ];
+}
+
+const LEADS = ["Co-Chair", "Chair", "Co-Vice Chair", "Vice-Chair"];
+export function isLead(title) {
+  return LEADS.includes(title);
+}
+// The last name the Legislature files someone under, from their latest label: "Rep Boshart Davis"
+export function getLastName(person) {
+  return person.seats.at(-1)?.label.replace(/^(Rep|Sen) (Speaker |President )?/, "") || person.name.split(" ").at(-1);
+}
+export function sortByLastName(people) {
+  return people.toSorted((a, b) => getLastName(a).localeCompare(getLastName(b)) || a.name.localeCompare(b.name));
+}
+
+// The committees with a row in committee_notes.csv, each with who sat on it in each session, newest first: { person, seat,
+// title }, chairs before members
+export function buildCommittees(notes, committees, people, sessions) {
+  return notes.map((n) => {
+    const row = committees.find((c) => c.code === n.committee);
+    if (!row) throw new Error(`analysis/committee_notes.csv: no committee ${n.committee} in committees.json`);
+    for (const k of ["short_name", "what_it_does", "source"])
+      if (!n[k]) throw new Error(`analysis/committee_notes.csv: ${n.committee} has no ${k}`);
+    const rank = ({ title }) => (isLead(title) ? LEADS.indexOf(title) : LEADS.length);
+    const getMembers = (session) =>
+      sortByLastName(people)
+        .flatMap((person) => {
+          const seat = person.seats.find((s) => s.session === session && s.committees.some((c) => c.code === row.code));
+          return seat ? [{ person, seat, title: seat.committees.find((c) => c.code === row.code).title }] : [];
+        })
+        .sort((a, b) => rank(a) - rank(b));
+    const slug = toSlug(n.short_name.replace(/ Committee$/, "")); // the page's address
+    return {
+      ...row,
+      short: n.short_name,
+      what: n.what_it_does,
+      source: n.source,
+      url: `/committees/${slug}/`,
+      sessions: sessions
+        .toReversed()
+        .map((session) => ({ session, members: getMembers(session) }))
+        .filter((s) => s.members.length),
+    };
   });
 }
 
 export function buildIndex(archive) {
-  const { queue, topics, guides } = archive;
+  const { queue, topics, guides, legislature } = archive;
+  const people = buildPeople(archive.peopleNotes, legislature);
+  const sessions = [...new Set(legislature.seats.map((s) => s.session))]; // the file is in session order
   const manifest = Object.fromEntries(archive.manifest.map((r) => [r.path, r]));
   const derived = {};
   for (const [f, rows] of Object.entries(archive.derived))
@@ -53,6 +117,9 @@ export function buildIndex(archive) {
       dataRows[`data/${f.slice(0, -4)}/${id}`] = r;
   return {
     ...archive,
+    people,
+    committees: buildCommittees(archive.committeeNotes, legislature.committees, people, sessions),
+    sessions, // oldest first; the interim after a two-year period's sessions
     glossaryAll: archive.glossary,
     tables,
     manifest,
