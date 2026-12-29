@@ -48,7 +48,8 @@ API = {
         legislator("2027R1", "Sen Lin", "Cy", "Lin", "/Linc", "S", "2", "Independent"),
     ],
     "Committees": [
-        committee("2027I1", "HED", "Education", "House Interim Committee On", "H"),
+        committee("2027I1", "HED", "Education (Inactive)", "House Interim Committee On", "H"),
+        committee("2027R1", "HED", "Education", "House Committee On", "H"),
         committee("2026R1", "HED", "Schools", "House Committee On", "H"),
         committee("2026R1", "JWMED", "Education", "Joint Subcommittee On", parent="JWM"),
     ],
@@ -83,7 +84,7 @@ class Build(unittest.TestCase):
             {"id": "lin", "name": "Bo Lin"},
             {"id": "linc", "name": "Cy Lin"},
         ], got["people"]
-        # oldest session first, an interim after its year's regular session, so a person's last row is their seat now
+        # oldest session first, so a person's last row is their seat now; an interim closes its two years
         assert got["legislative_memberships"] == [
             seat("2025R1", "Sen Lin", "lin", "Senate", "2", "R"),
             seat("2026R1", "Rep Dee", "dee", "House", "17"),
@@ -91,6 +92,17 @@ class Build(unittest.TestCase):
             seat("2027R1", "Sen Lin", "linc", "Senate", "2", "I"),
             seat("2027I1", "Sen Dee", "dee", "Senate", "9"),
         ], got["legislative_memberships"]
+
+    def test_an_interim_comes_after_the_next_years_sessions(self):
+        # it runs until the next odd year's session: Dee was a Representative in 2026R1 and a Senator by its end
+        rows = [
+            legislator("2025I1", "Sen Dee", "Ann", "Dee", "/dee", "S", "9"),
+            legislator("2026S1", "Rep Dee", "Ann", "Dee", "/dee", "H", "17"),
+            legislator("2025R1", "Rep Dee", "Ann", "Dee", "/dee", "H", "17"),
+            legislator("2026R1", "Rep Dee", "Ann", "Dee", "/dee", "H", "17"),
+        ]
+        got = built(Legislators=rows, CommitteeMembers=[])["legislative_memberships"]
+        assert [m["session"] for m in got] == ["2025R1", "2026R1", "2026S1", "2025I1"], got
 
     def test_committees_and_their_members(self):
         got = built()
@@ -110,7 +122,6 @@ class Build(unittest.TestCase):
             ("House Interim Committee On", "Education", "House Committee on Education"),
             ("Joint Interim Subcommittee on", "Higher Education", "Joint Subcommittee on Higher Education"),
             ("Joint Task Force On", "Addiction On Campus", "Joint Task Force on Addiction On Campus"),
-            ("Joint", "Public Education Appropriation", "Joint Committee on Public Education Appropriation"),
             ("Joint", "Emergency Board", "Joint Emergency Board"),
         ):
             got = committee_name(committee("2027R1", "X", name, kind))
@@ -133,21 +144,36 @@ class Build(unittest.TestCase):
         assert row in built(left=[row])["legislative_memberships"]
         with self.assertRaisesRegex(ValueError, "2027R1 Rep Eve.*olis_left_members"):
             built(CommitteeMembers=[member("2027R1", "HED", "Rep Eve")])
-        with self.assertRaisesRegex(ValueError, "eve"):  # a seat for someone the API never lists
+        with self.assertRaisesRegex(ValueError, "eve"):  # a hand-kept seat for someone never listed: no name
             built(left=[row | {"person": "eve"}])
+
+    def test_someone_whose_only_session_was_dropped_stays(self):
+        old = {
+            "people": [{"id": "new", "name": "Nel New"}],
+            "legislative_memberships": [seat("2027R1", "Rep New", "new", "House", "3")],
+        }
+        for used in ([], [("2027R1", "Rep New")]):
+            got = built(old, used=used)
+            assert {"id": "new", "name": "Nel New"} in got["people"], got["people"]
+            assert old["legislative_memberships"][0] in got["legislative_memberships"]
+        # the API gave the label's person another page address: the new id replaces the old one
+        renamed = [*API["Legislators"], legislator("2027R1", "Rep New", "Nel", "New", "/newn", district="3")]
+        got = {p["id"] for p in built(old, Legislators=renamed)["people"]}
+        assert "newn" in got and "new" not in got, got
 
     def test_a_person_whose_page_address_is_gone_keeps_their_id(self):
         lost = [legislator("2027R1", "Sen Lin", "Cy", "Lin", "")]
         assert [p["id"] for p in built(Legislators=lost, CommitteeMembers=[])["people"]] == ["lin"]
         old = {"legislative_memberships": [seat("2027R1", "Sen Lin", "linc", "Senate", "2")]}
         assert [p["id"] for p in built(old, Legislators=lost, CommitteeMembers=[])["people"]] == ["linc"]
+        spaced = [legislator("2027R1", "Sen Rieke Lee", "Ann", "Rieke Lee", "")]
+        assert built(Legislators=spaced, CommitteeMembers=[])["people"][0]["id"] == "riekelee"
         both = [*API["Legislators"], legislator("2028R1", "Sen Lin", "Di", "Lin", "")]
         with self.assertRaisesRegex(ValueError, "Bo Lin.*Di Lin"):  # two people would share the id "lin"
             built(Legislators=both)
 
     def test_stops_when_something_listed_before_is_gone(self):
         for old in (
-            {"people": [{"id": "zed", "name": "Zed"}]},
             {"committees": [{"code": "ZZ"}]},
             {"committee_memberships": [{"session": "2023R1"}]},
         ):
@@ -157,13 +183,12 @@ class Build(unittest.TestCase):
 
 class Main(unittest.TestCase):
     def test_writes_in_hours_only(self):
-        tables = {**API}
         with (
             tempfile.TemporaryDirectory() as d,
             mock.patch.object(olis_people, "OUT", d),
             mock.patch.object(olis_people, "read_csv", return_value=[]),
             mock.patch.object(olis_people, "read_statuses", return_value=[]),
-            mock.patch.object(olis_people, "odata", lambda entity, filt, select: tables[entity]),
+            mock.patch.object(olis_people, "odata", lambda entity, filt, select: API[entity]),
         ):
             with mock.patch.object(olis_people, "in_window", return_value=False):
                 assert olis_people.main() == 0

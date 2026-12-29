@@ -15,14 +15,16 @@ files and hand-written files apart.
   `analysis/people/people_notes.csv`: area, roles, profile, source.
 - **Notes are optional, joined by id, and never repeat a generated field.** `make check` fails when a legislator's row
   fills one, or when a row's person isn't in `people` and has no name and office of their own (the Governor, the ODE
-  director, members elected but not yet listed).
+  director, members elected but not yet listed). It only warns about someone first listed in the newest session: the
+  refresh that adds them reaches `main` unreviewed, and the site isn't published while the check fails.
 - **A person's id is the path of their page** on the Legislature's site, lowercased: `oregonlegislature.gov/smithd`. The API
   blanks that address for some members who leave (Sen. Bonham, 2026); then the id already in the file stays, or the last
   name is used.
 - **A seat is per session, and so is its label.** "Sen Linthicum" is two people in different sessions. `make check` and
   `tools/olis_bills.py` fail on a sponsor or voter whose label has no seat in the bill's session.
 - **Members who left during a session** are missing from the API's list for it. The refresh keeps a seat it had while a
-  saved bill or a committee uses the label; `tools/olis_left_members.csv` holds the five from before the tool existed.
+  saved bill or a committee uses the label, or while it's the person's only one; `tools/olis_left_members.csv` holds the five from before the tool existed.
+- **The latest seat is the interim's.** 2025I1 runs until 2027, past the 2026 session, so it sorts after it.
 - **Only legislators are kept from committee lists.** Task forces also seat members of the public (CLAUDE.md rule 7).
 
 The model this is the first part of is in `RESEARCH.md`, "The whole repo"; #663 to #666 build the rest.

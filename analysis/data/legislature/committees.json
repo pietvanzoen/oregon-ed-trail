@@ -26,7 +26,7 @@
 {"code": "HEMV", "parent": null, "name": "House Committee on Emergency Management and Veterans", "chamber": "House"},
 {"code": "HGAMRG", "parent": null, "name": "House Committee on Gambling Regulation", "chamber": "House"},
 {"code": "HHC", "parent": null, "name": "House Committee on Health Care", "chamber": "House"},
-{"code": "HHED", "parent": null, "name": "House Committee on Higher Education", "chamber": "House"},
+{"code": "HHED", "parent": null, "name": "House Committee on Higher Education and Workforce Development", "chamber": "House"},
 {"code": "HHOUSH", "parent": null, "name": "House Committee on Housing and Homelessness", "chamber": "House"},
 {"code": "HHS", "parent": null, "name": "House Committee on Human Services", "chamber": "House"},
 {"code": "HJUD", "parent": null, "name": "House Committee on Judiciary", "chamber": "House"},

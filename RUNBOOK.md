@@ -156,15 +156,18 @@ session, the committees and who sits on them. Same hours, pushed to `main` witho
 - **Someone new on the site** needs a row in `analysis/people/people_notes.csv` with `id` (the last part of their page's
   address, `oregonlegislature.gov/<id>`), `area`, roles and `source`. Leave `name`, `office`, `district`, `party` and
   `official_page` empty for a legislator: they come from the generated files.
-- **A newly elected member** is in our notes with a name and office until the API lists them. The refresh that adds them
-  makes `make check` fail on `main` ("so leave name, office ... empty"): empty those cells on a PR. If their id in the API
+- **A newly elected member** is in our notes with a name and office until the API lists them. Once a refresh adds them,
+  `make check` warns ("so leave name, office ... empty"), and fails from the next session on: empty those cells on a PR. If their id in the API
   isn't the one in the notes, change it there, and in `positions.csv` and `proposals.csv`.
 - **A member who leaves during a session** disappears from the API's list for that session, though bills and committees
-  still name them. The refresh keeps a seat it already had. One it never had goes in `tools/olis_left_members.csv`, with
+  still name them. The refresh keeps a seat it already had while a saved bill or a committee uses it, or while it's the
+  person's only one. One it never had goes in `tools/olis_left_members.csv`, with
   the reason and where the seat comes from.
 - **A red run** at "Fail if the legislators couldn't be refreshed": the files are unchanged, and the Refresh step's log
-  names the cause: the API didn't answer (the next run retries), a person, committee or session listed before is missing
-  from its answer, a committee member has no seat (add the row above), or two people share an id.
+  names the cause: the API didn't answer (the next run retries), a committee or session listed before is missing
+  from its answer, a committee member has no seat (add the row above), or one id has two names. That last one means a new
+  member with no page address yet shares a last name with someone, or the API changed a name in some sessions only: it needs a
+  change to `person_id`.
 
 ## Committee meetings on the timeline
 The `olis-calendar` Action runs every evening, Pacific time (`tools/olis_calendar.py`,

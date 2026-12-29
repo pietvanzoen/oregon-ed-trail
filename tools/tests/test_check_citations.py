@@ -167,7 +167,8 @@ class CheckCitations(ArchiveTest):
         # bill has a seat in that session
         self.write("analysis/data/legislature/people.json", '[{"id": "doe", "name": "Jane Doe"}]')
         seat = {"session": "2025R1", "label": "Sen Doe", "person": "doe", "party": "D", "district": "22"}
-        self.write("analysis/data/legislature/legislative_memberships.json", json.dumps([seat]))
+        later = seat | {"session": "2026R1", "label": "Sen Roy", "person": "roy"}
+        self.write("analysis/data/legislature/legislative_memberships.json", json.dumps([seat, later]))
         head = "id,name,office,district,party,official_page,source\n"
         self.write(
             "analysis/people/people_notes.csv",
@@ -201,6 +202,12 @@ class CheckCitations(ArchiveTest):
         out = self.run_tool("check_citations.py").stdout
         assert "people_notes.csv:2: doe is in analysis/data/legislature/, so leave name, district empty" in out, out
         assert "no seat" not in out, out
+        # someone first listed in the newest session only gets a warning, so the refresh that adds them can't stop the site
+        self.write(
+            "analysis/data/legislature/legislative_memberships.json", json.dumps([seat | {"person": "abe"}, seat])
+        )
+        out = self.run_tool("check_citations.py").stdout
+        assert "people_notes.csv:2: doe is in" in out and "0 errors" in out, out
 
     def test_mechanisms_proposals_bills(self):
         # mechanisms, proposals and bills (RESEARCH.md, "The model"): ids agree, every mechanism has a cited

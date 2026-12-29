@@ -8,14 +8,14 @@ Four JSON files, one row a line, from the Legislature's OData API (adr/20261229-
     people                   id, name. The id is the path of the member's page: oregonlegislature.gov/<id>
     legislative_memberships  session, label, person, chamber, district, party. The label is the name the API's sponsors
                              and votes use ("Rep Smith G"); it can mean another person in another session
-    committees               code, parent, name, chamber, as in the latest session that has the committee
+    committees               code, parent, name, chamber, as in the latest session, or else interim, that has it
     committee_memberships    session, committee, person, title. Legislators only: task forces also seat members of the
                              public, who are never written
 
 The memberships run from the oldest session to the newest, so a person's last row is their latest seat. The API drops a
 member who left during a session from that session's list, though bills and committees still use the label: a seat
-already in the file stays while they do, and tools/olis_left_members.csv, kept by hand, holds those who left before this
-tool first ran. It exits non-zero, writing nothing, when the API doesn't answer, a person, committee or session listed
+already in the file stays while they do, or while it's the person's only one, and tools/olis_left_members.csv, kept by hand, holds those who left before this
+tool first ran. It exits non-zero, writing nothing, when the API doesn't answer, a committee or session listed
 before is gone, a committee has a legislator with no seat, or two people get one id. It writes nothing, and exits 0,
 outside the hours the API's use agreement allows a full refresh. Runs daily in the watch-sources Action, before
 tools/olis_bills.py, which reads the labels.
@@ -45,26 +45,25 @@ QUERIES = {  # legislators' contact details aren't asked for
 CHAMBER = {"H": "House", "S": "Senate", "J": "Joint"}
 PARTY = {"Democrat": "D", "Republican": "R", "Independent": "I"}
 SEAT = ("session", "label", "person", "chamber", "district", "party")
-KEYS = {"people": "id", "legislative_memberships": "session", "committees": "code", "committee_memberships": "session"}
+FILES = ("people", "legislative_memberships", "committees", "committee_memberships")
 
 
 def session_order(session):
-    """Regular, interim, then special sessions of a year: "2025I1" starts when "2025R1" ends."""
-    return session[:4], "RIS".index(session[4]), session[5:]
+    """An interim closes its two years: "2025I1" runs until 2027, past "2026R1", so it has a member's later seat."""
+    return (int(session[:4]) - 1) // 2, session[4] == "I", session
 
 
 def committee_name(row):
     """The name tools/olis_bills.py gives it, without "Interim": "House Committee on Education"."""
-    kind, name = row["CommitteeType"].replace("Interim ", ""), row["CommitteeName"]
-    if kind == "Joint" and name != "Emergency Board":  # the API leaves out "Committee On" for one committee
-        kind = "Joint Committee on"
-    return f"{re.sub(' On$', ' on', kind)} {name}"
+    kind = re.sub(" On$", " on", row["CommitteeType"].replace("Interim ", ""))
+    return f"{kind} {row['CommitteeName']}"
 
 
 def person_id(row, seats):
     """The path of the member's page. The API can blank it when a member leaves: then the id the file has, or the last name."""
-    path = urllib.parse.urlsplit(row["WebSiteUrl"] or "").path.strip("/")
-    return (path or seats.get((row["SessionKey"], row["LegislatorCode"])) or row["LastName"]).lower()
+    path = urllib.parse.urlsplit(row["WebSiteUrl"] or "").path.strip("/").lower()
+    last = re.sub(r"[^a-z-]", "", row["LastName"].lower())  # as the pages do: "Rieke Smith" is riekesmith
+    return path or seats.get((row["SessionKey"], row["LegislatorCode"])) or last
 
 
 def build(api, old, left, used):
@@ -89,13 +88,16 @@ def build(api, old, left, used):
     seated = [m for m in api["CommitteeMembers"] if is_legislator(m["LegislatorCode"])]
     used = used | {(m["SessionKey"], m["LegislatorCode"]) for m in seated}
     by_hand = {(r["session"], r["label"]): {k: r[k] for k in SEAT} for r in left}
-    seats = {k: m for k, m in old_seats.items() if k in used} | by_hand | seats
-    if lost := sorted({m["person"] for m in seats.values()} - set(names)):
+    # someone whose only sessions the API dropped is kept too, so their page and our notes on them hold
+    seats = {k: m for k, m in old_seats.items() if k in used or m["person"] not in names} | by_hand | seats
+    people = {p["id"]: p["name"] for p in old.get("people", [])} | names
+    people = {m["person"]: people.get(m["person"]) for m in seats.values()}
+    if lost := sorted(i for i, name in people.items() if not name):
         raise ValueError(f"no legislator in the API's answer has the id {', '.join(lost)}")
     if unknown := sorted({f"{s} {label}" for s, label in used if (s, label) not in seats}):
         raise ValueError(f"no seat for {', '.join(unknown)}: add a row to tools/olis_left_members.csv")
-    committees = {}
-    for c in sorted(api["Committees"], key=lambda c: session_order(c["SessionKey"])):
+    committees = {}  # an interim renames some ("... (Inactive)"), so its name is used only if no session has the committee
+    for c in sorted(api["Committees"], key=lambda c: (c["SessionKey"][4] != "I", c["SessionKey"])):
         committees[c["CommitteeCode"]] = {
             "code": c["CommitteeCode"],
             "parent": c["ParentCommitteeCode"],
@@ -112,14 +114,14 @@ def build(api, old, left, used):
         for m in seated
     ]
     new = {
-        "people": [{"id": i, "name": n} for i, n in sorted(names.items())],
+        "people": [{"id": i, "name": n} for i, n in sorted(people.items())],
         "legislative_memberships": sorted(seats.values(), key=lambda m: (session_order(m["session"]), m["label"])),
         "committees": [c for _, c in sorted(committees.items())],
         "committee_memberships": sorted(
             memberships, key=lambda m: (session_order(m["session"]), m["committee"], m["person"])
         ),
     }
-    for name, key in KEYS.items():
+    for name, key in (("committees", "code"), ("committee_memberships", "session")):
         if gone := {r[key] for r in old.get(name, [])} - {r[key] for r in new[name]}:
             raise ValueError(f"{name} not in the API's answer: {', '.join(sorted(gone))}")
     return new
@@ -130,7 +132,7 @@ def main():
         print("::warning::Legislators not refreshed: outside 5 p.m. to 6 a.m. Pacific, the API's hours for it.")
         return 0
     old = {}
-    for name in KEYS:
+    for name in FILES:
         path = os.path.join(OUT, f"{name}.json")
         if os.path.exists(path):
             with open(path, encoding="utf-8") as f:

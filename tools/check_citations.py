@@ -444,7 +444,7 @@ def main():
     for where, v in markers:
         if v not in visuals:
             errors.append(f"{where}: no visual {v} (analysis/visuals/{v}.json)")
-    check_people_and_positions(errors, labels)
+    check_people_and_positions(errors, warnings, labels)
     check_labels(errors)
     check_mechanisms(topic_meta, glossary, errors)
     terms = {}
@@ -506,10 +506,13 @@ def norm_area(s):
 GENERATED = ("name", "office", "district", "party", "official_page")  # columns only for people the API doesn't have
 
 
-def with_seats(notes, errors):
+def with_seats(notes, errors, warnings):
     """people_notes.csv's rows, each with the party and district of its person's latest seat (tools/olis_people.py)."""
     people = {p["id"] for p in legislature("people")}
-    seats = {m["person"]: m for m in legislature("legislative_memberships")}  # the last row is the latest seat
+    memberships = legislature("legislative_memberships")
+    seats = {m["person"]: m for m in memberships}  # the last row is the latest seat
+    # first listed in the newest session, perhaps by the last daily refresh: an error would stop the site's builds
+    listed_before = {m["person"] for m in memberships if m["session"] != memberships[-1]["session"]}
     out = []
     for n, r in enumerate(notes, 2):
         where = f"analysis/people/people_notes.csv:{n}"
@@ -520,7 +523,8 @@ def with_seats(notes, errors):
                     "doesn't list needs a name and an office here"
                 )
         elif repeated := [c for c in GENERATED if r.get(c)]:
-            errors.append(f"{where}: {r['id']} is in analysis/data/legislature/, so leave {', '.join(repeated)} empty")
+            found = errors if r["id"] in listed_before else warnings
+            found.append(f"{where}: {r['id']} is in analysis/data/legislature/, so leave {', '.join(repeated)} empty")
         seat = seats.get(r["id"])
         out.append(r | {"party": seat["party"], "district": seat["district"]} if seat else r)
     return out
@@ -536,17 +540,18 @@ def legislature(name):
 
 def check_labels(errors):
     """Every sponsor and voter on the saved bills is a legislator with a seat in that session."""
+    memberships = legislature("legislative_memberships")
     for status in read_statuses():
-        if unknown := unknown_labels(status["session"], status["bills"], legislature("legislative_memberships")):
+        if unknown := unknown_labels(status["session"], status["bills"], memberships):
             errors.append(
                 f"analysis/data/bill_status/{status['session']}.json: no seat in the session for {', '.join(unknown)}; "
                 "run tools/olis_people.py, or add a row to tools/olis_left_members.csv"
             )
 
 
-def check_people_and_positions(errors, labels):
+def check_people_and_positions(errors, warnings, labels):
     """people_notes.csv areas, district labels in text, and positions' actor, venue and date (RESEARCH.md, "The model")."""
-    rows = with_seats(model_csv("people/people_notes.csv"), errors)
+    rows = with_seats(model_csv("people/people_notes.csv"), errors, warnings)
     people = {r["id"] for r in rows}
     for n, r in enumerate(rows, 2):
         # area is the member page's district label, copied exactly (STYLE.md, Names); catches drift on refresh.
