@@ -3,7 +3,8 @@
 Status: accepted (2026-12-29, #591)
 
 ## Context
-`flow.js` draws one SVG 760 units wide, which scales with the figure. Embedded in a guide on a 390px phone, box labels
+[20261125-0411-visuals-as-derived-entities.md](20261125-0411-visuals-as-derived-entities.md) chose one drawing that
+scales down on phones, where readers zoom. `flow.js` draws one SVG 760 units wide, which scales with the figure. Embedded in a guide on a 390px phone, box labels
 come out about 6px tall and stop lines about 5px, and the readable text version sits closed under them. A flow's own page
 lists every step under the picture, so only embeds are affected.
 
