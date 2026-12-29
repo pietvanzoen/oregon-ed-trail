@@ -65,30 +65,25 @@ export function renderSeats(ctx, p, person) {
     return `<h3>In the ${formatSession(seat.session)}: ${escapeHtml(formatSeat(seat))}</h3>${li.length ? `<ul>${li.join("")}</ul>` : "<p>No committees listed.</p>"}`;
   };
   const seats = filterSeats(person).toReversed();
-  // someone who has left: from the last session that lists their committees
-  const all = person.former
-    ? seats.slice(
-        Math.max(
-          seats.findIndex((s) => s.committees.length),
-          0,
-        ),
-      )
-    : seats;
-  // a session under way may not list its committees yet: the last one that did shows too
-  const n = Math.max(all.findIndex((s) => s.committees.length) + 1, 1);
-  const before = all.slice(n);
+  // the newest session, and the last one that lists committees if it doesn't yet; only that one for someone who has left
+  const last = Math.max(
+    seats.findIndex((s) => s.committees.length),
+    0,
+  );
+  const shown = seats.slice(person.former ? last : 0, last + 1);
+  const before = seats.slice(last + 1);
   const past = before.length
     ? `<details class="past-box"><summary>Earlier sessions since 2023 (${before.length})</summary>${before.map(renderSeat).join("")}</details>`
     : "";
-  return `<h2>Seat and committees</h2>${all.slice(0, n).map(renderSeat).join("")}${past}`;
+  return `<h2>Seat and committees</h2>${shown.map(renderSeat).join("")}${past}`;
 }
 
 // One person in a list: their name, a line under it and what they do
-export function renderPersonRow(ctx, p, person, { line, role = "", tags, badge = "" }) {
+export function renderPersonRow(ctx, p, person, { line, role = "", tags }) {
   const id = `person:${person.id}`;
   p.card(id, ctx.entities[id]);
   return (
-    `<li class="person-row"${tags ? ` data-tags="${tags.join(" ")}"` : ""}><p class="person-name"><a class="list-link" href="/people/${person.id}/" data-card="${id}">${escapeHtml(person.name)}</a>${badge && ` ${badge}`}</p>` +
+    `<li class="person-row"${tags ? ` data-tags="${tags.join(" ")}"` : ""}><p class="person-name"><a class="list-link" href="/people/${person.id}/" data-card="${id}">${escapeHtml(person.name)}</a>${person.former ? ` ${renderBadge(getStatus(person).text, "former")}` : ""}</p>` +
     `<p class="person-line">${escapeHtml(line)}</p>${role ? `<p class="person-role">${role}</p>` : ""}</li>`
   );
 }
@@ -241,7 +236,7 @@ function formatPersonDescription(person, title) {
   );
 }
 
-export function renderBadge(text, state) {
+function renderBadge(text, state) {
   return `<span class="badge is-${state}">${escapeHtml(text)}</span>`;
 }
 

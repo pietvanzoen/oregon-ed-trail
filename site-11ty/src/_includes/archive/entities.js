@@ -13,8 +13,8 @@ import {
   getSessionSlug,
   parseBillTexts,
 } from "./bills.js";
-import { filterSeats, isLead } from "./data.js";
-import { escapeRegex, formatApDate, toPlainText, toTermSlug, truncate } from "./format.js";
+import { filterSeats, isChair, isLead } from "./data.js";
+import { escapeRegex, formatApDate, toCapital, toPlainText, toTermSlug, truncate } from "./format.js";
 import { DIAGRAMS } from "./visuals/rows.js";
 
 export function formatTermTitle(g) {
@@ -104,20 +104,20 @@ export function getStatus(person) {
   const { office, former, seats } = person;
   const member = MEMBER[office.split(" ")[0]];
   if (!member) return { text: office, state: "now" };
-  const name = member[0].toUpperCase() + member.slice(1);
   if (former) return { text: `Former ${member}`, state: "former" };
-  return seats.length ? { text: name, state: "now" } : { text: `${name}-elect`, state: "elect" };
+  return seats.length
+    ? { text: toCapital(member), state: "now" }
+    : { text: `${toCapital(member)}-elect`, state: "elect" };
 }
-// The leadership roles someone has now: chair of a committee with a page, from the Legislature's list, and presiding
-// officer or caucus leader, from our notes. Those notes are for 2025-26, so they stop once the 2027 session is listed
+// The leadership roles someone has now: chairs from the Legislature's list, presiding officers and caucus leaders from our
+// notes. shortcut: those notes are for 2025-26, so none shows once the 2027 session is listed; read role_2027 when it
+// holds the roles elected in January
 export function formatLeadRoles(person, committees, newest) {
   if (person.former) return [];
   const mine = filterSeats(person).at(-1)?.committees || [];
   const chairs = committees.flatMap(({ code, short }) => {
     const title = mine.find((c) => c.code === code)?.title;
-    return /^(Co-)?Chair$/.test(title)
-      ? [`${title.replace("-Chair", "-chair")}, ${short.replace(/ Committee$/, "")}`]
-      : [];
+    return isChair(title) ? [`${toCapital(formatRole(title))}, ${short.replace(/ Committee$/, "")}`] : [];
   });
   const [note] = person.role_2025_26.split(/;| \(/);
   const isLeader = /^(Senate President|Speaker of the House|.*\bLeader)$/.test(note) && newest < "2027";

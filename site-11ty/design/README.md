@@ -40,6 +40,11 @@ Pills by kind (background / border / text). Kinds differ by icon and word first;
 Label pills (`.pill`): option kinds (baseline, benchmark, proposal) and status (Open, Answered, Decided, Not planned) are grey
 text pills, capitalised, with no icon and no colour: the word is the cue.
 
+Badges (`.badge`): what a person is now, in words and colour: blue "Senator", "Representative" or "Governor", grey "Former
+senator", outlined "Representative-elect", and light blue for each leadership role ("Speaker of the House", "Chair, House
+Education"). They open the card on a person's page. In every list of people only the grey one shows, after the name; a
+preview card has "Former senator" as its kind label.
+
 Type: Lexend (Google Fonts), weights 400/500/600/700. Sizes: title 40 desktop / 30 phone, section heading 25,
 body 19 desktop / 17 phone, small 15, pills and labels 14. Line height 1.6 body, 1.15 titles.
 
@@ -137,7 +142,7 @@ the main topic, else the first). Its "Related pages" card is grouped by kind und
 Topics, Guides, Charts and diagrams, People, Terms, Bills (ten, then "See N more"), Other pages. Any page with a bill among its related pages is grouped the same way.
 
 Person page: back link, name, a white summary card built from `people_notes.csv` joined to `analysis/data/legislature/` (office and district, party, area, the
-2027 role with a "2027" tag; a badge row first: "Senator", "Representative" or "Governor" in blue, "Former senator" in grey, "Representative-elect" outlined, then a light blue one per leadership role now. Someone who has left has no "Sen." or "Rep." in the heading, and "Held Senate District 26"), then the profile, if there is one. People get no prose summary: their card stays factual. Every section is a white card, and a profile's
+2027 role with a "2027" tag; the badge row first), then the profile, if there is one. People get no prose summary: their card stays factual. Someone who has left has no "Sen." or "Rep." in the heading, and "Held Senate District 26" for their seat. Every section is a white card, and a profile's
 Analysis the yellow "Our analysis" card, as on topic pages. For a legislator, then **Seat and committees** (the latest session; earlier ones in a closed box, `.past-box`) and
 **Bills sponsored**: school funding bills first with their committee votes, the rest behind "Show all N".
 

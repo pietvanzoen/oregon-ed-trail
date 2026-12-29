@@ -77,6 +77,9 @@ export function filterSeats({ seats }) {
 }
 
 const LEADS = ["Co-Chair", "Chair", "Co-Vice Chair", "Vice-Chair"];
+export function isChair(title) {
+  return /^(Co-)?Chair$/.test(title);
+}
 export function isLead(title) {
   return LEADS.includes(title);
 }

@@ -3,11 +3,12 @@
 
 import { escapeHtml } from "../../../assets/html.js";
 import { formatSession, isSentTo, LIST } from "../bills.js";
-import { getRank, isLead, sortByLastName } from "../data.js";
-import { formatRole, getStatus } from "../entities.js";
+import { getRank, isChair, isLead, sortByLastName } from "../data.js";
+import { formatRole } from "../entities.js";
+import { toCapital } from "../format.js";
 import { Page } from "../page.js";
 import { renderBillRows } from "./bills.js";
-import { formatSeat, renderBadge, renderPersonList, renderPersonRow } from "./people.js";
+import { formatSeat, renderPersonList, renderPersonRow } from "./people.js";
 
 const FILES = [
   "analysis/committee_notes.csv",
@@ -17,10 +18,6 @@ const FILES = [
 const SHOWN = 5; // bills shown before "Show all"
 const FEW = 10; // members past the chairs shown without a closed box
 const LISTS = new Intl.ListFormat("en-US");
-
-function toCapital(text) {
-  return text[0].toUpperCase() + text.slice(1);
-}
 
 // "24 members: 14 Democrats and 10 Republicans; 12 from the House and 12 from the Senate"
 export function formatMakeup(members) {
@@ -74,7 +71,6 @@ function renderMembers(ctx, p, { sessions }) {
   const past = filterEarlierMembers(sessions).map((m) =>
     renderPersonRow(ctx, p, m.person, {
       line: formatSeat(m.seat),
-      badge: m.person.former ? renderBadge(getStatus(m.person).text, "former") : "",
       role: escapeHtml(
         `${isLead(m.title) ? `${toCapital(formatRole(m.title))}. ` : ""}Listed in the ${LISTS.format(m.sessions.map(formatSession))}`,
       ),
@@ -129,7 +125,7 @@ function buildCommitteeList(ctx, pages) {
   const p = new Page(ctx, "committees", "/committees/", "Committees");
   const rows = ctx.committees.map((c) => {
     const [{ session, members }] = c.sessions;
-    const leads = members.filter((m) => /^(Co-)?Chair$/.test(m.title));
+    const leads = members.filter((m) => isChair(m.title));
     const names = leads.map(({ person }) => {
       p.card(`person:${person.id}`, ctx.entities[`person:${person.id}`]);
       return `<a href="/people/${person.id}/" data-card="person:${person.id}">${escapeHtml(person.name)}</a>`;
