@@ -106,7 +106,7 @@ describe("buildRegistry", () => {
       [title, url, lines],
       [
         "HB 1 (2025)",
-        "/tools/bills/2025/hb-1/",
+        "/bills/2025/hb-1/",
         [
           "Studies schools.",
           "Died: House Committee on Education",

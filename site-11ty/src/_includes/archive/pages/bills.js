@@ -1,5 +1,5 @@
 // pattern: functional core
-// The bills tracker: the sessions (/tools/bills/), each session's education bills grouped by step (/tools/bills/2026/)
+// The bills tracker: the sessions (/bills/), each session's education bills grouped by step (/bills/2026/)
 // and a page for every bill.
 // The logic is in ../bills.js; the data in analysis/data/bill_status/ and, for the bills we write about, analysis/bills/;
 // a session with no bills yet takes its dates from analysis/data/budget_calendar.csv.
@@ -330,7 +330,7 @@ For each bill you'll see:
   return p;
 }
 
-// /tools/bills/: every session, newest first
+// /bills/: every session, newest first
 function buildSessionsPage(ctx, sessions, upcoming) {
   const p = new Page(ctx, "tool:bills", LIST, "Oregon education bill tracker");
   const how = p.render(

@@ -56,33 +56,33 @@ describe("bill pages: addresses", () => {
   it("gives the diagram's link on a list its hover card", () => {
     const id = "visual:how-a-bill-moves";
     const card = { title: "How a bill becomes law", url: "/visuals/how-a-bill-moves/" };
-    const p = build({ entities: { [id]: card } })["/tools/bills/2025/"];
+    const p = build({ entities: { [id]: card } })["/bills/2025/"];
     assert.ok(p.sideTop.includes(`data-card="${id}"`));
     assert.equal(p.cards[id], card);
   });
 
-  it("puts the sessions at /tools/bills/, each session's list under its year, and the session in every bill's", () =>
+  it("puts the sessions at /bills/, each session's list under its year, and the session in every bill's", () =>
     assert.deepEqual(Object.keys(build()).sort(), [
-      "/tools/bills/",
-      "/tools/bills/2025/",
-      "/tools/bills/2025/hb-1/",
-      "/tools/bills/2025/sb-20/",
-      "/tools/bills/2027/",
-      "/tools/bills/2027/hb-1/",
+      "/bills/",
+      "/bills/2025/",
+      "/bills/2025/hb-1/",
+      "/bills/2025/sb-20/",
+      "/bills/2027/",
+      "/bills/2027/hb-1/",
     ]));
   it("leads a list's breadcrumb to the sessions, and a bill's to its own session's list too", () => {
     const pages = build();
-    assert.deepEqual(pages["/tools/bills/2025/"].crumbs.at(-1), ["Bills", "/tools/bills/"]);
-    assert.deepEqual(pages["/tools/bills/2025/hb-1/"].crumbs.slice(-2), [
-      ["Bills", "/tools/bills/"],
-      ["2025 session", "/tools/bills/2025/"],
+    assert.deepEqual(pages["/bills/2025/"].crumbs.at(-1), ["Bills", "/bills/"]);
+    assert.deepEqual(pages["/bills/2025/hb-1/"].crumbs.slice(-2), [
+      ["Bills", "/bills/"],
+      ["2025 session", "/bills/2025/"],
     ]);
   });
 });
 
 it("bill pages: the search title has our name for the bill when there is one, the description how it ended", () => {
   const pages = build({ billTexts: { "2025R1-HB1.md": TEXT } });
-  const [ours, other] = ["hb-1", "sb-20"].map((b) => pages[`/tools/bills/2025/${b}/`]);
+  const [ours, other] = ["hb-1", "sb-20"].map((b) => pages[`/bills/2025/${b}/`]);
   assert.deepEqual(
     [ours.seo, other.seo],
     ["Oregon HB 1 (2025): A study of schools", "Oregon SB 20 (2025): status and votes"],
@@ -93,11 +93,11 @@ it("bill pages: the search title has our name for the bill when there is one, th
 describe("bill pages: the sessions", () => {
   const cards = (p) => p.body.split("<section").slice(1, -1);
   it("lists every session, newest first, with its length and its numbers", () => {
-    const [now, past, ...rest] = cards(build()["/tools/bills/"]);
+    const [now, past, ...rest] = cards(build()["/bills/"]);
     assert.equal(rest.length, 0);
     assert.match(
       now,
-      /<a href="\/tools\/bills\/2027\/">2027 session<\/a>.*Long session, up to 160 days · Updated March 1, 2027/,
+      /<a href="\/bills\/2027\/">2027 session<\/a>.*Long session, up to 160 days · Updated March 1, 2027/,
     );
     assert.match(now, /<strong>1<\/strong> bill<.*<strong>1<\/strong> waiting for a hearing/);
     assert.match(past, /2025 session<\/a><\/h2><p class="box-note">Long session, up to 160 days<\/p>/);
@@ -115,31 +115,27 @@ describe("bill pages: the sessions", () => {
   it("gives a special session no length, and links the school funding bills when there are any", () => {
     const bills = [bill({ catch_line: "Raises the State School Fund." })];
     const file = { session: "2025S1", refreshed: "2025-12-25", bills };
-    const [card] = cards(build({ billStatus: { "2025S1.json": file } })["/tools/bills/"]);
+    const [card] = cards(build({ billStatus: { "2025S1.json": file } })["/bills/"]);
     assert.doesNotMatch(card, /box-note/);
-    assert.match(card, /href="\/tools\/bills\/2025s1\/\?show=funding">See the school funding bills \(1\)/);
-    assert.doesNotMatch(cards(build()["/tools/bills/"])[0], /show=funding/);
+    assert.match(card, /href="\/bills\/2025s1\/\?show=funding">See the school funding bills \(1\)/);
+    assert.doesNotMatch(cards(build()["/bills/"])[0], /show=funding/);
   });
   it("opens a session's list with the numbers on its card", () => {
     const pages = build();
     const stats = (html) => html.match(/<ul class="bill-stats">.*?<\/ul>/)[0];
-    const [card] = cards(pages["/tools/bills/"]);
-    assert.equal(stats(pages["/tools/bills/2027/"].body), stats(card));
+    const [card] = cards(pages["/bills/"]);
+    assert.equal(stats(pages["/bills/2027/"].body), stats(card));
   });
   it("explains died above a list that counts bills that did, and only there", () => {
     const pages = build();
     const explained = (url) => /Died means/.test(pages[url].body);
-    assert.deepEqual(["/tools/bills/2025/", "/tools/bills/2027/", "/tools/bills/"].map(explained), [
-      true,
-      false,
-      false,
-    ]);
+    assert.deepEqual(["/bills/2025/", "/bills/2027/", "/bills/"].map(explained), [true, false, false]);
   });
   it("says how fresh a list is at the top only while a bill can still move, and always at the bottom", () => {
     const pages = build();
     const count = (url) => pages[url].body.match(/class="bill-asof">Updated /g).length;
-    assert.equal(count("/tools/bills/2027/"), 2);
-    assert.equal(count("/tools/bills/2025/"), 1);
+    assert.equal(count("/bills/2027/"), 2);
+    assert.equal(count("/bills/2025/"), 1);
   });
 });
 
@@ -153,7 +149,7 @@ describe("bill pages: a session with no bills yet", () => {
   const before = { dataRows, today: "2026-12-27", billStatus: { "2025R1.json": past } };
   const toText = (html) => html.replace(/<[^>]+>/g, "");
   it("has a page at its list's address, with its dates and the earlier sessions", () => {
-    const p = build(before)["/tools/bills/2027/"];
+    const p = build(before)["/bills/2027/"];
     assert.equal(p.title, "Education bills in the 2027 session");
     const text = toText(p.body);
     assert.match(text, /No 2027 bills are listed yet\. The session starts Jan\. 19, 2027\./);
@@ -161,11 +157,11 @@ describe("bill pages: a session with no bills yet", () => {
     assert.match(text, /June 27, 2027: Last day/);
     assert.match(text, /can change until/);
     assert.doesNotMatch(text, /Session starts \(not final\)/);
-    assert.match(p.body, /<a href="\/tools\/bills\/2025\/">2025 session<\/a>: 2 bills, 0 became law/);
+    assert.match(p.body, /<a href="\/bills\/2025\/">2025 session<\/a>: 2 bills, 0 became law/);
   });
   it("comes first among the sessions, with no numbers", () => {
-    const [card, next] = build(before)["/tools/bills/"].body.split("<section").slice(1);
-    assert.match(card, /<a href="\/tools\/bills\/2027\/">2027 session<\/a>/);
+    const [card, next] = build(before)["/bills/"].body.split("<section").slice(1);
+    assert.match(card, /<a href="\/bills\/2027\/">2027 session<\/a>/);
     assert.match(card, /No bills listed yet/);
     assert.doesNotMatch(card, /bill-stats/);
     assert.match(next, /2025 session/);
@@ -173,14 +169,14 @@ describe("bill pages: a session with no bills yet", () => {
   it("says the session started once it has, and drops the note when the dates are adopted", () => {
     const adopted = { ...dataRows["data/budget_calendar/intro-deadline-2027"], status: "set by law" };
     const rows = { ...dataRows, "data/budget_calendar/intro-deadline-2027": adopted };
-    const text = toText(build({ ...before, today: "2027-01-19", dataRows: rows })["/tools/bills/2027/"].body);
+    const text = toText(build({ ...before, today: "2027-01-19", dataRows: rows })["/bills/2027/"].body);
     assert.match(text, /The session started Jan\. 19, 2027\./);
     assert.doesNotMatch(text, /not final/);
   });
   it("gives way to the real list when the session's file arrives", () => {
     const pages = [];
     buildBillPages({ ...base, ...before, texts: {}, billStatus: { "2025R1.json": past, "2027R1.json": now } }, pages);
-    const at = pages.filter((p) => p.url === "/tools/bills/2027/");
+    const at = pages.filter((p) => p.url === "/bills/2027/");
     assert.equal(at.length, 1);
     assert.match(at[0].body, /bill-group/);
   });
@@ -188,10 +184,10 @@ describe("bill pages: a session with no bills yet", () => {
 
 describe("bill pages: sections", () => {
   it("leaves out the sections a bill has nothing for", () =>
-    assert.deepEqual(headings(build()["/tools/bills/2025/hb-1/"]), ["Sponsors", "What has happened"]));
+    assert.deepEqual(headings(build()["/bills/2025/hb-1/"]), ["Sponsors", "What has happened"]));
   it("puts the Legislature's summary above the status, unless our name for the bill already says what it does", () => {
     const [ours, other] = ["hb-1", "sb-20"].map(
-      (b) => build({ billTexts: { "2025R1-HB1.md": TEXT } })[`/tools/bills/2025/${b}/`],
+      (b) => build({ billTexts: { "2025R1-HB1.md": TEXT } })[`/bills/2025/${b}/`],
     );
     assert.match(other.lead, /^<section [^>]*><h2 id="summary-h">The Legislature's summary<.*bill-status/);
     assert.doesNotMatch(ours.lead, /summary-h/);
@@ -199,13 +195,13 @@ describe("bill pages: sections", () => {
   });
   it("says what's next only while a bill can still move", () => {
     const pages = build();
-    assert.match(pages["/tools/bills/2027/hb-1/"].lead, /What's next/);
-    assert.doesNotMatch(pages["/tools/bills/2025/hb-1/"].lead, /What's next/);
+    assert.match(pages["/bills/2027/hb-1/"].lead, /What's next/);
+    assert.doesNotMatch(pages["/bills/2025/hb-1/"].lead, /What's next/);
   });
   it("says what a bill that died would have done, and what a live one does", () => {
     const pages = build({ billTexts: { "2025R1-HB1.md": TEXT, "2027R1-HB1.md": TEXT } });
-    assert.ok(headings(pages["/tools/bills/2025/hb-1/"]).includes("What the bill would have done"));
-    assert.ok(headings(pages["/tools/bills/2027/hb-1/"]).includes("What the bill does"));
+    assert.ok(headings(pages["/bills/2025/hb-1/"]).includes("What the bill would have done"));
+    assert.ok(headings(pages["/bills/2027/hb-1/"]).includes("What the bill does"));
   });
   it("lists what happened oldest first, in the main steps and in all of them, and says so", () => {
     const history = [
@@ -218,7 +214,7 @@ describe("bill pages: sections", () => {
       { stage: "hearing", pattern: "^Hearing" },
       { stage: "ended", pattern: "upon adjournment" },
     ]);
-    const { body } = build({ stages, billStatus: { "2025R1.json": file } })["/tools/bills/2025/hb-1/"];
+    const { body } = build({ stages, billStatus: { "2025R1.json": file } })["/bills/2025/hb-1/"];
     const [main, all] = body
       .split("See all 3 actions")
       .map((html) => [...html.matchAll(/class="bill-day">(.*?), 2025</g)].map((m) => m[1]));
@@ -240,11 +236,11 @@ describe("bill pages: sections", () => {
       bills: [bill({}), bill({ bill: "HB2", chamber: null, committee: null, steps, history })],
     };
     const pages = build({ billStatus: { "2025R1.json": file } });
-    const status = (n) => pages[`/tools/bills/2025/hb-${n}/`].lead.replace(/<[^>]+>/g, " ");
+    const status = (n) => pages[`/bills/2025/hb-${n}/`].lead.replace(/<[^>]+>/g, " ");
     assert.match(status(1), /Died/);
     assert.match(status(2), /Vetoed/);
     assert.doesNotMatch(status(2), /[Dd]ied/);
-    const list = pages["/tools/bills/2025/"].body;
+    const list = pages["/bills/2025/"].body;
     assert.match(list, /Governor<span class="vh">: vetoed here/);
     assert.match(list, /Committee<span class="vh">: died here/);
   });
@@ -260,7 +256,7 @@ describe("bill pages: sections", () => {
     });
     const read = (...others) => {
       const file = { session: "2027R1", refreshed: "2027-03-01", bills: [lost, ...others] };
-      return build({ stages, billStatus: { "2027R1.json": file } })["/tools/bills/2027/hb-1/"];
+      return build({ stages, billStatus: { "2027R1.json": file } })["/bills/2027/hb-1/"];
     };
     const open = read(bill({ bill: "HB2", status: "hearing", history: [] }));
     const during = open.lead;
@@ -273,7 +269,7 @@ describe("bill pages: sections", () => {
   });
   it("uses our name for a bill we wrote about", () =>
     assert.equal(
-      build({ billTexts: { "2025R1-HB1.md": TEXT } })["/tools/bills/2025/hb-1/"].title,
+      build({ billTexts: { "2025R1-HB1.md": TEXT } })["/bills/2025/hb-1/"].title,
       "HB 1 (2025): A study of schools",
     ));
   it("escapes the Legislature's text", () => {
@@ -282,7 +278,7 @@ describe("bill pages: sections", () => {
       refreshed: "2025-12-25",
       bills: [bill({ catch_line: "<b>Schools</b> & more." })],
     };
-    const p = build({ billStatus: { "2025R1.json": file } })["/tools/bills/2025/hb-1/"];
+    const p = build({ billStatus: { "2025R1.json": file } })["/bills/2025/hb-1/"];
     assert.match(p.lead, /&#60;b&#62;Schools&#60;\/b&#62; &#38; more\./);
   });
 });
@@ -317,7 +313,7 @@ describe("bill pages: what a bill's records and ours add", () => {
     positions: [position, { ...position, stance: "On something else", about: "other" }],
   };
   const pages = build(ctx);
-  const { body } = pages["/tools/bills/2025/hb-1/"];
+  const { body } = pages["/bills/2025/hb-1/"];
   const text = body.replace(/<[^>]+>/g, "");
   it("is related to its sponsors' pages, not to those of members who only voted", () => {
     const people = [
@@ -325,7 +321,7 @@ describe("bill pages: what a bill's records and ours add", () => {
       { id: "wright", name: "Boomer Wright", office: "House" },
     ];
     const entities = Object.fromEntries(people.map((p) => [`person:${p.id}`, { title: p.name, url: "/", lines: [] }]));
-    const { refs } = build({ ...ctx, people, entities })["/tools/bills/2025/hb-1/"];
+    const { refs } = build({ ...ctx, people, entities })["/bills/2025/hb-1/"];
     assert.deepEqual([...refs], ["person:ruiz"]);
   });
   it("is related to the topics on its mechanisms and to the bills its text lists", () => {
@@ -336,7 +332,7 @@ describe("bill pages: what a bill's records and ours add", () => {
       mechanisms: [{ id: "ssf", name: "School fund" }],
       entities: { "topic:a": topic("ssf"), "topic:b": topic("esf") },
       billTexts: { "2025R1-HB1.md": `${TEXT}\n## Related bills\n\nSB 20\n` },
-    })["/tools/bills/2025/hb-1/"];
+    })["/bills/2025/hb-1/"];
     assert.deepEqual([...refs].sort(), ["bill:2025R1-SB20", "topic:a"]);
   });
   it("names chief sponsors, then the others", () =>
@@ -357,7 +353,7 @@ describe("bill pages: what a bill's records and ours add", () => {
     assert.doesNotMatch(text, /something else/);
   });
   it("offers only the filters that match a bill", () => {
-    const list = pages["/tools/bills/2025/"].body;
+    const list = pages["/bills/2025/"].body;
     assert.deepEqual(
       [...list.matchAll(/data-filter="(\w+)"/g)].map((m) => m[1]),
       ["house", "senate"],
@@ -373,7 +369,7 @@ describe("bill pages: what a bill's records and ours add", () => {
       bill({ bill: "HB4" }),
     ];
     const file = { session: "2025R1", refreshed: "2025-12-25", bills };
-    const list = build({ billStatus: { "2025R1.json": file } })["/tools/bills/2025/"].body;
+    const list = build({ billStatus: { "2025R1.json": file } })["/bills/2025/"].body;
     assert.match(list, /data-filter="funding" [^>]*>School funding \(2\)/);
     assert.match(list, /data-filter="ways-means" [^>]*>Went to Ways and Means \(2\)/);
     const tags = Object.fromEntries(
@@ -399,7 +395,7 @@ describe("bill pages: the path's steps", () => {
   const file = { ...base.billStatus["2027R1.json"], bills: [] };
   const read = (...statuses) => {
     file.bills = statuses.map((status, i) => bill({ bill: `HB${i}`, status, history: [] }));
-    const { body, sideTop } = build({ billStatus: { "2027R1.json": file } })["/tools/bills/2027/"];
+    const { body, sideTop } = build({ billStatus: { "2027R1.json": file } })["/bills/2027/"];
     return {
       body,
       sideTop,

@@ -30,7 +30,7 @@ describe("buildMenu", () => {
     );
     assert.deepEqual(
       tools.items.map((x) => x.url),
-      ["/tools/bills/", "/timeline/", "/tools/formula-calculator/"],
+      ["/bills/", "/timeline/", "/tools/formula-calculator/"],
     );
     assert.deepEqual(
       topics.items.map((x) => x.url),
@@ -90,7 +90,7 @@ describe("renderMenu", () => {
     assert.equal(current("/people/kotek/").length, 1);
   });
   it("marks a page under a tool as in Tools, without calling the tool the current page", () => {
-    const marks = current("/tools/bills/2025/");
+    const marks = current("/bills/2025/");
     assert.equal(marks.length, 2);
     assert.ok(marks.every((x) => x.includes('aria-current="true"')));
   });

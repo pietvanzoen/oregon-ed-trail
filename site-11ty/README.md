@@ -10,7 +10,7 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
   marker), backticked file references as links, first-mention links to people and dotted links from glossary terms to their pages, backlinks,
   generated person pages (a stub for everyone in `people.csv` without a profile, with each person's positions and proposals from the
   model CSVs), the list pages (numbers, quotes, timeline, sources, What's new, glossary) and `noindex` stubs for the retired
-  `/decisions/`, `/questions/` and `/promises/`.
+  `/decisions/`, `/questions/` and `/promises/` and for the bill tracker's old address, `/tools/bills/`.
 - `src/_includes/archive/` holds the build's modules (outside `_data/`, where every `.js` file becomes a data key):
   `load.js` is the only module that reads files, runs `git` (one `git log` for every "Last updated" date) or reads
   the clock; `data.js` (`buildIndex`) indexes what it returns (and `parseGitLog`/`findNewestDate` turn its git log into dates) and `entities.js` (`buildRegistry`) builds the entities from that, so every other module is a function of the one `ctx` they make (`build(archive)` in `build.js`); `format.js` formats dates and numbers (one `formatAmount` for money) and holds `TAG_RE` and `escapeRegex`, `entities.js` also holds `LINKS`, the files with a page of their own and the pages with no file that a row of `updates.csv` can name, `updates.js` turns such a row's pages into links for `/updates/` and the home page, `cite.js` builds citation cards, `timeline.js` reads `timeline.md`'s rows (key or minor, typed, with a bold headline or none) and builds the calendar feeds `/timeline.ics` and `/meetings.ics`, `visuals/` draws each kind
@@ -27,10 +27,10 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
   and Umami analytics. `src/*.11ty.js` are the templates; `src/assets/` the CSS and scripts.
 - The build fails on a broken internal link, a link to a `#section` its page doesn't have (`findBrokenAnchors`), an unknown `[[id]]` or an indexable page with no meta description or with a title or description another page uses (`eleventy.config.js` reads the built pages and runs the checks in `src/_includes/site-checks.js`), then Pagefind indexes
   guide, topic, person, glossary and bill pages for search.
-- The bills tracker is at `/tools/bills/` (`adr/20261226-1256-bills-tracker-pages.md`): `src/_includes/archive/bills.js` works out
+- The bills tracker is at `/bills/` (`adr/20261226-1256-bills-tracker-pages.md`): `src/_includes/archive/bills.js` works out
   each bill's step, its four progress marks and "what's next" from `analysis/data/bill_status/<session>.json`, and
-  `src/_includes/archive/pages/bills.js` builds the pages. The sessions are at `/tools/bills/`, a session's list at
-  `/tools/bills/<year>/` (until its file exists, a page with its dates from `budget_calendar.csv`), and a bill at `/tools/bills/<year>/hb-2953/`. Our own text on a funding bill is
+  `src/_includes/archive/pages/bills.js` builds the pages. The sessions are at `/bills/`, a session's list at
+  `/bills/<year>/` (until its file exists, a page with its dates from `budget_calendar.csv`), and a bill at `/bills/<year>/hb-2953/`. Our own text on a funding bill is
   `analysis/bills/<session>-<bill>.md` (RUNBOOK, "Bill status"). `src/_includes/archive/bill-mentions.js` finds bill names in any page's text and
   `Page.linkBills` links them by year (`adr/20261227-1250-bill-names-link-by-year.md`); topic and people pages list their bills with `renderBillRows`. To see a session under way, copy the 2025 file to a
   2027 one, cut its histories at a date and build; don't commit it.

@@ -21,7 +21,7 @@ guide step whose dollar amount or percentage isn't on the topic page it links (t
 with the topic). With --pr, a warning for each guide step built from a topic file the PR changes while the guide is unchanged.
 analysis/updates.csv (What's new) has its own columns instead of a source: date, text, page, pr, kind
 (research, correction or site). page may name several, split by ";": a file under analysis/, or the site address
-(/tools/bills/) of a page with no file there; the site build fails on an address it has no link for.
+(/bills/) of a page with no file there; the site build fails on an address it has no link for.
 A position's actor is a people.csv id or an organization's name, its venue and date are known forms, and its mechanisms and `about`
 exist (mechanisms, proposals and bills point at each other by id; RESEARCH.md, "The model"). A people.csv area must appear on a
 legislature/members/ page its row cites, and a district label in analysis text ("D-District 14 (Beaverton & Southwest Portland)")
@@ -660,7 +660,7 @@ def check_updates(rel, errors):
         for page in (p.split("#")[0].strip() for p in r["page"].split(";")):
             if re.fullmatch(r"/([\w-]+/)*", page) or os.path.exists(os.path.join(ANALYSIS, page)):
                 continue
-            errors.append(f"{rel}:{n}: page {page} isn't a file under analysis/ or a site address like /tools/bills/")
+            errors.append(f"{rel}:{n}: page {page} isn't a file under analysis/ or a site address like /bills/")
         if r["pr"] and not r["pr"].isdigit():
             errors.append(f"{rel}:{n}: pr must be a PR number")
         if r["kind"] not in UPDATE_KINDS:
