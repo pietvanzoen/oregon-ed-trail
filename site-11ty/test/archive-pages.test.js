@@ -414,6 +414,8 @@ describe("What's new", () => {
     assert.ok(!updatesBody(linked("")).includes("→"));
     assert.ok(!buildHome(linked("")).html.includes("up-links"));
   });
+  it("sends a row with the bill tracker's old address to the new one", () =>
+    assert.match(updatesBody(linked("/tools/bills/")), /<a href="\/bills\/">Bills tracker<\/a>/));
   it("throws on a page the site doesn't have", () =>
     assert.throws(() => updatesBody(linked("/nope/")), /analysis\/updates\.csv: \/nope\/ has no page/));
 });

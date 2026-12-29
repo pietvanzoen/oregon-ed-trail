@@ -63,6 +63,9 @@ export const LINKS = {
   "/visuals/": ["charts and diagrams", "/visuals/"],
   "/bills/": ["bills tracker", "/bills/"],
   "/bills/2027/": ["2027 education bills", "/bills/2027/"],
+  // the tracker's address until #661, in rows of updates.csv from before then
+  "/tools/bills/": ["bills tracker", "/bills/"],
+  "/tools/bills/2027/": ["2027 education bills", "/bills/2027/"],
   "/tools/formula-calculator/": ["formula calculator", "/tools/formula-calculator/"],
   "/tools/formula-calculator/method/": ["formula calculator: method and data", "/tools/formula-calculator/method/"],
 };

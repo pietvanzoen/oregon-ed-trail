@@ -321,36 +321,37 @@ function buildAboutPage({ about }, listPage) {
   p.body = p.body.replace(/<span class="cite cite-(\w+)">/g, (m, k) => `${m}${renderIcon(ICON[k] || "doc")}`);
 }
 
-// Retired and moved pages: noindex stubs say where the content went
-// (adr/20261214-2307-mechanisms-proposals-bills-replace-decisions.md, adr/20261226-1256-bills-tracker-pages.md)
+// Retired pages: noindex stubs say where the content went (adr/20261214-2307-mechanisms-proposals-bills-replace-decisions.md)
 function buildRetiredPages(listPage) {
-  const RETIRED = "adr/20261214-2307-mechanisms-proposals-bills-replace-decisions.md";
-  const MOVED = "adr/20261226-1256-bills-tracker-pages.md";
-  const stub = (id, title, text, adr = RETIRED) => {
-    const p = listPage(id, `/${id}/`, title, text, [adr], { boxes: false });
+  const ADR = "adr/20261214-2307-mechanisms-proposals-bills-replace-decisions.md";
+  const stub = (id, title, text) => {
+    const p = listPage(id, `/${id}/`, title, `This page has been retired. ${text}`, [ADR], { boxes: false });
     p.noindex = true;
   };
   stub(
     "decisions",
     "What's being decided",
-    "This page has been retired. Its content moved to the topic pages: [the Governor's budget](/topics/grb-2027-29/), [reserves](/topics/reserves/), [the Quality Education Model](/topics/quality-education-model/) and [the funding formula](/topics/formula/). Each person's stances and proposals are on their page, listed under [Who decides](/who-decides/).",
+    "Its content moved to the topic pages: [the Governor's budget](/topics/grb-2027-29/), [reserves](/topics/reserves/), [the Quality Education Model](/topics/quality-education-model/) and [the funding formula](/topics/formula/). Each person's stances and proposals are on their page, listed under [Who decides](/who-decides/).",
   );
   stub(
     "questions",
     "Questions",
-    `This page has been retired. Open research questions are now the issues labelled research on [GitHub](${RESEARCH_ISSUES}), and answers go onto the [topic pages](/topics/). Have a question? Email [${CONTACT}](mailto:${CONTACT}).`,
+    `Open research questions are now the issues labelled research on [GitHub](${RESEARCH_ISSUES}), and answers go onto the [topic pages](/topics/). Have a question? Email [${CONTACT}](mailto:${CONTACT}).`,
   );
   stub(
     "promises",
     "Promises tracker",
-    "This page has been retired. The Governor's goals and orders are on [Gov. Kotek's page](/people/kotek/) and in [the Governor's budget](/topics/grb-2027-29/) topic, and the SB 141 targets are in [SB 141 accountability](/topics/sb141-accountability/).",
+    "The Governor's goals and orders are on [Gov. Kotek's page](/people/kotek/) and in [the Governor's budget](/topics/grb-2027-29/) topic, and the SB 141 targets are in [SB 141 accountability](/topics/sb141-accountability/).",
   );
-  stub(
-    "tools/bills",
-    "Bill tracker",
-    "The bill tracker has moved to [oregonedtrail.org/bills/](/bills/). Old links to a single bill no longer work. To find a bill, open its session in the tracker.",
-    MOVED,
-  );
+}
+
+// The bill tracker's old address (adr/20261226-1256-bills-tracker-pages.md)
+function buildMovedPage(listPage) {
+  const text =
+    "The bill tracker has moved to [oregonedtrail.org/bills/](/bills/). Old links to a session or a single bill no longer work. To find a bill, open its session in the tracker.";
+  const adr = "adr/20261226-1256-bills-tracker-pages.md";
+  const p = listPage("bills-moved", "/tools/bills/", "Bill tracker", text, [adr], { boxes: false });
+  p.noindex = true;
 }
 
 export function buildListPages(ctx, pages) {
@@ -364,6 +365,7 @@ export function buildListPages(ctx, pages) {
     return p;
   }
   buildRetiredPages(listPage);
+  buildMovedPage(listPage);
   buildNumbersPage(ctx, listPage);
   buildQuotesPage(ctx, pages);
   buildTimelinePage(ctx, listPage);
