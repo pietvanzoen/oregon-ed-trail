@@ -8,8 +8,8 @@ import { renderNotesBlock, renderVizLinks } from "./rows.js";
 // Who acts when (adr/20261215-0649-calendar-visuals.md): one lane per actor, months across, each event a data row with
 // a start, an optional end and a status. A one-day event is a diamond (hollow when tentative), a span a bar (hatched and
 // dashed when expected); an optional rule is a dashed line across every lane. Labels are HTML placed by percentage, and
-// items that would overlap in a lane go to the next row. Below 720px of figure width the plot gives way to the list of events by date,
-// which is also the text version
+// items that would overlap in a lane go to a new row, in date order. Below 720px of figure width the plot gives way to the
+// list of events by date, which is also the text version
 const STATUS = { happened: "done", "set by law": "law", tentative: "tentative", expected: "expected" };
 const ROW_H = 40; // px per row of a lane
 // shortcut: label widths are estimated (1.1% of the narrowest plot a character), until a label overlaps; then measure
@@ -57,16 +57,17 @@ function computePlacement(r, pct) {
   const hi = Math.max(a + width, flip ? a : a + 2 + text.length * CHAR);
   return { r, a, text, width, flip, lo, hi };
 }
-// Puts each stretch (in order) in the first row that is free where it starts; returns each one's row and the row count
+// Puts each stretch (in start order) in the last row if it's free there, else in a new row under it, never back up in an
+// earlier one, so a lane reads top to bottom in date order; returns each one's row and the row count
 export function computeRows(stretches) {
-  const ends = []; // where each row is taken up to
+  let row = -1;
+  let end = Number.POSITIVE_INFINITY; // where the last row is taken up to
   const rowOf = stretches.map(({ lo, hi }) => {
-    let k = ends.findIndex((e) => e <= lo);
-    if (k < 0) k = ends.push(0) - 1;
-    ends[k] = hi;
-    return k;
+    if (end > lo) row++;
+    end = hi;
+    return row;
   });
-  return { rowOf, rows: ends.length };
+  return { rowOf, rows: row + 1 };
 }
 function renderEvent({ r, a, text, width, flip }, top) {
   if (width)

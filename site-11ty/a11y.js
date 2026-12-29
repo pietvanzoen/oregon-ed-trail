@@ -34,6 +34,8 @@ const STATES = [
       await p.locator(".dot-note:visible").waitFor();
     },
   ],
+  // phones only: an embedded flow diagram shows its text version instead of the picture
+  ["/guides/how-the-2027-29-budget-gets-made/", "a flow diagram's text version on phones"],
   ["/quotes/", "quote filter on", (p) => p.locator(".quote-filter button").nth(1).click()],
   [
     "/tools/formula-calculator/",

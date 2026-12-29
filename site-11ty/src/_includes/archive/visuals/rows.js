@@ -119,7 +119,7 @@ export function renderVisualText(ctx, v) {
     ]);
   }
   const notes = v.notes?.length
-    ? `<p>Notes:</p>${li(v.notes.map((n) => escapeHtml(toPlainText(formatRefs(ctx, v, n)))))}`
+    ? `<div class="viz-text-notes"><p>Notes:</p>${li(v.notes.map((n) => escapeHtml(toPlainText(formatRefs(ctx, v, n)))))}</div>`
     : "";
   const box = Object.fromEntries(getFlowBoxes(v).map((b) => [b.id, b]));
   return (

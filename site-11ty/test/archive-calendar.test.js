@@ -15,15 +15,26 @@ describe("computeRows", () => {
       { rowOf: [0, 0, 0], rows: 1 },
     );
   });
-  it("moves an overlapping stretch to the next row", () => {
-    // 5-25 overlaps 0-10, so row 1; 12-30 overlaps 5-25 (row 1) but row 0 is free from 10
+  it("moves an overlapping stretch to the next row, and never back up to an earlier one", () => {
+    // 5-25 overlaps 0-10, so row 1; 12-30 overlaps 5-25, and row 0 is free from 10 but above it, so row 2
     assert.deepEqual(
       computeRows([
         { lo: 0, hi: 10 },
         { lo: 5, hi: 25 },
         { lo: 12, hi: 30 },
       ]),
-      { rowOf: [0, 1, 0], rows: 2 },
+      { rowOf: [0, 1, 2], rows: 3 },
+    );
+  });
+  it("shares the last row when it is free", () => {
+    // 5-25 opens row 1, and 25-40 starts where it ends
+    assert.deepEqual(
+      computeRows([
+        { lo: 0, hi: 10 },
+        { lo: 5, hi: 25 },
+        { lo: 25, hi: 40 },
+      ]),
+      { rowOf: [0, 1, 1], rows: 2 },
     );
   });
   it("opens a third row when two are taken", () => {
