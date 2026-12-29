@@ -194,9 +194,12 @@ it("formatStop: says where a bill died and what that means", () => {
 });
 
 it("formatPill: a bill that died and one the Governor vetoed have their own word", () => {
-  const pill = (b) => formatPill(bill(b));
+  const pill = (b) => formatPill(bill(b), stages);
   assert.equal(pill({ status: "stopped", history: acts("In committee upon adjournment.") }), "Died");
   assert.equal(pill({ status: "stopped", history: acts("Governor vetoed.") }), "Vetoed");
+  // the chamber can vote again, as it did on SB 726 (2025), so a lost vote alone isn't called a death
+  const failed = ["Third reading. Failed.", "Bowman served notice of possible reconsideration."];
+  assert.equal(pill({ status: "stopped", history: acts(...failed) }), "Voted down");
   assert.equal(pill({ status: "past-deadline" }), "Past the deadline");
 });
 
@@ -206,6 +209,7 @@ it("isSentToWaysAndMeans: counts a referral there, not a plan for one, a committ
     "Referred to Ways and Means.",
     "Referred to Ways and Means by prior reference.",
     "First reading. Referred to Ways and Means Committee.",
+    "Motion to refer to Ways and Means carried. Referred.",
   ])
     assert.equal(sent("Referred to Education.", text, "Third reading. Passed."), true, text);
   for (const text of [

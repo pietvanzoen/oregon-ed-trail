@@ -248,6 +248,22 @@ describe("bill pages: sections", () => {
     assert.match(list, /Governor<span class="vh">: vetoed here/);
     assert.match(list, /Committee<span class="vh">: died here/);
   });
+  it("says a bill voted down can be voted on again, until the session is over", () => {
+    const stages = buildStages([{ stage: "floor-failed", pattern: "Failed\\.$" }]);
+    const lost = bill({
+      committee: null,
+      history: [{ date: "2027-02-20", chamber: "H", text: "Third reading. Failed." }],
+    });
+    const lead = (...others) => {
+      const file = { session: "2027R1", refreshed: "2027-03-01", bills: [lost, ...others] };
+      return build({ stages, billStatus: { "2027R1.json": file } })["/tools/bills/2027/hb-1/"].lead;
+    };
+    const during = lead(bill({ bill: "HB2", status: "hearing", history: [] }));
+    assert.match(during, /What's next<\/dt><dd>It can move only if the House agrees to vote on it again\./);
+    assert.doesNotMatch(during, /How it ended|[Dd]ied/);
+    assert.match(lead(), /How it ended<\/dt><dd>Died on the floor\./);
+    assert.doesNotMatch(lead(), /What's next/);
+  });
   it("uses our name for a bill we wrote about", () =>
     assert.equal(
       build({ billTexts: { "2025R1-HB1.md": TEXT } })["/tools/bills/2025/hb-1/"].title,

@@ -204,7 +204,7 @@ function buildVisualEntity(v) {
 // A bill's card: what it does, where it is and its last action, for its name in any page's text
 function buildBillEntity({ id, session, b }, stages, texts) {
   const last = b.last_action;
-  const pill = formatPill(b);
+  const pill = formatPill(b, stages);
   const where = formatWhere(b, session, stages);
   return {
     kind: "Bill",

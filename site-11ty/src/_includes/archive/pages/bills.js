@@ -30,9 +30,11 @@ import {
   getMechanisms,
   getSessionLength,
   getSessionSlug,
+  isDead,
   isFinished,
   isOver,
   isSentToWaysAndMeans,
+  isVotedDown,
   LIST,
   PATH,
   STATUS,
@@ -66,7 +68,7 @@ const SHOW = { now: "Now here", late: "Past deadline" };
 // The four steps: a tick, a ring, a bar or an exclamation mark in a square says the state, and so does hidden text.
 // big: the bill page's, with dates
 function renderTrack({ session, stages }, b, big) {
-  const ended = formatPill(b); // "Died" or "Vetoed", for the step where it did
+  const ended = formatPill(b, stages); // "Died", "Voted down" or "Vetoed", for the step where it did
   const li = computeSteps(b, stages).map(({ name, state, date }) => {
     const show = state === "stop" ? ended : SHOW[state];
     const mark = `<span class="bill-mark" aria-hidden="true">${MARK[state] || ""}</span>`;
@@ -199,10 +201,10 @@ function buildListPage(t) {
   const p = new Page(ctx, id, getListUrl(session), `Education bills in the ${name}`);
   const bills = groups.flatMap((g) => g.bills);
   const updated = `Updated ${formatApDate(file.refreshed)}`;
-  const hasDied = computeTally(groups, stages).some((x) => x.label === "died");
+  const over = isOver(bills, stages);
   p.body =
     renderStats(t) +
-    (hasDied
+    (over && bills.some(isDead)
       ? `<p class="bill-asof">Died means the session ended, or a vote failed, before the bill became law.</p>`
       : "") +
     // how fresh the list is matters at the top only while a bill can still move
@@ -216,7 +218,7 @@ function buildListPage(t) {
     description: `Every education bill in the Oregon Legislature's ${name}, grouped by step: where each one is, its last action and how far it got.`,
     crumbs: LIST_CRUMBS,
     module: "bills",
-    sideTop: renderPath(p, groups, isOver(bills, stages)),
+    sideTop: renderPath(p, groups, over),
   });
   return p;
 }
@@ -493,13 +495,23 @@ function renderStatusBox(t, b) {
     b.steps.committee && computeSteps(b, stages)[0].state !== "done"
       ? `<dt>So far</dt><dd>On ${formatApDate(b.steps.committee)}, one committee sent the bill on${b.committee ? `. It then went to the ${escapeHtml(b.committee)}` : ""}.</dd>`
       : "";
-  const ended = b.status === "stopped" ? `<dt>How it ended</dt><dd>${escapeHtml(formatStop(b, stages))}</dd>` : "";
-  const next = isFinished(b) ? "" : `<dt>What's next</dt><dd>${escapeHtml(formatNext(b, ctx.today))}</dd>`;
+  const again =
+    isVotedDown(b, stages) &&
+    !isOver(
+      t.groups.flatMap((g) => g.bills),
+      stages,
+    );
+  const ended =
+    b.status === "stopped" && !again ? `<dt>How it ended</dt><dd>${escapeHtml(formatStop(b, stages))}</dd>` : "";
+  const coming = again
+    ? `It can move only if the ${CHAMBER[b.chamber]} agrees to vote on it again.`
+    : !isFinished(b) && formatNext(b, ctx.today);
+  const next = coming ? `<dt>What's next</dt><dd>${escapeHtml(coming)}</dd>` : "";
   const last = b.last_action
     ? `<dt>Last action</dt><dd>${formatApDate(b.last_action.date)}: ${escapeHtml(b.last_action.text)}</dd>`
     : "";
   return (
-    `<section class="box bill-status" aria-label="Status"><p class="bill-now"><span class="bill-pill is-${b.status}">${renderIcon(icon)}${formatPill(b)}</span> <span>${where}</span></p>${renderTrack(t, b, true)}` +
+    `<section class="box bill-status" aria-label="Status"><p class="bill-now"><span class="bill-pill is-${b.status}">${renderIcon(icon)}${formatPill(b, stages)}</span> <span>${where}</span></p>${renderTrack(t, b, true)}` +
     `<dl class="bill-dl">${first}${ended}${last}${next}</dl>` +
     `<p class="bill-asof">Updated ${formatApDate(file.refreshed)} · <a href="${getOlisUrl(session, b.bill)}">${formatBillNumber(b.bill)} on the Legislature's site</a></p></section>`
   );

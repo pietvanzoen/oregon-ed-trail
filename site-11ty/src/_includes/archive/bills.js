@@ -94,7 +94,10 @@ const LATE = {
 const STOPPED = {
   name: "Died or vetoed",
   icon: "stop",
-  waiting: ["Died or vetoed", "Voted down, tabled or vetoed, or the two chambers never agreed on one version."],
+  waiting: [
+    "Died or vetoed",
+    "Voted down, tabled or vetoed, or the two chambers never agreed on one version. A bill voted down can come back only if the chamber agrees to vote again.",
+  ],
 };
 // The cards, in the order a bill travels. off: where a bill leaves the route while the session is under way
 export const PATH = [
@@ -184,14 +187,25 @@ function isVetoed(b) {
   return b.history.some((a) => a.text.startsWith("Governor vetoed"));
 }
 
-// The label on a bill's status box. The Governor's veto isn't a death: those bills are counted apart
-export function formatPill(b) {
-  return isVetoed(b) && b.status === "stopped" ? "Vetoed" : STATUS[b.status].pill;
+// A vetoed bill is counted apart from those that died
+export function isDead(b) {
+  return b.status === "stopped" && !isVetoed(b);
+}
+// The last thing that happened to the bill is a lost floor vote. The chamber can vote again while the session lasts
+export function isVotedDown(b, stages) {
+  return isDead(b) && findLastStage(b, stages) === "floor-failed";
+}
+// The label on a bill's status box
+export function formatPill(b, stages) {
+  if (isVotedDown(b, stages)) return "Voted down";
+  return b.status === "stopped" && isVetoed(b) ? "Vetoed" : STATUS[b.status].pill;
 }
 
 // An action that sent the bill to Ways and Means, now or before; "with subsequent referral to Ways and Means" only plans to
 export function isSentToWaysAndMeans(b) {
-  return b.history.some((a) => /^(First reading\. )?Referred to Ways and Means/.test(a.text));
+  return b.history.some((a) =>
+    /^(First reading\. )?Referred to Ways and Means|^Motion to (re)?refer to Ways and Means\b.*carried/.test(a.text),
+  );
 }
 
 // How a bill ended, for its search description; the lasting facts only, as a search result can be weeks old
@@ -457,13 +471,13 @@ export function computeTally(groups, stages) {
   const hearing = count("first-hearing") + count("second-hearing");
   const vetoed = bills.filter((b) => b.status === "stopped" && isVetoed(b)).length;
   const open = bills.filter((b) => !isFinished(b)).length;
-  const stopped = bills.length - law - vetoed - open;
+  const died = bills.filter(isDead).length;
   const facts = isOver(bills, stages)
     ? [
         { n: law, icon: "law", label: "became law" },
         { n: open, icon: "signed", label: "could still become law" },
         { n: vetoed, icon: "stop", label: "vetoed" },
-        { n: stopped, icon: "stop", label: "died" },
+        { n: died, icon: "stop", label: "died" },
       ]
     : [
         { n: law, icon: "law", label: "law so far" },
