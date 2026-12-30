@@ -59,8 +59,10 @@ function renderShortSummary(text) {
   const short = truncate(text, 110);
   return short === text ? escapeHtml(text) : `<span data-full="${escapeHtml(text)}">${escapeHtml(short)}</span>`;
 }
-function renderVote({ kind, date }, where) {
-  return `<strong>${escapeHtml(VOTE[kind] || kind)}</strong>, ${escapeHtml(where)}, ${formatApDate(date)}`;
+const VOTE_STATE = { Aye: "yes", Nay: "no" };
+function renderVote({ kind, date }, icon, where) {
+  const badge = renderBadge(VOTE[kind] || kind, VOTE_STATE[kind] || "away");
+  return `<span class="vote">${badge} ${renderIcon(icon)} ${escapeHtml(where)}, ${formatApDate(date)}</span>`;
 }
 // "Education" for "House Committee on Education"; a conference committee keeps its whole name
 function formatShortCommittee(name) {
@@ -70,9 +72,9 @@ function renderVoteTable(ctx, bills) {
   const rows = bills.map(({ id, session, b, committee, floor, carried }) => [
     `<a href="${getBillUrl(session, b.bill)}"${renderDraftNumber(b)}>${formatBillNumber(b.bill)} (${getSessionSlug(session)})</a>`,
     renderShortSummary(ctx.texts[id]?.name || b.catch_line),
-    committee.map((v) => renderVote(v, formatShortCommittee(v.committee))).join("<br>") || "None listed",
-    (floor ? renderVote(floor, CHAMBER[floor.chamber]) : "None listed") +
-      (carried ? "<br><strong>Carried this bill</strong>" : ""),
+    committee.map((v) => renderVote(v, "committee", formatShortCommittee(v.committee))).join(" ") || "None listed",
+    (floor ? renderVote(floor, "capitol", CHAMBER[floor.chamber]) : "None listed") +
+      (carried ? " <strong>Carried this bill</strong>" : ""),
   ]);
   return STACK + renderTable(["Bill", "Summary", "In committee", "Full chamber"], rows);
 }

@@ -332,14 +332,24 @@ describe("a legislator's votes", () => {
     const html = page(list);
     assert.match(html, /<h2>Votes<\/h2><p>4 of the education bills .* from the 2025 session, came to a vote/);
     assert.match(html, /With the full chamber: 1 yes, 1 no and 1 absent or excused\. They carried 1 of the bills:/);
-    assert.match(
-      html,
-      /<a href="\/bills\/2025\/hb-1\/">HB 1 \(2025\)<\/a><\/td><td>Studies schools\.<\/td><td>None listed<\/td><td><strong>No<\/strong>, House, June 10, 2025<br><strong>Carried this bill<\/strong><\/td>/,
-    );
-    assert.match(
-      html,
-      /<td><strong>No<\/strong>, Education, Feb\. 19, 2025<br><strong>Excused<\/strong>, Ways and Means, June 20, 2025<\/td><td>None listed<\/td>/,
-    );
+    const rowOf = (n) => html.split("<tr>").find((r) => r.includes(`>HB ${n} (2025)</a>`));
+    // each cell as its words and icons: "[committee]"
+    const cells = (n) =>
+      [...rowOf(n).matchAll(/<td>(.*?)<\/td>/g)].map((m) =>
+        m[1].replace(/<svg.*?#i-(\w+).*?<\/svg>/g, "[$1]").replace(/<[^>]+>/g, ""),
+      );
+    assert.deepEqual(cells(1), [
+      "HB 1 (2025)",
+      "Studies schools.",
+      "None listed",
+      "No [capitol] House, June 10, 2025 Carried this bill",
+    ]);
+    assert.deepEqual(cells(5).slice(2), [
+      "No [committee] Education, Feb. 19, 2025 Excused [committee] Ways and Means, June 20, 2025",
+      "None listed",
+    ]);
+    const badges = (n) => rowOf(n).match(/badge is-\w+/g);
+    assert.deepEqual([badges(4), badges(5)], [["badge is-yes"], ["badge is-no", "badge is-away"]]);
     assert.ok(!html.includes("<details"));
   });
   it("leave out what a member has none of", () => {
