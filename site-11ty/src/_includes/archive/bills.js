@@ -242,9 +242,6 @@ export function isSentTo(b, code) {
   const [chamber, action] = SENT_TO[code];
   return b.history.some((a) => (!chamber || a.chamber === chamber) && action.test(a.text));
 }
-export function isSentToWaysAndMeans(b) {
-  return isSentTo(b, "JWM");
-}
 function isInWaysAndMeans(b) {
   return !!b.committee?.endsWith(WAYS);
 }
