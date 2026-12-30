@@ -131,6 +131,7 @@ Education committee posts that would do something specific about K-12 schools, c
   bill's history for a referral there, not one planned for later.
 - **Floor votes** are every roll call of the full House or Senate on a listed bill, motions included. A legislator's page shows
   their last yes or no on each bill itself (or that they were absent or excused, if they never voted), and leaves out votes on motions.
+  The same table has each of their committee votes, and marks the bills they carried, read from "Carried by ..." in the history.
 - **A note on a bill** (`analysis/bill_notes.csv`: mechanisms, school funding; RESEARCH.md, "Bills") needs its bill in the
   generated file first, or `make check` fails. For a bill that isn't there, add an `include` row to `tools/olis_bill_list.csv`
   and let the evening's run add it, or refresh a past session with `--session` on the same PR, then write the note.
@@ -153,7 +154,7 @@ Education committee posts that would do something specific about K-12 schools, c
 - **A red run** at "Fail if the bills' status couldn't be refreshed": the file is unchanged. The Refresh step's log names
   the cause: the API didn't answer (the next run retries), a bill is missing from its answer, the list of measures runs to a second page, or an action has wording
   the tool can't place. For new wording, add or widen a pattern in `tools/olis_action_stages.csv` (the site build reads it as JavaScript too, so no Python-only syntax such as `(?i)`), or the rule in
-  `tools/olis_bills.py` if the pattern matched, with a test. "No seat in <session> for ..." means a sponsor or voter isn't in
+  `tools/olis_bills.py` if the pattern matched, with a test. "No seat in <session> for ..." means a sponsor, a voter or the member who carried a bill ("Carried by ..." in its history) isn't in
   `analysis/data/legislature/`: see the next section.
 
 ## Legislators and committees

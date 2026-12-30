@@ -5,8 +5,8 @@ import { escapeHtml, STACK } from "../../../assets/html.js";
 import { renderIcon } from "../../icons.js";
 import {
   CHAMBER,
-  filterFloorVotes,
   filterSponsoredBills,
+  filterVotes,
   formatBillNumber,
   formatSession,
   getBillUrl,
@@ -29,20 +29,23 @@ const PEOPLE_FILES = [
 ];
 const PARTY = { D: "Democrat", R: "Republican", I: "Independent" };
 
+// "2023, 2024, and 2025 sessions"
+function formatSessions(bills) {
+  const years = [...new Set(bills.map((t) => t.session.slice(0, 4)))].sort();
+  return `${new Intl.ListFormat("en-US").format(years)} session${years.length > 1 ? "s" : ""}`;
+}
+
 // The education bills a legislator sponsored: school funding bills, then the rest behind "Show all"
 export function renderSponsoredBills(ctx, person) {
   const all = filterSponsoredBills(ctx.tracked, person);
   if (!all.length) return "";
-  const rows = all.map((t) => ({ ...t, facts: [t.role, ...t.votes] }));
+  const rows = all.map((t) => ({ ...t, facts: [t.role] }));
   const funding = rows.filter((t) => t.b.funding);
   const rest = rows.slice(funding.length);
-  const years = [...new Set(all.map((t) => t.session.slice(0, 4)))].sort();
-  const sessions = `${new Intl.ListFormat("en-US").format(years)} session${years.length > 1 ? "s" : ""}`;
   const which = funding.length ? "School funding bills come first." : "None is marked as a school funding bill.";
   const more = funding.length ? `Show all ${all.length}: the other ${rest.length}` : `Show all ${all.length}`;
   return (
-    `<h2>Bills sponsored</h2><p>${all.length} of the education bills in our <a href="${LIST}">bill tracker</a>, from the ${sessions}. ${which} ` +
-    `Committee votes on them are shown.</p>` +
+    `<h2>Bills sponsored</h2><p>${all.length} of the education bills in our <a href="${LIST}">bill tracker</a>, from the ${formatSessions(all)}. ${which}</p>` +
     renderBillSearch(rows) +
     (funding.length ? renderBillRows(ctx, funding) : "") +
     (rest.length ? `<details class="read-more"><summary>${more}</summary>${renderBillRows(ctx, rest)}</details>` : "")
@@ -56,28 +59,53 @@ function renderShortSummary(text) {
   const short = truncate(text, 110);
   return short === text ? escapeHtml(text) : `<span data-full="${escapeHtml(text)}">${escapeHtml(short)}</span>`;
 }
-function renderVoteTable(ctx, votes) {
-  const rows = votes.map(({ id, session, b, vote }) => [
+const VOTE_STATE = { Aye: "yes", Nay: "no" };
+function renderVote({ kind, date }, icon, where) {
+  const badge = renderBadge(VOTE[kind] || kind, VOTE_STATE[kind] || "away");
+  return `<span class="vote">${badge} ${renderIcon(icon)} ${escapeHtml(where)}, ${formatApDate(date)}</span>`;
+}
+// "Education" for "House Committee on Education"; a conference committee keeps its whole name
+function formatShortCommittee(name) {
+  return name.replace(/^(House|Senate|Joint) Committee on /, "");
+}
+function renderVoteTable(ctx, bills) {
+  const rows = bills.map(({ id, session, b, committee, floor, carried }) => [
     `<a href="${getBillUrl(session, b.bill)}"${renderDraftNumber(b)}>${formatBillNumber(b.bill)} (${getSessionSlug(session)})</a>`,
     renderShortSummary(ctx.texts[id]?.name || b.catch_line),
-    `<strong>${escapeHtml(VOTE[vote.kind] || vote.kind)}</strong>, ${CHAMBER[vote.chamber]}, ${formatApDate(vote.date)}`,
+    committee.map((v) => renderVote(v, "committee", formatShortCommittee(v.committee))).join(" ") || "None listed",
+    (floor ? renderVote(floor, "capitol", CHAMBER[floor.chamber]) : "None listed") +
+      (carried ? " <strong>Carried this bill</strong>" : ""),
   ]);
-  return STACK + renderTable(["Bill", "Summary", "Vote"], rows);
+  return STACK + renderTable(["Bill", "Summary", "In committee", "Full chamber"], rows);
 }
-// How a legislator voted on each education bill that reached the floor: the first five, then the rest behind "Show all"
-export function renderFloorVotes(ctx, person) {
-  const all = filterFloorVotes(ctx.tracked, person, ctx.stages);
-  if (!all.length) return "";
-  const count = (kind) => all.filter((t) => t.vote.kind === kind).length;
+// "118 yes, 0 no and 14 absent or excused"
+function formatTally(votes) {
+  const count = (kind) => votes.filter((v) => v.kind === kind).length;
   const [yes, no] = [count("Aye"), count("Nay")];
-  const other = all.length - yes - no;
-  const said = other ? `${yes} yes, ${no} no and ${other} absent or excused` : `${yes} yes and ${no} no`;
+  const other = votes.length - yes - no;
+  return other ? `${yes} yes, ${no} no and ${other} absent or excused` : `${yes} yes and ${no} no`;
+}
+const CARRIER_SOURCE = "[SRC:legislature/process/legislative-glossary_page.html]";
+// How a legislator voted on each education bill, in committee and with the full House or Senate, and the ones they
+// carried: the first five, then the rest behind "Show all"
+export function renderVotes(ctx, p, person) {
+  const all = filterVotes(ctx.tracked, person, ctx.stages);
+  if (!all.length) return "";
+  const floor = all.flatMap((t) => t.floor || []);
+  const carried = all.filter((t) => t.carried).length;
+  const intro = [
+    `${all.length} of the education bills in our [bill tracker](${LIST}), from the ${formatSessions(all)}, came to a vote in a committee they sat on, the full House or Senate, or both.`,
+    floor.length && `With the full chamber: ${formatTally(floor)}.`,
+    carried &&
+      `They carried ${carried} of the bills: a committee's chair picks the carrier, who explains a bill on the floor, speaks for it and answers questions. ${CARRIER_SOURCE}`,
+  ].filter(Boolean);
+  const how =
+    "School funding bills come first, then the newest votes. If a bill came back to the full chamber for another vote, their last yes or no is shown. Votes there on motions aren't included.";
   const rest = all.slice(FIRST_VOTES);
   return (
-    `<h2>Votes by the full chamber</h2><p>${all.length} education ${all.length === 1 ? "bill" : "bills"} came to a vote of the full House or Senate while they were a member: ${said}. ` +
-    `School funding bills come first, then the newest votes. If a bill came back for another vote, their last yes or no is shown. Votes on motions aren't included.</p>` +
+    `<h2>Votes</h2>${p.render(`${intro.join(" ")}\n\n${how}`, "people/people_notes.csv")}` +
     // most members voted on most bills, so in the site search every bill would find the whole Legislature
-    `<div class="floor-votes" data-pagefind-ignore>${renderBillSearch(all, "vote", ".floor-votes tbody tr")}${renderVoteTable(ctx, all.slice(0, FIRST_VOTES))}` +
+    `<div class="votes" data-pagefind-ignore>${renderBillSearch(all, "vote", ".votes tbody tr")}${renderVoteTable(ctx, all.slice(0, FIRST_VOTES))}` +
     (rest.length
       ? `<details class="read-more"><summary>Show all ${all.length}: the other ${rest.length}</summary>${renderVoteTable(ctx, rest)}</details>`
       : "") +
@@ -374,7 +402,7 @@ export function buildPeoplePages(ctx, pages) {
       { named: false },
     );
     if (said) p.body += `<h2>In their words</h2>${said}`;
-    p.body += renderSeats(ctx, p, person) + renderSponsoredBills(ctx, person) + renderFloorVotes(ctx, person);
+    p.body += renderSeats(ctx, p, person) + renderSponsoredBills(ctx, person) + renderVotes(ctx, p, person);
     // People get a factual card, never a prose summary
     p.personCard = renderPersonCard(ctx, p, person);
     p.line = [formatOffice(person), person.area].filter(Boolean).join(" · ");

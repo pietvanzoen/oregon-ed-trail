@@ -50,7 +50,8 @@ text pills, capitalised, with no icon and no colour: the word is the cue.
 Badges (`.badge`): what a person is now, in words and colour: blue "Senator", "Representative" or "Governor", grey "Former
 senator", outlined "Representative-elect", and light blue for each leadership role ("Speaker of the House", "Chair, House
 Education"). They open the card on a person's page. In every list of people only the grey one shows, after the name; a
-preview card has "Former senator" as its kind label.
+preview card has "Former senator" as its kind label. In a legislator's **Votes** table a badge is the vote: "Yes" blue, "No"
+outlined, and "Excused" or "Absent" grey. Never red and green, which would read as a judgement.
 
 Type: Lexend (Google Fonts), weights 400/500/600/700. Sizes: title 40 desktop / 30 phone, section heading 25,
 body 19 desktop / 17 phone, small 15, pills and labels 14. Line height 1.6 body, 1.15 titles.
@@ -159,11 +160,11 @@ Topics, Guides, Charts and diagrams, People, Terms, Bills (ten, then "See N more
 Person page: back link, name, a white summary card built from `people_notes.csv` joined to `analysis/data/legislature/` (office and district, party, area, the
 2027 role with a "2027" tag; the badge row first), then the profile, if there is one. People get no prose summary: their card stays factual. Someone who has left has no "Sen." or "Rep." in the heading, and "Held Senate District 26" for their seat. Every section is a white card, and a profile's
 Analysis the yellow "Our analysis" card, as on topic pages. Then **In their words**: their quotes (`.quote-list`), newest first, three and the rest behind "Show all N". For a legislator, then **Seat and committees** (the latest session; earlier ones behind an arrow) and
-**Bills sponsored**: school funding bills first with their committee votes, the rest behind "Show all N". Past ten bills, the bill tracker's search box ("Find a bill", without its filters) sits above them: it searches the
+**Bills sponsored**: school funding bills first, the rest behind "Show all N". Past ten bills, the bill tracker's search box ("Find a bill", without its filters) sits above them: it searches the
 whole list, hides "Show all" while it holds text, and says how many match.
 
-**Votes by the full chamber**: a table of the member's vote on each bill, five rows, the rest behind "Show all N". Past ten votes, the
-same search sits above it as "Find a vote", matching the bill's number and its whole summary, which the table shortens.
+**Votes**: a table with a row per bill, the member's vote in each committee beside their vote with the full House or Senate, each a badge (Badges, above) and its icon (committee or capitol), and "Carried this bill" under the
+second when they did; five rows, the rest behind "Show all N". Past ten bills, the same search sits above it as "Find a vote", matching the bill's number and its whole summary, which the table shortens.
 
 Who decides (`/people/`): two pills switch between **Who decides** (a white card per committee: its chairs and the people
 with a role first, "The other N members" behind an arrow) and **All legislators** (House, Senate, Former members, with a

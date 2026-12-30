@@ -529,7 +529,7 @@ def with_seats(notes, errors, warnings):
 
 
 def check_labels(errors):
-    """Every sponsor and voter on the saved bills is a legislator with a seat in that session."""
+    """Every sponsor, voter and carrier on the saved bills is a legislator with a seat in that session."""
     memberships = legislature("legislative_memberships")
     for status in read_bill_files():
         if unknown := unknown_labels(status["session"], status["bills"], memberships):
