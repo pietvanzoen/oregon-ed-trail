@@ -168,13 +168,13 @@ function renderStats({ groups, stages }) {
   return `<ul class="bill-stats">${li.join("")}</ul>`;
 }
 
-// example: a number from the page's own bills, so trying it finds one. noun: "bill" or "vote", also the start of the ids
+// example: a number from the page's own bills, so trying it finds one
 function renderSearchBox(example, noun = "bill") {
   return `<p class="list-filter"><label for="${noun}-q">Find a ${noun}</label><span class="bill-q-box">${renderIcon("search")}<input id="${noun}-q" type="search" autocomplete="off" placeholder="Number or words, such as ${example}" aria-describedby="${noun}-hint"></span><span id="${noun}-hint" class="vh">A number or words, such as ${example} or special education</span></p>`;
 }
 
-const SEARCH_OVER = 10; // a person's or committee's list of more bills than this gets a search
-// The search above a person's or committee's bills, or above a legislator's votes. selector: the rows it covers. Left out of the site search, whose results would quote its example words
+const SEARCH_OVER = 10; // a list of more bills or votes than this gets a search
+// Left out of the site search, whose results would quote its example words
 export function renderBillSearch(rows, noun = "bill", selector = ".bill-row") {
   return rows.length > SEARCH_OVER
     ? `<div class="bill-filter" data-rows="${selector}" hidden data-pagefind-ignore>${renderSearchBox(rows[0].b.bill.replace(/\D/g, ""), noun)}<p class="list-filter-n" id="${noun}-n" aria-live="polite"></p></div><script type="module" src="/assets/bill-search.js"></script>`
