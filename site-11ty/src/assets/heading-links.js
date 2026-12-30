@@ -22,7 +22,6 @@
   };
 
   for (const heading of document.querySelectorAll("main article :is(h2,h3)[id]")) {
-    // the heading, and what it names, are read out by this text alone, without the button's name
     // a heading that already holds a link (a session, a page's name) can't be one too
     const text = document.createElement(heading.querySelector("a") ? "span" : "a");
     if (text.tagName === "A") text.href = `#${heading.id}`;
@@ -37,6 +36,7 @@
     button.setAttribute("aria-labelledby", `${button.id} ${text.id}`);
     button.innerHTML = '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-link"/></svg>';
     button.addEventListener("click", () => copyLink(heading.id));
+    // the heading, and what it names, are read out by this text alone, without the button's name
     for (const el of [heading, ...document.querySelectorAll(`[aria-labelledby="${heading.id}"]`)])
       el.setAttribute("aria-labelledby", text.id);
     heading.append(text, button);
