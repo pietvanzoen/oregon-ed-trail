@@ -693,7 +693,9 @@ def check_mechanisms(topic_meta, glossary, errors):
                 "or a committee in committee_notes.csv"
             )
         if isinstance(q.get("mechanisms"), list):
-            unknown(where, ";".join(q["mechanisms"]))
+            for m in q["mechanisms"]:
+                if m not in mech_ids:
+                    errors.append(f"{where}: mechanism {m} isn't in analysis/mechanisms.csv")
         else:
             errors.append(f"{where}: mechanisms must be a list of ids from analysis/mechanisms.csv; it may be empty")
 

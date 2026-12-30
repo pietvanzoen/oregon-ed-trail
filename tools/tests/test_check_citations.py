@@ -187,6 +187,9 @@ class CheckCitations(ArchiveTest):
             ("Tina Kotek", []),
             ("kotek", ["esf", "nope"]),
             ("kotek", "esf"),
+            ("kotek", ["esf;esf"]),
+            ("kotek", [""]),
+            ("kotek", [1]),
             ("kotek", None),
         ]
         quotes = [
@@ -198,11 +201,14 @@ class CheckCitations(ArchiveTest):
         for msg in (
             "quotes_all.jsonl:4: person Tina Kotek isn't an id",
             "quotes_all.jsonl:5: mechanism nope isn't in analysis/mechanisms.csv",
+            "quotes_all.jsonl:7: mechanism esf;esf isn't in",
+            "quotes_all.jsonl:8: mechanism  isn't in",
+            "quotes_all.jsonl:9: mechanism 1 isn't in",
             "quotes_all.jsonl:6: mechanisms must be a list",
-            "quotes_all.jsonl:7: mechanisms must be a list",
+            "quotes_all.jsonl:10: mechanisms must be a list",
         ):
             assert msg in out, (msg, out)
-        assert not re.search(r"quotes_all\.jsonl:[123]:", out) and out.count("quotes_all.jsonl:") == 4, out
+        assert not re.search(r"quotes_all\.jsonl:[123]:", out) and out.count("quotes_all.jsonl:") == 7, out
 
     def test_notes_on_people_and_labels_on_bills(self):
         # a note is about someone who exists and never repeats a generated field; every sponsor and voter on a saved

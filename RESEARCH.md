@@ -184,7 +184,7 @@ formula, Measures 5 and 50). They keep their three sections and grow slowly. An 
 a part page covers one piece in depth and names its overview in `parent`, at most two levels. A run adds to the page
 that covers its subject and starts a new one only when `fos-work-issue`'s "Which page" tests are met
 (`adr/20261213-2348-overview-and-part-topic-pages.md`). **People profiles are evidence,
-organized by person**: what someone has said and done, dated and cited, with their quotes in `quotes_all.jsonl` and nowhere else.
+organized by person**: what someone has said and done, dated and cited, with their quotes in `quotes_all.jsonl` (the profiles' copies go in #666).
 Facts live in one place: a fact lands in a topic, profile or data table first, and a position, proposal or answer
 cites the same source.
 
@@ -240,7 +240,7 @@ agencies' bills) where each entry records its reason.
 
 `person, role, date, quote, context, cite, confidence, mechanisms, bills`
 
-One line per quote, in `analysis/people/`. Someone's exact words are kept here only: people, topic and bill pages and `/quotes/` show
+One line per quote, in `analysis/people/`. New quotes go here only, not in a profile: people, topic and bill pages and `/quotes/` show
 them from this file.
 
 - `person` is a `people_notes.csv` id or a legislator's in `people.json`, or the code of a committee in
@@ -249,7 +249,8 @@ them from this file.
   the quote on those topics' pages. Tag what the words are about, whoever said them.
 - `bills` is optional (RUNBOOK, "Bill status").
 - `context` says where it was said and what about, and stands alone: no "same event" or "see above", since pages show
-  quotes in different orders. The date has its own field, so leave it out.
+  quotes in different orders. The date has its own field, so leave it out. When someone's office wrote the words (a press
+  release, an FAQ), say so: only `/quotes/` shows `role`.
 
 ### `positions.csv`
 
