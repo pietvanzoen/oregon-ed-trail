@@ -8,7 +8,7 @@ committees' forecast meetings (REVENUE), with their agenda items, and writes a t
 Public meeting. A meeting of COMMITTEES whose agenda isn't posted yet is listed early, ending NOT_POSTED and cited to
 the meeting's API record; once the agenda is posted its row is cited to the agenda instead. Each cited agenda PDF or
 meeting record is queued in sources/_queue.csv (the olis-calendar Action then fetches it). A row is key when an item's title matches KEY_RE (or BUDGET_RE,
-outside the full Ways and Means committee) or its bill is in analysis/bill_notes.csv; otherwise it ends with MINOR. Rows
+outside the full Ways and Means committee) or analysis/bill_notes.csv marks its bill as school funding; otherwise it ends with MINOR. Rows
 this tool wrote (OWN_RE) dated today or later are replaced, or removed when the meeting is cancelled or gone, and so
 are early rows from the LOOKBACK days before today, so one whose meeting passed between runs is settled. The
 maintainer's call stands: a row that was key stays key, one marked minor with another reason keeps it, and a row
@@ -131,7 +131,7 @@ def _key(m):
 
 
 def meeting_rows(meetings, items, bills):
-    """Timeline rows, in date order, for the scheduled meetings. bills: analysis/bill_notes.csv ids ('2027R1-HB2953')."""
+    """Timeline rows, in date order, for the scheduled meetings. bills: ids of school funding bills ('2027R1-HB2953')."""
     by_meeting = {}
     for it in items:
         by_meeting.setdefault((it["SessionKey"], it["CommitteCode"], it["MeetingDate"][:16]), []).append(it)
@@ -270,7 +270,7 @@ def main():
     meetings = odata("CommitteeMeetings", f"{after} and ({codes('CommitteeCode')})")
     items = odata("CommitteeAgendaItems", f"{after} and ({codes('CommitteCode')})")  # sic: the API's spelling
     with open(BILLS, encoding="utf-8") as f:
-        bills = {r["id"] for r in csv.DictReader(f)}
+        bills = {r["id"] for r in csv.DictReader(f) if r["school_funding"] == "yes"}
     rows = meeting_rows(meetings, items, bills)
     with open(TIMELINE, encoding="utf-8") as f:
         text = f.read()

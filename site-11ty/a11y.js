@@ -138,8 +138,24 @@ const STATES = [
       await p.locator("#bill-n", { hasText: "No bills match" }).waitFor();
     },
   ],
-  ["/people/wright/", "a legislator's bills, all shown", (p) => p.getByText(/^Show all \d+/).first().click()],
-  ["/people/wright/", "a legislator's floor votes, all shown", (p) => p.getByText(/^Show all \d+/).last().click()],
+  [
+    "/people/wright/",
+    "a legislator's bills, all shown",
+    (p) =>
+      p
+        .getByText(/^Show all \d+/)
+        .first()
+        .click(),
+  ],
+  [
+    "/people/wright/",
+    "a legislator's floor votes, all shown",
+    (p) =>
+      p
+        .getByText(/^Show all \d+/)
+        .last()
+        .click(),
+  ],
   [
     "/topics/special-education-cap/",
     "a bill's card open",

@@ -24,7 +24,7 @@ feed of key rows, and a new weekly Action that opens a PR.
   agenda PDF, queued and archived as `legislature/olis/<session>/agenda_<code>_<YYYY-MM-DD-HHMM>.pdf`. A row is key
   when an item's title names funding, the formula, the Quality Education Model, reserves, a forecast or the
   Department of Education, or a budget (except in the full committee, which hears every agency's budget), or its
-  bill is in `analysis/bill_notes.csv`. A meeting gets a row once its agenda lists items. Rows the tool wrote (`<committee> meets, <time>: ...`,
+  bill is marked as school funding in `analysis/bill_notes.csv`. A meeting gets a row once its agenda lists items. Rows the tool wrote (`<committee> meets, <time>: ...`,
   cited only to agendas) that are dated today or later are rewritten each run and dropped when the meeting is
   cancelled or gone. The maintainer's call stands: a row that was key stays key, one marked minor with their own
   reason keeps it, and a row they reworded or cited further is theirs and left alone.

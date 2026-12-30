@@ -127,7 +127,7 @@ with what the list will show and the session's dates; the list replaces it when 
   school funding when its note in `analysis/bill_notes.csv` says `yes` or, with no note, when its summary names the State School Fund; "Went to Ways and Means" reads the
   bill's history for a referral there, not one planned for later.
 - **Floor votes** are every roll call of the full House or Senate on a listed bill, motions included. A legislator's page shows
-  the last vote they cast on each bill itself, and leaves out votes on motions.
+  their last yes or no on each bill itself (or that they were absent or excused, if they never voted), and leaves out votes on motions.
 - **A note on a bill** (`analysis/bill_notes.csv`: mechanisms, school funding; RESEARCH.md, "Bills") needs its bill in the
   generated file first, or `make check` fails. For a bill that isn't there, add an `include` row to `tools/olis_bill_list.csv`
   and let the evening's run add it, or refresh a past session with `--session` on the same PR, then write the note.
@@ -195,8 +195,8 @@ meeting's record), writes a row per meeting in `analysis/timeline.md` cited to i
 
 - **Key or minor:** a row ends with `(minor: no K-12 funding item on the agenda)` unless an agenda item's title
   names funding, the formula, the Quality Education Model, reserves, a forecast or the Department of Education, or a
-  budget (except in the full Ways and Means committee, which hears every agency's budget), or its bill is in
-  `analysis/bill_notes.csv`. Check each call against the agenda before merging: delete the marker to make a row key, or
+  budget (except in the full Ways and Means committee, which hears every agency's budget), or `analysis/bill_notes.csv`
+  marks its bill as school funding. Check each call against the agenda before merging: delete the marker to make a row key, or
   write `(minor: <your reason>)`, in your own words and with no parentheses in the reason, to make one minor (a row carrying the tool's own wording is redecided each run). Later runs keep a row that's
   key on `main` key, and keep your own minor reason.
 - **Before the agenda:** a scheduled meeting of the Ways and Means, Education Subcommittee or Education committees

@@ -246,6 +246,19 @@ describe("a legislator's floor votes", () => {
     ],
     [],
   );
+  it("are the last yes or no, even if they missed a later vote, conference reports included", () => {
+    const [t] = list;
+    const vote = (...calls) =>
+      filterFloorVotes([{ ...t, b: { ...t.b, floor_votes: calls } }], people[0], stages).map((x) => x.vote.kind);
+    const first = call("2025-04-01", PASSED, { Nay: ["Rep Ruiz"] });
+    const again = (votes) =>
+      call("2025-06-10", "House concurred in Senate amendments and repassed bill. Ayes, 40.", votes);
+    assert.deepEqual(vote(first, again({ Excused: ["Rep Ruiz"] })), ["Nay"]);
+    assert.deepEqual(vote(first, again({ Aye: ["Rep Ruiz"] })), ["Aye"]);
+    assert.deepEqual(vote(again({ Excused: ["Rep Ruiz"] }), again({ Absent: ["Rep Ruiz"] })), ["Absent"]);
+    const report = "House adopted Conference Committee Report and repassed bill.";
+    assert.deepEqual(vote(call("2025-06-16", report, { Aye: ["Rep Ruiz"] })), ["Aye"]);
+  });
   const get = (id) =>
     filterFloorVotes(
       list,

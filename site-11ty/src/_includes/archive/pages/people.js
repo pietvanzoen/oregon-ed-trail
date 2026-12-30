@@ -69,11 +69,13 @@ export function renderFloorVotes(ctx, person) {
   const rest = all.slice(FIRST_VOTES);
   return (
     `<h2>Votes by the full chamber</h2><p>${all.length} education ${all.length === 1 ? "bill" : "bills"} came to a vote of the full House or Senate while they were a member: ${said}. ` +
-    `School funding bills come first, then the newest votes. If a bill came back for another vote, the last one is shown. Votes on motions aren't.</p>` +
-    renderVoteTable(ctx, all.slice(0, FIRST_VOTES)) +
+    `School funding bills come first, then the newest votes. If a bill came back for another vote, their last yes or no is shown. Votes on motions aren't included.</p>` +
+    // most members voted on most bills, so in the site search every bill would find the whole Legislature
+    `<div data-pagefind-ignore>${renderVoteTable(ctx, all.slice(0, FIRST_VOTES))}` +
     (rest.length
       ? `<details class="read-more"><summary>Show all ${all.length}: the other ${rest.length}</summary>${renderVoteTable(ctx, rest)}</details>`
-      : "")
+      : "") +
+    "</div>"
   );
 }
 

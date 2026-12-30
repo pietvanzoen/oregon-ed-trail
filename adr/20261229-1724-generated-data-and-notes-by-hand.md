@@ -40,7 +40,8 @@ files and hand-written files apart.
   for the bill a proposal or position names. A resolution isn't followed there, so it can't have a note.
 - **Every roll call is saved, and pages show the vote on the bill.** Of the 321 roll calls on our bills from 2023 to 2026, 36
   are on motions, such as one to take a bill from its committee. A yes there isn't a yes to the bill, so a legislator's page
-  leaves them out and shows the last vote on passing it, by the stage patterns in `tools/olis_action_stages.csv`. The data
+  leaves them out and shows the last yes or no on passing it, by the stage patterns in `tools/olis_action_stages.csv` or the words
+  "repassed bill". Someone who voted no and then missed the vote on amendments shows as a no, not as excused. The data
   keeps each vote's text so another page can choose otherwise.
 
 The rest of the model is in `RESEARCH.md`, "The whole repo"; #665 and #666 build more of it.

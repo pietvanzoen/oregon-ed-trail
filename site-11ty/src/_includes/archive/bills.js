@@ -566,12 +566,13 @@ export function filterSponsoredBills(tracked, person) {
     .sort((x, y) => y.b.funding - x.b.funding);
 }
 
-// A roll call on passing the bill itself, and not on a motion, such as one to send it back to a committee
+// A roll call on passing the bill itself, and not on a motion, such as one to send it back to a committee.
+// The concurrence and conference stages also match refusals and appointments, so those need the words too
 function isBillVote({ text }, stages) {
-  return ["floor-passed", "floor-failed"].includes(findStage(text, stages)) || text.endsWith("repassed bill.");
+  return ["floor-passed", "floor-failed"].includes(findStage(text, stages)) || /\brepassed bill\b/.test(text);
 }
-// The last vote a legislator cast on each bill with the full House or Senate: { id, session, b, vote }, school funding
-// bills first, then the newest vote
+// A legislator's last yes or no on each bill with the full House or Senate, or their absence if they never voted:
+// { id, session, b, vote }, school funding bills first, then the newest vote
 export function filterFloorVotes(tracked, person, stages) {
   const list = tracked.flatMap((t) => {
     const cast = t.b.floor_votes
@@ -581,7 +582,7 @@ export function filterFloorVotes(tracked, person, stages) {
           .filter(([, names]) => names.some((name) => findMember(name, t.session, [person])))
           .map(([kind]) => ({ kind, chamber, date })),
       );
-    return cast.length ? [{ ...t, vote: cast.at(-1) }] : [];
+    return cast.length ? [{ ...t, vote: cast.findLast((v) => ["Aye", "Nay"].includes(v.kind)) || cast.at(-1) }] : [];
   });
   return list.sort((x, y) => y.b.funding - x.b.funding || y.vote.date.localeCompare(x.vote.date));
 }
