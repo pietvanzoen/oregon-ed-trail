@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   buildBillList,
+  buildSponsorLine,
   buildStages,
   canVoteAgain,
   computeSteps,
@@ -713,4 +714,46 @@ describe("parseBillText", () => {
     assert.throws(() => parseBillText("x.md", "# N\n\n## In short\n\nA\n"), /x\.md.*What the bill does/);
     assert.throws(() => parseBillText("x.md", `${text}\n## History\n\nB\n`), /x\.md.*History/);
   });
+});
+
+describe("the sponsors on a bill's row", () => {
+  const seat = (last, party) => ({ id: last, seats: [{ session: "2025R1", label: `Rep ${last}`, party }] });
+  const people = [seat("Ash", "D"), seat("Birch", "D"), seat("Cedar", "D"), seat("Doe", "R"), seat("Elm", "D")];
+  const line = (chief, regular = []) => {
+    const built = buildSponsorLine({ chief, regular }, "2025R1", people);
+    return built && { ...built, text: built.text.replaceAll("\u00a0", " ") };
+  };
+  const reps = (...names) => names.map((n) => `Rep ${n}`);
+
+  it("names up to three chief sponsors with party, then counts the others and keeps their names for the search", () => {
+    assert.deepEqual(line(reps("Ash", "Birch", "Doe"), reps("Elm", "Cedar")), {
+      text: "Chief sponsors: Rep. Ash (D), Rep. Birch (D), Rep. Doe (R)",
+      others: "2 other sponsors",
+      hidden: "Rep. Elm, Rep. Cedar",
+    });
+    assert.deepEqual(line(reps("Doe"), reps("Elm")), {
+      text: "Chief sponsor: Rep. Doe (R)",
+      others: "1 other sponsor",
+      hidden: "Rep. Elm",
+    });
+  });
+  it("says the parties of the chief sponsors it leaves out, so a bill with both doesn't read as one party's", () =>
+    assert.deepEqual(line(reps("Ash", "Birch", "Cedar", "Doe", "Elm")), {
+      text: "Chief sponsors: Rep. Ash (D), Rep. Birch (D), Rep. Cedar (D) and 2 more (1 D, 1 R)",
+      others: "",
+      hidden: "Rep. Doe, Rep. Elm",
+    }));
+  it("keeps a name and its party on one line", () =>
+    assert.equal(
+      buildSponsorLine({ chief: reps("Ash"), regular: [] }, "2025R1", people).text,
+      "Chief sponsor: Rep.\u00a0Ash\u00a0(D)",
+    ));
+  it("names a committee without a party, as the sponsor of a bill with no chief sponsor", () =>
+    assert.equal(line([], ["House Committee on Rules"]).text, "Sponsor: House Committee on Rules"));
+  it("gives no party for a name with no seat in that session", () =>
+    assert.equal(
+      buildSponsorLine({ chief: ["Rep Ash"], regular: [] }, "2023R1", people).text,
+      "Chief sponsor: Rep. Ash",
+    ));
+  it("is empty for a bill with no sponsor in the records", () => assert.equal(line([]), null));
 });
