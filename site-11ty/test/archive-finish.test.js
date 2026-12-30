@@ -55,6 +55,38 @@ describe("backlinks", () => {
     assert.deepEqual(pages["visual:w"].backlinks, [{ id: "home", url: "/", title: "Start here" }]));
 });
 
+describe("the On this page box", () => {
+  const aside = (id, sections) => {
+    const p = page(id, "T");
+    p.body = `<h1>T</h1>${Array.from({ length: sections }, (_, i) => `<h2>Part ${i + 1}</h2><p>text</p>`).join("")}`;
+    return build([p])[id].aside;
+  };
+  const has = (id, sections) => aside(id, sections).includes("On this page");
+  it("lists the sections twice: in a closed row for phones and an open list for desktop", () => {
+    const [closed, open] = aside("guide:z", 2).split("</details>");
+    assert.match(closed, /<details class="toc-closed"><summary>/);
+    for (const part of [closed, open])
+      assert.deepEqual(
+        [...part.matchAll(/<a href="#([\w-]+)">(.*?)<\/a>/g)].map((m) => [m[1], m[2]]),
+        [
+          ["part-1", "Part 1"],
+          ["part-2", "Part 2"],
+        ],
+      );
+  });
+  for (const [id, enough] of [
+    ["topic:z", 2],
+    ["guide:z", 2],
+    ["tool:z", 2],
+    ["person:z", 3],
+    ["committee:z", 3],
+    ["bill:z", 5],
+  ])
+    it(`shows on a ${id.split(":")[0]} page from ${enough} sections`, () =>
+      assert.deepEqual([has(id, enough - 1), has(id, enough)], [false, true]));
+  it("isn't on other pages, however many sections they have", () => assert.ok(!has("glossary:z", 9)));
+});
+
 describe("section links to the feedback form", () => {
   const section = (id) => {
     const p = page(id, "T");

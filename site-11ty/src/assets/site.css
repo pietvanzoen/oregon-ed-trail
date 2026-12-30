@@ -239,6 +239,9 @@ th{font-weight:600}
 /* side column */
 .side-box{padding:18px 20px 8px}
 .side-title{font-size:18px;font-weight:600;margin:0 0 6px}
+/* "On this page": an open list beside the page, a closed row above it on phones */
+.toc-closed{display:none}.toc summary{cursor:pointer}.toc summary h2{display:inline}
+@media(max-width:900px){.toc-open{display:none}.toc-closed{display:block}.toc.box{padding-block:4px}.toc.box::after{display:none}.toc summary{min-height:44px;line-height:44px}}
 .side-list{list-style:none;padding:0;margin:0 0 8px;font-size:16px}
 .side-list li{margin:0}
 .side-list a{display:inline-block;padding:4px 0}

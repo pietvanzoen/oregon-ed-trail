@@ -11,6 +11,8 @@ import { getPageIcon, renderPageMeta } from "./page.js";
 
 // List pages long enough to need the "On this page" box
 const LIST_TOC = new Set(["sources", "timeline", "updates"]);
+// The fewest sections that give a page of each kind the box. A bill's summary card isn't counted; bills with fewer are short
+const TOC_FROM = { topic: 2, guide: 2, tool: 2, person: 3, committee: 3, bill: 5 };
 
 // Related pages by kind, where they're grouped, with the most shown before "See N more": a page takes the first prefix
 // its id starts with ("" takes the rest)
@@ -142,8 +144,16 @@ function setTopicCards(p, heads) {
       p.html;
 }
 
+function hasTocBox(id, heads) {
+  return heads.length >= (LIST_TOC.has(id) ? 2 : TOC_FROM[id.split(":")[0]] || Infinity);
+}
+
+// The links twice, since HTML can't open a <details> by screen width: a closed row for phones and an open list for
+// desktop. The CSS shows one.
 function renderTocBox(heads) {
-  return `<nav class="box side-box side-top" aria-labelledby="otp"><h2 class="side-title" id="otp">On this page</h2><ul class="side-list">${heads.map(([id, t]) => `<li><a href="#${id}">${escapeHtml(t)}</a></li>`).join("")}</ul></nav>`;
+  const list = `<ul class="side-list">${heads.map(([id, t]) => `<li><a href="#${id}">${escapeHtml(t)}</a></li>`).join("")}</ul>`;
+  const title = '<h2 class="side-title">On this page</h2>';
+  return `<nav class="box side-box side-top toc" aria-label="On this page"><details class="toc-closed"><summary>${title}</summary>${list}</details><div class="toc-open">${title}${list}</div></nav>`;
 }
 
 // Past max items, the rest go behind "See N more"
@@ -235,8 +245,7 @@ export function updatePages(ctx, pages) {
     if (p.id.startsWith("topic:")) setTopicCards(p, heads);
     p.aside = p.sideTop || ""; // a page's own first side box, such as the bills list's steps
     const walk = p.id.startsWith("guide:");
-    // topics, guides, tool pages and the long list pages get the "On this page" box
-    if ((/^(topic|tool|guide):/.test(p.id) || LIST_TOC.has(p.id)) && heads.length > 1) p.aside += renderTocBox(heads);
+    if (hasTocBox(p.id, heads)) p.aside += renderTocBox(heads);
     if (p.backlinks.length) p.aside += renderRelatedBox(ctx, p);
     if (p.terms.size) p.aside += renderTermsBox(p);
     if (p.sideEnd) p.aside += p.sideEnd; // a page's own last side box, such as the calculator's weights

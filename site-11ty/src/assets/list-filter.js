@@ -19,9 +19,9 @@ import { countText, isMatch } from "./list-core.js";
       // a section with no matches goes, and so does one with no list (the Portland archive note)
       for (const s of sections) {
         s.hidden = q.trim() !== "" && !s.querySelector("li:not([hidden])");
-        // its "On this page" link goes with it
-        const link = document.querySelector(`.side-top a[href="#${s.querySelector("h2")?.id}"]`);
-        if (link) link.parentElement.hidden = s.hidden;
+        // its "On this page" links go with it: one in the phone row, one in the desktop list
+        for (const link of document.querySelectorAll(`.toc a[href="#${s.querySelector("h2")?.id}"]`))
+          link.parentElement.hidden = s.hidden;
       }
       count.textContent = countText(items.filter((li) => !li.hidden).length, items.length, q.trim() !== "");
     }, 250);
