@@ -7,7 +7,7 @@ import { getRank, isChair, isLead, sortByLastName } from "../data.js";
 import { formatRole } from "../entities.js";
 import { toCapital } from "../format.js";
 import { Page } from "../page.js";
-import { renderBillRows } from "./bills.js";
+import { renderBillRows, renderBillSearch } from "./bills.js";
 import { formatSeat, renderPersonList, renderPersonRow } from "./people.js";
 
 const FILES = [
@@ -104,6 +104,7 @@ export function renderCommitteeBills(ctx, code) {
   const rest = sent.slice(SHOWN);
   return (
     `${heading}<p>${sent.length} of the bills in our ${tracker} ${sent.length === 1 ? "was" : "were"} sent here in ${LISTS.format(years)}, and ${laws || "none"} became law. School funding bills come first, then the latest to move.</p>` +
+    renderBillSearch(sent) +
     renderBillRows(ctx, sent.slice(0, SHOWN)) +
     (rest.length
       ? `<details class="read-more"><summary>Show all ${sent.length}: the other ${rest.length}</summary>${renderBillRows(ctx, rest)}</details>`

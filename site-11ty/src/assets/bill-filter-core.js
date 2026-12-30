@@ -1,5 +1,7 @@
 // pattern: functional core
-// The bills and legislators lists' filter with no DOM; bills.js and people.js read the page and call these. Tested in test/bill-filter-core.test.js.
+// The bills and legislators lists' filter with no DOM; bills.js, bill-search.js and people.js read the page and call these. Tested in test/bill-filter-core.test.js.
+
+import { countText } from "./list-core.js";
 
 export const SHOWN = 6; // bills a group shows before "Show all"
 // Filters that mean "either" when both are on
@@ -57,4 +59,9 @@ export function computeCardView(counts, filtered) {
 // The count on a card of steps, such as "29 bills"
 export function formatBills(n) {
   return n === 1 ? "1 bill" : `${n} bills`;
+}
+
+// What a bill search found, such as "2 of 53 shown"
+export function formatMatches(n, total, filtered) {
+  return filtered && !n ? "No bills match." : countText(n, total, filtered);
 }

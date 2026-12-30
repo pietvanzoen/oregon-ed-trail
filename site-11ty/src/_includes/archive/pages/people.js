@@ -8,7 +8,7 @@ import { filterSeats, findOwnStance, isLead, sortByLastName } from "../data.js";
 import { formatKeyRoles, formatLeadRoles, formatRole, getStatus } from "../entities.js";
 import { formatBothSources, truncate } from "../format.js";
 import { Page, renderTable } from "../page.js";
-import { renderBillRows } from "./bills.js";
+import { renderBillRows, renderBillSearch } from "./bills.js";
 
 // Our notes, and the generated files buildPeople (data.js) joins to them
 const PEOPLE_FILES = [
@@ -33,6 +33,7 @@ export function renderSponsoredBills(ctx, person) {
   return (
     `<h2>Bills sponsored</h2><p>${all.length} of the education bills in our <a href="${LIST}">bill tracker</a>, from the ${sessions}. ${which} ` +
     `Committee votes are shown; votes of the full House or Senate aren't.</p>` +
+    renderBillSearch(rows) +
     (funding.length ? renderBillRows(ctx, funding) : "") +
     (rest.length ? `<details class="read-more"><summary>${more}</summary>${renderBillRows(ctx, rest)}</details>` : "")
   );

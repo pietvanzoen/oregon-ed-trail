@@ -147,7 +147,8 @@ Topics, Guides, Charts and diagrams, People, Terms, Bills (ten, then "See N more
 Person page: back link, name, a white summary card built from `people_notes.csv` joined to `analysis/data/legislature/` (office and district, party, area, the
 2027 role with a "2027" tag; the badge row first), then the profile, if there is one. People get no prose summary: their card stays factual. Someone who has left has no "Sen." or "Rep." in the heading, and "Held Senate District 26" for their seat. Every section is a white card, and a profile's
 Analysis the yellow "Our analysis" card, as on topic pages. For a legislator, then **Seat and committees** (the latest session; earlier ones behind an arrow) and
-**Bills sponsored**: school funding bills first with their committee votes, the rest behind "Show all N".
+**Bills sponsored**: school funding bills first with their committee votes, the rest behind "Show all N". Past ten bills, the bill tracker's search box ("Find a bill", without its filters) sits above them: it searches the
+whole list, hides "Show all" while it holds text, and says how many match.
 
 Who decides (`/people/`): two pills switch between **Who decides** (a white card per committee: its chairs and the people
 with a role first, "The other N members" behind an arrow) and **All legislators** (House, Senate, Former members, with a
@@ -157,7 +158,7 @@ desktop, what the list is about: in Who decides the 2025-26 and 2027 roles, each
 committee page the title. The line between rows is drawn only below another row that shows, never above the first.
 
 Committee page: breadcrumbs through Who decides and Committees, "In short" with what the committee does, **Members** in the latest session (chairs first; past ten others, behind
-an arrow), earlier members behind an arrow, and **Education bills sent here**, five and then "Show all N".
+an arrow), earlier members behind an arrow, and **Education bills sent here**, five and then "Show all N", with the same search past ten bills.
 
 Preview card: kind label with icon, title, one or two lines (a bill has three: what it does, its stage, its last action), actions. Desktop: a floating card on hover or focus.
 Phone: a bottom sheet on first tap, with a full-width "Open document" / "Open page" button, "Close", and "Archived

@@ -7,6 +7,7 @@ import {
   filterBillRows,
   filterPeopleRows,
   formatBills,
+  formatMatches,
   formatShowAll,
 } from "../src/assets/bill-filter-core.js";
 
@@ -62,6 +63,11 @@ it("words the button by what it does next, and a count of bills", () => {
   assert.equal(formatShowAll(241, false), "Show all 241");
   assert.equal(formatShowAll(241, true), "Show fewer");
   assert.deepEqual([0, 1, 2].map(formatBills), ["0 bills", "1 bill", "2 bills"]);
+});
+it("says how many bills match a search, and when none do", () => {
+  assert.equal(formatMatches(2, 53, true), "2 of 53 shown");
+  assert.equal(formatMatches(0, 53, true), "No bills match.");
+  assert.equal(formatMatches(53, 53, false), "");
 });
 it("shows six of a group's bills until it's opened", () => {
   const view = (n, open) => computeGroupView([false, ...Array(n).fill(true)], open);
