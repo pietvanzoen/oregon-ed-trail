@@ -48,6 +48,7 @@ LIST = os.path.join(ROOT, "tools", "olis_bill_list.csv")
 NOTES = os.path.join(ANALYSIS, "bill_notes.csv")  # ours, by hand; this tool only reads their ids
 CALENDAR = os.path.join(ANALYSIS, "data", "budget_calendar.csv")
 # in 2027 the House committee is "P-12 Education" [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3]
+CARRIER_RE = re.compile(r"\bCarried by ([^.]+)\.")  # case matters: a motion is "carried by Voice Vote"
 EDUCATION_RE = re.compile(r"referred to (?:p-12 )?education\b|assigned to subcommittee on education\b", re.IGNORECASE)
 # committees the deadline resolution exempts, besides joint ones [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1]
 EXEMPT = {"HREV", "SFR", "HRULES", "SRULES", "HCOND", "SCOND"}
@@ -427,10 +428,18 @@ def is_legislator(label):
     return label.startswith(("Rep ", "Sen "))
 
 
+def carriers(action):
+    """The labels of who carried a bill to its floor vote: "Third reading. Carried by McIntire, Ruiz. Passed."."""
+    names = CARRIER_RE.search(action["text"])
+    office = "Rep" if action["chamber"] == "H" else "Sen"
+    return [f"{office} {name}" for name in names[1].split(", ")] if names else []
+
+
 def bill_labels(bills):
-    """Every legislator's label on the bills, as sponsor, or in a committee or floor vote."""
+    """Every legislator's label on the bills, as sponsor or carrier, or in a committee or floor vote."""
     lists = [names for b in bills for names in b["sponsors"].values()]
     lists += [names for b in bills for v in b["committee_votes"] + b["floor_votes"] for names in v["votes"].values()]
+    lists += [carriers(a) for b in bills for a in b["history"]]
     return {n for names in lists for n in names if is_legislator(n)}
 
 

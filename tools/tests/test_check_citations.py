@@ -230,7 +230,7 @@ class CheckCitations(ArchiveTest):
         def bill(chief, voter):
             vote = {"committee": "House Committee on Education", "date": "2025-02-19", "votes": {"Aye": [voter]}}
             sponsors = {"chief": [chief], "regular": ["House Committee on Education"]}
-            return {"bill": "HB1", "sponsors": sponsors, "committee_votes": [vote], "floor_votes": []}
+            return {"bill": "HB1", "sponsors": sponsors, "committee_votes": [vote], "floor_votes": [], "history": []}
 
         def status(session, *labels):
             data = json.dumps({"session": session, "bills": [bill(*labels)]})
@@ -294,7 +294,10 @@ class CheckCitations(ArchiveTest):
             "2026R1-HB1,m1,yes,[NEWS:NEWS-1]\n2026R1-HB1,,no,[NEWS:NEWS-1]\n"
             "2026R1-HB2,zz,,[NEWS:NEWS-1]\n2025R1-HB1,m1,yes,[NEWS:NEWS-1]\n",
         )
-        bills = [{"bill": b, "sponsors": {}, "committee_votes": [], "floor_votes": []} for b in ("HB1", "HB2", "HB3")]
+        bills = [
+            {"bill": b, "sponsors": {}, "committee_votes": [], "floor_votes": [], "history": []}
+            for b in ("HB1", "HB2", "HB3")
+        ]
         self.write("analysis/data/bills/2026R1.json", json.dumps({"session": "2026R1", "bills": bills}))
         self.write(
             "analysis/proposals.csv",
