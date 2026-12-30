@@ -5,7 +5,16 @@
 
 /** @typedef {import("./ssf-formula.js").Row} Row */
 /** @typedef {import("./ssf-formula.js").District} District */
-import { BASE_TARGET, computeResults, computeSum, countDistrictSped, countSped, KEYS, LAW_CAP } from "./ssf-formula.js";
+import {
+  BASE_TARGET,
+  computeResults,
+  computeSum,
+  countDistrictSped,
+  countSped,
+  getDeptPoverty,
+  KEYS,
+  LAW_CAP,
+} from "./ssf-formula.js";
 import { buildSwarm, computeQuantile } from "./swarm.js";
 
 // a change's direction as shown, rounded to the dollar: 1 up, −1 down, 0 for "$0"
@@ -100,6 +109,15 @@ export function countStudents(districts, keys, cap = LAW_CAP) {
       computeSum(districts, (d) => (k === "sped" ? countDistrictSped(d, "cur", cap) : d.counts.cur[k])),
     ]),
   );
+}
+
+// countStudents() with the department's own poverty count, whichever count the districts hold
+/** @type {(districts: District[], keys: string[], cap?: number) => Record<string, number>} */
+export function countDeptStudents(districts, keys, cap = LAW_CAP) {
+  return {
+    ...countStudents(districts, keys, cap),
+    poverty: computeSum(districts, (d) => getDeptPoverty(d, "cur")),
+  };
 }
 
 // The cap against current law's: special education students it adds to the 2026-27 count statewide

@@ -4,7 +4,12 @@ import fs from "node:fs";
 import { describe, it } from "node:test";
 import { parse } from "csv-parse/sync";
 import { buildCsvFile, formatCsvFileName } from "../src/assets/calculator-csv.js";
-import { computePovertyAdded, countStudents, getCandidates } from "../src/assets/calculator-results.js";
+import {
+  computePovertyAdded,
+  countDeptStudents,
+  countStudents,
+  getCandidates,
+} from "../src/assets/calculator-results.js";
 import { buildWeightChips, formatPovertyNote, renderRow, renderStudents } from "../src/assets/calculator-view.js";
 import { buildPovertyModel, computeResults, countSep, KEYS } from "../src/assets/ssf-formula.js";
 
@@ -62,6 +67,7 @@ describe("what the page shows for the SEP count", () => {
   it("counts the students it adds statewide", () => {
     assert.equal(computePovertyAdded(sep.districts), 40);
     assert.equal(countStudents(sep.districts, KEYS).poverty, 88);
+    assert.equal(countDeptStudents(sep.districts, KEYS).poverty, 48);
     assert.equal(formatPovertyNote(sep.districts).text, "Counts 40 more students in poverty than the Census count");
     assert.equal(formatPovertyNote(model.districts).text, "");
   });

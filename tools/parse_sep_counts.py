@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Write the formula calculator's Students Experiencing Poverty (SEP) data (#642) from two archived ODE workbooks:
 
-- analysis/data/sep_counts_2025-26.csv: each formula district's enrollment and SEP count from the 2025-26 Spring
+- analysis/data/sep_counts_2025-26.csv: each formula district's SEP count from the 2025-26 Spring
   Student Enrollment file. A count ODE suppressed ("*") is blank, and so is a district the file leaves out.
 - analysis/data/sep_comparison_2023-24.csv: ODE's own estimate of each district's change with SEP counts (records
-  request ODEPRR-2026-0982), with the inputs it takes to rebuild it. Only the calculator's test reads it. The Summary
+  request ODEPRR-2026-0982), with the inputs it takes to rebuild it. The method page and the calculator's test read it. The Summary
   sheet doesn't show extended ADMw or the teacher experience difference: they come from the copy of the linked ODE
   workbook that Excel stores in the file (sheet 3 of xl/externalLinks/externalLink1.xml, columns AM and AI). `sep` is
   as the sheet prints it, 0 where ODE's enrollment file suppresses the count.

@@ -11,6 +11,7 @@ import {
   buildStudentRows,
   computeSummary,
   computeWeightEffects,
+  countDeptStudents,
   countStudents,
   findComparisons,
   formatCapValue,
@@ -47,7 +48,7 @@ import {
   toModeRows,
 } from "./calculator-view.js";
 import { addDotNotes } from "./dot-notes.js";
-import { buildPovertyModel, computeResults, computeSum, getDeptPoverty, KEYS, LAW_CAP } from "./ssf-formula.js";
+import { buildPovertyModel, computeResults, KEYS, LAW_CAP } from "./ssf-formula.js";
 
 // current law's model; update() switches its poverty count
 const lawModel = JSON.parse(document.getElementById("calc-data").textContent);
@@ -113,9 +114,9 @@ function update(shout = false) {
   $("calc-census").hidden = !model.povertyCount;
   const students = countStudents(model.districts, KEYS, cap);
   $("w-poverty-n").textContent = Math.round(students.poverty).toLocaleString("en-US");
-  const deptPoverty = computeSum(model.districts, (d) => getDeptPoverty(d, "cur"));
+  const deptStudents = countDeptStudents(model.districts, KEYS, cap);
   for (const k of KEYS) {
-    const w = formatWeightNote(weights[k], model.weights[k], students[k], k === "poverty" ? deptPoverty : students[k]);
+    const w = formatWeightNote(weights[k], model.weights[k], students[k], deptStudents[k]);
     $(`w-${k}-diff`).textContent = w.text;
     setTone($(`w-${k}-diff`), w.tone);
     setTone($(`w-${k}`), w.tone);

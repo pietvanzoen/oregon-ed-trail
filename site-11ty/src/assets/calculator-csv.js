@@ -1,6 +1,6 @@
 // pattern: functional core
-// The formula calculator's CSV (#509): every step of the calculation for every district at the weights and cap tried,
-// as text. Data in, text out; calculator.js saves it from the page and the build writes the current-law copy.
+// The formula calculator's CSV (#509): every step of the calculation for every district at the weights, cap and
+// poverty count tried, as text. Data in, text out; calculator.js saves it from the page and the build writes the current-law copy.
 // Numbers are written whole (String(number)), so nothing a checker recomputes is rounded away. Tested in
 // test/calculator-csv.test.js.
 
