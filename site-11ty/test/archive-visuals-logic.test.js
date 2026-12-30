@@ -511,7 +511,7 @@ describe("flow", () => {
     assert.ok(!t.includes("<p>Notes:</p>"));
     assert.ok(
       renderVisualText(ctxOf({}), { ...flow, notes: ["A {note}."] }).endsWith(
-        '<div class="viz-text-notes"><p>Notes:</p><ul><li>A {note}.</li></ul></div>',
+        "<p>Notes:</p><ul><li>A {note}.</li></ul>",
       ),
     );
   });
