@@ -72,7 +72,7 @@ gets 5% less state and local money per student than a district with 5% Census po
 
 ### The English learner weight is close to a study's estimate
 
-The 2025 study also estimated how much more districts with English learners need to spend to reach its target for student
+The 2025 AIR study also estimated how much more districts with English learners need to spend to reach its target for student
 results [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.35] [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.36]. By our comparison, the formula's extra is close to that estimate in a
 district with an average share of English learners, and lower in one with many.
 
