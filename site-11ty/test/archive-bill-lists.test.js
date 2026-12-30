@@ -302,6 +302,25 @@ describe("a legislator's floor votes", () => {
     assert.equal(rest.match(/<td><strong>/g).length, 2);
     assert.ok(!page(many(5)).includes("<details"));
   });
+  it("get their own search above them past ten votes", () => {
+    const [t] = list.filter((x) => x.b.bill === "HB1");
+    const many = (n) => Array.from({ length: n }, (_, i) => ({ ...t, b: { ...t.b, bill: `HB${i + 1}` } }));
+    assert.ok(!page(many(10)).includes("Find a vote"));
+    const html = page(many(11));
+    assert.match(html, /data-rows="\.floor-votes tbody tr".*Find a vote.*such as 1".*<table/); // its example is on the page
+    assert.match(html, /<div class="floor-votes"/);
+    // a page can also have the bills' search, so the two share no id
+    const sponsored = renderSponsoredBills(
+      {
+        ...ctx,
+        tracked: many(11).map((x) => ({ ...x, b: { ...x.b, sponsors: { chief: ["Rep Ruiz"], regular: [] } } })),
+      },
+      people[0],
+    );
+    const ids = [...(sponsored + html).matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+    assert.ok(ids.includes("bill-q") && ids.includes("vote-q"));
+    assert.equal(new Set(ids).size, ids.length);
+  });
   it("get no section when there are none", () => assert.equal(page([]), ""));
 });
 
