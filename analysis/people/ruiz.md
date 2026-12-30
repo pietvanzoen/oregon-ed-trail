@@ -31,6 +31,10 @@ which Ruiz and another legislator tried to replace in 2026 [NEWS:NEWS-20260617-o
   bill was Senate Bill 1555 (2026) [NEWS:NEWS-20260121-katu-1]
   [SRC:legislature/olis/2026R1/247234_osba-2-sb1555-testimony.pdf p.1]. It was introduced at the joint committee's request
   [SRC:legislature/bills/2026R1_SB1555_introduced.pdf p.1], so it isn't among the bills Ruiz sponsored, below.
+- **Money for poverty in the formula.** Was a chief sponsor of House Bill 2501 (2021), which would have doubled the extra weight the
+  formula gives for each student from a family in poverty. It died in committee
+  [SRC:legislature/bills/2021R1_HB2501_introduced.pdf p.1] [SRC:legislature/bills/2021R1_HB2501_introduced.pdf p.2]
+  [SRC:legislature/bills/2021R1_HB2501_history.json].
 - **Reserves in 2026.** KATU reported in February 2026 that Ruiz said talks about possibly using state reserves were
   ongoing and lawmakers would keep monitoring [NEWS:NEWS-20260217-katu-1].
 

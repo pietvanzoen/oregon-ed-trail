@@ -30,6 +30,15 @@ The three reviewers check any new text. The page editor otherwise runs once, bef
 trimmed page; it doesn't rerun in rounds 2 and 3. A background worker that can't start agents hands it to its session
 with the others (below).
 
+### When the maintainer reads the text first
+
+Sometimes the maintainer goes through a page's text in the session before the review round. For a new page or a large
+rewrite (most of its Our analysis), run the page editor and handle its findings **before** asking them to read, so they
+don't spend their read on sentences to cut. The three reviewers wait until the maintainer says the text reads right,
+then review everything changed since. Don't run any reviewer after each edit the maintainer asks for. The page editor
+doesn't run again for this round, unless their edits rewrote most of the page. Why:
+`adr/20261230-1531-page-editor-before-the-maintainer-reads.md`.
+
 ### Then: the three reviewers
 
 Start **all three** reviewers (four when a visual changed) at the same time as fresh agents (not forks: they mustn't see your reasoning). Give each
