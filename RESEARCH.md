@@ -189,7 +189,7 @@ that covers its subject and starts a new one only when `fos-work-issue`'s "Which
 (`adr/20261213-2348-overview-and-part-topic-pages.md`). **People profiles are evidence,
 organized by person**: what someone's record means for school funding, dated and cited. Only the governor's also lists what
 they did, since the generated sections cover legislators. What they said is in `quotes_all.jsonl` and
-`positions.csv`, and their page shows it from there (Gov. Kotek's profile still has copies, which go in #666).
+`positions.csv`, and their page shows it from there.
 Facts live in one place: a fact lands in a topic, profile or data table first, and a position, proposal or answer
 cites the same source.
 
