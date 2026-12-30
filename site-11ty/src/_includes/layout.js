@@ -98,7 +98,7 @@ function renderMasthead(menu, url) {
 const FOOT_LINKS = [
   ["About this site", "/about/"],
   ["What's new", "/updates/"],
-  ["Research in progress", RESEARCH_ISSUES],
+  ["Research in progress on GitHub", RESEARCH_ISSUES],
   ["Glossary", "/glossary/"],
   ["Sources", "/sources/"],
   ["Charts and diagrams", "/visuals/"],

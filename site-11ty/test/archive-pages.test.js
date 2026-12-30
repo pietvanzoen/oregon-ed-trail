@@ -848,3 +848,18 @@ describe("topic positions", () => {
   it("is empty for a page with no matching rows", () => assert.equal(renderPositionsMarkdown(ctx, ["qem"]), ""));
   it("is empty for a page with no mechanisms", () => assert.equal(renderPositionsMarkdown(ctx, []), ""));
 });
+
+describe("sources page", () => {
+  it("links a document's original, or says it isn't posted online", () => {
+    const manifest = {
+      "ode/a.pdf": { url: "https://ode.test/a", final_url: "" },
+      "ode/b.txt": { url: "", final_url: "" },
+    };
+    const pages = [];
+    buildListPages({ ...base, manifest }, pages);
+    const { body } = pages.find((p) => p.url === "/sources/");
+    assert.match(body, /<a href="https:\/\/ode\.test\/a">Original<\/a>/);
+    assert.match(body, /<strong>b\.txt<\/strong> · Original not posted online · <a href="[^"]+">Archived copy/);
+    assert.ok(!body.includes('href=""'));
+  });
+});

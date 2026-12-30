@@ -186,7 +186,7 @@ function buildSourcesPage(ctx, pages) {
   const date = (p) => srcInfo[p]?.date || ""; // the queue date wins: it corrects the manifest's
   const newest = (a, b) => date(b).localeCompare(date(a)) || a.localeCompare(b);
   const html = [
-    `<p>Every document the analysis cites, by publisher: dated ones newest first, then the rest. <strong>Original</strong> opens the publisher's copy; <strong>Archived copy</strong> is the version saved in this repository, kept in case the original changes or disappears.</p>`,
+    `<p>Every document the analysis cites, by publisher: dated ones newest first, then the rest. <strong>Original</strong> opens on the publisher's site; <strong>Archived copy</strong> opens the version we saved on GitHub, kept in case the original changes or disappears.</p>`,
     `<p class="list-filter" hidden><label for="list-filter">Filter documents and news</label><input id="list-filter" type="search" autocomplete="off" aria-describedby="list-filter-n"><span id="list-filter-n" class="list-filter-n" aria-live="polite"></span></p>`,
   ];
   for (const top of Object.keys(groups).sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99))) {
@@ -196,8 +196,9 @@ function buildSourcesPage(ctx, pages) {
         .sort(newest)
         .map((p) => {
           const r = manifest[p];
+          const original = r.final_url || r.url; // empty for a document sent to us and never posted
           return li(
-            `<strong>${escapeHtml(srcInfo[p]?.title || path.basename(p))}</strong>${date(p) ? ` · ${formatApAnyDate(date(p))}` : ""} · <a href="${escapeHtml(r.final_url || r.url)}">Original</a> · <a href="${escapeHtml(r.stored_at || `${BLOB}sources/${p}`)}">Archived copy</a> <span class="muted">${escapeHtml(p)}</span>`,
+            `<strong>${escapeHtml(srcInfo[p]?.title || path.basename(p))}</strong>${date(p) ? ` · ${formatApAnyDate(date(p))}` : ""} · ${original ? `<a href="${escapeHtml(original)}">Original</a>` : "Original not posted online"} · <a href="${escapeHtml(r.stored_at || `${BLOB}sources/${p}`)}">Archived copy</a> <span class="muted">${escapeHtml(p)}</span>`,
           );
         })
         .join("")}</ul>`,
