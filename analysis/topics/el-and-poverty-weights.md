@@ -67,8 +67,8 @@ while the formula counts students.
 
 The Education Law Center, a school-funding advocacy group, grades states on how their state and local funding varies
 with Census poverty. In its 2026 report, on 2024 data, it predicted that an Oregon district with 30% Census poverty
-gets 5% less state and local money per student than one with 5%, ranked Oregon 37th of 48
-and graded it F [SRC:orgs/elc/2026-11_making-the-grade-2026.pdf p.19].
+gets 5% less state and local money per student than a district with 5% Census poverty. The report ranked Oregon 37th of
+48 and graded it F [SRC:orgs/elc/2026-11_making-the-grade-2026.pdf p.19].
 
 ### The English learner weight is close to a study's estimate
 
