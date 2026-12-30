@@ -66,7 +66,7 @@ const SAY = {
   todo: "not reached",
 };
 const SHOW = { now: "Now here", late: "Past deadline" };
-// The four steps: a tick, a ring, a bar or an exclamation mark in a square says the state, and so does hidden text.
+// The steps: a tick, a ring, a bar or an exclamation mark in a square says the state, and so does hidden text.
 // big: the bill page's, with dates
 function renderTrack({ session, stages }, b, big) {
   const ended = formatPill(b, stages); // "Died", "Voted down" or "Vetoed", for the step where it did

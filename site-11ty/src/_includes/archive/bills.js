@@ -47,6 +47,7 @@ export const STATUS = {
   stopped: { pill: "Died", icon: "stop" },
 };
 
+const WAYS = "Ways and Means";
 // The How a bill becomes law diagram's steps. [heading, note] of a step's group: for bills waiting there, and that died there
 function buildChamberSteps(first) {
   return {
@@ -71,8 +72,17 @@ function buildChamberSteps(first) {
       ],
       stopped: [
         "Heard, but died in committee",
-        "A committee held a hearing or work session. A bill that one committee sends on can still die in the next, such as Ways and Means.",
+        "A committee held a hearing or work session. A bill that one committee sends on can still die in the next.",
       ],
+    },
+    ways: {
+      name: WAYS,
+      icon: "committee",
+      waiting: [
+        `In ${WAYS}`,
+        "Sent to the Legislature's budget committee, which can vote to send the bill on, or not take it up.",
+      ],
+      stopped: [`Died in ${WAYS}`, "Sent to the Legislature's budget committee, which didn't send it on."],
     },
     floor: {
       name: "Floor vote",
@@ -235,6 +245,9 @@ export function isSentTo(b, code) {
 export function isSentToWaysAndMeans(b) {
   return isSentTo(b, "JWM");
 }
+function isInWaysAndMeans(b) {
+  return !!b.committee?.endsWith(WAYS);
+}
 
 // How a bill ended, for its search description; the lasting facts only, as a search result can be weeks old
 export function formatOutcome(b, again) {
@@ -269,7 +282,7 @@ export function findActionIcon(text, stages) {
   return /^(Governor vetoed|Veto sustained)/.test(text) ? "stop" : ACTION_ICON[findStage(text, stages)];
 }
 
-// Which of the four steps the bill is at (4: past them all). A bill a first committee passed is still at the
+// Which of the four steps every bill has it is at (4: past them all). A bill a first committee passed is still at the
 // committee step while a second committee has it
 function findStepAt(b, stages) {
   const s = b.steps;
@@ -281,20 +294,55 @@ function findStepAt(b, stages) {
   const onFloor = b.status === "floor-vote" || (b.status === "stopped" && !isUnassigned(findLastStage(b, stages)));
   return s.committee || onFloor ? 1 : 0;
 }
-// [{ name, date, state }], state: done, now, stop (stopped here), late (past the deadline here) or todo
+const OTHER_COMMITTEE = /\brefer(red)? to (?!(the )?(Committee on )?(Ways and Means|Speaker's desk|President's desk))/i;
+// A bill's first visit to Ways and Means: where its step goes among the four, whether the bill is still there, when it
+// left, and whether no other committee had it first, as with a budget bill
+function findWaysAndMeansVisit(b, stages) {
+  const [, action] = SENT_TO.JWM;
+  const sent = b.history.findIndex((a) => action.test(a.text));
+  if (sent < 0) return null;
+  const { chamber } = b.history[sent];
+  const isFirst = chamber === b.bill[0];
+  const report = b.history.slice(sent).find((a) => findStage(a.text, stages) === "committee-report");
+  const isOther = (a) =>
+    a.chamber === chamber &&
+    ["introduced", "referred"].includes(findStage(a.text, stages)) &&
+    OTHER_COMMITTEE.test(a.text);
+  return {
+    index: isFirst ? 1 : 2,
+    isHere: isInWaysAndMeans(b) && b.chamber === chamber,
+    left: report?.date,
+    isOnly: isFirst && !b.history.some(isOther),
+  };
+}
+// [{ name, date, state }], state: done, now, stop (stopped here), late (past the deadline here) or todo. Four steps, and
+// one for Ways and Means on a bill sent there, before the vote of the chamber that sent it
 export function computeSteps(b, stages) {
   const first = b.bill[0];
-  const names = ["Committee", CHAMBER[first], CHAMBER[first === "H" ? "S" : "H"], "Governor"];
-  const dates = [b.steps.committee, b.steps.first_chamber, b.steps.second_chamber, b.steps.governor];
-  const at = findStepAt(b, stages);
+  const steps = [
+    { name: "Committee", date: b.steps.committee },
+    { name: CHAMBER[first], date: b.steps.first_chamber },
+    { name: CHAMBER[first === "H" ? "S" : "H"], date: b.steps.second_chamber },
+    { name: "Governor", date: b.steps.governor },
+  ];
+  let at = findStepAt(b, stages);
   // both chambers passed it, but they haven't agreed on one text and signed it, or never did: it's between them and the
   // Governor, at no step
   const between = at === 3 && !isVetoed(b) && (b.status === "stopped" || !isSigned(b));
   const here = between ? "todo" : { stopped: "stop", "past-deadline": "late" }[b.status] || "now";
-  return names.map((name, i) => {
-    const state = i < at ? "done" : i === at ? here : "todo";
-    return { name, state, date: (state === "done" && dates[i]) || "" };
+  const visit = findWaysAndMeansVisit(b, stages);
+  if (visit) {
+    steps.splice(visit.index, 0, { name: WAYS, date: visit.left });
+    if (visit.isHere) at = visit.index;
+    else if (at >= visit.index) at += 1;
+  }
+  const all = steps.map(({ name, date }, i) => {
+    // a later committee can have a bill that Ways and Means is done with
+    const isDone = i < at || (name === WAYS && !visit.isHere);
+    const state = isDone ? "done" : i === at ? here : "todo";
+    return { name, state, date: (isDone && date) || "" };
   });
+  return visit?.isOnly ? all.slice(1) : all;
 }
 
 // How a bill that no committee has ended up
@@ -413,6 +461,7 @@ export function findPathStep(b, stages) {
   if (b.status === "past-deadline") return "first-deadline";
   if (b.steps.second_chamber) return findFinalStep(b, stages);
   const part = b.steps.first_chamber ? "second" : "first";
+  if (isInWaysAndMeans(b)) return `${part}-ways`;
   if (b.status === "committee-vote") return `${part}-vote`;
   if (b.status === "floor-vote") return `${part}-floor`;
   const stopped = b.status === "stopped";
@@ -490,7 +539,7 @@ export function computeTally(groups, stages) {
   const count = (id) => groups.find((g) => g.id === id)?.bills.length || 0;
   const law = count("final-law");
   const governor = count("final-governor");
-  const hearing = count("first-hearing") + count("second-hearing");
+  const hearing = bills.filter((b) => b.status === "hearing" && b.committee).length; // in any committee, Ways and Means too
   const vetoed = bills.filter((b) => b.status === "stopped" && isVetoed(b)).length;
   const open = bills.filter((b) => !isFinished(b)).length;
   const died = bills.filter(isDead).length;
