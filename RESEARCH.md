@@ -316,7 +316,7 @@ can be `none stated` when someone was asked and declined. Only stances on the re
 
 ### How questions become issues
 
-A research issue is the one place a question lives until its answer lands in a topic. Open research is the issues labelled `research` on GitHub, which the site's footer links as "Research in progress".
+A research issue is the one place a question lives until its answer lands in a topic. Open research is the issues labelled `research` on GitHub, which the site's footer links as "Research in progress on GitHub".
 
 **Where questions come from**, in order of weight:
 
@@ -398,7 +398,7 @@ issues to it in the order they should run, and agents take the first free one.
 | About | `website/about.md` | Who runs the site and how to read it |
 | Questions, corrections and sources (`/feedback/`) | `website/feedback.md`, with a Tally form | How a reader sends us a question, a correction or a source |
 
-Open research isn't a page here: the footer's "Research in progress" link goes to the open issues labelled `research`
+Open research isn't a page here: the footer's "Research in progress on GitHub" link goes to the open issues labelled `research`
 on GitHub. `/decisions/`, `/questions/` and `/promises/` are `noindex` pages that say where their content went.
 
 ## Writing so it gets used

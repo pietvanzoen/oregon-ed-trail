@@ -315,6 +315,13 @@ function renderBadge(text, state) {
   return `<span class="badge is-${state}">${escapeHtml(text)}</span>`;
 }
 
+// The link says whose site it opens
+function renderOfficialLink(url) {
+  const host = new URL(url).hostname.replace(/^www\./, "");
+  const site = host === "oregonlegislature.gov" ? "the Legislature's site" : host;
+  return `<a href="${escapeHtml(url)}">Official page on ${escapeHtml(site)}</a>`;
+}
+
 // Office and role, at the top of a person's page
 function renderPersonCard(ctx, p, r) {
   const office = formatOffice(r);
@@ -322,9 +329,7 @@ function renderPersonCard(ctx, p, r) {
   const cites = r.source && p.render(r.source, "people/people_notes.csv").replace(/^<p>|<\/p>\n?$/g, "");
   const more = [
     r.role_2025_26 && `2025-26: ${escapeHtml(r.role_2025_26)}`,
-    r.official_page &&
-      !r.former &&
-      `<a href="${escapeHtml(r.official_page)}">Official page on ${r.official_page.includes("oregonlegislature.gov") ? "the Legislature's site" : "oregon.gov"}</a>`,
+    r.official_page && !r.former && renderOfficialLink(r.official_page),
   ].filter(Boolean);
   const status = getStatus(r);
   const roles = formatLeadRoles(r, ctx.committees, ctx.sessions.at(-1));

@@ -233,7 +233,7 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
     whole must fit in 160 characters. So a tooltip says what the term is, briefly, without repeating its name (rule 11
     in `.claude/rules/analysis.md`; `check_citations.py` checks both).
 - **No issue numbers in reader-facing text.** Say what's still to research in plain words, without "(#57)". The
-  work is tracked in a research issue, which the footer's "Research in progress" link lists on GitHub (open issues with the
+  work is tracked in a research issue, which the footer's "Research in progress on GitHub" link lists on GitHub (open issues with the
   `research` label). A topic's maintainer note (the paragraph before `## Analysis`, shown at the page foot) may keep issue
   numbers.
   - Yes: "Still to research: outcomes over time set against funding, and unfunded mandates."

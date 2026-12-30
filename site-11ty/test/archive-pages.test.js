@@ -369,6 +369,16 @@ describe("people", () => {
   });
   it("lists the committees with their chairs", () =>
     assert.match(committeePages[0].body, /Short SED<\/a>.*0 education bills since 2023/));
+
+  it("says whose site the official page is on", () => {
+    const render = (official_page) => {
+      const out = [];
+      buildPeoplePages({ ...ctx, people: [{ ...jo, official_page }] }, out);
+      return out.find((p) => p.id === "person:jo").summary;
+    };
+    assert.match(render("https://www.oregonlegislature.gov/jo"), />Official page on the Legislature&#39;s site<\/a>/);
+    assert.match(render("https://www.oregon.gov/gov"), />Official page on oregon\.gov<\/a>/);
+  });
 });
 
 describe("people's stances and proposals", () => {
