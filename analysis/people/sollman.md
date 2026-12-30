@@ -28,15 +28,3 @@ Sollman led an effort for, and one Sollman submitted to a committee as a draft.
   Education approves more [SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.6]. The draft would replace that with grants that depend on
   how intensive a student's services are [SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.1] (see
   [the special education cap page](/topics/special-education-cap/)).
-
-## What Sollman has done
-- **The 2025-27 school budget.** Carried the State School Fund budget, Senate Bill 5516 (2025)
-  [SRC:legislature/olis/2025R1/api_2025r1_history_budget_bills.json], and the school accountability law, Senate Bill 141
-  (2025) [SRC:legislature/bills/2025R1_SB141_budget-report.pdf p.1] [SRC:legislature/olis/2025R1/api_sb141_history.json],
-  in the Senate. A bill's carrier is the member who explains a bill to the chamber and speaks for it
-  [SRC:legislature/process/legislative-glossary_page.html].
-- **Whether 2025-27 funding was enough.** Co-chaired the Joint Committee on Public Education Appropriation
-  [SRC:legislature/olis/2025I1/310695_jpea.pdf p.3] when it reported in November 2025 that state funding for 2025-27, counting
-  $2.2 billion in grants outside the State School Fund, was enough to fund the Quality Education Model in full. The same
-  report questioned the model's dollar figure [SRC:legislature/olis/2025I1/310695_jpea.pdf p.4].
-- **Who writes the estimate.** In June 2026 joined Republicans in voting against Gov. Tina Kotek's nominees to the Quality Education Commission, which prepares the model. The Senate confirmed them 16-12 [NEWS:NEWS-20260617-occ-1].
