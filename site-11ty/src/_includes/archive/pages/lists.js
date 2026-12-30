@@ -9,6 +9,7 @@ import { formatApAnyDate, formatApDate, formatApMonth } from "../format.js";
 import { Page } from "../page.js";
 import { parseTimelineRows, renderFeedBox, renderTypeLabel, toIcsCalendar } from "../timeline.js";
 import { formatUpdateLinks } from "../updates.js";
+import { buildQuotesPage } from "./quotes.js";
 
 // A Markdown table; cells may hold Markdown and citation tags
 function renderMarkdownTable(head, rows) {
@@ -80,48 +81,6 @@ ${renderMarkdownTable(
         "State School Fund history, Quality Education Model estimates and Education Stability Fund balances for Oregon's 2027-29 budget, each with its source.",
     },
   );
-}
-
-// What they've said: every quote, with a filter by person
-function buildQuotesPage(ctx, pages) {
-  const { entities, people, quotes } = ctx;
-  const who = [...new Set(quotes.map((q) => q.person))];
-  const p = new Page(ctx, "quotes", "/quotes/", "What they've said");
-  const cards = quotes.map((q) => {
-    const person = people.find((r) => r.name === q.person);
-    const more = person
-      ? ` · <a href="/people/${person.id}/">More on ${escapeHtml(q.person.split(" ").at(-1))}</a>`
-      : "";
-    const cite = p.render(q.cite, "people/quotes_all.jsonl").replace(/^<p>|<\/p>\n?$/g, "");
-    return (
-      `<li class="box quote-card" data-person="${escapeHtml(q.person)}"><blockquote>“${escapeHtml(q.quote)}”</blockquote>` +
-      `<p class="who"><strong>${escapeHtml(q.person)}</strong>, ${escapeHtml(q.role || "")} · ${escapeHtml(q.date)}</p><p class="context">${escapeHtml(q.context || "")} ${cite}${more}</p></li>`
-    );
-  });
-  p.body =
-    `<p>Exact words from the officials who set Oregon's school funding and its rules: the Governor, the legislators who write the school budget, and state education leaders. Each has its source. Pick a person to filter.</p>` +
-    `<div class="filters quote-filter" role="group" aria-label="Filter quotes by person" hidden><ul><li><button type="button" data-person="" aria-pressed="true">Everyone</button></li>` +
-    who
-      .map(
-        (w) =>
-          `<li><button type="button" data-person="${escapeHtml(w)}" aria-pressed="false">${escapeHtml(w)}</button></li>`,
-      )
-      .join("") +
-    `</ul><p class="list-filter-n" aria-live="polite"></p></div>` +
-    `<ul class="quotes">${cards.join("")}</ul>`;
-  for (const r of people)
-    if (quotes.some((q) => q.person === r.name)) {
-      p.refs.add(`person:${r.id}`);
-      p.card(`person:${r.id}`, entities[`person:${r.id}`]);
-    }
-  Object.assign(p, {
-    sourceFile: ["analysis/people/quotes_all.jsonl"],
-    seo: "What officials have said about Oregon school funding",
-    module: "quotes",
-    description:
-      "Verbatim, dated and cited statements on K-12 funding from Gov. Tina Kotek, the legislators who write the school budget and state education leaders.",
-  });
-  pages.push(p);
 }
 
 // Timeline: upcoming rows first (soonest first), then past rows (newest first), each under a heading per year, split

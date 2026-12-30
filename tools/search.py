@@ -33,7 +33,7 @@ import sqlite3
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import ANALYSIS, MEDIA, NEWS_INDEX, QUOTES, ROOT, SOURCES, front_matter, read_jsonl
+from common import ANALYSIS, MEDIA, NEWS_INDEX, QUOTES, ROOT, SOURCES, front_matter, read_jsonl, speakers
 
 KINDS = ["src", "news", "quote", "cited", "analysis", "derived", "summary"]
 DB = os.path.join(ROOT, ".cache", "search.sqlite")
@@ -167,12 +167,13 @@ def build():
     for r in read_jsonl(NEWS_INDEX):
         body = " ".join(str(r.get(k, "")) for k in ("title", "outlet", "summary", "key_facts", "quotes"))
         rows.append(("news", f"[NEWS:{r['id']}]", "", r.get("date", ""), body))
+    names = speakers()
     for q in read_jsonl(QUOTES):
         rows.append(
             (
                 "quote",
                 q.get("cite", ""),
-                q.get("person", ""),
+                names.get(q.get("person"), ""),
                 q.get("date", ""),
                 f"{q.get('quote', '')}  ({q.get('context', '')})",
             )

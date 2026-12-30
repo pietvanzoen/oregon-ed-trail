@@ -318,12 +318,14 @@ describe("bill pages: what a bill's records and ours add", () => {
       { name: "Introduced", url: "https://x.test/i.pdf" },
     ],
   });
-  const quote = { person: "Pat Lee", date: "2026-04", quote: "Good.", context: "On the bill", cite: "" };
+  const quote = { person: "lee", date: "2026-04", quote: "Good.", context: "On the bill", cite: "" };
   const position = { actor: "A group", date: "2025-02", stance: "For it", source: "", about: "a-proposal" };
   const ctx = {
     billFiles: {
       "2025R1.json": { session: "2025R1", refreshed: "2025-12-25", bills: [rich, bill({ bill: "SB20" })] },
     },
+    people: [{ id: "lee", name: "Pat Lee", seats: [] }],
+    entities: { "person:lee": { title: "Pat Lee", url: "/people/lee/", lines: [] } },
     quotes: [
       { ...quote, bills: ["2025R1-HB1"] },
       { ...quote, quote: "About another year's HB 1.", context: "On HB 1", date: "2025-03" },
@@ -340,14 +342,14 @@ describe("bill pages: what a bill's records and ours add", () => {
       { id: "wright", name: "Boomer Wright", seats: [{ session: "2025R1", label: "Rep Wright" }] },
     ];
     const entities = Object.fromEntries(people.map((p) => [`person:${p.id}`, { title: p.name, url: "/", lines: [] }]));
-    const p = build({ ...ctx, people, entities })["/bills/2025/hb-1/"];
+    const p = build({ ...ctx, quotes: [], people, entities })["/bills/2025/hb-1/"];
     assert.deepEqual([...p.refs], ["person:ruiz"]);
     assert.ok(p.body.includes('data-card="person:ruiz">Rep. Ricki Ruiz</a>')); // the title they had in that session
   });
   it("links the committees we have a page for by the Legislature's name", () => {
     const committees = [{ code: "HED", name: "House Committee on Education", url: "/committees/house-education/" }];
     const entities = { "committee:HED": { title: "House Education Committee", lines: [] } };
-    const p = build({ ...ctx, committees, entities })["/bills/2025/hb-1/"];
+    const p = build({ ...ctx, quotes: [], committees, entities })["/bills/2025/hb-1/"];
     const link = '<a href="/committees/house-education/" data-card="committee:HED">House Committee on Education</a>';
     assert.ok(p.body.includes(`<h3>${link}, `));
   });
@@ -355,6 +357,7 @@ describe("bill pages: what a bill's records and ours add", () => {
     const topic = (mechanism) => ({ title: "T", url: "/", lines: ["L"], mechanisms: [mechanism] });
     const { refs } = build({
       ...ctx,
+      quotes: [],
       billNotes: [{ id: "2025R1-HB1", mechanisms: "ssf", school_funding: "yes" }],
       mechanisms: [{ id: "ssf", name: "School fund" }],
       entities: { "topic:a": topic("ssf"), "topic:b": topic("esf") },

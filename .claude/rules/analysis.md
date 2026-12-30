@@ -177,7 +177,8 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
     and the same questions.
 
 ## Key files
-- `analysis/people/<slug>.md`, `analysis/people/quotes_all.jsonl` — what officials said, dated and cited
+- `analysis/people/<slug>.md` — profiles: what officials did, dated and cited
+- `analysis/people/quotes_all.jsonl` — what they said, word for word, and the only place a new quote goes: people, topic and bill pages show it from here, by `person`, `mechanisms` and `bills` (`RESEARCH.md`, "`quotes_all.jsonl`")
 - `analysis/mechanisms.csv`, `proposals.csv`, `bill_notes.csv`, `positions.csv` — the model (mechanisms with baselines, proposals with formality, our notes on bills (which mechanisms, and whether it's school funding), dated stances keyed to mechanisms; `RESEARCH.md`, "The model"). Open questions are research issues on GitHub, not files
 - `analysis/people/people_notes.csv` — everyone with a role in the budget (`id` used by proposals and positions): area, roles and source, by hand. `name`, `office`, `district`, `party` and `official_page` are only for people the Legislature's API doesn't have; `make check` fails if a legislator's row fills them (and only warns in the two years they're first listed)
 - `analysis/committee_notes.csv` — the committees with a page (`/committees/<name>/`): code in `committees.json`, short name, what it does and source, by hand

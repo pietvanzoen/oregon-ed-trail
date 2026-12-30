@@ -463,6 +463,10 @@ describe("people's stances and proposals", () => {
       },
     ],
   };
+  ctx.quotes = [
+    { person: "jo", date: "2026-05", quote: "Jo's words", context: "", cite: "", mechanisms: [] },
+    { person: "JWM", date: "2026-05", quote: "The committee's words", context: "", cite: "", mechanisms: [] },
+  ];
   const pages = [];
   buildPeoplePages(ctx, pages);
   const body = (id) => pages.find((x) => x.id === `person:${id}`).body;
@@ -470,6 +474,12 @@ describe("people's stances and proposals", () => {
     assert.ok(body("jo").includes("Jo&#39;s stance") || body("jo").includes("Jo's stance"));
     assert.ok(body("jo").includes('<a href="/topics/t1/">Fund One</a>, <a href="/topics/t2/">Fund Two</a>'));
     assert.ok(!body("jo").includes("Org stance") && !body("al").includes("Positions"));
+  });
+  it("shows a person's own quotes, under a heading only when there are some", () => {
+    const [, said] = body("jo").split("<h2>In their words</h2>");
+    assert.equal(said.match(/“/g).length, 1);
+    assert.match(said, /“Jo(&#39;|')s words”/);
+    assert.ok(!body("al").includes("In their words"));
   });
   it("lists the proposals whose proposed_by names the person, alone or among several", () => {
     assert.ok(body("jo").includes("$5M")); // p1, in its stance's words (below)

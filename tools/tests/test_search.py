@@ -124,6 +124,19 @@ class Search(ArchiveTest):
         hits = json.loads(self.run_tool("search.py", "zebra", "--kind", "quote", "--json").stdout)
         assert len(hits) == 2, hits
 
+    def test_quote_by_name(self):
+        # a quote names its person by id; --person finds them by name, whatever the id says
+        self.write("analysis/data/legislature/people.json", '[{"id": "smithd", "name": "David Brock Smith"}]')
+        self.write(
+            "analysis/people/people_notes.csv", "id,name,office,source\nsmithd,,,s\nkotek,Tina Kotek,Governor,s\n"
+        )
+        self.write("analysis/committee_notes.csv", "committee,short_name,what_it_does,source\nJPEA,The Panel,w,s\n")
+        quotes = [{"person": p, "cite": f"[NEWS:{p}]", "quote": "zebra"} for p in ("smithd", "kotek", "JPEA")]
+        self.write("analysis/people/quotes_all.jsonl", "".join(json.dumps(q) + "\n" for q in quotes))
+        for name, person in (("Brock Smith", "David Brock Smith"), ("Kotek", "Tina Kotek"), ("panel", "The Panel")):
+            hits = json.loads(self.run_tool("search.py", "zebra", "--person", name, "--json").stdout)
+            assert [h["person"] for h in hits] == [person], (name, hits)
+
     def test_raw(self):
         self.write("sources/gov/all.html.txt", "zebra and quagga")
         r = self.run_tool("search.py", "--raw", "zebra NOT quagga")
