@@ -129,8 +129,9 @@ function renderView(ctx, v, w, { step, top, marks }) {
     .join("");
   const startLabels = labels.starts
     .map(
-      ({ j, i, y }) =>
-        `<span class="viz-line-start" style="top:${y.toFixed(0)}px;left:${X(i).toFixed(2)}%">${escapeHtml(formatAmount(rows[j][i].value, rows[j][i].unit, "bar"))}</span>`,
+      ({ j, i, y, below }) =>
+        // a value below its point can sit right above the next line's, so it shows its own line's stroke
+        `<span class="viz-line-start" style="top:${y.toFixed(0)}px;left:${X(i).toFixed(2)}%">${below ? `<span class="viz-line-key viz-line-s${j + 1}"></span>` : ""}${escapeHtml(formatAmount(rows[j][i].value, rows[j][i].unit, "bar"))}</span>`,
     )
     .join("");
   const xs = v.x
