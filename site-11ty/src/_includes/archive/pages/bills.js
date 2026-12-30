@@ -168,6 +168,19 @@ function renderStats({ groups, stages }) {
   return `<ul class="bill-stats">${li.join("")}</ul>`;
 }
 
+// example: a number from the page's own bills, so trying it finds one
+function renderSearchBox(example) {
+  return `<p class="list-filter"><label for="bill-q">Find a bill</label><span class="bill-q-box">${renderIcon("search")}<input id="bill-q" type="search" autocomplete="off" placeholder="Number or words, such as ${example}" aria-describedby="bill-hint"></span><span id="bill-hint" class="vh">A number or words, such as ${example} or special education</span></p>`;
+}
+
+const SEARCH_OVER = 10; // a person's or committee's list of more bills than this gets a search
+// The search above a person's or committee's bills. Left out of the site search, whose results would quote its example words
+export function renderBillSearch(rows) {
+  return rows.length > SEARCH_OVER
+    ? `<div class="bill-filter" hidden data-pagefind-ignore>${renderSearchBox(rows[0].b.bill.replace(/\D/g, ""))}<p class="list-filter-n" id="bill-n" aria-live="polite"></p></div><script type="module" src="/assets/bill-search.js"></script>`
+    : "";
+}
+
 // The filters that match at least one bill: none changed in the past week once a session is over
 function renderFilters(bills) {
   const FILTERS = [
@@ -184,7 +197,7 @@ function renderFilters(bills) {
         `<li><button type="button" data-filter="${key}" aria-pressed="false">${label} (${n})</button></li>`,
     );
   return (
-    `<div class="bill-filter" hidden><p class="list-filter"><label for="bill-q">Find a bill</label><span class="bill-q-box">${renderIcon("search")}<input id="bill-q" type="search" autocomplete="off" placeholder="Number or words, such as 2953" aria-describedby="bill-hint"></span><span id="bill-hint" class="vh">A number or words, such as 2953 or special education</span></p>` +
+    `<div class="bill-filter" hidden>${renderSearchBox("2953")}` +
     `<div class="filters quote-filter" role="group" aria-label="Filter bills"><ul>${buttons.join("")}</ul></div><p class="list-filter-n" id="bill-n" aria-live="polite"></p><p class="bill-none" hidden>No bills match. <button type="button" class="btn-2">Clear the search and filters</button></p></div>`
   );
 }

@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { buildTrackedBills, filterSponsoredBills } from "../src/_includes/archive/bills.js";
+import { renderCommitteeBills } from "../src/_includes/archive/pages/committees.js";
 import { renderSponsoredBills } from "../src/_includes/archive/pages/people.js";
 import { buildTopicPages, filterTopicBills, renderTopicBills } from "../src/_includes/archive/pages/topics.js";
 
@@ -153,6 +154,34 @@ describe("a legislator's bills", () => {
     assert.match(html([]), /None is marked as a school funding bill\..*<summary>Show all 2<\/summary>/);
     assert.ok(!html(["2025R1-HB1", "2025R1-HB3"]).includes("<details"));
   });
+  it("get a search above them past ten bills", () => {
+    const [t] = list("ruiz");
+    const build = (n) =>
+      renderSponsoredBills(
+        { ...ctx, tracked: Array.from({ length: n }, (_, i) => ({ ...t, b: { ...t.b, bill: `HB${i + 1}` } })) },
+        people[0],
+      );
+    assert.ok(!build(10).includes("Find a bill"));
+    assert.match(build(11), /Find a bill.*such as 1".*class="bill-row"/); // its example is on the page
+  });
   it("get no section when there are none", () =>
     assert.equal(renderSponsoredBills({ ...ctx, tracked: [] }, people[0]), ""));
+});
+
+describe("a committee's bills", () => {
+  it("get a search above them past ten bills", () => {
+    const [t] = tracked;
+    const history = [{ date: "2025-01-17", chamber: "H", text: "Referred to Education." }];
+    const build = (n) =>
+      renderCommitteeBills(
+        {
+          ...ctx,
+          tracked: Array.from({ length: n }, (_, i) => ({ ...t, b: { ...t.b, bill: `HB${i + 1}`, history } })),
+        },
+        "HED",
+      );
+    assert.match(build(10), /10 of the bills/);
+    assert.ok(!build(10).includes("Find a bill"));
+    assert.match(build(11), /Find a bill.*class="bill-row"/);
+  });
 });

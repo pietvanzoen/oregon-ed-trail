@@ -122,6 +122,22 @@ const STATES = [
       for (const summary of await p.locator("article details > summary").all()) await summary.click();
     },
   ],
+  [
+    "/committees/ways-and-means/",
+    "a committee's bills, searched",
+    async (p) => {
+      await p.fill("#bill-q", "charter");
+      await p.locator("#bill-n", { hasText: "of" }).waitFor();
+    },
+  ],
+  [
+    "/people/ruiz/",
+    "a legislator's bills, searched with no match",
+    async (p) => {
+      await p.fill("#bill-q", "zzz");
+      await p.locator("#bill-n", { hasText: "No bills match" }).waitFor();
+    },
+  ],
   ["/people/wright/", "a legislator's bills, all shown", (p) => p.getByText(/^Show all \d+/).click()],
   [
     "/topics/special-education-cap/",

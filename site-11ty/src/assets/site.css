@@ -770,7 +770,8 @@ main article .bill-quotes{list-style:none;padding:0;margin:0}.bill-quotes li{bor
   main article .bill-dl{grid-template-columns:minmax(0,1fr);gap:0}.bill-dl dd{margin-bottom:8px}
   .bill-acts li{grid-template-columns:28px auto minmax(0,1fr)}.bill-acts li>:last-child{grid-column:2/-1}}
 @media screen{.bill-over{display:none}}
-@media print{.bill-filter,.bill-more{display:none}}
+/* the count stays, so a filtered list says so on paper */
+@media print{.bill-filter :is(.list-filter,.filters,.bill-none),.bill-more{display:none}}
 /* Lists of people and committees */
 main article .person-list{list-style:none;padding:0;margin:0;max-width:none}.person-row{padding:12px 0;margin:0}.person-row:not([hidden])~.person-row{border-top:1px solid var(--line)}.person-row p{margin:0}
 .person-name{font-weight:600}.person-line{color:var(--muted);font-size:16px}.person-role{font-size:16px}
