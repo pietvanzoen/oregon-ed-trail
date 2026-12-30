@@ -89,6 +89,10 @@ function renderTags({ ctx, session }, b) {
   if (!names.length && b.funding) names.push("State School Fund");
   return names.map((n) => `<span class="pos-tag">${escapeHtml(n)}</span>`).join("");
 }
+// The number the bill had as a draft, for the searches to read
+export function renderDraftNumber(b) {
+  return b.lc ? ` data-lc="${b.lc}"` : "";
+}
 // t: { ctx, session, stages, texts, groups, over }, what every part of a session's pages reads. On a page that mixes sessions,
 // mixed holds what else the row says: { facts }, and its number gets the year
 function renderRow(t, b, mixed) {
@@ -109,7 +113,7 @@ function renderRow(t, b, mixed) {
   ];
   const year = mixed ? ` (${getSessionSlug(session)})` : "";
   return (
-    `<li class="bill-row" data-tags="${tags.join(" ")}"${b.lc ? ` data-lc="${b.lc}"` : ""}><div class="bill-main"><p class="bill-head"><a class="list-link" href="${getBillUrl(session, b.bill)}">${formatBillNumber(b.bill)}${year}</a>${renderTags(t, b)}</p>` +
+    `<li class="bill-row" data-tags="${tags.join(" ")}"><div class="bill-main"><p class="bill-head"><a class="list-link" href="${getBillUrl(session, b.bill)}"${renderDraftNumber(b)}>${formatBillNumber(b.bill)}${year}</a>${renderTags(t, b)}</p>` +
     `<p class="bill-sum">${escapeHtml(formatSummary(t, `${session}-${b.bill}`, b))}</p><p class="bill-facts">${facts.filter(Boolean).join(" ")}</p></div>${renderTrack(t, b)}</li>`
   );
 }
