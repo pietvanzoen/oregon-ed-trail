@@ -78,6 +78,7 @@ erDiagram
     MECHANISM { file csv "analysis/mechanisms.csv: id, name, kind, set_by, baseline, term, page" }
     BILL { file json "analysis/data/bills/*.json: one per session, each bill's status, sponsors and votes, by tools/olis_bills.py" }
     BILL_NOTE { file csv "analysis/bill_notes.csv, by hand: mechanisms, school_funding" }
+    BILL_DRAFT { file csv "analysis/data/bill_drafts.csv, by hand: drafts (LCs) of a session with no bills yet" }
     BILL_TEXT { file md "analysis/bills/*.md: our text on a funding bill, for its page" }
     PROPOSAL { file csv "analysis/proposals.csv: every proposal on record, with formality" }
     POSITION { file csv "analysis/positions.csv: one row per stance" }
@@ -99,6 +100,8 @@ erDiagram
     DATA_ROW ||--|{ CITATION : "source column"
     MECHANISM ||--|{ CITATION : "source column"
     BILL_NOTE ||--|{ CITATION : "source column"
+    BILL_DRAFT ||--|{ CITATION : "source column"
+    BILL |o--o| BILL_DRAFT : "draft number, lc"
     BILL ||--o| BILL_NOTE : "same id"
     BILL ||--o| BILL_TEXT : "same id"
     BILL_TEXT ||--|{ CITATION : carries
@@ -218,7 +221,7 @@ cites the same source.
 ### Bills
 
 **`analysis/data/bills/<session>.json`** is generated, one file per session, refreshed daily from the Legislature's API
-(RUNBOOK, "Bill status"): the session's name and start date and, for every education bill, its summary, status, sponsors,
+(RUNBOOK, "Bill status"): the session's name and start date and, for every education bill, its summary, draft (LC) number, status, sponsors,
 committee votes, floor votes, documents and history. A bill is listed by the rule in
 `adr/20261224-0819-olis-api-bill-tracking.md`: referred to the House or Senate Education committee or assigned to Ways and
 Means' Education subcommittee, plus the bills with a note, then a reviewed include and exclude list,
@@ -235,6 +238,9 @@ agencies' bills) where each entry records its reason.
 - `school_funding` is `yes` or `no`: whether the tracker counts it as a school funding bill. A bill with no note counts if
   its summary names the State School Fund.
 - A note holds nothing the generated file says, such as a title, sponsor or status; `make check` fails on another column.
+
+**`analysis/data/bill_drafts.csv`** (`id, session, draft, summary, source`) lists drafts of bills (LCs) by hand, for a
+  session with no bills yet (RUNBOOK, "Bill status").
 
 ### `quotes_all.jsonl`
 

@@ -115,7 +115,10 @@ history, and the session's name and start date from the Legislature's API. It is
 the file by hand: the next run replaces it. Each session has its own file, and the first run that finds bills for a new
 session creates it. An earlier session's file stays as its last run left it. Until a regular session has its file, a
 `session-<year>` row in `analysis/data/budget_calendar.csv` gives it a page at the list's address (`/bills/2027/`)
-with what the list will show and the session's dates; the list replaces it when the file arrives.
+with what the list will show and the session's dates; the list replaces it when the file arrives. Rows for that session in
+`analysis/data/bill_drafts.csv` add a box of drafts (legislative concepts, LCs) to that page: by hand, every draft the House or Senate
+Education committee posts that would do something specific about K-12 schools, citing its archived PDF
+(`adr/20261230-1427-drafts-listed-by-hand-until-bills-arrive.md`). Delete the rows once the list has replaced the page.
 
 - **Which bills:** those with a referral to Education or to Ways and Means' Education subcommittee, plus
   the bills in `analysis/bill_notes.csv`, plus the `include` rows of `tools/olis_bill_list.csv`, minus its `exclude` rows. Change that list

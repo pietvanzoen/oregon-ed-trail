@@ -160,6 +160,17 @@ describe("bill pages: a session with no bills yet", () => {
     assert.doesNotMatch(text, /Session starts \(not final\)/);
     assert.match(p.body, /<a href="\/bills\/2025\/">2025 session<\/a>: 2 bills, 0 became law/);
   });
+  it("lists the session's drafts, if it has any", () => {
+    const drafts = {
+      "data/bill_drafts/lc-9-2027": { session: "2027R1", draft: "LC 9", summary: "Studies schools", source: "" },
+      "data/bill_drafts/lc-8-2029": { session: "2029R1", draft: "LC 8", summary: "Studies roads", source: "" },
+    };
+    const get = (rows) => toText(build({ ...before, dataRows: rows })["/bills/2027/"].body);
+    const text = get({ ...dataRows, ...drafts });
+    assert.match(text, /Drafts posted so far.*LC 9: Studies schools/s);
+    assert.doesNotMatch(text, /LC 8/);
+    assert.doesNotMatch(get(dataRows), /Drafts posted/);
+  });
   it("comes first among the sessions, with no numbers", () => {
     const [card, next] = build(before)["/bills/"].body.split("<section").slice(1);
     assert.match(card, /<a href="\/bills\/2027\/">2027 session<\/a>/);
@@ -273,6 +284,13 @@ describe("bill pages: sections", () => {
       build({ billTexts: { "2025R1-HB1.md": TEXT } })["/bills/2025/hb-1/"].title,
       "HB 1 (2025): A study of schools",
     ));
+  it("says the draft number the bill had, on its page and for the list's search, when the records have one", () => {
+    const file = { session: "2025R1", refreshed: "2025-12-25", bills: [bill({ lc: 779 }), bill({ bill: "HB2" })] };
+    const p = build({ billFiles: { "2025R1.json": file } });
+    assert.match(p["/bills/2025/hb-1/"].lead, /Drafted as LC 779 before it got a bill number\./);
+    assert.doesNotMatch(p["/bills/2025/hb-2/"].lead, /Drafted as/);
+    assert.equal(p["/bills/2025/"].body.match(/data-lc="[^"]*"/g).join(), 'data-lc="779"');
+  });
   it("escapes the Legislature's text", () => {
     const file = {
       session: "2025R1",

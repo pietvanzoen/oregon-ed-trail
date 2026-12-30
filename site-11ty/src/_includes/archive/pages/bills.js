@@ -2,7 +2,7 @@
 // The bills tracker: the sessions (/bills/), each session's education bills grouped by step (/bills/2026/)
 // and a page for every bill.
 // The logic is in ../bills.js; the data in analysis/data/bills/ and, for the bills we write about, analysis/bills/;
-// a session with no bills yet takes its dates from analysis/data/budget_calendar.csv.
+// a session with no bills yet takes its dates from analysis/data/budget_calendar.csv and its drafts from bill_drafts.csv.
 
 import { formatBills, formatShowAll, SHOWN } from "../../../assets/bill-filter-core.js";
 import { escapeHtml } from "../../../assets/html.js";
@@ -90,6 +90,10 @@ function renderTags({ ctx, session }, b) {
   if (!names.length && b.funding) names.push("State School Fund");
   return names.map((n) => `<span class="pos-tag">${escapeHtml(n)}</span>`).join("");
 }
+// The number the bill had as a draft, for the searches to read
+export function renderDraftNumber(b) {
+  return b.lc ? ` data-lc="${b.lc}"` : "";
+}
 // t: { ctx, session, stages, texts, groups, over }, what every part of a session's pages reads. On a page that mixes sessions,
 // mixed holds what else the row says: { facts }, and its number gets the year
 function renderRow(t, b, mixed) {
@@ -110,7 +114,7 @@ function renderRow(t, b, mixed) {
   ];
   const year = mixed ? ` (${getSessionSlug(session)})` : "";
   return (
-    `<li class="bill-row" data-tags="${tags.join(" ")}"><div class="bill-main"><p class="bill-head"><a class="list-link" href="${getBillUrl(session, b.bill)}">${formatBillNumber(b.bill)}${year}</a>${renderTags(t, b)}</p>` +
+    `<li class="bill-row" data-tags="${tags.join(" ")}"><div class="bill-main"><p class="bill-head"><a class="list-link" href="${getBillUrl(session, b.bill)}"${renderDraftNumber(b)}>${formatBillNumber(b.bill)}${year}</a>${renderTags(t, b)}</p>` +
     `<p class="bill-sum">${escapeHtml(formatSummary(t, `${session}-${b.bill}`, b))}</p><p class="bill-facts">${facts.filter(Boolean).join(" ")}</p></div>${renderTrack(t, b)}</li>`
   );
 }
@@ -290,7 +294,10 @@ function buildUpcoming(ctx) {
         }),
         { event: "Last day, unless two-thirds of each chamber votes for more time", start: end, source },
       ].sort((a, b) => a.start.localeCompare(b.start));
-      return { ctx, session: `${year}R1`, year, dates, starts: formatStart(start, ctx.today) };
+      const drafts = Object.entries(ctx.dataRows)
+        .filter(([ref, row]) => ref.startsWith("data/bill_drafts/") && row.session === `${year}R1`)
+        .map(([, row]) => row);
+      return { ctx, session: `${year}R1`, year, dates, drafts, starts: formatStart(start, ctx.today) };
     });
 }
 function formatStart(start, today) {
@@ -305,7 +312,7 @@ function renderUpcomingCard({ session, starts }) {
   );
 }
 
-function buildUpcomingPage({ ctx, session, year, dates, starts }, sessions) {
+function buildUpcomingPage({ ctx, session, year, dates, drafts, starts }, sessions) {
   const name = formatSession(session);
   const p = new Page(ctx, `tool:bills-${year}`, getListUrl(session), `Education bills in the ${name}`);
   const past = sortSessions(sessions).map((t) => {
@@ -313,8 +320,13 @@ function buildUpcomingPage({ ctx, session, year, dates, starts }, sessions) {
     const [law] = computeTally(t.groups, t.stages);
     return `- [${formatSession(t.session)}](${getListUrl(t.session)}): ${formatBills(total)}, ${law.n} ${law.label}`;
   });
-  const box = (id, title, text) =>
-    `<section class="box" aria-labelledby="${id}"><h2 id="${id}">${title}</h2>${p.render(text, "data/budget_calendar.csv")}</section>`;
+  const box = (id, title, text, file = "data/budget_calendar.csv") =>
+    `<section class="box" aria-labelledby="${id}"><h2 id="${id}">${title}</h2>${p.render(text, file)}</section>`;
+  const posted = `The education committees have posted these drafts of bills, called legislative concepts (LCs). A draft gets a bill number when it's filed, and it can change before then.
+
+${drafts.map((d) => `- **${d.draft}:** ${d.summary} ${d.source}`).join("\n")}
+
+We leave out drafts that only order a general study of education, and drafts about colleges. This isn't a full list of what's coming: many bills are never posted as drafts.`;
   const what = `A bill joins this list once it's sent to an education committee ([how bills get on the list](${LIST}#how-h)). In the long sessions of 2023 and 2025, the first ones got there in the week before the session started. The list is then updated daily.
 
 For each bill you'll see:
@@ -332,11 +344,12 @@ For each bill you'll see:
     : "";
   p.body =
     `<p>No ${year} bills are listed yet. The session ${starts}.</p>` +
+    (drafts.length ? box("drafts-h", "Drafts posted so far", posted, "data/bill_drafts.csv") : "") +
     box("what-h", "What will be here", what) +
     box("dates-h", "Key dates", when + tentative) +
     box("past-h", "Earlier sessions", past.join("\n"));
   Object.assign(p, {
-    sourceFile: "analysis/data/budget_calendar.csv",
+    sourceFile: ["analysis/data/budget_calendar.csv", drafts.length && "analysis/data/bill_drafts.csv"].filter(Boolean),
     seo: `Oregon education bills, ${name}`,
     description: `Where the education bills in the Oregon Legislature's ${name} will be listed: what the list will show, the session's key dates and the bills from earlier sessions.`,
     crumbs: LIST_CRUMBS,
@@ -348,7 +361,7 @@ For each bill you'll see:
 function buildSessionsPage(ctx, sessions, upcoming) {
   const p = new Page(ctx, "tool:bills", LIST, "Oregon education bill tracker");
   const how = p.render(
-    `Each list has every House bill (HB) and Senate bill (SB) sent to the House or Senate education committee or to the Ways and Means Education Subcommittee. We add a few others that matter to schools, and leave out bills only about colleges, universities or other agencies. A bill counts as school funding if its summary names the State School Fund, or if we've marked it as changing school funding or how schools are judged. The “Went to Ways and Means” filter shows every bill sent to the Legislature's budget committee, even if it has since left. It leaves out bills that were due to go there and never did. Each bill's place comes from our reading of its history in the Legislature's records.
+    `Each list has every House bill (HB) and Senate bill (SB) sent to the House or Senate education committee or to the Ways and Means Education Subcommittee. We add a few others that matter to schools, and leave out bills only about colleges, universities or other agencies. A bill counts as school funding if its summary names the State School Fund, or if we've marked it as changing school funding or how schools are judged. The “Went to Ways and Means” filter shows every bill sent to the Legislature's budget committee, even if it has since left. It leaves out bills that were due to go there and never did. To find a bill by the number it had as a draft, search for LC and the number, such as LC 779. Each bill's place comes from our reading of its history in the Legislature's records.
 
 A short session has fewer bills. In even-numbered years the Legislature can meet for up to 35 days and in odd-numbered years for up to 160, unless two-thirds of each chamber votes for more time [SRC:legislature/constitution/oregon-constitution.html].
 
@@ -536,7 +549,7 @@ function buildBillPage(t, b) {
   const mechs = getMechanisms(ctx.billNotes, session, b);
   const again = canVoteAgain(b, t.over, t.stages);
   const stopped = b.status === "stopped" && !again;
-  const summary = `${p.linkMentions(`<p>${escapeHtml(b.catch_line)}</p>`)}<p class="box-note bill-after">Written by the Legislature's staff, not the sponsors.${stopped ? " It describes what the bill would have done: it didn't become law." : ""}</p>`;
+  const summary = `${p.linkMentions(`<p>${escapeHtml(b.catch_line)}</p>`)}<p class="box-note bill-after">Written by the Legislature's staff, not the sponsors.${stopped ? " It describes what the bill would have done: it didn't become law." : ""}${b.lc ? ` Drafted as LC ${b.lc} before it got a bill number.` : ""}</p>`;
   // quotes tagged with the bill: its number alone can't say which session's bill a speaker means
   const quotes = ctx.quotes.filter((q) => q.bills?.includes(id));
   const sections = [

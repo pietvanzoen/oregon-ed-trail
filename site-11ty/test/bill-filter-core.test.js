@@ -31,6 +31,20 @@ it("finds a number with or without its space or letters", () => {
   assert.deepEqual(hits("HB 2953"), [0]);
   assert.deepEqual(hits("2953"), [0]);
 });
+it("finds the bill a draft (LC) number became, and only by its whole number after LC", () => {
+  const bills = [
+    { text: "SB 302 Kindergarten tests", tags: [], lc: 779 },
+    { text: "SB 779 Roads and LC districts", tags: [], lc: 7790 },
+    { text: "SB 3 No draft number", tags: [] },
+  ];
+  const find = (query) => filterBillRows(bills, query, []);
+  assert.deepEqual(find("LC 779"), [true, false, false]);
+  assert.deepEqual(find("lc0779-1"), [true, false, false]); // as the Legislature's files write it, with a version
+  assert.deepEqual(find("tests lc 779"), [true, false, false]);
+  assert.deepEqual(find("roads lc 779"), [false, false, false]);
+  assert.deepEqual(find("779"), [false, true, false]);
+  assert.deepEqual(find("lc"), [false, true, false]);
+});
 it("needs every filter that is on, but either chamber when both are", () => {
   assert.deepEqual(hits("", ["funding"]), [0, 1]);
   assert.deepEqual(hits("", ["funding", "recent"]), [1]);

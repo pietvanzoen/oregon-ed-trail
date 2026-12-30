@@ -17,7 +17,7 @@ import { filterSeats, findOwnStance, isLead, sortByLastName } from "../data.js";
 import { formatKeyRoles, formatLeadRoles, formatRole, getStatus } from "../entities.js";
 import { formatApDate, formatBothSources, truncate } from "../format.js";
 import { Page, renderTable } from "../page.js";
-import { renderBillRows, renderBillSearch } from "./bills.js";
+import { renderBillRows, renderBillSearch, renderDraftNumber } from "./bills.js";
 import { renderQuotes } from "./quotes.js";
 
 // Our notes, and the generated files buildPeople (data.js) joins to them
@@ -58,7 +58,7 @@ function renderShortSummary(text) {
 }
 function renderVoteTable(ctx, votes) {
   const rows = votes.map(({ id, session, b, vote }) => [
-    `<a href="${getBillUrl(session, b.bill)}">${formatBillNumber(b.bill)} (${getSessionSlug(session)})</a>`,
+    `<a href="${getBillUrl(session, b.bill)}"${renderDraftNumber(b)}>${formatBillNumber(b.bill)} (${getSessionSlug(session)})</a>`,
     renderShortSummary(ctx.texts[id]?.name || b.catch_line),
     `<strong>${escapeHtml(VOTE[vote.kind] || vote.kind)}</strong>, ${CHAMBER[vote.chamber]}, ${formatApDate(vote.date)}`,
   ]);

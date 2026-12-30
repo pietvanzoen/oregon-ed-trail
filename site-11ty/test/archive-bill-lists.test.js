@@ -322,6 +322,10 @@ describe("a legislator's floor votes", () => {
     assert.ok(html.includes("…</span></td>"));
     assert.ok(!page(list).includes("data-full"));
   });
+  it("carry the draft number for the search", () => {
+    const [t] = list.filter((x) => x.b.bill === "HB1");
+    assert.match(page([{ ...t, b: { ...t.b, lc: 779 } }]), /<td><a href="[^"]*" data-lc="779">HB 1/);
+  });
   it("get their own search above them past ten votes", () => {
     const [t] = list.filter((x) => x.b.bill === "HB1");
     const many = (n) => Array.from({ length: n }, (_, i) => ({ ...t, b: { ...t.b, bill: `HB${i + 1}` } }));
