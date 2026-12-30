@@ -4,8 +4,9 @@ name: watch-sources
 # watch/feeds.csv and archived documents whose text changed in the weekly refresh (tools/watch_sources.py), adds them to the open
 # `watch-digest` issue (or opens one), and commits watch/seen.txt. Triage of the digest happens in a separate
 # session (RUNBOOK, "Watched feeds"). Then refreshes the legislators and committees in analysis/data/legislature/ (tools/olis_people.py;
-# RUNBOOK, "Legislators and committees") and the session's file in analysis/data/bills/, where each education bill stands
-# (tools/olis_bills.py; RUNBOOK, "Bill status"), and pushes them to main without review. Runs on GitHub's runners because
+# RUNBOOK, "Legislators and committees"), the session's file in analysis/data/bills/, where each education bill stands
+# (tools/olis_bills.py; RUNBOOK, "Bill status"), and the vote explanations filed on those bills
+# (tools/vote_explanations.py), and pushes them to main without review. Runs on GitHub's runners because
 # cloud sandboxes usually can't reach oregon.gov or oregonlegislature.gov.
 
 on:
@@ -102,14 +103,20 @@ jobs:
         if: ${{ !cancelled() && hashFiles('measures.json') != '' }}
         continue-on-error: true
         run: python3 tools/olis_bills.py --measures measures.json
+      # After the bills, which say which explanations are ours. From a web page, so it can fail when the API doesn't.
+      - name: Refresh the vote explanations
+        id: explanations
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: python3 tools/vote_explanations.py
       # No [skip ci]: a push with the deploy key starts the site build, so the site shows the new status.
-      # A refresh that failed wrote nothing, so adding both folders is safe.
-      - name: Commit the legislators and the bills' status
-        if: ${{ !cancelled() && (steps.people.outcome == 'success' || steps.bills.outcome == 'success') }}
+      # A refresh that failed wrote nothing, so adding them all is safe.
+      - name: Commit the legislators, the bills' status and the vote explanations
+        if: ${{ !cancelled() && (steps.people.outcome == 'success' || steps.bills.outcome == 'success' || steps.explanations.outcome == 'success') }}
         run: |
           git config user.name "watch-sources bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add analysis/data/bills/ analysis/data/legislature/
+          git add analysis/data/bills/ analysis/data/legislature/ analysis/data/vote_explanations.json
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
           git commit -q -m "legislature: bills and members refreshed $(TZ=America/Los_Angeles date +%F)"
           # --autostash: if the digest failed, watch/seen.txt is changed but not committed
@@ -123,6 +130,11 @@ jobs:
         if: ${{ !cancelled() && steps.bills.outcome == 'failure' }}
         run: |
           echo "::error::Bill status not refreshed, so the site keeps the last good data and its date. The Refresh step log says why (RUNBOOK, \"Bill status\")."
+          exit 1
+      - name: Fail if the vote explanations couldn't be refreshed
+        if: ${{ !cancelled() && steps.explanations.outcome == 'failure' }}
+        run: |
+          echo "::error::Vote explanations not refreshed, so the site keeps the last good list. The Refresh step log says why (RUNBOOK, \"Bill status\")."
           exit 1
       - name: Fail if a feed couldn't be read
         if: ${{ !cancelled() && steps.watch.outcome == 'failure' }}

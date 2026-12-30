@@ -134,6 +134,13 @@ Education committee posts that would do something specific about K-12 schools, c
 - **Floor votes** are every roll call of the full House or Senate on a listed bill, motions included. A legislator's page shows
   their last yes or no on each bill itself (or that they were absent or excused, if they never voted), and leaves out votes on motions.
   The same table has each of their committee votes, and marks the bills they carried, read from "Carried by ..." in the history.
+- **Vote explanations** are the documents legislators file to explain a vote. After the bills, the same Action rewrites
+  `analysis/data/vote_explanations.json` (`tools/vote_explanations.py`) from
+  [the Legislature's list](https://www.oregonlegislature.gov/pcive/forms/cc.aspx), for every bill in every session's file. A
+  new one shows on its bill's page after that evening's push, and as a notice on the run. The tool can run at any hour, as it
+  doesn't use the API. After adding a past session, run it on the same PR. A red run at "Fail if the vote explanations
+  couldn't be refreshed" means the list didn't answer (the next run retries) or its page changed: compare `list_url` and
+  the patterns in the tool with the page's source.
 - **A note on a bill** (`analysis/bill_notes.csv`: mechanisms, school funding; RESEARCH.md, "Bills") needs its bill in the
   generated file first, or `make check` fails. For a bill that isn't there, add an `include` row to `tools/olis_bill_list.csv`
   and let the evening's run add it, or refresh a past session with `--session` on the same PR, then write the note.
