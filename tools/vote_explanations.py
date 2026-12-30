@@ -31,7 +31,7 @@ OUT = os.path.join(ANALYSIS, "data", "vote_explanations.json")
 KIND = "Vote Explanation"  # the list also has potential conflicts of interest
 # the site leaves the rows out of its answer to an agent that starts "Mozilla/5.0", so ours goes without it
 AGENT = re.sub(r"^Mozilla/5\.0 \(compatible; (.*)\)$", r"\1", UA)
-ROW_RE = re.compile(r'<tr class="(?:ms-alternating)?">(.*?)</tr>', re.DOTALL)
+ROW_RE = re.compile(r'<tr class="[^"]*">(.*?)</tr>', re.DOTALL)  # any class: a restyled row stops the run
 CELL_RE = re.compile(r'<td class="ms-vb2">(.*?)</td>', re.DOTALL)
 LINK_RE = re.compile(r'href="(https://www\.oregonlegislature\.gov/pcive/[^"]+)"')
 

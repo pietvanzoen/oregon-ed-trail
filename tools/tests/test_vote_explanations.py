@@ -63,6 +63,7 @@ class ParseRowsTest(unittest.TestCase):
             good.replace("4/5/2027", "soon"),
             good.replace('<td class="ms-vb2">SB9</td>', ""),
             good.replace("href=", "data-was="),
+            good.replace('class="ms-vb2"', 'class="new"').replace('<tr class=""', '<tr class="new"'),
         ):
             with self.subTest(bad), self.assertRaises(ValueError):
                 parse_rows(page(bad), "2027R1")

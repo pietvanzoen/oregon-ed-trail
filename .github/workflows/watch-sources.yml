@@ -4,7 +4,7 @@ name: watch-sources
 # watch/feeds.csv and archived documents whose text changed in the weekly refresh (tools/watch_sources.py), adds them to the open
 # `watch-digest` issue (or opens one), and commits watch/seen.txt. Triage of the digest happens in a separate
 # session (RUNBOOK, "Watched feeds"). Then refreshes the legislators and committees in analysis/data/legislature/ (tools/olis_people.py;
-# RUNBOOK, "Legislators and committees") the session's file in analysis/data/bills/, where each education bill stands
+# RUNBOOK, "Legislators and committees"), the session's file in analysis/data/bills/, where each education bill stands
 # (tools/olis_bills.py; RUNBOOK, "Bill status"), and the vote explanations filed on those bills
 # (tools/vote_explanations.py), and pushes them to main without review. Runs on GitHub's runners because
 # cloud sandboxes usually can't reach oregon.gov or oregonlegislature.gov.

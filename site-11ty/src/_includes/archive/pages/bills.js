@@ -447,10 +447,11 @@ function renderVotes(p, session, votes) {
 // The Legislature's list writes a submitter as "Senator Janeen Sollman"; one we can't match to a member has no link
 function renderExplanations(p, session, rows) {
   const li = rows.map(({ submitter, date, url }) => {
-    const short = submitter.replace(/^Representative /, "Rep. ").replace(/^Senator /, "Sen. ");
-    const person = p.ctx.people.find((x) => x.name === submitter.replace(/^(Representative|Senator) /, ""));
+    const [, title, name] = submitter.match(/^(Rep|Sen)\w* (.+)$/) || [];
+    const short = title ? `${title}. ${name}` : submitter;
+    const person = p.ctx.people.find((x) => x.name === name);
     // a member can change chambers during a session, and then has a seat in each
-    const seat = person?.seats.find((s) => s.session === session && s.label.startsWith(short.slice(0, 3)));
+    const seat = person?.seats.find((s) => s.session === session && s.label.startsWith(title));
     const by = `<span class="vh"> by ${escapeHtml(short)}</span>`;
     return `<li>${seat ? renderMember(p, session, seat.label) : escapeHtml(short)}: <a href="${escapeHtml(url)}">Explanation filed ${formatApDate(date)}${by}</a></li>`;
   });
