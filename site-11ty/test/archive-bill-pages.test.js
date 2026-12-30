@@ -347,7 +347,14 @@ describe("bill pages: what a bill's records and ours add", () => {
     assert.ok(p.body.includes('data-card="person:ruiz">Rep. Ricki Ruiz</a>')); // the title they had in that session
   });
   it("links the committees we have a page for by the Legislature's name", () => {
-    const committees = [{ code: "HED", name: "House Committee on Education", url: "/committees/house-education/" }];
+    const committees = [
+      {
+        code: "HED",
+        short: "House Education",
+        name: "House Committee on Education",
+        url: "/committees/house-education/",
+      },
+    ];
     const entities = { "committee:HED": { title: "House Education Committee", lines: [] } };
     const p = build({ ...ctx, quotes: [], committees, entities })["/bills/2025/hb-1/"];
     const link = '<a href="/committees/house-education/" data-card="committee:HED">House Committee on Education</a>';
@@ -407,32 +414,51 @@ describe("bill pages: what a bill's records and ours add", () => {
     );
     assert.deepEqual(tags, { 1: "ways-means", 2: "funding", 3: "funding ways-means", 4: "house" });
   });
-  it("lists the session's sponsors by last name with their bills, chief or not, and marks each bill's row", () => {
+  it("offers one committee or one sponsor, chief or not, each with its bills, and marks each bill's row", () => {
     const seats = (label) => [{ session: "2025R1", label }];
     const people = [
       { id: "ruiz", name: "Ricki Ruiz", seats: seats("Rep Ruiz") },
       { id: "dee", name: "Zoe Dee", seats: seats("Sen Dee") },
       { id: "wright", name: "Boomer Wright", seats: seats("Rep Wright") }, // sponsored nothing
     ];
+    const committees = [
+      { code: "JWM", short: "Ways and Means Committee", url: "/committees/ways-and-means/" },
+      { code: "HED", short: "House Education Committee", url: "/committees/house-education/" },
+      { code: "SED", short: "Senate Education Committee", url: "/committees/senate-education/" }, // got nothing
+    ];
+    const cards = [
+      ...people.map((p) => [`person:${p.id}`, { title: p.name, url: "/", lines: [] }]),
+      ...committees.map((c) => [`committee:${c.code}`, { title: c.short, url: c.url, lines: [] }]),
+    ];
+    const sent = (...names) => names.map((n) => ({ date: "2025-03-01", chamber: "H", text: `Referred to ${n}.` }));
     const bills = [
-      bill({ sponsors: { chief: ["Rep Ruiz"], regular: ["Sen Dee"] } }),
-      bill({ bill: "HB2", sponsors: { chief: ["House Committee on Education"], regular: ["Rep Ruiz"] } }),
-      bill({ bill: "HB3" }),
+      bill({ sponsors: { chief: ["Rep Ruiz"], regular: ["Sen Dee"] }, history: sent("Education", "Ways and Means") }),
+      bill({
+        bill: "HB2",
+        sponsors: { chief: ["House Committee on Education"], regular: ["Rep Ruiz"] },
+        history: sent("Education"),
+      }),
+      bill({ bill: "HB3", history: [] }),
     ];
     const billFiles = { "2025R1.json": { session: "2025R1", refreshed: "2025-12-25", bills } };
-    const entities = Object.fromEntries(people.map((p) => [`person:${p.id}`, { title: p.name, url: "/", lines: [] }]));
-    const list = build({ people, entities, billFiles })["/bills/2025/"].body;
+    const list = build({ people, committees, entities: Object.fromEntries(cards), billFiles })["/bills/2025/"].body;
     assert.deepEqual(
       [...list.matchAll(/<option value="(.*?)">(.*?)<\/option>/g)].map((m) => [m[1], m[2]]),
       [
-        ["", "Any legislator"],
-        ["dee", "Zoe Dee (1)"],
-        ["ruiz", "Ricki Ruiz (2)"],
+        ["", "Any"],
+        ["committee=ways-and-means", "Ways and Means (1)"],
+        ["committee=house-education", "House Education (2)"],
+        ["sponsor=dee", "Zoe Dee (1)"],
+        ["sponsor=ruiz", "Ricki Ruiz (2)"],
       ],
     );
-    const sponsors = [...list.matchAll(/data-tags="(.*?)".*?hb-(\d)\//g)].map((m) => [m[2], m[1].match(/by-\w+/g)]);
-    assert.deepEqual(Object.fromEntries(sponsors), { 1: ["by-ruiz", "by-dee"], 2: ["by-ruiz"], 3: null });
-    assert.doesNotMatch(build()["/bills/2025/"].body, /<select/); // no legislator sponsored a bill
+    const picks = [...list.matchAll(/data-tags="(.*?)".*?hb-(\d)\//g)].map((m) => [m[2], m[1].match(/\S+=\S+/g)]);
+    assert.deepEqual(Object.fromEntries(picks), {
+      1: ["committee=ways-and-means", "committee=house-education", "sponsor=ruiz", "sponsor=dee"],
+      2: ["committee=house-education", "sponsor=ruiz"],
+      3: null,
+    });
+    assert.doesNotMatch(build()["/bills/2025/"].body, /<select/); // nothing to choose
   });
   it("throws on a quote tagged with a bill that isn't on a list", () =>
     assert.throws(() => build({ quotes: [{ ...quote, bills: ["2025R1-HB9"] }] }), /2025R1-HB9: no such bill/));

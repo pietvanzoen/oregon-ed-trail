@@ -93,7 +93,7 @@ const STATES = [
     BILLS_2025,
     "bills, one legislator's",
     async (p) => {
-      await p.selectOption("#bill-by", "ruiz");
+      await p.selectOption("#bill-by", "sponsor=ruiz");
       await p.locator("#bill-n", { hasText: "of" }).waitFor();
     },
   ],

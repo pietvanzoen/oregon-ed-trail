@@ -15,7 +15,7 @@ import { countText } from "./list-core.js";
   const box = document.querySelector(".bill-filter");
   if (!box) return;
   const input = box.querySelector("input");
-  const sponsor = box.querySelector("select"); // none on a list with no legislator as sponsor
+  const pick = box.querySelector("select"); // a committee or a sponsor; none on a list with neither
   const count = document.getElementById("bill-n");
   const filters = [...box.querySelectorAll("[data-filter]")];
   const none = box.querySelector(".bill-none");
@@ -46,7 +46,7 @@ import { countText } from "./list-core.js";
 
   function update() {
     const on = filters.filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.dataset.filter);
-    if (sponsor?.value) on.push(`by-${sponsor.value}`);
+    if (pick?.value) on.push(pick.value);
     const shown = filterBillRows(rows, input.value, on);
     const hits = new Set(items.filter((_, i) => shown[i]));
     for (const g of groups) {
@@ -84,12 +84,12 @@ import { countText } from "./list-core.js";
     count.textContent = countText(hits.size, items.length, filtered);
   }
 
-  // the address keeps ?show= only while its filter is the reader's choice, and always the sponsor chosen, so a copied
+  // the address keeps ?show= only while its filter is the reader's choice, and always the menu's choice, so a copied
   // section link opens what they see
   const linked = new URLSearchParams(location.search);
-  let show = linked.get("show");
+  let show = filters.find((b) => b.dataset.filter === linked.get("show"))?.dataset.filter;
   function setAddress() {
-    const query = formatListQuery({ show, sponsor: sponsor?.value });
+    const query = formatListQuery(show, pick?.value);
     history.replaceState(null, "", location.pathname + query + location.hash);
   }
   function dropShow() {
@@ -107,13 +107,13 @@ import { countText } from "./list-core.js";
       dropShow();
       update();
     });
-  sponsor?.addEventListener("change", () => {
+  pick?.addEventListener("change", () => {
     setAddress();
     update();
   });
   none.querySelector("button").addEventListener("click", () => {
     input.value = "";
-    if (sponsor) sponsor.value = "";
+    if (pick) pick.value = "";
     for (const b of filters) b.setAttribute("aria-pressed", "false");
     dropShow();
     update();
@@ -140,8 +140,11 @@ import { countText } from "./list-core.js";
 
   // a link from the sessions page can turn a filter on: ?show=funding
   filters.find((b) => b.dataset.filter === show)?.setAttribute("aria-pressed", "true");
-  // and a shared link can choose a sponsor: ?sponsor=ruiz, unless they have no bills on this list
-  const chosen = [...(sponsor?.options || [])].find((o) => o.value === linked.get("sponsor"));
+  // and a shared link can make the menu's choice: ?sponsor=ruiz, unless this list has none of their bills
+  const chosen = [...(pick?.options || [])].find((o) => {
+    const [key, value] = o.value.split("=");
+    return value && linked.get(key) === value;
+  });
   if (chosen) chosen.selected = true;
   box.hidden = false;
   update();

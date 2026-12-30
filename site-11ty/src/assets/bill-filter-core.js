@@ -52,10 +52,11 @@ export function computeGroupView(hits, open) {
   return { states, count, hasMore: count > SHOWN };
 }
 
-// The bills list's address after its path: the filter a link turned on and the sponsor chosen, if any
-export function formatListQuery({ show, sponsor }) {
-  const on = Object.entries({ show, sponsor }).filter(([, value]) => value);
-  return on.length ? `?${new URLSearchParams(on)}` : "";
+// The bills list's address after its path: the filter a link turned on and the menu's choice, such as
+// "sponsor=ruiz", if any
+export function formatListQuery(show, pick) {
+  const on = [show && `show=${show}`, pick].filter(Boolean);
+  return on.length ? `?${on.join("&")}` : "";
 }
 
 export function formatShowAll(n, open) {
