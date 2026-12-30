@@ -24,10 +24,11 @@ Revenue reform is a subject Sanchez stressed at a May 2026 school funding forum 
   House voted on them [SRC:legislature/olis/2025R1/api_2025r1_history_budget_bills.json]
   [SRC:legislature/olis/2025R1/api_sb141_history.json].
 
-Analysis: Sanchez's reason for not using the Education Stability Fund, a state reserve, in 2026 was partly timing. At the
-forum Sanchez saw no reason to use it that year. Sanchez cautioned against relying on one-time dollars, and said worse years
-were coming as the federal law H.R. 1 shifts social-service costs to the state in 2027-29 and 2029-31
-[NEWS:NEWS-20260510-wweek-1].
+Analysis: Sanchez's case against using the Education Stability Fund, a state reserve, in 2026 leaves room for using it
+later. At the forum Sanchez saw no reason to use it that year, because worse years were coming. The federal law H.R. 1,
+Sanchez said, would leave the state paying hundreds of millions of dollars, possibly more than $1 billion, for social
+services in 2027-29 and 2029-31. Sanchez warned of a real possibility that the Legislature would have to look to the fund
+in those years [NEWS:NEWS-20260510-wweek-1].
 
-The 2027 Legislature will write the budget for the first of those periods. We don't have a
-statement from Sanchez on using the reserve then.
+Sanchez also cautioned against relying on one-time dollars, citing COVID-19 recovery money spent on routine expenses
+[NEWS:NEWS-20260510-wweek-1].
