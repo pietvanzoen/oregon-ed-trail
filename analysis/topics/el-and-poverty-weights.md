@@ -51,9 +51,9 @@ reported three findings that point the same way:
 - State and local spending per student barely moved with district Census child poverty in 2022-23 (a correlation of
   0.005) [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.20], and AIR concluded that the distribution "is not
   progressive enough with regards to student needs" [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.47].
-- AIR estimated that in 2022-23, districts in the fifth with the least economic need would have needed $2,702 more
-  per student from state and local sources, on average, to reach its target, and those in the neediest fifth $7,992
-  more [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.42]. The target is one standard deviation above
+- AIR sorted districts into five groups by economic need. In 2022-23, the group with the least need would have needed
+  $2,702 more per student from state and local sources, on average, to reach its target. The group with the most need
+  would have needed $7,992 more [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.42]. The target is one standard deviation above
   Oregon's average outcomes [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.36].
 - Its companion report found Oregon's state and local funding regressive by poverty since 2013-14 on one national
   measure, meaning higher-poverty districts got less per student on average [SRC:legislature/lpro/2024-10_air_funding-alternatives.pdf p.34].
