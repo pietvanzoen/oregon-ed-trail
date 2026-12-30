@@ -49,8 +49,7 @@ function renderMainAttrs(aside, wide, search) {
   return `class="${aside ? "grid" : wide ? "" : "narrow"}"${search ? ` data-pagefind-body data-pagefind-filter="kind:${search.kind}" data-pagefind-meta="line[data-line]" data-line="${escapeHtml(search.line)}"` : ""}`;
 }
 
-// Links each h2 and h3 with an id to itself. Last, so the build's other steps read plain headings; one that holds a
-// link or button already can't be a link too. heading-links.js adds the copy button
+// Runs last, so the build's other steps read plain headings; one that holds a link or button can't be a link too
 function renderHeadingLinks(html) {
   return html.replace(/<(h[23])\b([^>]*? id="([^"]+)"[^>]*)>([\s\S]*?)<\/\1>/g, (heading, tag, attrs, id, inner) =>
     /<(a|button)\b/.test(inner) ? heading : `<${tag}${attrs}><a class="h-text" href="#${id}">${inner}</a></${tag}>`,

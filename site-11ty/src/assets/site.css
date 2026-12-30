@@ -757,7 +757,7 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 .bill-filter .list-filter{margin:0 0 14px}.bill-q-box{position:relative;width:18em;max-width:100%}.bill-q-box .i{position:absolute;left:12px;top:50%;translate:0 -50%;width:20px;height:20px;color:var(--muted);pointer-events:none}.bill-filter input{width:100%;padding-left:40px}
 @media(max-width:640px){.bill-q-box{width:100%}}@media(max-width:360px){.bill-q-box .i{display:none}.bill-filter input{padding-left:8px}}
 .bill-filter input::placeholder{color:var(--muted);font-size:16px;opacity:1}main.grid article .bill-filter ul{max-width:none;margin-bottom:12px}.bill-filter .list-filter-n{margin:0 0 18px}.bill-filter .list-filter-n:empty{margin:0}.bill-none:not([hidden]){display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 24px}.bill-none .btn-2{background:var(--white)}
-.bill-group{scroll-margin-top:12px}.bill-group>h2:not(:has(>.h-text)),.bill-group>h2>.h-text{flex-wrap:wrap}.bill-group .box-note{max-width:46rem}
+.bill-group{scroll-margin-top:12px}.bill-group>h2>.h-text{flex-wrap:wrap}.bill-group .box-note{max-width:46rem}
 .bill-count{background:var(--ground);border-radius:999px;padding:2px 12px;font-size:16px}
 main article .bill-list{list-style:none;padding:0;margin:0;max-width:none}
 .bill-row{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:4px 24px;align-items:start;border-top:1px solid var(--line);padding:16px 0;margin:0}
