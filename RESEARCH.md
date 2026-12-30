@@ -77,6 +77,7 @@ erDiagram
     GLOSSARY_TERM { file csv "analysis/glossary.csv: defines words" }
     MECHANISM { file csv "analysis/mechanisms.csv: id, name, kind, set_by, baseline, term, page" }
     BILL { file json "analysis/data/bills/*.json: one per session, each bill's status, sponsors and votes, by tools/olis_bills.py" }
+    VOTE_EXPLANATION { file json "analysis/data/vote_explanations.json, by tools/vote_explanations.py: who, when and the link" }
     BILL_NOTE { file csv "analysis/bill_notes.csv, by hand: mechanisms, school_funding" }
     BILL_DRAFT { file csv "analysis/data/bill_drafts.csv, by hand: drafts (LCs) of a session with no bills yet" }
     BILL_TEXT { file md "analysis/bills/*.md: our text on a funding bill, for its page" }
@@ -103,6 +104,8 @@ erDiagram
     BILL_DRAFT ||--|{ CITATION : "source column"
     BILL |o--o| BILL_DRAFT : "draft number, lc"
     BILL ||--o| BILL_NOTE : "same id"
+    BILL ||--o{ VOTE_EXPLANATION : "bill id"
+    LEGISLATOR |o--o{ VOTE_EXPLANATION : "filed, by name"
     BILL ||--o| BILL_TEXT : "same id"
     BILL_TEXT ||--|{ CITATION : carries
     QUOTE }o--o{ BILL : "bills list, by id"
@@ -230,6 +233,10 @@ Means' Education subcommittee, plus the bills with a note, then a reviewed inclu
 `tools/olis_bill_list.csv` (in: school bills sent to other committees and revenue bills that change a listed mechanism,
 such as a repeal of the Corporate Activity Tax but not an exemption for one industry; out: higher education and other
 agencies' bills) where each entry records its reason.
+
+**`analysis/data/vote_explanations.json`** is generated too, one row per document a legislator filed to explain a vote on
+one of those bills: `bill`, `submitter` and `date` as the Legislature lists them, and `url`. It isn't in the API
+(`adr/20261230-1958-vote-explanations-from-the-legislatures-page.md`).
 
 **`analysis/bill_notes.csv`** is ours: `id, mechanisms, school_funding, source`
 
