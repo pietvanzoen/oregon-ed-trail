@@ -67,6 +67,9 @@ white rounded square with a dotted trail in blue ending in a gold dot (see the m
   or order) and trigger (an economic trigger), first on the Education Stability Fund diagram; bill (a bill), hearing (a public hearing), committee (a committee's work session and vote) and law (an Oregon Laws chapter), first on the How a bill moves diagram; stop (a solid grey octagon before each flow stop line, where a path stops; one page, and grey so it doesn't read as a warning, both kept at the maintainer's request; also on the bills tracker's steps and group heading, and in a stopped bill's status label, white on grey); conferees (members of both chambers in a conference committee), onward (passed both chambers) and clock (past a deadline), on the bills tracker's steps, its group headings and each bill's status label; conferees is also on the How a bill becomes law diagram; up, down, diff and divide (calculator only, always with a signed
   number and its word); reset, send and download (the calculator's Back to current law, Share and CSV buttons, added at the
   maintainer's request on one page); tool (the Tools group, in the header menu); search, chevron and close (controls).
+- **A control that shows more on the same page is a `<details>` with the browser's arrow**, in plain text (`.read-more`, `.past-box`). It isn't blue or
+  underlined: that is how a link to another page looks. The arrow stays when it is open, so the reader can close it.
+  The exception is the bill tracker list, whose "Show all" is a grey button because the filters change what it counts.
 - **No icon marks a stance, a rating or a judgement**: no ticks, crosses, warning signs, stars, scales or targets,
   and never red and green. Direction arrows are blue (more) and orange (less).
 - **Not icons:** navigation (except the top level of the header menu: guide, tool, topic and person), units ($ and % are their own symbols), venues, stances and promise ratings stay text;

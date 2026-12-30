@@ -444,10 +444,8 @@ table.viz-rows{display:block;margin:0 0 10px;font-size:14px;line-height:1.25}
 .update .up-date{font-size:14px;color:var(--muted);margin:0}
 .sec-more{font-size:16px;margin:12px 0 0}
 .read-more{margin-top:12px;font-size:16px}
-.read-more summary{cursor:pointer;color:var(--blue);text-decoration:underline;display:inline-flex;align-items:center;min-height:44px}
+.read-more summary{cursor:pointer;padding:10px 0;line-height:24px;font-weight:600} /* 44px target; the browser's arrow says it opens here */
 .read-more summary:focus-visible{outline:3px solid var(--ink);background:var(--focus);color:var(--ink)}
-.read-more[open] summary{margin-bottom:8px}
-.side-box .read-more[open]{margin-top:-8px}.side-box .read-more[open] summary{display:none} /* opened, the rest continues the list */
 
 /* search page */
 .search-page{margin-bottom:12px}
