@@ -1,6 +1,6 @@
 # Flow diagrams keep the picture at every width; phone readers zoom
 
-Status: accepted (2026-12-30). Supersedes
+Status: accepted (2026-12-30, PR #678). Supersedes
 [20261229-1240-embedded-flow-text-version-on-phones.md](20261229-1240-embedded-flow-text-version-on-phones.md)
 
 ## Context
