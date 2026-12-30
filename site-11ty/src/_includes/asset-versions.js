@@ -1,15 +1,11 @@
 // pattern: functional core
-// A version, made from a file's contents, on the address of each file in /assets/ ("site.css?v=3f9a1c0b"). Browsers keep a
-// file for ten minutes, so without it a page from a new deploy can run with the last one's stylesheet or scripts
-// (adr/20261230-2030-version-on-asset-addresses.md). eleventy.config.js reads and writes the files.
+// Without a version, a new page can run with a saved old stylesheet or script (adr/20261230-2030-version-on-asset-addresses.md)
 import { createHash } from "node:crypto";
 
-// A script loading another, with or without names. shortcut: not a call, `import("./x.js")`, which only type comments
-// use; the test on the site's own scripts fails when one slips past
+// shortcut: not `import("./x.js")`, which only type comments use; the test on the site's own scripts catches a new one
 const IMPORT = /\b(from|import) "\.\/([^"]+)"/g;
 
-// { name: { text, version } } for { name: text }. A script's version covers the scripts it loads, whose versions are
-// written into its text
+// { name: { text, version } } from { name: text }: a script's version covers the scripts it loads
 export function buildAssetVersions(files) {
   const out = {};
   const add = (name, path) => {
@@ -28,7 +24,7 @@ export function buildAssetVersions(files) {
   return out;
 }
 
-// A page's links to /assets/, each with its file's version
+// shortcut: only href="" and src=""; a srcset, or a url() in site.css, would keep a plain address, so add it here first
 export function patchAssetLinks(html, assets) {
   return html.replace(/\b(href|src)="\/assets\/([^"?#]+)"/g, (_, attr, name) => {
     if (!assets[name]) throw new Error(`No file for /assets/${name}`);

@@ -35,7 +35,8 @@ export default function (cfg) {
   let assets = null;
   cfg.on("eleventy.before", ({ runMode }) => {
     if (runMode !== "build") return;
-    const read = (f) => [f, fs.readFileSync(path.join("src/assets", f), "utf8")];
+    // latin1 keeps every byte, so an image's version is as exact as a script's
+    const read = (f) => [f, fs.readFileSync(path.join("src/assets", f), "latin1")];
     assets = buildAssetVersions(Object.fromEntries(findFiles("src/assets").map(read)));
   });
   cfg.addTransform("version-assets", function (html) {
@@ -55,7 +56,7 @@ export default function (cfg) {
   cfg.on("eleventy.after", async ({ dir }) => {
     const out = dir.output;
     for (const [name, { text }] of Object.entries(assets || {}))
-      if (name.endsWith(".js")) fs.writeFileSync(path.join(out, "assets", name), text);
+      if (name.endsWith(".js")) fs.writeFileSync(path.join(out, "assets", name), text, "latin1");
     const files = findFiles(out);
     const pages = files
       .filter((f) => f.endsWith(".html"))

@@ -27,9 +27,9 @@ Eleventy builds every page from the archive's own files: `analysis/` and `source
   and Umami analytics. `src/*.11ty.js` are the templates; `src/assets/` the CSS and scripts. `heading-links.js`, on every page, copies a section's link when its heading's button is clicked; `layout.js` writes the button and links the heading to itself.
   It also points the section's `aria-labelledby` at `<id>-text`, so a script finds a section by its heading's id, not by that attribute.
 - `src/_includes/asset-versions.js` puts a version, made from the file's contents, on every link to `/assets/` and on the scripts that scripts load, so a
-  new page never runs with a saved copy of an old stylesheet or script. Write the plain address (`/assets/site.css`, `./list-core.js`); the build adds the rest
+  new page never runs with a saved copy of an old stylesheet or script. Write the plain address (`/assets/site.css`, `./list-core.js`); the build adds the rest, but not `--serve`
   (`adr/20261230-2030-version-on-asset-addresses.md`).
-- The build fails on a broken internal link, a link to a `#section` its page doesn't have (`findBrokenAnchors`), an unknown `[[id]]` or an indexable page with no meta description or with a title or description another page uses (`eleventy.config.js` reads the built pages and runs the checks in `src/_includes/site-checks.js`), then Pagefind indexes
+- The build fails on a broken internal link, a link or import of a file that isn't in `src/assets/`, a link to a `#section` its page doesn't have (`findBrokenAnchors`), an unknown `[[id]]` or an indexable page with no meta description or with a title or description another page uses (`eleventy.config.js` reads the built pages and runs the checks in `src/_includes/site-checks.js`), then Pagefind indexes
   guide, topic, person, glossary and bill pages for search.
 - The bills tracker is at `/bills/` (`adr/20261226-1256-bills-tracker-pages.md`): `src/_includes/archive/bills.js` works out
   each bill's step, its four progress marks and "what's next" from `analysis/data/bills/<session>.json`, and

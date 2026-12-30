@@ -11,7 +11,7 @@ page, or a new script loading an old helper, could break the search or the calcu
 ## Decision
 `asset-versions.js` adds `?v=` and eight characters of the file's SHA-256 to every `/assets/` link in the built pages and to
 every script a script loads. A script's version covers the scripts it loads. The files keep their names. `eleventy --serve`
-skips it. One gap stays: a page saved before a deploy can still load a newer file, because the host ignores the query.
+skips it. Pagefind's own files in `/pagefind/` are left out: they come from the library. One gap stays: a page saved before a deploy can still load a newer file, because the host ignores the query.
 
 ## Options weighed
 - **A version per file, in the query (chosen):** a file is downloaded again only when it changes. About 35 lines, no dependency.
