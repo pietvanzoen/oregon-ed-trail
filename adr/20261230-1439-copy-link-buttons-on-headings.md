@@ -1,6 +1,6 @@
 # Section headings get a copy-link button, added by a page script
 
-Status: accepted (2026-12-30)
+Status: accepted (2026-12-30, PR #675)
 
 ## Context
 Every section heading has an id, but a reader could get its address only from "On this page" or the page source. The
