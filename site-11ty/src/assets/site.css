@@ -777,5 +777,4 @@ main article .person-list{list-style:none;padding:0;margin:0;max-width:none}.per
 .person-row[hidden],.person-group[hidden],#view-who[hidden],#view-all[hidden]{display:none}
 @media(min-width:760px){.person-row{display:grid;grid-template:auto 1fr/minmax(0,1fr) minmax(0,1.3fr);gap:0 24px}.person-name{grid-area:1/1}.person-line{grid-area:2/1}.person-role{grid-area:1/2/3/3;align-self:center}}
 .person-group{margin-bottom:24px}.person-group .bill-count{flex:none}.person-filter #person-q{width:100%;padding-left:40px}#person-n:empty{margin:0}
-.past-box{border:1px solid var(--line);border-radius:10px;background:var(--white);padding:0 16px;margin:16px 0 0}.past-box summary{cursor:pointer;padding:10px 0;line-height:24px;font-weight:600}.past-box summary:focus-visible{outline:3px solid var(--ink);background:var(--focus);color:var(--ink)}
 @media print{.person-filter,.person-views{display:none}}

@@ -83,10 +83,10 @@ function renderMembers(ctx, p, { sessions }) {
   return (
     `<h2>Members in the ${formatSession(now.session)}</h2><p>${formatMakeup(now.members)}.</p>` +
     (rest.length > FEW
-      ? `${rows(leads)}<details class="past-box"><summary>The other ${rest.length} members</summary>${rows(rest)}</details>`
+      ? `${rows(leads)}<details class="read-more"><summary>The other ${rest.length} members</summary>${rows(rest)}</details>`
       : rows(now.members)) +
     (past.length
-      ? `<details class="past-box"><summary>Earlier members since 2023 (${past.length})</summary>${renderPersonList(past)}</details>`
+      ? `<details class="read-more"><summary>Earlier members since 2023 (${past.length})</summary>${renderPersonList(past)}</details>`
       : "")
   );
 }

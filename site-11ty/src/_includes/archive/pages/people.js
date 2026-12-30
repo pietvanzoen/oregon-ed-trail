@@ -73,7 +73,7 @@ export function renderSeats(ctx, p, person) {
   const shown = seats.slice(person.former ? last : 0, last + 1);
   const before = seats.slice(last + 1);
   const past = before.length
-    ? `<details class="past-box"><summary>Earlier sessions since 2023 (${before.length})</summary>${before.map(renderSeat).join("")}</details>`
+    ? `<details class="read-more"><summary>Earlier sessions since 2023 (${before.length})</summary>${before.map(renderSeat).join("")}</details>`
     : "";
   return `<h2>Seat and committees</h2>${shown.map(renderSeat).join("")}${past}`;
 }
@@ -117,7 +117,7 @@ function renderDeciders(ctx, p) {
       (lead || person.noted ? first : rest).push(renderPersonRow(ctx, p, person, { line: formatSeat(seat), role }));
     }
     const more = rest.length
-      ? `<details class="past-box"><summary>The other ${rest.length === 1 ? "member" : `${rest.length} members`}</summary>${renderPersonList(rest)}</details>`
+      ? `<details class="read-more"><summary>The other ${rest.length === 1 ? "member" : `${rest.length} members`}</summary>${renderPersonList(rest)}</details>`
       : "";
     p.card(`committee:${code}`, ctx.entities[`committee:${code}`]);
     const heading = `<a href="${url}" data-card="committee:${code}">${escapeHtml(short)}</a>`;
