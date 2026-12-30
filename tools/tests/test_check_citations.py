@@ -79,6 +79,9 @@ class CheckCitations(ArchiveTest):
         assert warned(f"{rows}C,Tip,SB 6 did it,{src},extra\n", "analysis/glossary.csv")[1:] == [
             ("analysis/glossary.csv:4", "SB 6")
         ]
+        os.remove(os.path.join(self.root, "analysis/glossary.csv"))
+        rows = f"committee,what_it_does,source\nHED,SB 5 (2025),{src}\nSED,SB 5,{src}\n"
+        assert warned(rows, "analysis/committee_notes.csv") == [("analysis/committee_notes.csv:3", "SB 5")]
 
     def test_people_and_positions(self):
         # people_notes.csv area must be on the member page it cites (zero-width spaces ignored; no page, no check);

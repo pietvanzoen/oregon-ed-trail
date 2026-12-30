@@ -56,7 +56,7 @@ no one sets, such as inflation or enrollment, stay as data in their topics.
 | Proposal | A concrete change to a mechanism, who made it, its formality | PPS: $500M to buy down PERS rates statewide | `analysis/proposals.csv` |
 | Bill | A bill that changes a mechanism, with its sponsors and status | HB 2953 (2025), the special education cap | `analysis/bills.csv` |
 | Position | One actor's dated, cited stance on a mechanism, proposal or bill | Lieber, May 2026: warned that one-time money for ongoing costs leaves a cliff | `analysis/positions.csv` |
-| Actor | A person or body with a role | Sen. Kate Lieber, Ways and Means co-chair | `analysis/people/people_notes.csv`; `analysis/data/legislature/` for a legislator's name, seats and committees; `analysis/people/<id>.md` |
+| Actor | A person or body with a role | Sen. Kate Lieber, Ways and Means co-chair | `analysis/people/people_notes.csv`; `analysis/data/legislature/` for a legislator's name, seats and committees; `analysis/people/<id>.md`; `analysis/committee_notes.csv` for what a committee does |
 | Question | What a reader needs to know to compare proposals | Could the stability fund pay down districts' PERS costs? | A research issue on GitHub |
 | Evidence | What sources say, what we calculated, our analysis | Fund rules, balances, PERS rates | `sources/`, `analysis/data/`, `analysis/derived/`, `analysis/topics/`, `analysis/people/` |
 
@@ -86,6 +86,7 @@ erDiagram
     LEGISLATIVE_MEMBERSHIP { file json "analysis/data/legislature/legislative_memberships.json: a seat in one session" }
     COMMITTEE { file json "analysis/data/legislature/committees.json" }
     COMMITTEE_MEMBERSHIP { file json "analysis/data/legislature/committee_memberships.json" }
+    COMMITTEE_NOTE { file csv "analysis/committee_notes.csv, by hand: a committee with a page" }
     QUOTE { file jsonl "analysis/people/quotes_all.jsonl" }
     VISUAL { file json "analysis/visuals/*.json" }
     GUIDE { file md "analysis/guides/*.md" }
@@ -131,6 +132,9 @@ erDiagram
     LEGISLATOR ||--o{ COMMITTEE_MEMBERSHIP : "sits on"
     COMMITTEE ||--o{ COMMITTEE_MEMBERSHIP : has
     COMMITTEE |o--o{ COMMITTEE : "parent of"
+    COMMITTEE ||--o| COMMITTEE_NOTE : "same code"
+    COMMITTEE_NOTE ||--|{ CITATION : "source column"
+    BILL_STATUS }o--o{ COMMITTEE : "sent to, read from its history"
     LEGISLATIVE_MEMBERSHIP ||--o{ BILL_STATUS : "sponsors and votes, by session and label"
     TOPIC }o--o{ GLOSSARY_TERM : uses
     GLOSSARY_TERM }o--o{ TOPIC : "explained by (topics column)"
@@ -143,8 +147,8 @@ erDiagram
 A generated file comes from the Legislature's API and is never edited; a `_notes` file is written by hand, joined to it
 by id, and never repeats one of its fields. Generated: `people`, both memberships, `committees`, `bills` (with
 sponsors, votes and the session inside each session's file) and `testimony`. By hand: the `_notes` files, `quotes`,
-`positions` and `organizations`. Built so far: `people`, both memberships, `committees` and `people_notes`. The PR that
-builds another part moves it to the diagram above.
+`positions` and `organizations`. Built so far: `people`, both memberships, `committees`, `people_notes` and
+`committee_notes`. The PR that builds another part moves it to the diagram above.
 
 ```mermaid
 erDiagram
@@ -346,7 +350,8 @@ issues to it in the order they should run, and agents take the first free one.
 | Start here (the home page) | `analysis/START.md` | A landing page with no figures: the guides first, then the main topics and what's new |
 | Guides (`/guides/`) | `analysis/guides/*.md`, placing each linked topic's `summary` | Walk a new reader through how the parts fit, step by step, each step linked to the topic with its evidence |
 | Topics | `analysis/topics/*.md`, plus the `positions.csv`, `proposals.csv` and `bills.csv` rows on each page's `mechanisms` | The evidence on one subject, and the dated stances, proposals and bills on it |
-| Who decides, and each person's page | `people_notes.csv`, `analysis/data/legislature/*.json`, `positions.csv`, `proposals.csv`, `analysis/people/*.md` | Roles, plus each person's dated stances and the proposals they made |
+| Who decides (`/people/`), with a page for every legislator since 2023 and everyone else with a role | `people_notes.csv`, `analysis/data/legislature/*.json`, `bill_status/`, `positions.csv`, `proposals.csv`, `analysis/people/*.md` | Roles, seats and committees, plus each person's dated stances, the proposals they made and the bills they sponsored |
+| Committees (`/committees/`), each with its own page | `committee_notes.csv`, `analysis/data/legislature/*.json`, `bill_status/` | What the committee does, who sits on it and the education bills sent to it |
 | What they've said, The numbers, Timeline, Glossary, Sources | as named | Reference |
 | Charts and diagrams (`/visuals/`), each with its own page | `analysis/visuals/*.json` | Show a comparison or a flow at a glance, embedded in any page; each visual's page gives its text version, notes and sources |
 | About | `website/about.md` | Who runs the site, how to read it, how to send a question |

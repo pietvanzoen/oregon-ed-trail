@@ -145,6 +145,8 @@ export function getSessionSlug(session) {
   return session.replace(/R1$/, "").toLowerCase();
 }
 export function formatSession(session) {
+  const year = Number(session.slice(0, 4));
+  if (session[4] === "I") return `${year}-${String(year + 1).slice(2)} interim`; // from one long session to the next
   const special = session.match(/^(\d{4})S(\d+)$/);
   return special ? `${special[1]} special session ${special[2]}` : `${session.slice(0, 4)} session`;
 }
@@ -208,13 +210,30 @@ export function formatPill(b, stages) {
   return b.status === "stopped" && isVetoed(b) ? "Vetoed" : STATUS[b.status].pill;
 }
 
-// An action that sent the bill to Ways and Means, now or before; "with subsequent referral to Ways and Means" only plans to
-export function isSentToWaysAndMeans(b) {
-  return b.history.some((a) =>
-    /^(First reading\. )?Referred to Ways and Means|^Motion to (re)?refer to (the )?(Committee on )?Ways and Means\b.*carried/.test(
-      a.text,
-    ),
+function buildReferralRegex(name) {
+  return new RegExp(
+    `^(First reading\\. )?Referred to ${name}\\b|^Motion to (re)?refer to (the )?(Committee on )?${name}\\b.*carried`,
   );
+}
+// How the Legislature's history says a bill went to each committee we have a page for: [the chamber, or null for a joint
+// committee, the action]. The House's committee is "P-12 Education" from 2027 [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3]
+const SENT_TO = {
+  JWM: [null, buildReferralRegex("Ways and Means")],
+  JWMED: [null, /^Assigned to Subcommittee On Education\b/i],
+  HED: ["H", buildReferralRegex("(P-12 )?Education")],
+  SED: ["S", buildReferralRegex("Education")],
+  JPEA: [null, buildReferralRegex("Public Education Appropriation")],
+  HREV: ["H", buildReferralRegex("Revenue")],
+  SFR: ["S", buildReferralRegex("Finance and Revenue")],
+};
+// An action that sent the bill to the committee, now or before; "with subsequent referral to Ways and Means" only plans to
+export function isSentTo(b, code) {
+  if (!SENT_TO[code]) throw new Error(`committee ${code}: add how a bill is sent to it to SENT_TO (bills.js)`);
+  const [chamber, action] = SENT_TO[code];
+  return b.history.some((a) => (!chamber || a.chamber === chamber) && action.test(a.text));
+}
+export function isSentToWaysAndMeans(b) {
+  return isSentTo(b, "JWM");
 }
 
 // How a bill ended, for its search description; the lasting facts only, as a search result can be weeks old
@@ -326,16 +345,9 @@ function parseMember(name) {
   const m = name.match(/^(Rep|Sen) (?:Speaker |President )?(.+?)(?: ([A-Z]{1,2}))?$/);
   return m && { office: m[1] === "Rep" ? "House" : "Senate", title: `${m[1]}.`, last: m[2], initials: m[3] || "" };
 }
-// The people_notes.csv row of that legislator. The API adds initials when two members of a chamber share a last name, so a
-// name without them must match a one-word first name: "Smith" isn't Sue Rieke Smith
-export function findMember(name, people) {
-  const m = parseMember(name);
-  if (!m) return undefined;
-  return people.find((p) => {
-    if (!p.office.startsWith(m.office) || !p.name.endsWith(` ${m.last}`)) return false;
-    const given = p.name.slice(0, -m.last.length - 1).split(" ");
-    return m.initials ? given.map((w) => w[0]).join("") === m.initials : given.length === 1;
-  });
+// The person a bill's sponsor or voter is. A name needs its session: "Sen Linthicum" is two people, years apart
+export function findMember(name, session, people) {
+  return people.find((p) => p.seats.some((s) => s.session === session && s.label === name));
 }
 export function formatMember(name) {
   const m = parseMember(name);
@@ -541,12 +553,14 @@ function buildVoteFacts(b, isPerson) {
   );
 }
 // The bills a legislator sponsored: { id, session, b, role, votes }, school funding bills first
-export function filterSponsoredBills(tracked, person, people) {
-  const isPerson = (name) => findMember(name, people)?.id === person.id;
-  const role = ({ chief, regular }) =>
+export function filterSponsoredBills(tracked, person) {
+  const role = ({ chief, regular }, isPerson) =>
     (chief.some(isPerson) && "Chief sponsor") || (regular.some(isPerson) && "Sponsor");
   return tracked
-    .map((t) => ({ ...t, role: role(t.b.sponsors), votes: buildVoteFacts(t.b, isPerson) }))
+    .map((t) => {
+      const isPerson = (name) => !!findMember(name, t.session, [person]);
+      return { ...t, role: role(t.b.sponsors, isPerson), votes: buildVoteFacts(t.b, isPerson) };
+    })
     .filter((t) => t.role)
     .sort((x, y) => y.b.funding - x.b.funding);
 }

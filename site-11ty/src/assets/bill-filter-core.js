@@ -1,24 +1,35 @@
 // pattern: functional core
-// The bills list's filter with no DOM; bills.js reads the page and calls these. Tested in test/bill-filter-core.test.js.
+// The bills and legislators lists' filter with no DOM; bills.js and people.js read the page and call these. Tested in test/bill-filter-core.test.js.
 
 export const SHOWN = 6; // bills a group shows before "Show all"
-const CHAMBERS = ["house", "senate"];
+// Filters that mean "either" when both are on
+const EITHER = [
+  ["house", "senate"],
+  ["dem", "rep"],
+];
 
 // Whether each row shows. rows: [{ text, tags }]; on: the tags of the filters that are on. Every word must match, and
-// every filter, except that House and Senate together mean either
+// every filter, except that House and Senate together mean either, and so do the two parties
 export function filterBillRows(rows, query, on) {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  const chambers = on.filter((f) => CHAMBERS.includes(f));
-  const others = on.filter((f) => !CHAMBERS.includes(f));
+  const pairs = EITHER.map((pair) => on.filter((f) => pair.includes(f))).filter((some) => some.length);
+  const others = on.filter((f) => !EITHER.flat().includes(f));
   return rows.map(({ text, tags }) => {
     const lower = text.toLowerCase();
     const all = `${lower} ${lower.replace(/\b([hs]b) (?=\d)/g, "$1")}`; // "hb2953" finds "HB 2953"
     return (
       words.every((w) => all.includes(w)) &&
       others.every((f) => tags.includes(f)) &&
-      (!chambers.length || chambers.some((f) => tags.includes(f)))
+      pairs.every((some) => some.some((f) => tags.includes(f)))
     );
   });
+}
+
+// The same for people, where a number is a district's whole number: "24" isn't in "2023-24 interim" or "24 bills"
+export function filterPeopleRows(rows, query, on) {
+  const numbers = query.match(/\b\d+\b/g) || [];
+  const shown = filterBillRows(rows, query.replace(/\b\d+\b/g, " "), on);
+  return rows.map(({ text }, i) => shown[i] && numbers.every((n) => text.match(/District (\d+)/)?.[1] === n));
 }
 
 // One group: each row's state (show, over: past the first six until the group is opened, out: filtered out), how many

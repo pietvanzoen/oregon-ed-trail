@@ -331,7 +331,7 @@ function buildRetiredPages(listPage) {
   stub(
     "decisions",
     "What's being decided",
-    "Its content moved to the topic pages: [the Governor's budget](/topics/grb-2027-29/), [reserves](/topics/reserves/), [the Quality Education Model](/topics/quality-education-model/) and [the funding formula](/topics/formula/). Each person's stances and proposals are on their page, listed under [Who decides](/who-decides/).",
+    "Its content moved to the topic pages: [the Governor's budget](/topics/grb-2027-29/), [reserves](/topics/reserves/), [the Quality Education Model](/topics/quality-education-model/) and [the funding formula](/topics/formula/). Each person's stances and proposals are on their page, listed under [Who decides](/people/).",
   );
   stub(
     "questions",
@@ -345,13 +345,17 @@ function buildRetiredPages(listPage) {
   );
 }
 
-// The bill tracker's old address (adr/20261226-1256-bills-tracker-pages.md)
-function buildMovedPage(listPage) {
+// The old addresses of the bill tracker (adr/20261226-1256-bills-tracker-pages.md) and the list of people
+function buildMovedPages(listPage) {
   const text =
     "The bill tracker has moved to [oregonedtrail.org/bills/](/bills/). Old links to a session or a single bill no longer work. To find a bill, open its session in the tracker.";
   const adr = "adr/20261226-1256-bills-tracker-pages.md";
   const p = listPage("bills-moved", "/tools/bills/", "Bill tracker", text, [adr], { boxes: false });
   p.noindex = true;
+  const people =
+    "The list of who decides has moved to [oregonedtrail.org/people/](/people/), with every legislator since 2023.";
+  const listAdr = "adr/20261229-1910-one-people-list-and-committee-pages.md";
+  listPage("who-moved", "/who-decides/", "Who decides", people, [listAdr], { boxes: false }).noindex = true;
 }
 
 export function buildListPages(ctx, pages) {
@@ -365,7 +369,7 @@ export function buildListPages(ctx, pages) {
     return p;
   }
   buildRetiredPages(listPage);
-  buildMovedPage(listPage);
+  buildMovedPages(listPage);
   buildNumbersPage(ctx, listPage);
   buildQuotesPage(ctx, pages);
   buildTimelinePage(ctx, listPage);

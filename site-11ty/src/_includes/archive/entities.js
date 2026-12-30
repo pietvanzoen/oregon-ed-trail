@@ -1,5 +1,5 @@
 // pattern: functional core
-// The registry of everything that gets a card (people, topics, guides, terms, visuals, bills), plus the glossary matchers and link tables.
+// The registry of everything that gets a card (people, committees, topics, guides, terms, visuals, bills), plus the glossary matchers and link tables.
 // buildRegistry(d) is pure: it takes the indexed archive (data.js) and returns what the build adds to it.
 
 import {
@@ -7,12 +7,14 @@ import {
   buildTrackedBills,
   formatBillNumber,
   formatPill,
+  formatSession,
   formatWhere,
   getBillUrl,
   getSessionSlug,
   parseBillTexts,
 } from "./bills.js";
-import { escapeRegex, formatApDate, toPlainText, toTermSlug, truncate } from "./format.js";
+import { filterSeats, isChair, isLead } from "./data.js";
+import { escapeRegex, formatApDate, toCapital, toPlainText, toTermSlug, truncate } from "./format.js";
 import { DIAGRAMS } from "./visuals/rows.js";
 
 export function formatTermTitle(g) {
@@ -48,8 +50,9 @@ export const LINKS = {
   "timeline.md": ["timeline", "/timeline/"],
   "START.md": ["start here", "/"],
   "people/quotes_all.jsonl": ["what they've said", "/quotes/"],
-  "people/people_notes.csv": ["who decides", "/who-decides/"],
-  "people/people.csv": ["who decides", "/who-decides/"], // its name until #662, in older rows of updates.csv
+  "people/people_notes.csv": ["who decides", "/people/"],
+  "committee_notes.csv": ["committees", "/committees/"],
+  "people/people.csv": ["who decides", "/people/"], // its name until #662, in older rows of updates.csv
   "updates.csv": ["what's new", "/updates/"],
   "about.md": ["about this site", "/about/"],
   "glossary.csv": ["glossary", "/glossary/"],
@@ -62,6 +65,8 @@ export const LINKS = {
   "/guides/": ["guides", "/guides/"],
   "/topics/": ["topics", "/topics/"],
   "/visuals/": ["charts and diagrams", "/visuals/"],
+  "/people/": ["who decides", "/people/"],
+  "/committees/": ["committees", "/committees/"],
   "/bills/": ["bills tracker", "/bills/"],
   "/bills/2027/": ["2027 education bills", "/bills/2027/"],
   // the tracker's address until #661, in rows of updates.csv from before then
@@ -76,20 +81,75 @@ export const PAGE_FILES = {
   "quotes.md": "/quotes/",
   "sources.md": "/sources/",
   "updates.md": "/updates/",
-  "who-decides.md": "/who-decides/",
+  "who-decides.md": "/people/",
   "glossary.md": "/glossary/",
 };
 
-function buildPersonEntity(p) {
+// A legislator's seats on the committees we have pages for, in their latest session: "House Education Committee, vice chair"
+export function formatKeyRoles(person, committees) {
+  const mine = filterSeats(person).at(-1)?.committees || [];
+  return committees.flatMap(({ code, short }) => {
+    const c = mine.find((x) => x.code === code);
+    return c ? [`${short}${isLead(c.title) ? `, ${formatRole(c.title)}` : ""}`] : [];
+  });
+}
+// "Co-Vice Chair" -> "co-vice chair", "Vice-Chair" -> "vice chair"
+export function formatRole(title) {
+  return title.toLowerCase().replace("vice-chair", "vice chair");
+}
+
+const MEMBER = { House: "representative", Senate: "senator" };
+// What someone is now, as their badge says it: { text, state } with state "now", "former" or "elect"
+export function getStatus(person) {
+  const { office, former, seats } = person;
+  const member = MEMBER[office.split(" ")[0]];
+  if (!member) return { text: office, state: "now" };
+  if (former) return { text: `Former ${member}`, state: "former" };
+  return seats.length
+    ? { text: toCapital(member), state: "now" }
+    : { text: `${toCapital(member)}-elect`, state: "elect" };
+}
+// The leadership roles someone has now: chairs from the Legislature's list, presiding officers and caucus leaders from our
+// notes. shortcut: those notes are for 2025-26, so none shows once the 2027 session is listed; read role_2027 when it
+// holds the roles elected in January
+export function formatLeadRoles(person, committees, newest) {
+  if (person.former) return [];
+  const mine = filterSeats(person).at(-1)?.committees || [];
+  const chairs = committees.flatMap(({ code, short }) => {
+    const title = mine.find((c) => c.code === code)?.title;
+    return isChair(title) ? [`${toCapital(formatRole(title))}, ${short.replace(/ Committee$/, "")}`] : [];
+  });
+  const [note] = person.role_2025_26.split(/;| \(/);
+  const isLeader = /^(Senate President|Speaker of the House|.*\bLeader)$/.test(note) && newest < "2027";
+  return [...(isLeader ? [note] : []), ...chairs];
+}
+
+function buildPersonEntity(p, committees) {
   const seat = [p.party && p.district ? `${p.party}-District ${p.district}` : "", p.area].filter(Boolean).join(", ");
   return {
-    kind: "Person",
+    kind: p.former ? getStatus(p).text : "Person",
     icon: "person",
-    title: `${TITLE[p.office] || ""} ${p.name}`.trim(),
+    title: p.former ? p.name : `${TITLE[p.office] || ""} ${p.name}`.trim(),
     url: `/people/${p.id}/`,
-    lines: [seat || p.office, p.role_2027 && `2027: ${p.role_2027}`].filter(Boolean),
+    lines: [
+      seat || p.office,
+      p.former && `Last listed in the ${formatSession(p.seats.at(-1).session)}`,
+      p.role_2027 ? `2027: ${p.role_2027}` : !p.former && formatKeyRoles(p, committees).join("; "),
+    ].filter(Boolean),
     name: p.name,
     row: p,
+  };
+}
+
+function buildCommitteeEntity(c) {
+  return {
+    kind: "Committee",
+    icon: "committee",
+    title: c.short,
+    url: c.url,
+    lines: [truncate(c.what, 160)],
+    name: c.short,
+    full: c.name, // the Legislature's name for it gets the card too
   };
 }
 
@@ -237,7 +297,8 @@ function buildBillIds(tracked) {
 export function buildRegistry(archive) {
   const { people, topics, topicFiles, guides, guideFiles, glossaryAll, visuals } = archive;
   const entities = {};
-  for (const p of people) entities[`person:${p.id}`] = buildPersonEntity(p);
+  for (const p of people) entities[`person:${p.id}`] = buildPersonEntity(p, archive.committees);
+  for (const c of archive.committees) entities[`committee:${c.code}`] = buildCommitteeEntity(c);
   for (const f of topicFiles) entities[`topic:${f.slice(0, -3)}`] = buildTopicEntity(f, topics[f]);
   checkTopics(entities, topicFiles);
   const topicOrder = sortTopics(entities, topicFiles);

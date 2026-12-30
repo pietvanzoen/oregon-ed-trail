@@ -2,13 +2,13 @@
 // pages/people.js), on a small made-up archive
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { buildTrackedBills, filterSponsoredBills, findMember } from "../src/_includes/archive/bills.js";
+import { buildTrackedBills, filterSponsoredBills } from "../src/_includes/archive/bills.js";
 import { renderSponsoredBills } from "../src/_includes/archive/pages/people.js";
 import { buildTopicPages, filterTopicBills, renderTopicBills } from "../src/_includes/archive/pages/topics.js";
 
 const people = [
-  { id: "ruiz", name: "Ricki Ruiz", office: "House" },
-  { id: "smithd", name: "David Brock Smith", office: "Senate" },
+  { id: "ruiz", seats: [{ session: "2025R1", label: "Rep Ruiz" }] },
+  { id: "smithd", seats: [{ session: "2025R1", label: "Sen Smith DB" }] },
 ];
 const bill = (id, date, b) => ({
   bill: id,
@@ -116,7 +116,11 @@ describe("a topic's bills", () => {
 });
 
 describe("a legislator's bills", () => {
-  const list = (id) => filterSponsoredBills(tracked, { id }, people);
+  const list = (id) =>
+    filterSponsoredBills(
+      tracked,
+      people.find((p) => p.id === id),
+    );
   it("are the ones they sponsored, with how they voted in committee", () => {
     assert.deepEqual(
       list("ruiz").map((t) => [t.id, t.role, t.votes]),
@@ -151,26 +155,4 @@ describe("a legislator's bills", () => {
   });
   it("get no section when there are none", () =>
     assert.equal(renderSponsoredBills({ ...ctx, tracked: [] }, people[0]), ""));
-});
-
-// Checked by hand against people_notes.csv and the 2025 and 2026 records: every API name that shares a last name with someone
-// who has a page here. A new name that isn't on the list still goes through findMember's rule
-it("matches the API's names to the people who have pages, and to nobody else", () => {
-  const roster = [
-    ["wagner", "Rob Wagner", "Senate"],
-    ["fahey", "Julie Fahey", "House"],
-    ["frederick", "Lew Frederick", "Senate"],
-    ["riekesmith", "Sue Rieke Smith", "House"],
-    ["smithd", "David Brock Smith", "Senate"],
-    ["starr", "Bruce Starr", "Senate"],
-    ["williams", "Charlene Williams", "Director, Oregon Department of Education"],
-  ].map(([id, name, office]) => ({ id, name, office }));
-  const found = (name) => findMember(name, roster)?.id;
-  assert.deepEqual(
-    ["Sen President Wagner", "Rep Speaker Fahey", "Sen Frederick", "Rep Rieke Smith", "Sen Smith DB", "Sen Starr"].map(
-      found,
-    ),
-    ["wagner", "fahey", "frederick", "riekesmith", "smithd", "starr"],
-  );
-  assert.deepEqual(["Rep Smith G", "Rep Williams", "Rep Starr", "Sen Smith"].map(found), Array(4).fill(undefined));
 });
