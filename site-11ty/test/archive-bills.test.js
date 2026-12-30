@@ -49,8 +49,12 @@ const stages = buildStages([
   { stage: "floor-passed", pattern: "Third reading.*Passed\\." },
   { stage: "second-reading", pattern: "^Second reading" },
   { stage: "introduced", pattern: "^First reading" },
-  { stage: "committee-report", pattern: "^Recommendation" },
-  { stage: "referred", pattern: "^Referred to\\b" },
+  { stage: "committee-report", pattern: "^(Minority )?Recommendation" },
+  {
+    stage: "referred",
+    pattern:
+      "^Referred to\\b|^Motion to ((re)?refer|withdraw)\\b.*carried|^(Subsequent referral|Referral) to\\b.*rescinded",
+  },
   { stage: "hearing", pattern: "^Public Hearing held" },
   { stage: "conference", pattern: "conferees" },
   { stage: "signed-by-officers", pattern: "^(Speaker|President) signed" },
@@ -100,11 +104,177 @@ describe("computeTally: a session's numbers", () => {
       "2 waiting for a hearing",
       "1 past the deadline",
     ]));
+  it("counts a bill waiting for a hearing in Ways and Means, but not one it has heard", () => {
+    const there = { committee: "Joint Committee on Ways and Means" };
+    assert.deepEqual(tally(waiting, bill(there), bill({ ...there, status: "committee-vote" })), [
+      "0 law so far",
+      "2 waiting for a hearing",
+    ]);
+  });
   it("counts after it how many became law, were vetoed and died, which add up to all of them", () =>
     assert.deepEqual(tally(law, vetoed, ended, ended), ["1 became law", "1 vetoed", "2 died"]));
   it("counts the bills the Governor still has once the Legislature adjourns", () =>
     assert.deepEqual(tally(law, signed, ended), ["1 became law", "1 could still become law", "1 died"]));
   it("leaves out a zero, except for laws", () => assert.deepEqual(tally(ended), ["0 became law", "1 died"]));
+});
+
+describe("computeSteps: a step for Ways and Means, only on a bill sent there", () => {
+  const JWM = "Joint Committee on Ways and Means";
+  const track = (b) => computeSteps(bill(b), stages).map((s) => [s.name, s.state, s.date].filter(Boolean).join(" "));
+  const sent = ["Referred to Education.", "Recommendation: Do pass.", "Referred to Ways and Means."]; // Feb. 1, 2 and 3
+  const steps = { committee: "2027-02-02" };
+  it("follows Committee, which is done, while Ways and Means has the bill or when it dies there", () => {
+    const rest = ["House todo", "Senate todo", "Governor todo"];
+    const there = { committee: JWM, steps, history: acts(...sent) };
+    assert.deepEqual(track(there), ["Committee done 2027-02-02", "Ways and Means now", ...rest]);
+    assert.deepEqual(track({ ...there, status: "stopped" }), [
+      "Committee done 2027-02-02",
+      "Ways and Means stop",
+      ...rest,
+    ]);
+  });
+  it("is left out when a referral is only planned", () =>
+    assert.deepEqual(
+      track({
+        committee: "House Committee on Education",
+        history: acts("Referred to Education with subsequent referral to Ways and Means."),
+      }),
+      ["Committee now", "House todo", "Senate todo", "Governor todo"],
+    ));
+  it("is done, with the date Ways and Means sent the bill on, once it's on the floor", () =>
+    assert.deepEqual(
+      track({ status: "floor-vote", steps, history: acts(...sent, "Work Session held.", "Recommendation: Do pass.") }),
+      ["Committee done 2027-02-02", "Ways and Means done 2027-02-05", "House now", "Senate todo", "Governor todo"],
+    ));
+  it("takes Committee's place on a bill no other committee had, as SB 5516 (2025)", () => {
+    const history = acts("First reading. Referred to Speaker's desk.", "Referred to Ways and Means.");
+    assert.deepEqual(track({ committee: JWM, history }), [
+      "Ways and Means now",
+      "House todo",
+      "Senate todo",
+      "Governor todo",
+    ]);
+  });
+  it("marks the first visit only: a second one is part of the second chamber's step", () => {
+    const history = [
+      ...acts(...sent, "Recommendation: Do pass.", "Third reading. Passed."),
+      { date: "2027-03-02", chamber: "S", text: "Referred to Ways and Means." },
+    ];
+    const b = { chamber: "S", committee: JWM, steps: { ...steps, first_chamber: "2027-02-05" }, history };
+    assert.deepEqual(track(b), [
+      "Committee done 2027-02-02",
+      "Ways and Means done 2027-02-04",
+      "House done 2027-02-05",
+      "Senate now",
+      "Governor todo",
+    ]);
+  });
+  it("comes after the first chamber on a bill first sent there by the second, as SB 819 (2023)", () => {
+    const history = [
+      ...acts("Referred to Education.", "Recommendation: Do pass.", "Third reading. Passed."),
+      { date: "2027-03-02", chamber: "S", text: "Referred to Ways and Means." },
+    ];
+    const b = { chamber: "S", committee: JWM, steps: { ...steps, first_chamber: "2027-02-03" }, history };
+    assert.deepEqual(track(b), [
+      "Committee done 2027-02-02",
+      "House done 2027-02-03",
+      "Ways and Means now",
+      "Senate todo",
+      "Governor todo",
+    ]);
+  });
+  it("is done while a later committee has the bill", () =>
+    assert.deepEqual(
+      track({
+        committee: "House Committee on Rules",
+        steps,
+        history: acts(...sent, "Recommendation: Do pass.", "Motion to rerefer to Committee on Rules carried."),
+      }),
+      ["Committee now", "Ways and Means done 2027-02-04", "House todo", "Senate todo", "Governor todo"],
+    ));
+  it("keeps Committee on a budget bill that goes on to another committee", () =>
+    assert.deepEqual(
+      track({
+        committee: "House Committee on Rules",
+        steps,
+        history: acts("Referred to Ways and Means.", "Recommendation: Do pass.", "Referred to Rules."),
+      }),
+      ["Committee now", "Ways and Means done 2027-02-02", "House todo", "Senate todo", "Governor todo"],
+    ));
+  it("goes when the bill is pulled out before Ways and Means sends it on", () => {
+    const history = acts(...sent, "Referral to Ways and Means rescinded. Referred to Education.");
+    assert.deepEqual(track({ committee: "House Committee on Education", steps, history }), [
+      "Committee now",
+      "House todo",
+      "Senate todo",
+      "Governor todo",
+    ]);
+    // a later committee's report isn't Ways and Means' own
+    const later = [...history, { date: "2027-02-20", chamber: "H", text: "Recommendation: Do pass." }];
+    assert.deepEqual(track({ status: "floor-vote", steps, history: later }), [
+      "Committee done 2027-02-02",
+      "House now",
+      "Senate todo",
+      "Governor todo",
+    ]);
+  });
+  it("takes Committee's place when the first committee never sent the bill on", () =>
+    assert.deepEqual(
+      track({
+        committee: JWM,
+        history: acts("Referred to Education.", "Referred to Ways and Means by order of Speaker."),
+      }),
+      ["Ways and Means now", "House todo", "Senate todo", "Governor todo"],
+    ));
+  it("comes back when the bill is sent there again", () => {
+    const again = acts(...sent, "Motion to withdraw from Ways and Means carried.", "Referred to Ways and Means.");
+    const rest = ["Senate todo", "Governor todo"];
+    assert.deepEqual(track({ committee: JWM, steps, history: again }).slice(0, 2), [
+      "Committee done 2027-02-02",
+      "Ways and Means now",
+    ]);
+    const report = { date: "2027-02-20", chamber: "H", text: "Recommendation: Do pass." };
+    assert.deepEqual(track({ status: "floor-vote", steps, history: [...again, report] }), [
+      "Committee done 2027-02-02",
+      "Ways and Means done 2027-02-20",
+      "House now",
+      ...rest,
+    ]);
+  });
+  it("counts only another committee's own report as Committee's: not a minority report or a second one", () => {
+    const only = ["Ways and Means done 2027-02-02", "House now", "Senate todo", "Governor todo"];
+    const direct = ["Referred to Ways and Means.", "Recommendation: Do pass."];
+    for (const more of [
+      ["Minority Recommendation: Do pass."],
+      ["Referred to Ways and Means.", "Recommendation: Do pass."],
+    ])
+      assert.deepEqual(track({ status: "floor-vote", steps, history: acts(...direct, ...more) }), only);
+  });
+  it("is done, undated, when the clerks entered no report before the floor", () =>
+    assert.deepEqual(track({ status: "floor-vote", history: acts("Referred to Ways and Means.", "Second reading.") }), [
+      "Ways and Means done",
+      "House now",
+      "Senate todo",
+      "Governor todo",
+    ]));
+  it("stays through the end of a later referral that was only planned", () =>
+    assert.deepEqual(
+      track({
+        status: "floor-vote",
+        steps,
+        history: acts(...sent, "Subsequent referral to Revenue rescinded.", "Recommendation: Do pass."),
+      })[1],
+      "Ways and Means done 2027-02-05",
+    ));
+  it("shows from the report that sends the bill there, before the referral has its own entry", () =>
+    assert.deepEqual(
+      track({
+        committee: JWM,
+        steps,
+        history: acts("Referred to Education.", "Recommendation: Do pass and be referred to Ways and Means."),
+      }),
+      ["Committee done 2027-02-02", "Ways and Means now", "House todo", "Senate todo", "Governor todo"],
+    ));
 });
 
 describe("computeSteps: the four steps in the order the bill travels", () => {
@@ -192,6 +362,7 @@ it("formatStop: says where a bill died and what that means", () => {
     /^Died without a hearing\. Assigned/,
   );
   assert.match(stop({ committee, history: acts("Public Hearing held.") }), /^Heard, but died in committee\. /);
+  assert.match(stop({ committee: "Joint Committee on Ways and Means" }), /^Died in Ways and Means\. Sent to/);
   const steps = { committee: "2027-02-24", first_chamber: "2027-03-01", second_chamber: "2027-05-01" };
   assert.equal(stop({ steps, history: acts("Governor vetoed.") }), "Vetoed by the Governor.");
 });
@@ -421,6 +592,13 @@ describe("findPathStep: where a bill sits on the path", () => {
     assert.equal(at({ ...again, chamber: "S" }), "second-floor");
     assert.equal(at({ ...again, history: acts("House conferees appointed.") }), "final-conference");
   });
+  it("gives Ways and Means its own step in each chamber, whether the bill waits or died there", () => {
+    const there = { committee: "Joint Committee on Ways and Means" };
+    assert.equal(at(there), "first-ways");
+    assert.equal(at({ ...there, status: "committee-vote" }), "first-ways");
+    assert.equal(at({ ...there, status: "stopped", history: acts("Public Hearing held.") }), "first-ways");
+    assert.equal(at({ ...there, chamber: "S", steps: one }), "second-ways");
+  });
   it("sends a bill to the Governor once both presiding officers have signed it", () => {
     const passed = { status: "passed-both", chamber: null, steps: two };
     assert.equal(at({ ...passed, history: acts("Third reading. Passed.", "Speaker signed.") }), "final-agree");
@@ -434,8 +612,8 @@ describe("findPathStep: where a bill sits on the path", () => {
     // heard in the House, but not in the Senate, where it stopped
     assert.equal(stopped({ chamber: "S", committee, steps: one, history: heard }), "second-hearing");
     // a joint committee's hearing in the first chamber serves the second too, but another committee's doesn't
-    const joint = { chamber: "S", committee: "Joint Committee on Ways and Means", steps: one };
-    const sent = "Referred to Ways and Means.";
+    const joint = { chamber: "S", committee: "Joint Committee on Public Education Appropriation", steps: one };
+    const sent = "Referred to Public Education Appropriation.";
     assert.equal(stopped({ ...joint, history: acts(sent, "Public Hearing held.", sent) }), "second-vote");
     assert.equal(stopped({ ...joint, history: acts("Public Hearing held.", sent) }), "second-hearing");
     assert.equal(stopped({ history: acts("First reading.", "At Desk upon adjournment.") }), "first-introduced");

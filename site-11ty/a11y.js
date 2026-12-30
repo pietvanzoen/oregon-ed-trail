@@ -89,6 +89,14 @@ const STATES = [
       await p.locator("#bill-n", { hasText: "of" }).waitFor();
     },
   ],
+  [
+    BILLS_2025,
+    "bills, one legislator's",
+    async (p) => {
+      await p.selectOption("#bill-by", "sponsor=ruiz");
+      await p.locator("#bill-n", { hasText: "of" }).waitFor();
+    },
+  ],
   // closed on phones; set rather than clicked, which would close it on a wide screen
   [
     BILLS_2025,

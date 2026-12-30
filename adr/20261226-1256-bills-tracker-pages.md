@@ -1,6 +1,6 @@
 # Every education bill gets a page built from the status file, under its session's year
 
-Status: accepted (2026-12-26, PR for #599); addresses changed Dec. 29, 2026 (#661). Related pages and the links from topics and people: [20261227-1250-bill-names-link-by-year.md](20261227-1250-bill-names-link-by-year.md)
+Status: accepted (2026-12-26, PR for #599); addresses changed Dec. 29, 2026 (#661). Related pages and the links from topics and people: [20261227-1250-bill-names-link-by-year.md](20261227-1250-bill-names-link-by-year.md). Ways and Means among the steps: [20261230-1957-ways-and-means-is-its-own-step.md](20261230-1957-ways-and-means-is-its-own-step.md)
 
 ## Context
 `analysis/data/bills/<session>.json` says where every education bill stands (`20261225-1247-bill-status-refresh-in-watch-sources.md`):
@@ -32,6 +32,9 @@ bill's address carries its session, because numbers start again each session.
   is "vetoed" and counted apart, and one that lost a floor vote says "Voted down", since a chamber can vote again (SB 726 of 2025 passed four days later). The data's status for all three stays `stopped`. "What has happened" runs oldest first, like the steps above it (#653).
 - **Went to Ways and Means** is its own filter, beside School funding (#644). Counting those bills as school funding would have taken 2025
   from 30 to 77 of 300, some with nothing about school funding in their summary.
+- **One menu for committee or sponsor** (the maintainer's choice, #647), one pick at a time, kept in the address (`?committee=house-education`, `?sponsor=ruiz`).
+  Two menus could combine a committee with a sponsor but take more room above the list on phones. A native `<select>`, because a `<datalist>` accepts text that
+  matches nothing and can't group its options.
 - **Search:** bill pages are in the site search as a fifth kind, Bills. The list has its own search and filters.
   Results load 20 at a time: "education" now matches 386 pages, 279 of them bills, and each result is its own file.
 - **Related pages:** bill pages are in a group of their own, ten and then "See more", so a sponsor of 30 bills doesn't get 30 links
