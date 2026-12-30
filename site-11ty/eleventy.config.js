@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import * as pagefind from "pagefind";
+import { buildAssetVersions, patchAssetLinks } from "./src/_includes/asset-versions.js";
 import { CONTACT } from "./src/_includes/site.js";
 import {
   encodeContact,
@@ -30,6 +31,17 @@ export default function (cfg) {
   cfg.addPassthroughCopy("src/assets");
   cfg.addPassthroughCopy("src/CNAME"); // records the domain; an Actions deploy takes it from the repo's Pages settings
 
+  // Not in `eleventy --serve`: it serves src/assets as it is, so the scripts would keep plain addresses
+  let assets = null;
+  cfg.on("eleventy.before", ({ runMode }) => {
+    if (runMode !== "build") return;
+    const read = (f) => [f, fs.readFileSync(path.join("src/assets", f), "utf8")];
+    assets = buildAssetVersions(Object.fromEntries(findFiles("src/assets").map(read)));
+  });
+  cfg.addTransform("version-assets", function (html) {
+    return assets && isHtml(this.page) ? patchAssetLinks(html, assets) : html;
+  });
+
   // The contact address as entities (site-checks.js); "mailto:" stays literal for the link check below. shortcut: the address stays plain in the repo's README and
   // LICENSE-content.md on GitHub; move to a contact form only if Fastmail's spam filter and Screener stop coping.
   cfg.addTransform("encode-contact", function (html) {
@@ -42,6 +54,8 @@ export default function (cfg) {
 
   cfg.on("eleventy.after", async ({ dir }) => {
     const out = dir.output;
+    for (const [name, { text }] of Object.entries(assets || {}))
+      if (name.endsWith(".js")) fs.writeFileSync(path.join(out, "assets", name), text);
     const files = findFiles(out);
     const pages = files
       .filter((f) => f.endsWith(".html"))
