@@ -547,16 +547,16 @@ describe("the sponsors on a bill's row", () => {
   };
   const reps = (...names) => names.map((n) => `Rep ${n}`);
 
-  it("names up to three chief sponsors with party, then counts the others", () => {
+  it("names up to three chief sponsors with party, then counts the others and keeps their names for the search", () => {
     assert.deepEqual(line(reps("Ash", "Birch", "Doe"), reps("Elm", "Cedar")), {
       text: "Chief sponsors: Rep. Ash (D), Rep. Birch (D), Rep. Doe (R)",
       others: "2 other sponsors",
-      hidden: "",
+      hidden: "Rep. Elm, Rep. Cedar",
     });
     assert.deepEqual(line(reps("Doe"), reps("Elm")), {
       text: "Chief sponsor: Rep. Doe (R)",
       others: "1 other sponsor",
-      hidden: "",
+      hidden: "Rep. Elm",
     });
   });
   it("says the parties of the chief sponsors it leaves out, so a bill with both doesn't read as one party's", () =>

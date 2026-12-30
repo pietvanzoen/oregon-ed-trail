@@ -364,7 +364,7 @@ export function findParty(name, session, people) {
 
 const CHIEFS = 3; // chief sponsors a row names before "and 2 more"
 // Who is behind a bill, for its row in a list; null when the records name no one. A bill with no chief sponsor is a
-// committee's. hidden: the names behind "and 2 more", for the search
+// committee's. hidden: the names the row only counts, for the search
 export function buildSponsorLine({ chief, regular }, session, people) {
   const lead = chief.length ? chief : regular;
   if (!lead.length) return null;
@@ -377,11 +377,11 @@ export function buildSponsorLine({ chief, regular }, session, people) {
   const parties = Object.entries(Object.groupBy(rest.filter(getParty), getParty)).sort();
   const mix = parties.length ? ` (${parties.map(([party, list]) => `${list.length}\u00a0${party}`).join(", ")})` : "";
   const label = `${chief.length ? "Chief sponsor" : "Sponsor"}${lead.length > 1 ? "s" : ""}`;
-  const others = chief.length ? regular.length : 0;
+  const others = chief.length ? regular : [];
   return {
     text: `${label}: ${names.join(", ")}${rest.length ? ` and ${rest.length} more${mix}` : ""}`,
-    others: others ? `${others} other sponsor${others > 1 ? "s" : ""}` : "",
-    hidden: rest.map(formatMember).join(", "),
+    others: others.length ? `${others.length} other sponsor${others.length > 1 ? "s" : ""}` : "",
+    hidden: [...rest, ...others].map(formatMember).join(", "),
   };
 }
 

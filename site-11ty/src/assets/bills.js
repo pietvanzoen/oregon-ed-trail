@@ -13,7 +13,7 @@ import { countText } from "./list-core.js";
   const none = box.querySelector(".bill-none");
   const items = [...document.querySelectorAll(".bill-row")];
   const rows = items.map((li) => ({
-    // with the chief sponsors behind "and 2 more"
+    // with the sponsors the row only counts
     text: `${li.querySelector(".bill-main").textContent} ${li.querySelector("[data-sponsors]")?.dataset.sponsors || ""}`,
     tags: li.dataset.tags.split(" "),
     lc: Number(li.querySelector("[data-lc]")?.dataset.lc),

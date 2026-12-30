@@ -371,7 +371,7 @@ For each bill you'll see:
 function buildSessionsPage(ctx, sessions, upcoming) {
   const p = new Page(ctx, "tool:bills", LIST, "Oregon education bill tracker");
   const how = p.render(
-    `Each list has every House bill (HB) and Senate bill (SB) sent to the House or Senate education committee or to the Ways and Means Education Subcommittee. We add a few others that matter to schools, and leave out bills only about colleges, universities or other agencies. A bill counts as school funding if its summary names the State School Fund, or if we've marked it as changing school funding or how schools are judged. The “Went to Ways and Means” filter shows every bill sent to the Legislature's budget committee, even if it has since left. It leaves out bills that were due to go there and never did. To find a bill by the number it had as a draft, search for LC and the number, such as LC 779. Each bill's place comes from our reading of its history in the Legislature's records.
+    `Each list has every House bill (HB) and Senate bill (SB) sent to the House or Senate education committee or to the Ways and Means Education Subcommittee. We add a few others that matter to schools, and leave out bills only about colleges, universities or other agencies. A bill counts as school funding if its summary names the State School Fund, or if we've marked it as changing school funding or how schools are judged. The “Went to Ways and Means” filter shows every bill sent to the Legislature's budget committee, even if it has since left. It leaves out bills that were due to go there and never did. To find a bill by the number it had as a draft, search for LC and the number, such as LC 779. To find the bills a legislator sponsored, search a session's list for their last name. Each bill's place comes from our reading of its history in the Legislature's records.
 
 A short session has fewer bills. In even-numbered years the Legislature can meet for up to 35 days and in odd-numbered years for up to 160, unless two-thirds of each chamber votes for more time [SRC:legislature/constitution/oregon-constitution.html].
 
@@ -406,6 +406,10 @@ function renderMember(p, session, name) {
   // their title is the one they had in that session, as they may have changed chambers since
   return `<a href="${e.url}" data-card="${id}">${name.slice(0, 3)}. ${escapeHtml(person.name)}</a>`;
 }
+function renderSponsor(p, session, name) {
+  const party = findParty(name, session, p.ctx.people);
+  return renderMember(p, session, name) + (party ? `&nbsp;(${party})` : "");
+}
 function renderMembers(p, session, names) {
   return names.map((n) => renderMember(p, session, n)).join(", ");
 }
@@ -427,13 +431,7 @@ function renderSponsors(p, session, { chief, regular }) {
   // a sponsor's page lists the bill among its related pages; a committee member's vote alone doesn't make it one
   for (const person of [...chief, ...regular].map((name) => findMember(name, session, p.ctx.people)))
     if (person) p.refs.add(`person:${person.id}`);
-  const render = (names) =>
-    names
-      .map((name) => {
-        const party = findParty(name, session, p.ctx.people);
-        return renderMember(p, session, name) + (party ? `&nbsp;(${party})` : "");
-      })
-      .join(", ");
+  const render = (names) => names.map((name) => renderSponsor(p, session, name)).join(", ");
   const li = [
     chief.length && `<li><strong>Chief sponsors:</strong> ${render(chief)}</li>`,
     regular.length &&
