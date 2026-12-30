@@ -9,6 +9,7 @@ import { escapeHtml } from "../../../assets/html.js";
 import { renderIcon } from "../../icons.js";
 import {
   buildBillList,
+  buildSponsorLine,
   CHAMBER,
   canVoteAgain,
   computeSteps,
@@ -16,6 +17,7 @@ import {
   filterMainActions,
   findActionIcon,
   findMember,
+  findParty,
   formatBillNumber,
   formatDocumentName,
   formatMeeting,
@@ -94,6 +96,14 @@ function renderTags({ ctx, session }, b) {
 export function renderDraftNumber(b) {
   return b.lc ? ` data-lc="${b.lc}"` : "";
 }
+// Under the summary on a session's list; pages that mix sessions leave it out
+function renderSponsorLine({ ctx, session }, b) {
+  const line = buildSponsorLine(b.sponsors, session, ctx.people);
+  if (!line) return "";
+  const hidden = line.hidden && ` data-sponsors="${escapeHtml(line.hidden)}"`;
+  const others = line.others && ` <span>${line.others}</span>`;
+  return `<p class="bill-facts"${hidden}><span>${escapeHtml(line.text)}</span>${others}</p>`;
+}
 // t: { ctx, session, stages, texts, groups, over }, what every part of a session's pages reads. On a page that mixes sessions,
 // mixed holds what else the row says: { facts }, and its number gets the year
 function renderRow(t, b, mixed) {
@@ -115,7 +125,7 @@ function renderRow(t, b, mixed) {
   const year = mixed ? ` (${getSessionSlug(session)})` : "";
   return (
     `<li class="bill-row" data-tags="${tags.join(" ")}"><div class="bill-main"><p class="bill-head"><a class="list-link" href="${getBillUrl(session, b.bill)}"${renderDraftNumber(b)}>${formatBillNumber(b.bill)}${year}</a>${renderTags(t, b)}</p>` +
-    `<p class="bill-sum">${escapeHtml(formatSummary(t, `${session}-${b.bill}`, b))}</p><p class="bill-facts">${facts.filter(Boolean).join(" ")}</p></div>${renderTrack(t, b)}</li>`
+    `<p class="bill-sum">${escapeHtml(formatSummary(t, `${session}-${b.bill}`, b))}</p>${mixed ? "" : renderSponsorLine(t, b)}<p class="bill-facts">${facts.filter(Boolean).join(" ")}</p></div>${renderTrack(t, b)}</li>`
   );
 }
 
@@ -417,10 +427,17 @@ function renderSponsors(p, session, { chief, regular }) {
   // a sponsor's page lists the bill among its related pages; a committee member's vote alone doesn't make it one
   for (const person of [...chief, ...regular].map((name) => findMember(name, session, p.ctx.people)))
     if (person) p.refs.add(`person:${person.id}`);
+  const render = (names) =>
+    names
+      .map((name) => {
+        const party = findParty(name, session, p.ctx.people);
+        return renderMember(p, session, name) + (party ? `&nbsp;(${party})` : "");
+      })
+      .join(", ");
   const li = [
-    chief.length && `<li><strong>Chief sponsors:</strong> ${renderMembers(p, session, chief)}</li>`,
+    chief.length && `<li><strong>Chief sponsors:</strong> ${render(chief)}</li>`,
     regular.length &&
-      `<li><strong>${chief.length ? "Also sponsored by" : "Sponsors"}:</strong> ${renderMembers(p, session, regular)}</li>`,
+      `<li><strong>${chief.length ? `Also sponsored by (${regular.length})` : "Sponsors"}:</strong> ${render(regular)}</li>`,
   ];
   return `<ul>${li.filter(Boolean).join("")}</ul>`;
 }

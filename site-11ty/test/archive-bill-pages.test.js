@@ -365,8 +365,21 @@ describe("bill pages: what a bill's records and ours add", () => {
     })["/bills/2025/hb-1/"];
     assert.deepEqual([...refs].sort(), ["bill:2025R1-SB20", "topic:a"]);
   });
-  it("names chief sponsors, then the others", () =>
-    assert.match(text, /Chief sponsors: Rep\. RuizAlso sponsored by: Sen\. D\.B\. Smith/));
+  it("names chief sponsors, then the others with their number", () =>
+    assert.match(text, /Chief sponsors: Rep\. RuizAlso sponsored by \(1\): Sen\. D\.B\. Smith/));
+  it("puts the party a sponsor had in the bill's session beside the name, there and on the list, but not in votes", () => {
+    const seats = [
+      { session: "2023R1", label: "Rep Ruiz", party: "I" },
+      { session: "2025R1", label: "Rep Ruiz", party: "D" },
+    ];
+    const people = [{ id: "ruiz", name: "Ricki Ruiz", seats }];
+    const entities = { "person:ruiz": { title: "Ricki Ruiz", url: "/", lines: [] } };
+    const p = build({ ...ctx, quotes: [], people, entities });
+    assert.equal(p["/bills/2025/hb-1/"].body.match(/Ricki Ruiz<\/a>&nbsp;\(D\)/g).length, 1);
+    const [row, unsponsored] = p["/bills/2025/"].body.match(/<li class="bill-row".*?<ol/g);
+    assert.match(row, /<span>Chief sponsor: Rep\.\u00a0Ruiz\u00a0\(D\)<\/span> <span>1 other sponsor<\/span>/);
+    assert.doesNotMatch(unsponsored, /ponsor/);
+  });
   it("counts a committee's votes as Yes, No, then the rest, with the names behind them", () =>
     assert.match(
       text,

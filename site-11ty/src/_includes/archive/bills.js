@@ -356,6 +356,35 @@ export function formatMember(name) {
   return [m.title, initials, m.last.replace(/ Jr$/, " Jr.")].filter(Boolean).join(" ");
 }
 
+// The party a sponsor had in the bill's session: "D", or undefined for a committee
+export function findParty(name, session, people) {
+  const seats = findMember(name, session, people)?.seats;
+  return seats?.find((s) => s.session === session && s.label === name).party;
+}
+
+const CHIEFS = 3; // chief sponsors a row names before "and 2 more"
+// Who is behind a bill, for its row in a list; null when the records name no one. A bill with no chief sponsor is a
+// committee's. hidden: the names behind "and 2 more", for the search
+export function buildSponsorLine({ chief, regular }, session, people) {
+  const lead = chief.length ? chief : regular;
+  if (!lead.length) return null;
+  const getParty = (name) => findParty(name, session, people);
+  // no line break inside a name and its party, or a count and its party
+  const names = lead
+    .slice(0, CHIEFS)
+    .map((n) => (getParty(n) ? `${formatMember(n)} (${getParty(n)})`.replaceAll(" ", "\u00a0") : formatMember(n)));
+  const rest = lead.slice(CHIEFS);
+  const parties = Object.entries(Object.groupBy(rest.filter(getParty), getParty)).sort();
+  const mix = parties.length ? ` (${parties.map(([party, list]) => `${list.length}\u00a0${party}`).join(", ")})` : "";
+  const label = `${chief.length ? "Chief sponsor" : "Sponsor"}${lead.length > 1 ? "s" : ""}`;
+  const others = chief.length ? regular.length : 0;
+  return {
+    text: `${label}: ${names.join(", ")}${rest.length ? ` and ${rest.length} more${mix}` : ""}`,
+    others: others ? `${others} other sponsor${others > 1 ? "s" : ""}` : "",
+    hidden: rest.map(formatMember).join(", "),
+  };
+}
+
 export function formatDocumentName(name) {
   if (name === "Introduced") return "Bill as introduced";
   if (name === "Enrolled") return "Bill as passed (Enrolled)";
