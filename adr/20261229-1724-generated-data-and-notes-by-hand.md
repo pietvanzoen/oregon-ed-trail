@@ -1,6 +1,6 @@
 # The Legislature's data is generated, and our notes on it are separate files joined by id
 
-Status: accepted (2026-12-29, PR for #662); bills added (2026-12-29, PR for #664). Amends [20261214-2307-mechanisms-proposals-bills-replace-decisions.md](20261214-2307-mechanisms-proposals-bills-replace-decisions.md) (`bills.csv`)
+Status: accepted (2026-12-29, PR for #662); bills added (2026-12-29, PR for #664); quotes added (2026-12-30, PR for #665). Amends [20261214-2307-mechanisms-proposals-bills-replace-decisions.md](20261214-2307-mechanisms-proposals-bills-replace-decisions.md) (`bills.csv`)
 
 ## Context
 `people.csv` was typed by hand and held 23 people, with the name, party and district of each legislator copied from the
@@ -44,7 +44,15 @@ files and hand-written files apart.
   "repassed bill". Someone who voted no and then missed the vote on amendments shows as a no, not as excused. The data
   keeps each vote's text so another page can choose otherwise.
 
-The rest of the model is in `RESEARCH.md`, "The whole repo"; #665 and #666 build more of it.
+**Quotes (#665):**
+- **A quote is kept only in `quotes_all.jsonl`,** and pages show it from there: a person's page, the topics on its
+  `mechanisms`, the page of a bill it names and `/quotes/`. The profiles repeated most of them and had some the table lacked. Their
+  copies go in #666.
+- **`person` is an id, so everyone quoted has a page.** Someone who isn't a legislator needs a `people_notes.csv` row. What a
+  committee wrote takes the committee's code: naming a co-chair would put a report's words in one person's mouth.
+- **`mechanisms` is always there, `[]` when the words aren't about one,** so a missing tag is a choice, not an oversight.
+
+The rest of the model is in `RESEARCH.md`, "The whole repo"; #666 builds more of it.
 
 ## Options weighed
 - **Two files joined by id (chosen):** a refresh can rewrite its file whole without touching our words. A reader of the

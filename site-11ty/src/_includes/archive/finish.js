@@ -33,6 +33,7 @@ const SECTIONS = {
   "derived-figures": ["box-numbers", "calc", "Our calculations"],
   bills: ["box-plain", "bill", "Bills", "Where each one is in the Legislature, latest action first"],
   positions: ["box-plain", "person", "Positions on record", "Stances and proposals we've recorded, newest first"],
+  quotes: ["box-plain", "person", "What they've said", "Exact words on this topic, newest first"],
 };
 
 // Backlinks: every page that links to or first-mentions an entity. A bill is also listed on the pages that name it

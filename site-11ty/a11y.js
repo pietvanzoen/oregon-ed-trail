@@ -44,6 +44,8 @@ const STATES = [
       await p.locator(".dot-note:visible").waitFor();
     },
   ],
+  // phones only: an embedded flow diagram shows its text version instead of the picture
+  ["/guides/how-the-2027-29-budget-gets-made/", "a flow diagram's text version on phones"],
   ["/quotes/", "quote filter on", (p) => p.locator(".quote-filter button").nth(1).click()],
   [
     "/tools/formula-calculator/",
@@ -101,6 +103,7 @@ const STATES = [
   [BILLS_2025, "bills, a group opened", (p) => p.locator(".bill-more:not([hidden]) button").first().click()],
   ["/bills/2025/sb-5516/", "bill, full history open", (p) => p.getByText(/^See all \d+ actions$/).click()],
   ["/topics/school-revenue/", "a topic's bills, all shown", (p) => p.locator("section:has(>#bills) summary").click()],
+  ["/topics/reserves/", "a topic's quotes, all shown", (p) => p.locator("section:has(>#quotes) summary").click()],
   [
     "/people/",
     "who decides, a committee's other members",

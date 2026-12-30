@@ -8,6 +8,7 @@ import { TOPIC_GROUPS } from "../entities.js";
 import { formatApAnyDate, formatBothSources } from "../format.js";
 import { Page, renderNumberTiles } from "../page.js";
 import { renderBillRows } from "./bills.js";
+import { filterTopicQuotes, renderQuotes } from "./quotes.js";
 
 const SHOWN_BILLS = 10; // as many as Related pages shows
 
@@ -28,16 +29,19 @@ export function buildTopicPages(ctx, pages) {
     const e = entities[`topic:${f.slice(0, -3)}`];
     const p = new Page(ctx, `topic:${f.slice(0, -3)}`, e.url, e.title);
     p.summaryHtml = e.summary && p.render(e.summary, `topics/${f}`); // before the body: the summary comes first on the page
-    // the generated positions and bills go after Our analysis, as their own cards. The bills' rows go in after the
-    // rendering, so that their links don't count as the first mention of a bill
+    // the generated positions, quotes and bills go after Our analysis, as their own cards. The quotes and the bills'
+    // rows go in after the rendering, so that their links don't count as the first mention of a person or bill
     const bills = filterTopicBills(ctx, e.mechanisms);
+    const quotes = filterTopicQuotes(ctx.quotes, e.mechanisms);
     const cards = [
       renderPositionsMarkdown(ctx, e.mechanisms),
+      quotes.length ? "## What they've said {#quotes}\n\n<!--quotes-->\n" : "",
       bills.length ? "## Bills {#bills}\n\n<!--bills-->\n" : "",
     ];
     const text = addCardsMarkdown(e.text, cards.filter(Boolean).join("\n"));
     p.body = p
       .render(renderNumberTiles(text), `topics/${f}`)
+      .replace("<!--quotes-->", () => renderQuotes(p, quotes))
       .replace("<!--bills-->", () => renderTopicBills(ctx, bills));
     Object.assign(p, { summary: e.summary, line: e.summary, seo: e.seo, description: e.description });
     p.sourceFile = `analysis/topics/${f}`;
