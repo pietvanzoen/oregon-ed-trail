@@ -288,8 +288,8 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
     the office: "appointed by the governor".
   - Yes: "On Dec. 1 Kotek said she is 'supportive of revisiting the formula'."
   - No: "We don't have a bill from her. On Dec. 1 she said …"
-- **A legislator's own page** in `analysis/people/` gives party, chamber, district number and the district's area,
-  cited.
+- **A legislator's own page** shows party, chamber, district number and the district's area in its card, so the
+  profile in `analysis/people/` doesn't repeat them.
 - **Where these come from:** party and district from `analysis/data/legislature/legislative_memberships.json` (the
   person's last row) and `area` from `analysis/people/people_notes.csv`, cited to the member's official page on the
   Legislature's site. `area` is the place label on that page's district line, copied
