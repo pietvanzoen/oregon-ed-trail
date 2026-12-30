@@ -15,6 +15,7 @@ import { countText } from "./list-core.js";
   const rows = items.map((li) => ({
     text: li.querySelector(".bill-main").textContent,
     tags: li.dataset.tags.split(" "),
+    lc: Number(li.querySelector("[data-lc]")?.dataset.lc),
   }));
   const groups = [...document.querySelectorAll(".bill-group")].map((section) => ({
     section,
