@@ -16,8 +16,7 @@ Legislature might have looked to the Education Stability Fund, a state reserve, 
 cut school funding below the current service level, the cost of continuing existing programs
 [NEWS:NEWS-20260510-wweek-1].
 
-Analysis: Lieber tied using the reserve to a cut in state school funding, not to districts' own deficits, and districts
-can have deficits without a cut. The 2026 Quality Education
+Analysis: Lieber tied using the reserve to a cut in state school funding, and districts can have deficits without one. The 2026 Quality Education
 Model, the state's estimate of what schools need, puts the cost of keeping 2025-27 services at $13.78 billion in state
 money for 2027-29 [SRC:ode/qec/2026_qem_report.pdf p.117]. That is about $1.2 billion above the State School Fund's current
 service level [SRC:ode/qec/2026_qem_report.pdf p.103], and the report leaves the difference to state money outside the

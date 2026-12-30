@@ -15,7 +15,7 @@ Sollman led an effort for, and one Sollman submitted to a committee as a draft.
 
 - **How the state estimates what schools need.** With Rep. Ricki Ruiz, D-District 50 (Gresham)
   [SRC:legislature/members/ruiz.html], Sollman led the unsuccessful 2026 effort to replace the Quality Education Model
-  [NEWS:NEWS-20260617-occ-1]. Their bill was Senate Bill 1555 (2026)
+  [NEWS:NEWS-20260617-occ-1] [NEWS:NEWS-20260121-katu-1]. Their bill was Senate Bill 1555 (2026)
   [SRC:legislature/olis/2026R1/247234_osba-2-sb1555-testimony.pdf p.1]. In June 2026 Sen. Lew
   Frederick, D-District 22 (N/NE Portland) [SRC:legislature/members/frederick.html], who will chair the Senate Education
   Committee in 2027 [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.1], expected
@@ -39,5 +39,4 @@ Sollman led an effort for, and one Sollman submitted to a committee as a draft.
   [SRC:legislature/olis/2025I1/310695_jpea.pdf p.3] when it reported in November 2025 that state funding for 2025-27, counting
   $2.2 billion in grants outside the State School Fund, was enough to fund the Quality Education Model in full. The same
   report questioned the model's dollar figure [SRC:legislature/olis/2025I1/310695_jpea.pdf p.4].
-- **Who writes the estimate.** In June 2026 joined every Republican senator who voted in opposing Gov. Tina Kotek's
-  nominees to the Quality Education Commission, which prepares the model. The Senate confirmed them 16-12 [NEWS:NEWS-20260617-occ-1].
+- **Who writes the estimate.** In June 2026 joined Republicans in voting against Gov. Tina Kotek's nominees to the Quality Education Commission, which prepares the model. The Senate confirmed them 16-12 [NEWS:NEWS-20260617-occ-1].
