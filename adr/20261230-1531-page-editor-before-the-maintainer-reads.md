@@ -1,6 +1,6 @@
 # The page editor runs before the maintainer reads a page, the other reviewers after
 
-Status: accepted (2026-12-30, PR #NNN)
+Status: accepted (2026-12-30, PR #677)
 
 ## Context
 On the English learner and poverty weights page (PR #427) the maintainer read the text in the session before the review
