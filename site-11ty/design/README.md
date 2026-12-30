@@ -84,11 +84,16 @@ the meaning. The seat figure is plain HTML and CSS, not icons: one `<span>` per 
 10 columns with a 2px gap in every chamber so the Senate reads as half the House; the grid is one `role="img"` with a generated
 label and the seats are `aria-hidden`. Slate, never Blue or a party colour; the key says "Votes needed (not any party's seats)".
 
+Flow (`.flow-*`, `.fs-*`, `kind: flow`; `adr/20261229-1240-embedded-flow-text-version-on-phones.md`): one SVG that scales
+with the figure. Embedded under 600px of figure width, its text version shows open in its place: group names in bold,
+boxes as bullets, where each leads in Muted under it. A flow's own page keeps the picture at every width.
+
 Calendar (`.cal-*`, `kind: calendar`; `adr/20261215-0649-calendar-visuals.md`): lanes with a 132px name column and 1px Line
 borders, months across with Line gridlines. A one-day event is an 11px Deep blue diamond (white fill when tentative) with a
 13px label and a 12px Muted date under it; a span is a 26px Blue bar with white text; an expected span is a 12px hatched bar
 with a dashed Muted border and its label under it. The `rule` is a 2px dashed Ink line; labels sit on a white ground so
-it never runs through text. A key under the plot names the shapes. Below 720px of figure width the plot gives way to the
+it never runs through text. A lane's rows run top to bottom in date order: an event shares the last row if there's
+room, or opens a new one under it. A key under the plot names the shapes. Below 720px of figure width the plot gives way to the
 dated list (tentative and expected items get a dashed left edge).
 
 Bills tracker (`.bill-*`, `/bills/`; `adr/20261226-1256-bills-tracker-pages.md`): the sessions page has a card per session, newest
@@ -132,7 +137,7 @@ Slack and iMessage show them.
 
 Topic page, top to bottom: breadcrumbs; title; **In short** card (blue header bar, white body, 21px text) from the
 topic file's front matter `summary`; **Our analysis** card (the `## Analysis` section, yellow, with
-"Our interpretation, not a source"); **What the documents say** card; the generated **Positions on record** and **Bills** (ten, the last to move first, then "See N more bills"; all of them print) cards, when the topic's `mechanisms` have rows; **Our calculations** (`## Derived figures`)
+"Our interpretation, not a source"); **What the documents say** card; the generated **Positions on record**, **What they've said** (three quotes, newest first, then "Show all N") and **Bills** (ten, the last to move first, then "See N more bills"; all of them print) cards, when the topic's `mechanisms` have rows; **Our calculations** (`## Derived figures`)
 as tiles when there are at most 4 rows with short values, otherwise a plain table in the card. Side column: "On this
 page", "Related pages" (backlinks, each with its kind's icon, see Icons) and "Terms on this page" (every `glossary.csv` row the page uses, each linking
 to its term page with a preview card; past 10, the rest behind "See N more") cards; on phones, "On this page" goes
@@ -146,7 +151,7 @@ Topics, Guides, Charts and diagrams, People, Terms, Bills (ten, then "See N more
 
 Person page: back link, name, a white summary card built from `people_notes.csv` joined to `analysis/data/legislature/` (office and district, party, area, the
 2027 role with a "2027" tag; the badge row first), then the profile, if there is one. People get no prose summary: their card stays factual. Someone who has left has no "Sen." or "Rep." in the heading, and "Held Senate District 26" for their seat. Every section is a white card, and a profile's
-Analysis the yellow "Our analysis" card, as on topic pages. For a legislator, then **Seat and committees** (the latest session; earlier ones behind an arrow) and
+Analysis the yellow "Our analysis" card, as on topic pages. Then **In their words**: their quotes (`.quote-list`), newest first, three and the rest behind "Show all N". For a legislator, then **Seat and committees** (the latest session; earlier ones behind an arrow) and
 **Bills sponsored**: school funding bills first with their committee votes, the rest behind "Show all N". Past ten bills, the bill tracker's search box ("Find a bill", without its filters) sits above them: it searches the
 whole list, hides "Show all" while it holds text, and says how many match.
 

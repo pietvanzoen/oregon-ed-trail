@@ -60,7 +60,8 @@ Then, as the issue needs:
   (`.claude/rules/analysis.md` rule 4): a bar points to a data row by its `id` (add the column to the data file if it has none) or to
   a derived row; every note, box and arrow is cited; ask the maintainer before leaving out or marking `open` a path
   no source confirms.
-- Quotes in `analysis/people/quotes_all.jsonl` and the person's `analysis/people/<slug>.md`. A quote clearly about one bill lists
+- Quotes in `analysis/people/quotes_all.jsonl`, not in the person's profile (`RESEARCH.md`, "`quotes_all.jsonl`"): their page shows them
+  from there. List the `mechanisms` it's about (`[]` if none), or it won't show on a topic page, and a quote clearly about one bill lists
   its id in `bills`, or it won't show on the bill's page (RUNBOOK, "Bill status").
 - Dates in `analysis/timeline.md`.
 - Model files (`RESEARCH.md`, "The model"): each new proposal on record as a row in `proposals.csv` with its

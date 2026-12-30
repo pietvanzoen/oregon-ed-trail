@@ -163,7 +163,7 @@ session, the committees and who sits on them. Same hours, pushed to `main` witho
 
 - **Someone new on the site** needs a row in `analysis/people/people_notes.csv` with `id` (the last part of their page's
   address, `oregonlegislature.gov/<id>`), `area`, roles and `source`. Leave `name`, `office`, `district`, `party` and
-  `official_page` empty for a legislator: they come from the generated files.
+  `official_page` empty for a legislator: they come from the generated files. Anyone else quoted needs a row too, before the quote.
 - **Every legislator gets a page** on the site with no row: seats, committees and bills come from the generated files.
 - **A committee with a page** has a row in `analysis/committee_notes.csv`: its code in `committees.json`, the short name
   the site uses, what it does and the sources. A new one also needs the Legislature's wording for sending it a bill in

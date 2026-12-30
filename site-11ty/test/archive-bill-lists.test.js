@@ -124,6 +124,12 @@ describe("a topic's bills", () => {
     };
     const pages = [];
     const all = { topicFiles: ["t.md"], positions: [], proposals: [], entities: { "topic:t": topic }, visuals: {} };
+    all.quotes = [
+      { person: "jo", date: "2025", quote: "On it", context: "On HB 2 (2025)", cite: "", mechanisms: ["ssf"] },
+      { person: "jo", date: "2025", quote: "Off it", context: "Elsewhere", cite: "", mechanisms: ["esf"] },
+    ];
+    all.people = [{ id: "jo", name: "Jo Doe" }];
+    all.entities["person:jo"] = { title: "Jo Doe", url: "/people/jo/", lines: [] };
     const links = { billIds: { HB2: { 2025: "bill:2025R1-HB2" } }, termRes: [], FILE_ENTITY: {} };
     buildTopicPages({ ...ctx, ...all, ...links }, pages);
     return pages[0].body;
@@ -152,7 +158,13 @@ describe("a topic's bills", () => {
     assert.ok(!renderTopicBills(ctx, list(10)).includes("<details"));
   });
   it("don't take the first mention's link from the text", () => assert.match(build(["ssf"]), /<a data-bill="HB2"/));
-  it("get no card on a page without mechanisms", () => assert.ok(!build([]).includes("<h2>Bills")));
+  it("follow the quotes on its mechanisms, in a card of their own", () => {
+    const body = build(["ssf"]);
+    const card = body.slice(body.indexOf("<h2>What they"), body.indexOf("<h2>Bills"));
+    assert.match(card, /“On it”/);
+    assert.doesNotMatch(body, /Off it/);
+  });
+  it("get no card on a page without mechanisms", () => assert.doesNotMatch(build([]), /<h2>(Bills|What they)/));
 });
 
 describe("a legislator's bills", () => {
