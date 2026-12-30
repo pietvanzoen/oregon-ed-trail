@@ -216,7 +216,7 @@ cites the same source.
 ### Bills
 
 **`analysis/data/bills/<session>.json`** is generated, one file per session, refreshed daily from the Legislature's API
-(RUNBOOK, "Bill status"): the session's name and start date and, for every education bill, its summary, status, sponsors,
+(RUNBOOK, "Bill status"): the session's name and start date and, for every education bill, its summary, draft (LC) number, status, sponsors,
 committee votes, floor votes, documents and history. A bill is listed by the rule in
 `adr/20261224-0819-olis-api-bill-tracking.md`: referred to the House or Senate Education committee or assigned to Ways and
 Means' Education subcommittee, plus the bills with a note, then a reviewed include and exclude list,

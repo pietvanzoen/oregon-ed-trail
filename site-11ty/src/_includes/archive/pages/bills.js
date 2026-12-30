@@ -109,7 +109,7 @@ function renderRow(t, b, mixed) {
   ];
   const year = mixed ? ` (${getSessionSlug(session)})` : "";
   return (
-    `<li class="bill-row" data-tags="${tags.join(" ")}"><div class="bill-main"><p class="bill-head"><a class="list-link" href="${getBillUrl(session, b.bill)}">${formatBillNumber(b.bill)}${year}</a>${renderTags(t, b)}</p>` +
+    `<li class="bill-row" data-tags="${tags.join(" ")}"${b.lc ? ` data-lc="${b.lc}"` : ""}><div class="bill-main"><p class="bill-head"><a class="list-link" href="${getBillUrl(session, b.bill)}">${formatBillNumber(b.bill)}${year}</a>${renderTags(t, b)}</p>` +
     `<p class="bill-sum">${escapeHtml(formatSummary(t, `${session}-${b.bill}`, b))}</p><p class="bill-facts">${facts.filter(Boolean).join(" ")}</p></div>${renderTrack(t, b)}</li>`
   );
 }
@@ -289,7 +289,10 @@ function buildUpcoming(ctx) {
         }),
         { event: "Last day, unless two-thirds of each chamber votes for more time", start: end, source },
       ].sort((a, b) => a.start.localeCompare(b.start));
-      return { ctx, session: `${year}R1`, year, dates, starts: formatStart(start, ctx.today) };
+      const drafts = Object.entries(ctx.dataRows)
+        .filter(([ref, row]) => ref.startsWith("data/bill_drafts/") && row.session === `${year}R1`)
+        .map(([, row]) => row);
+      return { ctx, session: `${year}R1`, year, dates, drafts, starts: formatStart(start, ctx.today) };
     });
 }
 function formatStart(start, today) {
@@ -304,7 +307,7 @@ function renderUpcomingCard({ session, starts }) {
   );
 }
 
-function buildUpcomingPage({ ctx, session, year, dates, starts }, sessions) {
+function buildUpcomingPage({ ctx, session, year, dates, drafts, starts }, sessions) {
   const name = formatSession(session);
   const p = new Page(ctx, `tool:bills-${year}`, getListUrl(session), `Education bills in the ${name}`);
   const past = sortSessions(sessions).map((t) => {
@@ -312,8 +315,13 @@ function buildUpcomingPage({ ctx, session, year, dates, starts }, sessions) {
     const [law] = computeTally(t.groups, t.stages);
     return `- [${formatSession(t.session)}](${getListUrl(t.session)}): ${formatBills(total)}, ${law.n} ${law.label}`;
   });
-  const box = (id, title, text) =>
-    `<section class="box" aria-labelledby="${id}"><h2 id="${id}">${title}</h2>${p.render(text, "data/budget_calendar.csv")}</section>`;
+  const box = (id, title, text, file = "data/budget_calendar.csv") =>
+    `<section class="box" aria-labelledby="${id}"><h2 id="${id}">${title}</h2>${p.render(text, file)}</section>`;
+  const posted = `The education committees have posted these drafts of bills, called legislative concepts (LCs). A draft gets a bill number when it's filed, and it can change before then.
+
+${drafts.map((d) => `- **${d.draft}:** ${d.summary} ${d.source}`).join("\n")}
+
+We leave out drafts that only order a general study of education, and drafts about colleges. This isn't a full list of what's coming: many bills are never posted as drafts.`;
   const what = `A bill joins this list once it's sent to an education committee ([how bills get on the list](${LIST}#how-h)). In the long sessions of 2023 and 2025, the first ones got there in the week before the session started. The list is then updated daily.
 
 For each bill you'll see:
@@ -331,11 +339,12 @@ For each bill you'll see:
     : "";
   p.body =
     `<p>No ${year} bills are listed yet. The session ${starts}.</p>` +
+    (drafts.length ? box("drafts-h", "Drafts posted so far", posted, "data/bill_drafts.csv") : "") +
     box("what-h", "What will be here", what) +
     box("dates-h", "Key dates", when + tentative) +
     box("past-h", "Earlier sessions", past.join("\n"));
   Object.assign(p, {
-    sourceFile: "analysis/data/budget_calendar.csv",
+    sourceFile: ["analysis/data/budget_calendar.csv", drafts.length && "analysis/data/bill_drafts.csv"].filter(Boolean),
     seo: `Oregon education bills, ${name}`,
     description: `Where the education bills in the Oregon Legislature's ${name} will be listed: what the list will show, the session's key dates and the bills from earlier sessions.`,
     crumbs: LIST_CRUMBS,
@@ -552,7 +561,7 @@ function buildBillPage(t, b) {
   const mechs = getMechanisms(ctx.billNotes, session, b);
   const again = canVoteAgain(b, t.over, t.stages);
   const stopped = b.status === "stopped" && !again;
-  const summary = `${p.linkMentions(`<p>${escapeHtml(b.catch_line)}</p>`)}<p class="box-note bill-after">Written by the Legislature's staff, not the sponsors.${stopped ? " It describes what the bill would have done: it didn't become law." : ""}</p>`;
+  const summary = `${p.linkMentions(`<p>${escapeHtml(b.catch_line)}</p>`)}<p class="box-note bill-after">Written by the Legislature's staff, not the sponsors.${stopped ? " It describes what the bill would have done: it didn't become law." : ""}${b.lc ? ` Drafted as LC ${b.lc} before it got a bill number.` : ""}</p>`;
   const sections = [
     [text && SUMMARY, summary],
     [`What the bill ${stopped ? "would have done" : "does"}`, text ? p.render(text.detail, `bills/${id}.md`) : ""],
