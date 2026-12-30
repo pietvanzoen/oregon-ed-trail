@@ -102,6 +102,9 @@ compared with current law. That is our estimate, using the department's 2026-27 
 exceed losses mainly because about $1.3 million would come from students the department funds outside its district-by-district
 estimates [DER:el_and_poverty_weights/sb401_outside_m].
 
+See what each district would gain or lose in the
+[formula calculator, with the poverty weight set to 0.5](/tools/formula-calculator/?poverty=0.5).
+
 - **Who gains:** as a rough guide, districts where more than about 11.0% of resident students are counted in poverty
   [DER:el_and_poverty_weights/sb401_break_even_share]. The largest gain would be David Douglas School District's, $2.02 million
   [DER:el_and_poverty_weights/sb401_top_gain_m].
@@ -111,8 +114,6 @@ estimates [DER:el_and_poverty_weights/sb401_outside_m].
 - **What it would cost to avoid losses:** at most about $170 million more state money in 2026-27 to keep the amount per
   weighted student where it is [DER:el_and_poverty_weights/sb401_added_cost_m], or about $27.0 million to make up only the
   losing districts' losses [DER:el_and_poverty_weights/sb401_loss_m].
-
-The [formula calculator](/tools/formula-calculator/) runs other weights the same way.
 
 ### Bills to double the poverty weight have died in committee
 
