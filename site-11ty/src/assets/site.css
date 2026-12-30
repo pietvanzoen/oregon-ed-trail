@@ -498,7 +498,7 @@ mark{background:var(--think);color:inherit;padding:0 2px;border-radius:3px}
 .glossary-list li{margin:0 0 12px}.glossary-list p{font-size:15px;color:var(--muted);margin:2px 0 0}
 @media(max-width:640px){.result{padding:14px 16px 2px}.result h2{font-size:19px}}
 
-/* /feedback/: the form is Tally's page in a frame that its script sizes; without JavaScript the link below it does */
+/* /feedback/: Tally's page in a frame its script fills and sizes; without JavaScript the link above it opens that page */
 .feedback-form iframe{display:block;width:100%;border:0;margin-bottom:12px}
 html:not(.js) .feedback-form iframe{display:none}
 .page-meta{color:var(--muted);font-size:16px;line-height:1.55;padding:24px 0 40px;max-width:46rem}

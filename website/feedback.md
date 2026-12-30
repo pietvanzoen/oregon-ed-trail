@@ -9,8 +9,8 @@ Ask us a question, point out a mistake or send us a source. You don't need an ac
 [hello@oregonedtrail.org](mailto:hello@oregonedtrail.org).
 
 <div class="box feedback-form">
-<iframe data-tally-src="https://tally.so/embed/7Xo1J6?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" title="Form for questions, corrections and sources" height="900"></iframe>
 <p>Form not showing? <a href="https://tally.so/r/7Xo1J6">Open it in its own page</a>, or email us.</p>
+<iframe data-tally-src="https://tally.so/embed/7Xo1J6?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" title="Form for questions, corrections and sources" height="900"></iframe>
 </div>
 
 <script async src="https://tally.so/widgets/embed.js"></script>

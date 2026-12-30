@@ -1,6 +1,6 @@
 # Readers send questions and corrections through an embedded Tally form
 
-Status: accepted (2026-12-30, PR #682)
+Status: accepted (2026-12-30, PR #683)
 
 ## Context
 Readers could reach us only by GitHub issue or by email. Most have no GitHub account, and an email link does nothing on a

@@ -386,7 +386,8 @@ issues to it in the order they should run, and agents take the first free one.
 | Committees (`/committees/`), each with its own page | `committee_notes.csv`, `analysis/data/legislature/*.json`, `analysis/data/bills/` | What the committee does, who sits on it and the education bills sent to it |
 | What they've said, The numbers, Timeline, Glossary, Sources | as named | Reference |
 | Charts and diagrams (`/visuals/`), each with its own page | `analysis/visuals/*.json` | Show a comparison or a flow at a glance, embedded in any page; each visual's page gives its text version, notes and sources |
-| About | `website/about.md` | Who runs the site, how to read it, how to send a question |
+| About | `website/about.md` | Who runs the site and how to read it |
+| Questions, corrections and sources (`/feedback/`) | `website/feedback.md`, with a Tally form | How a reader sends us a question, a correction or a source |
 
 Open research isn't a page here: the footer's "Research in progress" link goes to the open issues labelled `research`
 on GitHub. `/decisions/`, `/questions/` and `/promises/` are `noindex` pages that say where their content went.
@@ -439,7 +440,7 @@ reader tells us; there's no counter for it.
 None of this is research. It keeps the evidence trustworthy, publishes it and helps people use it; a part that
 stops doing one of those jobs should go.
 
-- **Site build** (`site-11ty/`, Eleventy, and `website/about.md`): turns `analysis/` and `sources/` into the reader
+- **Site build** (`site-11ty/`, Eleventy, and the hand-written pages in `website/`): turns `analysis/` and `sources/` into the reader
   pages above, with citations as links, a preview card for every linked person, topic, document and abbreviation,
   and site search.
 - **Workflows** (`.github/workflows/`): `fetch-sources` archives queued documents with provenance and OCR,
