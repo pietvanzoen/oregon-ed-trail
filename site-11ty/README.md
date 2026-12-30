@@ -38,7 +38,7 @@ Eleventy builds every page from the archive's own files: `analysis/` and `source
   2027 one, cut its histories at a date and build; don't commit it.
 - People are at `/people/` and committees at `/committees/` (`adr/20261229-1910-one-people-list-and-committee-pages.md`):
   `pages/people.js` and `pages/committees.js`. A sponsor or voter's name is matched to a person by session and label
-  (`findMember` in `bills.js`), `filterFloorVotes` there picks the vote a legislator's page shows for each bill, and `isSentTo` there reads which bills went to a committee from their history.
+  (`findMember` in `bills.js`), `filterVotes` there picks the votes a legislator's page shows for each bill and marks the ones they carried, and `isSentTo` there reads which bills went to a committee from their history.
 - The timeline is listed on `/tools/` but stays at `/timeline/` (`adr/20261227-1030-timeline-listed-under-tools.md`).
 - Calculators are at `/tools/<slug>/` (`adr/20261209-1246-tools-pages-for-calculators.md`): the formula calculator's
   math is `src/assets/ssf-formula.js`, which its page script `calculator.js` and the build check
