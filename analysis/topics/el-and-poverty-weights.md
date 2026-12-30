@@ -39,9 +39,6 @@ resident students [DER:el_and_poverty_weights/poverty_share_admr]. The Oregon De
 tracking results, which counts students whose families get benefits such as food assistance, put about a third, 33.4%, in
 poverty in 2024-25 [SRC:ode/qec/2026_qem_report.pdf p.20].
 
-Two other state grants use a poverty weight of 0.5: the Student Investment Account's grants to districts and the Statewide
-Education Initiatives Account's payments to education service districts [SRC:legislature/ors/ors327.html].
-
 ### State and local money barely rises with poverty
 
 Higher-poverty districts don't get much more state and local money per student than other districts, and the neediest are
@@ -130,9 +127,7 @@ over fixing the poverty count alone and aims for legislation in 2027 [NEWS:NEWS-
 stalled without new money to soften losses for low-poverty districts [NEWS:NEWS-20260709-oregonian-1].
 
 Another idea is to count more students at the current weight. A Salem-Keizer model the newspaper described would count every
-student matched to enrollment in benefit programs, with no added money. It would lower the base amount by about $400 per student. Six districts,
-Salem-Keizer and Reynolds among them, would each gain $1.5 million to $2.7 million, while Portland would lose nearly $5
-million and Beaverton nearly $7 million [NEWS:NEWS-20260709-oregonian-1].
+student matched to enrollment in benefit programs, with no added money [NEWS:NEWS-20260709-oregonian-1].
 
 The Legislature decides: the weights are in state law [SRC:legislature/ors/ors327.html], so changing them takes a bill. The
 2027 session begins Jan. 19, 2027 [SRC:legislature/ors/ors171.html].
