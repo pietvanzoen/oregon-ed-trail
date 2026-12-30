@@ -1,6 +1,6 @@
 # Every education bill gets a page built from the status file, under its session's year
 
-Status: accepted (2026-12-26, PR for #599); addresses changed Dec. 29, 2026 (#661). Related pages and the links from topics and people: [20261227-1250-bill-names-link-by-year.md](20261227-1250-bill-names-link-by-year.md)
+Status: accepted (2026-12-26, PR for #599); addresses changed Dec. 29, 2026 (#661). Related pages and the links from topics and people: [20261227-1250-bill-names-link-by-year.md](20261227-1250-bill-names-link-by-year.md). Ways and Means among the steps: [20261230-1957-ways-and-means-is-its-own-step.md](20261230-1957-ways-and-means-is-its-own-step.md)
 
 ## Context
 `analysis/data/bills/<session>.json` says where every education bill stands (`20261225-1247-bill-status-refresh-in-watch-sources.md`):
