@@ -19,6 +19,7 @@
 | 2026-09-17 | Statements | Kotek releases second-term platform | [NEWS:NEWS-20260917-opb-1] |
 | 2026-09-25 | Money | PERS Board adopts 2027-29 employer pension rates, effective July 1, 2027 | [SRC:fiscal/pers/employer-rate-summary_page.html] [SRC:fiscal/pers/2026-09-25_2027-29-rate-adoption.pdf p.1] |
 | 2026-10-13 | Districts | Kotek's letter to Portland Public Schools leaders: take the time to get closures right | [SRC:gov/letters/2026-10-13_kotek-letter-to-pps-school-closures.pdf p.1] [NEWS:NEWS-20261014-opb-1] |
+| 2026-10-16 | Rules for schools | State rule on instructional time takes effect: a district that cuts it must justify it publicly or restore it | [SRC:ode/state-board/2026-12-17_instructional-time_draft-rule.pdf p.4] |
 | 2026-10-21 | Key dates | Quality Education Commission meeting | [SRC:ode/qec/minutes/2026-10-21.pdf] |
 | 2026-11-02 | Districts | Portland Public Schools asks the state for $500 million from the Education Stability Fund | [NEWS:NEWS-20261102-opb-1] |
 | 2026-11-03 | Statements | Oregon Journalism Project investigation of online schools; Kotek says she is reviewing the state's approach | [NEWS:NEWS-20261103-wweek-1] |

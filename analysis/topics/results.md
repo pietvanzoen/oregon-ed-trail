@@ -32,14 +32,14 @@ Accountability Act, measures districts and what happens to those that miss their
   using or redirecting the resources they have; a board member and a board adviser voiced doubts about meeting them
   without more money, and the board then voted unanimously [NEWS:NEWS-20260429-oregonian-1].
 - Under SB 141, state help and oversight step up for districts that show no progress [NEWS:NEWS-20260429-oregonian-1]. See `topics/sb141-accountability.md`.
-- **Executive Order 26-06**, signed by Gov. Tina Kotek on April 15, 2026
-  [SRC:gov/eo/eo-26-06_preserving-instructional-time.pdf p.3]: the state education department was to ask for emergency rules against further cuts to
-  instructional time; a district that cut it for 2025-26 or 2026-27 before the order took effect had 90 days to submit a
-  plan to restore it to no less than 2024-25 levels by the start of 2027-28
-  [SRC:gov/eo/eo-26-06_preserving-instructional-time.pdf p.2], or publicly explain why not
-  [SRC:gov/eo/eo-26-06_preserving-instructional-time.pdf p.3]. The state rule in effect since Oct. 16, 2026, lets a
-  district cut time if it publicly justifies the decision or restores the time
-  [SRC:ode/state-board/2026-12-17_instructional-time_draft-rule.pdf p.4]. Its FAQ says funding options will be explored
+- **Executive Order 26-06** was signed by Gov. Tina Kotek on April 15, 2026 [SRC:gov/eo/eo-26-06_preserving-instructional-time.pdf p.3].
+  It told the state education department to ask for emergency rules against further cuts to instructional time. A
+  district that had cut it for 2025-26 or 2026-27 had 90 days to submit a plan to restore at least 2024-25 levels by the
+  start of 2027-28 [SRC:gov/eo/eo-26-06_preserving-instructional-time.pdf p.2]. A district that chose not to
+  restore the time had to explain why publicly [SRC:gov/eo/eo-26-06_preserving-instructional-time.pdf p.3].
+  Under the state rule in effect since Oct. 16, 2026, a district that schedules less time than in 2024-25 or 2025-26,
+  whichever was higher, must justify it publicly with its board's approval or restore the time
+  [SRC:ode/state-board/2026-12-17_instructional-time_draft-rule.pdf p.4]. The order's FAQ says funding options will be explored
   "within the existing budget" [SRC:gov/eo/eo-26-06_faq.pdf p.2].
 - The FAQ answers "No." to whether the order is an unfunded mandate [SRC:gov/eo/eo-26-06_faq.pdf p.3], while saying
   current funding "may not be sufficient for some school districts to cover increasing costs"
