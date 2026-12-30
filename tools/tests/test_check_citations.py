@@ -185,11 +185,11 @@ class CheckCitations(ArchiveTest):
         def bill(chief, voter):
             vote = {"committee": "House Committee on Education", "date": "2025-02-19", "votes": {"Aye": [voter]}}
             sponsors = {"chief": [chief], "regular": ["House Committee on Education"]}
-            return {"bill": "HB1", "sponsors": sponsors, "committee_votes": [vote]}
+            return {"bill": "HB1", "sponsors": sponsors, "committee_votes": [vote], "floor_votes": []}
 
         def status(session, *labels):
             data = json.dumps({"session": session, "bills": [bill(*labels)]})
-            self.write(f"analysis/data/bill_status/{session}.json", data)
+            self.write(f"analysis/data/bills/{session}.json", data)
 
         status("2025R1", "Sen Doe", "Rep Gone")
         status("2026R1", "Sen Doe", "Sen Doe")  # her label is from another session
@@ -200,7 +200,7 @@ class CheckCitations(ArchiveTest):
         assert "2026R1.json: no seat in the session for Sen Doe;" in out, out
 
         status("2025R1", "Sen Doe", "Sen Doe")
-        os.remove(f"{self.root}/analysis/data/bill_status/2026R1.json")
+        os.remove(f"{self.root}/analysis/data/bills/2026R1.json")
         self.write("analysis/people/people_notes.csv", head + "doe,Jane Doe,,22,,,[NEWS:NEWS-1]\n")
         out = self.run_tool("check_citations.py").stdout
         assert "people_notes.csv:2: doe is in analysis/data/legislature/, so leave name, district empty" in out, out
@@ -209,7 +209,7 @@ class CheckCitations(ArchiveTest):
         # site; an interim comes last, after the even year's session
         rows = [seat | {"person": "abe"}, seat | {"session": "2028R1"}, seat | {"session": "2027I1"}]
         self.write("analysis/data/legislature/legislative_memberships.json", json.dumps(rows))
-        os.remove(f"{self.root}/analysis/data/bill_status/2025R1.json")
+        os.remove(f"{self.root}/analysis/data/bills/2025R1.json")
         out = self.run_tool("check_citations.py").stdout
         assert "people_notes.csv:2: doe is in" in out and "0 errors" in out, out
 
@@ -244,22 +244,24 @@ class CheckCitations(ArchiveTest):
             "m6,M six\n",  # a short row is reported, not a crash
         )
         self.write(
-            "analysis/bills.csv",
-            "id,session,number,title,sponsors,committee,status,status_date,mechanisms,source\n"
-            "b1,2026R1,HB 1,T,,,,,m1,[NEWS:NEWS-1]\nb1,2026R1,HB 2,T,,,,,,[NEWS:NEWS-1]\n"
-            "b2,2026R1,HB 3,T,,,,,zz,[NEWS:NEWS-1]\n",
+            "analysis/bill_notes.csv",
+            "id,mechanisms,school_funding,source\n"
+            "2026R1-HB1,m1,yes,[NEWS:NEWS-1]\n2026R1-HB1,,no,[NEWS:NEWS-1]\n"
+            "2026R1-HB2,zz,,[NEWS:NEWS-1]\n2025R1-HB1,m1,yes,[NEWS:NEWS-1]\n",
         )
+        bills = [{"bill": b, "sponsors": {}, "committee_votes": [], "floor_votes": []} for b in ("HB1", "HB2", "HB3")]
+        self.write("analysis/data/bills/2026R1.json", json.dumps({"session": "2026R1", "bills": bills}))
         self.write(
             "analysis/proposals.csv",
             "id,proposal,proposed_by,date,mechanisms,amount,formality,bill,source\n"
-            "p1,P,kotek,2026-12,m1;m3,$1,bill,b1,[NEWS:NEWS-1]\np1,P,kotek,2026-12,m1,,budget,,[NEWS:NEWS-1]\n"
+            "p1,P,kotek,2026-12,m1;m3,$1,bill,2026R1-HB3,[NEWS:NEWS-1]\np1,P,kotek,2026-12,m1,,budget,,[NEWS:NEWS-1]\n"
             "p2,P,kotek,2026-12,zz,,tweet,b9,[NEWS:NEWS-1]\np3,P,kotek,2026-12,;,,post,,[NEWS:NEWS-1]\n",
         )
         self.write(
             "analysis/positions.csv",
             "actor,date,stance,source,venue,mechanisms,about\n"
             "kotek,2026-11,s,[NEWS:NEWS-1],remarks,m1,p1\nkotek,2026-11,s,[NEWS:NEWS-1],remarks,zz;m1,\n"
-            "kotek,2026-11,s,[NEWS:NEWS-1],remarks,,nope\nkotek,2026-11,s,[NEWS:NEWS-1],remarks,m1,b1\n",
+            "kotek,2026-11,s,[NEWS:NEWS-1],remarks,,nope\nkotek,2026-11,s,[NEWS:NEWS-1],remarks,m1,2026R1-HB3\n",
         )
         out = self.run_tool("check_citations.py").stdout
         for msg in (
@@ -280,21 +282,23 @@ class CheckCitations(ArchiveTest):
             "proposals.csv:3: id 'p1' is empty or used twice",
             "proposals.csv:4: mechanism zz isn't in analysis/mechanisms.csv",
             "proposals.csv:4: formality must be one of",
-            "proposals.csv:4: bill b9 isn't in analysis/bills.csv",
+            "proposals.csv:4: bill b9 isn't in analysis/data/bills/",
             "proposals.csv:5: no mechanisms",
-            "bills.csv:3: id 'b1' is empty or used twice",
-            "bills.csv:4: mechanism zz isn't in analysis/mechanisms.csv",
+            "bill_notes.csv:3: id '2026R1-HB1' is empty or used twice",
+            "bill_notes.csv:4: mechanism zz isn't in analysis/mechanisms.csv",
+            "bill_notes.csv:4: school_funding must be yes or no",
+            "bill_notes.csv:5: 2025R1-HB1 isn't in analysis/data/bills/",
             "positions.csv:3: mechanism zz isn't in analysis/mechanisms.csv",
-            "positions.csv:4: about nope isn't an id in proposals.csv or bills.csv",
+            "positions.csv:4: about nope isn't an id in proposals.csv or a bill in analysis/data/bills/",
         ):
             assert msg in out, (msg, out)
         assert "mechanisms.csv:2:" not in out and "positions.csv:2:" not in out and "positions.csv:5:" not in out, out
-        assert "bills.csv:2:" not in out and "proposals.csv:2:" not in out, out
-        self.write("analysis/bills.csv", "id,number,source\n")  # a header with no rows still needs its columns
+        assert "bill_notes.csv:2:" not in out and "proposals.csv:2:" not in out, out
+        # a header with no rows still needs its columns, and a note has no column for what the Legislature's data says
+        self.write("analysis/bill_notes.csv", "id,title,status,source\n")
         out = self.run_tool("check_citations.py").stdout
-        assert (
-            "analysis/bills.csv: no session, title, sponsors, committee, status, status_date, mechanisms column" in out
-        ), out
+        assert "analysis/bill_notes.csv: no mechanisms, school_funding column" in out, out
+        assert "analysis/bill_notes.csv: drop the title, status column" in out, out
 
     def test_glossary_topics(self):
         # a term's `topics` (its Read more pages) are topic file names, `;`-separated

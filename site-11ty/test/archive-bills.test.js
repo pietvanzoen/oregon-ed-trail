@@ -466,7 +466,7 @@ describe("buildBillList", () => {
       }),
     ],
   };
-  const list = buildBillList(file, [{ id: "2027R1-HB2", mechanisms: "" }], stages, "2027-02-10");
+  const list = buildBillList(file, [{ id: "2027R1-HB2", mechanisms: "", school_funding: "yes" }], stages, "2027-02-10");
   const ids = (id) => list.find((g) => g.id === id)?.bills.map((b) => b.bill);
   it("orders groups by how far along they are, leaving out empty ones", () =>
     assert.deepEqual(

@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Write analysis/data/bill_status/<session>.json: every education bill of the session and where it stands, from OLIS.
+"""Write analysis/data/bills/<session>.json: every education bill of the session, where it stands and its votes, from OLIS.
 
     python3 tools/olis_bills.py [--measures measures.json | --session 2026R1]
 
 The session is the one in watch/feeds.csv's `measures` row, or the past one --session names. --measures is that row's
 response, saved by tools/watch_sources.py in the same Action so the list of bills is pulled once; without it, the
 session's bills are downloaded.
-The rest comes from the Legislature's OData API: bill history, committees, sponsors, committee votes, agenda items and
-document links. No query asks for a field that can name a member of the public.
+The rest comes from the Legislature's OData API: the session's name and start date, bill history, committees, sponsors,
+committee votes, floor votes, agenda items and document links. No query asks for a field that can name a member of the public.
 
 A bill is listed if its history has a referral to Education or an assignment to Ways and Means' Education subcommittee,
-or it is in analysis/bills.csv or an `include` row of tools/olis_bill_list.csv; an `exclude` row there takes it off
+or it is in analysis/bill_notes.csv or an `include` row of tools/olis_bill_list.csv; an `exclude` row there takes it off
 (adr/20261224-0819-olis-api-bill-tracking.md). Its status is a walk through its history, one entry at a time, by the
 stage patterns in tools/olis_action_stages.csv:
 
@@ -43,9 +43,9 @@ from fetch_sources import download
 from olis_calendar import odata
 
 FEEDS = os.path.join(ROOT, "watch", "feeds.csv")
-OUT = os.path.join(ANALYSIS, "data", "bill_status")  # a file per session
+OUT = os.path.join(ANALYSIS, "data", "bills")  # a file per session
 LIST = os.path.join(ROOT, "tools", "olis_bill_list.csv")
-BILLS = os.path.join(ANALYSIS, "bills.csv")
+NOTES = os.path.join(ANALYSIS, "bill_notes.csv")  # ours, by hand; this tool only reads their ids
 CALENDAR = os.path.join(ANALYSIS, "data", "budget_calendar.csv")
 # in 2027 the House committee is "P-12 Education" [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3]
 EDUCATION_RE = re.compile(r"referred to (?:p-12 )?education\b|assigned to subcommittee on education\b", re.IGNORECASE)
@@ -272,6 +272,29 @@ def committee_votes(rows):
     return out
 
 
+def floor_votes(rows):
+    """{bill: [{chamber, date, text, votes: {"Aye": [names], ...}}]}, in the order they were taken: each roll call of the
+    full House or Senate, votes on motions included. text: the action voted on, in the Legislature's words."""
+    calls = {}
+    for v in sorted(rows, key=lambda v: (v["ActionDate"], v["MeasureHistoryId"], v["VoteName"])):
+        calls.setdefault((bill_id(v), v["MeasureHistoryId"]), []).append(v)
+    out = {}
+    for (bill, _), cast in calls.items():
+        votes = {}
+        for v in cast:
+            votes.setdefault(v["Vote"], []).append(v["VoteName"])
+        first = cast[0]
+        out.setdefault(bill, []).append(
+            {
+                "chamber": first["Chamber"],
+                "date": first["ActionDate"][:10],
+                "text": " ".join(first["ActionText"].split()),
+                "votes": dict(sorted(votes.items())),
+            }
+        )
+    return out
+
+
 def sponsors(rows, names):
     """{"chief": [...], "regular": [...]}: legislators as the API writes them ("Rep Ruiz"), committees by name. A bill
     filed by request has neither; the requester's name can be a member of the public's, so it isn't asked for."""
@@ -300,7 +323,11 @@ def pull(session, now):
     agenda = rows("CommitteeAgendaItems", "CommitteCode,MeetingDate,MeetingType", f"{upcoming} and {BILLS_ONLY}")
     meetings = odata("CommitteeMeetings", upcoming, "CommitteeCode,MeetingDate,MeetingStatus")
     committees = odata("Committees", this, "CommitteeCode,CommitteeName,HouseOfAction,CommitteeType")
+    sessions = odata("LegislativeSessions", this, "SessionName,BeginDate")
+    if not sessions:
+        raise ValueError(f"the API's sessions don't include {session}")
     return {
+        "session": sessions[0],
         "committees": committees,
         "names": {
             c["CommitteeCode"]: f"{c['CommitteeType']} {c['CommitteeName']}".replace(" On ", " on ", 1)
@@ -309,6 +336,9 @@ def pull(session, now):
         "meetings": next_meetings(agenda, meetings, now),
         "votes": committee_votes(
             rows("CommitteeVotes", "CommitteeAgendaItemId,CommitteeCode,MeetingDate,VoteName,Meaning")
+        ),
+        "floor_votes": floor_votes(
+            rows("MeasureVotes", "MeasureHistoryId,Chamber,ActionDate,ActionText,VoteName,Vote")
         ),
         "sponsors": by_bill(rows("MeasureSponsors", "LegislatoreCode,CommitteeCode,SponsorLevel")),
         "versions": by_bill(rows("MeasureDocuments", "VersionDescription,DocumentUrl")),
@@ -335,6 +365,7 @@ def entry(bill, measure, w, actions, api):
         "chapter": measure["ChapterNumber"],
         "sponsors": sponsors(api["sponsors"].get(bill, []), names),
         "committee_votes": [v | {"committee": names[v["committee"]]} for v in api["votes"].get(bill, [])],
+        "floor_votes": api["floor_votes"].get(bill, []),
         "documents": documents(api["versions"].get(bill, []), api["analyses"].get(bill, [])),
         "history": history,
     }
@@ -369,7 +400,14 @@ def build(session, measures, old, lists, now):
         if passed_deadline(w, b[0], deadline, now[:10]):
             w["status"] = "past-deadline"
         out.append(entry(b, measures[b], w, actions, api))
-    return {"session": session, "refreshed": now[:10], "first_chamber_deadline": deadline, "bills": out}
+    return {
+        "session": session,
+        "name": api["session"]["SessionName"],
+        "start": api["session"]["BeginDate"][:10],
+        "refreshed": now[:10],
+        "first_chamber_deadline": deadline,
+        "bills": out,
+    }
 
 
 def in_window(now):
@@ -389,13 +427,13 @@ def is_legislator(label):
 
 
 def bill_labels(bills):
-    """Every legislator's label on the bills, as sponsor or in a committee vote."""
+    """Every legislator's label on the bills, as sponsor, or in a committee or floor vote."""
     lists = [names for b in bills for names in b["sponsors"].values()]
-    lists += [names for b in bills for v in b["committee_votes"] for names in v["votes"].values()]
+    lists += [names for b in bills for v in b["committee_votes"] + b["floor_votes"] for names in v["votes"].values()]
     return {n for names in lists for n in names if is_legislator(n)}
 
 
-def read_statuses():
+def read_bill_files():
     """Every session's data file."""
     out = []
     for name in sorted(os.listdir(OUT)) if os.path.isdir(OUT) else []:
@@ -417,12 +455,10 @@ def adopted_deadline(session):
 
 
 def bill_lists(session):
-    """(include, exclude): ids of the session's House and Senate bills in bills.csv and the reviewed list."""
+    """(include, exclude): ids of the session's House and Senate bills in bill_notes.csv and the reviewed list."""
     rows = [r for r in read_csv(LIST) if r["session"] == session]
     include = {r["bill"] for r in rows if r["list"] == "include"}
-    for r in read_csv(BILLS):
-        if r["session"] == session and r["number"].startswith(("HB ", "SB ")):
-            include.add(r["number"].replace(" ", ""))
+    include |= {r["id"].split("-")[1] for r in read_csv(NOTES) if r["id"].startswith(f"{session}-")}
     return include, {r["bill"] for r in rows if r["list"] == "exclude"}
 
 

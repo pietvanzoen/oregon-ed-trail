@@ -207,10 +207,10 @@ describe("buildRegistry", () => {
     visuals: { v: { id: "v", kind: "bars", title: "V", description: "dv" } },
     topicFiles: ["a.md", "b.md", "c.md"],
     guideFiles: ["g.md"],
-    bills: [],
+    billNotes: [],
     billStages: [{ stage: "ended", pattern: "upon adjournment" }],
     billTexts: { "2025R1-HB2.md": "# Our name\n\n## In short\n\nS.\n\n## What the bill does\n\nD.\n" },
-    billStatus: {
+    billFiles: {
       "2025R1.json": { session: "2025R1", bills: [bill("HB1"), bill("HB2")] },
       "2025S1.json": { session: "2025S1", bills: [bill("HB2")] },
       "2027R1.json": { session: "2027R1", bills: [bill("HB1")] },
@@ -253,8 +253,8 @@ describe("buildRegistry", () => {
       committee: null,
       history: [{ date: "2025-07-01", chamber: null, text: "Governor vetoed." }],
     };
-    const billStatus = { "2025R1.json": { session: "2025R1", bills: [vetoed] } };
-    const [, status] = buildRegistry({ ...base, billStatus }).entities["bill:2025R1-HB1"].lines;
+    const billFiles = { "2025R1.json": { session: "2025R1", bills: [vetoed] } };
+    const [, status] = buildRegistry({ ...base, billFiles }).entities["bill:2025R1-HB1"].lines;
     assert.equal(status, "Vetoed by the Governor");
   });
   it("finds a bill by number and year, and none when two sessions of a year share the number", () =>

@@ -1,7 +1,7 @@
 // pattern: functional core
 // The bills tracker: the sessions (/bills/), each session's education bills grouped by step (/bills/2026/)
 // and a page for every bill.
-// The logic is in ../bills.js; the data in analysis/data/bill_status/ and, for the bills we write about, analysis/bills/;
+// The logic is in ../bills.js; the data in analysis/data/bills/ and, for the bills we write about, analysis/bills/;
 // a session with no bills yet takes its dates from analysis/data/budget_calendar.csv.
 
 import { formatBills, formatShowAll, SHOWN } from "../../../assets/bill-filter-core.js";
@@ -84,7 +84,7 @@ function formatSummary(t, id, b) {
   return t.texts[id]?.name || b.catch_line;
 }
 function renderTags({ ctx, session }, b) {
-  const ids = getMechanisms(ctx.bills, session, b);
+  const ids = getMechanisms(ctx.billNotes, session, b);
   const names = ids.map((id) => ctx.mechanisms.find((m) => m.id === id)?.name || id);
   if (!names.length && b.funding) names.push("State School Fund");
   return names.map((n) => `<span class="pos-tag">${escapeHtml(n)}</span>`).join("");
@@ -123,7 +123,7 @@ export function renderBillRows(ctx, rows) {
 }
 
 function renderGroup(t, p, { id, heading, note, icon, quiet, bills }) {
-  const text = note && p.render(note, "bills.csv").replace("<p>", '<p class="box-note">');
+  const text = note && p.render(note, "bill_notes.csv").replace("<p>", '<p class="box-note">');
   const more =
     bills.length > SHOWN
       ? `<p class="bill-more" hidden><button type="button" class="btn-2" aria-expanded="false" aria-controls="${id}-list">${formatShowAll(bills.length, false)}</button></p>`
@@ -225,7 +225,7 @@ function buildListPage(t) {
     groups.map((g) => renderGroup(t, p, g)).join("") +
     `<p class="bill-asof">${updated}, from the Legislature's records. <a href="${LIST}#how-h">How bills get on this list</a></p>`;
   Object.assign(p, {
-    sourceFile: [`analysis/data/bill_status/${session}.json`, "tools/olis_bill_list.csv"],
+    sourceFile: [`analysis/data/bills/${session}.json`, "tools/olis_bill_list.csv"],
     seo: `Oregon education bills, ${name}`,
     description: `Every education bill in the Oregon Legislature's ${name}, grouped by step: where each one is, its last action and how far it got.`,
     crumbs: LIST_CRUMBS,
@@ -275,7 +275,7 @@ const KEY_DATES = {
 // The daily refresh writes a session's file once a bill is on its list, and the list then takes over this page's address
 function buildUpcoming(ctx) {
   const find = (id) => ctx.dataRows[`data/budget_calendar/${id}`];
-  const tracked = new Set(Object.values(ctx.billStatus).map((f) => f.session));
+  const tracked = new Set(Object.values(ctx.billFiles).map((f) => f.session));
   return Object.keys(ctx.dataRows)
     .flatMap((ref) => ref.match(/^data\/budget_calendar\/session-(\d{4})$/)?.[1] || [])
     .filter((year) => !tracked.has(`${year}R1`))
@@ -352,14 +352,14 @@ function buildSessionsPage(ctx, sessions, upcoming) {
 A short session has fewer bills. In even-numbered years the Legislature can meet for up to 35 days and in odd-numbered years for up to 160, unless two-thirds of each chamber votes for more time [SRC:legislature/constitution/oregon-constitution.html].
 
 Want an email when a bill moves? The Legislature has [free bill alerts](${ALERTS}).`,
-    "bills.csv",
+    "bill_notes.csv",
   );
   p.body =
     upcoming.map(renderUpcomingCard).join("") +
     sortSessions(sessions).map(renderSessionCard).join("") +
     `<section class="box" aria-labelledby="how-h"><h2 id="how-h">How bills get on these lists</h2>${how}</section>`;
   Object.assign(p, {
-    sourceFile: ["analysis/data/bill_status", "tools/olis_bill_list.csv"],
+    sourceFile: ["analysis/data/bills", "tools/olis_bill_list.csv"],
     description:
       "Every education bill in the Oregon Legislature, by session: how many became law, how many died, and where each one is.",
     crumbs: [
@@ -549,7 +549,7 @@ function buildBillPage(t, b) {
     getBillUrl(session, b.bill),
     text ? `${number} (${year}): ${text.name}` : `${number} (${year})`,
   );
-  const mechs = getMechanisms(ctx.bills, session, b);
+  const mechs = getMechanisms(ctx.billNotes, session, b);
   const again = canVoteAgain(b, t.over, t.stages);
   const stopped = b.status === "stopped" && !again;
   const summary = `${p.linkMentions(`<p>${escapeHtml(b.catch_line)}</p>`)}<p class="box-note bill-after">Written by the Legislature's staff, not the sponsors.${stopped ? " It describes what the bill would have done: it didn't become law." : ""}</p>`;
@@ -576,7 +576,7 @@ function buildBillPage(t, b) {
     .filter(([title, html]) => title && html)
     .map(([title, html]) => `<h2>${title}</h2>${html}`)
     .join("");
-  const files = [`analysis/data/bill_status/${session}.json`, text && `analysis/bills/${id}.md`];
+  const files = [`analysis/data/bills/${session}.json`, text && `analysis/bills/${id}.md`];
   Object.assign(p, {
     boxes: true,
     sourceFile: files.filter(Boolean),
@@ -595,16 +595,16 @@ function buildBillPage(t, b) {
 
 export function buildBillPages(ctx, pages) {
   const { texts, stages } = ctx;
-  const files = Object.values(ctx.billStatus);
+  const files = Object.values(ctx.billFiles);
   const known = new Set(files.flatMap((f) => f.bills.map((b) => `${f.session}-${b.bill}`)));
   const named = [
     ...Object.keys(texts).map((id) => [`analysis/bills/${id}.md`, id]),
     ...ctx.quotes.flatMap((q) => (q.bills || []).map((id) => ["analysis/people/quotes_all.jsonl", id])),
   ];
   for (const [file, id] of named)
-    if (!known.has(id)) throw new Error(`${file}: ${id}: no such bill in analysis/data/bill_status/`);
+    if (!known.has(id)) throw new Error(`${file}: ${id}: no such bill in analysis/data/bills/`);
   const sessions = files.map((file) => {
-    const groups = buildBillList(file, ctx.bills, stages, ctx.today);
+    const groups = buildBillList(file, ctx.billNotes, stages, ctx.today);
     return { ctx, file, session: file.session, stages, texts, groups, over: isOver(file.bills, stages) };
   });
   const upcoming = buildUpcoming(ctx);

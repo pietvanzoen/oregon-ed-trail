@@ -2,9 +2,14 @@
 // pages/people.js), on a small made-up archive
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { buildTrackedBills, filterSponsoredBills } from "../src/_includes/archive/bills.js";
+import {
+  buildStages,
+  buildTrackedBills,
+  filterFloorVotes,
+  filterSponsoredBills,
+} from "../src/_includes/archive/bills.js";
 import { renderCommitteeBills } from "../src/_includes/archive/pages/committees.js";
-import { renderSponsoredBills } from "../src/_includes/archive/pages/people.js";
+import { renderFloorVotes, renderSponsoredBills } from "../src/_includes/archive/pages/people.js";
 import { buildTopicPages, filterTopicBills, renderTopicBills } from "../src/_includes/archive/pages/topics.js";
 
 const people = [
@@ -23,10 +28,11 @@ const bill = (id, date, b) => ({
   history: [],
   sponsors: { chief: [], regular: [] },
   committee_votes: [],
+  floor_votes: [],
   ...b,
 });
 const vote = (votes) => ({ committee: "House Committee on Education", date: "2025-02-19", votes });
-const billStatus = {
+const billFiles = {
   "2025R1.json": {
     session: "2025R1",
     bills: [
@@ -47,18 +53,51 @@ const billStatus = {
   },
 };
 const rows = [
-  { id: "2025R1-HB1", mechanisms: "" },
-  { id: "2025R1-HB2", mechanisms: "ssf;esf" },
-  { id: "2026R1-HB1", mechanisms: "ssf" },
-  { id: "2024R1-HB9", mechanisms: "ssf" },
+  { id: "2025R1-HB1", mechanisms: "", school_funding: "yes" },
+  { id: "2025R1-HB2", mechanisms: "ssf;esf", school_funding: "yes" },
+  { id: "2026R1-HB1", mechanisms: "ssf", school_funding: "no" },
+  { id: "2024R1-HB9", mechanisms: "ssf", school_funding: "yes" },
 ];
-const tracked = buildTrackedBills(billStatus, rows);
+const tracked = buildTrackedBills(billFiles, rows);
 const ids = (list) => list.map((t) => t.id);
-const ctx = { people, tracked, bills: rows, mechanisms: [{ id: "ssf", name: "School fund" }], stages: [], texts: {} };
+const ctx = {
+  people,
+  tracked,
+  billNotes: rows,
+  mechanisms: [{ id: "ssf", name: "School fund" }],
+  stages: [],
+  texts: {},
+};
 
 it("puts every session's bills in one list, latest action first", () => {
   assert.deepEqual(ids(tracked), ["2026R1-HB1", "2025R1-HB2", "2025R1-HB1", "2025R1-HB3"]);
-  assert.ok(tracked.every((t) => t.b.funding));
+});
+
+it("counts a bill as school funding by our note, or by its summary when it has none", () => {
+  const files = [
+    {
+      session: "2025R1",
+      bills: [
+        bill("HB1", "2025-01-01"),
+        bill("HB2", "2025-01-01"),
+        bill("HB3", "2025-01-01", { catch_line: "Raises the State School Fund." }),
+        bill("HB4", "2025-01-01"),
+      ],
+    },
+  ];
+  const notes = [
+    { id: "2025R1-HB1", mechanisms: "ssf", school_funding: "yes" },
+    { id: "2025R1-HB2", mechanisms: "ssf", school_funding: "no" },
+  ];
+  assert.deepEqual(
+    buildTrackedBills(files, notes).map((t) => [t.b.bill, t.b.funding]),
+    [
+      ["HB1", true],
+      ["HB2", false],
+      ["HB3", true],
+      ["HB4", false],
+    ],
+  );
 });
 
 it("drops a meeting that has passed", () => {
@@ -166,6 +205,91 @@ describe("a legislator's bills", () => {
   });
   it("get no section when there are none", () =>
     assert.equal(renderSponsoredBills({ ...ctx, tracked: [] }, people[0]), ""));
+});
+
+describe("a legislator's floor votes", () => {
+  const stages = buildStages([
+    { stage: "floor-failed", pattern: "Bill failed\\.$" },
+    { stage: "floor-passed", pattern: "^Third reading\\..*Passed\\." },
+    { stage: "procedural", pattern: "[Mm]otion" },
+  ]);
+  const call = (date, text, votes, chamber = "H") => ({ chamber, date, text, votes });
+  const PASSED = "Third reading. Carried by Ruiz. Passed.";
+  const file = (session, bills) => ({ session, bills });
+  const list = buildTrackedBills(
+    [
+      file("2025R1", [
+        bill("HB1", "2025-06-27", {
+          floor_votes: [
+            call("2025-04-01", PASSED, { Aye: ["Rep Ruiz"] }),
+            call("2025-06-02", "Third reading. Carried by Smith. Passed.", { Aye: ["Sen Smith DB"] }, "S"),
+            call("2025-06-10", "House concurred in Senate amendments and repassed bill.", { Nay: ["Rep Ruiz"] }),
+            call("2025-06-11", "House refused to concur in Senate amendments.", { Aye: ["Rep Ruiz"] }),
+          ],
+        }),
+        bill("HB2", "2025-06-28", {
+          floor_votes: [
+            call("2025-03-03", "Motion to refer to Ways and Means failed.", { Nay: ["Rep Ruiz"] }),
+            call("2025-03-03", "Third reading. Carried by Ruiz. Bill failed.", {
+              "Excused for Business": ["Rep Ruiz"],
+            }),
+          ],
+        }),
+        bill("HB3", "2025-01-10", {
+          floor_votes: [call("2025-02-02", "Motion to withdraw from committee failed.", { Aye: ["Rep Ruiz"] })],
+        }),
+        bill("HB4", "2025-01-10", {
+          catch_line: "Raises the State School Fund.",
+          floor_votes: [call("2025-02-01", PASSED, { Aye: ["Rep Ruiz"] })],
+        }),
+      ]),
+    ],
+    [],
+  );
+  const get = (id) =>
+    filterFloorVotes(
+      list,
+      people.find((p) => p.id === id),
+      stages,
+    );
+  it("are the last vote they cast on each bill, not on motions: school funding first, then the newest", () => {
+    assert.deepEqual(
+      get("ruiz").map((t) => [t.b.bill, t.vote]),
+      [
+        ["HB4", { kind: "Aye", chamber: "H", date: "2025-02-01" }],
+        ["HB1", { kind: "Nay", chamber: "H", date: "2025-06-10" }],
+        ["HB2", { kind: "Excused for Business", chamber: "H", date: "2025-03-03" }],
+      ],
+    );
+    assert.deepEqual(
+      get("smithd").map((t) => [t.b.bill, t.vote]),
+      [["HB1", { kind: "Aye", chamber: "S", date: "2025-06-02" }]],
+    );
+  });
+  const page = (tracked) => renderFloorVotes({ ...ctx, stages, tracked }, people[0]);
+  it("show in a table with their counts", () => {
+    const html = page(list);
+    assert.match(
+      html,
+      /<h2>Votes by the full chamber<\/h2><p>3 education bills came to a vote .*: 1 yes, 1 no and 1 absent or excused\./,
+    );
+    assert.match(
+      html,
+      /<a href="\/bills\/2025\/hb-1\/">HB 1 \(2025\)<\/a><\/td><td>Studies schools\.<\/td><td><strong>No<\/strong>, House, June 10, 2025<\/td>/,
+    );
+    assert.match(html, /<strong>Excused<\/strong>, House, March 3, 2025/);
+    assert.ok(!html.includes("<details"));
+  });
+  it("show the first five, the rest behind Show all", () => {
+    const [t] = list.filter((x) => x.b.bill === "HB1");
+    const many = (n) => Array.from({ length: n }, (_, i) => ({ ...t, b: { ...t.b, bill: `HB${i + 1}` } }));
+    const [shown, rest] = page(many(7)).split("<details");
+    assert.equal(shown.match(/<td><strong>/g).length, 5);
+    assert.match(rest, /<summary>Show all 7: the other 2<\/summary>/);
+    assert.equal(rest.match(/<td><strong>/g).length, 2);
+    assert.ok(!page(many(5)).includes("<details"));
+  });
+  it("get no section when there are none", () => assert.equal(page([]), ""));
 });
 
 describe("a committee's bills", () => {
