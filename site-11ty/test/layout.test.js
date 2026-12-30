@@ -51,7 +51,7 @@ describe("renderLayout", () => {
   it("links each section heading of the article to itself, with a copy button its name leaves out", () => {
     const html = page({
       body: '<h2 id="a-b"><svg></svg>A <em>b</em></h2><h3 class="x" id="c">C</h3>',
-      aside: '<h2 id="otp">On this page</h2>',
+      aside: '<h2 id="rel">On this page</h2>',
     });
     assert.ok(
       html.includes(
@@ -63,7 +63,7 @@ describe("renderLayout", () => {
         `<h3 class="x" id="c" aria-labelledby="c-text"><a class="h-text" id="c-text" href="#c">C</a>${copy("c")}</h3>`,
       ),
     );
-    assert.ok(html.includes('<h2 id="otp">On this page</h2>'));
+    assert.ok(html.includes('<h2 id="rel">On this page</h2>'));
   });
   it("a heading with its own link keeps it and gets only the copy button", () => {
     assert.ok(

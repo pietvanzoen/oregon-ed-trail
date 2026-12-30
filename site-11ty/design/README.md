@@ -148,8 +148,9 @@ topic file's front matter `summary`; **Our analysis** card (the `## Analysis` se
 "Our interpretation, not a source"); **What the documents say** card; the generated **Positions on record**, **What they've said** (three quotes, newest first, then "Show all N") and **Bills** (ten, the last to move first, then "See N more bills"; all of them print) cards, when the topic's `mechanisms` have rows; **Our calculations** (`## Derived figures`)
 as tiles when there are at most 4 rows with short values, otherwise a plain table in the card. Side column: "On this
 page", "Related pages" (backlinks, each with its kind's icon, see Icons) and "Terms on this page" (every `glossary.csv` row the page uses, each linking
-to its term page with a preview card; past 10, the rest behind "See N more") cards; on phones, "On this page" goes
-above the article and the other two below it. A topic without a `summary` shows no In short card.
+to its term page with a preview card; past 10, the rest behind "See N more") cards; on phones, "On this page" is a closed row
+above the article and the other two go below it. The box is the same on every page that has one: topics, guides, tools and the Sources, Timeline and What's new lists
+from two sections, people and committees from three, bills from five. "In short" counts; the Legislature's summary doesn't when it opens a bill's page (`TOC_FROM`, `finish.js`). A topic without a `summary` shows no In short card.
 
 Term page (`/glossary/<slug>/`, often where a search lands): title, the cited definition, then a **Read more** card
 (`.readmore`, blue left border): the term's main topic page (the first of its `glossary.csv` `topics`) with that
