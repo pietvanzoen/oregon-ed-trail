@@ -20,7 +20,7 @@ stage patterns in tools/olis_action_stages.csv:
     conference      in conference committee        past-deadline   past the committee deadline
 
 It exits non-zero, writing nothing, when the API doesn't answer, an action has wording it can't place, a bill
-listed before is gone, a sponsor or voter has no seat in analysis/data/legislature/ (tools/olis_people.py), or --session
+listed before is gone, a sponsor, voter or carrier has no seat in analysis/data/legislature/ (tools/olis_people.py), or --session
 names one with no bills or with a bill that has no ending. It writes nothing, and
 exits 0, outside the hours the API's use agreement allows a full refresh, and until the session has bills on the list.
 Other sessions' files are never touched. Runs daily in the watch-sources Action
@@ -47,8 +47,9 @@ OUT = os.path.join(ANALYSIS, "data", "bills")  # a file per session
 LIST = os.path.join(ROOT, "tools", "olis_bill_list.csv")
 NOTES = os.path.join(ANALYSIS, "bill_notes.csv")  # ours, by hand; this tool only reads their ids
 CALENDAR = os.path.join(ANALYSIS, "data", "budget_calendar.csv")
+# isCarrier in site-11ty/src/_includes/archive/bills.js reads the same names; a motion is "carried by Voice Vote"
+CARRIER_RE = re.compile(r"\bCarried by ([^.]+)\.")
 # in 2027 the House committee is "P-12 Education" [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3]
-CARRIER_RE = re.compile(r"\bCarried by ([^.]+)\.")  # case matters: a motion is "carried by Voice Vote"
 EDUCATION_RE = re.compile(r"referred to (?:p-12 )?education\b|assigned to subcommittee on education\b", re.IGNORECASE)
 # committees the deadline resolution exempts, besides joint ones [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1]
 EXEMPT = {"HREV", "SFR", "HRULES", "SRULES", "HCOND", "SCOND"}
