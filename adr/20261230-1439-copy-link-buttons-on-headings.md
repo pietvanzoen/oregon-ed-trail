@@ -1,4 +1,4 @@
-# Section headings link to themselves and get a copy-link button, added by a page script
+# Section headings link to themselves in the build, and a page script adds a copy-link button
 
 Status: accepted (2026-12-30, PR #675)
 
@@ -8,15 +8,17 @@ maintainer asked for GitHub's pattern, a link icon on hover that copies the sect
 the heading itself be a link that puts the section in the address bar, with the icon on hover only.
 
 ## Decision
-`site-11ty/src/assets/heading-links.js` wraps the text of every `h2` and `h3` with an id in the article in a link to that id,
-and puts a copy button after it. The heading and any section it names are labelled by the link, so a screen reader doesn't
-read the button as part of the name. A heading that already holds a link keeps it and gets only the button. "Link copied."
-shows in one live region at the foot of the window.
+`renderHeadingLinks` in `site-11ty/src/_includes/layout.js` wraps the text of every `h2` and `h3` with an id in the article
+in a link to that id. It runs last, so "On this page" and the build's other heading patterns read plain headings. A heading
+that already holds a link or button is left alone. `site-11ty/src/assets/heading-links.js` adds the copy button, which needs
+JavaScript, and labels the heading and any section it names by the heading's text, so a screen reader doesn't read the
+button as part of the name. "Link copied." shows in one live region at the foot of the window.
 
 ## Options weighed
-- **A page script** (chosen): the search index, "On this page" and the build's heading patterns keep reading plain
-  headings. Costs one small script on every page, and headings that aren't links without JavaScript.
-- **Markup in the build**: works without JavaScript, but every reader of the built headings would have to skip it.
+- **Links in the build, button by script** (chosen): the links work without JavaScript, and nothing shows a control that
+  can't work. Costs a build step and a script.
+- **Both by script**: built first; one place for everything, but headings are plain text without JavaScript. The
+  maintainer prefers progressive enhancement.
 - **Icons always shown on touch screens**: built first; dropped at the maintainer's request. A tap on the heading shows the
   icon instead.
 - **The button beside the heading, not in it**: needs no labelling, but a wrapper round every heading breaks the

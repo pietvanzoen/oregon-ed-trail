@@ -37,12 +37,12 @@ Pills by kind (background / border / text). Kinds differ by icon and word first;
 - Other archive: same as document, box icon
 - Several sources of different kinds: same as document, stacked-pages icon, with the count
 
-Section headings (`h2` and `h3` with an id, in the article; `src/assets/heading-links.js`): the heading is a link to itself, in its own
+Section headings (`h2` and `h3` with an id, in the article; `renderHeadingLinks` in `src/_includes/layout.js`): the heading is a link to itself, in its own
 colour, underlined on hover, so a click puts the section in the address bar. A heading that already holds a link stays as it is, so on touch screens its copy button doesn't show. A copy-link
-button (`.h-link`), 20px in the heading's colour, shows right after the last word while the heading is hovered or has keyboard
+button (`.h-link`, added by `src/assets/heading-links.js`), 20px in the heading's colour, shows right after the last word while the heading is hovered or has keyboard
 focus; on touch screens, after a tap on the heading (it is then the `:target`). It copies the section's address, and "Link copied." shows for five
-seconds at the foot of the window (`.copy-status`, white on Ink, a live region). The icon doesn't change to a tick. The button is hidden in print, and
-without JavaScript the headings are plain text.
+seconds at the foot of the window (`.copy-status`, white on Ink, a live region). The icon doesn't change to a tick. The button is hidden in print and
+absent without JavaScript; the headings are links either way.
 
 Label pills (`.pill`): option kinds (baseline, benchmark, proposal) and status (Open, Answered, Decided, Not planned) are grey
 text pills, capitalised, with no icon and no colour: the word is the cue.

@@ -1,5 +1,5 @@
 // pattern: imperative shell
-// Section headings link to themselves, with a copy-link button: not in the build, where search and "On this page" read plain headings
+// Copy-link buttons on the section headings, which the build made links to themselves (layout.js)
 {
   const status = Object.assign(document.createElement("p"), { className: "copy-status" });
   status.setAttribute("role", "status");
@@ -22,12 +22,14 @@
   };
 
   for (const heading of document.querySelectorAll("main article :is(h2,h3)[id]")) {
-    // a heading that already holds a link (a session, a page's name) can't be one too
-    const text = document.createElement(heading.querySelector("a") ? "span" : "a");
-    if (text.tagName === "A") text.href = `#${heading.id}`;
+    let text = heading.querySelector(":scope > .h-text");
+    if (!text) {
+      // a heading that holds another link isn't a link itself, so its text needs an element to be labelled by
+      text = document.createElement("span");
+      text.className = "h-text";
+      text.append(...heading.childNodes);
+    }
     text.id = `${heading.id}-text`;
-    text.className = "h-text";
-    text.append(...heading.childNodes);
     const button = document.createElement("button");
     button.type = "button";
     button.id = `${heading.id}-copy`;

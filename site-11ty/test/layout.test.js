@@ -42,6 +42,20 @@ describe("renderLayout", () => {
     assert.ok(html.includes('{"x":"\\u003c/script>\\u003cb>"}'));
     assert.ok(!html.includes("</script><b>"));
   });
+  it("links each section heading of the article to itself", () => {
+    const html = page({
+      body: '<h2 id="a-b"><svg></svg>A <em>b</em></h2><h3 class="x" id="c">C</h3>',
+      aside: '<h2 id="otp">On this page</h2>',
+    });
+    assert.ok(html.includes('<h2 id="a-b"><a class="h-text" href="#a-b"><svg></svg>A <em>b</em></a></h2>'));
+    assert.ok(html.includes('<h3 class="x" id="c"><a class="h-text" href="#c">C</a></h3>'));
+    assert.ok(html.includes('<h2 id="otp">On this page</h2>'));
+  });
+  it("leaves a heading with no id, or with its own link or button, as it is", () => {
+    const body =
+      '<h2>A</h2><h2 id="b">On <a href="/b/">B</a></h2><h3 id="c">C <button type="button">1</button></h3><h4 id="d">D</h4>';
+    assert.ok(page({ body }).includes(body));
+  });
   it("a page in the search index carries its kind and line; a module script loads as a module", () => {
     assert.ok(page({ search: { kind: "topic", line: "L" } }).includes('data-pagefind-filter="kind:topic"'));
     assert.ok(!page({}).includes("data-pagefind-body"));

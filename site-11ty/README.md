@@ -24,7 +24,7 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
   page without a description; `make test` runs it (after `npm ci`).
 - `src/_includes/menu.js` builds the header menu from the guides (their `menu` front matter), the tools (its `TOOLS` list: `/tools/` shows the same list) and the home page's "Go deeper" cards (`analysis/START.md`), so changing a card changes the menu
 - `src/_includes/layout.js` is the frame of every page: masthead, search panel, footer, preview card, page metadata (title and description from a file's front matter, or set or built in `src/_includes/archive/`)
-  and Umami analytics. `src/*.11ty.js` are the templates; `src/assets/` the CSS and scripts. `heading-links.js`, on every page, makes section headings links to themselves and adds their copy-link button
+  and Umami analytics. `src/*.11ty.js` are the templates; `src/assets/` the CSS and scripts. `heading-links.js`, on every page, adds the copy-link button to section headings, which `layout.js` links to themselves
   (a script that finds a section by its `aria-labelledby` won't: it uses the heading's id instead).
 - The build fails on a broken internal link, a link to a `#section` its page doesn't have (`findBrokenAnchors`), an unknown `[[id]]` or an indexable page with no meta description or with a title or description another page uses (`eleventy.config.js` reads the built pages and runs the checks in `src/_includes/site-checks.js`), then Pagefind indexes
   guide, topic, person, glossary and bill pages for search.
