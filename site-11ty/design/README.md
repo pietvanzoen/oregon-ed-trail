@@ -68,12 +68,12 @@ white rounded square with a dotted trail in blue ending in a gold dot (see the m
   `aria-label`, the card and the footer legend). Decorative, so `aria-hidden`.
 - **The set:** doc (a document), news (a news report), video (a recording), archive (another research archive),
   stack (several sources of different kinds), calc (our calculation or estimate), think (our analysis), topic,
-  guide, question, term (glossary), person, chart, diagram (pages without a kind of their own, such as the
+  guide, term (glossary), person, chart, diagram (pages without a kind of their own, such as the
   timeline or What's new, keep the topic bookmark); the home page's four entry points decision, dollar,
   share and school; calendar (coming-up date); capitol (an act or vote of the Legislature), signed (an official's signed declaration
   or order) and trigger (an economic trigger), first on the Education Stability Fund diagram; bill (a bill), hearing (a public hearing), committee (a committee's work session and vote) and law (an Oregon Laws chapter), first on the How a bill moves diagram; stop (a solid grey octagon before each flow stop line, where a path stops; one page, and grey so it doesn't read as a warning, both kept at the maintainer's request; also on the bills tracker's steps and group heading, and in a stopped bill's status label, white on grey); conferees (members of both chambers in a conference committee), onward (passed both chambers) and clock (past a deadline), on the bills tracker's steps, its group headings and each bill's status label; conferees is also on the How a bill becomes law diagram; up, down, diff and divide (calculator only, always with a signed
   number and its word); reset, send and download (the calculator's Back to current law, Share and CSV buttons, added at the
-  maintainer's request on one page); tool (the Tools group, in the header menu); link (copy a section's address, after its heading); search, chevron and close (controls).
+  maintainer's request on one page); tool (the Tools group, in the header menu); link (copy a section's address, after its heading); question (send a question or correction about a section, at its card's foot); search, chevron and close (controls).
 - **A control that shows more on the same page is a `<details>` with the browser's arrow**, in plain text (`.read-more`), with no outline or box of its own inside a card. It isn't blue or
   underlined: that is how a link to another page looks. The arrow stays when it is open, so the reader can close it.
   The exception is the bill tracker list, whose "Show all" is a grey button because the filters change what it counts.
@@ -194,9 +194,10 @@ Contact: hello@oregonedtrail.org with the address shown as text, Data and code o
 with pills, and "Run by Oregon public school parents. Text and data CC BY 4.0, code MIT, archived documents belong to their publishers (terms)", linking to `LICENSE-content.md`.
 
 Feedback (`/feedback/`): one line and the email address, then Tally's form in a white card, then what happens to a
-message. Links to it say **Tell us**: in "About this page" on every page, and at the foot of each card on a topic page,
-right-aligned, 15px Muted ("Question or correction? Tell us"), with the section's name in the link for screen readers.
-Neither prints. Without JavaScript the form's frame is hidden and the link to Tally's page and the email address remain.
+message. "About this page" on every page has a **Tell us** link to it. Each card on a topic page but In short has the
+`question` icon, 20px Muted, at its bottom right, with "Question or correction? Tell us" beside it on hover or focus and
+the section's name in the link for screen readers; the words don't show on touch screens. An icon without its word, at
+the maintainer's request. Neither prints. Without JavaScript the form's frame is hidden and the link to Tally's page and the email address remain.
 
 Home page (`home/`), built from `analysis/START.md`: a white top band (title, description, two buttons from START.md's
 paragraph of links, the first one blue; an image paragraph

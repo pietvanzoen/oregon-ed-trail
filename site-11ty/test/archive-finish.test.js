@@ -64,9 +64,13 @@ describe("section links to the feedback form", () => {
   it("a topic's section links to it with the page and the plain heading, and says which section aloud", () =>
     assert.ok(
       section("topic:z").includes(
-        '<a href="/feedback/?page=/topic/z/&amp;section=Schools\'%20%26%20districts\'%20share">Tell us<span class="vh"> about “Schools&#39; &#38; districts&#39; share”</span></a>',
+        'href="/feedback/?page=/topic/z/&amp;section=Schools\'%20%26%20districts\'%20share" aria-label="Question or correction? Tell us about “Schools&#39; &#38; districts&#39; share”"',
       ),
     ));
+  it("In short has none", () => {
+    const p = Object.assign(page("topic:y", "T"), { summary: "s", summaryHtml: "<p>s</p>" });
+    assert.ok(!build([p])["topic:y"].html.includes("section=In%20short"));
+  });
   it("other pages' sections have none", () => assert.ok(!section("guide:z").includes("/feedback/")));
 });
 

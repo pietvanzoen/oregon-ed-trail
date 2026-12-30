@@ -7,7 +7,7 @@ Readers could reach us only by GitHub issue or by email. Most have no GitHub acc
 computer with no mail app set up. The site is static, so a form needs a server somewhere else (#218).
 
 ## Decision
-`/feedback/` (`website/feedback.md`) embeds a free Tally form. Every page's "About this page" box and every section of a
+`/feedback/` (`website/feedback.md`) embeds a free Tally form. Every page's "About this page" box and every section but In short of a
 topic page link to it, with the page's address and the section's heading in the link; Tally's script copies both into
 the form, where the reader sees them and can change them. Links are written by the build and Tally's code loads only on
 `/feedback/`. The email address stays, in the footer and on that page. Messages go to us, never straight to a public

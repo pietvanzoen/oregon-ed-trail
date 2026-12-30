@@ -117,7 +117,8 @@ function renderTopicCard(id, inner, rest) {
 
 // A section's link to the feedback form, which opens with the page and the heading filled in
 function renderSectionTellUs(url, label) {
-  return `<p class="tell-us" data-pagefind-ignore>Question or correction? <a href="/feedback/?page=${url}&amp;section=${encodeURIComponent(label)}">Tell us<span class="vh"> about “${escapeHtml(label)}”</span></a></p>`;
+  const text = "Question or correction? Tell us";
+  return `<a class="tell-us" data-pagefind-ignore href="/feedback/?page=${url}&amp;section=${encodeURIComponent(label)}" aria-label="${text} about “${escapeHtml(label)}”"><span class="tell-tip">${text}</span>${renderIcon("question")}</a>`;
 }
 
 // A topic page: the maintainers' note goes to the foot and each section becomes a card
@@ -137,7 +138,7 @@ function setTopicCards(p, heads) {
   );
   if (p.summary)
     p.html =
-      `<section class="box box-short" aria-labelledby="in-short"><h2 id="in-short">In short</h2>${p.summaryHtml}${renderSectionTellUs(p.url, "In short")}</section>` +
+      `<section class="box box-short" aria-labelledby="in-short"><h2 id="in-short">In short</h2>${p.summaryHtml}</section>` +
       p.html;
 }
 
