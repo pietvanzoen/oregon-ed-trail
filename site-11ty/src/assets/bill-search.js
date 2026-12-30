@@ -13,7 +13,11 @@ function setUp(box) {
     (el.cells ? [...el.cells].slice(0, 2) : [el.querySelector(".bill-main")])
       .map((part) => part.querySelector("[data-full]")?.dataset.full || part.textContent)
       .join(" ");
-  const rows = items.map((el) => ({ text: getText(el), tags: [] }));
+  const rows = items.map((el) => ({
+    text: getText(el),
+    tags: [],
+    lc: Number(el.querySelector("[data-lc]")?.dataset.lc),
+  }));
   const more = items.at(-1).closest("details"); // none when every row already shows
   const tables = new Set(items.map((el) => el.closest(".scroll")).filter(Boolean)); // the focusable box around each table
 
