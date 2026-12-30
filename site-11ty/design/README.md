@@ -84,9 +84,8 @@ the meaning. The seat figure is plain HTML and CSS, not icons: one `<span>` per 
 10 columns with a 2px gap in every chamber so the Senate reads as half the House; the grid is one `role="img"` with a generated
 label and the seats are `aria-hidden`. Slate, never Blue or a party colour; the key says "Votes needed (not any party's seats)".
 
-Flow (`.flow-*`, `.fs-*`, `kind: flow`; `adr/20261229-1240-embedded-flow-text-version-on-phones.md`): one SVG that scales
-with the figure. Embedded under 600px of figure width, its text version shows open in its place: group names in bold,
-boxes as bullets, where each leads in Muted under it. A flow's own page keeps the picture at every width.
+Flow (`.flow-*`, `.fs-*`, `kind: flow`; `adr/20261230-1526-flow-diagrams-keep-the-picture-on-phones.md`): one SVG that scales
+with the figure at every width; phone readers zoom. Embedded, its text version sits closed under it.
 
 Calendar (`.cal-*`, `kind: calendar`; `adr/20261215-0649-calendar-visuals.md`): lanes with a 132px name column and 1px Line
 borders, months across with Line gridlines. A one-day event is an 11px Deep blue diamond (white fill when tentative) with a
