@@ -32,12 +32,12 @@ class CheckCitations(ArchiveTest):
         assert r.returncode == 1 and r.stdout.count("ERROR") == 8 and "no 'source'" not in r.stdout, r.stdout
         # page: several pages split by ";", each a file under analysis/ or, for a page with no file, its address on the site
         head = "date,text,page,pr,kind\n"
-        self.write("analysis/updates.csv", head + "2026-11-21,Ok,a.md#x; /tools/bills/;/,5,site\n")
+        self.write("analysis/updates.csv", head + "2026-11-21,Ok,a.md#x; /bills/;/,5,site\n")
         r = self.run_tool("check_citations.py")
         assert r.returncode == 0, r.stdout
-        self.write("analysis/updates.csv", head + "2026-11-21,Ok,a.md;nope.md;/tools/bills,5,site\n")
+        self.write("analysis/updates.csv", head + "2026-11-21,Ok,a.md;nope.md;/bills,5,site\n")
         r = self.run_tool("check_citations.py")
-        assert "updates.csv:2: page nope.md isn't" in r.stdout and "page /tools/bills isn't" in r.stdout, r.stdout
+        assert "updates.csv:2: page nope.md isn't" in r.stdout and "page /bills isn't" in r.stdout, r.stdout
         assert r.stdout.count("ERROR") == 2, r.stdout
         self.write("analysis/updates.csv", "date,text,page,pr,kind\n2026-11-21,Ok,a.md,5,research\n")
         git = ["git", "-C", self.root, "-c", "user.email=t@t", "-c", "user.name=t"]
@@ -79,12 +79,15 @@ class CheckCitations(ArchiveTest):
         assert warned(f"{rows}C,Tip,SB 6 did it,{src},extra\n", "analysis/glossary.csv")[1:] == [
             ("analysis/glossary.csv:4", "SB 6")
         ]
+        os.remove(os.path.join(self.root, "analysis/glossary.csv"))
+        rows = f"committee,what_it_does,source\nHED,SB 5 (2025),{src}\nSED,SB 5,{src}\n"
+        assert warned(rows, "analysis/committee_notes.csv") == [("analysis/committee_notes.csv:3", "SB 5")]
 
     def test_people_and_positions(self):
-        # people.csv area must be on the member page it cites (zero-width spaces ignored; no page, no check);
-        # a position's actor is a people.csv id or an organization's name, with a known venue and a date
+        # people_notes.csv area must be on the member page it cites (zero-width spaces ignored; no page, no check);
+        # a position's actor is a people_notes.csv id or an organization's name, with a known venue and a date
         # any cited member page may hold the area (election results live there too); district labels in text
-        # ("D-District 22 (N/NE Portland)") must match a people.csv row or a member page cited on the line
+        # ("D-District 22 (N/NE Portland)") must match a people_notes.csv row or a member page cited on the line
         pages = {
             "doe": "Democrat - District 22 - N/NE\u200b Portland\n",
             "roe": "Democrat - District 22 - N/NE\u200b Portland\n",
@@ -96,13 +99,27 @@ class CheckCitations(ArchiveTest):
             self.write(f"sources/legislature/members/{m}.html.txt", txt)
         res, doe = "[SRC:legislature/members/results.html]", "[SRC:legislature/members/doe.html]"
         self.write(
-            "analysis/people/people.csv",
-            "id,name,party,district,area,source\nkotek,Tina Kotek,,,Statewide,[NEWS:NEWS-1]\n"
-            f"doe,Jane Doe,D,22,N/NE Portland,{doe}\n"
-            "roe,Ray Roe,D,22,North and Northeast Portland,[SRC:legislature/members/roe.html]\n"
-            f"poe,Pat Poe,D,27,N/NE Portland,{res} {doe}\n"
-            f"zoe,Zed Zoe,D,27,Nowhere,{res} {doe}\n"
-            "moe,Mo Moe,R,9,Hood & Sandy,[NEWS:NEWS-1]\n",
+            "analysis/people/people_notes.csv",
+            "id,name,office,party,district,area,source\nkotek,Tina Kotek,Governor,,,Statewide,[NEWS:NEWS-1]\n"
+            f"doe,,,,,N/NE Portland,{doe}\n"
+            "roe,Ray Roe,House,D,22,North and Northeast Portland,[SRC:legislature/members/roe.html]\n"
+            f"poe,Pat Poe,House,D,27,N/NE Portland,{res} {doe}\n"
+            f"zoe,Zed Zoe,House,D,27,Nowhere,{res} {doe}\n"
+            "moe,,,,,Hood & Sandy,[NEWS:NEWS-1]\n",
+        )
+        # doe and moe are in the generated files, which hold their party and district
+        self.write(
+            "analysis/data/legislature/people.json", '[{"id": "doe", "name": "Jane"}, {"id": "moe", "name": "M"}]'
+        )
+        self.write(
+            "analysis/data/legislature/legislative_memberships.json",
+            json.dumps(
+                [
+                    {"session": "2025R1", "label": "Rep Doe", "person": "doe", "party": "D", "district": "40"},
+                    {"session": "2027R1", "label": "Sen Doe", "person": "doe", "party": "D", "district": "22"},
+                    {"session": "2027R1", "label": "Rep Moe", "person": "moe", "party": "R", "district": "9"},
+                ]
+            ),
         )
         paras = [
             "Sen. Jane Doe, D-District 22 (N/NE Portland), spoke.",  # 1
@@ -115,6 +132,7 @@ class CheckCitations(ArchiveTest):
             "Sen. Al Low, R-District 5 (Lincoln), sponsored it [SRC:legislature/members/lc.html].",  # 15
             "Sen. Al Low, D-District 5 (Lincoln City), sponsored it [SRC:legislature/members/lc.html].",  # 17
             "Sen. Jane Doe, D-District 22\n(SE Portland), spoke.",  # 19: wrapped
+            "Rep. Jane Doe, D-District 40 (N/NE Portland), spoke.",  # 22: her seat before this one
         ]
         self.write("analysis/notes.md", "\n\n".join(paras))
         self.write(
@@ -130,21 +148,70 @@ class CheckCitations(ArchiveTest):
             "unknown NEWS id NEWS-404",
             "positions.csv:4: venue must be one of",
             "positions.csv:5: venue must be one of",
-            "people.csv:4: area 'North and Northeast Portland' isn't on legislature/members/roe.html",
-            "people.csv:6: area 'Nowhere' isn't on legislature/members/results.html or legislature/members/doe.html",
+            "people_notes.csv:4: area 'North and Northeast Portland' isn't on legislature/members/roe.html",
+            "people_notes.csv:6: area 'Nowhere' isn't on legislature/members/results.html or legislature/members/doe.html",
             "analysis/notes.md:7: district label 'D-District 22 (Southeast Portland)'",
             "analysis/notes.md:9: district label 'R-District 9 (Lincoln City)'",
             "analysis/notes.md:13: district label 'R-District 99 (Lincoln City)'",  # the page is District 5's
             "analysis/notes.md:15: district label 'R-District 5 (Lincoln)'",  # part of the page's label
             "analysis/notes.md:17: district label 'D-District 5 (Lincoln City)'",  # the page's member is a Republican
             "analysis/notes.md:19: district label 'D-District 22 (SE Portland)'",
+            "analysis/notes.md:22: district label 'D-District 40 (N/NE Portland)'",
         ):
             assert msg in out, (msg, out)
-        assert "people.csv:5" not in out and "notes.md:1:" not in out and "notes.md:3:" not in out, out
+        assert "people_notes.csv:5" not in out and "notes.md:1:" not in out and "notes.md:3:" not in out, out
         assert "notes.md:5:" not in out and "notes.md:11:" not in out, out  # "&" and compass words (STYLE.md, Names)
         assert "Portland Public Schools" not in out, out  # an organization's name is a valid actor
         assert "positions.csv:2: venue" not in out and "positions.csv:3: venue" not in out, out
-        assert "people.csv:2" not in out and "people.csv:3" not in out, out
+        assert "people_notes.csv:2" not in out and "people_notes.csv:3" not in out, out
+
+    def test_notes_on_people_and_labels_on_bills(self):
+        # a note is about someone who exists and never repeats a generated field; every sponsor and voter on a saved
+        # bill has a seat in that session
+        self.write("analysis/data/legislature/people.json", '[{"id": "doe", "name": "Jane Doe"}]')
+        seat = {"session": "2025R1", "label": "Sen Doe", "person": "doe", "party": "D", "district": "22"}
+        later = seat | {"session": "2026R1", "label": "Sen Roy", "person": "roy"}
+        self.write("analysis/data/legislature/legislative_memberships.json", json.dumps([seat, later]))
+        head = "id,name,office,district,party,official_page,source\n"
+        self.write(
+            "analysis/people/people_notes.csv",
+            head
+            + "doe,,,,,,[NEWS:NEWS-1]\n"  # 2
+            + "roe,,,,,,[NEWS:NEWS-1]\n"  # 3: nobody
+            + "kotek,Tina Kotek,Governor,,,,[NEWS:NEWS-1]\n"  # 4
+            + "poe,Pat Poe,,,,,[NEWS:NEWS-1]\n",  # 5: no office
+        )
+
+        def bill(chief, voter):
+            vote = {"committee": "House Committee on Education", "date": "2025-02-19", "votes": {"Aye": [voter]}}
+            sponsors = {"chief": [chief], "regular": ["House Committee on Education"]}
+            return {"bill": "HB1", "sponsors": sponsors, "committee_votes": [vote], "floor_votes": []}
+
+        def status(session, *labels):
+            data = json.dumps({"session": session, "bills": [bill(*labels)]})
+            self.write(f"analysis/data/bills/{session}.json", data)
+
+        status("2025R1", "Sen Doe", "Rep Gone")
+        status("2026R1", "Sen Doe", "Sen Doe")  # her label is from another session
+        out = self.run_tool("check_citations.py").stdout
+        assert "people_notes.csv:3: roe isn't in" in out and "people_notes.csv:5: poe isn't in" in out, out
+        assert "people_notes.csv:2" not in out and "people_notes.csv:4" not in out, out
+        assert "2025R1.json: no seat in the session for Rep Gone;" in out, out
+        assert "2026R1.json: no seat in the session for Sen Doe;" in out, out
+
+        status("2025R1", "Sen Doe", "Sen Doe")
+        os.remove(f"{self.root}/analysis/data/bills/2026R1.json")
+        self.write("analysis/people/people_notes.csv", head + "doe,Jane Doe,,22,,,[NEWS:NEWS-1]\n")
+        out = self.run_tool("check_citations.py").stdout
+        assert "people_notes.csv:2: doe is in analysis/data/legislature/, so leave name, district empty" in out, out
+        assert "no seat" not in out, out
+        # someone first listed in the newest two years only gets a warning, so the refresh that adds them can't stop the
+        # site; an interim comes last, after the even year's session
+        rows = [seat | {"person": "abe"}, seat | {"session": "2028R1"}, seat | {"session": "2027I1"}]
+        self.write("analysis/data/legislature/legislative_memberships.json", json.dumps(rows))
+        os.remove(f"{self.root}/analysis/data/bills/2025R1.json")
+        out = self.run_tool("check_citations.py").stdout
+        assert "people_notes.csv:2: doe is in" in out and "0 errors" in out, out
 
     def test_mechanisms_proposals_bills(self):
         # mechanisms, proposals and bills (RESEARCH.md, "The model"): ids agree, every mechanism has a cited
@@ -164,7 +231,7 @@ class CheckCitations(ArchiveTest):
             "term,full_name,kind,tooltip,definition,source\nSSF,State School Fund,acronym,t,d,[NEWS:NEWS-1]\n",
         )
         self.write("analysis/data/d.csv", "id,v,source\nr1,1,[NEWS:NEWS-1]\n")
-        self.write("analysis/people/people.csv", "id,name,area,source\nkotek,Tina Kotek,,[NEWS:NEWS-1]\n")
+        self.write("analysis/people/people_notes.csv", "id,name,area,source\nkotek,Tina Kotek,,[NEWS:NEWS-1]\n")
         head = "id,name,kind,legal_basis,set_by,baseline,baseline_row,baseline_source,term,page,source\n"
         self.write(
             "analysis/mechanisms.csv",
@@ -177,22 +244,24 @@ class CheckCitations(ArchiveTest):
             "m6,M six\n",  # a short row is reported, not a crash
         )
         self.write(
-            "analysis/bills.csv",
-            "id,session,number,title,sponsors,committee,status,status_date,mechanisms,source\n"
-            "b1,2026R1,HB 1,T,,,,,m1,[NEWS:NEWS-1]\nb1,2026R1,HB 2,T,,,,,,[NEWS:NEWS-1]\n"
-            "b2,2026R1,HB 3,T,,,,,zz,[NEWS:NEWS-1]\n",
+            "analysis/bill_notes.csv",
+            "id,mechanisms,school_funding,source\n"
+            "2026R1-HB1,m1,yes,[NEWS:NEWS-1]\n2026R1-HB1,,no,[NEWS:NEWS-1]\n"
+            "2026R1-HB2,zz,,[NEWS:NEWS-1]\n2025R1-HB1,m1,yes,[NEWS:NEWS-1]\n",
         )
+        bills = [{"bill": b, "sponsors": {}, "committee_votes": [], "floor_votes": []} for b in ("HB1", "HB2", "HB3")]
+        self.write("analysis/data/bills/2026R1.json", json.dumps({"session": "2026R1", "bills": bills}))
         self.write(
             "analysis/proposals.csv",
             "id,proposal,proposed_by,date,mechanisms,amount,formality,bill,source\n"
-            "p1,P,kotek,2026-12,m1;m3,$1,bill,b1,[NEWS:NEWS-1]\np1,P,kotek,2026-12,m1,,budget,,[NEWS:NEWS-1]\n"
+            "p1,P,kotek,2026-12,m1;m3,$1,bill,2026R1-HB3,[NEWS:NEWS-1]\np1,P,kotek,2026-12,m1,,budget,,[NEWS:NEWS-1]\n"
             "p2,P,kotek,2026-12,zz,,tweet,b9,[NEWS:NEWS-1]\np3,P,kotek,2026-12,;,,post,,[NEWS:NEWS-1]\n",
         )
         self.write(
             "analysis/positions.csv",
             "actor,date,stance,source,venue,mechanisms,about\n"
             "kotek,2026-11,s,[NEWS:NEWS-1],remarks,m1,p1\nkotek,2026-11,s,[NEWS:NEWS-1],remarks,zz;m1,\n"
-            "kotek,2026-11,s,[NEWS:NEWS-1],remarks,,nope\nkotek,2026-11,s,[NEWS:NEWS-1],remarks,m1,b1\n",
+            "kotek,2026-11,s,[NEWS:NEWS-1],remarks,,nope\nkotek,2026-11,s,[NEWS:NEWS-1],remarks,m1,2026R1-HB3\n",
         )
         out = self.run_tool("check_citations.py").stdout
         for msg in (
@@ -213,21 +282,23 @@ class CheckCitations(ArchiveTest):
             "proposals.csv:3: id 'p1' is empty or used twice",
             "proposals.csv:4: mechanism zz isn't in analysis/mechanisms.csv",
             "proposals.csv:4: formality must be one of",
-            "proposals.csv:4: bill b9 isn't in analysis/bills.csv",
+            "proposals.csv:4: bill b9 isn't in analysis/data/bills/",
             "proposals.csv:5: no mechanisms",
-            "bills.csv:3: id 'b1' is empty or used twice",
-            "bills.csv:4: mechanism zz isn't in analysis/mechanisms.csv",
+            "bill_notes.csv:3: id '2026R1-HB1' is empty or used twice",
+            "bill_notes.csv:4: mechanism zz isn't in analysis/mechanisms.csv",
+            "bill_notes.csv:4: school_funding must be yes or no",
+            "bill_notes.csv:5: 2025R1-HB1 isn't in analysis/data/bills/",
             "positions.csv:3: mechanism zz isn't in analysis/mechanisms.csv",
-            "positions.csv:4: about nope isn't an id in proposals.csv or bills.csv",
+            "positions.csv:4: about nope isn't an id in proposals.csv or a bill in analysis/data/bills/",
         ):
             assert msg in out, (msg, out)
         assert "mechanisms.csv:2:" not in out and "positions.csv:2:" not in out and "positions.csv:5:" not in out, out
-        assert "bills.csv:2:" not in out and "proposals.csv:2:" not in out, out
-        self.write("analysis/bills.csv", "id,number,source\n")  # a header with no rows still needs its columns
+        assert "bill_notes.csv:2:" not in out and "proposals.csv:2:" not in out, out
+        # a header with no rows still needs its columns, and a note has no column for what the Legislature's data says
+        self.write("analysis/bill_notes.csv", "id,title,status,source\n")
         out = self.run_tool("check_citations.py").stdout
-        assert (
-            "analysis/bills.csv: no session, title, sponsors, committee, status, status_date, mechanisms column" in out
-        ), out
+        assert "analysis/bill_notes.csv: no mechanisms, school_funding column" in out, out
+        assert "analysis/bill_notes.csv: drop the title, status column" in out, out
 
     def test_glossary_topics(self):
         # a term's `topics` (its Read more pages) are topic file names, `;`-separated

@@ -6,6 +6,7 @@ import { buildIndex } from "./data.js";
 import { buildRegistry } from "./entities.js";
 import { updatePages } from "./finish.js";
 import { buildBillPages } from "./pages/bills.js";
+import { buildCommitteePages } from "./pages/committees.js";
 import { buildGlossaryPages } from "./pages/glossary.js";
 import { buildGuidePages } from "./pages/guides.js";
 import { buildHome } from "./pages/home.js";
@@ -19,6 +20,7 @@ import { buildVisualPages } from "./pages/visuals.js";
 export const BUILDERS = [
   buildTopicPages,
   buildPeoplePages,
+  buildCommitteePages,
   buildGlossaryPages,
   buildVisualPages,
   buildToolPages,
@@ -53,7 +55,7 @@ export function build(archive) {
 
   return {
     files: ctx.files,
-    menu: buildMenu(ctx),
+    menu: buildMenu({ ...ctx, starts: home.startLinks }),
     pages: pages.map((p) => ({
       url: p.url,
       title: p.title,

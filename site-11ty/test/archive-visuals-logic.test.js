@@ -665,11 +665,19 @@ describe("line end labels", () => {
       { Alpha: 240, Beta: 204 },
     );
   });
-  it("drops a first-value label that would sit on another line's first point", () => {
-    // both lines start at 30 (0px); the second's label moves 17px down, over nothing, but the first's point is 17px above it: left out
+  it("puts a first value below its point, with its line's stroke, where another line's first point is in the way", () => {
+    // both lines start at 30 (0px): the first's label goes above, the second's 28px lower, below the point
     const v = line({ label: "Alpha", end: "data/t/30" }, { label: "Beta", end: "data/t/29" });
     const h = renderVisual(ctxOf(rows({ 30: "30", 29: "29" }), { visuals: { l: v } }), "l", true);
-    assert.equal(h.match(/class="viz-line-start"/g).length, 1);
+    assert.deepEqual(
+      [...h.matchAll(/class="viz-line-start" style="top:(\d+)px[^>]*>(<span class="viz-line-key viz-line-s2">)?/g)].map(
+        (m) => [Number(m[1]), Boolean(m[2])],
+      ),
+      [
+        [0, false],
+        [28, true],
+      ],
+    );
   });
 });
 

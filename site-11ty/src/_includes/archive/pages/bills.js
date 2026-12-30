@@ -1,7 +1,7 @@
 // pattern: functional core
-// The bills tracker: the sessions (/tools/bills/), each session's education bills grouped by step (/tools/bills/2026/)
+// The bills tracker: the sessions (/bills/), each session's education bills grouped by step (/bills/2026/)
 // and a page for every bill.
-// The logic is in ../bills.js; the data in analysis/data/bill_status/ and, for the bills we write about, analysis/bills/;
+// The logic is in ../bills.js; the data in analysis/data/bills/ and, for the bills we write about, analysis/bills/;
 // a session with no bills yet takes its dates from analysis/data/budget_calendar.csv.
 
 import { formatBills, formatShowAll, SHOWN } from "../../../assets/bill-filter-core.js";
@@ -10,6 +10,7 @@ import { renderIcon } from "../../icons.js";
 import {
   buildBillList,
   CHAMBER,
+  canVoteAgain,
   computeSteps,
   computeTally,
   filterMainActions,
@@ -21,6 +22,7 @@ import {
   formatMember,
   formatNext,
   formatOutcome,
+  formatPill,
   formatSession,
   formatStop,
   formatWhere,
@@ -29,8 +31,10 @@ import {
   getMechanisms,
   getSessionLength,
   getSessionSlug,
+  isDead,
   isFinished,
   isOver,
+  isSentToWaysAndMeans,
   LIST,
   PATH,
   STATUS,
@@ -57,18 +61,19 @@ const MARK = {
 const SAY = {
   done: "done",
   now: "now here",
-  stop: "stopped here",
   late: "past the deadline here",
   todo: "not reached",
 };
-const SHOW = { now: "Now here", stop: "Stopped", late: "Past deadline" };
+const SHOW = { now: "Now here", late: "Past deadline" };
 // The four steps: a tick, a ring, a bar or an exclamation mark in a square says the state, and so does hidden text.
 // big: the bill page's, with dates
 function renderTrack({ session, stages }, b, big) {
+  const ended = formatPill(b, stages); // "Died", "Voted down" or "Vetoed", for the step where it did
   const li = computeSteps(b, stages).map(({ name, state, date }) => {
+    const show = state === "stop" ? ended : SHOW[state];
     const mark = `<span class="bill-mark" aria-hidden="true">${MARK[state] || ""}</span>`;
-    const under = big ? `<span class="bill-date">${date ? formatDay(date, session) : SHOW[state] || ""}</span>` : "";
-    const say = big && SHOW[state] ? "" : `<span class="vh">: ${SAY[state]}</span>`; // the line under it says so
+    const under = big ? `<span class="bill-date">${date ? formatDay(date, session) : show || ""}</span>` : "";
+    const say = big && show ? "" : `<span class="vh">: ${SAY[state] || `${ended.toLowerCase()} here`}</span>`; // the line under it says so
     return `<li class="is-${state}">${mark}<span class="bill-step">${name}${say}</span>${under}</li>`;
   });
   return `<ol class="bill-track${big ? " is-big" : ""}">${li.join("")}</ol>`;
@@ -79,16 +84,21 @@ function formatSummary(t, id, b) {
   return t.texts[id]?.name || b.catch_line;
 }
 function renderTags({ ctx, session }, b) {
-  const ids = getMechanisms(ctx.bills, session, b);
+  const ids = getMechanisms(ctx.billNotes, session, b);
   const names = ids.map((id) => ctx.mechanisms.find((m) => m.id === id)?.name || id);
   if (!names.length && b.funding) names.push("State School Fund");
   return names.map((n) => `<span class="pos-tag">${escapeHtml(n)}</span>`).join("");
 }
-// t: { ctx, session, stages, texts, groups }, what every part of a session's pages reads. On a page that mixes sessions,
+// t: { ctx, session, stages, texts, groups, over }, what every part of a session's pages reads. On a page that mixes sessions,
 // mixed holds what else the row says: { facts }, and its number gets the year
 function renderRow(t, b, mixed) {
   const { session, stages } = t;
-  const tags = [b.funding && "funding", b.recent && "recent", b.bill[0] === "H" ? "house" : "senate"].filter(Boolean);
+  const tags = [
+    b.funding && "funding",
+    isSentToWaysAndMeans(b) && "ways-means",
+    b.recent && "recent",
+    b.bill[0] === "H" ? "house" : "senate",
+  ].filter(Boolean);
   const facts = [
     ...(mixed?.facts || []).map((f) => `<span>${escapeHtml(f)}</span>`),
     b.next_meeting &&
@@ -113,7 +123,7 @@ export function renderBillRows(ctx, rows) {
 }
 
 function renderGroup(t, p, { id, heading, note, icon, quiet, bills }) {
-  const text = note && p.render(note, "bills.csv").replace("<p>", '<p class="box-note">');
+  const text = note && p.render(note, "bill_notes.csv").replace("<p>", '<p class="box-note">');
   const more =
     bills.length > SHOWN
       ? `<p class="bill-more" hidden><button type="button" class="btn-2" aria-expanded="false" aria-controls="${id}-list">${formatShowAll(bills.length, false)}</button></p>`
@@ -127,8 +137,6 @@ function renderGroup(t, p, { id, heading, note, icon, quiet, bills }) {
 // The side card that counts the bills at each step of the path and links to each step's group. bills.js moves it above
 // the list on phones, closed
 function renderPath(p, groups, over) {
-  const done = groups.every((g) => g.bills.every(isFinished));
-  const ended = `Where bills ${done ? "stopped" : "stopped or are waiting"}, and how many became law`;
   const count = (id) => groups.find((g) => g.id === id)?.bills.length || 0;
   const step = (id, { name, icon }, isOff) => {
     const n = count(id);
@@ -145,7 +153,7 @@ function renderPath(p, groups, over) {
   });
   return (
     `<nav class="box side-box side-top bill-path" aria-labelledby="path-h"><details open><summary><h2 class="side-title" id="path-h">Bills by step</h2></summary>` +
-    `<p class="bill-path-note">${over ? ended : "How many bills are waiting at each step"}</p>${parts.join("")}${p.linkMentions(`<p class="bill-path-note"><a href="/visuals/how-a-bill-moves/">How a bill becomes law</a></p>`)}</details></nav>`
+    `<p class="bill-path-note">${over ? "How far bills got, and how many became law" : "How many bills are waiting at each step"}</p>${parts.join("")}${p.linkMentions(`<p class="bill-path-note"><a href="/visuals/how-a-bill-moves/">How a bill becomes law</a></p>`)}</details></nav>`
   );
 }
 
@@ -160,10 +168,24 @@ function renderStats({ groups, stages }) {
   return `<ul class="bill-stats">${li.join("")}</ul>`;
 }
 
+// example: a number from the page's own bills, so trying it finds one
+function renderSearchBox(example, noun = "bill") {
+  return `<p class="list-filter"><label for="${noun}-q">Find a ${noun}</label><span class="bill-q-box">${renderIcon("search")}<input id="${noun}-q" type="search" autocomplete="off" placeholder="Number or words, such as ${example}" aria-describedby="${noun}-hint"></span><span id="${noun}-hint" class="vh">A number or words, such as ${example} or special education</span></p>`;
+}
+
+const SEARCH_OVER = 10; // a list of more bills or votes than this gets a search
+// Left out of the site search, whose results would quote its example words
+export function renderBillSearch(rows, noun = "bill", selector = ".bill-row") {
+  return rows.length > SEARCH_OVER
+    ? `<div class="bill-filter" data-rows="${selector}" hidden data-pagefind-ignore>${renderSearchBox(rows[0].b.bill.replace(/\D/g, ""), noun)}<p class="list-filter-n" id="${noun}-n" aria-live="polite"></p></div><script type="module" src="/assets/bill-search.js"></script>`
+    : "";
+}
+
 // The filters that match at least one bill: none changed in the past week once a session is over
 function renderFilters(bills) {
   const FILTERS = [
     ["funding", "School funding", (b) => b.funding],
+    ["ways-means", "Went to Ways and Means", isSentToWaysAndMeans],
     ["recent", "Changed this week", (b) => b.recent],
     ["house", "House bills", (b) => b.bill[0] === "H"],
     ["senate", "Senate bills", (b) => b.bill[0] === "S"],
@@ -175,7 +197,7 @@ function renderFilters(bills) {
         `<li><button type="button" data-filter="${key}" aria-pressed="false">${label} (${n})</button></li>`,
     );
   return (
-    `<div class="bill-filter" hidden><p class="list-filter"><label for="bill-q">Find a bill</label><span class="bill-q-box">${renderIcon("search")}<input id="bill-q" type="search" autocomplete="off" placeholder="Number or words, such as 2953" aria-describedby="bill-hint"></span><span id="bill-hint" class="vh">A number or words, such as 2953 or special education</span></p>` +
+    `<div class="bill-filter" hidden>${renderSearchBox("2953")}` +
     `<div class="filters quote-filter" role="group" aria-label="Filter bills"><ul>${buttons.join("")}</ul></div><p class="list-filter-n" id="bill-n" aria-live="polite"></p><p class="bill-none" hidden>No bills match. <button type="button" class="btn-2">Clear the search and filters</button></p></div>`
   );
 }
@@ -186,7 +208,7 @@ const LIST_CRUMBS = [
   ["Bills", LIST],
 ];
 function buildListPage(t) {
-  const { ctx, session, stages, groups, file } = t;
+  const { ctx, session, groups, file } = t;
   const name = formatSession(session);
   const id = `tool:bills-${getSessionSlug(session)}`;
   const p = new Page(ctx, id, getListUrl(session), `Education bills in the ${name}`);
@@ -194,18 +216,21 @@ function buildListPage(t) {
   const updated = `Updated ${formatApDate(file.refreshed)}`;
   p.body =
     renderStats(t) +
+    (t.over && bills.some(isDead)
+      ? `<p class="bill-asof">Died means the session ended, or a vote failed, before the bill became law.</p>`
+      : "") +
     // how fresh the list is matters at the top only while a bill can still move
     (bills.every(isFinished) ? "" : `<p class="bill-asof">${updated}</p>`) +
     renderFilters(bills) +
     groups.map((g) => renderGroup(t, p, g)).join("") +
     `<p class="bill-asof">${updated}, from the Legislature's records. <a href="${LIST}#how-h">How bills get on this list</a></p>`;
   Object.assign(p, {
-    sourceFile: [`analysis/data/bill_status/${session}.json`, "tools/olis_bill_list.csv"],
+    sourceFile: [`analysis/data/bills/${session}.json`, "tools/olis_bill_list.csv"],
     seo: `Oregon education bills, ${name}`,
     description: `Every education bill in the Oregon Legislature's ${name}, grouped by step: where each one is, its last action and how far it got.`,
     crumbs: LIST_CRUMBS,
     module: "bills",
-    sideTop: renderPath(p, groups, isOver(bills, stages)),
+    sideTop: renderPath(p, groups, t.over),
   });
   return p;
 }
@@ -250,7 +275,7 @@ const KEY_DATES = {
 // The daily refresh writes a session's file once a bill is on its list, and the list then takes over this page's address
 function buildUpcoming(ctx) {
   const find = (id) => ctx.dataRows[`data/budget_calendar/${id}`];
-  const tracked = new Set(Object.values(ctx.billStatus).map((f) => f.session));
+  const tracked = new Set(Object.values(ctx.billFiles).map((f) => f.session));
   return Object.keys(ctx.dataRows)
     .flatMap((ref) => ref.match(/^data\/budget_calendar\/session-(\d{4})$/)?.[1] || [])
     .filter((year) => !tracked.has(`${year}R1`))
@@ -318,25 +343,25 @@ For each bill you'll see:
   return p;
 }
 
-// /tools/bills/: every session, newest first
+// /bills/: every session, newest first
 function buildSessionsPage(ctx, sessions, upcoming) {
   const p = new Page(ctx, "tool:bills", LIST, "Oregon education bill tracker");
   const how = p.render(
-    `Each list has every House bill (HB) and Senate bill (SB) sent to the House or Senate education committee or to the Ways and Means Education Subcommittee. We add a few others that matter to schools, and leave out bills only about colleges, universities or other agencies. A bill counts as school funding if its summary names the State School Fund, or if we've marked it as changing school funding or how schools are judged. Each bill's place comes from our reading of its history in the Legislature's records.
+    `Each list has every House bill (HB) and Senate bill (SB) sent to the House or Senate education committee or to the Ways and Means Education Subcommittee. We add a few others that matter to schools, and leave out bills only about colleges, universities or other agencies. A bill counts as school funding if its summary names the State School Fund, or if we've marked it as changing school funding or how schools are judged. The “Went to Ways and Means” filter shows every bill sent to the Legislature's budget committee, even if it has since left. It leaves out bills that were due to go there and never did. Each bill's place comes from our reading of its history in the Legislature's records.
 
 A short session has fewer bills. In even-numbered years the Legislature can meet for up to 35 days and in odd-numbered years for up to 160, unless two-thirds of each chamber votes for more time [SRC:legislature/constitution/oregon-constitution.html].
 
 Want an email when a bill moves? The Legislature has [free bill alerts](${ALERTS}).`,
-    "bills.csv",
+    "bill_notes.csv",
   );
   p.body =
     upcoming.map(renderUpcomingCard).join("") +
     sortSessions(sessions).map(renderSessionCard).join("") +
     `<section class="box" aria-labelledby="how-h"><h2 id="how-h">How bills get on these lists</h2>${how}</section>`;
   Object.assign(p, {
-    sourceFile: ["analysis/data/bill_status", "tools/olis_bill_list.csv"],
+    sourceFile: ["analysis/data/bills", "tools/olis_bill_list.csv"],
     description:
-      "Every education bill in the Oregon Legislature, by session: how many became law, how many stopped, and where each one is.",
+      "Every education bill in the Oregon Legislature, by session: how many became law, how many died, and where each one is.",
     crumbs: [
       ["Home", "/"],
       ["Tools", "/tools/"],
@@ -348,45 +373,57 @@ Want an email when a bill moves? The Legislature has [free bill alerts](${ALERTS
 // ------------------------------------------------------------- a bill's page
 
 // A member of the Legislature, linked when they have a page here
-function renderMember(p, name) {
-  const person = findMember(name, p.ctx.people);
-  if (!person) return escapeHtml(formatMember(name));
+function renderMember(p, session, name) {
+  const person = findMember(name, session, p.ctx.people);
+  if (!person) return renderCommitteeNames(p, formatMember(name));
   const id = `person:${person.id}`;
   const e = p.ctx.entities[id];
   p.card(id, e);
-  return `<a href="${e.url}" data-card="${id}">${escapeHtml(e.title)}</a>`;
+  // their title is the one they had in that session, as they may have changed chambers since
+  return `<a href="${e.url}" data-card="${id}">${name.slice(0, 3)}. ${escapeHtml(person.name)}</a>`;
 }
-function renderMembers(p, names) {
-  return names.map((n) => renderMember(p, n)).join(", ");
+function renderMembers(p, session, names) {
+  return names.map((n) => renderMember(p, session, n)).join(", ");
+}
+// Text with each committee we have a page for linked, by the name the Legislature gives it
+function renderCommitteeNames(p, text) {
+  let html = escapeHtml(text);
+  for (const { code, name, url } of p.ctx.committees) {
+    if (!html.includes(name)) continue;
+    const id = `committee:${code}`;
+    p.card(id, p.ctx.entities[id]);
+    html = html.replace(name, `<a href="${url}" data-card="${id}">${name}</a>`);
+  }
+  return html;
 }
 
-function renderSponsors(p, { chief, regular }) {
+function renderSponsors(p, session, { chief, regular }) {
   if (!chief.length && !regular.length)
     return "<p>The Legislature's records name no legislator or committee as sponsor. A bill can be filed at the request of an agency or someone else.</p>";
   // a sponsor's page lists the bill among its related pages; a committee member's vote alone doesn't make it one
-  for (const person of [...chief, ...regular].map((name) => findMember(name, p.ctx.people)))
+  for (const person of [...chief, ...regular].map((name) => findMember(name, session, p.ctx.people)))
     if (person) p.refs.add(`person:${person.id}`);
   const li = [
-    chief.length && `<li><strong>Chief sponsors:</strong> ${renderMembers(p, chief)}</li>`,
+    chief.length && `<li><strong>Chief sponsors:</strong> ${renderMembers(p, session, chief)}</li>`,
     regular.length &&
-      `<li><strong>${chief.length ? "Also sponsored by" : "Sponsors"}:</strong> ${renderMembers(p, regular)}</li>`,
+      `<li><strong>${chief.length ? "Also sponsored by" : "Sponsors"}:</strong> ${renderMembers(p, session, regular)}</li>`,
   ];
   return `<ul>${li.filter(Boolean).join("")}</ul>`;
 }
 
 const VOTE = { Aye: "Yes", Nay: "No" };
-function renderVotes(p, votes) {
+function renderVotes(p, session, votes) {
   return votes
     .map((v) => {
       const kinds = ["Aye", "Nay", ...Object.keys(v.votes).filter((k) => !VOTE[k])].filter((k) => v.votes[k]);
       const li = kinds.map(
         (k) =>
-          `<li><strong>${escapeHtml(VOTE[k] || k)} (${v.votes[k].length}):</strong> ${renderMembers(p, v.votes[k])}</li>`,
+          `<li><strong>${escapeHtml(VOTE[k] || k)} (${v.votes[k].length}):</strong> ${renderMembers(p, session, v.votes[k])}</li>`,
       );
       const counts = kinds.map((k) => `${VOTE[k] || k} ${v.votes[k].length}`).join(", ");
       const committee = escapeHtml(v.committee);
       return (
-        `<h3>${committee}, ${formatApDate(v.date)}</h3><p>${escapeHtml(counts)}</p>` +
+        `<h3>${renderCommitteeNames(p, v.committee)}, ${formatApDate(v.date)}</h3><p>${escapeHtml(counts)}</p>` +
         `<details class="read-more"><summary>See how each member voted<span class="vh"> in the ${committee}</span></summary><ul>${li.join("")}</ul></details>`
       );
     })
@@ -399,13 +436,13 @@ function renderActions(t, b) {
     const kind = icon ? (icon === "stop" ? ' class="is-stop"' : "") : ' class="is-none"';
     return `<li${kind}><span class="bill-dot">${icon ? renderIcon(icon) : ""}</span> <span class="bill-day">${formatApDate(a.date)}</span> <span class="bill-ch">${CHAMBER[a.chamber] || ""}</span> <span>${escapeHtml(a.text)}</span></li>`;
   };
-  const list = (acts) => `<ol class="bill-acts">${[...acts].reverse().map(li).join("")}</ol>`;
+  const list = (acts) => `<ol class="bill-acts">${acts.map(li).join("")}</ol>`;
   const main = filterMainActions(b.history, t.stages);
   const all =
     b.history.length > main.length
       ? `<details class="read-more"><summary>See all ${b.history.length} actions</summary>${list(b.history)}</details>`
       : "";
-  return `<p class="box-note">The main steps, newest first, in the Legislature's words</p>${list(main)}${all}`;
+  return `<p class="box-note">The main steps, oldest first, in the Legislature's words</p>${list(main)}${all}`;
 }
 
 // Topics on the same mechanisms as the bill, as the Positions on record card matches them
@@ -473,22 +510,27 @@ function renderDocuments(documents) {
   return li.length ? `<ul>${li.join("")}</ul>` : "";
 }
 
-function renderStatusBox(t, b) {
+function renderStatusBox(p, t, b) {
   const { ctx, session, stages, file } = t;
-  const { pill, icon } = STATUS[b.status];
-  const where = escapeHtml(formatWhere(b, session, stages));
+  const { icon } = STATUS[b.status];
+  const where = renderCommitteeNames(p, formatWhere(b, session, stages));
   // the steps show the committee step as open while a second committee has the bill, so the first one's date goes here
   const first =
     b.steps.committee && computeSteps(b, stages)[0].state !== "done"
-      ? `<dt>So far</dt><dd>On ${formatApDate(b.steps.committee)}, one committee sent the bill on${b.committee ? `. It then went to the ${escapeHtml(b.committee)}` : ""}.</dd>`
+      ? `<dt>So far</dt><dd>On ${formatApDate(b.steps.committee)}, one committee sent the bill on${b.committee ? `. It then went to the ${renderCommitteeNames(p, b.committee)}` : ""}.</dd>`
       : "";
-  const ended = b.status === "stopped" ? `<dt>How it ended</dt><dd>${escapeHtml(formatStop(b, stages))}</dd>` : "";
-  const next = isFinished(b) ? "" : `<dt>What's next</dt><dd>${escapeHtml(formatNext(b, ctx.today))}</dd>`;
+  const again = canVoteAgain(b, t.over, stages);
+  const ended =
+    b.status === "stopped" && !again ? `<dt>How it ended</dt><dd>${escapeHtml(formatStop(b, stages))}</dd>` : "";
+  const coming = again
+    ? `It can move only if the ${CHAMBER[b.chamber]} agrees to vote on it again.`
+    : !isFinished(b) && formatNext(b, ctx.today);
+  const next = coming ? `<dt>What's next</dt><dd>${escapeHtml(coming)}</dd>` : "";
   const last = b.last_action
     ? `<dt>Last action</dt><dd>${formatApDate(b.last_action.date)}: ${escapeHtml(b.last_action.text)}</dd>`
     : "";
   return (
-    `<section class="box bill-status" aria-label="Status"><p class="bill-now"><span class="bill-pill is-${b.status}">${renderIcon(icon)}${pill}</span> <span>${where}</span></p>${renderTrack(t, b, true)}` +
+    `<section class="box bill-status" aria-label="Status"><p class="bill-now"><span class="bill-pill is-${b.status}">${renderIcon(icon)}${formatPill(b, stages)}</span> <span>${where}</span></p>${renderTrack(t, b, true)}` +
     `<dl class="bill-dl">${first}${ended}${last}${next}</dl>` +
     `<p class="bill-asof">Updated ${formatApDate(file.refreshed)} · <a href="${getOlisUrl(session, b.bill)}">${formatBillNumber(b.bill)} on the Legislature's site</a></p></section>`
   );
@@ -507,18 +549,19 @@ function buildBillPage(t, b) {
     getBillUrl(session, b.bill),
     text ? `${number} (${year}): ${text.name}` : `${number} (${year})`,
   );
-  const mechs = getMechanisms(ctx.bills, session, b);
-  const stopped = b.status === "stopped";
+  const mechs = getMechanisms(ctx.billNotes, session, b);
+  const again = canVoteAgain(b, t.over, t.stages);
+  const stopped = b.status === "stopped" && !again;
   const summary = `${p.linkMentions(`<p>${escapeHtml(b.catch_line)}</p>`)}<p class="box-note bill-after">Written by the Legislature's staff, not the sponsors.${stopped ? " It describes what the bill would have done: it didn't become law." : ""}</p>`;
   const sections = [
     [text && SUMMARY, summary],
     [`What the bill ${stopped ? "would have done" : "does"}`, text ? p.render(text.detail, `bills/${id}.md`) : ""],
     ["Topics it touches", renderTopics(p, mechs)],
-    ["Sponsors", renderSponsors(p, b.sponsors)],
+    ["Sponsors", renderSponsors(p, session, b.sponsors)],
     ["What they've said", renderQuotes(p, id)],
     ["Positions on record", renderPositions(p, id)],
     ["What has happened", renderActions(t, b)],
-    ["Committee votes", renderVotes(p, b.committee_votes)],
+    ["Committee votes", renderVotes(p, session, b.committee_votes)],
     ["Related bills", text ? renderRelated(p, t, id, text.related) : ""],
     ["Documents", renderDocuments(b.documents)],
   ];
@@ -526,20 +569,20 @@ function buildBillPage(t, b) {
   const first = text
     ? ""
     : `<section class="box" aria-labelledby="summary-h"><h2 id="summary-h">${SUMMARY}</h2>${summary}</section>`;
-  p.lead = first + renderStatusBox(t, b);
+  p.lead = first + renderStatusBox(p, t, b);
   p.summary = text?.short;
   p.summaryHtml = text && p.render(text.short, `bills/${id}.md`);
   p.body = sections
     .filter(([title, html]) => title && html)
     .map(([title, html]) => `<h2>${title}</h2>${html}`)
     .join("");
-  const files = [`analysis/data/bill_status/${session}.json`, text && `analysis/bills/${id}.md`];
+  const files = [`analysis/data/bills/${session}.json`, text && `analysis/bills/${id}.md`];
   Object.assign(p, {
     boxes: true,
     sourceFile: files.filter(Boolean),
     seo: `Oregon ${number} (${year}): ${text?.name || "status and votes"}`,
     line: truncate(text?.name || b.catch_line, 160),
-    description: truncate(`Oregon ${number} (${year}) ${formatOutcome(b)}. Summary: ${b.catch_line}`, 155),
+    description: truncate(`Oregon ${number} (${year}) ${formatOutcome(b, again)}. Summary: ${b.catch_line}`, 155),
     crumbs: [
       ["Home", "/"],
       ["Tools", "/tools/"],
@@ -552,17 +595,17 @@ function buildBillPage(t, b) {
 
 export function buildBillPages(ctx, pages) {
   const { texts, stages } = ctx;
-  const files = Object.values(ctx.billStatus);
+  const files = Object.values(ctx.billFiles);
   const known = new Set(files.flatMap((f) => f.bills.map((b) => `${f.session}-${b.bill}`)));
   const named = [
     ...Object.keys(texts).map((id) => [`analysis/bills/${id}.md`, id]),
     ...ctx.quotes.flatMap((q) => (q.bills || []).map((id) => ["analysis/people/quotes_all.jsonl", id])),
   ];
   for (const [file, id] of named)
-    if (!known.has(id)) throw new Error(`${file}: ${id}: no such bill in analysis/data/bill_status/`);
+    if (!known.has(id)) throw new Error(`${file}: ${id}: no such bill in analysis/data/bills/`);
   const sessions = files.map((file) => {
-    const groups = buildBillList(file, ctx.bills, stages, ctx.today);
-    return { ctx, file, session: file.session, stages, texts, groups };
+    const groups = buildBillList(file, ctx.billNotes, stages, ctx.today);
+    return { ctx, file, session: file.session, stages, texts, groups, over: isOver(file.bills, stages) };
   });
   const upcoming = buildUpcoming(ctx);
   pages.push(buildSessionsPage(ctx, sessions, upcoming), ...upcoming.map((u) => buildUpcomingPage(u, sessions)));

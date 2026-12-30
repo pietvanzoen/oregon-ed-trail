@@ -25,13 +25,13 @@ points. Campaigns can use it to check facts and build their own materials.
 
 - **Explain the money.** [Guides](/guides/), topic pages, a [glossary](glossary.csv) and charts explain how Oregon pays
   for its schools to someone new to it.
-- **Show who decides.** [People pages](people/people.csv) cover the officials, legislators and committees with a role
+- **Show who decides.** [People pages](people/people_notes.csv) cover the officials, legislators and committees with a role
   in school funding, with what they've said, word for word and dated.
 - **Make every fact checkable.** Each fact links to a saved copy of its original document, each page carries its date,
   and corrections are logged.
 - **Show how funding could change.** The [formula calculator](/tools/formula-calculator/) lets you change the formula's
   weights and see each district's share change, at the same total, as our own illustrative calculation. The
-  [bills tracker](/tools/bills/) shows where each education bill in the Legislature is and what can happen next.
+  [bills tracker](/bills/) shows where each education bill in the Legislature is and what can happen next.
 
 ## For example
 

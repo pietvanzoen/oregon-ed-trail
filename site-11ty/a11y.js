@@ -11,7 +11,7 @@ const AXE = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.mi
 const ORIGIN = "http://site.test";
 
 // The finished 2025 session's bills list: a new session starts with too few bills for a filter or "Show all"
-const BILLS_2025 = "/tools/bills/2025/";
+const BILLS_2025 = "/bills/2025/";
 
 // The states a page script makes, which a scan of the built HTML can't reach. Add one when a page gains a control,
 // card or view (.claude/rules/code.md, "Linters"). Each runs at desktop and phone width.
@@ -70,6 +70,15 @@ const STATES = [
       await p.locator("#bill-n", { hasText: "of" }).waitFor();
     },
   ],
+  [
+    BILLS_2025,
+    "bills, the school funding and Ways and Means filters on",
+    async (p) => {
+      await p.click(".bill-filter button[data-filter=funding]");
+      await p.click(".bill-filter button[data-filter=ways-means]");
+      await p.locator("#bill-n", { hasText: "of" }).waitFor();
+    },
+  ],
   // closed on phones; set rather than clicked, which would close it on a wide screen
   [
     BILLS_2025,
@@ -80,13 +89,81 @@ const STATES = [
       }),
   ],
   [BILLS_2025, "bills, a group opened", (p) => p.locator(".bill-more:not([hidden]) button").first().click()],
-  ["/tools/bills/2025/sb-5516/", "bill, full history open", (p) => p.getByText(/^See all \d+ actions$/).click()],
+  ["/bills/2025/sb-5516/", "bill, full history open", (p) => p.getByText(/^See all \d+ actions$/).click()],
   [
     "/topics/school-revenue/",
     "a topic's bills, all shown",
     (p) => p.locator("[aria-labelledby=bills] summary").click(),
   ],
-  ["/people/wright/", "a legislator's bills, all shown", (p) => p.getByText(/^Show all \d+/).click()],
+  [
+    "/people/",
+    "who decides, a committee's other members",
+    (p) =>
+      p
+        .getByText(/^The other \d+ members$/)
+        .first()
+        .click(),
+  ],
+  [
+    "/people/",
+    "all legislators, searched and filtered",
+    async (p) => {
+      await p.click("[data-view=all]");
+      await p.click("[data-filter=house]");
+      await p.fill("#person-q", "education");
+      await p.locator("#person-n", { hasText: "of" }).waitFor();
+    },
+  ],
+  ["/people/ruiz/", "a legislator's earlier sessions", (p) => p.getByText(/^Earlier sessions since 2023/).click()],
+  [
+    "/committees/ways-and-means/",
+    "a committee's members and bills, all shown",
+    async (p) => {
+      for (const summary of await p.locator("article details > summary").all()) await summary.click();
+    },
+  ],
+  [
+    "/committees/ways-and-means/",
+    "a committee's bills, searched",
+    async (p) => {
+      await p.fill("#bill-q", "charter");
+      await p.locator("#bill-n", { hasText: "of" }).waitFor();
+    },
+  ],
+  [
+    "/people/ruiz/",
+    "a legislator's bills, searched with no match",
+    async (p) => {
+      await p.fill("#bill-q", "zzz");
+      await p.locator("#bill-n", { hasText: "No bills match" }).waitFor();
+    },
+  ],
+  [
+    "/people/wright/",
+    "a legislator's floor votes, searched",
+    async (p) => {
+      await p.fill("#vote-q", "education");
+      await p.locator("#vote-n", { hasText: "of" }).waitFor();
+    },
+  ],
+  [
+    "/people/wright/",
+    "a legislator's bills, all shown",
+    (p) =>
+      p
+        .getByText(/^Show all \d+/)
+        .first()
+        .click(),
+  ],
+  [
+    "/people/wright/",
+    "a legislator's floor votes, all shown",
+    (p) =>
+      p
+        .getByText(/^Show all \d+/)
+        .last()
+        .click(),
+  ],
   [
     "/topics/special-education-cap/",
     "a bill's card open",

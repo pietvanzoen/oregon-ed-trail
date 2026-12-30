@@ -21,7 +21,7 @@ review. The API's use agreement allows a full refresh once a day, from 5 p.m. to
   House committee's name from 2027 [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3].
 - **Names:** no query asks for testimony, exhibits, `AtTheRequestOf` or agenda comments, which can name members of the
   public. A bill filed by request shows no sponsor.
-- **One file per session,** `analysis/data/bill_status/<session>.json`. A run writes only the file of the session in the
+- **One file per session,** `analysis/data/bills/<session>.json`. A run writes only the file of the session in the
   `measures` row, so the 2025 session's final statuses stay when 2027 bills arrive (decided by the maintainer, Dec. 25, 2026).
 
 ## Options weighed

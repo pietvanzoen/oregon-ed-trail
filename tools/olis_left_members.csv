@@ -1,0 +1,6 @@
+session,label,person,chamber,district,party,reason
+2023R1,Rep Smith DB,smithd,House,1,R,"Moved to the Senate early in the session. The API's 2021 and 2022 sessions list this label in House District 1"
+2023I1,Rep Dexter,dexter,House,33,D,"On a 2023-24 interim subcommittee but not in the interim's list of members. The API lists this seat for 2023R1 and 2024R1"
+2024R1,Sen Steiner,steiner,Senate,17,D,"On committees and committee votes in the session but not in its list of members. The API lists this seat for 2023R1"
+2025R1,Rep Neron,neron,House,26,D,"Moved to the Senate during the session, where the API lists the same person as Sen Neron Misslin. The API lists this seat for 2023R1 and 2024R1"
+2025R1,Sen Woods,woods,Senate,13,D,"Voted in committee early in the session but not in its list of members. The API lists this seat for 2023R1 and 2024R1"

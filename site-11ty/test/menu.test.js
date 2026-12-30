@@ -9,6 +9,12 @@ const ctx = {
     "guide:a": { title: "Guide A", url: "/guides/a/", menu: "About A." },
     "guide:b": { title: "B & C", url: "/guides/b/", menu: "About B." },
   },
+  starts: [
+    { name: "The budget", url: "/topics/budget/", text: "What comes next" },
+    { name: "How much", url: "/topics/need/", text: "What schools need" },
+    { name: "How it's shared", url: "/topics/sharing/", text: "The formula" },
+    { name: "What it buys", url: "/topics/outcomes/", text: "Results" },
+  ],
 };
 const menu = buildMenu(ctx);
 const html = (url) => renderMenu(menu, url);
@@ -16,7 +22,7 @@ const html = (url) => renderMenu(menu, url);
 const current = (url) => html(url).match(/<(?:a|button)[^>]*aria-current[^>]*>/g) ?? [];
 
 describe("buildMenu", () => {
-  it("lists every guide in file order, then the tools and the topic groups", () => {
+  it("lists every guide in file order, then the tools and the home page cards' pages", () => {
     const [guides, tools, topics] = menu;
     assert.deepEqual(
       guides.items.map((x) => x.url),
@@ -24,13 +30,23 @@ describe("buildMenu", () => {
     );
     assert.deepEqual(
       tools.items.map((x) => x.url),
-      ["/tools/bills/", "/timeline/", "/tools/formula-calculator/"],
+      ["/bills/", "/timeline/", "/tools/formula-calculator/"],
     );
     assert.deepEqual(
       topics.items.map((x) => x.url),
-      ["/topics/#how-much", "/topics/#how-its-shared", "/topics/#what-it-buys"],
+      ["/topics/budget/", "/topics/need/", "/topics/sharing/", "/topics/outcomes/"],
     );
   });
+  it("names and describes a topic in its card's words", () =>
+    assert.deepEqual(
+      menu[2].items.map((x) => `${x.title}: ${x.text}`),
+      [
+        "The budget: What comes next.",
+        "How much: What schools need.",
+        "How it's shared: The formula.",
+        "What it buys: Results.",
+      ],
+    ));
   it("gives each group its own icon", () =>
     assert.deepEqual(
       menu.map((x) => x.icon),
@@ -68,13 +84,14 @@ describe("renderMenu", () => {
     assert.equal(marks.filter((x) => x.includes('aria-current="page"')).length, 1);
     assert.ok(marks.find((x) => x.includes('aria-current="page"')).includes("/guides/a/"));
   });
-  it("counts the timeline as a tool and a person's page as Who decides", () => {
+  it("counts the timeline as a tool and a person's or committee's page as Who decides", () => {
     assert.ok(current("/timeline/").some((x) => x.includes("menu-tools")));
-    assert.ok(current("/people/kotek/").every((x) => x.includes("/who-decides/")));
+    assert.ok(current("/people/kotek/").every((x) => x.includes("/people/")));
     assert.equal(current("/people/kotek/").length, 1);
+    assert.deepEqual(current("/committees/ways-and-means/"), current("/people/kotek/"));
   });
   it("marks a page under a tool as in Tools, without calling the tool the current page", () => {
-    const marks = current("/tools/bills/2025/");
+    const marks = current("/bills/2025/");
     assert.equal(marks.length, 2);
     assert.ok(marks.every((x) => x.includes('aria-current="true"')));
   });

@@ -2,6 +2,10 @@
 
 Status: accepted (2026-12-27, PR #629)
 
+Update (2026-12-28, PR #632): the maintainer asked that Topics list the home page's four "Go deeper" cards
+(`analysis/START.md`), the 2027-29 budget included, each opening its card's page. Before, it listed the three topic
+groups, each opening its section of `/topics/`.
+
 ## Context
 The menu linked four list pages, so a guide or the calculator was two page loads away and its name showed only on the
 list. The maintainer asked for a menu that names them, chose dropdowns from four mockups on Dec. 27, 2026, and asked

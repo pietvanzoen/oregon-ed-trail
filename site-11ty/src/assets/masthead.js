@@ -55,7 +55,7 @@
   document.addEventListener("click", (e) => {
     if (!nav.contains(e.target)) showPanel();
   });
-  // a link to a section of the page you're on loads nothing, so the menu has to close itself
+  // the Back button can show this page again as it was left, so the menu closes before the next one opens
   nav.addEventListener("click", (e) => {
     if (!e.target.closest("a")) return;
     showPanel();

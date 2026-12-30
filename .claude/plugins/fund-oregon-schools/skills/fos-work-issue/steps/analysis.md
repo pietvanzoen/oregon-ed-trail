@@ -64,7 +64,7 @@ Then, as the issue needs:
   its id in `bills`, or it won't show on the bill's page (RUNBOOK, "Bill status").
 - Dates in `analysis/timeline.md`.
 - Model files (`RESEARCH.md`, "The model"): each new proposal on record as a row in `proposals.csv` with its
-  formality and the mechanisms it changes (a filed bill goes in `bills.csv`; when you work on a bill already there, update its `status` and `status_date` from a cited page once it has a final outcome; a live bill's stage is in `analysis/data/bill_status/<session>.json`, refreshed daily; a funding bill can have our own text for its page in the bills tracker, which goes into the past tense if the bill stops: RUNBOOK, "Bill status"; a live resolution's (HJR, SJR) stays in `bills.csv`); each stance stated
+  formality and the mechanisms it changes (a filed bill's mechanisms, and whether it's school funding, go in `bill_notes.csv`; its status, sponsors and votes are in `analysis/data/bills/<session>.json`, refreshed daily, and never in a note; a funding bill can have our own text for its page in the bills tracker, which goes into the past tense if the bill stops: RUNBOOK, "Bill status"; a resolution (HJR, SJR) isn't followed, so it has no note); each stance stated
   on the record as a new row in `positions.csv`, keyed to a mechanism (to correct a wrong row, edit it in place and say in the PR what
   changed and why, as `.claude/rules/analysis.md` rule 8 says; that's a `correction` row in What's new); each new row needs a `venue` and must pass the inclusion rule in `RESEARCH.md`
   (`positions.csv`). An answered question's answer lands in its topic, and the PR says
@@ -85,7 +85,7 @@ Then, as the issue needs:
   "The funding formula", not by what they're about: #137's first row named "the current service level page",
   which doesn't exist), `page` (every page the change is on, the main one first, split by
   `;`: the analysis file, e.g. `topics/reserves.md;timeline.md`, or for a page with no file its address, e.g.
-  `/tools/bills/` (use it for a single bill's page too) or `/` for the home page; `LINKS` in `entities.js` lists them, and
+  `/bills/` (use it for a single bill's page too) or `/` for the home page; `LINKS` in `entities.js` lists them, and
   a file with no page on the site fails the build; empty only when no one page shows the change), `pr`, `kind` (`correction` if it corrects anything the
   archive said before, else `research` for new findings, documents or figures, else `site` for how pages look, read
   or are found; `site` rows stay off the overview). Append it at the end; the site sorts. CI fails

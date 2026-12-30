@@ -4,6 +4,7 @@ import { describe, it } from "node:test";
 import {
   buildBillList,
   buildStages,
+  canVoteAgain,
   computeSteps,
   computeTally,
   filterMainActions,
@@ -14,11 +15,14 @@ import {
   formatMember,
   formatNext,
   formatOutcome,
+  formatPill,
   formatSession,
   formatStop,
   formatWhere,
   getSessionLength,
   getSessionSlug,
+  isSentTo,
+  isSentToWaysAndMeans,
   parseBillText,
   sortDocuments,
 } from "../src/_includes/archive/bills.js";
@@ -61,6 +65,7 @@ describe("sessions", () => {
     assert.equal(getSessionSlug("2027S1"), "2027s1");
     assert.equal(formatSession("2025R1"), "2025 session");
     assert.equal(formatSession("2027S2"), "2027 special session 2");
+    assert.equal(formatSession("2025I1"), "2025-26 interim");
   });
   it("tells a long session from a short one by its year, and gives a special session no limit", () => {
     assert.deepEqual(getSessionLength("2025R1"), { name: "long", days: 160 });
@@ -95,11 +100,11 @@ describe("computeTally: a session's numbers", () => {
       "2 waiting for a hearing",
       "1 past the deadline",
     ]));
-  it("counts after it how many became law, were vetoed and stopped, which add up to all of them", () =>
-    assert.deepEqual(tally(law, vetoed, ended, ended), ["1 became law", "1 vetoed", "2 stopped"]));
+  it("counts after it how many became law, were vetoed and died, which add up to all of them", () =>
+    assert.deepEqual(tally(law, vetoed, ended, ended), ["1 became law", "1 vetoed", "2 died"]));
   it("counts the bills the Governor still has once the Legislature adjourns", () =>
-    assert.deepEqual(tally(law, signed, ended), ["1 became law", "1 could still become law", "1 stopped"]));
-  it("leaves out a zero, except for laws", () => assert.deepEqual(tally(ended), ["0 became law", "1 stopped"]));
+    assert.deepEqual(tally(law, signed, ended), ["1 became law", "1 could still become law", "1 died"]));
+  it("leaves out a zero, except for laws", () => assert.deepEqual(tally(ended), ["0 became law", "1 died"]));
 });
 
 describe("computeSteps: the four steps in the order the bill travels", () => {
@@ -179,16 +184,76 @@ describe("computeSteps: the four steps in the order the bill travels", () => {
     ));
 });
 
-it("formatStop: says where a bill stopped and what that means", () => {
+it("formatStop: says where a bill died and what that means", () => {
   const stop = (b) => formatStop(bill({ status: "stopped", ...b }), stages);
   const committee = "House Committee on Education";
   assert.match(
     stop({ committee, history: acts("In committee upon adjournment.") }),
-    /^Stopped without a hearing\. Assigned/,
+    /^Died without a hearing\. Assigned/,
   );
-  assert.match(stop({ committee, history: acts("Public Hearing held.") }), /^Heard, but stopped in committee\. /);
+  assert.match(stop({ committee, history: acts("Public Hearing held.") }), /^Heard, but died in committee\. /);
   const steps = { committee: "2027-02-24", first_chamber: "2027-03-01", second_chamber: "2027-05-01" };
   assert.equal(stop({ steps, history: acts("Governor vetoed.") }), "Vetoed by the Governor.");
+});
+
+it("formatPill: a bill that died and one the Governor vetoed have their own word", () => {
+  const pill = (b) => formatPill(bill(b), stages);
+  assert.equal(pill({ status: "stopped", history: acts("In committee upon adjournment.") }), "Died");
+  assert.equal(pill({ status: "stopped", history: acts("Governor vetoed.") }), "Vetoed");
+  // the chamber can vote again, as it did on SB 726 (2025), so a lost vote alone isn't called a death
+  const failed = ["Third reading. Failed.", "Bowman served notice of possible reconsideration."];
+  assert.equal(pill({ status: "stopped", history: acts(...failed) }), "Voted down");
+  assert.equal(pill({ status: "past-deadline" }), "Past the deadline");
+});
+
+it("canVoteAgain: only after a notice, until a motion to reconsider fails or the session ends", () => {
+  const FAILED = "Third reading. Failed.";
+  const NOTICE = "Bowman served notice of possible reconsideration.";
+  const can = (over, ...texts) => canVoteAgain(bill({ status: "stopped", history: acts(...texts) }), over, stages);
+  assert.equal(can(false, FAILED, NOTICE), true);
+  assert.equal(can(true, FAILED, NOTICE), false);
+  assert.equal(can(false, FAILED), false); // SB 233 (2025): no notice, and no second vote
+  assert.equal(can(false, FAILED, NOTICE, "Motion to reconsider failed."), false);
+  assert.equal(can(false, NOTICE, FAILED), false); // the notice was about an earlier vote
+});
+
+it("isSentToWaysAndMeans: counts a referral there, not a plan for one, a committee's advice or a failed motion", () => {
+  const sent = (...texts) => isSentToWaysAndMeans(bill({ history: acts(...texts) }));
+  for (const text of [
+    "Referred to Ways and Means.",
+    "Referred to Ways and Means by prior reference.",
+    "First reading. Referred to Ways and Means Committee.",
+    "Motion to refer to Ways and Means carried. Referred.",
+    "Motion to rerefer to Committee on Ways and Means carried.",
+  ])
+    assert.equal(sent("Referred to Education.", text, "Third reading. Passed."), true, text);
+  for (const text of [
+    "Referred to Education with subsequent referral to Ways and Means.",
+    "Referred to Education, then Ways and Means.",
+    "Referred to Revenue by prior reference and then Ways and Means .",
+    "Recommendation: Do pass and be referred to Ways and Means by prior reference.",
+    "Subsequent referral to Ways and Means rescinded by order of the Speaker.",
+    "Motion to refer to Ways and Means failed.",
+  ])
+    assert.equal(sent(text), false, text);
+});
+
+describe("isSentTo", () => {
+  const sent = (code, chamber, text) => isSentTo(bill({ history: [{ date: "2025-02-01", chamber, text }] }), code);
+  it("tells the two chambers' committees of one name apart", () => {
+    assert.equal(sent("HED", "H", "Referred to Education."), true);
+    assert.equal(sent("SED", "H", "Referred to Education."), false);
+    assert.equal(sent("SED", "S", "Referred to Education, then Ways and Means."), true);
+    assert.equal(sent("HREV", "H", "Referred to Revenue."), true);
+    assert.equal(sent("SFR", "S", "Referred to Finance and Revenue."), true);
+  });
+  it("knows the House committee's 2027 name, and a Ways and Means subcommittee", () => {
+    assert.equal(sent("HED", "H", "Referred to P-12 Education."), true);
+    assert.equal(sent("JWMED", "S", "Assigned to Subcommittee On Education."), true);
+    assert.equal(sent("JWMED", "S", "Assigned to Subcommittee On Natural Resources."), false);
+  });
+  it("throws on a committee it has no wording for", () =>
+    assert.throws(() => sent("XX", "H", ""), /committee XX: add/));
 });
 
 describe("formatWhere", () => {
@@ -253,27 +318,22 @@ describe("formatNext", () => {
 });
 
 describe("members", () => {
+  const seat = (session, label) => ({ session, label });
   const people = [
-    { id: "ruiz", name: "Ricki Ruiz", office: "House" },
-    { id: "smithd", name: "David Brock Smith", office: "Senate" },
-    { id: "riekesmith", name: "Sue Rieke Smith", office: "House" },
-    { id: "wagner", name: "Rob Wagner", office: "Senate" },
-    { id: "kotek", name: "Tina Kotek", office: "Governor" },
-    { id: "carpenter", name: "Tammy Carpenter", office: "House (elected Nov. 3, 2026; unofficial results)" },
+    { id: "ruiz", seats: [seat("2025R1", "Rep Ruiz")] },
+    { id: "linthicumd", seats: [seat("2023R1", "Sen Linthicum")] },
+    { id: "linthicumdi", seats: [seat("2025R1", "Sen Linthicum")] },
+    { id: "nerona", seats: [seat("2023R1", "Rep Neron"), seat("2025R1", "Sen Neron Misslin")] },
+    { id: "kotek", seats: [] },
   ];
-  const id = (n) => findMember(n, people)?.id;
-  it("finds the person the API's name means, in the same chamber", () => {
-    assert.equal(id("Rep Ruiz"), "ruiz");
-    assert.equal(id("Sen Ruiz"), undefined);
-    assert.equal(id("Sen President Wagner"), "wagner");
-    assert.equal(id("Sen Smith DB"), "smithd");
-    assert.equal(id("Rep Rieke Smith"), "riekesmith");
-    assert.equal(id("Rep Carpenter"), "carpenter");
-  });
-  it("doesn't take one Smith for another", () => {
-    assert.equal(id("Rep Smith G"), undefined);
-    assert.equal(id("Rep Smith"), undefined);
-    assert.equal(id("Sen Smith"), undefined);
+  const id = (name, session) => findMember(name, session, people)?.id;
+  it("finds who had that name in that session", () => {
+    assert.equal(id("Rep Ruiz", "2025R1"), "ruiz");
+    assert.equal(id("Rep Ruiz", "2023R1"), undefined);
+    assert.equal(id("Sen Ruiz", "2025R1"), undefined);
+    assert.equal(id("Sen Linthicum", "2023R1"), "linthicumd");
+    assert.equal(id("Sen Linthicum", "2025R1"), "linthicumdi");
+    assert.equal(id("Rep Neron", "2023R1"), id("Sen Neron Misslin", "2025R1"));
   });
   it("writes a name the way the site does", () => {
     assert.equal(formatMember("Rep Nguyen H"), "Rep. H. Nguyen");
@@ -406,18 +466,18 @@ describe("buildBillList", () => {
       }),
     ],
   };
-  const list = buildBillList(file, [{ id: "2027R1-HB2", mechanisms: "" }], stages, "2027-02-10");
+  const list = buildBillList(file, [{ id: "2027R1-HB2", mechanisms: "", school_funding: "yes" }], stages, "2027-02-10");
   const ids = (id) => list.find((g) => g.id === id)?.bills.map((b) => b.bill);
   it("orders groups by how far along they are, leaving out empty ones", () =>
     assert.deepEqual(
       list.map((g) => g.id),
       ["first-floor", "first-introduced", "final-law"],
     ));
-  it("puts law first once the session is over, and names where the rest stopped", () => {
+  it("puts law first once the session is over, and names where the rest died", () => {
     const bills = [bill({ status: "stopped" }), bill({ bill: "HB2", status: "law" })];
     assert.deepEqual(
       buildBillList({ ...file, bills }, [], stages, "2027-07-10").map((g) => g.heading),
-      ["Became law", "Stopped before reaching a committee, first chamber"],
+      ["Became law", "Died before reaching a committee, first chamber"],
     );
   });
   it("groups stopped bills together during the session, and by step once the Legislature adjourns", () => {

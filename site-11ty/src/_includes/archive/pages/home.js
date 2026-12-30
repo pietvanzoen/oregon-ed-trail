@@ -5,16 +5,13 @@ import { escapeHtml, renderScrollTables } from "../../../assets/html.js";
 import { renderIcon } from "../../icons.js";
 import { TAGLINE } from "../../site.js";
 import { LINKS } from "../entities.js";
-import { formatApDate, TAG_RE, toPlainText } from "../format.js";
+import { formatApDate, TAG_RE, toCapital, toPlainText } from "../format.js";
 import { Page, renderPageMeta } from "../page.js";
 import { parseTimelineRows } from "../timeline.js";
 import { formatUpdateLinks } from "../updates.js";
 
 const START_ICONS = ["decision", "dollar", "share", "school"]; // START.md's four entry points, in order
 
-function toCapitalized(t) {
-  return t[0].toUpperCase() + t.slice(1);
-}
 function throwStartError(what) {
   throw new Error(`analysis/START.md: ${what}`);
 }
@@ -64,6 +61,7 @@ export function buildHome(ctx) {
     : "";
 
   // Go deeper: START.md's four entry points as cards
+  p.startLinks = []; // each card's name, page and text, for the header menu
   const starts = start
     .split(/^- /m)
     .slice(1, 5)
@@ -75,7 +73,8 @@ export function buildHome(ctx) {
       const ent = FILE_ENTITY[ref] && entities[FILE_ENTITY[ref]];
       const url = ent ? ent.url : (LINKS[ref] || throwStartError(`entry point ${ref} has no page`))[1];
       if (ent) p.card(FILE_ENTITY[ref], ent);
-      return `<li class="start-card"><a href="${url}"${ent ? ` data-card="${FILE_ENTITY[ref]}"` : ""}>${renderIcon(START_ICONS[i] || "topic", "i start-icon")}${escapeHtml(name)}</a><p>${inline(toCapitalized(desc))}</p></li>`;
+      p.startLinks.push({ name, url, text: toPlainText(toCapital(desc)) });
+      return `<li class="start-card"><a href="${url}"${ent ? ` data-card="${FILE_ENTITY[ref]}"` : ""}>${renderIcon(START_ICONS[i] || "topic", "i start-icon")}${escapeHtml(name)}</a><p>${inline(toCapital(desc))}</p></li>`;
     });
 
   // What's new: the latest three research or correction rows of updates.csv, newest first (same date: the later row first)

@@ -13,7 +13,7 @@ home page's cards had no links to the changed pages.
 the site address of a page with no file there, listed in `LINKS` (`entities.js`). What's new and the home page's
 cards show them with the same function, `formatUpdateLinks` (`updates.js`). `check_citations.py` checks the files
 and an address's form; the site build fails on an address that isn't in `LINKS`. `page` stays empty when no one page
-shows the change (printing, the site's name). A change to one bill names `/tools/bills/`: bill pages aren't in
+shows the change (printing, the site's name). A change to one bill names `/bills/`: bill pages aren't in
 `LINKS`.
 
 ## Options weighed

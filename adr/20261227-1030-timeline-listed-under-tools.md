@@ -1,6 +1,6 @@
 # The timeline is listed under Tools but stays at /timeline/
 
-Status: accepted (2026-12-27, PR #622)
+Status: accepted (2026-12-27, PR #622). Since #661 the bill tracker is also listed under Tools at its own address: [20261226-1256-bills-tracker-pages.md](20261226-1256-bills-tracker-pages.md)
 
 ## Context
 The timeline was in neither the top menu nor the footer: readers reached it mainly from the home page's Coming up card,

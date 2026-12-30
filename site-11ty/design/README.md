@@ -40,6 +40,11 @@ Pills by kind (background / border / text). Kinds differ by icon and word first;
 Label pills (`.pill`): option kinds (baseline, benchmark, proposal) and status (Open, Answered, Decided, Not planned) are grey
 text pills, capitalised, with no icon and no colour: the word is the cue.
 
+Badges (`.badge`): what a person is now, in words and colour: blue "Senator", "Representative" or "Governor", grey "Former
+senator", outlined "Representative-elect", and light blue for each leadership role ("Speaker of the House", "Chair, House
+Education"). They open the card on a person's page. In every list of people only the grey one shows, after the name; a
+preview card has "Former senator" as its kind label.
+
 Type: Lexend (Google Fonts), weights 400/500/600/700. Sizes: title 40 desktop / 30 phone, section heading 25,
 body 19 desktop / 17 phone, small 15, pills and labels 14. Line height 1.6 body, 1.15 titles.
 
@@ -62,6 +67,9 @@ white rounded square with a dotted trail in blue ending in a gold dot (see the m
   or order) and trigger (an economic trigger), first on the Education Stability Fund diagram; bill (a bill), hearing (a public hearing), committee (a committee's work session and vote) and law (an Oregon Laws chapter), first on the How a bill moves diagram; stop (a solid grey octagon before each flow stop line, where a path stops; one page, and grey so it doesn't read as a warning, both kept at the maintainer's request; also on the bills tracker's steps and group heading, and in a stopped bill's status label, white on grey); conferees (members of both chambers in a conference committee), onward (passed both chambers) and clock (past a deadline), on the bills tracker's steps, its group headings and each bill's status label; conferees is also on the How a bill becomes law diagram; up, down, diff and divide (calculator only, always with a signed
   number and its word); reset, send and download (the calculator's Back to current law, Share and CSV buttons, added at the
   maintainer's request on one page); tool (the Tools group, in the header menu); search, chevron and close (controls).
+- **A control that shows more on the same page is a `<details>` with the browser's arrow**, in plain text (`.read-more`), with no outline or box of its own inside a card. It isn't blue or
+  underlined: that is how a link to another page looks. The arrow stays when it is open, so the reader can close it.
+  The exception is the bill tracker list, whose "Show all" is a grey button because the filters change what it counts.
 - **No icon marks a stance, a rating or a judgement**: no ticks, crosses, warning signs, stars, scales or targets,
   and never red and green. Direction arrows are blue (more) and orange (less).
 - **Not icons:** navigation (except the top level of the header menu: guide, tool, topic and person), units ($ and % are their own symbols), venues, stances and promise ratings stay text;
@@ -83,17 +91,17 @@ with a dashed Muted border and its label under it. The `rule` is a 2px dashed In
 it never runs through text. A key under the plot names the shapes. Below 720px of figure width the plot gives way to the
 dated list (tentative and expected items get a dashed left edge).
 
-Bills tracker (`.bill-*`, `/tools/bills/`; `adr/20261226-1256-bills-tracker-pages.md`): the sessions page has a card per session, newest
+Bills tracker (`.bill-*`, `/bills/`; `adr/20261226-1256-bills-tracker-pages.md`): the sessions page has a card per session, newest
 first: its name (link), length, numbers at 28px Deep blue over a Muted label, each beside its step's icon in a 40px Blue ring
-(Muted for vetoed and stopped), and a link to its school funding bills. A session with no bills yet has a card with its start date, and a page of plain cards: what the list will show, key dates and the earlier sessions. A session's list opens with those
+(Muted for vetoed and died), and a link to its school funding bills. A session with no bills yet has a card with its start date, and a page of plain cards: what the list will show, key dates and the earlier sessions. A session's list opens with those
 same numbers, then the search box (search icon inside, except on the narrowest phones), the filters and a card per step, those furthest along first (law first once the session is over). Bills by step, the side card,
 counts the steps of the How a bill becomes law diagram: a 28px Blue ring with its icon, the name as an underlined link and the number of bills; a step with none
-is Muted, not a link, with a 12px ring. In Muted under them: Past the deadline and Stopped, where bills leave the route during a session. Once the Legislature
-adjourns, each stopped bill counts at the step where it stopped, or under Stopped while another bill still waits at that step. A filter hides the steps with no match.
+is Muted, not a link, with a 12px ring. In Muted under them: Past the deadline and Died or vetoed, where bills leave the route during a session. Once the Legislature
+adjourns, each bill that died counts at the step where it did, or under Died or vetoed while another bill still waits at that step. A filter hides the steps with no match.
 When the columns stack, the card is a closed row above the list. A row is the number (link), grey topic tags, the
 summary at 17px, a Muted line of facts and the four steps (Committee, first chamber, second chamber, Governor). A step's mark
 says its state by shape as well as colour, with the state in words for screen readers: Blue circle with a tick (done), thick
-Deep blue ring (now here), Muted square with a bar (stopped here), white square with an exclamation mark (past the
+Deep blue ring (now here), Muted square with a bar (died, voted down or vetoed here), white square with an exclamation mark (past the
 deadline) and an empty circle (not reached). A bill both chambers passed in versions they never agreed on has three ticks and no stop
 mark: it stopped between steps, and the line beside the pill says where. These are progress marks, not icons, so the no-ticks rule above doesn't
 apply. A bill page with no name of ours opens with the Legislature's summary. Then comes a status card (pill, the steps at 34px with dates, how it ended or what's next, last action), then In
@@ -136,10 +144,24 @@ page's description, the others under "Also explained in", and a line pointing to
 the main topic, else the first). Its "Related pages" card is grouped by kind under small uppercase labels (`.side-k`):
 Topics, Guides, Charts and diagrams, People, Terms, Bills (ten, then "See N more"), Other pages. Any page with a bill among its related pages is grouped the same way.
 
-Person page: back link, name, a white summary card built from `people.csv` (office and district, party, area, the
-2027 role with a "2027" tag), then the profile. People get no prose summary: their card stays factual. Without a
-profile: "We don't have a profile of this person yet." Then **Bills sponsored** for a
-legislator: school funding bills first with their committee votes, the rest behind "Show all N".
+Person page: back link, name, a white summary card built from `people_notes.csv` joined to `analysis/data/legislature/` (office and district, party, area, the
+2027 role with a "2027" tag; the badge row first), then the profile, if there is one. People get no prose summary: their card stays factual. Someone who has left has no "Sen." or "Rep." in the heading, and "Held Senate District 26" for their seat. Every section is a white card, and a profile's
+Analysis the yellow "Our analysis" card, as on topic pages. For a legislator, then **Seat and committees** (the latest session; earlier ones behind an arrow) and
+**Bills sponsored**: school funding bills first with their committee votes, the rest behind "Show all N". Past ten bills, the bill tracker's search box ("Find a bill", without its filters) sits above them: it searches the
+whole list, hides "Show all" while it holds text, and says how many match.
+
+**Votes by the full chamber**: a table of the member's vote on each bill, five rows, the rest behind "Show all N". Past ten votes, the
+same search sits above it as "Find a vote", matching the bill's number and its whole summary, which the table shortens.
+
+Who decides (`/people/`): two pills switch between **Who decides** (a white card per committee: its chairs and the people
+with a role first, "The other N members" behind an arrow) and **All legislators** (House, Senate, Former members, with a
+search and House, Senate, Democrats and Republicans filters). The address keeps the view (`#all`). Without JavaScript both views show, one after the
+other, with no pills or filters. A row (`.person-row`) is the name, a grey line (party, chamber and district) and, to its right on a
+desktop, what the list is about: in Who decides the 2025-26 and 2027 roles, each with its year tag; in All legislators the committees we have pages for; on a
+committee page the title. The line between rows is drawn only below another row that shows, never above the first.
+
+Committee page: breadcrumbs through Who decides and Committees, "In short" with what the committee does, **Members** in the latest session (chairs first; past ten others, behind
+an arrow), earlier members behind an arrow, and **Education bills sent here**, five and then "Show all N", with the same search past ten bills.
 
 Preview card: kind label with icon, title, one or two lines (a bill has three: what it does, its stage, its last action), actions. Desktop: a floating card on hover or focus.
 Phone: a bottom sheet on first tap, with a full-width "Open document" / "Open page" button, "Close", and "Archived
@@ -151,7 +173,7 @@ Inline analysis in a list of facts: a yellow highlight starting with **Our analy
 Menu and footer (`chrome/`): Guides, Tools, Topics, Who decides (`src/_includes/menu.js`;
 `adr/20261227-2221-header-menu-dropdowns.md`). Each has its icon, 20px, before its name; the entries inside have none. Above 1010px, Guides, Tools and Topics are buttons with a chevron, each opening a
 360px white panel under the masthead: one line on what the group holds, each entry's name and a
-short line, then **All guides** (or tools, topics). One panel at a time; Escape, a click elsewhere or focus leaving the
+short line, then **All guides** (or tools, topics). The Topics entries are the home page's "Go deeper" cards: same names, order, pages and words. One panel at a time; Escape, a click elsewhere or focus leaving the
 nav closes it. The current section is underlined. Up to 1010px (where the links no longer fit on one row) they go behind
 a **Menu** button in the masthead (white tab with an up chevron when open, `aria-expanded`, `aria-controls`), opening a
 white list under the masthead: each group's heading links to its list page, its entries show by name, then Who decides,
@@ -172,7 +194,7 @@ Search (`search/`, #159): the GOV.UK pattern. A search icon button at the right 
 (phones: next to Menu) opens a white panel under the masthead: "Search Oregon Ed Trail", a large field, a blue button
 and the hint line. The button becomes a white Close tab with an X (`aria-expanded="true"`), focus moves to the field,
 and Escape or Close shuts it. Without JavaScript it's a link to the search page. The search page has its own field,
-the count in a live region, filter pills by kind with counts (All, Guides, Topics, People, Terms, Bills; the mockup's Documents pill waits until documents are indexed; `aria-current` on the active one; on phones they scroll
+the count in a live region, filter pills by kind with counts (All, Guides, Topics, People, Committees, Terms, Bills; the mockup's Documents pill waits until documents are indexed; `aria-current` on the active one; on phones they scroll
 sideways), and one white card per result: kind label with icon, title link, one line (a topic's `summary`, a
 person's office and area, a term's tooltip, else the matching passage with the term highlighted in `#fff4cc`). With no
 results it says so and points to the topic list and Who decides. Results load 20 at a time; "Show more results" adds the next

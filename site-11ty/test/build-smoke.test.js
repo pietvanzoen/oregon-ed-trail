@@ -97,8 +97,8 @@ describe("build: fields each page hands to the layout", () => {
         "zz-none.md": topic({}, "ZZ None"),
         "zz-part.md": topic({ parent: "zz-full", summary: "Part summary." }, "ZZ Part"),
       },
-      people: [
-        ...real.people,
+      peopleNotes: [
+        ...real.peopleNotes,
         {
           id: "zzp",
           name: "Zed Person",
@@ -128,7 +128,7 @@ describe("build: fields each page hands to the layout", () => {
       ["ZZ Full", "/topics/zz-full/"],
     ]));
   it("gives a page that isn't a topic only the Home crumb", () => {
-    assert.deepEqual(page("/who-decides/").crumbs, [["Home", "/"]]);
+    assert.deepEqual(page("/people/").crumbs, [["Home", "/"]]);
     assert.deepEqual(page("/people/zzp/").crumbs, [["Home", "/"]]);
   });
 
@@ -146,13 +146,13 @@ describe("build: fields each page hands to the layout", () => {
     assert.deepEqual(page("/people/zzp/").search, { kind: "Person", line: "Senator, District 9 · Democrat · Salem" }));
   it("hands a list page no search entry", () => {
     assert.equal(page("/topics/").search, null);
-    assert.equal(page("/who-decides/").search, null);
+    assert.equal(page("/people/").search, null);
   });
 
   it("marks a person with no profile file a stub, and no other page", () => {
     assert.equal(page("/people/zzp/").stub, true);
     assert.equal(page("/topics/zz-full/").stub, false);
-    assert.equal(page("/who-decides/").stub, false);
+    assert.equal(page("/people/").stub, false);
   });
   it("flags a person with no profile a stub in the nav as well", () =>
     assert.equal(out.nav.people.find((p) => p.name === "Zed Person").stub, true));
@@ -162,13 +162,22 @@ describe("build: fields each page hands to the layout", () => {
   });
 
   it("marks the retired pages noindex and the live ones indexable", () => {
-    for (const url of ["/decisions/", "/questions/", "/promises/"]) assert.equal(page(url).noindex, true, url);
+    for (const url of ["/decisions/", "/questions/", "/promises/", "/tools/bills/", "/who-decides/"])
+      assert.equal(page(url).noindex, true, url);
     assert.equal(page("/topics/zz-full/").noindex, false);
     assert.equal(page("/topics/").noindex, false);
   });
 
+  it("has a page for everyone the Legislature or our notes list, each named once on the full list", () => {
+    const { people, seats } = archive.legislature;
+    for (const { id } of [...people, ...archive.peopleNotes]) assert.ok(page(`/people/${id}/`), id);
+    const all = page("/people/").html.split('id="view-all"')[1];
+    const listed = [...all.matchAll(/class="list-link" href="\/people\/([\w-]+)\/"/g)].map((m) => m[1]);
+    assert.deepEqual(listed.sort(), [...new Set(seats.map((s) => s.person))].sort());
+  });
+
   it("drops empty lines from a card", () => {
     // the person's 2027 role is empty, so the card has just the seat line
-    assert.deepEqual(page("/who-decides/").cards["person:zzp"].lines, ["D-District 9, Salem"]);
+    assert.deepEqual(page("/people/").cards["person:zzp"].lines, ["D-District 9, Salem"]);
   });
 });

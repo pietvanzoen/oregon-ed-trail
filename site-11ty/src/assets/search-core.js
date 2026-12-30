@@ -8,6 +8,7 @@ export const KINDS = [
   ["Guide", "Guides", "guide"],
   ["Topic", "Topics", "topic"],
   ["Person", "People", "person"],
+  ["Committee", "Committees", "committee"],
   ["Term", "Terms", "glossary"],
   ["Bill", "Bills", "bill"],
 ];
