@@ -399,8 +399,8 @@ export function findComparisons(groupings, studentRows, candidates) {
 }
 
 // findComparisons() on computeResults()'s rows and the districts they came from (the tests and the review script)
-/** @param {Row[]} rows @param {District[]} districts @param {Record<string, number>} weights @param {Record<string, number>} law @param {number} cap */
-export function getComparisons(rows, districts, weights, law, cap) {
+/** @param {Row[]} rows @param {District[]} districts @param {{weights: Record<string, number>, law: Record<string, number>, cap: number, povertyCount?: string}} settings */
+export function getComparisons(rows, districts, { weights, law, cap, povertyCount }) {
   const groupings = [
     {
       key: "size",
@@ -419,5 +419,5 @@ export function getComparisons(rows, districts, weights, law, cap) {
       ),
     },
   ];
-  return findComparisons(groupings, buildStudentRows(rows, districts), getCandidates(weights, law, cap));
+  return findComparisons(groupings, buildStudentRows(rows, districts), getCandidates(weights, law, cap, povertyCount));
 }

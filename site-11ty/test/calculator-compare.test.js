@@ -497,7 +497,7 @@ describe("getComparisons", () => {
   }));
   const law = { sped: 1, el: 0.5, poverty: 0.25, foster_nd: 0.25, pregnant_parenting: 1, small: 1 };
   it("groups the districts, and takes size before the locale grouping that gives the same split", () => {
-    const f = getComparisons(result, districts, law, law, LAW_CAP);
+    const f = getComparisons(result, districts, { weights: law, law, cap: LAW_CAP });
     assert.equal(f.moved, true);
     assert.equal(f.comparisons.length, 1);
     const [{ key, high, low }] = f.comparisons;
@@ -508,7 +508,7 @@ describe("getComparisons", () => {
   });
   it("is moved only when a district's change shows as $1 or more", () => {
     const still = result.map((x) => ({ ...x, change: 0.4 }));
-    assert.equal(getComparisons(still, districts, law, law, LAW_CAP).moved, false);
+    assert.equal(getComparisons(still, districts, { weights: law, law, cap: LAW_CAP }).moved, false);
   });
 });
 

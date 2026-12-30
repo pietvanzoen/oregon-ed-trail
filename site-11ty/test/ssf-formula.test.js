@@ -159,18 +159,21 @@ describe("computeAddedAdmw", () => {
   const students = { sped: 10, el: 20, poverty: 40, foster_nd: 4, pregnant_parenting: 2, small: 12 };
   it("adds each group's students times its change in weight", () =>
     // sped 10 x 0 + el 20 x 0.5 + poverty 40 x 0.25 + pregnant and parenting 2 x -1 = 18
-    near(computeAddedAdmw(students, LAW, { ...LAW, el: 1, poverty: 0.5, pregnant_parenting: 0 }), 18));
+    near(computeAddedAdmw(students, students, LAW, { ...LAW, el: 1, poverty: 0.5, pregnant_parenting: 0 }), 18));
   it("weights poverty apart from foster care and neglected and delinquent", () => {
     // poverty 40 x 0.25 = 10, the 4 in foster care or neglected and delinquent facilities unchanged; and the reverse: 4 x 0.25 = 1
-    near(computeAddedAdmw(students, LAW, { ...LAW, poverty: 0.5 }), 10);
-    near(computeAddedAdmw(students, LAW, { ...LAW, foster_nd: 0.5 }), 1);
+    near(computeAddedAdmw(students, students, LAW, { ...LAW, poverty: 0.5 }), 10);
+    near(computeAddedAdmw(students, students, LAW, { ...LAW, foster_nd: 0.5 }), 1);
   });
   it("scales the small school corrections' ADMw", () => {
     // 12 ADMw of corrections: x2 adds 12, x0.5 takes off 6
-    near(computeAddedAdmw(students, LAW, { ...LAW, small: 2 }), 12);
-    near(computeAddedAdmw(students, LAW, { ...LAW, small: 0.5 }), -6);
+    near(computeAddedAdmw(students, students, LAW, { ...LAW, small: 2 }), 12);
+    near(computeAddedAdmw(students, students, LAW, { ...LAW, small: 0.5 }), -6);
   });
-  it("is 0 at ODE's own weights", () => assert.equal(computeAddedAdmw(students, LAW, LAW), 0));
+  it("takes ODE's count off at ODE's weights when another count is tried", () =>
+    // poverty 100 x 0.1 - 40 x 0.25 = 0
+    near(computeAddedAdmw({ ...students, poverty: 100 }, students, LAW, { ...LAW, poverty: 0.1 }), 0));
+  it("is 0 at ODE's own weights", () => assert.equal(computeAddedAdmw(students, students, LAW, LAW), 0));
 });
 
 describe("extended ADMw", () => {

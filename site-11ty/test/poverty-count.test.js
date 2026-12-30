@@ -62,7 +62,7 @@ describe("what the page shows for the SEP count", () => {
   it("counts the students it adds statewide", () => {
     assert.equal(computePovertyAdded(sep.districts), 40);
     assert.equal(countStudents(sep.districts, KEYS).poverty, 88);
-    assert.equal(formatPovertyNote(sep.districts).text, "Counts 40 more students in poverty in 2026-27");
+    assert.equal(formatPovertyNote(sep.districts).text, "Counts 40 more students in poverty than the Census count");
     assert.equal(formatPovertyNote(model.districts).text, "");
   });
   it("names the count in the chips and the file name", () => {

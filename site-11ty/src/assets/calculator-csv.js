@@ -12,6 +12,7 @@ import {
   computeResults,
   computeSum,
   computeUncappedGrant,
+  getDeptPoverty,
   KEYS,
   LAW_CAP,
 } from "./ssf-formula.js";
@@ -143,7 +144,7 @@ export function buildCsvFile(model, weights, cap) {
       cells[`capped_${y}`] = d.iep?.[y].capped;
       cells[`child_${y}`] = d.iep?.[y].child;
       for (const k of KEYS.filter((k) => k !== "sped")) cells[`${k}_dept_${y}`] = d.counts[y][k];
-      cells[`poverty_dept_${y}`] = d.povertyDept?.[y] ?? d.counts[y].poverty;
+      cells[`poverty_dept_${y}`] = getDeptPoverty(d, y);
       cells[`poverty_counted_${y}`] = d.counts[y].poverty;
       cells[`sped_counted_${y}`] = x.spedCounted[y];
       cells[`added_${y}`] = x.added[y];

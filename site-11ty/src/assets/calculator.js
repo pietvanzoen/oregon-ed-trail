@@ -47,7 +47,7 @@ import {
   toModeRows,
 } from "./calculator-view.js";
 import { addDotNotes } from "./dot-notes.js";
-import { buildPovertyModel, computeResults, KEYS, LAW_CAP } from "./ssf-formula.js";
+import { buildPovertyModel, computeResults, computeSum, getDeptPoverty, KEYS, LAW_CAP } from "./ssf-formula.js";
 
 // current law's model; update() switches its poverty count
 const lawModel = JSON.parse(document.getElementById("calc-data").textContent);
@@ -113,8 +113,9 @@ function update(shout = false) {
   $("calc-census").hidden = !model.povertyCount;
   const students = countStudents(model.districts, KEYS, cap);
   $("w-poverty-n").textContent = Math.round(students.poverty).toLocaleString("en-US");
+  const deptPoverty = computeSum(model.districts, (d) => getDeptPoverty(d, "cur"));
   for (const k of KEYS) {
-    const w = formatWeightNote(weights[k], model.weights[k], students[k]);
+    const w = formatWeightNote(weights[k], model.weights[k], students[k], k === "poverty" ? deptPoverty : students[k]);
     $(`w-${k}-diff`).textContent = w.text;
     setTone($(`w-${k}-diff`), w.tone);
     setTone($(`w-${k}`), w.tone);
@@ -221,7 +222,7 @@ $("calc-share").addEventListener("click", async () => {
   }
 });
 
-// the CSV of every step at the weights and cap in the boxes, saved from the page; the status goes to the live region
+// the CSV of every step at the settings in the form, saved from the page; the status goes to the live region
 $("calc-csv").addEventListener("click", () => {
   const { weights, cap, model } = last;
   const { name, text } = buildCsvFile(model, weights, cap);

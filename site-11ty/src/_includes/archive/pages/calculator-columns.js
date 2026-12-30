@@ -80,8 +80,6 @@ export const COLUMN_NOTES = {
   "sep_counts_2025-26.csv": {
     id: "The department's number for the district, as in the first data file.",
     district: "The district's name.",
-    enrolled:
-      "Students enrolled on the first school day in May 2026, as the department's enrollment file counts them. Blank where the file leaves the district out.",
     sep: "Students the department counts as Students Experiencing Poverty (SEP) in 2025-26, foster care included. Blank where it publishes no count.",
     source: "The document the row comes from.",
   },

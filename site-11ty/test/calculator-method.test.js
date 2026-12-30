@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  buildPovertyFigures,
   checkOutside,
   checkScaledCounts,
   filterCalculatorChanges,
@@ -12,6 +13,7 @@ import {
   renderColumnsMarkdown,
   renderEffectsMarkdown,
   renderGroupsMarkdown,
+  renderPovertyMarkdown,
   renderReadingsMarkdown,
   renderStepsMarkdown,
 } from "../src/_includes/archive/pages/calculator-method.js";
@@ -200,5 +202,32 @@ describe("renderGroupsMarkdown", () => {
     assert.match(text, /fewer than 5 districts is never an end/);
     assert.match(text, /at least 0\.2 percentage points apart/);
     assert.match(text, /less than 0\.05% of its funding/);
+  });
+});
+
+describe("buildPovertyFigures", () => {
+  const build = (poverty, foster_nd, admr, sep) => ({
+    counts: { cur: { poverty, foster_nd }, prior: { poverty, foster_nd } },
+    admr: { cur: admr },
+    ...(sep !== undefined && { sep }),
+  });
+  // SEP less foster care: 900 - 100 = 800, 500 - 0 = 500; the third keeps its Census 5. ADMr kept: 10 of 4,000
+  const districts = [build(300, 100, 2990, 900), build(200, 0, 1000, 500), build(5, 0, 10)];
+  const comparison = [
+    { sep: "900", sep_change: "1250000" },
+    { sep: "500", sep_change: "-1500000.5" },
+    { sep: "0", sep_change: "250000.5" },
+    { sep: "7", sep_change: "0" },
+  ];
+  const figures = buildPovertyFigures(districts, comparison);
+  it("adds up the counts and the department's comparison", () =>
+    assert.deepEqual(figures, {
+      ...{ census: "505", sep: "1,305", kept: 1, keptShare: "0.25%" },
+      ...{ suppressed: 1, compared: 4, more: 2, less: 1, shifted: "$1.5 million" },
+    }));
+  it("puts them in the method page's section", () => {
+    const text = renderPovertyMarkdown({ ...figures, ORS: "", B: "", B25: "", comparison: "the file" });
+    for (const s of ["505 students in 2026-27", "1,305", "0.25%", "$1.5 million"]) assert.ok(text.includes(s), s);
+    assert.doesNotMatch(text, /undefined|NaN/);
   });
 });

@@ -34,7 +34,9 @@ juvenile court case ("neglected and delinquent children" in the law) [SRC:legisl
 [DER:el_and_poverty_weights/poverty_extra_per_student] for each student counted in poverty.
 
 The poverty count rests on U.S. Census Bureau data [SRC:legislature/ors/ors327.html], with 100% of the federal poverty level as the income limit
-[SRC:legislature/olis/2025I1/317452_hed-new-mexico-family-income-index-staff-chart.pdf p.1]. In 2026-27 it counts 11.0% of
+[SRC:legislature/olis/2025I1/317452_hed-new-mexico-family-income-index-staff-chart.pdf p.1].
+  See each district's change with that count in the
+  [formula calculator, with the poverty count set to SEP](/tools/formula-calculator/?poverty_count=sep). In 2026-27 it counts 11.0% of
 resident students [DER:el_and_poverty_weights/poverty_share_admr]. The Oregon Department of Education's own measure for
 tracking results is broader. It counts students who get food or cash assistance, are in foster care, lack stable housing
 or are migrant, and put about a third, 33.4%, in poverty in 2024-25 [SRC:ode/qec/2026_qem_report.pdf p.20].
@@ -174,6 +176,8 @@ follows State Board of Education rules, which by law draw on Census data, distri
   department's Students Experiencing Poverty measure (direct certification of program enrollment, 130% to 200% of the
   federal poverty level, used to track outcomes)
   [SRC:legislature/olis/2025I1/317452_hed-new-mexico-family-income-index-staff-chart.pdf p.1].
+  See each district's change with that count in the
+  [formula calculator, with the poverty count set to SEP](/tools/formula-calculator/?poverty_count=sep).
 - The department's 2024-25 breakdown of the weighted count shows the weight each group adds, not the number of students:
   English learners 30,167 (4.55% of the total), poverty 15,946 (2.41%), foster 588 (0.09%) [SRC:gov/racial-justice-council/2026-04-27_education-committee-minutes-and-materials.pdf p.29].
 - The 2026 Quality Education Model report: English learners in programs "receive additional 0.5 weight in the State

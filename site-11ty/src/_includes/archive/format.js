@@ -153,3 +153,8 @@ export function toLocalDate(now) {
 export function toCapital(text) {
   return text[0].toUpperCase() + text.slice(1);
 }
+
+// a table cell as a number; a blank or missing one is NaN, not 0, so the calculator's build check catches it
+export function toNumber(r, k) {
+  return r[k] === "" || r[k] === undefined ? Number.NaN : Number(r[k]);
+}

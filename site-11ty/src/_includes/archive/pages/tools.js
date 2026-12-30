@@ -35,16 +35,17 @@ import {
   renderWeightEffectsTable,
 } from "../../../assets/calculator-view.js";
 import { escapeHtml } from "../../../assets/html.js";
-import { buildPovertyModel, computeSum, KEYS, LAW_CAP, POVERTY_COUNTS } from "../../../assets/ssf-formula.js";
+import { computeSum, KEYS, LAW_CAP, POVERTY_COUNTS } from "../../../assets/ssf-formula.js";
 import { checkFormula } from "../../formula-check.js";
 import { renderIcon } from "../../icons.js";
 import { TOOLS } from "../../menu.js";
 import { BLOB, REPO, SITE } from "../../site.js";
 import { buildCiteCard } from "../cite.js";
-import { escapeRegex, formatAmount } from "../format.js";
+import { escapeRegex, formatAmount, toNumber } from "../format.js";
 import { Page } from "../page.js";
 import { COLUMN_NOTES } from "./calculator-columns.js";
 import {
+  buildPovertyFigures,
   checkOutside,
   checkScaledCounts,
   countWord,
@@ -80,10 +81,6 @@ const STATEWIDE_ADMW = 665340;
 // caps 12% to 20% in steps of 1%, current weights: the most a district's grant moves (North Clackamas SD 12 at 14%)
 const ROUNDING_COST = "$57";
 const METHOD_URL = `${URL_PATH}method/`;
-// a blank or missing cell is NaN, not 0, so checkFormula catches it
-function toNumber(r, k) {
-  return r[k] === "" || r[k] === undefined ? Number.NaN : Number(r[k]);
-}
 function buildStatewide(tables) {
   return Object.fromEntries(tables[path.basename(STATE)].map((r) => [r.id, toNumber(r, "value")]));
 }
@@ -160,18 +157,16 @@ export function buildFormulaModel(tables) {
 
 // The poverty count's options (#642), for the form and its side copy
 const POVERTY_OPTIONS = POVERTY_COUNTS.map((v) => `<option value="${v}">${POVERTY_COUNT_LABELS[v]}</option>`).join("");
-function renderPovertyField(districts) {
-  const { districts: sep } = buildPovertyModel({ districts }, "sep");
-  const count = (list) => Math.round(computeSum(list, (d) => d.counts.cur.poverty)).toLocaleString("en-US");
-  const kept = sep.filter((d) => d.censusKept).length;
-  return `<div class="calc-field"><label for="w-poverty_count">Poverty count</label><select id="w-poverty_count" name="poverty_count" aria-describedby="w-poverty_count-hint">${POVERTY_OPTIONS}</select><p id="w-poverty_count-hint" class="calc-hint">Which students get the poverty weight. Current law: the Census Bureau's estimate, ${count(districts)} students in 2026-27, from its 2024 data. The department's own count, Students Experiencing Poverty (SEP), gives ${count(sep)}. It is from May 2026, leaves out students in foster care, who have their own weight, and keeps the Census count in ${kept} districts with no SEP count.</p><p id="w-poverty_count-diff" class="calc-delta"></p></div>`;
+/** @param {ReturnType<typeof buildPovertyFigures>} f */
+function renderPovertyField(f) {
+  return `<div class="calc-field"><label for="w-poverty_count">Poverty count</label><select id="w-poverty_count" name="poverty_count" aria-describedby="w-poverty_count-hint">${POVERTY_OPTIONS}</select><p id="w-poverty_count-hint" class="calc-hint">Which students get the poverty weight. Current law: the Census Bureau's estimate, ${f.census} students in 2026-27, from its 2024 data. The department's own count, Students Experiencing Poverty (SEP), gives ${f.sep}. It is from May 2026, leaves out students in foster care, who have their own weight, and keeps the Census count in ${f.kept} districts with no SEP count.</p><p id="w-poverty_count-diff" class="calc-delta"></p></div>`;
 }
 
 // The calculator's closed panel: each weight raised by 0.1 from the reader's weights (calculator.js fills it when open)
 function renderEffectsPanel(p, model) {
   const effects = computeWeightEffects(model, model.weights);
   return `<details id="calc-effects-box" class="calc-why"><summary>Which weight moves the most money from here?</summary>${p.render(
-    `Each row of the table below raises one weight by 0.1 from the weights and cap above, with the others as they are. The total stays the same, so the added weighted students lower the funding ratio for every district. Money moved is what every district that gets more gains. Share moved is that money as a share of what the added weighted students are worth at the funding ratio before the change; the rest goes back to the same districts through the lower ratio. It compares weights for small and large groups alike, and it is high when a group's students are concentrated in a few districts. Get more and get less count changes that round to $1 or more. The [method page](${METHOD_URL}#which-weights-move-the-most-money) explains more.`,
+    `Each row of the table below raises one weight by 0.1 from the settings above, with the others as they are. The total stays the same, so the added weighted students lower the funding ratio for every district. Money moved is what every district that gets more gains. Share moved is that money as a share of what the added weighted students are worth at the funding ratio before the change; the rest goes back to the same districts through the lower ratio. It compares weights for small and large groups alike, and it is high when a group's students are concentrated in a few districts. Get more and get less count changes that round to $1 or more. The [method page](${METHOD_URL}#which-weights-move-the-most-money) explains more.`,
     "tools/formula-calculator",
   )}${renderWeightEffectsTable(effects, "calc-effects")}</details>`;
 }
@@ -224,26 +219,6 @@ function renderGroupDetails(p, B, districts, rows) {
   );
 }
 
-// The method page's figures on the poverty count: comparison is the department's 2023-24 table (sep_comparison_2023-24.csv)
-function buildPovertyFigures(districts, comparison) {
-  const { districts: sep } = buildPovertyModel({ districts }, "sep");
-  const count = (list) => Math.round(computeSum(list, (d) => d.counts.cur.poverty)).toLocaleString("en-US");
-  const kept = sep.filter((d) => d.censusKept);
-  const admr = (list) => computeSum(list, (d) => d.admr.cur);
-  const changes = comparison.map((r) => toNumber(r, "sep_change"));
-  return {
-    census: count(districts),
-    sep: count(sep),
-    kept: kept.length,
-    keptShare: `${((admr(kept) / admr(districts)) * 100).toFixed(2)}%`,
-    suppressed: comparison.filter((r) => toNumber(r, "sep") === 0).length,
-    compared: comparison.length,
-    more: changes.filter((v) => v > 0).length,
-    less: changes.filter((v) => v < 0).length,
-    shifted: `$${(computeSum(changes, (v) => Math.max(0, v)) / 1e6).toFixed(1)} million`,
-  };
-}
-
 export function buildToolPages(ctx, pages) {
   const { tables } = ctx;
   // Tools: the formula calculator (adr/20261209-1246-tools-pages-for-calculators.md) and the /tools/ list
@@ -270,6 +245,7 @@ export function buildToolPages(ctx, pages) {
   const EXAMPLE = "1925"; // Molalla River SD 35, the district formula-worked-example uses
   const p = new Page(ctx, "tool:formula-calculator", URL_PATH, "State School Fund formula calculator");
   const smallField = `<div class="calc-field"><label for="w-small">${LABELS.small}</label><input id="w-small" name="small" type="number" min="${getWeightBounds("small")[0]}" max="${getWeightBounds("small")[1]}" step="0.1" value="1" inputmode="decimal" aria-describedby="w-small-hint w-small-error"><p id="w-small-hint" class="calc-hint">Scales the set amounts the law adds for remote small elementary schools and small high schools, from 0.5 to 2. Current law: 1.00, at which they add ${Math.round(students.small).toLocaleString("en-US")} weighted students to the 2026-27 count.</p><p id="w-small-diff" class="calc-delta"></p><p id="w-small-error" class="calc-error" aria-live="polite"></p></div>`;
+  const povertyFigures = buildPovertyFigures(model.districts, tables[path.basename(COMPARISON)]);
   // the special education cap, from 11% to 20% or none (#396)
   const capOptions = CAP_VALUES.map((v) => [v, v === "none" ? "No cap" : `${v}%`])
     .map(([v, label]) => `<option value="${v}"${v === formatCapValue(LAW_CAP) ? " selected" : ""}>${label}</option>`)
@@ -280,9 +256,9 @@ export function buildToolPages(ctx, pages) {
   const onTop = computeOnTopAdded(model.districts, 0.12);
   const capField = `<div class="calc-field"><label for="w-cap">Special education cap</label><select id="w-cap" name="cap" aria-describedby="w-cap-hint">${capOptions}</select><p id="w-cap-hint" class="calc-hint">The share of a district's resident students the formula counts in special education. The department can approve more above 11%; those students count toward a higher cap. Current law: 11%, at which ${overCap} districts have more students in special education than the formula counts in 2026-27.</p><p id="w-cap-diff" class="calc-delta"></p></div>`;
   const field = ([k, who]) =>
-    `<div class="calc-field"><label for="w-${k}">${LABELS[k]}</label><input id="w-${k}" name="${k}" type="number" min="${getWeightBounds(k)[0]}" max="${getWeightBounds(k)[1]}" step="0.05" value="${model.weights[k]}" inputmode="decimal" aria-describedby="w-${k}-hint w-${k}-error"><p id="w-${k}-hint" class="calc-hint">Extra weight for ${who}. Current law: ${model.weights[k].toFixed(2)}. Applies to <span id="w-${k}-n">${Math.round(students[k]).toLocaleString("en-US")}</span> students in the 2026-27 count.</p><p id="w-${k}-diff" class="calc-delta"></p><p id="w-${k}-error" class="calc-error" aria-live="polite"></p></div>`;
+    `<div class="calc-field"><label for="w-${k}">${LABELS[k]}</label><input id="w-${k}" name="${k}" type="number" min="${getWeightBounds(k)[0]}" max="${getWeightBounds(k)[1]}" step="0.05" value="${model.weights[k]}" inputmode="decimal" aria-describedby="w-${k}-hint w-${k}-error"><p id="w-${k}-hint" class="calc-hint">Extra weight for ${who}. Current law: ${model.weights[k].toFixed(2)}. Applies to <span id="w-${k}-n">${Math.round(students[k]).toLocaleString("en-US")}</span> students${k === "poverty" ? "" : " in the 2026-27 count"}.</p><p id="w-${k}-diff" class="calc-delta"></p><p id="w-${k}-error" class="calc-error" aria-live="polite"></p></div>`;
   // the cap sits next to the special education weight, and the poverty count next to the poverty weight
-  const after = { sped: capField, poverty: renderPovertyField(model.districts) };
+  const after = { sped: capField, poverty: renderPovertyField(povertyFigures) };
   const form = FIELDS.map((f) => field(f) + (after[f[0]] ?? "")).join("") + smallField;
 
   const rows = filterVisibleRows(tableRows, { query: "", key: "name", dir: 1 }).map(renderRow).join("");
@@ -318,20 +294,20 @@ Weights don't change the formula's total, ${formatUsd(model.pot)} (<a href="#the
       "tools/formula-calculator",
     )}</div>` +
     `<h2>Who gains and loses</h2>` +
-    `<figure class="calc-fig"><figcaption><strong>Each district's change, as a share of its funding.</strong><span class="calc-hint">One dot per district with a grant, sized by resident students; dots stack where they would overlap. Funding is the state grant plus local revenue. Blue gets more and orange less: a district gets more when your weights raise its weighted student count faster than the state average. The table further down lists every district.</span></figcaption><div id="calc-scatter"></div></figure>` +
+    `<figure class="calc-fig"><figcaption><strong>Each district's change, as a share of its funding.</strong><span class="calc-hint">One dot per district with a grant, sized by resident students; dots stack where they would overlap. Funding is the state grant plus local revenue. Blue gets more and orange less: a district gets more when your settings raise its weighted student count faster than the state average. The table further down lists every district.</span></figcaption><div id="calc-scatter"></div></figure>` +
     renderGroupDetails(p, B, model.districts, base.rows) +
     // the summary isn't a live region: calc-say stays the one spoken summary
     `<div id="calc-compare" hidden></div><p class="calc-hint">Counts include changes that round to $1 or more.</p>` +
     `<h2>District by district</h2>` +
     p
       .render(
-        "2026-27 estimate is the department's Nov. 16, 2026, estimate of each district's grant for the 2026-27 school year. Your weights is the grant with the weights above. A district with more local revenue, mostly property taxes, gets less from the state for the same students, so switch to state plus local to compare what districts have in all. Per ADMw divides the change by the district's ADMw, its weighted enrollment, as the 2026-27 estimate counts it: the larger of this year's and last year's.",
+        "2026-27 estimate is the department's Nov. 16, 2026, estimate of each district's grant for the 2026-27 school year. Your settings is the grant with the settings above. A district with more local revenue, mostly property taxes, gets less from the state for the same students, so switch to state plus local to compare what districts have in all. Per ADMw divides the change by the district's ADMw, its weighted enrollment, as the 2026-27 estimate counts it: the larger of this year's and last year's.",
         "tools/formula-calculator",
       )
       .replace("<p>", '<p class="calc-hint">') +
     `<fieldset id="calc-view" class="calc-view"><legend>Show</legend><label><input type="radio" name="calc-view" value="grant" checked> State grant</label><label><input type="radio" name="calc-view" value="formula"> State plus local revenue</label></fieldset>` +
     `<p class="calc-filter"><label for="calc-filter">Filter by district or county</label><input id="calc-filter" type="search" autocomplete="off" aria-describedby="calc-shown"><span id="calc-shown" class="calc-hint" aria-live="polite"></span></p>` +
-    `<section class="scroll" tabindex="0" aria-label="District table"><table class="calc-table"><thead><tr><th scope="col" aria-sort="ascending">${sort("name", "District")}</th><th scope="col">${sort("county", "County")}</th><th scope="col">${sort("ode", "2026-27 estimate")}</th><th scope="col">${sort("grant", "Your weights")}</th><th scope="col">${sort("change", "Change")}</th><th scope="col">${sort("perWeighted", "Per ADMw")}</th></tr></thead><tbody id="calc-rows">${rows}</tbody></table></section>` +
+    `<section class="scroll" tabindex="0" aria-label="District table"><table class="calc-table"><thead><tr><th scope="col" aria-sort="ascending">${sort("name", "District")}</th><th scope="col">${sort("county", "County")}</th><th scope="col">${sort("ode", "2026-27 estimate")}</th><th scope="col">${sort("grant", "Your settings")}</th><th scope="col">${sort("change", "Change")}</th><th scope="col">${sort("perWeighted", "Per ADMw")}</th></tr></thead><tbody id="calc-rows">${rows}</tbody></table></section>` +
     `<p id="calc-sum" class="calc-hint calc-note">${formatSumNote(tableRows, base)}</p>` +
     p
       .render(
@@ -361,7 +337,7 @@ Weights don't change the formula's total, ${formatUsd(model.pot)} (<a href="#the
 
 ### One district, step by step
 
-The tables below show one district's students, the weight each group gets and the weighted enrollment (ADMw) they add up to, then work it through at current law and at the weights above, side by side, and change with them. Pick a district here or by its name in the table above. A hand calculation from these numbers can differ by a dollar, because each amount is rounded.`,
+The tables below show one district's students, the weight each group gets and the weighted enrollment (ADMw) they add up to, then work it through at current law and at the settings above, side by side, and change with them. Pick a district here or by its name in the table above. A hand calculation from these numbers can differ by a dollar, because each amount is rounded.`,
       "tools/formula-calculator",
     ) +
     `<p class="calc-filter"><label for="calc-ex">District</label><select id="calc-ex">${[...model.districts]
@@ -372,7 +348,7 @@ The tables below show one district's students, the weight each group gets and th
       model.districts.find((d) => d.id === EXAMPLE),
       model.weights,
     )}</tbody></table>` +
-    `<section class="scroll" tabindex="0" aria-label="Worked example"><table class="calc-ex" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Current law</th><th scope="col" role="columnheader">Your weights</th><th scope="col" role="columnheader">Department</th></tr></thead><tbody id="calc-ex-rows" class="calc-math" role="rowgroup">${renderExample(
+    `<section class="scroll" tabindex="0" aria-label="Worked example"><table class="calc-ex" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Current law</th><th scope="col" role="columnheader">Your settings</th><th scope="col" role="columnheader">Department</th></tr></thead><tbody id="calc-ex-rows" class="calc-math" role="rowgroup">${renderExample(
       buildWorkedExample(
         model.districts.find((d) => d.id === EXAMPLE),
         base.rows.find((x) => x.id === EXAMPLE),
@@ -511,7 +487,7 @@ The [method page](${METHOD_URL}) gives [every step as a spreadsheet formula](${M
 
 ${renderStepsMarkdown(f)}
 
-${renderPovertyMarkdown({ ...f, ...buildPovertyFigures(model.districts, tables[path.basename(COMPARISON)]), comparison: `[\`${COMPARISON}\`](${BLOB}${COMPARISON})` })}
+${renderPovertyMarkdown({ ...f, ...povertyFigures, comparison: `[\`${COMPARISON}\`](${BLOB}${COMPARISON})` })}
 
 ## Our readings
 

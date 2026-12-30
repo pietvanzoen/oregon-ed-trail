@@ -56,7 +56,7 @@ def sep_rows(districts, spring):
     """districts: the formula's districts (id, district); spring: the Spring Student Enrollment file's bytes."""
     rows = sheet(spring, "Districts")
     head = {text.strip(): col for col, text in rows.pop(min(rows)).items()}
-    for name in ("District ID", "Total Students", SEP_COLUMN):
+    for name in ("District ID", SEP_COLUMN):
         if name not in head:
             raise ValueError(f"{SPRING}: no column {name}")
     by_id = {r[head["District ID"]]: r for r in rows.values()}
@@ -70,7 +70,6 @@ def sep_rows(districts, spring):
             {
                 "id": d["id"],
                 "district": d["district"],
-                "enrolled": r.get(head["Total Students"], ""),
                 "sep": "" if sep == "*" else sep,
                 "source": f"[SRC:{SPRING}]",
             }

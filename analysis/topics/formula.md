@@ -94,8 +94,8 @@ follows each step, from the district's weighted students to its State School Fun
 
 <!-- site: visual formula-worked-example -->
 
-The [formula calculator](/tools/formula-calculator/) reruns the same estimate for every district with other weights,
-at the same total, as our own illustrative calculation.
+The [formula calculator](/tools/formula-calculator/) reruns the same estimate for every district with other weights
+or another count of students in poverty, at the same total, as our own illustrative calculation.
 
 ### How much formula money districts get per student
 

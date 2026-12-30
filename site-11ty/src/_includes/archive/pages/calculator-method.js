@@ -4,8 +4,8 @@
 import { END_MIN_DISTRICTS, SPREAD_MIN, STILL_BELOW } from "../../../assets/calculator-results.js";
 import { formatCents, LABELS, renderWeightEffectsTable } from "../../../assets/calculator-view.js";
 import { STACK } from "../../../assets/html.js";
-import { computeSum, LAW_CAP } from "../../../assets/ssf-formula.js";
-import { formatApDate } from "../format.js";
+import { buildPovertyModel, computeSum, LAW_CAP } from "../../../assets/ssf-formula.js";
+import { formatApDate, toNumber } from "../format.js";
 
 // Problems with the column descriptions, as messages. notes: file -> { column: description }; headers: file -> its
 // columns. A header with no description fails the build, and so does a description with no header (a renamed column).
@@ -177,6 +177,26 @@ A district's General Purpose Grant is its weighted students times its target per
 ${f.example} ${f.EP13}`;
 }
 
+// The figures on the poverty count, for the calculator's hint and the method page: comparison is the department's 2023-24 table (sep_comparison_2023-24.csv)
+export function buildPovertyFigures(districts, comparison) {
+  const { districts: sep } = buildPovertyModel({ districts }, "sep");
+  const count = (list) => Math.round(computeSum(list, (d) => d.counts.cur.poverty)).toLocaleString("en-US");
+  const kept = sep.filter((d) => d.censusKept);
+  const admr = (list) => computeSum(list, (d) => d.admr.cur);
+  const changes = comparison.map((r) => toNumber(r, "sep_change"));
+  return {
+    census: count(districts),
+    sep: count(sep),
+    kept: kept.length,
+    keptShare: `${((admr(kept) / admr(districts)) * 100).toFixed(2)}%`,
+    suppressed: comparison.filter((r) => toNumber(r, "sep") === 0).length,
+    compared: comparison.length,
+    more: changes.filter((v) => v > 0).length,
+    less: changes.filter((v) => v < 0).length,
+    shifted: `$${(computeSum(changes, (v) => Math.max(0, v)) / 1e6).toFixed(1)} million`,
+  };
+}
+
 /**
  * "Counting students in poverty": the two counts, the choices behind the SEP one and the check against the department's.
  * @param {{ORS: string, B: string, census: string, sep: string, kept: number, keptShare: string, suppressed: number,
@@ -306,7 +326,7 @@ The calculator adds up each district's change by size and by locale type. It als
 
 ### By kind of student
 
-The table has a row for all resident students (ADMr), students counted in poverty, English learners and students in special education, each counted for 2026-27 ${f.B}. Poverty is the count you pick, the Census-based one unless you change it. Special education is the IEP child count before the cap, or the department's count for a district with no child count.
+The table has a row for all resident students (ADMr), students counted in poverty, English learners and students in special education, each counted for 2026-27 ${f.B}. Poverty is the count you pick: the Census-based one, unless you change it to SEP, which is the 2025-26 count. Special education is the IEP child count before the cap, or the department's count for a district with no child count.
 
 A district's change per student is the change in its formula funding, the state grant plus local revenue, divided by its resident students. A row gives two figures from it, each counting a district once for every student of that kind in it:
 

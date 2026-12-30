@@ -6,7 +6,7 @@ import { parse } from "csv-parse/sync";
 import { buildFormulaModel } from "../src/_includes/archive/pages/tools.js";
 import { getComparisons } from "../src/assets/calculator-results.js";
 import { renderComparisons } from "../src/assets/calculator-view.js";
-import { computeResults, LAW_CAP } from "../src/assets/ssf-formula.js";
+import { buildPovertyModel, computeResults, LAW_CAP } from "../src/assets/ssf-formula.js";
 
 const DATA = new URL("../../analysis/data/", import.meta.url);
 const csv = (f) => parse(fs.readFileSync(new URL(f, DATA), "utf8"), { columns: true });
@@ -14,13 +14,15 @@ export const model = buildFormulaModel({
   "ssf_districts_2026-27.csv": csv("ssf_districts_2026-27.csv"),
   "ssf_statewide_2026-27.csv": csv("ssf_statewide_2026-27.csv"),
   "district_ids.csv": csv("district_ids.csv"),
+  "sep_counts_2025-26.csv": csv("sep_counts_2025-26.csv"),
 });
 
 // the picks and the text at one setting
-export function run(changes = {}, cap = LAW_CAP) {
+export function run(changes = {}, cap = LAW_CAP, povertyCount = "census") {
   const weights = { ...model.weights, ...changes };
-  const { rows } = computeResults(model, weights, cap);
-  const picks = getComparisons(rows, model.districts, weights, model.weights, cap);
+  const counted = buildPovertyModel(model, povertyCount);
+  const { rows } = computeResults(counted, weights, cap);
+  const picks = getComparisons(rows, counted.districts, { weights, law: model.weights, cap, povertyCount });
   return { rows, picks, text: renderComparisons(picks) };
 }
 
@@ -38,6 +40,8 @@ const REVIEW = [
   [{ small: 2 }],
   [{}, Infinity],
   [{ poverty: 0.5, el: 1 }],
+  [{}, undefined, "sep"],
+  [{ poverty: 0.5 }, undefined, "sep"],
 ];
 // the summary's HTML as plain text to read, each bullet on a line of its own
 export function toPlainText(html) {
@@ -46,9 +50,9 @@ export function toPlainText(html) {
     .replace(/<[^>]+>/g, "");
 }
 export function buildReview() {
-  return REVIEW.map(([changes, cap]) => {
-    const label = [...Object.entries(changes).map(([k, v]) => `${k} ${v}`), ...(cap ? ["cap none"] : [])].join(", ");
-    return `${label}\n${toPlainText(run(changes, cap).text) || "(hidden: no district moves)"}\n`;
+  return REVIEW.map(([changes, cap, count]) => {
+    const label = [...Object.entries(changes).map(([k, v]) => `${k} ${v}`), ...(cap ? ["cap none"] : []), ...(count ? ["SEP count"] : [])].join(", ");
+    return `${label}\n${toPlainText(run(changes, cap, count).text) || "(hidden: no district moves)"}\n`;
   }).join("\n");
 }
 

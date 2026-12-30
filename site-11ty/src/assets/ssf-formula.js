@@ -130,19 +130,17 @@ export function buildPovertyModel(model, count) {
   return { ...model, povertyCount: "sep", districts };
 }
 
+// The department's own count of a district's students in poverty, whichever count the model holds
+/** @type {(district: District, y: "cur" | "prior") => number} */
+export function getDeptPoverty(district, y) {
+  return district.povertyDept?.[y] ?? district.counts[y].poverty;
+}
+
 // ADMw added to one year's count when the weights (and the special education students counted) change:
 //   added ADMw = for each group, its students × new weight − its students as ODE counted them × ODE's weight
-// odePoverty: the students in poverty as ODE counted them, when students holds another count
-/** @param {Record<string, number>} students @param {Record<string, number>} odeWeights @param {Record<string, number>} newWeights @param {number} [sped] @param {number} [odePoverty] */
-export function computeAddedAdmw(
-  students,
-  odeWeights,
-  newWeights,
-  sped = students.sped,
-  odePoverty = students.poverty,
-) {
-  const ode = { ...students, poverty: odePoverty };
-  return computeSum(KEYS, (k) => (k === "sped" ? sped : students[k]) * newWeights[k] - ode[k] * odeWeights[k]);
+/** @param {Record<string, number>} students @param {Record<string, number>} odeStudents @param {Record<string, number>} odeWeights @param {Record<string, number>} newWeights */
+export function computeAddedAdmw(students, odeStudents, odeWeights, newWeights) {
+  return computeSum(KEYS, (k) => students[k] * newWeights[k] - odeStudents[k] * odeWeights[k]);
 }
 
 // Extended ADMw = the larger of this year's ADMw and last year's.
@@ -160,7 +158,9 @@ export function computeAddedAdmw(
 export function computeExtendedParts(district, odeWeights, newWeights, cap = LAW_CAP) {
   const year = (y) => {
     const spedCounted = countDistrictSped(district, y, cap);
-    const added = computeAddedAdmw(district.counts[y], odeWeights, newWeights, spedCounted, district.povertyDept?.[y]);
+    const counts = district.counts[y];
+    const odeCounts = { ...counts, poverty: getDeptPoverty(district, y) };
+    const added = computeAddedAdmw({ ...counts, sped: spedCounted }, odeCounts, odeWeights, newWeights);
     return { spedCounted, added, admwNew: district[y] + added };
   };
   const [cur, prior] = [year("cur"), year("prior")];

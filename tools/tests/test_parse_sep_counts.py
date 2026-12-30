@@ -65,10 +65,10 @@ DISTRICTS = [
 class SepCounts(unittest.TestCase):
     def test_a_count_a_suppressed_count_and_a_district_not_in_the_file(self):
         rows = p.sep_rows(DISTRICTS, SPRING)
-        assert [(r["id"], r["enrolled"], r["sep"]) for r in rows] == [
-            ("1001", "200", "80"),
-            ("1002", "12", ""),
-            ("1003", "", ""),
+        assert [(r["id"], r["sep"]) for r in rows] == [
+            ("1001", "80"),
+            ("1002", ""),
+            ("1003", ""),
         ]
         assert rows[0]["source"] == f"[SRC:{p.SPRING}]"
 

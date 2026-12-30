@@ -443,6 +443,12 @@ describe("formatWeightNote", () => {
       tone: "calc-down",
     });
   });
+  it("gives the count's and the weight's change together with another count", () =>
+    // 1,000 x 0.1 - 200 x 0.25 = 50: more weighted students at a lower weight
+    assert.deepEqual(formatWeightNote(0.1, 0.25, 1000, 200), {
+      text: "−0.15 from current law. With the SEP count, adds about 50 weighted students",
+      tone: "calc-up",
+    }));
   it("says nothing at current law", () => assert.deepEqual(formatWeightNote(1, 1, 66206), { text: "", tone: "" }));
   it("keeps the precision the calculation uses", () => {
     assert.equal(
@@ -560,22 +566,22 @@ describe("getLargerYear and formatExtYearNote", () => {
   it("gives both when your weights pick the other year", () => {
     assert.equal(
       formatExtYearNote(by(10, 9), by(10, 12)),
-      "The larger year's ADMw: 2026-27 at current law, 2025-26 at your weights",
+      "The larger year's ADMw: 2026-27 at current law, 2025-26 at your settings",
     );
     assert.equal(
       formatExtYearNote(by(9, 10), by(12, 10)),
-      "The larger year's ADMw: 2025-26 at current law, 2026-27 at your weights",
+      "The larger year's ADMw: 2025-26 at current law, 2026-27 at your settings",
     );
   });
   it("says so when the two years are equal", () => {
     assert.equal(formatExtYearNote(by(9, 9), by(9, 9)), "The two years' ADMw are equal");
     assert.equal(
       formatExtYearNote(by(9, 9), by(9, 10)),
-      "The two years' ADMw are equal at current law; the larger at your weights: 2025-26",
+      "The two years' ADMw are equal at current law; the larger at your settings: 2025-26",
     );
     assert.equal(
       formatExtYearNote(by(9, 10), by(9, 9)),
-      "The larger year's ADMw at current law: 2025-26; the two years are equal at your weights",
+      "The larger year's ADMw at current law: 2025-26; the two years are equal at your settings",
     );
   });
   it("sits on the Extended ADMw row of the steps", () => {
@@ -604,7 +610,7 @@ describe("getLargerYear and formatExtYearNote", () => {
     assert.equal(step.note, "The larger year's ADMw: 2025-26");
     assert.equal(
       buildWorkedExample(F, mk(13, 12), 1, mk(9, 10), 1).find((x) => x.label === "Extended ADMw").note,
-      "The larger year's ADMw: 2025-26 at current law, 2026-27 at your weights",
+      "The larger year's ADMw: 2025-26 at current law, 2026-27 at your settings",
     );
   });
 });
