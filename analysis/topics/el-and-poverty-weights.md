@@ -2,8 +2,8 @@
 title: >
   English learner and poverty weights in the formula
 description: >
-  Oregon's school funding formula pays extra for English learners and students counted in poverty. How the weights
-  work, and who gains if one doubles.
+  Oregon's school funding formula pays extra for English learners and students counted in poverty. How they
+  work, and who gains and loses if poverty's doubles.
 summary: >
   Oregon's school funding formula gives extra money for English learners and for students counted in poverty, based on
   Census data. A 2025 study for the Legislature found state and local spending per student barely changes with district poverty.
@@ -51,9 +51,10 @@ reported three findings that point the same way:
 - AIR sorted districts into five groups by economic need. In 2022-23, the group with the least need would have needed
   $2,702 more per student from state and local sources, on average, to reach AIR's target. The group with the most need
   would have needed $7,992 more [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.42]. The target is student results
-  well above Oregon's average: one standard deviation, a measure of spread [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.36].
+  one standard deviation, a measure of how far results spread out, above Oregon's average [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.36].
 - AIR's 2024 companion report found Oregon's state and local funding regressive by poverty since 2013-14 on one national
-  measure, with data through 2021-22 [SRC:legislature/lpro/2024-10_air_funding-alternatives.pdf p.33], meaning higher-poverty districts got less per student on average [SRC:legislature/lpro/2024-10_air_funding-alternatives.pdf p.34].
+  measure, meaning higher-poverty districts got less per student on average [SRC:legislature/lpro/2024-10_air_funding-alternatives.pdf p.34]. The data run through
+  2021-22 [SRC:legislature/lpro/2024-10_air_funding-alternatives.pdf p.33].
 
 These findings cover more than the formula: AIR counts all current spending from state and local sources
 [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.42], which by our reading includes money outside the formula that
@@ -71,8 +72,8 @@ gets 5% less state and local money per student than a district with 5% Census po
 
 The 2025 AIR study also estimated how much more districts with English learners need to spend to reach its target for student
 results [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.35] [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.36]. By our comparison, the formula's extra is close to that estimate in a
-district with about the statewide share of English learners, 10.9%
-[DER:el_and_poverty_weights/el_share_admr], and lower in one with many.
+district with about the statewide share of English learners (10.9% of
+resident students in 2026-27 [DER:el_and_poverty_weights/el_share_admr]), and lower in one with many.
 
 Extra money averaged over all of a district's students, for every $100 per student in a district with no English learners:
 
@@ -97,9 +98,7 @@ Raising the poverty weight from 0.25 to 0.5 without adding money would raise 90 
 [DER:el_and_poverty_weights/sb401_districts_up] by about $28.0 million in all [DER:el_and_poverty_weights/sb401_gain_m], or 0.3% of the formula's money
 [DER:el_and_poverty_weights/sb401_gain_share], and lower
 103 others' [DER:el_and_poverty_weights/sb401_districts_down] by about $27.0 million [DER:el_and_poverty_weights/sb401_loss_m],
-compared with current law. That is our estimate, using the department's 2026-27 total, student counts and local revenue. Gains
-exceed losses mainly because about $1.3 million would come from students the department funds outside its district-by-district
-estimates [DER:el_and_poverty_weights/sb401_outside_m].
+compared with current law. That is our estimate, using the department's 2026-27 total, student counts and local revenue.
 
 See what each district would gain or lose in the
 [formula calculator, with the poverty weight set to 0.5](/tools/formula-calculator/?poverty=0.5).
@@ -107,7 +106,7 @@ See what each district would gain or lose in the
 - **Who gains:** as a rough guide, districts where more than about 11.0% of resident students are counted in poverty
   [DER:el_and_poverty_weights/sb401_break_even_share]. The largest gain would be David Douglas School District's, $2.02 million
   [DER:el_and_poverty_weights/sb401_top_gain_m].
-- **Who loses:** mostly districts below that share, because the amount per weighted student would fall from $11,638
+- **Who loses:** mostly districts below that share. The amount per weighted student would fall statewide, from $11,638
   [DER:el_and_poverty_weights/per_weighted_student] to $11,388 [DER:el_and_poverty_weights/sb401_per_weighted_student]. The
   largest loss would be Beaverton School District's, $4.09 million [DER:el_and_poverty_weights/sb401_top_loss_m].
 - **What it would cost to avoid losses:** at most about $170 million more state money in 2026-27 to keep the amount per
@@ -126,21 +125,22 @@ state-recognized facilities at 0.25. Senate Bill 444 (2021) would have doubled t
 [SRC:legislature/bills/2021R1_HB2501_history.json] [SRC:legislature/bills/2021R1_SB444_history.json].
 
 By our reading, the debate is over new money and how much of the formula to change. HB 2735 would have added state money
-in 2023-25 so that, as far as practicable, no district got less, but it left the amount blank
+in 2023-25 so that, as far as practicable, no district got less because of the change, but it left the amount blank
 [SRC:legislature/bills/2023R1_HB2735_introduced.pdf p.6]. In July 2026 The Oregonian reported that Rep. Zach Hudson,
 D-District 49 (Troutdale, Fairview, Wood Village, Gresham, Portland) [SRC:legislature/members/hudson.html], favors a full rewrite
 over fixing the poverty count alone and aims for legislation in 2027 [NEWS:NEWS-20260709-oregonian-1]. The Coalition of Oregon School Administrators said similar past bills
 stalled without new money to soften losses for low-poverty districts [NEWS:NEWS-20260709-oregonian-1].
 
 Another idea is to count more students at the current weight. In December 2025 Salem-Keizer Public Schools told the
-Governor's Racial Justice Council that the Census-based count misses many students in poverty [SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.8]. It
-tested also counting students matched to benefit programs. With no added money, 96 districts would have lost and 77
-gained in 2023-24. The district said it doesn't support that change, and asked for more research and then a redesign
+Governor's Racial Justice Council that the Census-based count misses many students in poverty [SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.8]. The
+district modeled 2023-24 funding with students matched to benefit programs added to the count. With no added money, 96
+districts would have lost and 77 gained. The district said it doesn't support that change, or a version with added state
+money, and asked for more research and then a redesign
 [SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.10].
 
-The weights are in state law [SRC:legislature/ors/ors327.html], so changing them takes a bill. The law also requires
-Census data for the poverty count, but a department official told the council in April 2026 that it doesn't say how to
-use them [SRC:gov/racial-justice-council/2026-04-27_education-committee-minutes-and-materials.pdf p.2]. The 2027 session begins Jan. 19, 2027 [SRC:legislature/ors/ors171.html].
+The weights are in state law [SRC:legislature/ors/ors327.html], so changing them takes a bill. The poverty count
+follows State Board of Education rules, which must use Census data and can add other data [SRC:legislature/ors/ors327.html]. A department official told the
+Racial Justice Council in April 2026 that dropping Census data entirely would take action by the Legislature [SRC:gov/racial-justice-council/2026-04-27_education-committee-minutes-and-materials.pdf p.2]. The 2027 session begins Jan. 19, 2027 [SRC:legislature/ors/ors171.html].
 
 ### Still to find
 
@@ -194,7 +194,8 @@ use them [SRC:gov/racial-justice-council/2026-04-27_education-committee-minutes-
   measure "that accounts for race" [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.22]
   [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.27].
 - Correlation of state and local spending per pupil with district Census child poverty: 0.005; with school-level economic
-  disadvantage: 0.114. AIR says no correlation it reports is above 0.2 or below -0.2, "indicating these relationships are not
+  disadvantage: 0.114. AIR says both sets "generally indicate that
+  expenditures are associated with higher concentrations of district need", but none is above 0.2 or below -0.2, "indicating these relationships are not
   especially strong" [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.20]. "In general, the current funding model in Oregon does
   not appear to lead to substantial differentiation in state and local expenditures per pupil" by economic need
   [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.21].
@@ -244,8 +245,10 @@ use them [SRC:gov/racial-justice-council/2026-04-27_education-committee-minutes-
   [SRC:legislature/bills/2025R1_SB401_history.json], HB 2501 [SRC:legislature/bills/2021R1_HB2501_history.json] and SB 444
   [SRC:legislature/bills/2021R1_SB444_history.json] on June 26, 2021, and HB 2735 on June 25, 2023
   [SRC:legislature/bills/2023R1_HB2735_history.json]. SB 401 had a public hearing on March 19 and a work
-  session on April 9, 2025 [SRC:legislature/bills/2025R1_SB401_history.json].
-- Regular sessions in odd-numbered years start on the Tuesday after the Martin Luther King Jr. holiday [SRC:legislature/ors/ors171.html].
+  session on April 9, 2025 [SRC:legislature/bills/2025R1_SB401_history.json]; HB 2501 had a work session on April 13, 2021
+  [SRC:legislature/bills/2021R1_HB2501_history.json].
+- Regular sessions in odd-numbered years start on the Tuesday after the Martin Luther King Jr. holiday,
+  which is Jan. 19 in 2027 [SRC:legislature/ors/ors171.html].
 - SB 401 (2025), sponsored by Sen. Fred Girod [SRC:legislature/members/senators-all.html]: "Increases the weight allotted for children in poverty"
   [SRC:legislature/bills/2025R1_SB401_introduced.pdf p.1]; changes "[0.25] 0.5" for students from families in poverty and
   keeps 0.25 for foster care and for children in state-recognized facilities [SRC:legislature/bills/2025R1_SB401_introduced.pdf p.2].
@@ -276,11 +279,14 @@ use them [SRC:gov/racial-justice-council/2026-04-27_education-committee-minutes-
 - Under "What we are NOT proposing", it says adding direct certification data "would more accurately capture district
   poverty rates", but with no more money "district funding would reshuffle": 96 districts would lose and 77 gain on 2023-24
   data. Salem-Keizer "does not support this oversimplified correction, which could do more harm than good across the
-  state". Paying for the added students would take about $300 million a year [SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.10].
+  state". The paper estimates that
+  paying for the added students would take about $300 million a year, says almost all districts would benefit and none would
+  be harmed, and says the district "is not advocating" for that version either [SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.10].
 - A department official told the council in April 2026 that the law requires Census data, that the way
   the department uses the data "is not defined in statute", and that it can't drop them entirely "without legislative
-  action" [SRC:gov/racial-justice-council/2026-04-27_education-committee-minutes-and-materials.pdf p.2].
-- The department told the council that about 14 recent attempts to change the formula failed, in part over
+  action". The minutes also record the official's caution that a higher poverty weight moves money from one district to another and
+  "will bring down the accuracy of" funding in some districts [SRC:gov/racial-justice-council/2026-04-27_education-committee-minutes-and-materials.pdf p.2].
+- The council's minutes record the department saying that about 14 recent attempts to change the formula failed, in part over
   "sustainable funding" [SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.3].
 
 ### Members named on this page
@@ -297,7 +303,7 @@ use them [SRC:gov/racial-justice-council/2026-04-27_education-committee-minutes-
 
 - The Oregonian (July 9, 2026) reports that some experts and Rep. Hudson favor a full rewrite rather than fixing the
   poverty count alone, and that his goal is legislation in 2027 with changes in effect by 2029-30 [NEWS:NEWS-20260709-oregonian-1].
-- In figures older than the November 2026 estimate ours use, it says Oregon spends about $11,200 on a student with no special needs whose teachers' experience matches state
+- It says Oregon spends about $11,200 on a student with no special needs whose teachers' experience matches state
   averages and adds about $2,800, a 25% boost, for a student recognized as being from a family in poverty. It reports a Salem-Keizer model in
   which adding all directly certified students at that extra amount, at the same total, would reduce the base by about $400 per student;
   Salem-Keizer, Medford, Springfield, Reynolds, Gresham and David Douglas would gain $1.5 million to $2.7 million, while

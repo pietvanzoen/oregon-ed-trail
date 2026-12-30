@@ -23,6 +23,16 @@ DATA = (
 STATE = "id,value,label,source\ndistrict_pot,19800000,p,x\nfunding_ratio,2,r,x\n"
 
 
+def row(id_, name, **vals):
+    """One district's line: 1,000 students, no weights, $4,500 target, everything else 0 unless given."""
+    cols = COLS.rstrip("\n").split(",")
+    v = dict.fromkeys(cols, "0")
+    v.update(id=id_, district=name, county="M", source="x", admr_2026_27="1000", admr_2025_26="1000")
+    v.update(admw_2026_27="1000", admw_2025_26="1000", extended_admw="1000", target_per_admw="4500")
+    v.update(vals)
+    return ",".join(v[c] for c in cols) + "\n"
+
+
 class DeriveElAndPovertyWeights(ArchiveTest):
     fetch = False
 
@@ -79,21 +89,22 @@ class DeriveElAndPovertyWeights(ArchiveTest):
         = $28.0M. Today: A 9.9M + 0.1M - 2M = $8.0M, B 9M - 1M = $8.0M, C $0.
         SB 401: A's ADMw 1,200; ratio 27.9M / (4,500 x 3,200) = 1.9375. A 10,462,500 + 0.1M - 2M = 8,562,500 (+562,500);
         B 8,718,750 - 1M = 7,718,750 (-281,250); C's formula falls 281,250 but its grant stays $0."""
-        cols = COLS.rstrip("\n").split(",")
-
-        def row(id_, name, pov, admw, trans, local, grant):
-            v = dict.fromkeys(cols, "0")
-            v.update(id=id_, district=name, county="M", admr_2026_27="1000", admr_2025_26="1000", source="x")
-            v.update(poverty_2026_27=pov, poverty_2025_26=pov, admw_2026_27=admw, admw_2025_26=admw)
-            v.update(extended_admw=admw, target_per_admw="4500", transportation_grant=trans, local_revenue=local)
-            v.update(ssf_grant=grant)
-            return ",".join(v[c] for c in cols) + "\n"
-
         data = (
             COLS
-            + row("1", "Reynolds SD 7", "400", "1100", "100000", "2000000", "8000000")
-            + row("2", "Portland SD 1J", "0", "1000", "0", "1000000", "8000000")
-            + row("3", "Lake Oswego SD 7J", "0", "1000", "0", "20000000", "0")
+            + row(
+                "1",
+                "Reynolds SD 7",
+                poverty_2026_27="400",
+                poverty_2025_26="400",
+                admw_2026_27="1100",
+                admw_2025_26="1100",
+                extended_admw="1100",
+                transportation_grant="100000",
+                local_revenue="2000000",
+                ssf_grant="8000000",
+            )
+            + row("2", "Portland SD 1J", local_revenue="1000000", ssf_grant="8000000")
+            + row("3", "Lake Oswego SD 7J", local_revenue="20000000")
         )
         self.write("analysis/data/ssf_districts_2026-27.csv", data)
         self.write(
@@ -118,15 +129,6 @@ class DeriveElAndPovertyWeights(ArchiveTest):
         Ratio 2; pot 4,500 x 2 x (1,200 + 1,000 + 1,000 + 500) = $33.3M. Today: A $10.8M, B $9M.
         SB 401: A's years become 1,200 and 1,400; ratio 33.3M / (4,500 x 3,900) = 1.897436. A 11,953,846 (+1,153,846);
         B 8,538,462 (-461,538); C's formula falls 461,538 but its grant stays $0."""
-        cols = COLS.rstrip("\n").split(",")
-
-        def row(id_, name, **vals):
-            v = dict.fromkeys(cols, "0")
-            v.update(id=id_, district=name, county="M", source="x", admr_2026_27="1000", admr_2025_26="1000")
-            v.update(admw_2026_27="1000", admw_2025_26="1000", extended_admw="1000", target_per_admw="4500")
-            v.update(vals)
-            return ",".join(v[c] for c in cols) + "\n"
-
         data = (
             COLS
             + row(
