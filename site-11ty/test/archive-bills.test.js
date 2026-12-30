@@ -49,8 +49,12 @@ const stages = buildStages([
   { stage: "floor-passed", pattern: "Third reading.*Passed\\." },
   { stage: "second-reading", pattern: "^Second reading" },
   { stage: "introduced", pattern: "^First reading" },
-  { stage: "committee-report", pattern: "^Recommendation" },
-  { stage: "referred", pattern: "^Referred to\\b|^Motion to (re)?refer\\b.*carried|^Referral to\\b.*rescinded" },
+  { stage: "committee-report", pattern: "^(Minority )?Recommendation" },
+  {
+    stage: "referred",
+    pattern:
+      "^Referred to\\b|^Motion to ((re)?refer|withdraw)\\b.*carried|^(Subsequent referral|Referral) to\\b.*rescinded",
+  },
   { stage: "hearing", pattern: "^Public Hearing held" },
   { stage: "conference", pattern: "conferees" },
   { stage: "signed-by-officers", pattern: "^(Speaker|President) signed" },
@@ -221,6 +225,46 @@ describe("computeSteps: a step for Ways and Means, only on a bill sent there", (
         history: acts("Referred to Education.", "Referred to Ways and Means by order of Speaker."),
       }),
       ["Ways and Means now", "House todo", "Senate todo", "Governor todo"],
+    ));
+  it("comes back when the bill is sent there again", () => {
+    const again = acts(...sent, "Motion to withdraw from Ways and Means carried.", "Referred to Ways and Means.");
+    const rest = ["Senate todo", "Governor todo"];
+    assert.deepEqual(track({ committee: JWM, steps, history: again }).slice(0, 2), [
+      "Committee done 2027-02-02",
+      "Ways and Means now",
+    ]);
+    const report = { date: "2027-02-20", chamber: "H", text: "Recommendation: Do pass." };
+    assert.deepEqual(track({ status: "floor-vote", steps, history: [...again, report] }), [
+      "Committee done 2027-02-02",
+      "Ways and Means done 2027-02-20",
+      "House now",
+      ...rest,
+    ]);
+  });
+  it("counts only another committee's own report as Committee's: not a minority report or a second one", () => {
+    const only = ["Ways and Means done 2027-02-02", "House now", "Senate todo", "Governor todo"];
+    const direct = ["Referred to Ways and Means.", "Recommendation: Do pass."];
+    for (const more of [
+      ["Minority Recommendation: Do pass."],
+      ["Referred to Ways and Means.", "Recommendation: Do pass."],
+    ])
+      assert.deepEqual(track({ status: "floor-vote", steps, history: acts(...direct, ...more) }), only);
+  });
+  it("is done, undated, when the clerks entered no report before the floor", () =>
+    assert.deepEqual(track({ status: "floor-vote", history: acts("Referred to Ways and Means.", "Second reading.") }), [
+      "Ways and Means done",
+      "House now",
+      "Senate todo",
+      "Governor todo",
+    ]));
+  it("stays through the end of a later referral that was only planned", () =>
+    assert.deepEqual(
+      track({
+        status: "floor-vote",
+        steps,
+        history: acts(...sent, "Subsequent referral to Revenue rescinded.", "Recommendation: Do pass."),
+      })[1],
+      "Ways and Means done 2027-02-05",
     ));
   it("shows from the report that sends the bill there, before the referral has its own entry", () =>
     assert.deepEqual(

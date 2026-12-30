@@ -511,7 +511,7 @@ function renderStatusBox(p, t, b) {
   const { ctx, session, stages, file } = t;
   const { icon } = STATUS[b.status];
   const where = renderCommitteeNames(p, formatWhere(b, session, stages));
-  // the steps show the committee step as open while a second committee has the bill, so the first one's date goes here
+  // the steps show the committee step as open while a second committee other than Ways and Means has the bill, so the first one's date goes here
   const first =
     b.steps.committee && computeSteps(b, stages)[0].state !== "done"
       ? `<dt>So far</dt><dd>On ${formatApDate(b.steps.committee)}, one committee sent the bill on${b.committee ? `. It then went to the ${renderCommitteeNames(p, b.committee)}` : ""}.</dd>`

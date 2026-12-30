@@ -29,7 +29,7 @@ Eleventy builds every page from the archive's own files: `analysis/` and `source
 - The build fails on a broken internal link, a link to a `#section` its page doesn't have (`findBrokenAnchors`), an unknown `[[id]]` or an indexable page with no meta description or with a title or description another page uses (`eleventy.config.js` reads the built pages and runs the checks in `src/_includes/site-checks.js`), then Pagefind indexes
   guide, topic, person, glossary and bill pages for search.
 - The bills tracker is at `/bills/` (`adr/20261226-1256-bills-tracker-pages.md`): `src/_includes/archive/bills.js` works out
-  each bill's step, its four progress marks and "what's next" from `analysis/data/bills/<session>.json`, and
+  each bill's step, its progress marks and "what's next" from `analysis/data/bills/<session>.json`, and
   `src/_includes/archive/pages/bills.js` builds the pages. The sessions are at `/bills/`, a session's list at
   `/bills/<year>/` (until its file exists, a page with its dates from `budget_calendar.csv` and any drafts from `bill_drafts.csv`), and a bill at `/bills/<year>/hb-2953/`. Our own text on a funding bill is
   `analysis/bills/<session>-<bill>.md` (RUNBOOK, "Bill status"). `src/_includes/archive/bill-mentions.js` finds bill names in any page's text and

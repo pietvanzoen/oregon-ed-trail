@@ -283,7 +283,7 @@ export function findActionIcon(text, stages) {
 }
 
 // The bill's place among the four steps every bill has (4: past them all). A bill a first committee passed is still at the
-// committee step while a second committee has it
+// committee step while a second committee has it; computeSteps moves it on if that one is Ways and Means
 function findStepAt(b, stages) {
   const s = b.steps;
   if (b.status === "law") return 4;
@@ -294,22 +294,36 @@ function findStepAt(b, stages) {
   const onFloor = b.status === "floor-vote" || (b.status === "stopped" && !isUnassigned(findLastStage(b, stages)));
   return s.committee || onFloor ? 1 : 0;
 }
-const MOVES = new Set(["committee-report", "referred", "introduced", "floor-passed", "floor-failed"]);
-// A bill's first visit to Ways and Means; none if it was pulled out before the committee sent it on
+const ON_FLOOR = new Set(["second-reading", "third-reading", "floor-passed", "floor-failed"]);
+// What an entry says became of a bill Ways and Means had: it sent the bill on, or the bill was pulled out
+function findExit({ text }, stages) {
+  const stage = findStage(text, stages);
+  if (stage === "committee-report") return text.startsWith("Minority") ? null : "sent-on";
+  // the clerks don't always enter a report
+  if (ON_FLOOR.has(stage) || (stage === "ended" && text.startsWith("At "))) return "sent-on";
+  // the end of a planned later referral moves nothing
+  return stage === "referred" && !text.startsWith("Subsequent") ? "pulled-out" : null;
+}
+// A bill's first visit to Ways and Means that didn't end in its being pulled out
 function findWaysAndMeansVisit(b, stages) {
   const [, action] = SENT_TO.JWM;
-  const sent = b.history.findIndex((a) => action.test(a.text));
-  // a committee's report can send the bill there days before the referral has its own entry
-  const from = sent < 0 ? b.history.length : sent;
-  const chamber = b.history[sent]?.chamber || b.chamber;
-  const isHere = isInWaysAndMeans(b) && b.chamber === chamber;
-  const move = b.history.slice(from + 1).find((a) => MOVES.has(findStage(a.text, stages)));
-  const report = move && findStage(move.text, stages) === "committee-report" ? move : null;
-  if (!isHere && !report) return null;
+  const isReport = (a) => findStage(a.text, stages) === "committee-report";
+  let visit = null;
+  let isThere = false;
+  let isOnly = true; // no other committee of the first chamber sent the bill on
+  for (const a of b.history) {
+    const exit = action.test(a.text) ? null : findExit(a, stages);
+    if (action.test(a.text)) isThere = true;
+    else if (exit && isThere) {
+      if (exit === "sent-on") visit ??= { chamber: a.chamber, left: isReport(a) ? a.date : "" };
+      isThere = false;
+    } else if (exit === "sent-on" && isReport(a) && a.chamber === b.bill[0]) isOnly = false;
+  }
+  const isIn = isInWaysAndMeans(b);
+  if (!visit && !isIn) return null;
+  const { chamber, left } = visit || b;
   const isFirst = chamber === b.bill[0];
-  const isOtherReport = (a) =>
-    a !== report && a.chamber === chamber && findStage(a.text, stages) === "committee-report";
-  return { index: isFirst ? 1 : 2, isHere, left: report?.date, isOnly: isFirst && !b.history.some(isOtherReport) };
+  return { index: isFirst ? 1 : 2, isHere: isIn && b.chamber === chamber, left, isOnly: isFirst && isOnly };
 }
 // [{ name, date, state }], state: done, now, stop (stopped here), late (past the deadline here) or todo. Why some
 // bills have a step for Ways and Means: adr/20261230-1957-ways-and-means-is-its-own-step.md
