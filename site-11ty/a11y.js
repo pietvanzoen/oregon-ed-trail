@@ -29,7 +29,8 @@ const STATES = [
     "/topics/formula/",
     "section link copied",
     async (p) => {
-      await p.click("#in-short-copy");
+      await p.focus("#in-short-copy"); // hidden until the heading has hover or focus
+      await p.keyboard.press("Enter");
       await p.locator(".copy-status:not(:empty)").waitFor(); // copied or not, by the browser's clipboard permission
     },
   ],
