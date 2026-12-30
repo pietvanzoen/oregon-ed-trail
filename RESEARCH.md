@@ -231,9 +231,9 @@ Means' Education subcommittee, plus the bills with a note, then a reviewed inclu
 K-12 schools, change school money or put a specific duty on schools, and revenue bills that change a tax set aside
 for schools, such as a repeal of the Corporate Activity Tax but not an exemption for one industry. A budget or bond
 bill counts if it gives, moves or takes away money for schools. Out: rules for employers or public bodies in general
-(pay, leave, pensions, ethics, contracts, lawsuits), general tax bills, studies of them, higher education and other
-agencies' bills. Read the law's text, not its one-line summary: SB 1594 (2026) doesn't mention schools in its
-summary but gives districts a duty.
+(pay, leave, pensions, ethics, contracts, lawsuits) unless a provision is specific to schools, as in SB 916 (2025)
+on strikers' unemployment benefits, general tax bills, studies of them, higher education and other agencies' bills.
+Read the bill's text, not its one-line summary, which can leave schools out.
 
 **`analysis/bill_notes.csv`** is ours: `id, mechanisms, school_funding, source`
 
