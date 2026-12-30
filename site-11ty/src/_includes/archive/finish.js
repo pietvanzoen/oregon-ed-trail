@@ -115,8 +115,15 @@ function renderTopicCard(id, inner, rest) {
   return `<section class="box ${cls}" aria-labelledby="${id}"><h2 id="${id}">${ic ? renderIcon(ic, "i h-icon") : ""}${label}</h2>${sub ? `<p class="box-note">${sub}</p>` : ""}${rest}</section>`;
 }
 
+// A section's link to the feedback form, which opens with the page and the heading filled in
+function renderSectionTellUs(url, label) {
+  const text = "Question or correction? Tell us";
+  return `<a class="tell-us" data-pagefind-ignore href="/feedback/?page=${url}&amp;section=${encodeURIComponent(label)}" aria-label="${text} about “${escapeHtml(label)}”"><span class="tell-tip">${text}</span>${renderIcon("question")}</a>`;
+}
+
 // A topic page: the maintainers' note goes to the foot and each section becomes a card
-function setTopicCards(p) {
+function setTopicCards(p, heads) {
+  const labels = new Map(heads);
   // The paragraph before the first section is a note for maintainers (decision, open issues, data files): it goes to the foot
   const i = p.html.indexOf("<h2 ");
   if (i < 0) throw new Error(`${p.sourceFile}: no ## section`);
@@ -127,7 +134,7 @@ function setTopicCards(p) {
   p.html = p.html.slice(i);
   // Each h2 and what follows it becomes one card
   p.html = p.html.replace(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>([\s\S]*?)(?=<h2 id=|$)/g, (_, id, inner, rest) =>
-    renderTopicCard(id, inner, rest),
+    renderTopicCard(id, inner, rest + renderSectionTellUs(p.url, labels.get(id))),
   );
   if (p.summary)
     p.html =
@@ -225,7 +232,7 @@ export function updatePages(ctx, pages) {
       .replace(/(<p>)?<!--summary-->(<\/p>)?/, p.personCard || "");
     p.html = renderScrollTables(p.html, p.title);
     const heads = setHeadingIds(p);
-    if (p.id.startsWith("topic:")) setTopicCards(p);
+    if (p.id.startsWith("topic:")) setTopicCards(p, heads);
     p.aside = p.sideTop || ""; // a page's own first side box, such as the bills list's steps
     const walk = p.id.startsWith("guide:");
     // topics, guides, tool pages and the long list pages get the "On this page" box

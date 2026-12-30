@@ -36,8 +36,8 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   - No: "The archive has no statement from Kotek on the formula."
   - "Archived copy" is fine for the saved copy of a document.
   - Why: `adr/20261226-1635-we-and-our-sources.md`.
-- **The About page** (`website/about.md`, hand-written, outside the files above) speaks as the group that runs the
-  site, so "we" and "us" are fine throughout. Its other wording follows this file.
+- **The About page and the feedback page** (`website/`, hand-written, outside the files above) speak as the group that
+  runs the site, so "we" and "us" are fine throughout. Their other wording follows this file.
 
 ## Structure
 

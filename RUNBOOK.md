@@ -312,6 +312,13 @@ Put the evidence in the quote's `context` and `confidence`, and say in the PR wh
   accessibility error in the built pages (html-validate), or a WCAG A or AA violation axe-core finds in Chromium on
   the pages or the calculator's states (`make a11y`).
 
+## Reader messages
+Messages from the form on `/feedback/` arrive by email and stay in the maintainer's Tally account. The page promises
+they're deleted from Tally after 90 days, and the free plan can't do that on its own, so once a month the maintainer
+deletes the older ones there (the form's **Submissions** tab). Keep the form's "save for later" setting off: it leaves an
+unsent message and email address in the browser for the next person on a shared computer. Why Tally:
+`adr/20261230-1716-tally-form-for-reader-messages.md`.
+
 ## Search misses
 Research PRs list queries that missed a page the agent then found another way (`fos-work-issue` steps/pr.md,
 item 8). Once a month, or after about 10 new misses, turn them into eval questions:

@@ -61,6 +61,7 @@ export const LINKS = {
   "data/reserves.csv": ["the numbers", "/numbers/"],
   "/": ["home page", "/"],
   "/about/": ["about this site", "/about/"],
+  "/feedback/": ["questions and corrections form", "/feedback/"],
   "/sources/": ["sources", "/sources/"],
   "/guides/": ["guides", "/guides/"],
   "/topics/": ["topics", "/topics/"],
