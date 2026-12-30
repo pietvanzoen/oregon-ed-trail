@@ -429,6 +429,10 @@ describe("bill pages: what a bill's records and ours add", () => {
       text,
       /Yes 2, No 1, Excused 1See how each member voted in the House Committee on EducationYes \(2\): Rep\. Ruiz, Rep\. WrightNo \(1\): Rep\. DobsonExcused \(1\): Rep\. Cate/,
     ));
+  it("shows each kind of vote as a badge, in the counts and before the names", () => {
+    const badges = ["badge is-yes", "badge is-no", "badge is-away"];
+    assert.deepEqual(body.match(/badge is-\w+/g), [...badges, ...badges]);
+  });
   it("puts the bill's own text first and numbers documents with the same name", () =>
     assert.match(text, /Bill as introducedFiscal on the introduced billFiscal on the introduced bill, 2$/));
   it("shows a quote tagged with the bill, whatever year it was said, and not one that only names its number", () => {

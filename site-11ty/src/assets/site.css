@@ -233,7 +233,7 @@ th{font-weight:600}
 .badge{display:inline-block;border:1px solid transparent;border-radius:6px;padding:1px 10px;font-weight:600;font-size:15px;line-height:24px}.badges{display:flex;flex-wrap:wrap;gap:8px}
 .badge:is(.is-now,.is-yes){background:var(--blue);color:var(--white)}.badge.is-role{background:#e8f1fa;color:var(--deep)}.badge:is(.is-former,.is-away){background:var(--muted);color:var(--white)}.badge:is(.is-elect,.is-no){border-color:var(--deep);color:var(--deep)}
 .person-name .badge,.vote .badge{font-size:13px;padding:0 8px;line-height:20px}
-.vote{display:block}.vote+.vote{margin-top:6px} /* one vote in a legislator's Votes table */
+.vote{display:block}.vote+.vote{margin-top:6px} /* one vote in a legislator's Votes table, or a bill's committee votes */
 .pc-more,.pc-src{color:var(--muted);font-size:15px}
 
 /* side column */
@@ -587,6 +587,7 @@ span.analysis{background:none;border-left:2pt solid #000;padding-left:4pt}
 a,a.gl,.page-meta,.foot{color:#000;text-decoration:none}
 main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5pt;overflow-wrap:anywhere}
 .cite{border:0;background:none!important;padding:0;font-size:inherit;color:#000}
+.badge{background:none!important;color:#000!important;border-color:#999!important}
 .cite .i,.cite .cite-n{display:none}
 .cite-num{display:inline;font-size:8pt;vertical-align:super;line-height:0}
 .print-notes{display:block;border-top:1.5pt solid #000;margin-top:14pt;padding-top:6pt;font-size:9pt}

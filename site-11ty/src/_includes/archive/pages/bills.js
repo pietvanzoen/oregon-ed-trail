@@ -479,19 +479,26 @@ function renderSponsors(p, session, { chief, regular }) {
   return `<ul>${li.filter(Boolean).join("")}</ul>`;
 }
 
-const VOTE = { Aye: "Yes", Nay: "No" };
+export function renderBadge(text, state) {
+  return `<span class="badge is-${state}">${escapeHtml(text)}</span>`;
+}
+const VOTE = { Aye: "Yes", Nay: "No", "Excused for Business": "Excused" };
+const VOTE_STATE = { Aye: "yes", Nay: "no" };
+export function renderVoteBadge(kind) {
+  return renderBadge(VOTE[kind] || kind, VOTE_STATE[kind] || "away");
+}
 function renderVotes(p, session, votes) {
   return votes
     .map((v) => {
-      const kinds = ["Aye", "Nay", ...Object.keys(v.votes).filter((k) => !VOTE[k])].filter((k) => v.votes[k]);
+      const kinds = ["Aye", "Nay", ...Object.keys(v.votes).filter((k) => !VOTE_STATE[k])].filter((k) => v.votes[k]);
       const li = kinds.map(
         (k) =>
-          `<li><strong>${escapeHtml(VOTE[k] || k)} (${v.votes[k].length}):</strong> ${renderMembers(p, session, v.votes[k])}</li>`,
+          `<li class="vote">${renderVoteBadge(k)} <strong>(${v.votes[k].length}):</strong> ${renderMembers(p, session, v.votes[k])}</li>`,
       );
-      const counts = kinds.map((k) => `${VOTE[k] || k} ${v.votes[k].length}`).join(", ");
+      const counts = kinds.map((k) => `${renderVoteBadge(k)} ${v.votes[k].length}`).join(", ");
       const committee = escapeHtml(v.committee);
       return (
-        `<h3>${renderCommitteeNames(p, v.committee)}, ${formatApDate(v.date)}</h3><p>${escapeHtml(counts)}</p>` +
+        `<h3>${renderCommitteeNames(p, v.committee)}, ${formatApDate(v.date)}</h3><p class="vote">${counts}</p>` +
         `<details class="read-more"><summary>See how each member voted<span class="vh"> in the ${committee}</span></summary><ul>${li.join("")}</ul></details>`
       );
     })

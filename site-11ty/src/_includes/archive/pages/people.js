@@ -17,7 +17,7 @@ import { filterSeats, findOwnStance, isLead, sortByLastName } from "../data.js";
 import { formatKeyRoles, formatLeadRoles, formatRole, getStatus } from "../entities.js";
 import { formatApDate, formatBothSources, truncate } from "../format.js";
 import { Page, renderTable } from "../page.js";
-import { renderBillRows, renderBillSearch, renderDraftNumber } from "./bills.js";
+import { renderBadge, renderBillRows, renderBillSearch, renderDraftNumber, renderVoteBadge } from "./bills.js";
 import { renderQuotes } from "./quotes.js";
 
 // Our notes, and the generated files buildPeople (data.js) joins to them
@@ -53,16 +53,13 @@ export function renderSponsoredBills(ctx, person) {
 }
 
 const FIRST_VOTES = 5;
-const VOTE = { Aye: "Yes", Nay: "No", "Excused for Business": "Excused" };
 // A summary cut to fit the table, with its full text for "Find a vote"
 function renderShortSummary(text) {
   const short = truncate(text, 110);
   return short === text ? escapeHtml(text) : `<span data-full="${escapeHtml(text)}">${escapeHtml(short)}</span>`;
 }
-const VOTE_STATE = { Aye: "yes", Nay: "no" };
 function renderVote({ kind, date }, icon, where) {
-  const badge = renderBadge(VOTE[kind] || kind, VOTE_STATE[kind] || "away");
-  return `<span class="vote">${badge} ${renderIcon(icon)} ${escapeHtml(where)}, ${formatApDate(date)}</span>`;
+  return `<span class="vote">${renderVoteBadge(kind)} ${renderIcon(icon)} ${escapeHtml(where)}, ${formatApDate(date)}</span>`;
 }
 // "Education" for "House Committee on Education"; a conference committee keeps its whole name
 function formatShortCommittee(name) {
@@ -309,10 +306,6 @@ function formatPersonDescription(person, title) {
       .replace(/\bS\/SW\b/g, "South and Southwest"),
     160,
   );
-}
-
-function renderBadge(text, state) {
-  return `<span class="badge is-${state}">${escapeHtml(text)}</span>`;
 }
 
 // Office and role, at the top of a person's page

@@ -50,8 +50,8 @@ text pills, capitalised, with no icon and no colour: the word is the cue.
 Badges (`.badge`): what a person is now, in words and colour: blue "Senator", "Representative" or "Governor", grey "Former
 senator", outlined "Representative-elect", and light blue for each leadership role ("Speaker of the House", "Chair, House
 Education"). They open the card on a person's page. In every list of people only the grey one shows, after the name; a
-preview card has "Former senator" as its kind label. In a legislator's **Votes** table a badge is the vote: "Yes" blue, "No"
-outlined, and "Excused" or "Absent" grey. Never red and green, which would read as a judgement.
+preview card has "Former senator" as its kind label. In a legislator's **Votes** table and a bill's **Committee votes** a badge is
+the vote: "Yes" blue, "No" outlined, and "Excused" or "Absent" grey. Never red and green, which would read as a judgement.
 
 Type: Lexend (Google Fonts), weights 400/500/600/700. Sizes: title 40 desktop / 30 phone, section heading 25,
 body 19 desktop / 17 phone, small 15, pills and labels 14. Line height 1.6 body, 1.15 titles.
