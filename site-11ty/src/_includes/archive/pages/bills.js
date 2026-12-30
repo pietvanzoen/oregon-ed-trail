@@ -444,6 +444,22 @@ function renderVotes(p, session, votes) {
     .join("");
 }
 
+// The Legislature's list writes a submitter as "Senator Janeen Sollman"; one we can't match to a member has no link
+function renderExplanations(p, session, rows) {
+  const li = rows.map(({ submitter, date, url }) => {
+    const [, title, name] = submitter.match(/^(Rep|Sen)\w* (.+)$/) || [];
+    const short = title ? `${title}. ${name}` : submitter;
+    const person = p.ctx.people.find((x) => x.name === name);
+    // a member can change chambers during a session, and then has a seat in each
+    const seat = person?.seats.find((s) => s.session === session && s.label.startsWith(title));
+    const by = `<span class="vh"> by ${escapeHtml(short)}</span>`;
+    return `<li>${seat ? renderMember(p, session, seat.label) : escapeHtml(short)}: <a href="${escapeHtml(url)}">Explanation filed ${formatApDate(date)}${by}</a></li>`;
+  });
+  return li.length
+    ? `<p class="box-note">Why they voted as they did, in their own words, as filed with the Legislature</p><ul>${li.join("")}</ul>`
+    : "";
+}
+
 function renderActions(t, b) {
   const li = (a) => {
     const icon = findActionIcon(a.text, t.stages);
@@ -552,6 +568,7 @@ function buildBillPage(t, b) {
   const summary = `${p.linkMentions(`<p>${escapeHtml(b.catch_line)}</p>`)}<p class="box-note bill-after">Written by the Legislature's staff, not the sponsors.${stopped ? " It describes what the bill would have done: it didn't become law." : ""}${b.lc ? ` Drafted as LC ${b.lc} before it got a bill number.` : ""}</p>`;
   // quotes tagged with the bill: its number alone can't say which session's bill a speaker means
   const quotes = ctx.quotes.filter((q) => q.bills?.includes(id));
+  const explanations = ctx.voteExplanations.filter((r) => r.bill === id);
   const sections = [
     [text && SUMMARY, summary],
     [`What the bill ${stopped ? "would have done" : "does"}`, text ? p.render(text.detail, `bills/${id}.md`) : ""],
@@ -561,6 +578,7 @@ function buildBillPage(t, b) {
     ["Positions on record", renderPositions(p, id)],
     ["What has happened", renderActions(t, b)],
     ["Committee votes", renderVotes(p, session, b.committee_votes)],
+    ["Vote explanations", renderExplanations(p, session, explanations)],
     ["Related bills", text ? renderRelated(p, t, id, text.related) : ""],
     ["Documents", renderDocuments(b.documents)],
   ];
@@ -575,7 +593,11 @@ function buildBillPage(t, b) {
     .filter(([title, html]) => title && html)
     .map(([title, html]) => `<h2>${title}</h2>${html}`)
     .join("");
-  const files = [`analysis/data/bills/${session}.json`, text && `analysis/bills/${id}.md`];
+  const files = [
+    `analysis/data/bills/${session}.json`,
+    text && `analysis/bills/${id}.md`,
+    explanations.length && "analysis/data/vote_explanations.json",
+  ];
   Object.assign(p, {
     boxes: true,
     sourceFile: files.filter(Boolean),
