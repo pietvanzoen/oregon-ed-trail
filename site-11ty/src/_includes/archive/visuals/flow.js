@@ -34,7 +34,7 @@ export function buildFlowSteps(v) {
     .join("")}</ol>`;
 }
 
-// The flow as one SVG drawn at build time, desktop first (it scales with the figure; embedded in a narrow one, site.css shows the text version instead): each row of the file is a band of
+// The flow as one SVG drawn at build time, desktop first (on phones it scales down and readers zoom): each row of the file is a band of
 // containers (groups) side by side on a grid of `columns`, boxes sit in a row inside their container, arrows run box to box.
 // A box's optional `stop` (where a path can end) is a smaller line inside the box, under a rule, so arrows never cross it.
 // A box's optional `icon` (a name in icons.js) sits above its label, drawn from the page's sprite.

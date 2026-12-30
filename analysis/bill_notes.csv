@@ -32,3 +32,5 @@ id,mechanisms,school_funding,source
 2025R1-SB562,virtual-charters,no,[SRC:legislature/bills/2025R1_SB562_introduced.pdf p.1] [SRC:legislature/bills/2025R1_SB562_overview.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_5.json]
 2025R1-SB633,virtual-charters,no,[SRC:legislature/bills/2025R1_SB633_introduced.pdf p.1] [SRC:legislature/bills/2025R1_SB633_overview.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_5.json]
 2025R1-SB647,virtual-charters,no,[SRC:legislature/bills/2025R1_SB647_introduced.pdf p.1] [SRC:legislature/bills/2025R1_SB647_overview.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_5.json]
+2025R1-SB401,ssf-formula,yes,[SRC:legislature/bills/2025R1_SB401_introduced.pdf p.1] [SRC:legislature/bills/2025R1_SB401_overview.html] [SRC:legislature/bills/2025R1_SB401_history.json]
+2023R1-HB2735,ssf-formula,yes,[SRC:legislature/bills/2023R1_HB2735_introduced.pdf p.1] [SRC:legislature/bills/2023R1_HB2735_history.json]

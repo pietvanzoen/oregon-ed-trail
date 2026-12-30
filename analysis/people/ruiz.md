@@ -46,6 +46,9 @@ co-chair is Sen. Kate Lieber, D-District 14 (Beaverton & Southwest Portland) [SR
 - On the funding model: "Every year we have this debate of what is adequate funding for public schools in the state
   of Oregon" [NEWS:NEWS-20260121-katu-1].
 - Same interview: "We're not repeating the same cycle and expecting different results" [NEWS:NEWS-20260121-katu-1].
+- Was a chief sponsor of House Bill 2501 (2021), which would have doubled the extra weight the formula
+  gives for each student from a family in poverty; it died in committee [SRC:legislature/bills/2021R1_HB2501_introduced.pdf p.1] [SRC:legislature/bills/2021R1_HB2501_introduced.pdf p.2]
+  [SRC:legislature/bills/2021R1_HB2501_history.json].
 
 ## On the Education Stability Fund
 - February 2026: told KATU that discussions about possibly tapping reserves were ongoing and lawmakers would keep
