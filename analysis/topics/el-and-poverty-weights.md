@@ -139,7 +139,8 @@ The Legislature decides: the weights are in state law [SRC:legislature/ors/ors32
 
 ### Still to find
 
-- Bills on the weights filed for the 2027 session, once they are posted in January.
+- Bills on the weights filed for the 2027 session, once they are posted in January. The [2027 bills page](/bills/2027/)
+  lists the drafts posted so far, and will list education bills as they come in.
 - How far the formula's poverty count falls short of the department's own count in each district.
 - The size of other states' weights, beyond the few AIR describes.
 
