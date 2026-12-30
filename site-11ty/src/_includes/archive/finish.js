@@ -9,10 +9,8 @@ import { buildTermCard, formatTermTitle } from "./entities.js";
 import { toSlug, toTermSlug } from "./format.js";
 import { getPageIcon, renderPageMeta } from "./page.js";
 
-// List pages long enough to need the "On this page" box
-const LIST_TOC = new Set(["sources", "timeline", "updates"]);
-// The fewest sections that give a page of each kind the box. A bill's summary card isn't counted; bills with fewer are short
-const TOC_FROM = { topic: 2, guide: 2, tool: 2, person: 3, committee: 3, bill: 5 };
+// The fewest sections that give a page the "On this page" box, by the start of its id; a bill with fewer is short
+const TOC_FROM = { topic: 2, guide: 2, tool: 2, sources: 2, timeline: 2, updates: 2, person: 3, committee: 3, bill: 5 };
 
 // Related pages by kind, where they're grouped, with the most shown before "See N more": a page takes the first prefix
 // its id starts with ("" takes the rest)
@@ -100,7 +98,9 @@ function setHeadingIds(p) {
       .replace(/<[^>]+>/g, "")
       .replace(/&#(\d+);/g, (_, c) => String.fromCharCode(c))
       .replace(/&(amp|quot|lt|gt);/g, (_, e) => ({ amp: "&", quot: '"', lt: "<", gt: ">" })[e]);
-    if (n === "2") heads.push([id, SECTIONS[id]?.[2] || text]);
+    // a topic's card shows its SECTIONS label; elsewhere only a profile's Analysis does
+    const relabelled = p.id.startsWith("topic:") || (p.id.startsWith("person:") && id === "analysis");
+    if (n === "2") heads.push([id, (relabelled && SECTIONS[id]?.[2]) || text]);
     return `<h${n} id="${id}">${inner}</h${n}>`;
   });
   return heads;
@@ -145,11 +145,10 @@ function setTopicCards(p, heads) {
 }
 
 function hasTocBox(id, heads) {
-  return heads.length >= (LIST_TOC.has(id) ? 2 : TOC_FROM[id.split(":")[0]] || Infinity);
+  return heads.length >= TOC_FROM[id.split(":")[0]]; // false for a kind that isn't listed
 }
 
-// The links twice, since HTML can't open a <details> by screen width: a closed row for phones and an open list for
-// desktop. The CSS shows one.
+// The links twice, since HTML can't open a <details> by screen width (adr/20261230-2102-on-this-page-closed-on-phones.md)
 function renderTocBox(heads) {
   const list = `<ul class="side-list">${heads.map(([id, t]) => `<li><a href="#${id}">${escapeHtml(t)}</a></li>`).join("")}</ul>`;
   const title = '<h2 class="side-title">On this page</h2>';
