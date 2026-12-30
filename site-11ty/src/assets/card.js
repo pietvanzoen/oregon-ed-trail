@@ -201,7 +201,7 @@ import { buildCardView, buildNumberedCards, buildPrintEntry, computeCardPosition
   addEventListener("beforeprint", () => {
     closed = [
       ...document.querySelectorAll(
-        "details.viz-fns:not([open]), [aria-labelledby=bills] details:not([open]), .quote-list + details:not([open])",
+        "details.viz-fns:not([open]), section:has(>#bills) details:not([open]), .quote-list + details:not([open])",
       ),
     ];
     for (const d of closed) d.open = true;
