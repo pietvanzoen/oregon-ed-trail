@@ -59,6 +59,12 @@ export function formatListQuery(show, pick) {
   return on.length ? `?${on.join("&")}` : "";
 }
 
+// The menu's value a link chose, "" when the menu has none like it. values: the menu's, such as "sponsor=ruiz"
+export function findPick(search, values) {
+  const linked = [...new URLSearchParams(search)].map((pair) => pair.join("="));
+  return values.find((value) => value && linked.includes(value)) || "";
+}
+
 export function formatShowAll(n, open) {
   return open ? "Show fewer" : `Show all ${n}`;
 }

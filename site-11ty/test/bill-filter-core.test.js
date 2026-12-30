@@ -6,6 +6,7 @@ import {
   computeGroupView,
   filterBillRows,
   filterPeopleRows,
+  findPick,
   formatBills,
   formatListQuery,
   formatMatches,
@@ -101,4 +102,12 @@ it("puts a linked filter and the menu's choice in the address, and nothing when 
   assert.equal(formatListQuery("", ""), "");
   assert.equal(formatListQuery(undefined, "committee=house-education"), "?committee=house-education");
   assert.equal(formatListQuery("funding", "sponsor=ruiz"), "?show=funding&sponsor=ruiz");
+});
+it("finds the menu's choice in a shared link, if the list has it", () => {
+  const values = ["", "committee=house-education", "sponsor=dee", "sponsor=ruiz"];
+  assert.equal(findPick("?show=funding&sponsor=ruiz", values), "sponsor=ruiz");
+  assert.equal(findPick("?committee=house-education", values), "committee=house-education");
+  assert.equal(findPick("?sponsor=house-education", values), ""); // the right id under the wrong name
+  assert.equal(findPick("?sponsor=nobody", values), "");
+  assert.equal(findPick("", values), "");
 });

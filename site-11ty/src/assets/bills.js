@@ -5,6 +5,7 @@ import {
   computeCardView,
   computeGroupView,
   filterBillRows,
+  findPick,
   formatBills,
   formatListQuery,
   formatShowAll,
@@ -86,8 +87,8 @@ import { countText } from "./list-core.js";
 
   // the address keeps ?show= only while its filter is the reader's choice, and always the menu's choice, so a copied
   // section link opens what they see
-  const linked = new URLSearchParams(location.search);
-  let show = filters.find((b) => b.dataset.filter === linked.get("show"))?.dataset.filter;
+  const linked = location.search;
+  let show = filters.find((b) => b.dataset.filter === new URLSearchParams(linked).get("show"))?.dataset.filter;
   function setAddress() {
     const query = formatListQuery(show, pick?.value);
     history.replaceState(null, "", location.pathname + query + location.hash);
@@ -141,11 +142,13 @@ import { countText } from "./list-core.js";
   // a link from the sessions page can turn a filter on: ?show=funding
   filters.find((b) => b.dataset.filter === show)?.setAttribute("aria-pressed", "true");
   // and a shared link can make the menu's choice: ?sponsor=ruiz, unless this list has none of their bills
-  const chosen = [...(pick?.options || [])].find((o) => {
-    const [key, value] = o.value.split("=");
-    return value && linked.get(key) === value;
-  });
-  if (chosen) chosen.selected = true;
+  const chosen =
+    pick &&
+    findPick(
+      linked,
+      Array.from(pick.options, (o) => o.value),
+    );
+  if (chosen) pick.value = chosen; // else what the browser kept
   box.hidden = false;
   update();
 })();
