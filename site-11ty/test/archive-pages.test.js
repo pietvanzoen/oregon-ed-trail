@@ -374,7 +374,7 @@ describe("people", () => {
     const render = (official_page) => {
       const out = [];
       buildPeoplePages({ ...ctx, people: [{ ...jo, official_page }] }, out);
-      return out.find((p) => p.id === "person:jo").summary;
+      return out.find((p) => p.id === "person:jo").personCard;
     };
     assert.match(render("https://www.oregonlegislature.gov/jo"), />Official page on the Legislature&#39;s site<\/a>/);
     assert.match(render("https://www.oregon.gov/gov"), />Official page on oregon\.gov<\/a>/);
