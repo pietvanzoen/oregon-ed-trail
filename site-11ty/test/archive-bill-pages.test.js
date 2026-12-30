@@ -407,6 +407,33 @@ describe("bill pages: what a bill's records and ours add", () => {
     );
     assert.deepEqual(tags, { 1: "ways-means", 2: "funding", 3: "funding ways-means", 4: "house" });
   });
+  it("lists the session's sponsors by last name with their bills, chief or not, and marks each bill's row", () => {
+    const seats = (label) => [{ session: "2025R1", label }];
+    const people = [
+      { id: "ruiz", name: "Ricki Ruiz", seats: seats("Rep Ruiz") },
+      { id: "dee", name: "Zoe Dee", seats: seats("Sen Dee") },
+      { id: "wright", name: "Boomer Wright", seats: seats("Rep Wright") }, // sponsored nothing
+    ];
+    const bills = [
+      bill({ sponsors: { chief: ["Rep Ruiz"], regular: ["Sen Dee"] } }),
+      bill({ bill: "HB2", sponsors: { chief: ["House Committee on Education"], regular: ["Rep Ruiz"] } }),
+      bill({ bill: "HB3" }),
+    ];
+    const billFiles = { "2025R1.json": { session: "2025R1", refreshed: "2025-12-25", bills } };
+    const entities = Object.fromEntries(people.map((p) => [`person:${p.id}`, { title: p.name, url: "/", lines: [] }]));
+    const list = build({ people, entities, billFiles })["/bills/2025/"].body;
+    assert.deepEqual(
+      [...list.matchAll(/<option value="(.*?)">(.*?)<\/option>/g)].map((m) => [m[1], m[2]]),
+      [
+        ["", "Any legislator"],
+        ["dee", "Zoe Dee (1)"],
+        ["ruiz", "Ricki Ruiz (2)"],
+      ],
+    );
+    const sponsors = [...list.matchAll(/data-tags="(.*?)".*?hb-(\d)\//g)].map((m) => [m[2], m[1].match(/by-\w+/g)]);
+    assert.deepEqual(Object.fromEntries(sponsors), { 1: ["by-ruiz", "by-dee"], 2: ["by-ruiz"], 3: null });
+    assert.doesNotMatch(build()["/bills/2025/"].body, /<select/); // no legislator sponsored a bill
+  });
   it("throws on a quote tagged with a bill that isn't on a list", () =>
     assert.throws(() => build({ quotes: [{ ...quote, bills: ["2025R1-HB9"] }] }), /2025R1-HB9: no such bill/));
 });

@@ -16,6 +16,7 @@ import {
   filterMainActions,
   findActionIcon,
   findMember,
+  findSponsors,
   formatBillNumber,
   formatDocumentName,
   formatMeeting,
@@ -40,6 +41,7 @@ import {
   STATUS,
   sortDocuments,
 } from "../bills.js";
+import { sortByLastName } from "../data.js";
 import { formatApAnyDate, formatApDate, truncate } from "../format.js";
 import { Page } from "../page.js";
 import { renderQuotes } from "./quotes.js";
@@ -103,6 +105,7 @@ function renderRow(t, b, mixed) {
     isSentToWaysAndMeans(b) && "ways-means",
     b.recent && "recent",
     b.bill[0] === "H" ? "house" : "senate",
+    ...(mixed ? [] : findSponsors(b, session, t.ctx.people).map((person) => `by-${person.id}`)), // for the list's menu
   ].filter(Boolean);
   const facts = [
     ...(mixed?.facts || []).map((f) => `<span>${escapeHtml(f)}</span>`),
@@ -186,8 +189,19 @@ export function renderBillSearch(rows, noun = "bill", selector = ".bill-row") {
     : "";
 }
 
+// The menu of legislators who sponsored a bill on the list, each with how many
+function renderSponsorMenu({ ctx, session }, bills) {
+  const sponsors = bills.flatMap((b) => findSponsors(b, session, ctx.people));
+  if (!sponsors.length) return "";
+  const options = sortByLastName([...new Set(sponsors)]).map(
+    (person) =>
+      `<option value="${person.id}">${escapeHtml(person.name)} (${sponsors.filter((s) => s === person).length})</option>`,
+  );
+  return `<p class="list-filter" data-pagefind-ignore><label for="bill-by">Sponsored by</label><select id="bill-by"><option value="">Any legislator</option>${options.join("")}</select></p>`;
+}
+
 // The filters that match at least one bill: none changed in the past week once a session is over
-function renderFilters(bills) {
+function renderFilters(t, bills) {
   const FILTERS = [
     ["funding", "School funding", (b) => b.funding],
     ["ways-means", "Went to Ways and Means", isSentToWaysAndMeans],
@@ -202,7 +216,7 @@ function renderFilters(bills) {
         `<li><button type="button" data-filter="${key}" aria-pressed="false">${label} (${n})</button></li>`,
     );
   return (
-    `<div class="bill-filter" hidden>${renderSearchBox("2953")}` +
+    `<div class="bill-filter" hidden><div class="bill-find">${renderSearchBox("2953")}${renderSponsorMenu(t, bills)}</div>` +
     `<div class="filters quote-filter" role="group" aria-label="Filter bills"><ul>${buttons.join("")}</ul></div><p class="list-filter-n" id="bill-n" aria-live="polite"></p><p class="bill-none" hidden>No bills match. <button type="button" class="btn-2">Clear the search and filters</button></p></div>`
   );
 }
@@ -226,7 +240,7 @@ function buildListPage(t) {
       : "") +
     // how fresh the list is matters at the top only while a bill can still move
     (bills.every(isFinished) ? "" : `<p class="bill-asof">${updated}</p>`) +
-    renderFilters(bills) +
+    renderFilters(t, bills) +
     groups.map((g) => renderGroup(t, p, g)).join("") +
     `<p class="bill-asof">${updated}, from the Legislature's records. <a href="${LIST}#how-h">How bills get on this list</a></p>`;
   Object.assign(p, {

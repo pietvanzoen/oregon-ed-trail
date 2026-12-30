@@ -7,6 +7,7 @@ import {
   filterBillRows,
   filterPeopleRows,
   formatBills,
+  formatListQuery,
   formatMatches,
   formatShowAll,
 } from "../src/assets/bill-filter-core.js";
@@ -95,4 +96,9 @@ it("adds up a card's groups, and hides it only when a filter leaves it none", ()
   assert.deepEqual(computeCardView([2, 0, 3], true), { count: 5, hidden: false });
   assert.deepEqual(computeCardView([0, 0], true), { count: 0, hidden: true });
   assert.deepEqual(computeCardView([], false), { count: 0, hidden: false });
+});
+it("puts a linked filter and the chosen sponsor in the address, and nothing when neither is on", () => {
+  assert.equal(formatListQuery({ show: "", sponsor: "" }), "");
+  assert.equal(formatListQuery({ show: "", sponsor: "breese-iverson" }), "?sponsor=breese-iverson");
+  assert.equal(formatListQuery({ show: "funding", sponsor: "ruiz" }), "?show=funding&sponsor=ruiz");
 });

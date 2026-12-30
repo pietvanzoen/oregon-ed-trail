@@ -349,6 +349,11 @@ function parseMember(name) {
 export function findMember(name, session, people) {
   return people.find((p) => p.seats.some((s) => s.session === session && s.label === name));
 }
+// The legislators who sponsored a bill, chief or not; a committee is no one
+export function findSponsors({ sponsors }, session, people) {
+  const names = [...sponsors.chief, ...sponsors.regular];
+  return [...new Set(names.map((name) => findMember(name, session, people)).filter(Boolean))];
+}
 export function formatMember(name) {
   const m = parseMember(name);
   if (!m) return name;

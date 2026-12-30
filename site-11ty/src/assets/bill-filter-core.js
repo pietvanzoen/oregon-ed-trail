@@ -52,6 +52,12 @@ export function computeGroupView(hits, open) {
   return { states, count, hasMore: count > SHOWN };
 }
 
+// The bills list's address after its path: the filter a link turned on and the sponsor chosen, if any
+export function formatListQuery({ show, sponsor }) {
+  const on = Object.entries({ show, sponsor }).filter(([, value]) => value);
+  return on.length ? `?${new URLSearchParams(on)}` : "";
+}
+
 export function formatShowAll(n, open) {
   return open ? "Show fewer" : `Show all ${n}`;
 }
