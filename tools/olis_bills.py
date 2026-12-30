@@ -357,6 +357,7 @@ def entry(bill, measure, w, actions, api):
     return {
         "bill": bill,
         "catch_line": " ".join((measure["CatchLine"] or "").split()),
+        "lc": measure["LCNumber"],
         **w,
         "committee": names.get(w["committee"]),
         "subcommittee": names.get(w["subcommittee"]),

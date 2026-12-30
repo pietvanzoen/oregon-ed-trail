@@ -10,16 +10,22 @@ const EITHER = [
   ["dem", "rep"],
 ];
 
-// Whether each row shows. rows: [{ text, tags }]; on: the tags of the filters that are on. Every word must match, and
-// every filter, except that House and Senate together mean either, and so do the two parties
+const DRAFT = /\blc ?0*(\d+)(-\d+)?\b/g; // "LC 779", or "LC0779-1" as the Legislature names its files
+
+// Whether each row shows. rows: [{ text, tags, lc }], lc the number the bill had as a draft, if known; on: the tags of
+// the filters that are on. Every word must match, and every filter, except that House and Senate together mean either,
+// and so do the two parties. A draft's number matches whole and only after "LC", so "779" still means a bill's number
 export function filterBillRows(rows, query, on) {
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const lowerQuery = query.toLowerCase();
+  const drafts = [...lowerQuery.matchAll(DRAFT)].map((m) => Number(m[1]));
+  const words = lowerQuery.replace(DRAFT, " ").split(/\s+/).filter(Boolean);
   const pairs = EITHER.map((pair) => on.filter((f) => pair.includes(f))).filter((some) => some.length);
   const others = on.filter((f) => !EITHER.flat().includes(f));
-  return rows.map(({ text, tags }) => {
+  return rows.map(({ text, tags, lc }) => {
     const lower = text.toLowerCase();
     const all = `${lower} ${lower.replace(/\b([hs]b) (?=\d)/g, "$1")}`; // "hb2953" finds "HB 2953"
     return (
+      drafts.every((n) => n === lc) &&
       words.every((w) => all.includes(w)) &&
       others.every((f) => tags.includes(f)) &&
       pairs.every((some) => some.some((f) => tags.includes(f)))
