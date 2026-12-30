@@ -157,7 +157,7 @@ a.h-text:not(:focus-visible){color:inherit;text-decoration:none}
 a.h-text:hover{text-decoration:underline}
 .box>h2:first-child>.h-text{display:flex;align-items:center;gap:10px}
 /* out of the flow, in room the heading keeps for it, so the icon never wraps onto a line of its own */
-@media screen{:is(h2,h3):not(.box>h2:first-child):has(>.h-link){padding-right:34px}}
+@media screen{.js :is(h2,h3):not(.box>h2:first-child):has(>.h-link){padding-right:34px}}
 .h-link{position:absolute;display:inline-flex;align-items:center;justify-content:center;width:26px;height:1lh;margin-left:8px;padding:0;border:0;border-radius:4px;background:none;color:inherit;font:inherit;cursor:pointer;opacity:0;pointer-events:none}
 .h-link .i{width:20px;height:20px}
 html:not(.js) .h-link{display:none}

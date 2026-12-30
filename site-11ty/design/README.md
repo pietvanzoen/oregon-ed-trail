@@ -38,7 +38,7 @@ Pills by kind (background / border / text). Kinds differ by icon and word first;
 - Several sources of different kinds: same as document, stacked-pages icon, with the count
 
 Section headings (`h2` and `h3` with an id, in the article; `renderHeadingLinks` in `src/_includes/layout.js`): the heading is a link to itself, in its own
-colour, underlined on hover, so a click puts the section in the address bar. A heading that already holds a link stays as it is, so on touch screens its copy button doesn't show. A copy-link
+colour, underlined on hover, so a click puts the section in the address bar. A heading that already holds a link or button keeps it and isn't a link to itself, so on touch screens its copy button doesn't show. A copy-link
 button (`.h-link`; `src/assets/heading-links.js` does the copying), 20px in the heading's colour, shows right after the last word while the heading is hovered or has keyboard
 focus; on touch screens, after a tap on the heading (it is then the `:target`). It copies the section's address, and "Link copied." shows for five
 seconds at the foot of the window (`.copy-status`, white on Ink, a live region). The icon doesn't change to a tick. The button is hidden in print and
