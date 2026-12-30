@@ -153,10 +153,9 @@ article>.box+h2{margin-top:16px}
 .box h3:first-child{margin-top:0}
 @media(max-width:640px){.box{padding:16px 16px 2px}.box-short{padding:0}.box-short>h2:first-child{padding:8px 16px}.box-short p{font-size:19px;padding:14px 16px 16px}}
 
-/* the copy-link button after a section heading (heading-links.js): out of the flow, right after the last word, in room the
-   heading keeps for it, so it never wraps onto a line of its own; in a card's flex heading it's the last item */
+/* out of the flow, in room the heading keeps for it, so the icon never wraps onto a line of its own */
 .h-text{display:contents}
-@media screen{.js article :is(h2,h3)[id]{padding-right:34px}}
+@media screen{:is(h2,h3):has(>.h-link){padding-right:34px}}
 .h-link{position:absolute;display:inline-flex;align-items:center;justify-content:center;width:26px;height:1lh;margin-left:8px;padding:0;border:0;border-radius:4px;background:none;color:inherit;font:inherit;cursor:pointer;opacity:0}
 .h-link .i{width:20px;height:20px}
 .h-link::after{content:"";position:absolute;inset:50% auto auto 50%;width:44px;height:44px;transform:translate(-50%,-50%)} /* touch target */

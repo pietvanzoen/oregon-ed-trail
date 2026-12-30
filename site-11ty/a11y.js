@@ -33,6 +33,7 @@ const STATES = [
       await p.locator(".copy-status:not(:empty)").waitFor(); // copied or not, by the browser's clipboard permission
     },
   ],
+  ["/people/#senate-h", "a link to a group of legislators", (p) => p.locator("#senate-h").waitFor()],
   ["/topics/formula/", "citation card open", (p) => p.locator("button.cite").first().click()],
   [
     "/visuals/formula-money-per-student/",

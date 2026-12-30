@@ -74,6 +74,10 @@ import { countText } from "./list-core.js";
     count.textContent = countText(hits.size, items.length, filtered);
   }
 
+  // the address keeps ?show= only while its filter is the reader's choice, so a copied section link opens what they see
+  function dropShow() {
+    history.replaceState(null, "", location.pathname + location.hash);
+  }
   let timer;
   input.addEventListener("input", () => {
     clearTimeout(timer); // the count is announced once typing pauses, not on every key
@@ -82,11 +86,13 @@ import { countText } from "./list-core.js";
   for (const b of filters)
     b.addEventListener("click", () => {
       b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+      dropShow();
       update();
     });
   none.querySelector("button").addEventListener("click", () => {
     input.value = "";
     for (const b of filters) b.setAttribute("aria-pressed", "false");
+    dropShow();
     update();
     input.focus(); // the button is hidden again
   });
