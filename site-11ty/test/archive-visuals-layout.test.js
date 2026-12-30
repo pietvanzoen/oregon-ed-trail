@@ -24,12 +24,18 @@ describe("computeRingAngles", () => {
 });
 
 describe("getTickClass", () => {
-  it("shows first, last and every point's tick on a short axis", () =>
-    // 4 points: stride 1, every 1; points 1 and 2 are under 1.5 strides from an end, so ticks only
+  it("labels every point of a short axis", () => {
+    // 4 points: stride 1, every 1, so both middle points show at article width
     assert.deepEqual(
       [0, 1, 2, 3].map((i) => getTickClass(i, 4)),
-      ["first", "tick", "tick", "last"],
-    ));
+      ["first", "", "", "last"],
+    );
+    // 5 points: every = ceil(4/3) = 2, so 1 and 3 need the wider plot
+    assert.deepEqual(
+      [0, 1, 2, 3, 4].map((i) => getTickClass(i, 5)),
+      ["first", "minor", "", "minor", "last"],
+    );
+  });
   it("labels every third point between the ends of a 10-point axis, the rest at article width only", () =>
     // 10 points: stride ceil(9/12) = 1, every = 1 * ceil(9/3/1) = 3; 3 and 6 show, 2, 4, 5 and 7 are minor;
     // 1 and 8 sit under 1.5 strides from an end
@@ -40,16 +46,25 @@ describe("getTickClass", () => {
 });
 
 describe("computeSpread", () => {
-  it("pushes labels apart by gap and keeps the last above max", () =>
-    // 10, 12 and 240 with a gap of 17: 12 moves to 27; 240 stays at max 240
+  it("pushes labels apart by half of each height plus 4 and keeps the last above max", () =>
+    // 10, 12 and 240, each 13 tall, so 13 + 4 = 17 apart: 12 moves to 27; 240 stays at max 240
     assert.deepEqual(
-      computeSpread([{ y: 12 }, { y: 10 }, { y: 240 }], 240, 17).map((x) => x.y),
+      computeSpread(
+        [12, 10, 240].map((y) => ({ y, h: 13 })),
+        240,
+      ).map((x) => x.y),
       [10, 27, 240],
     ));
   it("leaves its input as it was", () => {
-    const items = [{ y: 5 }, { y: 1 }];
-    computeSpread(items, 100, 10);
-    assert.deepEqual(items, [{ y: 5 }, { y: 1 }]);
+    const items = [
+      { y: 5, h: 6 },
+      { y: 1, h: 6 },
+    ];
+    computeSpread(items, 100);
+    assert.deepEqual(items, [
+      { y: 5, h: 6 },
+      { y: 1, h: 6 },
+    ]);
   });
 });
 
@@ -73,26 +88,57 @@ describe("computeLineLabels", () => {
       ],
     );
   });
-  it("starts at the first point after a gap, and drops a start label over another line's first point", () => {
-    // both start at index 0: A's point at 40px, B's at 50px; 17px apart, B's label moves to 57. A's point (40) is
-    // 2-26px above B's label, so B's label would cover it and is dropped; A's label (40) has no point above it
-    const { starts } = computeLineLabels(
-      [
-        [20, 30],
-        [25, 30],
-      ],
-      ["A", "B"],
+  // start labels in a 200px plot; a label above its point has the point's y, one below it 28px more
+  const getStarts = (firsts) =>
+    computeLineLabels(
+      firsts.map((y) => [y / 2, 50]),
+      firsts.map(() => "A"),
       200,
-    );
+    ).starts.map(({ j, y }) => [j, y]);
+  it("starts at the first point after a gap", () =>
     assert.deepEqual(
-      starts.map(({ j }) => j),
-      [0],
-    );
-    const gap = computeLineLabels([[null, 30]], ["A"], 200);
-    assert.deepEqual(
-      gap.starts.map(({ i, y }) => [i, y]),
+      computeLineLabels([[null, 30]], ["A"], 200).starts.map(({ i, y }) => [i, y]),
       [[1, 60]],
-    );
+    ));
+  it("puts a start label below its point where above would cover another line's first point", () =>
+    // B's label above 50 would span 28 to 44, over A's dot at 40 (36 to 44); below, it spans 56 to 72
+    assert.deepEqual(getStarts([40, 50]), [
+      [0, 40],
+      [1, 78],
+    ]));
+  it("moves the next label down too when the one above it took its place", () =>
+    // B goes below 88 (94 to 110) because of A's dot at 66; C's label above 118 (96 to 112) would hit it, so C goes
+    // below as well (124 to 140); D's above 176 (154 to 170) is clear
+    assert.deepEqual(getStarts([66, 88, 118, 176]), [
+      [0, 66],
+      [1, 116],
+      [2, 146],
+      [3, 176],
+    ]));
+  it("clears a line that is already running where another starts", () =>
+    // A passes 80 where B starts at 84: above B (62 to 78) would cover A's dot (76 to 84), so B goes below, at 84 + 28
+    assert.deepEqual(
+      computeLineLabels(
+        [
+          [10, 40, 40],
+          [null, 42, 42],
+        ],
+        ["A", "B"],
+        200,
+      ).starts.map(({ j, y }) => [j, y]),
+      [
+        [0, 20],
+        [1, 112],
+      ],
+    ));
+  it("drops a start label with no room above or below", () => {
+    // B at 190: A's dot at 170 is in the way above, and below it would end at 212, past the plot's 200
+    assert.deepEqual(getStarts([170, 190]), [[0, 170]]);
+    // B at 46: A's dot (40) is in the way above and C's (54) below; C goes below its own point
+    assert.deepEqual(getStarts([40, 46, 54]), [
+      [0, 40],
+      [2, 82],
+    ]);
   });
 });
 
