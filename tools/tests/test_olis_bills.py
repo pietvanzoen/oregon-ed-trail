@@ -528,11 +528,21 @@ class Main(unittest.TestCase):
         vote = {"votes": {"Aye": ["Sen A"], "Nay": ["Rep B"]}}
         floor = {"votes": {"Excused": ["Rep D"]}}
         sponsors = {"chief": ["Rep C"], "regular": ["House Committee on Education"]}
-        assert olis_bills.bill_labels([{"sponsors": sponsors, "committee_votes": [vote], "floor_votes": [floor]}]) == {
+        history = [
+            {"chamber": "H", "text": "Third reading. Carried by McIntire, Nguyen H. Passed."},
+            {"chamber": "S", "text": "Third reading. Carried by President Wagner. Passed."},
+            {"chamber": "S", "text": "Carried over to 06-20 by unanimous consent."},
+            {"chamber": "S", "text": "Motion to lay bill on the table carried by Voice Vote."},
+        ]
+        bill = {"sponsors": sponsors, "committee_votes": [vote], "floor_votes": [floor], "history": history}
+        assert olis_bills.bill_labels([bill]) == {
             "Sen A",
             "Rep B",
             "Rep C",
             "Rep D",
+            "Rep McIntire",
+            "Rep Nguyen H",
+            "Sen President Wagner",
         }
 
     def run_named(self, *texts, measures=(MEASURE,)):
