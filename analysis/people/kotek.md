@@ -10,8 +10,8 @@ description: >
 Gov. Tina Kotek's recommended budget for 2027-29 would keep the State School Fund close to its current service level, the
 state's calculation of what it costs to continue existing programs. The $12.61 billion [SRC:gov/budget/2027-29_gb_education.pdf p.2] is, by
 our estimate, $47.6 million more [DER:grb_2027_29/grb_ssf_minus_csl]. The estimate rests on
-[two assumptions](../topics/grb-2027-29.md#what-the-budget-documents-dont-say-yet), and whether that amount would keep
-today's services [isn't known](../topics/grb-2027-29.md#whether-the-current-service-level-keeps-todays-services). Kotek
+[two assumptions](/topics/grb-2027-29/#what-the-budget-documents-dont-say-yet), and whether that amount would keep
+today's services [isn't known](/topics/grb-2027-29/#whether-the-current-service-level-keeps-todays-services). Kotek
 doesn't support adding money from the Education Stability Fund, a state reserve for public education, to keep schools from
 closing [VID:gov/video/2026-12-01_kotek-budget-presentation@0:30:22].
 
