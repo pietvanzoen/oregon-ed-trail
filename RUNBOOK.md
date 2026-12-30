@@ -122,7 +122,9 @@ Education committee posts that would do something specific about K-12 schools, c
 
 - **Which bills:** those with a referral to Education or to Ways and Means' Education subcommittee, plus
   the bills in `analysis/bill_notes.csv`, plus the `include` rows of `tools/olis_bill_list.csv`, minus its `exclude` rows. Change that list
-  on a PR, with a reason on each row. Only House and Senate bills are followed, not resolutions. To drop a bill the file already has, add an `exclude` row; deleting its `include`
+  on a PR, with a reason on each row, by the rule in RESEARCH.md ("Bills"). When a session report by the school boards and
+  administrators associations (`orgs/osba-cosa/`) or the Department of Education (`ode/legislation/`) is archived, check the bills it
+  names that aren't on the list. Only House and Senate bills are followed, not resolutions. To drop a bill the file already has, add an `exclude` row; deleting its `include`
   row makes the run fail, because a bill that disappears usually means the API's answer was incomplete.
 - **Past the committee deadline:** applies once the session's `first-chamber-deadline-<year>` row in
   `analysis/data/budget_calendar.csv` is no longer `tentative` (the Legislature has adopted the dates).

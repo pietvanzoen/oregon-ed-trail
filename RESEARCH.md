@@ -227,9 +227,13 @@ cites the same source.
 committee votes, floor votes, documents and history. A bill is listed by the rule in
 `adr/20261224-0819-olis-api-bill-tracking.md`: referred to the House or Senate Education committee or assigned to Ways and
 Means' Education subcommittee, plus the bills with a note, then a reviewed include and exclude list,
-`tools/olis_bill_list.csv` (in: school bills sent to other committees and revenue bills that change a listed mechanism,
-such as a repeal of the Corporate Activity Tax but not an exemption for one industry; out: higher education and other
-agencies' bills) where each entry records its reason.
+`tools/olis_bill_list.csv` where each entry records its reason. In: bills sent to other committees that are about
+K-12 schools, change school money or put a specific duty on schools, and revenue bills that change a tax set aside
+for schools, such as a repeal of the Corporate Activity Tax but not an exemption for one industry. A budget or bond
+bill counts if it gives, moves or takes away money for schools. Out: rules for employers or public bodies in general
+(pay, leave, pensions, ethics, contracts, lawsuits), general tax bills, studies of them, higher education and other
+agencies' bills. Read the law's text, not its one-line summary: SB 1594 (2026) doesn't mention schools in its
+summary but gives districts a duty.
 
 **`analysis/bill_notes.csv`** is ours: `id, mechanisms, school_funding, source`
 

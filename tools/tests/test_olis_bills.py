@@ -136,6 +136,13 @@ class Status(unittest.TestCase):
         assert status("Second reading.", failed) == "floor-vote"
         assert status(passed, "S:" + passed, "S:Governor signed.", "Motion to table carried.") == "law"
 
+    def test_a_meeting_only_scheduled_changes_nothing(self):
+        # real 2023 and 2026 wording: SB 1594 (2026) kept its "scheduled" entry, others both spellings
+        for text in ("Informational Meeting scheduled.", "Public Hearing Scheduled.", "Public Hearing scheduled."):
+            with self.subTest(text=text):
+                assert status("Referred to Education.", text) == "hearing"
+                assert status("Referred to Education.", "Public Hearing held.", text) == "committee-vote"
+
     def test_a_bill_that_ends_at_the_desk_has_left_its_committee(self):
         held = ("Referred to Education.", "Work Session held.")
         for last, committee in (
