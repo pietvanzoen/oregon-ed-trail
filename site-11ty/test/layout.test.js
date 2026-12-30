@@ -42,6 +42,10 @@ describe("renderLayout", () => {
     assert.ok(html.includes('{"x":"\\u003c/script>\\u003cb>"}'));
     assert.ok(!html.includes("</script><b>"));
   });
+  it("links About this page to the feedback form with the page's address, except on the form's own page", () => {
+    assert.ok(page({ meta: "<p>m</p>" }).includes('<a href="/feedback/?page=/topics/a/">Tell us</a>'));
+    assert.ok(!page({ url: "/feedback/", meta: "<p>m</p>" }).includes("/feedback/?page="));
+  });
   const copy = (id) =>
     `<button type="button" class="h-link" id="${id}-copy" aria-label="Copy link to section:" aria-labelledby="${id}-copy ${id}-text"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-link"/></svg></button>`;
   it("links each section heading of the article to itself, with a copy button its name leaves out", () => {

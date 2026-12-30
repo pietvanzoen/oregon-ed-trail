@@ -57,8 +57,7 @@ points. Campaigns can use it to check facts and build their own materials.
 
     > Please set me up using https://raw.githubusercontent.com/pietvanzoen/oregon-ed-trail/main/SETUP.md
 
-- **Have a question the site doesn't answer?** Email it to
-  [hello@oregonedtrail.org](mailto:hello@oregonedtrail.org). Open research questions are listed as
+- **Have a question the site doesn't answer?** [Send it to us](/feedback/). Open research questions are listed as
   [issues on GitHub](https://github.com/pietvanzoen/oregon-ed-trail/issues?q=is%3Aissue+is%3Aopen+label%3Aresearch); we describe who asked, never name them.
 - **Found a gap or a mistake?** [Tell us](#spot-a-mistake-or-have-a-source-to-add).
 
@@ -107,5 +106,6 @@ Even with these checks, mistakes can get through. That's why every claim links t
 
 ## Spot a mistake or have a source to add?
 
-[Open an issue](https://github.com/pietvanzoen/oregon-ed-trail/issues/new) on GitHub, or email
-[hello@oregonedtrail.org](mailto:hello@oregonedtrail.org).
+[Tell us with a short form](/feedback/). You don't need an account. You can also email
+[hello@oregonedtrail.org](mailto:hello@oregonedtrail.org) or
+[open an issue](https://github.com/pietvanzoen/oregon-ed-trail/issues/new) on GitHub.

@@ -44,6 +44,12 @@ function renderTrail(crumbs, back) {
   return `<nav class="crumbs" aria-label="Breadcrumb"><ol>${crumbs.map(([t, u]) => `<li><a href="${u}">${escapeHtml(t)}</a></li>`).join("")}</ol></nav>`;
 }
 
+// "Tell us" about one page, in its "About this page" box; the form page reads the address into its form
+function renderTellUs(url) {
+  if (url === "/feedback/") return "";
+  return `<p class="tell-us">Question about this page, or spotted a mistake? <a href="/feedback/?page=${url}">Tell us</a>.</p>`;
+}
+
 // search: what the page adds to the search index, { kind, line }, or null to leave it out
 function renderMainAttrs(aside, wide, search) {
   return `class="${aside ? "grid" : wide ? "" : "narrow"}"${search ? ` data-pagefind-body data-pagefind-filter="kind:${search.kind}" data-pagefind-meta="line[data-line]" data-line="${escapeHtml(search.line)}"` : ""}`;
@@ -97,6 +103,7 @@ const FOOT_LINKS = [
   ["Sources", "/sources/"],
   ["Charts and diagrams", "/visuals/"],
   ["Formula calculator", "/tools/formula-calculator/"],
+  ["Questions or corrections? Tell us", "/feedback/"],
   [`Contact: ${CONTACT}`, `mailto:${CONTACT}`],
   ["Data and code on GitHub", "https://github.com/pietvanzoen/oregon-ed-trail"],
 ];
@@ -176,7 +183,7 @@ ${renderTrail(crumbs, back)}
   </article>
   ${aside ? `<div class="side" data-pagefind-ignore>${aside}</div>` : ""}
 </main>
-${meta ? `<section class="page-meta" aria-labelledby="about-page"><h2 id="about-page">About this page</h2>${meta}</section>` : ""}
+${meta ? `<section class="page-meta" aria-labelledby="about-page"><h2 id="about-page">About this page</h2>${renderTellUs(url)}${meta}</section>` : ""}
 </div>
 ${FOOTER}<p class="copy-status" role="status"></p>
 <script type="application/json" id="cards">${JSON.stringify(cards).replace(/</g, "\\u003c")}</script>

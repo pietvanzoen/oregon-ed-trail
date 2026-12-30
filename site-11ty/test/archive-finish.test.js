@@ -55,6 +55,21 @@ describe("backlinks", () => {
     assert.deepEqual(pages["visual:w"].backlinks, [{ id: "home", url: "/", title: "Start here" }]));
 });
 
+describe("section links to the feedback form", () => {
+  const section = (id) => {
+    const p = page(id, "T");
+    p.body = "<h1>T</h1><h2>Schools' &amp; <em>districts'</em> share</h2><p>text</p>";
+    return build([p])[id].html;
+  };
+  it("a topic's section links to it with the page and the plain heading, and says which section aloud", () =>
+    assert.ok(
+      section("topic:z").includes(
+        '<a href="/feedback/?page=/topic/z/&amp;section=Schools\'%20%26%20districts\'%20share">Tell us<span class="vh"> about “Schools&#39; &#38; districts&#39; share”</span></a>',
+      ),
+    ));
+  it("other pages' sections have none", () => assert.ok(!section("guide:z").includes("/feedback/")));
+});
+
 describe("chart grouping", () => {
   const html = build().visuals.body;
   const heads = [...html.matchAll(/<h2>(.*?)<\/h2>/g)].map((m) => m[1].replace(/<[^>]+>/g, ""));

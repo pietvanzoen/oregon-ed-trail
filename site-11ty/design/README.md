@@ -189,9 +189,14 @@ nav closes it. The current section is underlined. Up to 1010px (where the links 
 a **Menu** button in the masthead (white tab with an up chevron when open, `aria-expanded`, `aria-controls`), opening a
 white list under the masthead: each group's heading links to its list page, its entries show by name, then Who decides,
 a divider and **About this site**. Without JavaScript the names are plain links to the list pages.
-The footer has a row of links (About this site, What's new,
+The footer has a row of links (About this site, What's new, Questions or corrections? Tell us,
 Contact: hello@oregonedtrail.org with the address shown as text, Data and code on GitHub), the one-line explainer
 with pills, and "Run by Oregon public school parents. Text and data CC BY 4.0, code MIT, archived documents belong to their publishers (terms)", linking to `LICENSE-content.md`.
+
+Feedback (`/feedback/`): one line and the email address, then Tally's form in a white card, then what happens to a
+message. Links to it say **Tell us**: in "About this page" on every page, and at the foot of each card on a topic page,
+right-aligned, 15px Muted ("Question or correction? Tell us"), with the section's name in the link for screen readers.
+Neither prints. Without JavaScript the form's frame is hidden and the link to Tally's page and the email address remain.
 
 Home page (`home/`), built from `analysis/START.md`: a white top band (title, description, two buttons from START.md's
 paragraph of links, the first one blue; an image paragraph

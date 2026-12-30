@@ -88,6 +88,7 @@ export function load() {
       readFileNames("analysis/people", ".md").map((f) => [f.slice(0, -3), matter(read(`analysis/people/${f}`))]),
     ),
     about: matter(read("website/about.md")),
+    feedback: matter(read("website/feedback.md")),
     start: read("analysis/START.md"),
     timeline: read("analysis/timeline.md"),
     // Date of the last commit touching any of these files or folders, for "Last updated"

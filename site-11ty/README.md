@@ -1,7 +1,7 @@
 # The website (oregonedtrail.org)
 
-Eleventy builds every page from the archive's own files: `analysis/` and `sources/`, plus the hand-written About page
-in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/20261124-0837-site-built-with-eleventy.md`.
+Eleventy builds every page from the archive's own files: `analysis/` and `sources/`, plus two hand-written pages,
+`website/about.md` and `website/feedback.md` (the feedback form). Nothing here repeats the research. Why Eleventy: `adr/20261124-0837-site-built-with-eleventy.md`.
 
     cd site-11ty && npm ci && npx eleventy --serve      # http://localhost:8080
     PREVIEW=1 npx eleventy                              # relative links, for hosting from any folder

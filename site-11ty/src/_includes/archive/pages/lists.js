@@ -4,7 +4,7 @@
 import path from "node:path";
 import { escapeHtml } from "../../../assets/html.js";
 import { renderIcon } from "../../icons.js";
-import { BLOB, CONTACT, REPO, RESEARCH_ISSUES } from "../../site.js";
+import { BLOB, REPO, RESEARCH_ISSUES } from "../../site.js";
 import { formatApAnyDate, formatApDate, formatApMonth } from "../format.js";
 import { Page } from "../page.js";
 import { parseTimelineRows, renderFeedBox, renderTypeLabel, toIcsCalendar } from "../timeline.js";
@@ -280,6 +280,16 @@ function buildAboutPage({ about }, listPage) {
   p.body = p.body.replace(/<span class="cite cite-(\w+)">/g, (m, k) => `${m}${renderIcon(ICON[k] || "doc")}`);
 }
 
+// Questions, corrections and sources: hand-written, with the form embedded (adr/20261230-1716-tally-form-for-reader-messages.md)
+function buildFeedbackPage({ feedback }, listPage) {
+  const { data, content } = feedback;
+  listPage("feedback", "/feedback/", data.title, content, ["website/feedback.md"], {
+    boxes: false,
+    description: data.description,
+    srcFile: "feedback.md",
+  });
+}
+
 // Retired pages: noindex stubs say where the content went (adr/20261214-2307-mechanisms-proposals-bills-replace-decisions.md)
 function buildRetiredPages(listPage) {
   const ADR = "adr/20261214-2307-mechanisms-proposals-bills-replace-decisions.md";
@@ -295,7 +305,7 @@ function buildRetiredPages(listPage) {
   stub(
     "questions",
     "Questions",
-    `Open research questions are now the issues labelled research on [GitHub](${RESEARCH_ISSUES}), and answers go onto the [topic pages](/topics/). Have a question? Email [${CONTACT}](mailto:${CONTACT}).`,
+    `Open research questions are now the issues labelled research on [GitHub](${RESEARCH_ISSUES}), and answers go onto the [topic pages](/topics/). Have a question? [Send it to us](/feedback/).`,
   );
   stub(
     "promises",
@@ -335,4 +345,5 @@ export function buildListPages(ctx, pages) {
   buildSourcesPage(ctx, pages);
   buildUpdatesPage(ctx, listPage);
   buildAboutPage(ctx, listPage);
+  buildFeedbackPage(ctx, listPage);
 }
