@@ -21,7 +21,7 @@ from closing, saying it shouldn't pay for ongoing costs [VID:gov/video/2026-12-0
   [SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1]. It equaled the fund's current service level
   [SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1], which Kotek had directed agencies in July 2024 to
   calculate differently. The state estimated then that the changes would add $515 million to the
-  original calculation   [SRC:gov/press/2024_ssf-csl-proposal.html]; Kotek's December 2024 budget release gave a $600 million
+  original calculation  [SRC:gov/press/2024_ssf-csl-proposal.html]; Kotek's December 2024 budget release gave a $600 million
   increase, which also counted a rise in Public Employees Retirement System rates
   [SRC:gov/press/2024-12-02_releases-2025-27-budget.html].
 - **Time in school.** Signed Executive Order 26-06 on April 15, 2026 [SRC:gov/eo/eo-26-06_preserving-instructional-time.pdf p.3].
