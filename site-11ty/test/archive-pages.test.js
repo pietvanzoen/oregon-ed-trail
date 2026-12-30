@@ -40,6 +40,7 @@ const base = {
   mechanisms: [],
   glossaryAll: [],
   about: { data: { title: "About" }, content: "About text." },
+  feedback: { data: { title: "Feedback" }, content: "Feedback text." },
   manifest: {},
   quotes: [],
   tables: { "ssf_history.csv": [], "reserves.csv": [], "qem_gap.csv": [] },
