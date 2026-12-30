@@ -8,17 +8,19 @@ function setUp(box) {
   const input = box.querySelector("input");
   const count = box.querySelector(".list-filter-n");
   const items = [...document.querySelectorAll(box.dataset.rows)];
-  // a bill's number and summary; in the votes table, its first two columns, so "no" isn't also part of the vote
+  // a bill's number and summary, whole where the page shortens it; in the votes table, not the vote column
   const getText = (el) =>
-    (el.cells ? [...el.cells].slice(0, 2) : [el.querySelector(".bill-main")]).map((x) => x.textContent).join(" ");
+    (el.cells ? [...el.cells].slice(0, 2) : [el.querySelector(".bill-main")])
+      .map((part) => part.querySelector("[data-full]")?.dataset.full || part.textContent)
+      .join(" ");
   const rows = items.map((el) => ({ text: getText(el), tags: [] }));
   const more = items.at(-1).closest("details"); // none when every row already shows
-  const tables = new Set(items.map((el) => el.closest("table")).filter(Boolean));
+  const tables = new Set(items.map((el) => el.closest(".scroll")).filter(Boolean)); // the focusable box around each table
 
   function update() {
     const shown = filterBillRows(rows, input.value, []);
     for (const [i, el] of items.entries()) el.hidden = !shown[i];
-    for (const table of tables) table.hidden = !table.querySelector("tbody tr:not([hidden])"); // no headings over nothing
+    for (const table of tables) table.hidden = !table.querySelector("tbody tr:not([hidden])"); // no empty table to tab to
     const filtered = input.value.trim() !== "";
     if (more) {
       more.open = filtered;

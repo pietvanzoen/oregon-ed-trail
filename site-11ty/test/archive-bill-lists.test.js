@@ -302,6 +302,14 @@ describe("a legislator's floor votes", () => {
     assert.equal(rest.match(/<td><strong>/g).length, 2);
     assert.ok(!page(many(5)).includes("<details"));
   });
+  it("keep a shortened summary's full text for the search", () => {
+    const [t] = list.filter((x) => x.b.bill === "HB1");
+    const long = `Studies "schools" ${"and districts ".repeat(10)}charter.`;
+    const html = page([{ ...t, b: { ...t.b, catch_line: long } }]);
+    assert.ok(html.includes(`data-full="${long.replaceAll('"', "&#34;")}">Studies`));
+    assert.ok(html.includes("…</span></td>"));
+    assert.ok(!page(list).includes("data-full"));
+  });
   it("get their own search above them past ten votes", () => {
     const [t] = list.filter((x) => x.b.bill === "HB1");
     const many = (n) => Array.from({ length: n }, (_, i) => ({ ...t, b: { ...t.b, bill: `HB${i + 1}` } }));

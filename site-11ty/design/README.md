@@ -151,7 +151,7 @@ Analysis the yellow "Our analysis" card, as on topic pages. For a legislator, th
 whole list, hides "Show all" while it holds text, and says how many match.
 
 **Votes by the full chamber**: a table of the member's vote on each bill, five rows, the rest behind "Show all N". Past ten votes, the
-same search sits above it as "Find a vote", matching the bill's number and the summary shown.
+same search sits above it as "Find a vote", matching the bill's number and its whole summary, which the table shortens.
 
 Who decides (`/people/`): two pills switch between **Who decides** (a white card per committee: its chairs and the people
 with a role first, "The other N members" behind an arrow) and **All legislators** (House, Senate, Former members, with a

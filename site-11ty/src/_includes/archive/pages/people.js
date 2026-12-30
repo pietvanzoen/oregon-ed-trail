@@ -50,10 +50,15 @@ export function renderSponsoredBills(ctx, person) {
 
 const FIRST_VOTES = 5;
 const VOTE = { Aye: "Yes", Nay: "No", "Excused for Business": "Excused" };
+// A summary cut to fit the table, with its full text for "Find a vote"
+function renderShortSummary(text) {
+  const short = truncate(text, 110);
+  return short === text ? escapeHtml(text) : `<span data-full="${escapeHtml(text)}">${escapeHtml(short)}</span>`;
+}
 function renderVoteTable(ctx, votes) {
   const rows = votes.map(({ id, session, b, vote }) => [
     `<a href="${getBillUrl(session, b.bill)}">${formatBillNumber(b.bill)} (${getSessionSlug(session)})</a>`,
-    escapeHtml(truncate(ctx.texts[id]?.name || b.catch_line, 110)),
+    renderShortSummary(ctx.texts[id]?.name || b.catch_line),
     `<strong>${escapeHtml(VOTE[vote.kind] || vote.kind)}</strong>, ${CHAMBER[vote.chamber]}, ${formatApDate(vote.date)}`,
   ]);
   return STACK + renderTable(["Bill", "Summary", "Vote"], rows);

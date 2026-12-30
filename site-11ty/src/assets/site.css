@@ -198,7 +198,7 @@ th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:
 th{font-weight:600}
 /* phones: decision and position tables stack, one block per row, each value after its column name (#393) */
 @media(max-width:640px){table.stack,.stack tbody,.stack tr,.stack td{display:block}.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .stack tr{padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:600}table.stack[hidden],.stack tr[hidden]{display:none}
+  .stack tr{padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:600}.stack tr[hidden]{display:none}
   /* biome-ignore lint/suspicious/noDuplicateProperties: the first is the fallback for browsers without alt text in content */
   .stack td[data-label]::before{content:attr(data-label) ": ";content:attr(data-label) ": "/"";font-weight:600}}
 
