@@ -300,12 +300,14 @@ describe("bill pages: what a bill's records and ours add", () => {
       { name: "Introduced", url: "https://x.test/i.pdf" },
     ],
   });
-  const quote = { person: "Pat Lee", date: "2026-04", quote: "Good.", context: "On the bill", cite: "" };
+  const quote = { person: "lee", date: "2026-04", quote: "Good.", context: "On the bill", cite: "" };
   const position = { actor: "A group", date: "2025-02", stance: "For it", source: "", about: "a-proposal" };
   const ctx = {
     billFiles: {
       "2025R1.json": { session: "2025R1", refreshed: "2025-12-25", bills: [rich, bill({ bill: "SB20" })] },
     },
+    people: [{ id: "lee", name: "Pat Lee" }],
+    entities: { "person:lee": { title: "Pat Lee", url: "/people/lee/", lines: [] } },
     quotes: [
       { ...quote, bills: ["2025R1-HB1"] },
       { ...quote, quote: "About another year's HB 1.", context: "On HB 1", date: "2025-03" },

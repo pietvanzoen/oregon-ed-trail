@@ -132,7 +132,7 @@ Slack and iMessage show them.
 
 Topic page, top to bottom: breadcrumbs; title; **In short** card (blue header bar, white body, 21px text) from the
 topic file's front matter `summary`; **Our analysis** card (the `## Analysis` section, yellow, with
-"Our interpretation, not a source"); **What the documents say** card; the generated **Positions on record** and **Bills** (ten, the last to move first, then "See N more bills"; all of them print) cards, when the topic's `mechanisms` have rows; **Our calculations** (`## Derived figures`)
+"Our interpretation, not a source"); **What the documents say** card; the generated **Positions on record**, **What they've said** (three quotes, newest first, then "Show all N") and **Bills** (ten, the last to move first, then "See N more bills"; all of them print) cards, when the topic's `mechanisms` have rows; **Our calculations** (`## Derived figures`)
 as tiles when there are at most 4 rows with short values, otherwise a plain table in the card. Side column: "On this
 page", "Related pages" (backlinks, each with its kind's icon, see Icons) and "Terms on this page" (every `glossary.csv` row the page uses, each linking
 to its term page with a preview card; past 10, the rest behind "See N more") cards; on phones, "On this page" goes
@@ -146,7 +146,7 @@ Topics, Guides, Charts and diagrams, People, Terms, Bills (ten, then "See N more
 
 Person page: back link, name, a white summary card built from `people_notes.csv` joined to `analysis/data/legislature/` (office and district, party, area, the
 2027 role with a "2027" tag; the badge row first), then the profile, if there is one. People get no prose summary: their card stays factual. Someone who has left has no "Sen." or "Rep." in the heading, and "Held Senate District 26" for their seat. Every section is a white card, and a profile's
-Analysis the yellow "Our analysis" card, as on topic pages. For a legislator, then **Seat and committees** (the latest session; earlier ones behind an arrow) and
+Analysis the yellow "Our analysis" card, as on topic pages. Then **In their words**: their quotes (`.quote-list`), newest first, three and the rest behind "Show all N". For a legislator, then **Seat and committees** (the latest session; earlier ones behind an arrow) and
 **Bills sponsored**: school funding bills first with their committee votes, the rest behind "Show all N". Past ten bills, the bill tracker's search box ("Find a bill", without its filters) sits above them: it searches the
 whole list, hides "Show all" while it holds text, and says how many match.
 

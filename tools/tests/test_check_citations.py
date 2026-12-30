@@ -165,6 +165,45 @@ class CheckCitations(ArchiveTest):
         assert "positions.csv:2: venue" not in out and "positions.csv:3: venue" not in out, out
         assert "people_notes.csv:2" not in out and "people_notes.csv:3" not in out, out
 
+    def test_quotes_point_to_people_and_mechanisms(self):
+        # a quote's person is a legislator, a people_notes.csv row or a committee we describe; its mechanisms are a list
+        self.write("analysis/data/legislature/people.json", '[{"id": "doe", "name": "Jane Doe"}]')
+        self.write(
+            "analysis/people/people_notes.csv", "id,name,office,source\nkotek,Tina Kotek,Governor,[NEWS:NEWS-1]\n"
+        )
+        self.write(
+            "analysis/committee_notes.csv",
+            "committee,short_name,what_it_does,source\nJPEA,The Committee,Reports,[NEWS:NEWS-1]\n",
+        )
+        self.write(
+            "analysis/mechanisms.csv",
+            "id,name,kind,legal_basis,set_by,baseline,baseline_row,baseline_source,term,page,source\n"
+            "esf,Fund,fund,,x,x,,[NEWS:NEWS-1],,reserves,[NEWS:NEWS-1]\n",
+        )
+        rows = [
+            ("doe", ["esf"]),
+            ("kotek", []),
+            ("JPEA", ["esf"]),
+            ("Tina Kotek", []),
+            ("kotek", ["esf", "nope"]),
+            ("kotek", "esf"),
+            ("kotek", None),
+        ]
+        quotes = [
+            {"person": p, "date": "2026", "quote": "q", "cite": "[NEWS:NEWS-1]", "mechanisms": m} for p, m in rows
+        ]
+        del quotes[-1]["mechanisms"]
+        self.write("analysis/people/quotes_all.jsonl", "".join(json.dumps(q) + "\n" for q in quotes))
+        out = self.run_tool("check_citations.py").stdout
+        for msg in (
+            "quotes_all.jsonl:4: person Tina Kotek isn't an id",
+            "quotes_all.jsonl:5: mechanism nope isn't in analysis/mechanisms.csv",
+            "quotes_all.jsonl:6: mechanisms must be a list",
+            "quotes_all.jsonl:7: mechanisms must be a list",
+        ):
+            assert msg in out, (msg, out)
+        assert not re.search(r"quotes_all\.jsonl:[123]:", out) and out.count("quotes_all.jsonl:") == 4, out
+
     def test_notes_on_people_and_labels_on_bills(self):
         # a note is about someone who exists and never repeats a generated field; every sponsor and voter on a saved
         # bill has a seat in that session

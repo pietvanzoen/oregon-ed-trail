@@ -53,6 +53,32 @@ def read_jsonl(path):
     return out
 
 
+def model_csv(name):
+    path = os.path.join(ANALYSIS, name)
+    if not os.path.exists(path):
+        return []
+    with open(path, newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def legislature(name):
+    path = os.path.join(LEGISLATURE, f"{name}.json")
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def speakers():
+    """{id: name} of everyone a quote can name: a legislator, a people_notes.csv row, or a committee in
+    committee_notes.csv (for what a committee wrote)."""
+    return (
+        {r["committee"]: r.get("short_name") or r["committee"] for r in model_csv("committee_notes.csv")}
+        | {r["id"]: r.get("name") or r["id"] for r in model_csv("people/people_notes.csv")}
+        | {p["id"]: p["name"] for p in legislature("people")}
+    )
+
+
 def manifest_by_path():
     """Latest manifest entry per path."""
     m = {}

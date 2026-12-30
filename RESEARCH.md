@@ -87,7 +87,7 @@ erDiagram
     COMMITTEE { file json "analysis/data/legislature/committees.json" }
     COMMITTEE_MEMBERSHIP { file json "analysis/data/legislature/committee_memberships.json" }
     COMMITTEE_NOTE { file csv "analysis/committee_notes.csv, by hand: a committee with a page" }
-    QUOTE { file jsonl "analysis/people/quotes_all.jsonl" }
+    QUOTE { file jsonl "analysis/people/quotes_all.jsonl, by hand: person, mechanisms, bills" }
     VISUAL { file json "analysis/visuals/*.json" }
     GUIDE { file md "analysis/guides/*.md" }
 
@@ -125,7 +125,8 @@ erDiagram
     POSITION }o--|{ MECHANISM : on
     POSITION }o--o| BILL : about
     POSITION }o--o| PROPOSAL : about
-    PERSON ||--o{ QUOTE : said
+    PERSON |o--o{ QUOTE : "said (or a legislator or committee)"
+    QUOTE }o--o{ MECHANISM : on
     LEGISLATOR |o--o| PERSON : "same id"
     LEGISLATOR ||--|{ LEGISLATIVE_MEMBERSHIP : "serves as"
     LEGISLATOR ||--o{ COMMITTEE_MEMBERSHIP : "sits on"
@@ -147,7 +148,7 @@ A generated file comes from the Legislature's API and is never edited; a `_notes
 by id, and never repeats one of its fields. Generated: `people`, both memberships, `committees`, `bills` (with
 sponsors, votes and the session inside each session's file) and `testimony`. By hand: the `_notes` files, `quotes`,
 `positions` and `organizations`. Built so far: `people`, both memberships, `committees`, `bills`, `people_notes`,
-`committee_notes` and `bill_notes`. The PR that builds another part moves it to the diagram above.
+`committee_notes`, `bill_notes` and `quotes`. The PR that builds another part moves it to the diagram above.
 
 ```mermaid
 erDiagram
@@ -169,6 +170,7 @@ erDiagram
     bills ||--o| bill_notes : has
     bills |o--o{ positions : "is the subject of"
     bills }o--o{ quotes : "is named in"
+    committees |o--o{ quotes : wrote
     bills ||--o{ testimony : receives
     organizations ||--o{ testimony : gives
 ```
@@ -182,7 +184,7 @@ formula, Measures 5 and 50). They keep their three sections and grow slowly. An 
 a part page covers one piece in depth and names its overview in `parent`, at most two levels. A run adds to the page
 that covers its subject and starts a new one only when `fos-work-issue`'s "Which page" tests are met
 (`adr/20261213-2348-overview-and-part-topic-pages.md`). **People profiles are evidence,
-organized by person**: what someone has said and done, dated and cited, with their quotes in `quotes_all.jsonl`.
+organized by person**: what someone has said and done, dated and cited, with their quotes in `quotes_all.jsonl` and nowhere else.
 Facts live in one place: a fact lands in a topic, profile or data table first, and a position, proposal or answer
 cites the same source.
 
@@ -233,6 +235,21 @@ agencies' bills) where each entry records its reason.
 - `school_funding` is `yes` or `no`: whether the tracker counts it as a school funding bill. A bill with no note counts if
   its summary names the State School Fund.
 - A note holds nothing the generated file says, such as a title, sponsor or status; `make check` fails on another column.
+
+### `quotes_all.jsonl`
+
+`person, role, date, quote, context, cite, confidence, mechanisms, bills`
+
+One line per quote, in `analysis/people/`. Someone's exact words are kept here only: people, topic and bill pages and `/quotes/` show
+them from this file.
+
+- `person` is a `people_notes.csv` id or a legislator's in `people.json`, or the code of a committee in
+  `committee_notes.csv` for what a committee wrote. `make check` fails on any other. `role` is what they were at the time.
+- `mechanisms` is a list of ids from `mechanisms.csv`, always there and empty (`[]`) when the words aren't about one. It puts
+  the quote on those topics' pages. Tag what the words are about, whoever said them.
+- `bills` is optional (RUNBOOK, "Bill status").
+- `context` says where it was said and what about, and stands alone: no "same event" or "see above", since pages show
+  quotes in different orders. The date has its own field, so leave it out.
 
 ### `positions.csv`
 
@@ -357,8 +374,8 @@ issues to it in the order they should run, and agents take the first free one.
 |---|---|---|
 | Start here (the home page) | `analysis/START.md` | A landing page with no figures: the guides first, then the main topics and what's new |
 | Guides (`/guides/`) | `analysis/guides/*.md`, placing each linked topic's `summary` | Walk a new reader through how the parts fit, step by step, each step linked to the topic with its evidence |
-| Topics | `analysis/topics/*.md`, plus the `positions.csv`, `proposals.csv` and `bill_notes.csv` rows on each page's `mechanisms` | The evidence on one subject, and the dated stances, proposals and bills on it |
-| Who decides (`/people/`), with a page for every legislator since 2023 and everyone else with a role | `people_notes.csv`, `analysis/data/legislature/*.json`, `analysis/data/bills/`, `positions.csv`, `proposals.csv`, `analysis/people/*.md` | Roles, seats and committees, plus each person's dated stances, the proposals they made, the bills they sponsored and how they voted |
+| Topics | `analysis/topics/*.md`, plus the `positions.csv`, `proposals.csv`, `quotes_all.jsonl` and `bill_notes.csv` rows on each page's `mechanisms` | The evidence on one subject, and the dated stances, proposals, quotes and bills on it |
+| Who decides (`/people/`), with a page for every legislator since 2023 and everyone else with a role | `people_notes.csv`, `analysis/data/legislature/*.json`, `analysis/data/bills/`, `positions.csv`, `proposals.csv`, `quotes_all.jsonl`, `analysis/people/*.md` | Roles, seats and committees, plus each person's dated stances, their quotes, the proposals they made, the bills they sponsored and how they voted |
 | Committees (`/committees/`), each with its own page | `committee_notes.csv`, `analysis/data/legislature/*.json`, `analysis/data/bills/` | What the committee does, who sits on it and the education bills sent to it |
 | What they've said, The numbers, Timeline, Glossary, Sources | as named | Reference |
 | Charts and diagrams (`/visuals/`), each with its own page | `analysis/visuals/*.json` | Show a comparison or a flow at a glance, embedded in any page; each visual's page gives its text version, notes and sources |

@@ -96,6 +96,11 @@ const STATES = [
     (p) => p.locator("[aria-labelledby=bills] summary").click(),
   ],
   [
+    "/topics/reserves/",
+    "a topic's quotes, all shown",
+    (p) => p.locator("[aria-labelledby=quotes] summary").click(),
+  ],
+  [
     "/people/",
     "who decides, a committee's other members",
     (p) =>

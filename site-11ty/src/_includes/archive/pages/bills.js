@@ -42,6 +42,7 @@ import {
 } from "../bills.js";
 import { formatApAnyDate, formatApDate, truncate } from "../format.js";
 import { Page } from "../page.js";
+import { renderQuotes } from "./quotes.js";
 
 const ALERTS = "https://www.oregonlegislature.gov/citizen_engagement/Pages/e-Subscribe.aspx";
 
@@ -472,23 +473,6 @@ function renderPositions(p, id) {
   return li.length ? p.render(li.join("\n"), "positions.csv") : "";
 }
 
-// Quotes tagged with the bill: its number alone can't say which session's bill a speaker means
-function renderQuotes(p, id) {
-  const { quotes, people } = p.ctx;
-  const li = quotes
-    .filter((q) => q.bills?.includes(id))
-    .map((q) => {
-      const person = people.find((x) => x.name === q.person);
-      const who = person ? `[[${person.id}]]` : escapeHtml(q.person);
-      const line = p.render(
-        `${who}, ${formatApAnyDate(q.date)}. ${escapeHtml(q.context)} ${q.cite}`,
-        "people/quotes_all.jsonl",
-      );
-      return `<li><blockquote>“${escapeHtml(q.quote)}”</blockquote>${line.replace("<p>", '<p class="who">')}</li>`;
-    });
-  return li.length ? `<ul class="bill-quotes">${li.join("")}</ul>` : "";
-}
-
 function renderRelated(p, t, id, related) {
   const bills = t.groups.flatMap((g) => g.bills);
   const rows = related.map((n) => {
@@ -553,12 +537,14 @@ function buildBillPage(t, b) {
   const again = canVoteAgain(b, t.over, t.stages);
   const stopped = b.status === "stopped" && !again;
   const summary = `${p.linkMentions(`<p>${escapeHtml(b.catch_line)}</p>`)}<p class="box-note bill-after">Written by the Legislature's staff, not the sponsors.${stopped ? " It describes what the bill would have done: it didn't become law." : ""}</p>`;
+  // quotes tagged with the bill: its number alone can't say which session's bill a speaker means
+  const quotes = ctx.quotes.filter((q) => q.bills?.includes(id));
   const sections = [
     [text && SUMMARY, summary],
     [`What the bill ${stopped ? "would have done" : "does"}`, text ? p.render(text.detail, `bills/${id}.md`) : ""],
     ["Topics it touches", renderTopics(p, mechs)],
     ["Sponsors", renderSponsors(p, session, b.sponsors)],
-    ["What they've said", renderQuotes(p, id)],
+    ["What they've said", renderQuotes(p, quotes)],
     ["Positions on record", renderPositions(p, id)],
     ["What has happened", renderActions(t, b)],
     ["Committee votes", renderVotes(p, session, b.committee_votes)],
