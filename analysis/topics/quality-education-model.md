@@ -403,8 +403,8 @@ The archived documents leave three things open:
 - **Hearings and issues raised.** The Senate Committee on Education met on it Feb. 10 and Feb. 12, 2026; issues
   discussed included the credibility of the current and proposed systems, the interval between cost model studies,
   current sufficiency and district deficits, and the dedication of those who have served as Quality Education
-  Commissioners [SRC:legislature/olis/2026R1/313691_sb1555-staff-measure-summary.pdf p.1]. Hearing testimony and
-  recordings aren't archived.
+  Commissioners [SRC:legislature/olis/2026R1/313691_sb1555-staff-measure-summary.pdf p.1]. Hearing recordings
+  aren't archived.
 - **Where the record shows it stopped.** The Legislature's bill-tracking site, as archived on Nov. 21, 2026,
   lists the bill's current location as the Senate Committee on Education, with no chapter number (an enacted bill
   gets one) [SRC:legislature/bills/2026R1_SB1555_overview.html]. The Oregon Department of Education's summary of

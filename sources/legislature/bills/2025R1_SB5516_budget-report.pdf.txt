@@ -1,0 +1,479 @@
+83rd Oregon Legislative Assembly – 2025 Regular Session
+
+SB 5516 A BUDGET REPORT and MEASURE SUMMARY
+
+Carrier: Rep. Ruiz
+
+Joint Committee On Ways and Means
+Action Date:
+Action:
+House Vote
+Yeas:
+Exc:
+Senate Vote
+Yeas:
+Exc:
+Prepared By:
+Reviewed By:
+
+05/30/25
+Do Pass the A-Eng bill.
+11 - Bowman, Breese-Iverson, Cate, Drazan, Gomberg, Levy E, Owens, Ruiz, Sanchez, Smith G, Valderrama
+1 - Evans
+10 - Anderson, Bonham, Broadman, Frederick, Lieber, Manning Jr, McLane, President Wagner, Smith DB, Sollman
+2 - Campos, Girod
+Ben DeYoung, Department of Administrative Services
+Wendy Gibson, Legislative Fiscal Office
+
+Department of Education – State School Fund
+2025-27
+
+This summary has not been adopted or officially endorsed by action of the committee.
+
+SB 5516 A
+1 of 5
+
+Budget Summary*
+2023-25 Legislatively
+Approved Budget (1)
+
+Committee Change from 2023-25 Leg.
+Approved
+
+2025-27 Committee
+Recommendation
+
+2025-27 Current Service Level
+
+% Change
+
+$ Change
+
+General Fund
+Lottery Funds
+Other Funds Limited
+Total
+
+9,850,229,757
+625,259,443
+
+$
+$
+
+1,113,589,418
+(13,478,420)
+
+12.7%
+
+9,860,133,424
+625,259,443
+
+$
+$
+
+$
+
+874,049,823
+
+$
+
+883,953,490
+
+$
+
+59,331,692
+
+7.2%
+
+$
+
+11,359,442,690
+
+$
+
+11,359,442,690
+
+$
+
+1,159,442,690
+
+11.4%
+
+8,736,640,339
+638,737,863
+
+$
+$
+
+$
+
+824,621,798
+
+$
+
+10,200,000,000
+
+$
+$
+
+(2.1%)
+
+Position Summary
+Authorized Positions
+Full-time Equivalent (FTE) positions
+(1)
+
+*
+
+0
+
+0
+
+0
+
+0
+
+0.00
+
+0.00
+
+0.00
+
+0.00
+
+Includes adjustments through January 2025
+
+Excludes Capital Construction expenditures
+
+Summary of Revenue Changes
+The State School Fund (SSF) is the primary funding source for the general operations of school districts and education service districts (ESDs)
+that serve more than 545,000 Oregon students from kindergarten through grade twelve. State resources for SSF include state General Fund,
+Lottery Funds, Corporate Activity Tax (CAT) revenues from the Fund for Student Success, Marijuana Tax revenues, and a small amount of State
+Timber Tax revenues.
+The state resources in this bill are combined with certain local revenues and distributed to Oregon school districts and ESDs through the
+equalization formula, which is detailed in ORS 327.013. The equalization formula or “School Formula” revenue is available for general school
+operations and does not include bond revenue or categorical aid. Funding is allocated to districts and ESDs on a per-pupil basis, weighted for
+certain student and district characteristics, and accounting for local revenues. Local revenues (primarily from property taxes) are not reflected
+in the state budget but are expected to provide $5.6 billion in the 2025-27 biennium, as estimated by the Legislative Revenue Office. This local
+revenue portion remains with the districts where it is collected but is considered a part of the School Formula revenue for distribution
+purposes. Local revenue also includes distributions from the Common School Fund, which is managed by the State Land Board. Combined with
+state resources of $11.4 billion, total formula resources are expected to be more than $16.7 billion for the 2025-27 biennium, a $1.6 billion, or
+a 10.5% increase over the 2023-25 biennium. In addition to the formula distributions, there are $235.2 million in carveouts for specific uses.
+
+SB 5516 A
+2 of 5
+
+Summary of Education Subcommittee Action
+The Subcommittee recommended a total state funding level of $11,359,442,690, including $9,850,229,757 General Fund, $625,259,443 Lottery
+Funds, and $883,953,490 Other Funds expenditure limitation. The Other Funds are comprised of $839,625,392 in resources transferred from
+the Fund for Student Success, $43,568,275 Marijuana tax revenues, and $759,823 State Timber Tax revenues.
+•
+
+The Subcommittee recommended budget for SSF is equal to the 2025-27 current service level (CSL) budget on a total funds basis. The
+CSL budget represents an 11.4% increase from the 2023-25 legislatively approved budget. The CSL budget includes adjustments from
+the 2023-25 budget to account for increases in the Oregon Department of Education (ODE) compensation model, which reflects
+changes in Public Employees Retirement System rates, health insurance costs, and other benefits such as Paid Leave Oregon, as well as
+salaries. The CSL budget also includes standard inflationary adjustments to services and supplies, accounts for changes in projected
+caseload, and reflects projected changes in local revenues and carveouts.
+
+•
+
+Additionally, proposed changes were included in the 2025-27 CSL calculation, including: (1) assuming a 49/51% funding split between
+the first and second years of a biennium and basing future cost changes on the higher year of the split; (2) updating local revenue
+estimates to recognize revenue fluctuations between the first and second years of a biennium; and (3) updating ODE’s compensation
+model to incorporate fluctuations based on the last 10 years of actual data on compensation.
+
+The Subcommittee recommended the following package:
+ Package 801: LFO Analyst Adjustments. This package increases Other Funds expenditure limitation by $9.9 million and reduces General
+Fund by an equivalent amount. The change reflects the most current Marijuana Tax and Corporate Activity Tax revenue projection for
+SSF from the Office of Economic Analysis according to the May 2025 forecast.
+The Subcommittee also recommended net zero changes to SSF carve outs. The changes included:
+o A reduction to the carve out for the Oregon Youth Challenge Program by $0.5 million to align with the 2025-27 CSL for the
+program.
+o An increase for the costs of educating children in day and residential treatment programs by $15.8 million as a mandated
+caseload action to reflect the most recent caseload forecast for the programs.
+o A reduction to the menstrual products carve out by $3.0 million to better align with current expenditures for the program.
+o A reduction in the transfer to the Educator Advancement Fund (EAF) by $13.9 million to offset total carve out increases. EAF
+expenditures will not be impacted as the fund has a sufficient beginning balance.
+
+SB 5516 A
+3 of 5
+
+With these adjustments, the carve out amount for programs funded from the state contribution to SSF are as follows:
+
+2025-27 SSF Carveouts
+CARVEOUTS
+
+ORS
+
+Charter School Closure
+School Safety and Emergency Management
+School Facilities Office
+Pediatric Nursing Facilities
+High Cost Disability
+Educator Advancement Council (SSF share)
+Educator Advancement Council (SD/ESD shares)
+English Language Learners
+10th Grade Assessment
+Talented and Gifted
+Speech Pathologist
+Healthy Schools Facilities Fund
+Menstrual Products
+Small School Supplement
+Youth Challenge Program
+Hospital/Residential Care
+Local Option Equalization
+Oregon Digital Learning
+
+327.008(3)
+327.008(7)
+327.008(8)
+327.008(9)
+327.008(10)
+327.008(11)(a)
+327.008(11)(b)
+327.008(12)
+327.008(13)
+327.008(14)
+327.008(15)
+327.008(16)
+327.008(17)
+327.008(18)
+327.008(19)
+327.008(1)(d), 343.243
+327.008(1)(d), 327.339
+Senate Bill 5516
+
+TOTAL
+
+AMOUNT
+412,406
+3,000,000
+10,000,000
+2,124,448
+110,000,000
+6,794,711
+24,013,226
+12,500,000
+968,000
+350,000
+150,000
+2,000,000
+2,595,000
+5,000,000
+4,906,249
+44,827,044
+4,000,000
+1,600,000
+$ 235,241,084
+
+Summary of Performance Measure Action
+There are no Key Performance Measures for the State School Fund.
+
+SB 5516 A
+4 of 5
+
+DETAIL OF JOINT COMMITTEE ON WAYS AND MEANS ACTION
+Oregon Department of Education
+Ben DeYoung -- 503-931-6249
+OTHER FUNDS
+GENERAL
+FUND
+
+DESCRIPTION
+2023-25 Legislatively Approved Budget at Jan 2025 *
+2025-27 Current Service Level (CSL)*
+
+$ 8,736,640,339
+$ 9,860,133,424
+
+SUBCOMMITTEE ADJUSTMENTS (from CSL)
+SCR 070 - School Funding
+Package 801: LFO Analyst Adjustments
+Special Payments
+
+LOTTERY
+FUNDS
+
+LIMITED
+
+FEDERAL FUNDS
+
+NONLIMITED
+
+LIMITED
+
+TOTAL
+ALL
+FUNDS
+
+NONLIMITED
+
+POS
+
+$
+$
+
+638,737,863
+625,259,443
+
+$
+$
+
+824,621,798
+874,049,823
+
+$
+$
+
+-
+
+$
+$
+
+-
+
+$
+$
+
+-
+
+$
+$
+
+10,200,000,000
+11,359,442,690
+
+$
+
+(9,903,667) $
+
+-
+
+$
+
+9,903,667
+
+$
+
+-
+
+$
+
+-
+
+$
+
+-
+
+$
+
+-
+
+TOTAL ADJUSTMENTS
+
+$
+
+(9,903,667) $
+
+-
+
+$
+
+9,903,667
+
+$
+
+-
+
+$
+
+-
+
+$
+
+-
+
+$
+
+SUBCOMMITTEE RECOMMENDATION *
+
+$ 9,850,229,757
+
+625,259,443
+
+$
+
+883,953,490
+
+$
+
+-
+
+$
+
+-
+
+$
+
+-
+
+$
+
+% Change from 2023-25 Leg Approved Budget
+% Change from 2025-27 Current Service Level
+
+12.7%
+(0.1%)
+
+$
+
+(2.1%)
+0.0%
+
+7.2%
+1.1%
+
+0.0%
+0.0%
+
+0.0%
+0.0%
+
+0.0%
+0.0%
+
+FTE
+0
+0
+
+0.00
+0.00
+
+-
+
+0
+
+0.00
+
+11,359,442,690
+
+0
+
+0.00
+
+11.4%
+0.0%
+
+0.0%
+0.0%
+
+0.0%
+0.0%
+
+*Excludes Capital Construction Expenditures
+
+SB 5516 A
+5 of 5
+
+
