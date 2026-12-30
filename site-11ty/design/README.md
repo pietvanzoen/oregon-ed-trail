@@ -106,13 +106,14 @@ dated list (tentative and expected items get a dashed left edge).
 Bills tracker (`.bill-*`, `/bills/`; `adr/20261226-1256-bills-tracker-pages.md`): the sessions page has a card per session, newest
 first: its name (link), length, numbers at 28px Deep blue over a Muted label, each beside its step's icon in a 40px Blue ring
 (Muted for vetoed and died), and a link to its school funding bills. A session with no bills yet has a card with its start date, and a page of plain cards: what the list will show, key dates and the earlier sessions. A session's list opens with those
-same numbers, then the search box (search icon inside, except on the narrowest phones), the filters and a card per step, those furthest along first (law first once the session is over). Bills by step, the side card,
-counts the steps of the How a bill becomes law diagram: a 28px Blue ring with its icon, the name as an underlined link and the number of bills; a step with none
+same numbers, then the search box (search icon inside, except on the narrowest phones), a menu of the committees bills were sent to and the legislators who sponsored them, one choice at a time, each with how many (beside the search box, or under it when there's no room; legislators are last name first, only here), the filters and a card per step, those furthest along first (law first once the session is over). Bills by step, the side card,
+counts the steps of the How a bill becomes law diagram, with Ways and Means apart: a 28px Blue ring with its icon, the name as an underlined link and the number of bills; a step with none
 is Muted, not a link, with a 12px ring. In Muted under them: Past the deadline and Died or vetoed, where bills leave the route during a session. Once the Legislature
 adjourns, each bill that died counts at the step where it did, or under Died or vetoed while another bill still waits at that step. A filter hides the steps with no match.
 When the columns stack, the card is a closed row above the list. A row is the number (link), grey topic tags, the
 summary at 17px, a Muted line of sponsors (up to three chief sponsors with party, "and 2 more" with their parties, then the
-number of other sponsors; left out on topic, person and committee pages), a Muted line of facts and the four steps (Committee, first chamber, second chamber, Governor). A step's mark
+number of other sponsors; left out on topic, person and committee pages), a Muted line of facts and the four steps (Committee, first chamber, second chamber, Governor). A bill sent to Ways and Means gets a fifth, before the chamber
+that sent it votes; on a bill no other committee sent on, such as a budget bill, it takes Committee's place. A step's mark
 says its state by shape as well as colour, with the state in words for screen readers: Blue circle with a tick (done), thick
 Deep blue ring (now here), Muted square with a bar (died, voted down or vetoed here), white square with an exclamation mark (past the
 deadline) and an empty circle (not reached). A bill both chambers passed in versions they never agreed on has three ticks and no stop
@@ -148,8 +149,9 @@ topic file's front matter `summary`; **Our analysis** card (the `## Analysis` se
 "Our interpretation, not a source"); **What the documents say** card; the generated **Positions on record**, **What they've said** (three quotes, newest first, then "Show all N") and **Bills** (ten, the last to move first, then "See N more bills"; all of them print) cards, when the topic's `mechanisms` have rows; **Our calculations** (`## Derived figures`)
 as tiles when there are at most 4 rows with short values, otherwise a plain table in the card. Side column: "On this
 page", "Related pages" (backlinks, each with its kind's icon, see Icons) and "Terms on this page" (every `glossary.csv` row the page uses, each linking
-to its term page with a preview card; past 10, the rest behind "See N more") cards; on phones, "On this page" goes
-above the article and the other two below it. A topic without a `summary` shows no In short card.
+to its term page with a preview card; past 10, the rest behind "See N more") cards; on phones, "On this page" is a closed row
+above the article and the other two go below it. The box is the same on every page that has one: topics, guides, tools and the Sources, Timeline and What's new lists
+from two sections, people and committees from three, bills from five. "In short" counts; the Legislature's summary doesn't when it opens a bill's page (`TOC_FROM`, `finish.js`). A topic without a `summary` shows no In short card.
 
 Term page (`/glossary/<slug>/`, often where a search lands): title, the cited definition, then a **Read more** card
 (`.readmore`, blue left border): the term's main topic page (the first of its `glossary.csv` `topics`) with that

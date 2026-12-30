@@ -26,10 +26,13 @@ Eleventy builds every page from the archive's own files: `analysis/` and `source
 - `src/_includes/layout.js` is the frame of every page: masthead, search panel, footer, preview card, page metadata (title and description from a file's front matter, or set or built in `src/_includes/archive/`)
   and Umami analytics. `src/*.11ty.js` are the templates; `src/assets/` the CSS and scripts. `heading-links.js`, on every page, copies a section's link when its heading's button is clicked; `layout.js` writes the button and links the heading to itself.
   It also points the section's `aria-labelledby` at `<id>-text`, so a script finds a section by its heading's id, not by that attribute.
-- The build fails on a broken internal link, a link to a `#section` its page doesn't have (`findBrokenAnchors`), an unknown `[[id]]` or an indexable page with no meta description or with a title or description another page uses (`eleventy.config.js` reads the built pages and runs the checks in `src/_includes/site-checks.js`), then Pagefind indexes
+- `src/_includes/asset-versions.js` puts a version, made from the file's contents, on every link to `/assets/` and on the scripts that scripts load, so a
+  new page never runs with a saved copy of an old stylesheet or script. Write the plain address (`/assets/site.css`, `./list-core.js`); the build adds the rest, but not `--serve`
+  (`adr/20261230-2030-version-on-asset-addresses.md`).
+- The build fails on a broken internal link, a link or import of a file that isn't in `src/assets/`, a link to a `#section` its page doesn't have (`findBrokenAnchors`), an unknown `[[id]]` or an indexable page with no meta description or with a title or description another page uses (`eleventy.config.js` reads the built pages and runs the checks in `src/_includes/site-checks.js`), then Pagefind indexes
   guide, topic, person, glossary and bill pages for search.
 - The bills tracker is at `/bills/` (`adr/20261226-1256-bills-tracker-pages.md`): `src/_includes/archive/bills.js` works out
-  each bill's step, its four progress marks and "what's next" from `analysis/data/bills/<session>.json`, and
+  each bill's step, its progress marks and "what's next" from `analysis/data/bills/<session>.json`, and
   `src/_includes/archive/pages/bills.js` builds the pages, with the vote explanations in `analysis/data/vote_explanations.json`
   (`renderExplanations`, which matches who filed one to a person by full name). The sessions are at `/bills/`, a session's list at
   `/bills/<year>/` (until its file exists, a page with its dates from `budget_calendar.csv` and any drafts from `bill_drafts.csv`), and a bill at `/bills/<year>/hb-2953/`. Our own text on a funding bill is
@@ -38,7 +41,7 @@ Eleventy builds every page from the archive's own files: `analysis/` and `source
   2027 one, cut its histories at a date and build; don't commit it.
 - People are at `/people/` and committees at `/committees/` (`adr/20261229-1910-one-people-list-and-committee-pages.md`):
   `pages/people.js` and `pages/committees.js`. A sponsor or voter's name is matched to a person by session and label
-  (`findMember` in `bills.js`), which also gives the party they had in that session (`findParty`), `filterVotes` there picks the votes a legislator's page shows for each bill and marks the ones they carried, and `isSentTo` there reads which bills went to a committee from their history.
+  (`findMember` in `bills.js`), which also gives the party they had in that session (`findParty`), `findSponsors` there names the legislators in the bills list's menu (`?sponsor=<person id>` or `?committee=<its page's slug>` in the address makes the choice), `filterVotes` there picks the votes a legislator's page shows for each bill and marks the ones they carried, and `isSentTo` there reads which bills went to a committee from their history.
 - The timeline is listed on `/tools/` but stays at `/timeline/` (`adr/20261227-1030-timeline-listed-under-tools.md`).
 - Calculators are at `/tools/<slug>/` (`adr/20261209-1246-tools-pages-for-calculators.md`): the formula calculator's
   math is `src/assets/ssf-formula.js`, which its page script `calculator.js` and the build check

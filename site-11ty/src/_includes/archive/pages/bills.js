@@ -18,6 +18,7 @@ import {
   findActionIcon,
   findMember,
   findParty,
+  findSponsors,
   formatBillNumber,
   formatDocumentName,
   formatMeeting,
@@ -36,12 +37,14 @@ import {
   isDead,
   isFinished,
   isOver,
+  isSentTo,
   isSentToWaysAndMeans,
   LIST,
   PATH,
   STATUS,
   sortDocuments,
 } from "../bills.js";
+import { formatLastFirst } from "../data.js";
 import { formatApAnyDate, formatApDate, truncate } from "../format.js";
 import { Page } from "../page.js";
 import { renderQuotes } from "./quotes.js";
@@ -68,7 +71,7 @@ const SAY = {
   todo: "not reached",
 };
 const SHOW = { now: "Now here", late: "Past deadline" };
-// The four steps: a tick, a ring, a bar or an exclamation mark in a square says the state, and so does hidden text.
+// The steps: a tick, a ring, a bar or an exclamation mark in a square says the state, and so does hidden text.
 // big: the bill page's, with dates
 function renderTrack({ session, stages }, b, big) {
   const ended = formatPill(b, stages); // "Died", "Voted down" or "Vetoed", for the step where it did
@@ -113,6 +116,7 @@ function renderRow(t, b, mixed) {
     isSentToWaysAndMeans(b) && "ways-means",
     b.recent && "recent",
     b.bill[0] === "H" ? "house" : "senate",
+    ...(mixed ? [] : getPickTags(t, b)),
   ].filter(Boolean);
   const facts = [
     ...(mixed?.facts || []).map((f) => `<span>${escapeHtml(f)}</span>`),
@@ -196,8 +200,43 @@ export function renderBillSearch(rows, noun = "bill", selector = ".bill-row") {
     : "";
 }
 
+// A committee's or legislator's tag on their bills' rows, their value in the list's menu and their part of its address
+function formatCommitteeTag(c) {
+  return `committee=${c.url.split("/").at(-2)}`;
+}
+function formatSponsorTag(person) {
+  return `sponsor=${person.id}`;
+}
+// The committees a bill was sent to and the legislators who sponsored it, as tags
+function getPickTags({ ctx, session }, b) {
+  return [
+    ...ctx.committees.filter((c) => isSentTo(b, c.code)).map(formatCommitteeTag),
+    ...findSponsors(b, session, ctx.people).map(formatSponsorTag),
+  ];
+}
+
+// The menu that picks one committee or one legislator, each with how many of the list's bills it finds
+function renderPickMenu(t, bills) {
+  const tags = bills.flatMap((b) => getPickTags(t, b));
+  const renderOptions = (label, picks) => {
+    const options = picks
+      .map(([tag, name]) => [tag, name, tags.filter((x) => x === tag).length])
+      .filter(([, , n]) => n)
+      .map(([tag, name, n]) => `<option value="${tag}">${escapeHtml(name)} (${n})</option>`);
+    return options.length ? `<optgroup label="${label}">${options.join("")}</optgroup>` : "";
+  };
+  const committees = t.ctx.committees.map((c) => [formatCommitteeTag(c), c.short.replace(/ Committee$/, "")]);
+  const sponsors = t.ctx.people
+    .map((person) => [formatSponsorTag(person), formatLastFirst(person)])
+    .sort(([, a], [, b]) => a.localeCompare(b));
+  const groups = renderOptions("Sent to committee", committees) + renderOptions("Sponsored by", sponsors);
+  return groups
+    ? `<p class="list-filter" data-pagefind-ignore><label for="bill-by">Committee or sponsor</label><select id="bill-by"><option value="">Any</option>${groups}</select></p>`
+    : "";
+}
+
 // The filters that match at least one bill: none changed in the past week once a session is over
-function renderFilters(bills) {
+function renderFilters(t, bills) {
   const FILTERS = [
     ["funding", "School funding", (b) => b.funding],
     ["ways-means", "Went to Ways and Means", isSentToWaysAndMeans],
@@ -212,7 +251,7 @@ function renderFilters(bills) {
         `<li><button type="button" data-filter="${key}" aria-pressed="false">${label} (${n})</button></li>`,
     );
   return (
-    `<div class="bill-filter" hidden>${renderSearchBox("2953")}` +
+    `<div class="bill-filter" hidden><div class="bill-find">${renderSearchBox("2953")}${renderPickMenu(t, bills)}</div>` +
     `<div class="filters quote-filter" role="group" aria-label="Filter bills"><ul>${buttons.join("")}</ul></div><p class="list-filter-n" id="bill-n" aria-live="polite"></p><p class="bill-none" hidden>No bills match. <button type="button" class="btn-2">Clear the search and filters</button></p></div>`
   );
 }
@@ -236,7 +275,7 @@ function buildListPage(t) {
       : "") +
     // how fresh the list is matters at the top only while a bill can still move
     (bills.every(isFinished) ? "" : `<p class="bill-asof">${updated}</p>`) +
-    renderFilters(bills) +
+    renderFilters(t, bills) +
     groups.map((g) => renderGroup(t, p, g)).join("") +
     `<p class="bill-asof">${updated}, from the Legislature's records. <a href="${LIST}#how-h">How bills get on this list</a></p>`;
   Object.assign(p, {
@@ -371,7 +410,7 @@ For each bill you'll see:
 function buildSessionsPage(ctx, sessions, upcoming) {
   const p = new Page(ctx, "tool:bills", LIST, "Oregon education bill tracker");
   const how = p.render(
-    `Each list has every House bill (HB) and Senate bill (SB) sent to the House or Senate education committee or to the Ways and Means Education Subcommittee. We add a few others that matter to schools, and leave out bills only about colleges, universities or other agencies. A bill counts as school funding if its summary names the State School Fund, or if we've marked it as changing school funding or how schools are judged. The “Went to Ways and Means” filter shows every bill sent to the Legislature's budget committee, even if it has since left. It leaves out bills that were due to go there and never did. To find a bill by the number it had as a draft, search for LC and the number, such as LC 779. To find the bills a legislator sponsored, search a session's list for their last name. Each bill's place comes from our reading of its history in the Legislature's records.
+    `Each list has every House bill (HB) and Senate bill (SB) sent to the House or Senate education committee or to the Ways and Means Education Subcommittee. We add a few others that matter to schools, and leave out bills only about colleges, universities or other agencies. A bill counts as school funding if its summary names the State School Fund, or if we've marked it as changing school funding or how schools are judged. The “Went to Ways and Means” filter shows every bill sent to the Legislature's budget committee, even if it has since left. It leaves out bills that were due to go there and never did. The “Committee or sponsor” menu picks the bills sent to one of the [committees we follow](/committees/), counted the same way, or those one legislator sponsored, as a chief sponsor or not. To find a bill by the number it had as a draft, search for LC and the number, such as LC 779. Each bill's place comes from our reading of its history in the Legislature's records.
 
 A short session has fewer bills. In even-numbered years the Legislature can meet for up to 35 days and in odd-numbered years for up to 160, unless two-thirds of each chamber votes for more time [SRC:legislature/constitution/oregon-constitution.html].
 
@@ -542,7 +581,7 @@ function renderStatusBox(p, t, b) {
   const { ctx, session, stages, file } = t;
   const { icon } = STATUS[b.status];
   const where = renderCommitteeNames(p, formatWhere(b, session, stages));
-  // the steps show the committee step as open while a second committee has the bill, so the first one's date goes here
+  // the steps show the committee step as open while a second committee other than Ways and Means has the bill, so the first one's date goes here
   const first =
     b.steps.committee && computeSteps(b, stages)[0].state !== "done"
       ? `<dt>So far</dt><dd>On ${formatApDate(b.steps.committee)}, one committee sent the bill on${b.committee ? `. It then went to the ${renderCommitteeNames(p, b.committee)}` : ""}.</dd>`

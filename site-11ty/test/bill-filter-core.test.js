@@ -6,7 +6,9 @@ import {
   computeGroupView,
   filterBillRows,
   filterPeopleRows,
+  findPick,
   formatBills,
+  formatListQuery,
   formatMatches,
   formatShowAll,
 } from "../src/assets/bill-filter-core.js";
@@ -95,4 +97,17 @@ it("adds up a card's groups, and hides it only when a filter leaves it none", ()
   assert.deepEqual(computeCardView([2, 0, 3], true), { count: 5, hidden: false });
   assert.deepEqual(computeCardView([0, 0], true), { count: 0, hidden: true });
   assert.deepEqual(computeCardView([], false), { count: 0, hidden: false });
+});
+it("puts a linked filter and the menu's choice in the address, and nothing when neither is on", () => {
+  assert.equal(formatListQuery("", ""), "");
+  assert.equal(formatListQuery(undefined, "committee=house-education"), "?committee=house-education");
+  assert.equal(formatListQuery("funding", "sponsor=ruiz"), "?show=funding&sponsor=ruiz");
+});
+it("finds the menu's choice in a shared link, if the list has it", () => {
+  const values = ["", "committee=house-education", "sponsor=dee", "sponsor=ruiz"];
+  assert.equal(findPick("?show=funding&sponsor=ruiz", values), "sponsor=ruiz");
+  assert.equal(findPick("?committee=house-education", values), "committee=house-education");
+  assert.equal(findPick("?sponsor=house-education", values), ""); // the right id under the wrong name
+  assert.equal(findPick("?sponsor=nobody", values), "");
+  assert.equal(findPick("", values), "");
 });

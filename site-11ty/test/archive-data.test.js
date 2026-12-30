@@ -6,6 +6,7 @@ import {
   buildIndex,
   buildPeople,
   findNewestDate,
+  formatLastFirst,
   parseGitLog,
 } from "../src/_includes/archive/data.js";
 import { buildRegistry, sortTopics } from "../src/_includes/archive/entities.js";
@@ -385,4 +386,16 @@ describe("sortTopics", () => {
       "topic:d",
     ]);
   });
+});
+
+it("writes a legislator's last name first, where the Legislature's label puts it", () => {
+  const format = (name, label) => formatLastFirst({ name, seats: label ? [{ label }] : [] });
+  assert.equal(format("Ricki Ruiz", "Rep Ruiz"), "Ruiz, Ricki");
+  assert.equal(format("Julie Fahey", "Rep Speaker Fahey"), "Fahey, Julie");
+  assert.equal(format("Sara Gelser Blouin", "Sen Gelser Blouin"), "Gelser Blouin, Sara");
+  assert.equal(format("David Brock Smith", "Sen Smith DB"), "Smith, David Brock");
+  assert.equal(format("James Manning Jr.", "Sen Manning Jr"), "Manning Jr., James");
+  assert.equal(format("Lesly Muñoz", "Rep Munoz"), "Muñoz, Lesly");
+  assert.equal(format("Courtney Neron Misslin", "Rep Neron"), "Neron Misslin, Courtney");
+  assert.equal(format("Ann Dee", "Rep Fox"), "Ann Dee"); // a label that isn't in the name
 });

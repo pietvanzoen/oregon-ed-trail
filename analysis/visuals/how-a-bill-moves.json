@@ -25,8 +25,8 @@
             },
             {
               "id": "committee-1",
-              "label": "Work session and committee vote",
-              "cite": "[SRC:legislature/process/legislative-glossary_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_1.json]",
+              "label": "Work session and committee vote; some bills then go to Ways and Means",
+              "cite": "[SRC:legislature/process/legislative-glossary_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_1.json] [SRC:fiscal/lfo/2025-10_budget-highlights-2025-27.pdf p.106]",
               "stop": {
                 "label": "Dies if not voted out before the session ends; policy committees face an earlier deadline",
                 "cite": "[SRC:legislature/olis/2025R1/api_2025r1_history_bills_5.json] [SRC:legislature/calendar/2027_session-calendar.pdf p.1] [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1]"
@@ -67,8 +67,8 @@
             },
             {
               "id": "committee-2",
-              "label": "Work session and committee vote",
-              "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_4.json]",
+              "label": "Work session and committee vote; some bills then go to Ways and Means",
+              "cite": "[SRC:legislature/process/how-an-idea-becomes-law_page.html] [SRC:legislature/olis/2025R1/api_2025r1_history_bills_4.json] [SRC:fiscal/lfo/2025-10_budget-highlights-2025-27.pdf p.106]",
               "stop": {
                 "label": "Dies if not voted out before the session ends; policy committees face an earlier deadline",
                 "cite": "[SRC:legislature/olis/2025R1/api_2025r1_history_bills_5.json] [SRC:legislature/calendar/2027_session-calendar.pdf p.1] [SRC:legislature/bills/2025R1_HCR15_enrolled.pdf p.1]"

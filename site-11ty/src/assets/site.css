@@ -239,6 +239,9 @@ th{font-weight:600}
 /* side column */
 .side-box{padding:18px 20px 8px}
 .side-title{font-size:18px;font-weight:600;margin:0 0 6px}
+/* "On this page": an open list beside the page, a closed row above it on phones */
+.toc-closed{display:none}
+@media(max-width:900px){.toc-open{display:none}.toc-closed{display:block}.toc.box::after{display:none}}
 .side-list{list-style:none;padding:0;margin:0 0 8px;font-size:16px}
 .side-list li{margin:0}
 .side-list a{display:inline-block;padding:4px 0}
@@ -470,7 +473,7 @@ table.viz-rows{display:block;margin:0 0 10px;font-size:14px;line-height:1.25}
 .sec-more{font-size:16px;margin:12px 0 0}
 .read-more{margin-top:12px;font-size:16px}
 .read-more summary{cursor:pointer;padding:10px 0;line-height:24px;font-weight:600} /* 44px target; the browser's arrow says it opens here */
-.read-more summary:focus-visible{outline:3px solid var(--ink);background:var(--focus);color:var(--ink)}
+:is(.read-more,.toc,.bill-path) summary:focus-visible{outline:3px solid var(--ink);background:var(--focus);color:var(--ink)}
 
 /* search page */
 .search-page{margin-bottom:12px}
@@ -730,8 +733,8 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 .calc-fn{display:inline-block;min-width:24px;min-height:24px;text-align:center;text-decoration:none;font-weight:700}.calc-note{margin-top:12px}
 .calc-filter,.list-filter{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:20px 0 24px}:is(.calc-filter,.list-filter) label{font-weight:600}
 .list-filter[hidden],.source-list li[hidden],section.box[hidden]{display:none}.list-filter-n{color:var(--muted);font-size:15px}
-:is(.calc-filter,.list-filter) input{font:inherit;width:min(18em,100%);min-height:44px;padding:4px 8px;border:2px solid var(--ink);border-radius:4px;background:var(--white);color:var(--ink)}
-:is(.calc-filter,.list-filter) input:focus-visible{outline:3px solid var(--ink);box-shadow:0 0 0 6px var(--focus)}
+:is(.calc-filter,.list-filter) :is(input,select){font:inherit;width:min(18em,100%);min-height:44px;padding:4px 8px;border:2px solid var(--ink);border-radius:4px;background:var(--white);color:var(--ink)}
+:is(.calc-filter,.list-filter) :is(input,select):focus-visible{outline:3px solid var(--ink);box-shadow:0 0 0 6px var(--focus)}
 .calc-error{margin:0;font-size:15px;font-weight:600;color:#a4262c}
 .calc-error:empty{display:none}
 .calc-field input[aria-invalid]{border-color:#a4262c}
@@ -752,7 +755,7 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 .bill-stats{list-style:none;display:flex;gap:14px 26px;padding:0;margin:0 0 14px}.bill-stats li{display:flex;gap:12px;align-items:center;margin:0;line-height:1.3;color:var(--muted);font-size:16px}@media(max-width:1100px){.bill-stats{flex-wrap:wrap}}@media(max-width:480px){.bill-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:14px}}.bill-stats strong{display:block;white-space:nowrap;font-size:28px;line-height:1.1;color:var(--deep)}
 .bill-stats .bill-dot{flex:none;width:40px;height:40px}.bill-stats .bill-dot .i{width:22px;height:22px}.is-stop .bill-dot{color:var(--muted);border-color:#aeb7bd}
 /* the steps: a side card, or above the list when the columns stack (bills.js moves it, so it stays hidden until then) */
-.bill-path summary{cursor:pointer}.bill-path summary h2{display:inline}.bill-path .bill-path-note{font-size:15px;line-height:1.4;color:var(--muted);margin:8px 0}
+:is(.toc,.bill-path) summary{cursor:pointer}:is(.toc,.bill-path) summary h2{display:inline}.bill-path .bill-path-note{font-size:15px;line-height:1.4;color:var(--muted);margin:8px 0}
 .bill-path.box{padding-bottom:14px}.bill-path.box::after{display:none}.bill-path section{margin-top:14px}.bill-path h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:16px;margin:0 0 4px}.bill-total{font-size:15px;font-weight:400;color:var(--muted)}
 .bill-path.box :is(ol,ul){list-style:none;margin:0;padding:0}
 .bill-path li{position:relative;margin:0}.bill-path li>*{display:grid;grid-template-columns:28px 1fr auto;gap:0 9px;align-items:center;min-height:36px;font-size:16px;line-height:1.3;text-decoration:none}.bill-path li.is-none>*{min-height:26px}
@@ -762,24 +765,27 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 .bill-n{font-size:18px;font-weight:700;color:var(--deep)}:is(.is-none,.is-quiet) :is(.bill-dot,.bill-n),.is-none .bill-step-name,.bill-group.is-quiet .h-icon{color:var(--muted)}.is-none .bill-n{font-size:16px;font-weight:400}
 .is-none .bill-dot{width:12px;height:12px;margin-left:8px;border-color:#aeb7bd}.is-none .bill-dot .i{display:none}.is-quiet .bill-dot{border-color:transparent}
 .bill-path[hidden],.bill-path :is(section,li)[hidden],.bill-row[hidden],.bill-more[hidden]{display:none}
-@media(max-width:900px){.js .bill-path:not(.is-placed){display:none}.bill-path.box{padding-block:4px}.bill-path summary{min-height:44px;line-height:44px}.bill-path details[open]{padding-bottom:10px}.bill-path li:not(.is-none)>*{min-height:44px}}
+@media(max-width:900px){.js .bill-path:not(.is-placed){display:none}:is(.toc,.bill-path).box{padding-block:4px}:is(.toc,.bill-path) summary{min-height:44px;line-height:44px}.bill-path details[open]{padding-bottom:10px}.bill-path li:not(.is-none)>*{min-height:44px}}
 .bill-filter .list-filter{margin:0 0 14px}.bill-q-box{position:relative;width:18em;max-width:100%}.bill-q-box .i{position:absolute;left:12px;top:50%;translate:0 -50%;width:20px;height:20px;color:var(--muted);pointer-events:none}.bill-filter input{width:100%;padding-left:40px}
-@media(max-width:640px){.bill-q-box{width:100%}}@media(max-width:360px){.bill-q-box .i{display:none}.bill-filter input{padding-left:8px}}
+.bill-find{display:flex;flex-wrap:wrap;gap:0 24px}.bill-find select{width:14em}
+@media(max-width:640px){.bill-find .list-filter{width:100%}.bill-q-box,.bill-find select{width:100%}}@media(max-width:360px){.bill-q-box .i{display:none}.bill-filter input{padding-left:8px}}
 .bill-filter input::placeholder{color:var(--muted);font-size:16px;opacity:1}main.grid article .bill-filter ul{max-width:none;margin-bottom:12px}.bill-filter .list-filter-n{margin:0 0 18px}.bill-filter .list-filter-n:empty{margin:0}.bill-none:not([hidden]){display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 24px}.bill-none .btn-2{background:var(--white)}
 .bill-group{scroll-margin-top:12px}.bill-group>h2>.h-text{flex-wrap:wrap}.bill-group .box-note{max-width:46rem}
 .bill-count{background:var(--ground);border-radius:999px;padding:2px 12px;font-size:16px}
 main article .bill-list{list-style:none;padding:0;margin:0;max-width:none}
-.bill-row{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:4px 24px;align-items:start;border-top:1px solid var(--line);padding:16px 0;margin:0}
+.bill-row{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:4px 24px;align-items:start;border-top:1px solid var(--line);padding:16px 0;margin:0}
 .bill-row p{margin:0}.bill-head{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
 .bill-row .bill-sum{font-size:17px;line-height:1.45;margin:2px 0 6px}
 .bill-facts{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:15px;line-height:1.5;color:var(--muted)}
 .bill-next{display:inline-flex;gap:5px;align-items:center;color:var(--deep);font-weight:600}
 main article .bill-more{margin:8px 0 0}
-/* the four steps: ticked, a ring where the bill is, a square where it stopped or passed the deadline, empty ahead */
-main article .bill-track{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);padding:0;margin:4px 0 0;max-width:340px;font-size:13px;--mark:24px}
+/* the steps, four or five: ticked, a ring where the bill is, a square where it stopped or passed the deadline, empty ahead */
+main article .bill-track{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:0;margin:4px 0 0;max-width:340px;font-size:13px;--mark:24px}
 .bill-track li{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;margin:0;text-align:center;line-height:1.25;color:var(--muted)}
-.bill-track li+li::before{content:"";position:absolute;top:calc(var(--mark) / 2 - 1px);right:50%;width:100%;height:2px;background:#aeb7bd}
-.bill-track .is-done+li::before{background:var(--blue)}
+.bill-track li+li::before,.bill-track li:not(:last-child)::after{content:"";position:absolute;top:calc(var(--mark) / 2 - 1px);left:0;width:50%;height:2px;background:#aeb7bd}
+.bill-track li:not(:last-child)::after{left:50%;width:calc(50% + 1px)}.bill-track .is-done+li::before,.bill-track li.is-done:not(:last-child)::after{background:var(--blue)}
+/* a column is never narrower than its longest word, so five names don't run together */
+.bill-track li,.bill-step{min-width:auto}.bill-step{padding:0 2px}
 .bill-mark{position:relative;z-index:1;width:var(--mark);height:var(--mark);display:grid;place-items:center;border:2px solid #768692;border-radius:50%;background:var(--white)}
 .bill-mark svg{width:75%;height:75%;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .is-done .bill-mark{background:var(--blue);border-color:var(--blue)}.is-now .bill-mark{border:calc(var(--mark) * .3) solid var(--deep)}
@@ -797,6 +803,7 @@ main article .quote-list{list-style:none;padding:0;margin:0}.quote-list li{borde
 @media(max-width:760px){.bill-row{grid-template-columns:minmax(0,1fr)}main article .bill-track{margin-top:10px}main article .bill-track.is-big{font-size:14px}
   main article .bill-dl{grid-template-columns:minmax(0,1fr);gap:0}.bill-dl dd{margin-bottom:8px}
   .bill-acts li{grid-template-columns:28px auto minmax(0,1fr)}.bill-acts li>:last-child{grid-column:2/-1}}
+@media(max-width:360px){main article .bill-track:has(li:nth-child(5)){font-size:12px}}
 @media screen{.bill-over{display:none}}
 /* the count stays, so a filtered list says so on paper */
 @media print{.bill-filter :is(.list-filter,.filters,.bill-none),.bill-more{display:none}}

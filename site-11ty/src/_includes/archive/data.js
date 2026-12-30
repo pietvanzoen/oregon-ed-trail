@@ -91,6 +91,14 @@ export function getRank(title) {
 export function getLastName(person) {
   return person.seats.at(-1)?.label.replace(/^(Rep|Sen) (Speaker |President )?/, "") || person.name.split(" ").at(-1);
 }
+// "Gelser Blouin, Sara", for the bills list's menu, in order of last name. The Legislature's label says where the last name starts, but
+// leaves out accents, a second last name ("Neron" for Neron Misslin) and the period in "Jr."
+export function formatLastFirst(person) {
+  const strip = (text) => Array.from(text, (c) => c.normalize("NFD")[0]).join("");
+  const last = strip(getLastName(person)).replace(/ (Jr|[A-Z]{1,2})$/, "");
+  const at = strip(person.name).lastIndexOf(` ${last}`);
+  return at < 0 ? person.name : `${person.name.slice(at + 1)}, ${person.name.slice(0, at)}`;
+}
 export function sortByLastName(people) {
   return people.toSorted((a, b) => getLastName(a).localeCompare(getLastName(b)) || a.name.localeCompare(b.name));
 }

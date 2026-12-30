@@ -34,6 +34,15 @@ const STATES = [
       await p.locator(".copy-status:not(:empty)").waitFor(); // copied or not, by the browser's clipboard permission
     },
   ],
+  // closed on phones, not shown on desktop; set rather than clicked
+  [
+    "/people/wright/",
+    "On this page, open",
+    (p) =>
+      p.locator(".toc-closed").evaluate((d) => {
+        d.open = true;
+      }),
+  ],
   ["/people/#senate-h", "a link to a group of legislators", (p) => p.locator("#senate-h").waitFor()],
   ["/topics/formula/", "citation card open", (p) => p.locator("button.cite").first().click()],
   [
@@ -86,6 +95,14 @@ const STATES = [
     async (p) => {
       await p.click(".bill-filter button[data-filter=funding]");
       await p.click(".bill-filter button[data-filter=ways-means]");
+      await p.locator("#bill-n", { hasText: "of" }).waitFor();
+    },
+  ],
+  [
+    BILLS_2025,
+    "bills, one legislator's",
+    async (p) => {
+      await p.selectOption("#bill-by", "sponsor=ruiz");
       await p.locator("#bill-n", { hasText: "of" }).waitFor();
     },
   ],
