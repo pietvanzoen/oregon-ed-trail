@@ -56,6 +56,7 @@ class DeriveElAndPovertyWeights(ArchiveTest):
             "sb401_districts_down": 1.0,
             "sb401_gain_m": 0.4,  # 391,304
             "sb401_loss_m": 0.4,
+            "sb401_gain_share": 2.0,  # 391,304 / 19.8M
             "sb401_outside_m": 0.0,  # no students outside the district pages: 19.8M / 2 = 4,500 x 2,200
             "sb401_floor_m": 0.0,  # both grants are above $0
             "sb401_per_weighted_student": 8609.0,  # 4,500 x 1.913043
@@ -107,6 +108,55 @@ class DeriveElAndPovertyWeights(ArchiveTest):
             "sb401_loss_m": 0.3,  # 281,250
             "sb401_outside_m": 0.0,
             "sb401_floor_m": -0.3,  # formula changes net 0, grant changes net +281,250
+        }
+        assert {k: got[k] for k in want} == want, got
+
+    def test_outside_students_last_year_and_revenue_adjustment(self):
+        """500 more weighted students are funded outside the district pages. A: ADMw 1,100 with 400 in poverty this year,
+        1,200 with 800 last year, so last year counts. B: 1,000, no weights. C ("Lake Oswego SD 7J"): 1,000, no weights,
+        $8.95M local revenue and a -$0.1M adjustment, so $9.05M is subtracted from $9M and its grant is $0.
+        Ratio 2; pot 4,500 x 2 x (1,200 + 1,000 + 1,000 + 500) = $33.3M. Today: A $10.8M, B $9M.
+        SB 401: A's years become 1,200 and 1,400; ratio 33.3M / (4,500 x 3,900) = 1.897436. A 11,953,846 (+1,153,846);
+        B 8,538,462 (-461,538); C's formula falls 461,538 but its grant stays $0."""
+        cols = COLS.rstrip("\n").split(",")
+
+        def row(id_, name, **vals):
+            v = dict.fromkeys(cols, "0")
+            v.update(id=id_, district=name, county="M", source="x", admr_2026_27="1000", admr_2025_26="1000")
+            v.update(admw_2026_27="1000", admw_2025_26="1000", extended_admw="1000", target_per_admw="4500")
+            v.update(vals)
+            return ",".join(v[c] for c in cols) + "\n"
+
+        data = (
+            COLS
+            + row(
+                "1",
+                "Reynolds SD 7",
+                poverty_2026_27="400",
+                poverty_2025_26="800",
+                admw_2026_27="1100",
+                admw_2025_26="1200",
+                extended_admw="1200",
+                ssf_grant="10800000",
+            )
+            + row("2", "Portland SD 1J", ssf_grant="9000000")
+            + row("3", "Lake Oswego SD 7J", local_revenue="8950000", revenue_adjustment="-100000")
+        )
+        self.write("analysis/data/ssf_districts_2026-27.csv", data)
+        self.write(
+            "analysis/data/ssf_statewide_2026-27.csv",
+            "id,value,label,source\ndistrict_pot,33300000,p,x\nfunding_ratio,2,r,x\n",
+        )
+        got = {k: r["value"] for k, r in self.derive("el_and_poverty_weights").items()}
+        want = {
+            "sb401_districts_up": 1.0,
+            "sb401_districts_down": 1.0,
+            "sb401_gain_m": 1.2,  # 1,153,846
+            "sb401_loss_m": 0.5,  # 461,538
+            "sb401_gain_share": 3.5,  # 1,153,846 / 33.3M
+            "sb401_outside_m": 0.2,  # 4,500 x 500 x (2 - 1.897436) = 230,769
+            "sb401_floor_m": -0.5,  # formula changes net 230,769, grant changes net 692,308
+            "sb401_per_weighted_student": 8538.0,  # 4,500 x 1.897436
         }
         assert {k: got[k] for k in want} == want, got
 

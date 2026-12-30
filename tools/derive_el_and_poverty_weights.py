@@ -15,7 +15,7 @@ import collections
 import csv
 import os
 
-from common import ROOT
+from common import ROOT, model_csv
 
 DATA = "data/ssf_districts_2026-27.csv"
 STATE = "data/ssf_statewide_2026-27.csv"
@@ -35,11 +35,8 @@ AIR_EL = 1.682
 EL_SHARES = (0.10, 0.25, 0.45)
 NAMED = {"Reynolds SD 7": "reynolds", "Portland SD 1J": "portland", "Salem-Keizer SD 24J": "salem_keizer"}
 
-rows = list(csv.DictReader(open(os.path.join(ROOT, "analysis", DATA), newline="", encoding="utf-8")))
-state = {
-    r["id"]: float(r["value"])
-    for r in csv.DictReader(open(os.path.join(ROOT, "analysis", STATE), newline="", encoding="utf-8"))
-}
+rows = model_csv(DATA)
+state = {r["id"]: float(r["value"]) for r in model_csv(STATE)}
 f = lambda r, k: float(r[k])
 total = lambda k: sum(f(r, k) for r in rows)
 out = []
@@ -54,7 +51,7 @@ def add(*row):
 
 # --- How much follows each weight, 2026-27 ---------------------------------------------------------------------
 admr, admw = total("admr_2026_27"), total("admw_2026_27")
-el, pov, fnd = total("el_2026_27"), total("poverty_2026_27"), total("foster_nd_2026_27")
+el, pov = total("el_2026_27"), total("poverty_2026_27")
 ratio = state["funding_ratio"]
 IN_Y = f"{DATA}: admr_2026_27, admw_2026_27, el_2026_27, poverty_2026_27"
 add(
@@ -230,12 +227,12 @@ def ext_admw(r, extra):
     return f(r, "extended_admw") + max(cur, prior) - max(f(r, "admw_2026_27"), f(r, "admw_2025_26"))
 
 
-for_gpg_base = state["district_pot"] - total("transportation_grant")
+for_gpg = state["district_pot"] - total("transportation_grant")
+# weighted amount of students ODE funds outside the district pages (issue #367)
+outside = for_gpg / ratio - sum(f(r, "target_per_admw") * f(r, "extended_admw") for r in rows)
 
 
 def run(extra):
-    for_gpg = for_gpg_base
-    outside = for_gpg / ratio - sum(f(r, "target_per_admw") * f(r, "extended_admw") for r in rows)  # #367
     ext = [ext_admw(r, extra) for r in rows]
     new_ratio = for_gpg / (sum(f(r, "target_per_admw") * e for r, e in zip(rows, ext)) + outside)
     grants = []
@@ -245,8 +242,7 @@ def run(extra):
     return new_ratio, ext, grants
 
 
-base_ratio, base_ext, base = run(0.0)
-assert abs(base_ratio - ratio) < 1e-9
+_, base_ext, base = run(0.0)
 assert all(abs(g - f(r, "ssf_grant")) < 1 for r, g in zip(rows, base)), "formula no longer matches ODE's grants"
 new_ratio, new_ext, new = run(SB401_POV - W_POV)
 chg = [n - f(r, "ssf_grant") for r, n in zip(rows, new)]
@@ -298,7 +294,16 @@ add(
     IN_SIM,
     NOTE_SIM,
 )
-outside = for_gpg_base / ratio - sum(f(r, "target_per_admw") * f(r, "extended_admw") for r in rows)
+add(
+    "sb401_gain_share",
+    round(100 * sum(up) / state["district_pot"], 1),
+    "%",
+    "est",
+    "Total added to the grants of districts that gain under SB 401, as a share of the formula's money, 2026-27",
+    "sum of the gains / district_pot",
+    IN_SIM,
+    NOTE_SIM,
+)
 add(
     "sb401_outside_m",
     round(outside * (ratio - new_ratio) / 1e6, 1),
