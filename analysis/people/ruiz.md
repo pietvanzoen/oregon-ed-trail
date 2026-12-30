@@ -2,8 +2,8 @@
 title: >
   Rep. Ricki Ruiz on school funding
 description: >
-  Rep. Ricki Ruiz, the speaker nominee's pick to co-chair the Legislature's budget committee in 2027, led a 2026 effort
-  to replace the state's estimate of what schools need.
+  Rep. Ricki Ruiz, the speaker nominee's pick to co-chair the 2027 budget committee, led a 2026 effort to replace the
+  state's estimate of what schools need.
 ---
 # Rep. Ricki Ruiz
 

@@ -3,7 +3,7 @@ title: >
   Sen. Kate Lieber on school funding
 description: >
   Sen. Kate Lieber, co-chair of the Legislature's budget committee for 2025-27 and 2027-29, on when lawmakers might
-  have used the Education Stability Fund in 2026.
+  have used school reserves in 2026.
 ---
 # Sen. Kate Lieber
 

@@ -2,7 +2,7 @@
 title: >
   Rep. Tawna Sanchez on school funding
 description: >
-  Rep. Tawna Sanchez, co-chair of the Legislature's budget committee for 2025-27: 2025 votes on school bills, and why
+  Rep. Tawna Sanchez, co-chair of the Legislature's budget committee for 2025-27: votes on school bills, and why
   Sanchez saw no reason to use reserves in 2026.
 ---
 # Rep. Tawna Sanchez

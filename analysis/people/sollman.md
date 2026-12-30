@@ -2,8 +2,8 @@
 title: >
   Sen. Janeen Sollman on school funding
 description: >
-  Sen. Janeen Sollman lost a 2026 primary, but two changes Sollman worked on could return in 2027: how the state
-  estimates what schools need, and special education money.
+  Sen. Janeen Sollman lost a 2026 primary, but two changes Sollman worked on could return in 2027: the state's
+  school cost model and special education money.
 ---
 # Sen. Janeen Sollman
 
@@ -16,8 +16,8 @@ Sen. Janeen Sollman lost the May 19, 2026, Democratic primary to Myrna Muñoz [N
   [SRC:legislature/members/ruiz.html], Sollman led the unsuccessful 2026 effort to overhaul the Quality Education Model
   [NEWS:NEWS-20260617-occ-1]. Their bill was Senate Bill 1555 (2026) [NEWS:NEWS-20260121-katu-1]. In June 2026 Sen. Lew
   Frederick, D-District 22 (N/NE Portland) [SRC:legislature/members/frederick.html], who will chair the Senate Education
-  Committee in 2027 [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.1], said Frederick
-  expects significant changes to the model in 2027 [NEWS:NEWS-20260617-occ-1].
+  Committee in 2027 [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.1], expected
+  significant changes to the model in 2027 [NEWS:NEWS-20260617-occ-1].
 - **Special education money.** On Dec. 2, 2026, Sollman submitted LC 1002, a draft bill for the 2027 session, to the
   Senate Interim Committee on Education as meeting material; the draft names no sponsor
   [SRC:legislature/olis/2025I1/2026-12-02_sed_meeting-documents.json]
