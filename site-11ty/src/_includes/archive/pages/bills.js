@@ -42,7 +42,7 @@ import {
   STATUS,
   sortDocuments,
 } from "../bills.js";
-import { sortByLastName } from "../data.js";
+import { formatLastFirst } from "../data.js";
 import { formatApAnyDate, formatApDate, truncate } from "../format.js";
 import { Page } from "../page.js";
 import { renderQuotes } from "./quotes.js";
@@ -216,7 +216,9 @@ function renderPickMenu(t, bills) {
     return options.length ? `<optgroup label="${label}">${options.join("")}</optgroup>` : "";
   };
   const committees = t.ctx.committees.map((c) => [formatCommitteeTag(c), c.short.replace(/ Committee$/, "")]);
-  const sponsors = sortByLastName(t.ctx.people).map((person) => [formatSponsorTag(person), person.name]);
+  const sponsors = t.ctx.people
+    .map((person) => [formatSponsorTag(person), formatLastFirst(person)])
+    .sort(([, a], [, b]) => a.localeCompare(b));
   const groups = renderOptions("Sent to committee", committees) + renderOptions("Sponsored by", sponsors);
   return groups
     ? `<p class="list-filter" data-pagefind-ignore><label for="bill-by">Committee or sponsor</label><select id="bill-by"><option value="">Any</option>${groups}</select></p>`
