@@ -155,7 +155,7 @@ const STATES = [
   ],
   [
     "/people/wright/",
-    "a legislator's floor votes, searched",
+    "a legislator's votes, searched",
     async (p) => {
       await p.fill("#vote-q", "education");
       await p.locator("#vote-n", { hasText: "of" }).waitFor();
@@ -172,7 +172,7 @@ const STATES = [
   ],
   [
     "/people/wright/",
-    "a legislator's floor votes, all shown",
+    "a legislator's votes, all shown",
     (p) =>
       p
         .getByText(/^Show all \d+/)

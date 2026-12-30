@@ -549,23 +549,14 @@ export function buildTrackedBills(billFiles, notes, today) {
     .sort((x, y) => (y.b.last_action?.date || "").localeCompare(x.b.last_action?.date || ""));
 }
 
-// "Voted yes in the House Committee on Education, Feb. 19, 2025", for each committee vote a legislator took on a bill
-const VOTED = { Aye: "Voted yes", Nay: "Voted no" };
-function buildVoteFacts(b, isPerson) {
-  return b.committee_votes.flatMap(({ committee, date, votes }) =>
-    Object.entries(votes)
-      .filter(([, names]) => names.some(isPerson))
-      .map(([kind]) => `${VOTED[kind] || `${kind} from the vote`} in the ${committee}, ${formatApDate(date)}`),
-  );
-}
-// The bills a legislator sponsored: { id, session, b, role, votes }, school funding bills first
+// The bills a legislator sponsored: { id, session, b, role }, school funding bills first
 export function filterSponsoredBills(tracked, person) {
   const role = ({ chief, regular }, isPerson) =>
     (chief.some(isPerson) && "Chief sponsor") || (regular.some(isPerson) && "Sponsor");
   return tracked
     .map((t) => {
       const isPerson = (name) => !!findMember(name, t.session, [person]);
-      return { ...t, role: role(t.b.sponsors, isPerson), votes: buildVoteFacts(t.b, isPerson) };
+      return { ...t, role: role(t.b.sponsors, isPerson) };
     })
     .filter((t) => t.role)
     .sort((x, y) => y.b.funding - x.b.funding);
@@ -576,18 +567,41 @@ export function filterSponsoredBills(tracked, person) {
 function isBillVote({ text }, stages) {
   return ["floor-passed", "floor-failed"].includes(findStage(text, stages)) || /\brepassed bill\b/.test(text);
 }
-// A legislator's last yes or no on each bill with the full House or Senate, or their absence if they never voted:
-// { id, session, b, vote }, school funding bills first, then the newest vote
-export function filterFloorVotes(tracked, person, stages) {
-  const list = tracked.flatMap((t) => {
-    const cast = t.b.floor_votes
-      .filter((v) => isBillVote(v, stages))
-      .flatMap(({ chamber, date, votes }) =>
-        Object.entries(votes)
-          .filter(([, names]) => names.some((name) => findMember(name, t.session, [person])))
-          .map(([kind]) => ({ kind, chamber, date })),
-      );
-    return cast.length ? [{ ...t, vote: cast.findLast((v) => ["Aye", "Nay"].includes(v.kind)) || cast.at(-1) }] : [];
+// The votes a legislator took in these roll calls: { kind, and the roll call's other fields }
+function filterCast(calls, isPerson) {
+  return calls.flatMap(({ votes, ...call }) =>
+    Object.entries(votes)
+      .filter(([, names]) => names.some(isPerson))
+      .map(([kind]) => ({ ...call, kind })),
+  );
+}
+// Whether a legislator carried the bill to a floor vote: "Third reading. Carried by McIntire, Ruiz. Passed." Case
+// matters: a motion is "carried by Voice Vote". tools/olis_bills.py reads the same names, and fails on an unknown one
+function isCarrier({ history }, isPerson) {
+  return history.some(({ chamber, text }) => {
+    const names = text.match(/\bCarried by ([^.]+)\./)?.[1].split(", ") || [];
+    return names.some((name) => isPerson(`${chamber === "H" ? "Rep" : "Sen"} ${name}`));
   });
-  return list.sort((x, y) => y.b.funding - x.b.funding || y.vote.date.localeCompare(x.vote.date));
+}
+// The bills a legislator voted on: { id, session, b, committee, floor, carried }, school funding bills first, then the
+// newest vote. committee: each vote they took in a committee. floor: their last yes or no with the full House or
+// Senate, or their absence if they never voted, or undefined
+export function filterVotes(tracked, person, stages) {
+  const getDate = ({ committee, floor }) => [...committee, floor].reduce((d, v) => (v?.date > d ? v.date : d), "");
+  return tracked
+    .map((t) => {
+      const isPerson = (name) => !!findMember(name, t.session, [person]);
+      const cast = filterCast(
+        t.b.floor_votes.filter((v) => isBillVote(v, stages)),
+        isPerson,
+      );
+      return {
+        ...t,
+        committee: filterCast(t.b.committee_votes, isPerson),
+        floor: cast.findLast((v) => ["Aye", "Nay"].includes(v.kind)) || cast.at(-1),
+        carried: isCarrier(t.b, isPerson),
+      };
+    })
+    .filter((t) => t.committee.length || t.floor)
+    .sort((x, y) => y.b.funding - x.b.funding || getDate(y).localeCompare(getDate(x)));
 }
