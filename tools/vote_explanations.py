@@ -10,7 +10,7 @@ same address (adr/20261230-1958-vote-explanations-from-the-legislatures-page.md)
 
 It reads every session with a file in analysis/data/bills/ each time: a new session can have no explanations yet, so
 only the past ones show that the page still answers as before. It exits non-zero, writing nothing, when the page
-doesn't answer, no session has a row, or a row has something it can't place. Runs daily in the watch-sources Action,
+doesn't answer, a session that had explanations has none, or a row has something it can't place. Runs daily in the watch-sources Action,
 after tools/olis_bills.py, which writes the list of bills.
 """
 
@@ -71,11 +71,13 @@ def parse_rows(page, session):
     return out
 
 
-def build(pages, listed):
-    """The file's rows. pages: {session: the page's answer}; listed: {session: numbers of the bills we follow}."""
+def build(pages, listed, old):
+    """The file's rows. pages: {session: the page's answer}; listed: {session: numbers of the bills we follow}; old: the
+    file's rows as they are."""
     found = {session: parse_rows(page, session) for session, page in pages.items()}
-    if not any(found.values()):
-        raise ValueError("no vote explanations in any session: the Legislature's page has changed")
+    had = {r["bill"].split("-")[0] for r in old}
+    if gone := sorted(s for s, rows in found.items() if s in had and not rows):
+        raise ValueError(f"no vote explanations for {', '.join(gone)}, which had some: has the page changed?")
     return [
         r
         for session in sorted(found)
@@ -90,7 +92,7 @@ def main():
     if os.path.exists(OUT):
         with open(OUT, encoding="utf-8") as f:
             old = json.load(f)
-    rows = build({s: download(list_url(s), AGENT)[0].decode("utf-8") for s in listed}, listed)
+    rows = build({s: download(list_url(s), AGENT)[0].decode("utf-8") for s in listed}, listed, old)
     lines = ",\n".join(json.dumps(r, ensure_ascii=False) for r in rows)  # a row per line, so a diff shows what's new
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(f"[\n{lines}\n]\n")

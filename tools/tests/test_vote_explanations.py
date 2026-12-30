@@ -82,7 +82,7 @@ LISTED = {"2025R1": {"SB1"}, "2027R1": {"SB9", "SB10"}}
 
 class BuildTest(unittest.TestCase):
     def test_keeps_our_bills_by_session_and_date(self):
-        rows = build(PAGES, LISTED)
+        rows = build(PAGES, LISTED, [])
         self.assertEqual(
             [(r["bill"], r["submitter"]) for r in rows],
             [
@@ -92,10 +92,11 @@ class BuildTest(unittest.TestCase):
             ],
         )
 
-    def test_a_new_session_may_have_none_but_not_every_session(self):
-        self.assertEqual(len(build(PAGES | {"2027R1": page()}, LISTED)), 1)
-        with self.assertRaisesRegex(ValueError, "no vote explanations"):
-            build({"2025R1": page(), "2027R1": page()}, LISTED)
+    def test_a_session_may_have_none_unless_it_had_some(self):
+        pages = PAGES | {"2027R1": page()}
+        self.assertEqual(len(build(pages, LISTED, [{"bill": "2025R1-SB1"}])), 1)
+        with self.assertRaisesRegex(ValueError, "2027R1"):
+            build(pages, LISTED, [{"bill": "2025R1-SB1"}, {"bill": "2027R1-SB9"}])
 
 
 class MainTest(unittest.TestCase):

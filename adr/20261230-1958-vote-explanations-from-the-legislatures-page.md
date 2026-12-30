@@ -17,7 +17,8 @@ filings as the page. For 2023 they miss those on five of our bills: HB 2656, SB 
   `watch-sources` after the bills.
 - **A failure doesn't hold up the bills.** It has its own step, file and error line, and the site keeps the last list.
 - **It reads every session we have, each time.** A new session has no explanations at first, which looks the same as a
-  page that changed. Rows for past sessions show that it still answers.
+  page that changed. The run stops if a session
+  that had some now has none.
 - **It names itself without "Mozilla/5.0".** The site answers an agent that starts that way with a table that has no rows.
 - **The bill's page links the document and says nothing about it.** A submitter whose name isn't in `people.json` as
   written shows without a link to a person's page.

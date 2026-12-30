@@ -349,17 +349,24 @@ describe("bill pages: what a bill's records and ours add", () => {
   });
   it("links each vote explanation, by the member's name in that session, and has no section without one", () => {
     const people = [{ id: "wright", name: "Boomer Wright", seats: [{ session: "2025R1", label: "Rep Wright" }] }];
-    const entities = { "person:wright": { title: "Boomer Wright", url: "/people/wright/", lines: [] } };
+    // appointed to the Senate during the session
+    const both = ["Rep Gray", "Sen Gray"].map((label) => ({ session: "2025R1", label }));
+    people.push({ id: "gray", name: "Lou Gray", seats: both });
+    const entities = {
+      "person:gray": { title: "Lou Gray", url: "/people/gray/", lines: [] },
+      "person:wright": { title: "Boomer Wright", url: "/people/wright/", lines: [] },
+    };
     const row = { bill: "2025R1-HB1", date: "2025-04-15", url: "https://x.test/HB%201%20Wright.pdf" };
     const voteExplanations = [
       { ...row, submitter: "Representative Boomer Wright" },
       { ...row, submitter: "Senator Al O'Dee", url: "https://x.test/dee.pdf" }, // no one here by that name
+      { ...row, submitter: "Senator Lou Gray" },
       { ...row, submitter: "Senator Bea Fox", bill: "2023R1-HB1" }, // another session's HB 1
     ];
     const built = build({ ...ctx, quotes: [], people, entities, voteExplanations });
     const p = built["/bills/2025/hb-1/"];
     const list = p.body.split("<h2>Vote explanations</h2>")[1].match(/<ul>.*?<\/ul>/)[0];
-    assert.equal(list.match(/<li>/g).length, 2);
+    assert.equal(list.match(/<li>/g).length, 3);
     assert.ok(
       list.startsWith(
         '<ul><li><a href="/people/wright/" data-card="person:wright">Rep. Boomer Wright</a>: <a href="https://x.test/HB%201%20Wright.pdf">',
@@ -368,7 +375,8 @@ describe("bill pages: what a bill's records and ours add", () => {
     assert.equal(
       list.replace(/<li>/g, "|").replace(/<[^>]+>/g, ""),
       "|Rep. Boomer Wright: Explanation filed April 15, 2025 by Rep. Boomer Wright" +
-        "|Sen. Al O&#39;Dee: Explanation filed April 15, 2025 by Sen. Al O&#39;Dee",
+        "|Sen. Al O&#39;Dee: Explanation filed April 15, 2025 by Sen. Al O&#39;Dee" +
+        "|Sen. Lou Gray: Explanation filed April 15, 2025 by Sen. Lou Gray",
     );
     assert.ok(p.sourceFile.includes("analysis/data/vote_explanations.json"));
     const other = built["/bills/2025/sb-20/"];
