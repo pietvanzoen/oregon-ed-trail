@@ -76,11 +76,13 @@ The 2025 AIR study also estimated how much more districts with English learners 
 results [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.35] [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.36]. By our comparison, the formula's extra is close to that estimate in a
 district with an average share of English learners, and lower in one with many.
 
-For every $100 per student in a district with no English learners, the formula adds $5
-[DER:el_and_poverty_weights/el_formula_uplift_10] where 10% are English learners, and the study's estimate is $5.30
-[DER:el_and_poverty_weights/el_air_uplift_10]. Where 45% are, the formula adds $22.50
-[DER:el_and_poverty_weights/el_formula_uplift_45], and the study's estimate is $26.40
-[DER:el_and_poverty_weights/el_air_uplift_45].
+Extra per student, for every $100 in a district with no English learners:
+
+| English learners | Formula adds | AIR estimate |
+|---|---|---|
+| 10% | $5.00 [DER:el_and_poverty_weights/el_formula_uplift_10] | $5.30 [DER:el_and_poverty_weights/el_air_uplift_10] |
+| 25% | $12.50 [DER:el_and_poverty_weights/el_formula_uplift_25] | $13.90 [DER:el_and_poverty_weights/el_air_uplift_25] |
+| 45% | $22.50 [DER:el_and_poverty_weights/el_formula_uplift_45] | $26.40 [DER:el_and_poverty_weights/el_air_uplift_45] |
 
 ### Oregon uses one flat weight for each group
 
