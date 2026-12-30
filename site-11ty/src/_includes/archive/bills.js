@@ -48,7 +48,7 @@ export const STATUS = {
 };
 
 const WAYS = "Ways and Means";
-// The How a bill becomes law diagram's steps. [heading, note] of a step's group: for bills waiting there, and that died there
+// The How a bill becomes law diagram's steps, with Ways and Means apart. [heading, note] of a step's group: for bills waiting there, and that died there
 function buildChamberSteps(first) {
   return {
     introduced: {
@@ -282,7 +282,7 @@ export function findActionIcon(text, stages) {
   return /^(Governor vetoed|Veto sustained)/.test(text) ? "stop" : ACTION_ICON[findStage(text, stages)];
 }
 
-// Which of the four steps every bill has it is at (4: past them all). A bill a first committee passed is still at the
+// The bill's place among the four steps every bill has (4: past them all). A bill a first committee passed is still at the
 // committee step while a second committee has it
 function findStepAt(b, stages) {
   const s = b.steps;
@@ -294,29 +294,25 @@ function findStepAt(b, stages) {
   const onFloor = b.status === "floor-vote" || (b.status === "stopped" && !isUnassigned(findLastStage(b, stages)));
   return s.committee || onFloor ? 1 : 0;
 }
-const OTHER_COMMITTEE = /\brefer(red)? to (?!(the )?(Committee on )?(Ways and Means|Speaker's desk|President's desk))/i;
-// A bill's first visit to Ways and Means: where its step goes among the four, whether the bill is still there, when it
-// left, and whether no other committee had it first, as with a budget bill
+const MOVES = new Set(["committee-report", "referred", "introduced", "floor-passed", "floor-failed"]);
+// A bill's first visit to Ways and Means; none if it was pulled out before the committee sent it on
 function findWaysAndMeansVisit(b, stages) {
   const [, action] = SENT_TO.JWM;
   const sent = b.history.findIndex((a) => action.test(a.text));
-  if (sent < 0) return null;
-  const { chamber } = b.history[sent];
+  // a committee's report can send the bill there days before the referral has its own entry
+  const from = sent < 0 ? b.history.length : sent;
+  const chamber = b.history[sent]?.chamber || b.chamber;
+  const isHere = isInWaysAndMeans(b) && b.chamber === chamber;
+  const move = b.history.slice(from + 1).find((a) => MOVES.has(findStage(a.text, stages)));
+  const report = move && findStage(move.text, stages) === "committee-report" ? move : null;
+  if (!isHere && !report) return null;
   const isFirst = chamber === b.bill[0];
-  const report = b.history.slice(sent).find((a) => findStage(a.text, stages) === "committee-report");
-  const isOther = (a) =>
-    a.chamber === chamber &&
-    ["introduced", "referred"].includes(findStage(a.text, stages)) &&
-    OTHER_COMMITTEE.test(a.text);
-  return {
-    index: isFirst ? 1 : 2,
-    isHere: isInWaysAndMeans(b) && b.chamber === chamber,
-    left: report?.date,
-    isOnly: isFirst && !b.history.some(isOther),
-  };
+  const isOtherReport = (a) =>
+    a !== report && a.chamber === chamber && findStage(a.text, stages) === "committee-report";
+  return { index: isFirst ? 1 : 2, isHere, left: report?.date, isOnly: isFirst && !b.history.some(isOtherReport) };
 }
-// [{ name, date, state }], state: done, now, stop (stopped here), late (past the deadline here) or todo. Four steps, and
-// one for Ways and Means on a bill sent there, before the vote of the chamber that sent it
+// [{ name, date, state }], state: done, now, stop (stopped here), late (past the deadline here) or todo. Why some
+// bills have a step for Ways and Means: adr/20261230-1957-ways-and-means-is-its-own-step.md
 export function computeSteps(b, stages) {
   const first = b.bill[0];
   const steps = [
@@ -331,6 +327,7 @@ export function computeSteps(b, stages) {
   const between = at === 3 && !isVetoed(b) && (b.status === "stopped" || !isSigned(b));
   const here = between ? "todo" : { stopped: "stop", "past-deadline": "late" }[b.status] || "now";
   const visit = findWaysAndMeansVisit(b, stages);
+  const isWaiting = at === 0 && !visit?.isHere; // at the Committee step
   if (visit) {
     steps.splice(visit.index, 0, { name: WAYS, date: visit.left });
     if (visit.isHere) at = visit.index;
@@ -342,7 +339,7 @@ export function computeSteps(b, stages) {
     const state = isDone ? "done" : i === at ? here : "todo";
     return { name, state, date: (isDone && date) || "" };
   });
-  return visit?.isOnly ? all.slice(1) : all;
+  return visit?.isOnly && !isWaiting ? all.slice(1) : all; // no other committee sent it on, so Committee isn't done
 }
 
 // How a bill that no committee has ended up

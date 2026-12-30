@@ -106,12 +106,12 @@ Bills tracker (`.bill-*`, `/bills/`; `adr/20261226-1256-bills-tracker-pages.md`)
 first: its name (link), length, numbers at 28px Deep blue over a Muted label, each beside its step's icon in a 40px Blue ring
 (Muted for vetoed and died), and a link to its school funding bills. A session with no bills yet has a card with its start date, and a page of plain cards: what the list will show, key dates and the earlier sessions. A session's list opens with those
 same numbers, then the search box (search icon inside, except on the narrowest phones), the filters and a card per step, those furthest along first (law first once the session is over). Bills by step, the side card,
-counts the steps of the How a bill becomes law diagram: a 28px Blue ring with its icon, the name as an underlined link and the number of bills; a step with none
+counts the steps of the How a bill becomes law diagram, with Ways and Means apart: a 28px Blue ring with its icon, the name as an underlined link and the number of bills; a step with none
 is Muted, not a link, with a 12px ring. In Muted under them: Past the deadline and Died or vetoed, where bills leave the route during a session. Once the Legislature
 adjourns, each bill that died counts at the step where it did, or under Died or vetoed while another bill still waits at that step. A filter hides the steps with no match.
 When the columns stack, the card is a closed row above the list. A row is the number (link), grey topic tags, the
 summary at 17px, a Muted line of facts and the four steps (Committee, first chamber, second chamber, Governor). A bill sent to Ways and Means gets a fifth, before the chamber
-that sent it votes; a budget bill no other committee had shows it in place of Committee. A step's mark
+that sent it votes; on a bill no other committee sent on, such as a budget bill, it takes Committee's place. A step's mark
 says its state by shape as well as colour, with the state in words for screen readers: Blue circle with a tick (done), thick
 Deep blue ring (now here), Muted square with a bar (died, voted down or vetoed here), white square with an exclamation mark (past the
 deadline) and an empty circle (not reached). A bill both chambers passed in versions they never agreed on has three ticks and no stop

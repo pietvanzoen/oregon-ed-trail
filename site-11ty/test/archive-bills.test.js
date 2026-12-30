@@ -50,7 +50,7 @@ const stages = buildStages([
   { stage: "second-reading", pattern: "^Second reading" },
   { stage: "introduced", pattern: "^First reading" },
   { stage: "committee-report", pattern: "^Recommendation" },
-  { stage: "referred", pattern: "^Referred to\\b" },
+  { stage: "referred", pattern: "^Referred to\\b|^Motion to (re)?refer\\b.*carried|^Referral to\\b.*rescinded" },
   { stage: "hearing", pattern: "^Public Hearing held" },
   { stage: "conference", pattern: "conferees" },
   { stage: "signed-by-officers", pattern: "^(Speaker|President) signed" },
@@ -181,8 +181,55 @@ describe("computeSteps: a step for Ways and Means, only on a bill sent there", (
   });
   it("is done while a later committee has the bill", () =>
     assert.deepEqual(
-      track({ committee: "House Committee on Rules", steps, history: acts(...sent, "Referred to Rules.") }),
-      ["Committee now", "Ways and Means done", "House todo", "Senate todo", "Governor todo"],
+      track({
+        committee: "House Committee on Rules",
+        steps,
+        history: acts(...sent, "Recommendation: Do pass.", "Motion to rerefer to Committee on Rules carried."),
+      }),
+      ["Committee now", "Ways and Means done 2027-02-04", "House todo", "Senate todo", "Governor todo"],
+    ));
+  it("keeps Committee on a budget bill that goes on to another committee", () =>
+    assert.deepEqual(
+      track({
+        committee: "House Committee on Rules",
+        steps,
+        history: acts("Referred to Ways and Means.", "Recommendation: Do pass.", "Referred to Rules."),
+      }),
+      ["Committee now", "Ways and Means done 2027-02-02", "House todo", "Senate todo", "Governor todo"],
+    ));
+  it("goes when the bill is pulled out before Ways and Means sends it on", () => {
+    const history = acts(...sent, "Referral to Ways and Means rescinded. Referred to Education.");
+    assert.deepEqual(track({ committee: "House Committee on Education", steps, history }), [
+      "Committee now",
+      "House todo",
+      "Senate todo",
+      "Governor todo",
+    ]);
+    // a later committee's report isn't Ways and Means' own
+    const later = [...history, { date: "2027-02-20", chamber: "H", text: "Recommendation: Do pass." }];
+    assert.deepEqual(track({ status: "floor-vote", steps, history: later }), [
+      "Committee done 2027-02-02",
+      "House now",
+      "Senate todo",
+      "Governor todo",
+    ]);
+  });
+  it("takes Committee's place when the first committee never sent the bill on", () =>
+    assert.deepEqual(
+      track({
+        committee: JWM,
+        history: acts("Referred to Education.", "Referred to Ways and Means by order of Speaker."),
+      }),
+      ["Ways and Means now", "House todo", "Senate todo", "Governor todo"],
+    ));
+  it("shows from the report that sends the bill there, before the referral has its own entry", () =>
+    assert.deepEqual(
+      track({
+        committee: JWM,
+        steps,
+        history: acts("Referred to Education.", "Recommendation: Do pass and be referred to Ways and Means."),
+      }),
+      ["Committee done 2027-02-02", "Ways and Means now", "House todo", "Senate todo", "Governor todo"],
     ));
 });
 
