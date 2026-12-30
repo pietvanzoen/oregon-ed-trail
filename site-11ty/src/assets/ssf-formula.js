@@ -27,6 +27,7 @@ export const BASE_TARGET = 4500;
  * @property {{est: string, cur: string, prior: string}} [docs] the address of each source document (the CSV and the worked example's links)
  * @property {string} [date] the estimates' date, as YYYY-MM-DD (the CSV)
  * @property {string} [url] the calculator page's address (the CSV)
+ * @property {string} [povertyCount] "sep" once buildPovertyModel() has switched the poverty count
  */
 /**
  * One district as ODE printed it.
@@ -49,6 +50,9 @@ export const BASE_TARGET = 4500;
  * @property {{cur: number, prior: number}} postgrad post-graduate scholars, each year (weighted at POSTGRAD)
  * @property {number} locale NCES locale code
  * @property {{cur: Record<string, number>, prior: Record<string, number>}} counts students per weight, each year
+ * @property {number} [sep] the department's Students Experiencing Poverty (SEP) count, 2025-26, where it publishes one
+ * @property {{cur: number, prior: number}} [povertyDept] the poverty count the department used, when counts holds SEP
+ * @property {boolean} [censusKept] the SEP count was picked, but this district has none, so it keeps the Census count
  * @property {{cur: {child: number, capped: number}, prior: {child: number, capped: number}}} [iep] special
  *   education child count before the cap, and ODE's count at 11%
  */
@@ -67,6 +71,7 @@ export const BASE_TARGET = 4500;
  * @property {number} ext ODE's extended ADMw
  * @property {number} odeTotal ODE's grant plus local revenue before the cap
  * @property {number} total the new grant plus local revenue before the cap
+ * @property {boolean} [censusKept] as District's
  * @property {Parts["spedCounted"]} spedCounted
  * @property {Parts["added"]} added
  * @property {Parts["admwNew"]} admwNew
@@ -95,11 +100,49 @@ export function countDistrictSped(district, y, cap) {
   return iep ? countSped(iep.child, iep.capped, district.counts[y].sped, cap) : district.counts[y].sped;
 }
 
+// Which count of students in poverty the formula weights (#642): "census", the Census estimate current law uses, or
+// "sep", the department's Students Experiencing Poverty count
+export const POVERTY_COUNTS = ["census", "sep"];
+
+// SEP includes students in foster care, whom the formula counts on a line of their own, so that line's students come off
+// shortcut: the line also holds children in neglected and delinquent facilities, who aren't in SEP's definition; split
+// it if the department ever prints the two apart
+/** @param {number} sep @param {number} fosterNd */
+export function countSep(sep, fosterNd) {
+  return Math.max(0, Math.round((sep - fosterNd) * 100) / 100);
+}
+
+// The model with the poverty count picked: both years' poverty counts become SEP less foster care, and povertyDept keeps
+// the department's. The one SEP year stands in for both. A district with no SEP count keeps the Census count.
+/** @param {Model} model @param {string} count one of POVERTY_COUNTS @returns {Model} */
+export function buildPovertyModel(model, count) {
+  if (count !== "sep") return model;
+  const districts = model.districts.map((d) => {
+    const { sep } = d;
+    if (sep === undefined) return { ...d, censusKept: true };
+    const year = (y) => ({ ...d.counts[y], poverty: countSep(sep, d.counts[y].foster_nd) });
+    return {
+      ...d,
+      povertyDept: { cur: d.counts.cur.poverty, prior: d.counts.prior.poverty },
+      counts: { cur: year("cur"), prior: year("prior") },
+    };
+  });
+  return { ...model, povertyCount: "sep", districts };
+}
+
 // ADMw added to one year's count when the weights (and the special education students counted) change:
 //   added ADMw = for each group, its students × new weight − its students as ODE counted them × ODE's weight
-/** @param {Record<string, number>} students @param {Record<string, number>} odeWeights @param {Record<string, number>} newWeights @param {number} [sped] */
-export function computeAddedAdmw(students, odeWeights, newWeights, sped = students.sped) {
-  return computeSum(KEYS, (k) => (k === "sped" ? sped : students[k]) * newWeights[k] - students[k] * odeWeights[k]);
+// odePoverty: the students in poverty as ODE counted them, when students holds another count
+/** @param {Record<string, number>} students @param {Record<string, number>} odeWeights @param {Record<string, number>} newWeights @param {number} [sped] @param {number} [odePoverty] */
+export function computeAddedAdmw(
+  students,
+  odeWeights,
+  newWeights,
+  sped = students.sped,
+  odePoverty = students.poverty,
+) {
+  const ode = { ...students, poverty: odePoverty };
+  return computeSum(KEYS, (k) => (k === "sped" ? sped : students[k]) * newWeights[k] - ode[k] * odeWeights[k]);
 }
 
 // Extended ADMw = the larger of this year's ADMw and last year's.
@@ -117,7 +160,7 @@ export function computeAddedAdmw(students, odeWeights, newWeights, sped = studen
 export function computeExtendedParts(district, odeWeights, newWeights, cap = LAW_CAP) {
   const year = (y) => {
     const spedCounted = countDistrictSped(district, y, cap);
-    const added = computeAddedAdmw(district.counts[y], odeWeights, newWeights, spedCounted);
+    const added = computeAddedAdmw(district.counts[y], odeWeights, newWeights, spedCounted, district.povertyDept?.[y]);
     return { spedCounted, added, admwNew: district[y] + added };
   };
   const [cur, prior] = [year("cur"), year("prior")];
@@ -144,7 +187,7 @@ export function computeUncappedGrant(district, generalPurposeGrant) {
   return generalPurposeGrant + district.trans - computeLocalBeforeCap(district);
 }
 
-/** @param {District} district @param {number} extAdmw @param {number} fundingRatio @returns {Omit<Row, "spedCounted" | "added" | "admwNew">} */
+/** @param {District} district @param {number} extAdmw @param {number} fundingRatio @returns {Omit<Row, "censusKept" | "spedCounted" | "added" | "admwNew">} */
 export function computeDistrictGrant(district, extAdmw, fundingRatio) {
   const generalPurposeGrant = district.target * extAdmw * fundingRatio;
   const localRevenue = computeLocalBeforeCap(district);
@@ -191,7 +234,13 @@ export function computeResults({ pot, ratio: odeRatio, weights: odeWeights, dist
 
   const rows = districts.map((d, i) => {
     const { spedCounted, added, admwNew } = parts[i];
-    return { ...computeDistrictGrant(d, extAdmw[i], fundingRatio), spedCounted, added, admwNew };
+    return {
+      ...computeDistrictGrant(d, extAdmw[i], fundingRatio),
+      censusKept: d.censusKept,
+      spedCounted,
+      added,
+      admwNew,
+    };
   });
 
   // Formula revenue = General Purpose Grants + transportation grants

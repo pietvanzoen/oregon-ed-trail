@@ -28,6 +28,7 @@ import {
   buildWorkedExample,
   filterVisibleRows,
   formatCapNote,
+  formatPovertyNote,
   formatShare,
   formatSpokenSummary,
   formatSumNote,
@@ -46,9 +47,10 @@ import {
   toModeRows,
 } from "./calculator-view.js";
 import { addDotNotes } from "./dot-notes.js";
-import { computeResults, KEYS, LAW_CAP } from "./ssf-formula.js";
+import { buildPovertyModel, computeResults, KEYS, LAW_CAP } from "./ssf-formula.js";
 
-const model = JSON.parse(document.getElementById("calc-data").textContent);
+// current law's model; update() switches its poverty count
+const lawModel = JSON.parse(document.getElementById("calc-data").textContent);
 // biome-ignore lint/style/useNamingConvention: $ is the usual shorthand for a DOM lookup
 const $ = (id) => document.getElementById(id);
 const heads = [...document.querySelectorAll(".calc-sort")];
@@ -56,9 +58,9 @@ let sort = { key: "name", dir: 1 };
 let said;
 let linkTimer;
 // current law's results, for the side-by-side figures, and each weight's students statewide (2026-27 count)
-const law = computeResults(model, model.weights);
-const bySize = model.districts.map((d) => getSizeGroup(d.admr.cur));
-const byLocale = model.districts.map((d) => getLocaleName(d.locale));
+const law = computeResults(lawModel, lawModel.weights);
+const bySize = lawModel.districts.map((d) => getSizeGroup(d.admr.cur));
+const byLocale = lawModel.districts.map((d) => getLocaleName(d.locale));
 function setTone(el, tone) {
   el.classList.remove("calc-up", "calc-down");
   if (tone) el.classList.add(tone);
@@ -69,7 +71,7 @@ let points = [];
 let drawn;
 function drawChart() {
   const { r } = last;
-  points = buildScatterPoints(r.rows, model.districts);
+  points = buildScatterPoints(r.rows, lawModel.districts);
   const html = `${renderSwarm(points, $("calc-scatter").clientWidth)}<p class="dot-note" hidden></p>`;
   // a tap on the chart blurs a weight box, which reruns update(): keep the open note when nothing changed
   if (html !== drawn) $("calc-scatter").innerHTML = drawn = html;
@@ -78,6 +80,7 @@ addDotNotes($("calc-scatter"), (circle) => renderTip(points[circle.dataset.i]));
 
 // shout: show input errors (on change, not on every keystroke, so a half-typed "0." doesn't flash one)
 function update(shout = false) {
+  const model = buildPovertyModel(lawModel, $("w-poverty_count").value);
   const { weights, invalid } = readWeights(
     Object.fromEntries(KEYS.map((k) => [k, $(`w-${k}`).valueAsNumber])),
     model.weights,
@@ -101,7 +104,15 @@ function update(shout = false) {
   setTone($("w-cap"), c.tone);
   if ($("d-cap") !== document.activeElement) $("d-cap").value = $("w-cap").value;
   setTone($("d-cap"), c.tone);
+  const p = formatPovertyNote(model.districts);
+  $("w-poverty_count-diff").textContent = p.text;
+  setTone($("w-poverty_count-diff"), p.tone);
+  setTone($("w-poverty_count"), p.tone);
+  if ($("d-poverty_count") !== document.activeElement) $("d-poverty_count").value = $("w-poverty_count").value;
+  setTone($("d-poverty_count"), p.tone);
+  $("calc-census").hidden = !model.povertyCount;
   const students = countStudents(model.districts, KEYS, cap);
+  $("w-poverty-n").textContent = Math.round(students.poverty).toLocaleString("en-US");
   for (const k of KEYS) {
     const w = formatWeightNote(weights[k], model.weights[k], students[k]);
     $(`w-${k}-diff`).textContent = w.text;
@@ -115,13 +126,13 @@ function update(shout = false) {
   }
   $("calc-ratio-2").textContent = r.ratio.toFixed(9);
   $("calc-base").textContent = formatUsd(r.weighted);
-  $("calc-chips").innerHTML = buildWeightChips(weights, model.weights, cap);
+  $("calc-chips").innerHTML = buildWeightChips(weights, model.weights, cap, model.povertyCount);
   $("calc-gain").textContent = formatUsd(s.gain);
   $("calc-gain-pct").textContent = formatShare(s.share);
   $("calc-hold").textContent = formatUsd(s.loss);
   $("calc-counts").textContent = `${s.up} more, ${s.down} less`;
   $("calc-none").textContent = s.none;
-  last = { r, s, weights, cap };
+  last = { r, weights, cap, model };
   drawChart();
   setShareStatus("");
   // the address follows the form once typing pauses (Safari throws past 100 replaceState calls in 10 seconds)
@@ -143,7 +154,7 @@ function update(shout = false) {
   const studentRows = buildStudentRows(r.rows, model.districts);
   $("calc-by-student").innerHTML = renderStudentRows(studentRows);
   const compare = renderComparisons(
-    findComparisons(groupings, studentRows, getCandidates(weights, model.weights, cap)),
+    findComparisons(groupings, studentRows, getCandidates(weights, model.weights, cap, model.povertyCount)),
   );
   $("calc-compare").innerHTML = compare;
   $("calc-compare").hidden = !compare;
@@ -173,9 +184,11 @@ function update(shout = false) {
   $("calc-shown").textContent = query.trim() ? `${rows.length} of ${all.length} rows` : "";
 }
 
-// this page's address with the weights and cap in the boxes; without the hash, so a shared link opens at the top
+// this page's address with the weights, cap and poverty count in the boxes; without the hash, so a shared link opens at the top
 function getLink() {
-  return location.pathname + encodeQuery(location.search, last.weights, last.cap, model.weights);
+  const { weights, cap, model } = last;
+  const settings = { weights, cap, povertyCount: model.povertyCount ?? "census" };
+  return location.pathname + encodeQuery(location.search, settings, lawModel.weights);
 }
 function writeLink() {
   clearTimeout(linkTimer);
@@ -210,7 +223,7 @@ $("calc-share").addEventListener("click", async () => {
 
 // the CSV of every step at the weights and cap in the boxes, saved from the page; the status goes to the live region
 $("calc-csv").addEventListener("click", () => {
-  const { weights, cap } = last;
+  const { weights, cap, model } = last;
   const { name, text } = buildCsvFile(model, weights, cap);
   const url = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
   const a = Object.assign(document.createElement("a"), { href: url, download: name });
@@ -257,15 +270,17 @@ addEventListener("keydown", (e) => {
 for (const type of ["pointerleave", "focusout"])
   dockActions.addEventListener(type, () => dockActions.classList.remove("tip-off"));
 $("calc-reset").addEventListener("click", () => {
-  for (const k of KEYS) $(`w-${k}`).value = model.weights[k];
+  for (const k of KEYS) $(`w-${k}`).value = lawModel.weights[k];
   $("w-cap").value = formatCapValue(LAW_CAP);
+  $("w-poverty_count").value = "census";
   update(true);
 });
-// a link's weights and cap fill the form; with no query, keep what the browser restored on back or reload
-const shared = parseQuery(location.search, model.weights);
+// a link's weights, cap and poverty count fill the form; with no query, keep what the browser restored on back or reload
+const shared = parseQuery(location.search, lawModel.weights);
 if (shared) {
   for (const k of KEYS) $(`w-${k}`).value = shared.weights[k];
   $("w-cap").value = formatCapValue(shared.cap);
+  $("w-poverty_count").value = shared.povertyCount;
 }
 update(true);
 // the chart is drawn to the box's width in pixels, so redraw only it, and only when that width changes

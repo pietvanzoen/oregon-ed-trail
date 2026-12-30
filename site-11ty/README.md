@@ -96,6 +96,11 @@ Where a key `k` must reach, in order:
 
 The bullet summary at the end of "Who gains and loses" (`getComparisons()` in `calculator-results.js`, `renderComparisons()` in `calculator-view.js`) names kinds of student by their `buildStudentRows()` rows (each with the shares in districts that get more and less, and the median and average change per student: the average alone can be pulled by a few large changes) and groups of districts by their `buildGroups()` rows. A new kind of student needs its key in `STUDENT_KEYS`, its count in `getStudentCount()` and its names in `STUDENT_NAMES`; a new grouping of districts needs its rows in `getComparisons()`'s `groupings` and its label in `renderGroupLabel()`. A new weight with neither gets no bullet. After changing the selection, the thresholds or the wording, run `node test/calc-compare-review.mjs` to rewrite `test/fixtures/calc-compare-review.txt`, read it, and commit it; `test/calculator-compare-sweep.test.js` fails while it is stale.
 
+The poverty count switch (Census or SEP, #642) isn't a weight: `buildPovertyModel()` in `ssf-formula.js` returns the model with
+each district's poverty count replaced and the department's kept in `povertyDept`, so everything downstream follows the model it's
+given. Its data comes from `tools/parse_sep_counts.py`; the choices behind it are in
+`adr/20261230-2310-sep-poverty-count-in-the-calculator.md`.
+
 The test can't check these: the method page's step text (`calculator-method.js`), the worked example's and students
 table's wording, the golden fixtures in `test/fixtures/golden/` (a frozen copy of the data; re-freeze it and its
 cases together), a changed-weight case for it in `formula-check.js`'s invariant checks, a row in `analysis/updates.csv` and an ADR if the change rests on a reading of the law. Why the

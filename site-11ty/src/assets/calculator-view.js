@@ -11,6 +11,7 @@ import {
   computeCapAdded,
   computeChangeTotal,
   computeLocalCovers,
+  computePovertyAdded,
   computeWeightChange,
   getDirection,
   OUTSIDE_ID,
@@ -27,6 +28,7 @@ import {
 } from "./ssf-formula.js";
 import { renderDotNote } from "./swarm.js";
 
+const CENSUS_MARK = ' <a class="calc-fn" href="#calc-census" aria-label="Census count kept">†</a>';
 const MARK = ' <a class="calc-fn" href="#calc-zero" aria-label="Why $0">*</a>';
 
 export function formatUsd(v) {
@@ -80,12 +82,19 @@ export const LABELS = {
   small: "Small school corrections",
 };
 
-// The weights that differ from current law, as chips
-export function buildWeightChips(weights, law, cap = LAW_CAP) {
+// The poverty counts' names, in the box and the chips
+export const POVERTY_COUNT_LABELS = { census: "Census", sep: "SEP" };
+
+// The weights, poverty count and cap that differ from current law, as chips
+export function buildWeightChips(weights, law, cap = LAW_CAP, povertyCount = "census") {
   const changed = Object.keys(law).filter((k) => Math.abs(weights[k] - law[k]) >= 1e-9);
   const chips = changed.map(
     (k) => `<span class="calc-chip">${LABELS[k]}: ${formatWeight(law[k])} → ${formatWeight(weights[k])}</span>`,
   );
+  if (povertyCount !== "census")
+    chips.push(
+      `<span class="calc-chip">Poverty count: ${POVERTY_COUNT_LABELS.census} → ${POVERTY_COUNT_LABELS[povertyCount]}</span>`,
+    );
   if (cap !== LAW_CAP)
     chips.push(`<span class="calc-chip">Special education cap: ${formatCap(LAW_CAP)} → ${formatCap(cap)}</span>`);
   return chips.join("") || "None: current law";
@@ -150,7 +159,7 @@ export function renderRow(x) {
   const head =
     x.id === OUTSIDE_ID
       ? `<tr class="calc-outside"><th scope="row">${escapeHtml(x.name)}<span class="calc-hint">Held at the department's ${x.ext.toLocaleString("en-US", { maximumFractionDigits: 1 })} weighted students</span></th>`
-      : `<tr><th scope="row"><a href="#one-district-step-by-step" data-ex="${escapeHtml(x.id)}">${escapeHtml(x.name)}</a>${x.ode <= 0 ? MARK : ""}</th>`;
+      : `<tr><th scope="row"><a href="#one-district-step-by-step" data-ex="${escapeHtml(x.id)}">${escapeHtml(x.name)}</a>${x.ode <= 0 ? MARK : ""}${x.censusKept ? CENSUS_MARK : ""}</th>`;
   return `${head}<td>${escapeHtml(x.county)}</td><td>${formatUsd(x.ode)}</td><td>${formatUsd(x.grant)}</td><td${renderToneAttr(x.change)}>${formatSignedUsd(x.change)}</td><td${renderToneAttr(x.perWeighted)}>${formatSignedUsd(x.perWeighted)}</td></tr>`;
 }
 
@@ -244,7 +253,7 @@ export function buildWorkedExample(d, x, ratio, law, lawRatio, docs, deptRatio =
     ...years.map((y) => ({
       name: `added_${y}`,
       label: `Weighted students added, ${year[y]}`,
-      note: "Each group's students times its change in weight",
+      note: "Each group's students times its new weight, less the department's count times current law's",
       law: formatSignedFourPlaces(law.added[y]),
       value: formatSignedFourPlaces(x.added[y]),
       dept: "",
@@ -345,6 +354,15 @@ export function computeAdmwFromCounts(d, y, weights, cap) {
   );
 }
 
+// what a line of the students table counts, after the group's name
+/** @param {District} d @param {string} k */
+function getCountNote(d, k) {
+  if (k === "small") return ", in ADMw";
+  if (k !== "poverty") return "";
+  if (d.censusKept) return ", Census count (no SEP count published)";
+  return d.povertyDept ? ", SEP count less foster care" : "";
+}
+
 // One district's students with extra weight, both years, and the weights in use: resident students, each group, then
 // the ADMw they add up to
 /** @type {(d: District, weights: Record<string, number>, cap?: number) => string} */
@@ -356,7 +374,9 @@ export function renderStudents(d, weights, cap = LAW_CAP) {
       k === "sped"
         ? [countDistrictSped(d, "cur", cap), countDistrictSped(d, "prior", cap)]
         : [d.counts.cur[k], d.counts.prior[k]];
-    const row = line(`${label}${k === "small" ? ", in ADMw" : ""}`, cur, prior, formatWeight(weights[k]));
+    const row = line(`${label}${getCountNote(d, k)}`, cur, prior, formatWeight(weights[k]));
+    if (k === "poverty" && d.povertyDept)
+      return `${row}${line("Poverty, Census count (current law)", d.povertyDept.cur, d.povertyDept.prior, "")}`;
     if (k !== "sped" || !d.iep) return row;
     return `${row}${line("Special education, before the cap", d.iep.cur.child, d.iep.prior.child, "")}`;
   });
@@ -386,6 +406,17 @@ export function formatCapNote(districts, cap) {
     text: `Counts ${Math.round(added).toLocaleString("en-US")} more students in special education in 2026-27`,
     tone: "calc-up",
     added,
+  };
+}
+
+// The poverty count against current law's: students in poverty it adds to the 2026-27 count statewide
+/** @param {District[]} districts from buildPovertyModel() */
+export function formatPovertyNote(districts) {
+  const added = computePovertyAdded(districts);
+  if (Math.round(added) === 0) return { text: "", tone: "" };
+  return {
+    text: `Counts ${formatCount(Math.abs(added))} ${added > 0 ? "more" : "fewer"} students in poverty in 2026-27`,
+    tone: getToneClass(added),
   };
 }
 

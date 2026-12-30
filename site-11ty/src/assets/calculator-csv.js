@@ -28,11 +28,12 @@ function formatCsvNumber(v) {
   return Number.isFinite(v) ? String(v) : "";
 }
 
-// "ssf-calculation-2026-27-" and only what changed from current law: "el0.6-cap12", "nocap", or "current-law"
+// "ssf-calculation-2026-27-" and only what changed from current law: "el0.6-sep-cap12", "nocap", or "current-law"
 const SHORT = { pregnant_parenting: "pp" };
-/** @param {Record<string, number>} law @param {Record<string, number>} weights @param {number} cap */
-export function formatCsvFileName(law, weights, cap) {
+/** @param {Record<string, number>} law @param {Record<string, number>} weights @param {number} cap @param {string} [povertyCount] */
+export function formatCsvFileName(law, weights, cap, povertyCount) {
   const changed = KEYS.filter((k) => Math.abs(weights[k] - law[k]) >= 1e-9).map((k) => `${SHORT[k] ?? k}${weights[k]}`);
+  if (povertyCount === "sep") changed.push("sep");
   if (cap !== LAW_CAP) changed.push(cap === Infinity ? "nocap" : `cap${Math.round(cap * 100)}`);
   return `ssf-calculation-2026-27-${changed.join("-") || "current-law"}.csv`;
 }
@@ -48,19 +49,24 @@ const COLUMNS = [
   ...["id", "district", "county"],
   ...["sped_dept", "capped", "child"].flatMap(buildYearColumns),
   ...KEYS.filter((k) => k !== "sped").flatMap((k) => buildYearColumns(`${k}_dept`)),
+  "sep",
   ...["admr", "postgrad"].flatMap(buildYearColumns),
   ...["admw_cur_dept", "admw_prior_dept", "ext_dept", "target", "transportation", "local_revenue"],
   ...["revenue_adjustment", "local_before_cap"],
-  ...["sped_counted", "added"].flatMap(buildYearColumns),
+  "poverty_source",
+  ...["sped_counted", "poverty_counted", "added"].flatMap(buildYearColumns),
   ...["admw_cur_new", "admw_prior_new", "ext_new", "ext_year", "weighted_at_target", "ratio", "gpg"],
   ...["grant_before_floor", "grant", "change", "gpg_dept", "grant_dept"],
   ...["estimates_page", "breakout_cur_page", "breakout_prior_page"],
   ...KEYS.map((k) => `weight_${k}`),
   ...KEYS.map((k) => `weight_${k}_dept`),
-  ...["cap", "ratio_dept", "formula_total", "transportation_total", "outside_at_target"],
+  ...["cap", "poverty_count", "ratio_dept", "formula_total", "transportation_total", "outside_at_target"],
   ...["estimate_date", "page_url", "note"],
 ];
-const TEXT = new Set(["id", "district", "county", "ext_year", "estimate_date", "page_url", "note"]);
+const TEXT = new Set([
+  ...["id", "district", "county", "ext_year", "estimate_date", "page_url", "note"],
+  ...["poverty_count", "poverty_source"],
+]);
 const NOTE = "Our calculation, not the department's";
 
 // One line per row: its cells by column name, a missing one blank
@@ -74,8 +80,8 @@ function formatCsvLine(cells) {
 }
 
 /**
- * The file for the weights and cap tried: its name and text, a header and a line per district, then one for the
- * students the department funds outside any district.
+ * The file for the weights, cap and poverty count tried (the count is the model's: buildPovertyModel()): its name
+ * and text, a header and a line per district, then one for the students the department funds outside any district.
  * @param {Model} model @param {Record<string, number>} weights @param {number} cap
  */
 export function buildCsvFile(model, weights, cap) {
@@ -89,6 +95,7 @@ export function buildCsvFile(model, weights, cap) {
     transportation_total: transportation,
     outside_at_target: result.outside,
     cap: cap === Infinity ? "none" : cap,
+    poverty_count: model.povertyCount ?? "census",
     ...Object.fromEntries(KEYS.map((k) => [`weight_${k}`, weights[k]])),
     ...Object.fromEntries(KEYS.map((k) => [`weight_${k}_dept`, model.weights[k]])),
     estimate_date: model.date,
@@ -109,6 +116,8 @@ export function buildCsvFile(model, weights, cap) {
       ext_dept: d.ext,
       target: d.target,
       transportation: d.trans,
+      sep: d.sep,
+      poverty_source: d.povertyDept ? "sep" : "census",
       local_revenue: d.local,
       revenue_adjustment: d.adj ?? 0,
       local_before_cap: computeLocalBeforeCap(d),
@@ -134,6 +143,8 @@ export function buildCsvFile(model, weights, cap) {
       cells[`capped_${y}`] = d.iep?.[y].capped;
       cells[`child_${y}`] = d.iep?.[y].child;
       for (const k of KEYS.filter((k) => k !== "sped")) cells[`${k}_dept_${y}`] = d.counts[y][k];
+      cells[`poverty_dept_${y}`] = d.povertyDept?.[y] ?? d.counts[y].poverty;
+      cells[`poverty_counted_${y}`] = d.counts[y].poverty;
       cells[`sped_counted_${y}`] = x.spedCounted[y];
       cells[`added_${y}`] = x.added[y];
     }
@@ -154,7 +165,7 @@ export function buildCsvFile(model, weights, cap) {
     change: o.change,
   });
   return {
-    name: formatCsvFileName(model.weights, weights, cap),
+    name: formatCsvFileName(model.weights, weights, cap, model.povertyCount),
     text: `${[COLUMNS.join(","), ...rows.map(formatCsvLine)].join("\n")}\n`,
   };
 }

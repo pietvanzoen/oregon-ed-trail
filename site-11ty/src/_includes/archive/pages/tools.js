@@ -26,6 +26,7 @@ import {
   formatSumNote,
   formatUsd,
   LABELS,
+  POVERTY_COUNT_LABELS,
   renderExample,
   renderGroups,
   renderRow,
@@ -34,7 +35,7 @@ import {
   renderWeightEffectsTable,
 } from "../../../assets/calculator-view.js";
 import { escapeHtml } from "../../../assets/html.js";
-import { computeSum, KEYS, LAW_CAP } from "../../../assets/ssf-formula.js";
+import { buildPovertyModel, computeSum, KEYS, LAW_CAP, POVERTY_COUNTS } from "../../../assets/ssf-formula.js";
 import { checkFormula } from "../../formula-check.js";
 import { renderIcon } from "../../icons.js";
 import { TOOLS } from "../../menu.js";
@@ -55,6 +56,7 @@ import {
   renderColumnsMarkdown,
   renderEffectsMarkdown,
   renderGroupsMarkdown,
+  renderPovertyMarkdown,
   renderReadingsMarkdown,
   renderStepsMarkdown,
 } from "./calculator-method.js";
@@ -62,6 +64,8 @@ import {
 const DATA = "analysis/data/ssf_districts_2026-27.csv";
 const STATE = "analysis/data/ssf_statewide_2026-27.csv";
 const IDS = "analysis/data/district_ids.csv";
+const SEP = "analysis/data/sep_counts_2025-26.csv";
+const COMPARISON = "analysis/data/sep_comparison_2023-24.csv";
 // the three documents each district's source column cites, by the page they're linked from (the worked example, the CSV)
 const DOCS = {
   est: "ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf",
@@ -111,6 +115,8 @@ export function buildFormulaModel(tables) {
     pregnant_parenting: toNumber(r, `pregnant_parenting_${y}`),
     small: add(toNumber(r, `remote_elem_${y}`), toNumber(r, `small_hs_${y}`)), // the small school corrections, in ADMw
   });
+  // the department's SEP counts (#642); a blank one was suppressed, or the district isn't in its file
+  const sep = Object.fromEntries((tables[path.basename(SEP)] ?? []).filter((r) => r.sep).map((r) => [r.id, r]));
   const locale = Object.fromEntries(tables[path.basename(IDS)].map((r) => [r.id, toNumber(r, "nces_locale")]));
   return {
     pot: state.district_pot,
@@ -147,8 +153,18 @@ export function buildFormulaModel(tables) {
       admr: { cur: toNumber(r, "admr_2026_27"), prior: toNumber(r, "admr_2025_26") },
       postgrad: { cur: toNumber(r, "postgrad_2026_27"), prior: toNumber(r, "postgrad_2025_26") },
       locale: locale[r.id],
+      ...(sep[r.id] && { sep: toNumber(sep[r.id], "sep") }),
     })),
   };
+}
+
+// The poverty count's options (#642), for the form and its side copy
+const POVERTY_OPTIONS = POVERTY_COUNTS.map((v) => `<option value="${v}">${POVERTY_COUNT_LABELS[v]}</option>`).join("");
+function renderPovertyField(districts) {
+  const { districts: sep } = buildPovertyModel({ districts }, "sep");
+  const count = (list) => Math.round(computeSum(list, (d) => d.counts.cur.poverty)).toLocaleString("en-US");
+  const kept = sep.filter((d) => d.censusKept).length;
+  return `<div class="calc-field"><label for="w-poverty_count">Poverty count</label><select id="w-poverty_count" name="poverty_count" aria-describedby="w-poverty_count-hint">${POVERTY_OPTIONS}</select><p id="w-poverty_count-hint" class="calc-hint">Which students get the poverty weight. Current law: the Census Bureau's estimate, ${count(districts)} students in 2026-27, from its 2024 data. The department's own count, Students Experiencing Poverty (SEP), gives ${count(sep)}. It is from May 2026, leaves out students in foster care, who have their own weight, and keeps the Census count in ${kept} districts with no SEP count.</p><p id="w-poverty_count-diff" class="calc-delta"></p></div>`;
 }
 
 // The calculator's closed panel: each weight raised by 0.1 from the reader's weights (calculator.js fills it when open)
@@ -208,6 +224,26 @@ function renderGroupDetails(p, B, districts, rows) {
   );
 }
 
+// The method page's figures on the poverty count: comparison is the department's 2023-24 table (sep_comparison_2023-24.csv)
+function buildPovertyFigures(districts, comparison) {
+  const { districts: sep } = buildPovertyModel({ districts }, "sep");
+  const count = (list) => Math.round(computeSum(list, (d) => d.counts.cur.poverty)).toLocaleString("en-US");
+  const kept = sep.filter((d) => d.censusKept);
+  const admr = (list) => computeSum(list, (d) => d.admr.cur);
+  const changes = comparison.map((r) => toNumber(r, "sep_change"));
+  return {
+    census: count(districts),
+    sep: count(sep),
+    kept: kept.length,
+    keptShare: `${((admr(kept) / admr(districts)) * 100).toFixed(2)}%`,
+    suppressed: comparison.filter((r) => toNumber(r, "sep") === 0).length,
+    compared: comparison.length,
+    more: changes.filter((v) => v > 0).length,
+    less: changes.filter((v) => v < 0).length,
+    shifted: `$${(computeSum(changes, (v) => Math.max(0, v)) / 1e6).toFixed(1)} million`,
+  };
+}
+
 export function buildToolPages(ctx, pages) {
   const { tables } = ctx;
   // Tools: the formula calculator (adr/20261209-1246-tools-pages-for-calculators.md) and the /tools/ list
@@ -244,20 +280,21 @@ export function buildToolPages(ctx, pages) {
   const onTop = computeOnTopAdded(model.districts, 0.12);
   const capField = `<div class="calc-field"><label for="w-cap">Special education cap</label><select id="w-cap" name="cap" aria-describedby="w-cap-hint">${capOptions}</select><p id="w-cap-hint" class="calc-hint">The share of a district's resident students the formula counts in special education. The department can approve more above 11%; those students count toward a higher cap. Current law: 11%, at which ${overCap} districts have more students in special education than the formula counts in 2026-27.</p><p id="w-cap-diff" class="calc-delta"></p></div>`;
   const field = ([k, who]) =>
-    `<div class="calc-field"><label for="w-${k}">${LABELS[k]}</label><input id="w-${k}" name="${k}" type="number" min="${getWeightBounds(k)[0]}" max="${getWeightBounds(k)[1]}" step="0.05" value="${model.weights[k]}" inputmode="decimal" aria-describedby="w-${k}-hint w-${k}-error"><p id="w-${k}-hint" class="calc-hint">Extra weight for ${who}. Current law: ${model.weights[k].toFixed(2)}. Applies to ${Math.round(students[k]).toLocaleString("en-US")} students in the 2026-27 count.</p><p id="w-${k}-diff" class="calc-delta"></p><p id="w-${k}-error" class="calc-error" aria-live="polite"></p></div>`;
-  // the cap sits next to the special education weight
-  const form = field(FIELDS[0]) + capField + FIELDS.slice(1).map(field).join("") + smallField;
+    `<div class="calc-field"><label for="w-${k}">${LABELS[k]}</label><input id="w-${k}" name="${k}" type="number" min="${getWeightBounds(k)[0]}" max="${getWeightBounds(k)[1]}" step="0.05" value="${model.weights[k]}" inputmode="decimal" aria-describedby="w-${k}-hint w-${k}-error"><p id="w-${k}-hint" class="calc-hint">Extra weight for ${who}. Current law: ${model.weights[k].toFixed(2)}. Applies to <span id="w-${k}-n">${Math.round(students[k]).toLocaleString("en-US")}</span> students in the 2026-27 count.</p><p id="w-${k}-diff" class="calc-delta"></p><p id="w-${k}-error" class="calc-error" aria-live="polite"></p></div>`;
+  // the cap sits next to the special education weight, and the poverty count next to the poverty weight
+  const after = { sped: capField, poverty: renderPovertyField(model.districts) };
+  const form = FIELDS.map((f) => field(f) + (after[f[0]] ?? "")).join("") + smallField;
 
   const rows = filterVisibleRows(tableRows, { query: "", key: "name", dir: 1 }).map(renderRow).join("");
   const sort = (key, label) => `<button type="button" class="calc-sort" data-sort="${key}">${label}</button>`;
   p.body =
     p.render(
-      `This calculator changes the extra weight the State School Fund formula gives some students, or its cap on students in special education, and shows how each school district's 2026-27 grant would change, with the total the state shares out held where it is ${ORS}. It starts from the Oregon Department of Education's Nov. 16, 2026, estimate of every district's grant ${E} ${B}.
+      `This calculator changes the extra weight the State School Fund formula gives some students, its cap on students in special education or its count of students in poverty, and shows how each school district's 2026-27 grant would change, with the total the state shares out held where it is ${ORS}. It starts from the Oregon Department of Education's Nov. 16, 2026, estimate of every district's grant ${E} ${B}.
 
-The results are our own illustrative calculation, not department figures. Student counts stay as the department counted them; only the weights and the special education cap change.`,
+The results are our own illustrative calculation, not department figures. Student counts stay as the department counted them, unless you change the special education cap or the poverty count.`,
       "tools/formula-calculator",
     ) +
-    `<h2>Weights and cap to try</h2><div id="calc-form" class="calc-form">${form}<p class="calc-actions"><button type="button" id="calc-reset" class="btn btn-2">${renderIcon("reset")}Back to current law</button></p></div>` +
+    `<h2>Weights, cap and counts to try</h2><div id="calc-form" class="calc-form">${form}<p class="calc-actions"><button type="button" id="calc-reset" class="btn btn-2">${renderIcon("reset")}Back to current law</button></p></div>` +
     `<details class="calc-why"><summary>Why only these weights?</summary>${p.render(
       `These five are the only per-student weights the department prints with a student count for every district ${B}. Special education here includes students the department approved above the 11% cap, which has its own box. The law gives 0.25 to students in poverty, in foster care and in facilities for neglected and delinquent children in one term, but counts poverty from Census Bureau data and the other two from the Department of Human Services ${ORS}. The department prints poverty on its own line and the other two together ${B}, so each line has its own box.
 
@@ -273,7 +310,7 @@ The results are our own illustrative calculation, not department figures. Studen
     `<div><dt>${renderIcon("down", "i calc-i-down")}Cost to hold every district harmless</dt><dd><span id="calc-hold">$0</span><span class="calc-hint">What the state would add, on top of the formula, so no district gets less than the department's estimate.</span></dd></div>` +
     `<div><dt>Districts</dt><dd><span id="calc-counts">0 more, 0 less</span><span class="calc-hint"><span id="calc-none">${base.rows.length}</span> with no change.</span></dd></div></dl><p id="calc-say" class="vh" aria-live="polite"></p>` +
     `<p class="calc-actions"><button type="button" id="calc-share" class="btn btn-2 btn-blue">${renderIcon("send")}Share this calculation</button> <button type="button" id="calc-csv" class="btn btn-2 btn-line">${renderIcon("download")}Download as CSV</button> <span id="calc-share-status" class="calc-hint" role="status"></span></p>` +
-    `<p class="calc-hint">The file has a row for every district and a column for every step of the worked example further down, at the weights and cap you set. <a href="${URL_PATH}${current.name}" download>Download the current-law file</a>, which works without JavaScript. A spreadsheet set to use a comma for decimals may misread the numbers.</p>` +
+    `<p class="calc-hint">The file has a row for every district and a column for every step of the worked example further down, at the weights, cap and poverty count you set. <a href="${URL_PATH}${current.name}" download>Download the current-law file</a>, which works without JavaScript. A spreadsheet set to use a comma for decimals may misread the numbers.</p>` +
     `<div class="calc-notes">${p.render(
       `**One school year.** These figures are for 2026-27, the second year of the 2025-27 budget. The Legislature sets the State School Fund for two years: ${billions(state.ssf_2025_27)} for school districts and education service districts in 2025-27, split 49/51 between the years, so ${billions(state.ssf_2026_27)} in 2026-27 ${E} [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.2]. The formula's total also counts local revenue, mostly property taxes.
 
@@ -302,6 +339,12 @@ Weights don't change the formula's total, ${formatUsd(model.pot)} (<a href="#the
         "tools/formula-calculator",
       )
       .replace("<p>", '<p id="calc-zero" class="calc-hint calc-note">') +
+    p
+      .render(
+        `† **Census count kept.** The department publishes no SEP count for this district: it hides counts under 10 and shares under 5% or over 95% [SRC:ode/enrollment/spring-student-enrollment_2025-26.xlsx], or its file leaves the district out. The calculation keeps the Census count the formula uses now.`,
+        "tools/formula-calculator",
+      )
+      .replace("<p>", '<p id="calc-census" class="calc-hint calc-note" hidden>') +
     `<h2>The math</h2>` +
     p.render(
       `The formula shares a fixed amount. Transportation grants come off the top, and one multiplier, the funding ratio, spreads the rest over every weighted student in the state ${ORS} ${E}.`,
@@ -343,7 +386,7 @@ The tables below show one district's students, the weight each group gets and th
     p.render(
       `## Method and data
 
-The calculation starts from the Oregon Department of Education's Nov. 16, 2026, estimate of every district's grant ${E} ${B}. It reworks the part of the formula that shares the total among districts by weighted students ${ORS}, at the weights and special education cap you pick. The money the department shares among districts, ${formatUsd(model.pot)}, stays where it is ${E}. At current law, the calculation gives back every printed General Purpose Grant and grant to within $1.
+The calculation starts from the Oregon Department of Education's Nov. 16, 2026, estimate of every district's grant ${E} ${B}. It reworks the part of the formula that shares the total among districts by weighted students ${ORS}, at the weights, special education cap and poverty count you pick. The money the department shares among districts, ${formatUsd(model.pot)}, stays where it is ${E}. At current law, the calculation gives back every printed General Purpose Grant and grant to within $1.
 
 ### What it leaves out
 
@@ -364,10 +407,12 @@ The [method page](${METHOD_URL}) gives [every step as a spreadsheet formula](${M
   const dockField = (k) =>
     `<p class="calc-dock-f"><label for="d-${k}">${LABELS[k]}</label><input id="d-${k}" data-k="${k}" type="number" min="${getWeightBounds(k)[0]}" max="${getWeightBounds(k)[1]}" step="${k === "small" ? 0.1 : 0.05}" value="${model.weights[k]}" inputmode="decimal"></p>`;
   const capDock = `<p class="calc-dock-f"><label for="d-cap">Special education cap</label><select id="d-cap" data-k="cap">${capOptions}</select></p>`;
-  const dock = dockField(DOCK[0]) + capDock + DOCK.slice(1).map(dockField).join("");
+  const povertyDock = `<p class="calc-dock-f"><label for="d-poverty_count">Poverty count</label><select id="d-poverty_count" data-k="poverty_count">${POVERTY_OPTIONS}</select></p>`;
+  const afterDock = { sped: capDock, poverty: povertyDock };
+  const dock = DOCK.map((k) => dockField(k) + (afterDock[k] ?? "")).join("");
   Object.assign(p, {
-    sideEnd: `<section class="box side-box calc-dock" aria-labelledby="dock-h"><h2 class="side-title" id="dock-h">Change weights and cap</h2><div id="calc-dock">${dock}</div><p class="calc-actions calc-dock-a"><button type="button" id="calc-dock-reset" class="btn btn-2">${renderIcon("reset")}Reset</button><button type="button" id="calc-dock-share" class="btn btn-2 btn-blue btn-icon" aria-label="Share this calculation" data-tip="Share this calculation">${renderIcon("send")}</button><button type="button" id="calc-dock-csv" class="btn btn-2 btn-line btn-icon" aria-label="Download as CSV" data-tip="Download as CSV">${renderIcon("download")}</button><span id="calc-dock-status" class="calc-hint" aria-hidden="true"></span></p></section>`,
-    sourceFile: [DATA, STATE, IDS, "site-11ty/src/assets/ssf-formula.js"],
+    sideEnd: `<section class="box side-box calc-dock" aria-labelledby="dock-h"><h2 class="side-title" id="dock-h">Change the settings</h2><div id="calc-dock">${dock}</div><p class="calc-actions calc-dock-a"><button type="button" id="calc-dock-reset" class="btn btn-2">${renderIcon("reset")}Reset</button><button type="button" id="calc-dock-share" class="btn btn-2 btn-blue btn-icon" aria-label="Share this calculation" data-tip="Share this calculation">${renderIcon("send")}</button><button type="button" id="calc-dock-csv" class="btn btn-2 btn-line btn-icon" aria-label="Download as CSV" data-tip="Download as CSV">${renderIcon("download")}</button><span id="calc-dock-status" class="calc-hint" aria-hidden="true"></span></p></section>`,
+    sourceFile: [DATA, STATE, IDS, SEP, "site-11ty/src/assets/ssf-formula.js"],
     seo: "Oregon school funding formula calculator",
     description: TOOLS.find((x) => x.url === URL_PATH).more,
     boxes: true,
@@ -381,7 +426,9 @@ The [method page](${METHOD_URL}) gives [every step as a spreadsheet formula](${M
 
   // The method page: the steps as spreadsheet formulas, the readings, the checks, the data and the changes
   const headers = {
-    ...Object.fromEntries([DATA, STATE, IDS].map((f) => [path.basename(f), Object.keys(tables[path.basename(f)][0])])),
+    ...Object.fromEntries(
+      [DATA, STATE, SEP, IDS].map((f) => [path.basename(f), Object.keys(tables[path.basename(f)][0])]),
+    ),
     [current.name]: current.text.split("\n", 1)[0].split(","),
   };
   const problems = findColumnProblems(COLUMN_NOTES, headers);
@@ -441,6 +488,11 @@ The [method page](${METHOD_URL}) gives [every step as a spreadsheet formula](${M
       about: `The money the formula shares, the funding ratio, the transportation total and the weights, in [\`${STATE}\`](${BLOB}${STATE}).`,
     },
     {
+      file: path.basename(SEP),
+      title: "SEP counts",
+      about: `The department's enrollment and Students Experiencing Poverty (SEP) counts for every district in the formula, in [\`${SEP}\`](${BLOB}${SEP}).`,
+    },
+    {
       file: path.basename(IDS),
       title: "District numbers and locales",
       about: `Each district's national and Census numbers and its locale, in [\`${IDS}\`](${BLOB}${IDS}).`,
@@ -448,7 +500,7 @@ The [method page](${METHOD_URL}) gives [every step as a spreadsheet formula](${M
     {
       file: current.name,
       title: "The calculation's CSV",
-      about: `A row for every district and one for Programs outside districts, with a column for each step. The calculator's button writes the same columns at the weights and cap you set.`,
+      about: `A row for every district and one for Programs outside districts, with a column for each step. The calculator's button writes the same columns at the weights, cap and poverty count you set.`,
     },
   ];
   const m = new Page(ctx, "tool:formula-calculator-method", METHOD_URL, "Formula calculator: method and data");
@@ -458,6 +510,8 @@ The [method page](${METHOD_URL}) gives [every step as a spreadsheet formula](${M
 ## The steps
 
 ${renderStepsMarkdown(f)}
+
+${renderPovertyMarkdown({ ...f, ...buildPovertyFigures(model.districts, tables[path.basename(COMPARISON)]), comparison: `[\`${COMPARISON}\`](${BLOB}${COMPARISON})` })}
 
 ## Our readings
 
@@ -473,13 +527,14 @@ ${renderCheckedMarkdown(f)}
 
 ## Data
 
-The calculator reads three of our data files, and its CSV holds every step. The data files are these.
+The calculator reads four of our data files, and its CSV holds every step. The data files are these.
 
 - **Every district's figures:** [\`${DATA}\`](${BLOB}${DATA})
 - **Statewide figures and weights:** [\`${STATE}\`](${BLOB}${STATE})
+- **SEP counts:** [\`${SEP}\`](${BLOB}${SEP})
 - **Each district's locale:** [\`${IDS}\`](${BLOB}${IDS})
 
-The CSV for current law is <a href="${URL_PATH}${current.name}" download><code>${current.name}</code></a>. The columns of all four files follow.
+The CSV for current law is <a href="${URL_PATH}${current.name}" download><code>${current.name}</code></a>. The columns of all five files follow.
 
 ${renderColumnsMarkdown(FILES, COLUMN_NOTES)}
 

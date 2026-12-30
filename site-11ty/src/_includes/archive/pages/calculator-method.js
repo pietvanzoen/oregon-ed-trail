@@ -117,7 +117,7 @@ export function renderStepsMarkdown(f) {
     [
       "2. Weighted students added, each year",
       "`added_cur`, `_prior`",
-      "Sum over the groups of students × (new weight − law weight). Special education uses step 1's count for the new weight.",
+      "Sum over the groups of students counted × new weight − students the department counted × law weight. Special education uses step 1's count for the new weight, and poverty uses `poverty_counted_cur`, `_prior`.",
     ],
     ["3. ADMw, each year", "`admw_cur_new`, `_prior_new`", "`admw_dept + step 2`"],
     [
@@ -178,6 +178,37 @@ ${f.example} ${f.EP13}`;
 }
 
 /**
+ * "Counting students in poverty": the two counts, the choices behind the SEP one and the check against the department's.
+ * @param {{ORS: string, B: string, census: string, sep: string, kept: number, keptShare: string, suppressed: number,
+ *   compared: number, more: number, less: number, shifted: string, comparison: string}} f
+ */
+export function renderPovertyMarkdown(f) {
+  const ENROLLMENT = "[SRC:ode/enrollment/spring-student-enrollment_2025-26.xlsx]";
+  const TABLE = "[SRC:ode/ssf/2026-12-16_sep-vs-saipe-by-district-with-enrollment-and-counts_odeprr-2026-0982.xlsx]";
+  return `## Counting students in poverty
+
+The calculator can count students in poverty two ways.
+
+- **Census**, the count current law uses: Census Bureau data ${f.ORS}, ${f.census} students in 2026-27. The department's 2026-27 count uses the bureau's 2024 estimates [SRC:ode/ssf/2026-27_emr-poverty-calculation_2026-02-25.pdf p.1].
+- **SEP**, the department's Students Experiencing Poverty: students who received food or cash assistance, were in foster care, experienced homelessness or received migrant education services ${ENROLLMENT}. The calculation uses ${f.sep}, after the foster care and missing-count choices below.
+
+With SEP picked, \`poverty_counted = MAX(0, sep − foster_nd_dept)\` for each year, and \`sep\` is the 2025-26 count for both. We made three choices.
+
+- **Year:** 2025-26 is the newest SEP count, taken on the first school day in May 2026 ${ENROLLMENT}. It is the same school year as the formula's 2025-26 figures and a year before its 2026-27 figures. The Census count is from 2024, so the two counts differ in year as well as in method.
+- **Foster care:** SEP includes students in foster care ${ENROLLMENT}, and the formula gives them 0.25 on a separate line ${f.ORS}. The calculation takes that line's students off SEP, so nobody is counted twice. The line also holds children in facilities for neglected and delinquent children, whom SEP's definition doesn't name, so in some districts it takes off a few too many. The department prints the two together ${f.B}.
+- **Districts with no SEP count:** ${f.kept} districts, with ${f.keptShare} of resident students, have none, because the department hides small counts to protect privacy ${ENROLLMENT} or leaves the district out of the file. They keep the Census count, and the district table marks them.
+
+The department made its own estimate of the same change on 2023-24 figures and sent it to us in answer to a records request ${TABLE}. With the total held, ${f.more} of the ${f.compared} districts would get more and ${f.less} less, and ${f.shifted} would move. This calculation gives back its change for every district within a cent, from the inputs stored in the department's workbook (${f.comparison}), when it makes the department's choices. The calculator's results differ from that table for these reasons:
+
+- It starts from 2026-27 figures and the 2025-26 SEP count.
+- The department leaves students in foster care in SEP and on their own line, so it counts them twice.
+- For the ${f.suppressed} districts whose SEP count is hidden or missing, the department's table shows 0 students but its dollars use the district's whole Census count, by our reading. The formula's count, which the calculator keeps, is smaller where some children don't go to the district's schools.
+- The department multiplies enrollment by a rounded percentage; the calculator uses the printed count.
+- The calculator lets the students funded outside districts share the change in the ratio. The department's table holds the districts' total.
+- The calculator takes the larger of two years' weighted students again after the change; the department adds the change to the year it already used.`;
+}
+
+/**
  * @param {{E1: string, EP2: string, EALL: string, B: string, B25: string, ORS: string, GB: string, HB: string, zero: string,
  *   toward: number, onTop: number, cost: string, outsideStudents: string, outsideSummed: string, ratioGap: string,
  *   scaled: {matches: number, total: number}, oddWord: string, oddNames: string, roundingCost: string}} f
@@ -234,9 +265,10 @@ The department prints each district's special education child count before the c
 // 2026 check; rewrite them if the check is rerun
 /** @param {{districts: number, gap: string}} f */
 export function renderCheckedMarkdown(f) {
-  return `The calculation was checked three ways.
+  return `The calculation was checked four ways.
 
 - **Against the department.** At current law, every district's General Purpose Grant and grant come back within $1 of the printed figures, and student counts give back the printed ADMw in both years within 0.02. The site's build fails if they don't. The actual largest gap is ${f.gap}. The small gaps come from the department's rounding of each weighted line.
+- **Against the department's SEP estimate.** Tests give back its 2023-24 change for every district within a cent; [Counting students in poverty](#counting-students-in-poverty) explains it.
 - **Against a second calculation.** It was written without reading the formula's code, from an earlier version of the page, the law, the department's pages and the data files. The two agree within 1 cent for all ${f.districts} districts at 21 settings. At four settings with a cap of 12% to 20%, they differed by up to $76, all of it because the second calculation didn't round step 1. It isn't published.
 - **On every change.** Tests recheck 10 districts at four settings against the second calculation, and at a 12% cap against this calculation's earlier results, on a frozen copy of the data.`;
 }
@@ -274,7 +306,7 @@ The calculator adds up each district's change by size and by locale type. It als
 
 ### By kind of student
 
-The table has a row for all resident students (ADMr), students counted in poverty, English learners and students in special education, each counted for 2026-27 ${f.B}. Poverty is the department's Census-based estimate of students counted in poverty. Special education is the IEP child count before the cap, or the department's count for a district with no child count.
+The table has a row for all resident students (ADMr), students counted in poverty, English learners and students in special education, each counted for 2026-27 ${f.B}. Poverty is the count you pick, the Census-based one unless you change it. Special education is the IEP child count before the cap, or the department's count for a district with no child count.
 
 A district's change per student is the change in its formula funding, the state grant plus local revenue, divided by its resident students. A row gives two figures from it, each counting a district once for every student of that kind in it:
 
@@ -287,9 +319,9 @@ The money goes to the district, not to the student. The figures don't show what 
 
 ### What the summary at the end of "Who gains and loses" names
 
-After you change a weight or the cap, a list of bullets names what changes for students and for kinds of district. The bullets come from fixed templates filled with the tables' rows, so the same weights and cap always give the same text. The summary shows when any district's change rounds to $1 or more.
+After you change a weight, the cap or the poverty count, a list of bullets names what changes for students and for kinds of district. The bullets come from fixed templates filled with the tables' rows, so the same settings always give the same text. The summary shows when any district's change rounds to $1 or more.
 
-- **Students.** Students counted in poverty, English learners and students in special education each get a bullet when their weight differs from current law's, and students in special education also when the cap differs. A bullet for all resident students follows, to compare with. Each of these bullets gives the shares of those students in districts that get more and that get less, then the median and the average change per student.
+- **Students.** Students counted in poverty, English learners and students in special education each get a bullet when their weight differs from current law's, students in special education also when the cap differs, and students in poverty also when the poverty count does. A bullet for all resident students follows, to compare with. Each of these bullets gives the shares of those students in districts that get more and that get less, then the median and the average change per student.
 - **Kinds of district.** At most one grouping is named, size or locale type, with a bullet for each of its ends: the groups whose total change is the highest and lowest share of their formula funding. A group of fewer than ${END_MIN_DISTRICTS} districts is never an end.
 - **Qualifying.** A grouping qualifies when the two ends are at least ${SPREAD_MIN} percentage points apart and point opposite ways, or one end changes by less than ${STILL_BELOW}% of its funding. When both qualify, the one with the wider gap between its ends is named, and size on a tie.
 - **A group the total misleads about.** When most of an end's districts go the other way from its total, its bullet says so: "0.8% more funding in all, but 7 of the 10 get less".
