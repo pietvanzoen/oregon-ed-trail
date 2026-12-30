@@ -13,8 +13,8 @@ Sen. Kate Lieber co-chaired the Legislature's budget committee for 2025-27
 [SRC:legislature/press/2025-03-19_jwm-framework.pdf p.1] and will co-chair it again for 2027-29
 [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.4]. In May 2026 Lieber said the
 Legislature might have looked to the Education Stability Fund, a state reserve, in its 2026 session had it been forced to
-cut school funding below the current service level, the cost of continuing existing programs
-[NEWS:NEWS-20260510-wweek-1].
+cut school funding below the current service level
+[NEWS:NEWS-20260510-wweek-1]. That level is the cost of continuing existing programs.
 
 Analysis: Lieber tied using the reserve to a cut in state school funding, and districts can have deficits without one. The 2026 Quality Education
 Model, the state's estimate of what schools need, puts the cost of keeping 2025-27 services at $13.78 billion in state
