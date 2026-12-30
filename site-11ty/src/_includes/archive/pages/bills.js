@@ -2,7 +2,7 @@
 // The bills tracker: the sessions (/bills/), each session's education bills grouped by step (/bills/2026/)
 // and a page for every bill.
 // The logic is in ../bills.js; the data in analysis/data/bills/ and, for the bills we write about, analysis/bills/;
-// a session with no bills yet takes its dates from analysis/data/budget_calendar.csv.
+// a session with no bills yet takes its dates from analysis/data/budget_calendar.csv and its drafts from bill_drafts.csv.
 
 import { formatBills, formatShowAll, SHOWN } from "../../../assets/bill-filter-core.js";
 import { escapeHtml } from "../../../assets/html.js";
@@ -360,7 +360,7 @@ For each bill you'll see:
 function buildSessionsPage(ctx, sessions, upcoming) {
   const p = new Page(ctx, "tool:bills", LIST, "Oregon education bill tracker");
   const how = p.render(
-    `Each list has every House bill (HB) and Senate bill (SB) sent to the House or Senate education committee or to the Ways and Means Education Subcommittee. We add a few others that matter to schools, and leave out bills only about colleges, universities or other agencies. A bill counts as school funding if its summary names the State School Fund, or if we've marked it as changing school funding or how schools are judged. The “Went to Ways and Means” filter shows every bill sent to the Legislature's budget committee, even if it has since left. It leaves out bills that were due to go there and never did. Each bill's place comes from our reading of its history in the Legislature's records.
+    `Each list has every House bill (HB) and Senate bill (SB) sent to the House or Senate education committee or to the Ways and Means Education Subcommittee. We add a few others that matter to schools, and leave out bills only about colleges, universities or other agencies. A bill counts as school funding if its summary names the State School Fund, or if we've marked it as changing school funding or how schools are judged. The “Went to Ways and Means” filter shows every bill sent to the Legislature's budget committee, even if it has since left. It leaves out bills that were due to go there and never did. To find a bill by the number it had as a draft, search for LC and the number, such as LC 779. Each bill's place comes from our reading of its history in the Legislature's records.
 
 A short session has fewer bills. In even-numbered years the Legislature can meet for up to 35 days and in odd-numbered years for up to 160, unless two-thirds of each chamber votes for more time [SRC:legislature/constitution/oregon-constitution.html].
 
