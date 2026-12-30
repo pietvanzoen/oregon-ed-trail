@@ -211,6 +211,7 @@ a.gl{color:inherit;text-decoration:underline dotted;text-underline-offset:4px}
 table{border-collapse:collapse;width:100%;font-size:16px}
 th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--line)}
 th{font-weight:600}
+.stack tbody tr:last-child,.stack tbody tr:last-child td{border-bottom:0} /* the card or the next section ends the list, so no line under the last row */
 /* phones: decision and position tables stack, one block per row, each value after its column name (#393) */
 @media(max-width:640px){table.stack,.stack tbody,.stack tr,.stack td{display:block}.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .stack tr{padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:600}.stack tr[hidden]{display:none}
