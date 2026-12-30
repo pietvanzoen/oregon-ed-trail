@@ -466,7 +466,7 @@ The [method page](${METHOD_URL}) gives [every step as a spreadsheet formula](${M
     {
       file: path.basename(SEP),
       title: "SEP counts",
-      about: `The department's enrollment and Students Experiencing Poverty (SEP) counts for every district in the formula, in [\`${SEP}\`](${BLOB}${SEP}).`,
+      about: `The department's Students Experiencing Poverty (SEP) count for every district in the formula, in [\`${SEP}\`](${BLOB}${SEP}).`,
     },
     {
       file: path.basename(IDS),
