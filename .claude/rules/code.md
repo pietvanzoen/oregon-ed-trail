@@ -42,9 +42,10 @@ Least new code that fully does the job; adapted from the ponytail rules
     date in); "it's simpler in one function" (it's harder to test, so the test gets skipped); "I'll split it
     later" (split the part you touched now); "it's only a sum in the page script" (the sum is logic; move it to
     the core and test it).
-- **Progressive enhancement (site code, `site-11ty/`):** what can work without JavaScript goes in the built HTML and CSS: text,
-  links, and anything a `<details>` can open. A page script adds only what needs JavaScript (a filter, a copy button, live
-  results), and adds or unhides that control itself, so a page without JavaScript never shows a control that does nothing.
+- **Progressive enhancement (site code, `site-11ty/`):** the build writes the page, controls included, and what can work
+  without JavaScript does: text, links, and anything a `<details>` can open. A page script adds only behavior, from one
+  listener on the page rather than a loop over elements on load. Hide a control that needs JavaScript when it's off
+  (`html:not(.js)` in the CSS, or `hidden` until the script runs).
 - **Names (site code, `site-11ty/`):** a module-level function is a `function` declaration (not `const x = () =>`)
   whose name starts with a verb from this list, then a capital letter or nothing:
 
