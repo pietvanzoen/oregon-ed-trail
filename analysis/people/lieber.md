@@ -24,7 +24,7 @@ service level [SRC:ode/qec/2026_qem_report.pdf p.103], and the report leaves the
 State School Fund or to reduced services [SRC:ode/qec/2026_qem_report.pdf p.13]. If that other money fell
 short, districts might have to reduce services even with the State School Fund at its current service level. Whether
 existing state grants already cover the difference
-[isn't settled](../topics/quality-education-model.md#whether-state-grants-can-cover-the-rest-of-the-status-quo).
+[isn't settled](/topics/quality-education-model/#whether-state-grants-can-cover-the-rest-of-the-status-quo).
 
 Lieber was speaking about 2026 and also warned against paying ongoing costs with one-time money
 [NEWS:NEWS-20260510-wweek-1]. We don't have a statement from Lieber on using the Education Stability Fund in 2027-29.
