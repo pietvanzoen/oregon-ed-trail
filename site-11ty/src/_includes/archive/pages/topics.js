@@ -125,9 +125,9 @@ export function renderPositionsMarkdown({ people, positions, proposals, mechanis
   return `## Positions on record {#positions}\n\n${rows.map(line).join("\n")}\n`;
 }
 
-// The tracked bills on the page's mechanisms (bills.csv)
-export function filterTopicBills({ tracked, bills }, mechIds) {
-  return tracked.filter(({ session, b }) => getMechanisms(bills, session, b).some((m) => mechIds.includes(m)));
+// The tracked bills on the page's mechanisms (bill_notes.csv)
+export function filterTopicBills({ tracked, billNotes }, mechIds) {
+  return tracked.filter(({ session, b }) => getMechanisms(billNotes, session, b).some((m) => mechIds.includes(m)));
 }
 
 // The cards go before What the sources say, or at the end of a page without that section

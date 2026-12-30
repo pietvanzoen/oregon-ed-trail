@@ -95,7 +95,7 @@ class Rows(unittest.TestCase):
         assert rows == [
             f"| 2027-02-02 | Public meeting | Senate Committee on Education meets, 8 a.m.: Media Literacy; AI Policy {MINOR} | {SED} |",
             f"| 2027-02-03 | Public meeting | House Committee on Education meets, 3 p.m.: State School Fund Overview | {HED} |",
-            # a bill in analysis/bills.csv makes the row key whatever its title
+            # a bill in analysis/bill_notes.csv makes the row key whatever its title
             (
                 "| 2027-02-05 | Public meeting | Joint Committee on Ways and Means meets, 9 a.m.: work session on "
                 "[HB 2953](https://olis.oregonlegislature.gov/liz/2027R1/Measures/Overview/HB2953) (Teacher Standards) "
@@ -124,7 +124,7 @@ class Rows(unittest.TestCase):
         assert "agenda not posted yet" in rows[0] and "meeting_sed_" in rows[0]
 
     def test_bill_behind_boilerplate_and_budget_words(self):
-        # a bill item whose first line is boilerplate still links its bill and is checked against bills.csv;
+        # a bill item whose first line is boilerplate still links its bill and is checked against bill_notes.csv;
         # "budget" makes a row key only in the Education Subcommittee (the full committee hears every agency's budget)
         items = [
             item("JWM", "2027-02-05T09:00", "<u>Invited testimony only</u>\nODE", "Public Hearing", "HB", 2953),

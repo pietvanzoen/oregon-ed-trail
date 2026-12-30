@@ -108,24 +108,29 @@ open). Items it has looked at are listed in `watch/seen.txt`, so each one appear
   that gets through lists what was missed.
 
 ## Bill status
-After the digest, the `watch-sources` Action refreshes `analysis/data/bill_status/<session>.json` (`tools/olis_bills.py`,
+After the digest, the `watch-sources` Action refreshes `analysis/data/bills/<session>.json` (`tools/olis_bills.py`,
 `adr/20261225-1247-bill-status-refresh-in-watch-sources.md`): every education bill of the session in the `measures` row of
-`watch/feeds.csv`, with its status, steps passed, last action, next meeting, sponsors, committee votes, documents and
-history from the Legislature's API. It is pushed to `main` without review, and the push starts a site build. Don't edit
+`watch/feeds.csv`, with its status, steps passed, last action, next meeting, sponsors, committee votes, floor votes, documents and
+history, and the session's name and start date from the Legislature's API. It is pushed to `main` without review, and the push starts a site build. Don't edit
 the file by hand: the next run replaces it. Each session has its own file, and the first run that finds bills for a new
 session creates it. An earlier session's file stays as its last run left it. Until a regular session has its file, a
 `session-<year>` row in `analysis/data/budget_calendar.csv` gives it a page at the list's address (`/bills/2027/`)
 with what the list will show and the session's dates; the list replaces it when the file arrives.
 
 - **Which bills:** those with a referral to Education or to Ways and Means' Education subcommittee, plus
-  `analysis/bills.csv`, plus the `include` rows of `tools/olis_bill_list.csv`, minus its `exclude` rows. Change that list
+  the bills in `analysis/bill_notes.csv`, plus the `include` rows of `tools/olis_bill_list.csv`, minus its `exclude` rows. Change that list
   on a PR, with a reason on each row. Only House and Senate bills are followed, not resolutions. To drop a bill the file already has, add an `exclude` row; deleting its `include`
   row makes the run fail, because a bill that disappears usually means the API's answer was incomplete.
 - **Past the committee deadline:** applies once the session's `first-chamber-deadline-<year>` row in
   `analysis/data/budget_calendar.csv` is no longer `tentative` (the Legislature has adopted the dates).
 - **On the site:** each push rebuilds the bills tracker (`/bills/`): the sessions, a list by step for each and a page per bill. A bill counts as
-  school funding when its summary names the State School Fund or it's in `analysis/bills.csv`; "Went to Ways and Means" reads the
+  school funding when its note in `analysis/bill_notes.csv` says `yes` or, with no note, when its summary names the State School Fund; "Went to Ways and Means" reads the
   bill's history for a referral there, not one planned for later.
+- **Floor votes** are every roll call of the full House or Senate on a listed bill, motions included. A legislator's page shows
+  their last yes or no on each bill itself (or that they were absent or excused, if they never voted), and leaves out votes on motions.
+- **A note on a bill** (`analysis/bill_notes.csv`: mechanisms, school funding; RESEARCH.md, "Bills") needs its bill in the
+  generated file first, or `make check` fails. For a bill that isn't there, add an `include` row to `tools/olis_bill_list.csv`
+  and let the evening's run add it, or refresh a past session with `--session` on the same PR, then write the note.
 - **Quotes on a bill's page** are the ones whose `bills` list in `analysis/people/quotes_all.jsonl` has the bill's id, such as
   `"bills": ["2025R1-SB141"]`. Add it when an official is clearly talking about that bill; the number alone isn't enough, since
   each session reuses numbers.
@@ -190,8 +195,8 @@ meeting's record), writes a row per meeting in `analysis/timeline.md` cited to i
 
 - **Key or minor:** a row ends with `(minor: no K-12 funding item on the agenda)` unless an agenda item's title
   names funding, the formula, the Quality Education Model, reserves, a forecast or the Department of Education, or a
-  budget (except in the full Ways and Means committee, which hears every agency's budget), or its bill is in
-  `analysis/bills.csv`. Check each call against the agenda before merging: delete the marker to make a row key, or
+  budget (except in the full Ways and Means committee, which hears every agency's budget), or `analysis/bill_notes.csv`
+  marks its bill as school funding. Check each call against the agenda before merging: delete the marker to make a row key, or
   write `(minor: <your reason>)`, in your own words and with no parentheses in the reason, to make one minor (a row carrying the tool's own wording is redecided each run). Later runs keep a row that's
   key on `main` key, and keep your own minor reason.
 - **Before the agenda:** a scheduled meeting of the Ways and Means, Education Subcommittee or Education committees

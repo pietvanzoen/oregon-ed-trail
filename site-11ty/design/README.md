@@ -150,6 +150,9 @@ Analysis the yellow "Our analysis" card, as on topic pages. For a legislator, th
 **Bills sponsored**: school funding bills first with their committee votes, the rest behind "Show all N". Past ten bills, the bill tracker's search box ("Find a bill", without its filters) sits above them: it searches the
 whole list, hides "Show all" while it holds text, and says how many match.
 
+**Votes by the full chamber**: a table of the member's vote on each bill, five rows, the rest behind "Show all N". Past ten votes, the
+same search sits above it as "Find a vote", matching the bill's number and its whole summary, which the table shortens.
+
 Who decides (`/people/`): two pills switch between **Who decides** (a white card per committee: its chairs and the people
 with a role first, "The other N members" behind an arrow) and **All legislators** (House, Senate, Former members, with a
 search and House, Senate, Democrats and Republicans filters). The address keeps the view (`#all`). Without JavaScript both views show, one after the

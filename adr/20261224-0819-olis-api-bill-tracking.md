@@ -88,7 +88,7 @@ Use the API for #356, not the OLIS web pages.
 
 - **Which bills:** those with a "referred to Education" action (matched without regard to case: one 2025 action
   reads "be referred to Education") or an "Assigned to Subcommittee On Education" action,
-  plus bills named in `analysis/bills.csv`. Then a reviewed include and exclude list, for school bills sent to other
+  plus bills named in `analysis/bill_notes.csv`. Then a reviewed include and exclude list, for school bills sent to other
   committees, for revenue bills that change a listed mechanism (no automatic filter catches those), and for
   higher education and other agencies' bills. Each entry on that list records its reason, so the list stays a rule
   anyone can check rather than a pick.

@@ -74,7 +74,7 @@ git checkout -b claude/issue-<n>-<short-slug>
 ```
 
 Read the issue and its comments, then `RESEARCH.md` and the model's files (`mechanisms.csv`, `proposals.csv`,
-`bills.csv`, `positions.csv`). Note the topic the issue names (its `Topic: <slug>` line) or that it's `standing`
+`bill_notes.csv`, `positions.csv`). Note the topic the issue names (its `Topic: <slug>` line) or that it's `standing`
 research; if neither is clear, say so in the PR. Note its `Takeaway:` and `Page questions:` (`RESEARCH.md`, "An issue
 body holds"): they plan the page. If an issue that needs them (same section) has none, draft them
 before you research and add them to the issue body with a `Topic:` line if it lacks one, marked "drafted by the run, not

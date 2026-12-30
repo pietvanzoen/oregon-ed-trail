@@ -308,7 +308,7 @@ export function buildRegistry(archive) {
 
   const stages = buildStages(archive.billStages);
   const texts = parseBillTexts(archive.billTexts);
-  const tracked = buildTrackedBills(archive.billStatus, archive.bills, archive.today);
+  const tracked = buildTrackedBills(archive.billFiles, archive.billNotes, archive.today);
   for (const t of tracked) entities[`bill:${t.id}`] = buildBillEntity(t, stages, texts);
 
   // Analysis file path -> entity id, for backticked references like `people/kotek.md#esf`

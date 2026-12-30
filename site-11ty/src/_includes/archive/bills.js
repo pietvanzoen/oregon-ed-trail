@@ -1,5 +1,5 @@
 // pattern: functional core
-// The bills tracker's logic: what a bill's record in analysis/data/bill_status/<session>.json (written by
+// The bills tracker's logic: what a bill's record in analysis/data/bills/<session>.json (written by
 // tools/olis_bills.py) says in words. pages/bills.js turns it into pages. Tested in test/archive-bills.test.js.
 
 import { formatApDate } from "./format.js";
@@ -374,17 +374,18 @@ export function sortDocuments(documents) {
   return documents.map((d) => ({ ...d, url: encodeURI(d.url) })).sort((a, b) => rank(a) - rank(b));
 }
 
-// analysis/bills.csv's ids name the session and bill: "2025R1-HB2953"
-export function getBillRow(rows, session, b) {
-  return rows.find((r) => r.id === `${session}-${b.bill}`);
+// Our note on a bill, if any. analysis/bill_notes.csv's ids name the session and bill: "2025R1-HB2953"
+function getNote(notes, session, b) {
+  return notes.find((r) => r.id === `${session}-${b.bill}`);
 }
-export function getMechanisms(rows, session, b) {
-  return getBillRow(rows, session, b)?.mechanisms.split(/;\s*/).filter(Boolean) || [];
+export function getMechanisms(notes, session, b) {
+  return getNote(notes, session, b)?.mechanisms.split(/;\s*/).filter(Boolean) || [];
 }
 
-// Its summary names the State School Fund, or we've listed it in analysis/bills.csv
-function isFunding(rows, session, b) {
-  return !!getBillRow(rows, session, b) || b.catch_line.includes("State School Fund");
+// What our note says, or, for a bill without one, whether its summary names the State School Fund
+function isFunding(notes, session, b) {
+  const note = getNote(notes, session, b);
+  return note ? note.school_funding === "yes" : b.catch_line.includes("State School Fund");
 }
 
 const HEARD = new Set(["hearing", "work-session", "committee-report"]);
@@ -453,13 +454,13 @@ function formatGroup(id, bills) {
 
 const WEEK = 7 * 24 * 3600 * 1000;
 // A group per step that has bills, furthest along first. In a group: funding bills, then the soonest meeting, then the latest action
-export function buildBillList({ session, refreshed, bills }, rows, stages, today) {
+export function buildBillList({ session, refreshed, bills }, notes, stages, today) {
   const listed = bills.map((b) => {
     if (!STATUS[b.status]) throw new Error(`${b.bill}: unknown status ${b.status}`);
     return {
       ...b,
       next_meeting: getMeeting(b, today),
-      funding: isFunding(rows, session, b),
+      funding: isFunding(notes, session, b),
       recent: Date.parse(refreshed) - Date.parse(b.last_action?.date) <= WEEK,
     };
   });
@@ -531,13 +532,13 @@ export function parseBillTexts(billTexts) {
 }
 
 // Every session's bills in one list, the last to move first, for the pages that aren't a session's own: { id, session, b }
-export function buildTrackedBills(billStatus, rows, today) {
-  return Object.values(billStatus)
+export function buildTrackedBills(billFiles, notes, today) {
+  return Object.values(billFiles)
     .flatMap(({ session, bills }) =>
       bills.map((b) => ({
         id: `${session}-${b.bill}`,
         session,
-        b: { ...b, next_meeting: getMeeting(b, today), funding: isFunding(rows, session, b) },
+        b: { ...b, next_meeting: getMeeting(b, today), funding: isFunding(notes, session, b) },
       })),
     )
     .sort((x, y) => (y.b.last_action?.date || "").localeCompare(x.b.last_action?.date || ""));
@@ -563,4 +564,25 @@ export function filterSponsoredBills(tracked, person) {
     })
     .filter((t) => t.role)
     .sort((x, y) => y.b.funding - x.b.funding);
+}
+
+// A roll call on passing the bill itself, and not on a motion, such as one to send it back to a committee.
+// The concurrence and conference stages also match refusals and appointments, so those need the words too
+function isBillVote({ text }, stages) {
+  return ["floor-passed", "floor-failed"].includes(findStage(text, stages)) || /\brepassed bill\b/.test(text);
+}
+// A legislator's last yes or no on each bill with the full House or Senate, or their absence if they never voted:
+// { id, session, b, vote }, school funding bills first, then the newest vote
+export function filterFloorVotes(tracked, person, stages) {
+  const list = tracked.flatMap((t) => {
+    const cast = t.b.floor_votes
+      .filter((v) => isBillVote(v, stages))
+      .flatMap(({ chamber, date, votes }) =>
+        Object.entries(votes)
+          .filter(([, names]) => names.some((name) => findMember(name, t.session, [person])))
+          .map(([kind]) => ({ kind, chamber, date })),
+      );
+    return cast.length ? [{ ...t, vote: cast.findLast((v) => ["Aye", "Nay"].includes(v.kind)) || cast.at(-1) }] : [];
+  });
+  return list.sort((x, y) => y.b.funding - x.b.funding || y.vote.date.localeCompare(x.vote.date));
 }

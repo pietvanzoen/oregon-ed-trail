@@ -30,7 +30,7 @@ public), `RESEARCH.md` "Neutral by design", and "The model" (how research is org
 For every figure, date, stance and name the diff adds or changes:
 
 1. Search the rest of the archive for the same thing: `python3 tools/search.py "<term>" --kind cited --kind analysis --kind derived`,
-   `grep -rn "<figure or key words>" analysis/`. Check `START.md`, the model's CSVs (`mechanisms.csv`, `proposals.csv`, `bills.csv`),
+   `grep -rn "<figure or key words>" analysis/`. Check `START.md`, the model's CSVs (`mechanisms.csv`, `proposals.csv`, `bill_notes.csv`),
    `analysis/guides/`, `analysis/topics/`, `analysis/people/`, `analysis/data/*.csv`, `timeline.md`. A stance in
    `positions.csv` or a row in `proposals.csv` must say what its topic or profile says, citing the same source.
    Every proposal on a mechanism gets the same treatment: the case made for and against it on the record, and no

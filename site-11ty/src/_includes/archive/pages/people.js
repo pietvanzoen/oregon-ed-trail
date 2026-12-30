@@ -3,10 +3,19 @@
 
 import { escapeHtml, STACK } from "../../../assets/html.js";
 import { renderIcon } from "../../icons.js";
-import { filterSponsoredBills, formatSession, LIST } from "../bills.js";
+import {
+  CHAMBER,
+  filterFloorVotes,
+  filterSponsoredBills,
+  formatBillNumber,
+  formatSession,
+  getBillUrl,
+  getSessionSlug,
+  LIST,
+} from "../bills.js";
 import { filterSeats, findOwnStance, isLead, sortByLastName } from "../data.js";
 import { formatKeyRoles, formatLeadRoles, formatRole, getStatus } from "../entities.js";
-import { formatBothSources, truncate } from "../format.js";
+import { formatApDate, formatBothSources, truncate } from "../format.js";
 import { Page, renderTable } from "../page.js";
 import { renderBillRows, renderBillSearch } from "./bills.js";
 
@@ -32,10 +41,46 @@ export function renderSponsoredBills(ctx, person) {
   const more = funding.length ? `Show all ${all.length}: the other ${rest.length}` : `Show all ${all.length}`;
   return (
     `<h2>Bills sponsored</h2><p>${all.length} of the education bills in our <a href="${LIST}">bill tracker</a>, from the ${sessions}. ${which} ` +
-    `Committee votes are shown; votes of the full House or Senate aren't.</p>` +
+    `Committee votes on them are shown.</p>` +
     renderBillSearch(rows) +
     (funding.length ? renderBillRows(ctx, funding) : "") +
     (rest.length ? `<details class="read-more"><summary>${more}</summary>${renderBillRows(ctx, rest)}</details>` : "")
+  );
+}
+
+const FIRST_VOTES = 5;
+const VOTE = { Aye: "Yes", Nay: "No", "Excused for Business": "Excused" };
+// A summary cut to fit the table, with its full text for "Find a vote"
+function renderShortSummary(text) {
+  const short = truncate(text, 110);
+  return short === text ? escapeHtml(text) : `<span data-full="${escapeHtml(text)}">${escapeHtml(short)}</span>`;
+}
+function renderVoteTable(ctx, votes) {
+  const rows = votes.map(({ id, session, b, vote }) => [
+    `<a href="${getBillUrl(session, b.bill)}">${formatBillNumber(b.bill)} (${getSessionSlug(session)})</a>`,
+    renderShortSummary(ctx.texts[id]?.name || b.catch_line),
+    `<strong>${escapeHtml(VOTE[vote.kind] || vote.kind)}</strong>, ${CHAMBER[vote.chamber]}, ${formatApDate(vote.date)}`,
+  ]);
+  return STACK + renderTable(["Bill", "Summary", "Vote"], rows);
+}
+// How a legislator voted on each education bill that reached the floor: the first five, then the rest behind "Show all"
+export function renderFloorVotes(ctx, person) {
+  const all = filterFloorVotes(ctx.tracked, person, ctx.stages);
+  if (!all.length) return "";
+  const count = (kind) => all.filter((t) => t.vote.kind === kind).length;
+  const [yes, no] = [count("Aye"), count("Nay")];
+  const other = all.length - yes - no;
+  const said = other ? `${yes} yes, ${no} no and ${other} absent or excused` : `${yes} yes and ${no} no`;
+  const rest = all.slice(FIRST_VOTES);
+  return (
+    `<h2>Votes by the full chamber</h2><p>${all.length} education ${all.length === 1 ? "bill" : "bills"} came to a vote of the full House or Senate while they were a member: ${said}. ` +
+    `School funding bills come first, then the newest votes. If a bill came back for another vote, their last yes or no is shown. Votes on motions aren't included.</p>` +
+    // most members voted on most bills, so in the site search every bill would find the whole Legislature
+    `<div class="floor-votes" data-pagefind-ignore>${renderBillSearch(all, "vote", ".floor-votes tbody tr")}${renderVoteTable(ctx, all.slice(0, FIRST_VOTES))}` +
+    (rest.length
+      ? `<details class="read-more"><summary>Show all ${all.length}: the other ${rest.length}</summary>${renderVoteTable(ctx, rest)}</details>`
+      : "") +
+    "</div>"
   );
 }
 
@@ -322,7 +367,7 @@ export function buildPeoplePages(ctx, pages) {
           ]),
         );
     p.body = p.render([h1, "", "<!--summary-->", ...rest].join("\n") + gen, `people/${person.id}.md`);
-    p.body += renderSeats(ctx, p, person) + renderSponsoredBills(ctx, person);
+    p.body += renderSeats(ctx, p, person) + renderSponsoredBills(ctx, person) + renderFloorVotes(ctx, person);
     // People get a factual card, never a prose summary
     p.personCard = renderPersonCard(ctx, p, person);
     p.line = [formatOffice(person), person.area].filter(Boolean).join(" · ");

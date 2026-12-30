@@ -12,7 +12,7 @@ from unittest import mock
 import helpers
 import olis_bills
 from derive_bill_stages import load_stages
-from olis_bills import build, committee_votes, in_window, next_meetings, on_list, passed_deadline, walk
+from olis_bills import build, committee_votes, floor_votes, in_window, next_meetings, on_list, passed_deadline, walk
 
 SALEM = zoneinfo.ZoneInfo("America/Los_Angeles")
 ROOT = os.path.dirname(helpers.TOOLS)
@@ -194,10 +194,9 @@ class Which(unittest.TestCase):
                 {"session": "2027R1", "bill": "SB2", "list": "exclude"},
                 {"session": "2025R1", "bill": "SB3", "list": "include"},
             ],
-            olis_bills.BILLS: [
-                {"session": "2027R1", "number": "HB 2953"},
-                {"session": "2027R1", "number": "SJR 12"},  # a resolution isn't followed
-                {"session": "2025R1", "number": "SB 141"},
+            olis_bills.NOTES: [
+                {"id": "2027R1-HB2953"},
+                {"id": "2025R1-SB141"},
             ],
         }
         with mock.patch.object(olis_bills, "read_csv", files.get):
@@ -292,10 +291,43 @@ class Rows(unittest.TestCase):
             ]
         }
 
+    def test_floor_votes(self):
+        def vote(name, said, action=1, chamber="H", day="2025-04-10", text="Third reading.  Carried by X.  Passed."):
+            return KEY | {
+                "MeasureHistoryId": action,
+                "Chamber": chamber,
+                "ActionDate": f"{day}T11:00:00",
+                "ActionText": text,
+                "VoteName": name,
+                "Vote": said,
+            }
+
+        # a motion and the vote on the bill the same day are two votes, in the order they were taken
+        again = {"day": "2025-06-13", "text": "Repassed."}
+        rows = [
+            vote("Rep B", "Excused", 9, **again),
+            vote("Rep C", "Nay", 2),
+            vote("Rep B", "Aye", 2),
+            vote("Rep A", "Aye", 2),
+            vote("Rep B", "Nay", 1, text="Motion to refer to Ways and Means failed."),
+        ]
+        passed = {"Aye": ["Rep A", "Rep B"], "Nay": ["Rep C"]}
+        motion = "Motion to refer to Ways and Means failed."
+        assert floor_votes(rows) == {
+            "HB7": [
+                {"chamber": "H", "date": "2025-04-10", "text": motion, "votes": {"Nay": ["Rep B"]}},
+                {"chamber": "H", "date": "2025-04-10", "text": "Third reading. Carried by X. Passed.", "votes": passed},
+                {"chamber": "H", "date": "2025-06-13", "text": "Repassed.", "votes": {"Excused": ["Rep B"]}},
+            ]
+        }
+
     def test_in_window(self):
         # the use agreement: full refreshes 5 p.m. to 6 a.m.
         hours = {h: in_window(datetime.datetime(2027, 1, 5, h, 30, tzinfo=SALEM)) for h in (5, 6, 12, 16, 17, 23, 0)}
         assert hours == {5: True, 6: False, 12: False, 16: False, 17: True, 23: True, 0: True}, hours
+
+
+SESSIONS = [{"SessionName": "2027 Regular Session", "BeginDate": "2027-01-19T00:00:00"}]
 
 
 class Build(unittest.TestCase):
@@ -307,6 +339,7 @@ class Build(unittest.TestCase):
                 a | KEY for a in entries("First reading. Referred to Speaker's desk.", "Referred to Education.")
             ],
             "Committees": COMMITTEES,
+            "LegislativeSessions": SESSIONS,
             "MeasureSponsors": [
                 KEY | {"LegislatoreCode": "Rep Ruiz", "CommitteeCode": None, "SponsorLevel": "Chief"},
                 KEY | {"LegislatoreCode": None, "CommitteeCode": "HED", "SponsorLevel": "Regular"},
@@ -328,7 +361,13 @@ class Build(unittest.TestCase):
 
     def test_bill(self):
         got = self.build()
-        assert (got["session"], got["refreshed"], got["first_chamber_deadline"]) == ("2027R1", "2027-01-31", None)
+        assert {k: v for k, v in got.items() if k != "bills"} == {
+            "session": "2027R1",
+            "name": "2027 Regular Session",
+            "start": "2027-01-19",
+            "refreshed": "2027-01-31",
+            "first_chamber_deadline": None,
+        }
         assert got["bills"] == [
             {
                 "bill": "HB7",
@@ -343,6 +382,7 @@ class Build(unittest.TestCase):
                 "chapter": None,
                 "sponsors": {"chief": ["Rep Ruiz"], "regular": ["House Committee on Education"]},
                 "committee_votes": [],
+                "floor_votes": [],
                 "documents": [{"name": "Introduced", "url": "https://o/1"}],
                 "history": [
                     {"date": "2027-01-01", "chamber": "H", "text": "First reading. Referred to Speaker's desk."},
@@ -354,6 +394,10 @@ class Build(unittest.TestCase):
     def test_past_the_deadline(self):
         got = self.build(deadline="2027-01-30")
         assert (got["first_chamber_deadline"], got["bills"][0]["status"]) == ("2027-01-30", "past-deadline")
+
+    def test_a_session_the_api_does_not_list_fails(self):
+        with self.assertRaisesRegex(ValueError, "2027R1"):
+            self.build(LegislativeSessions=[])
 
     def test_no_public_names_are_queried(self):
         self.build()
@@ -380,7 +424,7 @@ class Main(unittest.TestCase):
         """Run main() on saved measures, or on session's as downloaded; return (exit code, the status files after:
         {name: text})."""
         with tempfile.TemporaryDirectory() as tmp:
-            feeds, saved, out = (os.path.join(tmp, n) for n in ("feeds.csv", "measures.json", "bill_status"))
+            feeds, saved, out = (os.path.join(tmp, n) for n in ("feeds.csv", "measures.json", "bills"))
             os.mkdir(out)
             url = "https://api/Measures?$filter=SessionKey%20eq%20'2027R1'&$format=json"
             for path, text in (
@@ -418,7 +462,9 @@ class Main(unittest.TestCase):
         ):
             self.run_main([MEASURE], mock.Mock(side_effect=OSError("refused")))
         written = [c.args[0] for c in opened.call_args_list if "w" in c.args[1:2]]
-        assert [os.path.basename(p) for p in written if "bill_status" in p] == ["2025R1.json"], written  # the fixture's
+        assert [os.path.basename(p) for p in written if os.path.basename(os.path.dirname(p)) == "bills"] == [
+            "2025R1.json"
+        ], written  # the fixture's
 
     def test_nothing_to_write_yet(self):
         never = mock.Mock(side_effect=AssertionError("no query expected"))
@@ -439,6 +485,7 @@ class Main(unittest.TestCase):
             return {
                 "MeasureHistoryActions": [a | KEY for a in entries("Referred to Education.")],
                 "Committees": COMMITTEES,
+                "LegislativeSessions": SESSIONS,
             }.get(entity, [])
 
         code, files = self.run_main([MEASURE], odata)
@@ -455,6 +502,7 @@ class Main(unittest.TestCase):
             return {
                 "MeasureHistoryActions": [a | KEY for a in entries("Referred to Education.")],
                 "Committees": COMMITTEES,
+                "LegislativeSessions": SESSIONS,
                 "MeasureSponsors": [
                     KEY | {"LegislatoreCode": "Rep Nobody", "CommitteeCode": None, "SponsorLevel": "Chief"}
                 ],
@@ -465,11 +513,13 @@ class Main(unittest.TestCase):
 
     def test_bill_labels(self):
         vote = {"votes": {"Aye": ["Sen A"], "Nay": ["Rep B"]}}
+        floor = {"votes": {"Excused": ["Rep D"]}}
         sponsors = {"chief": ["Rep C"], "regular": ["House Committee on Education"]}
-        assert olis_bills.bill_labels([{"sponsors": sponsors, "committee_votes": [vote]}]) == {
+        assert olis_bills.bill_labels([{"sponsors": sponsors, "committee_votes": [vote], "floor_votes": [floor]}]) == {
             "Sen A",
             "Rep B",
             "Rep C",
+            "Rep D",
         }
 
     def run_named(self, *texts, measures=(MEASURE,)):
@@ -480,6 +530,7 @@ class Main(unittest.TestCase):
             return {
                 "MeasureHistoryActions": [a | KEY for a in entries(*texts)],
                 "Committees": COMMITTEES,
+                "LegislativeSessions": SESSIONS,
             }.get(entity, [])
 
         files = OLD_FILES | {"2027R1.json": '{"session": "2027R1", "bills": [{"bill": "HB1"}]}\n'}
