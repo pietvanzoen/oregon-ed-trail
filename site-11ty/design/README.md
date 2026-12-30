@@ -111,7 +111,8 @@ counts the steps of the How a bill becomes law diagram, with Ways and Means apar
 is Muted, not a link, with a 12px ring. In Muted under them: Past the deadline and Died or vetoed, where bills leave the route during a session. Once the Legislature
 adjourns, each bill that died counts at the step where it did, or under Died or vetoed while another bill still waits at that step. A filter hides the steps with no match.
 When the columns stack, the card is a closed row above the list. A row is the number (link), grey topic tags, the
-summary at 17px, a Muted line of facts and the four steps (Committee, first chamber, second chamber, Governor). A bill sent to Ways and Means gets a fifth, before the chamber
+summary at 17px, a Muted line of sponsors (up to three chief sponsors with party, "and 2 more" with their parties, then the
+number of other sponsors; left out on topic, person and committee pages), a Muted line of facts and the four steps (Committee, first chamber, second chamber, Governor). A bill sent to Ways and Means gets a fifth, before the chamber
 that sent it votes; on a bill no other committee sent on, such as a budget bill, it takes Committee's place. A step's mark
 says its state by shape as well as colour, with the state in words for screen readers: Blue circle with a tick (done), thick
 Deep blue ring (now here), Muted square with a bar (died, voted down or vetoed here), white square with an exclamation mark (past the

@@ -22,7 +22,8 @@ import { countText } from "./list-core.js";
   const none = box.querySelector(".bill-none");
   const items = [...document.querySelectorAll(".bill-row")];
   const rows = items.map((li) => ({
-    text: li.querySelector(".bill-main").textContent,
+    // with the sponsors the row only counts
+    text: `${li.querySelector(".bill-main").textContent} ${li.querySelector("[data-sponsors]")?.dataset.sponsors || ""}`,
     tags: li.dataset.tags.split(" "),
     lc: Number(li.querySelector("[data-lc]")?.dataset.lc),
   }));
