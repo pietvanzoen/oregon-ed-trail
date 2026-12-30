@@ -9,5 +9,7 @@ export default {
     "long-title": "off",
     // stacked tables (table.stack) set display:block on phones, which drops table semantics in some browsers; the roles put them back
     "no-redundant-role": "off",
+    // headings are named by their text alone, without the copy button inside them (layout.js); ARIA allows it
+    "aria-label-misuse": ["error", { allowAnyNamable: true }],
   },
 };

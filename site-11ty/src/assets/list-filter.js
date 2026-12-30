@@ -20,7 +20,7 @@ import { countText, isMatch } from "./list-core.js";
       for (const s of sections) {
         s.hidden = q.trim() !== "" && !s.querySelector("li:not([hidden])");
         // its "On this page" link goes with it
-        const link = document.querySelector(`.side-top a[href="#${s.getAttribute("aria-labelledby")}"]`);
+        const link = document.querySelector(`.side-top a[href="#${s.querySelector("h2")?.id}"]`);
         if (link) link.parentElement.hidden = s.hidden;
       }
       count.textContent = countText(items.filter((li) => !li.hidden).length, items.length, q.trim() !== "");
