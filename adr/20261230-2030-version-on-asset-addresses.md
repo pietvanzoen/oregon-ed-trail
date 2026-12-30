@@ -1,6 +1,6 @@
 # The build puts a version on every asset's address
 
-Status: accepted (2026-12-30, PR #689)
+Status: accepted (2026-12-30, PR #690)
 
 ## Context
 GitHub Pages tells browsers to keep every file for ten minutes (`cache-control: max-age=600`), and we can't change that
