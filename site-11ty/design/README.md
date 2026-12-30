@@ -37,6 +37,11 @@ Pills by kind (background / border / text). Kinds differ by icon and word first;
 - Other archive: same as document, box icon
 - Several sources of different kinds: same as document, stacked-pages icon, with the count
 
+Section headings (`h2` and `h3` with an id, in the article): a copy-link button (`.h-link`, `src/assets/heading-links.js`), 20px in the
+heading's own colour, right after the last word. It shows while the heading is hovered or the button has keyboard focus; on touch screens it always shows, at 75%
+opacity. A click copies the section's address and "Link copied." shows for five seconds at the foot of the window (`.copy-status`, white on Ink, a live
+region). The icon doesn't change to a tick. Hidden in print and absent without JavaScript.
+
 Label pills (`.pill`): option kinds (baseline, benchmark, proposal) and status (Open, Answered, Decided, Not planned) are grey
 text pills, capitalised, with no icon and no colour: the word is the cue.
 
@@ -66,7 +71,7 @@ white rounded square with a dotted trail in blue ending in a gold dot (see the m
   share and school; calendar (coming-up date); capitol (an act or vote of the Legislature), signed (an official's signed declaration
   or order) and trigger (an economic trigger), first on the Education Stability Fund diagram; bill (a bill), hearing (a public hearing), committee (a committee's work session and vote) and law (an Oregon Laws chapter), first on the How a bill moves diagram; stop (a solid grey octagon before each flow stop line, where a path stops; one page, and grey so it doesn't read as a warning, both kept at the maintainer's request; also on the bills tracker's steps and group heading, and in a stopped bill's status label, white on grey); conferees (members of both chambers in a conference committee), onward (passed both chambers) and clock (past a deadline), on the bills tracker's steps, its group headings and each bill's status label; conferees is also on the How a bill becomes law diagram; up, down, diff and divide (calculator only, always with a signed
   number and its word); reset, send and download (the calculator's Back to current law, Share and CSV buttons, added at the
-  maintainer's request on one page); tool (the Tools group, in the header menu); search, chevron and close (controls).
+  maintainer's request on one page); tool (the Tools group, in the header menu); link (copy a section's address, after its heading); search, chevron and close (controls).
 - **A control that shows more on the same page is a `<details>` with the browser's arrow**, in plain text (`.read-more`), with no outline or box of its own inside a card. It isn't blue or
   underlined: that is how a link to another page looks. The arrow stays when it is open, so the reader can close it.
   The exception is the bill tracker list, whose "Show all" is a grey button because the filters change what it counts.

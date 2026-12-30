@@ -25,6 +25,14 @@ const STATES = [
       await p.locator("#search-results > li").nth(20).waitFor();
     },
   ],
+  [
+    "/topics/formula/",
+    "section link copied",
+    async (p) => {
+      await p.click("#in-short-copy");
+      await p.locator(".copy-status:not(:empty)").waitFor(); // copied or not, by the browser's clipboard permission
+    },
+  ],
   ["/topics/formula/", "citation card open", (p) => p.locator("button.cite").first().click()],
   [
     "/visuals/formula-money-per-student/",
@@ -90,11 +98,7 @@ const STATES = [
   ],
   [BILLS_2025, "bills, a group opened", (p) => p.locator(".bill-more:not([hidden]) button").first().click()],
   ["/bills/2025/sb-5516/", "bill, full history open", (p) => p.getByText(/^See all \d+ actions$/).click()],
-  [
-    "/topics/school-revenue/",
-    "a topic's bills, all shown",
-    (p) => p.locator("[aria-labelledby=bills] summary").click(),
-  ],
+  ["/topics/school-revenue/", "a topic's bills, all shown", (p) => p.locator("section:has(>#bills) summary").click()],
   [
     "/people/",
     "who decides, a committee's other members",

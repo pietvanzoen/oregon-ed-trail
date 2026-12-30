@@ -163,6 +163,7 @@ ${meta ? `<section class="page-meta" aria-labelledby="about-page"><h2 id="about-
 ${FOOTER}<script type="application/json" id="cards">${JSON.stringify(cards).replace(/</g, "\\u003c")}</script>
 <script type="module" src="/assets/card.js"></script>
 <script src="/assets/masthead.js"></script>
+<script src="/assets/heading-links.js"></script>
 ${module ? `<script type="module" src="/assets/${module}.js"></script>` : ""}
 </body>
 </html>`;

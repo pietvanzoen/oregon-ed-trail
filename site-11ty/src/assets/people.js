@@ -57,6 +57,9 @@ import { countText } from "./list-core.js";
     });
   document.querySelector(".person-views").hidden = false;
   box.hidden = false;
-  showView(location.hash === "#all" ? "all" : "who");
+  // a copied link to one of the legislators' groups opens the view that holds it
+  const group = document.getElementById(location.hash.slice(1));
+  showView(location.hash === "#all" || all.contains(group) ? "all" : "who");
+  group?.scrollIntoView(); // the view hidden above it moved it
   if (input.value) update(); // the browser kept the search
 })();
