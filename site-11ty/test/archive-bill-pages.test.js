@@ -40,6 +40,7 @@ const base = {
   quotes: [],
   files: [],
   billNotes: [],
+  voteExplanations: [],
   stages: buildStages([{ stage: "ended", pattern: "upon adjournment" }]),
   billFiles: {
     "2025R1.json": { session: "2025R1", refreshed: "2025-12-25", bills: [bill({}), bill({ bill: "SB20" })] },
@@ -345,6 +346,34 @@ describe("bill pages: what a bill's records and ours add", () => {
     const p = build({ ...ctx, quotes: [], people, entities })["/bills/2025/hb-1/"];
     assert.deepEqual([...p.refs], ["person:ruiz"]);
     assert.ok(p.body.includes('data-card="person:ruiz">Rep. Ricki Ruiz</a>')); // the title they had in that session
+  });
+  it("links each vote explanation, by the member's name in that session, and has no section without one", () => {
+    const people = [{ id: "wright", name: "Boomer Wright", seats: [{ session: "2025R1", label: "Rep Wright" }] }];
+    const entities = { "person:wright": { title: "Boomer Wright", url: "/people/wright/", lines: [] } };
+    const row = { bill: "2025R1-HB1", date: "2025-04-15", url: "https://x.test/HB%201%20Wright.pdf" };
+    const voteExplanations = [
+      { ...row, submitter: "Representative Boomer Wright" },
+      { ...row, submitter: "Senator Al O'Dee", url: "https://x.test/dee.pdf" }, // no one here by that name
+      { ...row, submitter: "Senator Bea Fox", bill: "2023R1-HB1" }, // another session's HB 1
+    ];
+    const built = build({ ...ctx, quotes: [], people, entities, voteExplanations });
+    const p = built["/bills/2025/hb-1/"];
+    const list = p.body.split("<h2>Vote explanations</h2>")[1].match(/<ul>.*?<\/ul>/)[0];
+    assert.equal(list.match(/<li>/g).length, 2);
+    assert.ok(
+      list.startsWith(
+        '<ul><li><a href="/people/wright/" data-card="person:wright">Rep. Boomer Wright</a>: <a href="https://x.test/HB%201%20Wright.pdf">',
+      ),
+    );
+    assert.equal(
+      list.replace(/<li>/g, "|").replace(/<[^>]+>/g, ""),
+      "|Rep. Boomer Wright: Explanation filed April 15, 2025 by Rep. Boomer Wright" +
+        "|Sen. Al O&#39;Dee: Explanation filed April 15, 2025 by Sen. Al O&#39;Dee",
+    );
+    assert.ok(p.sourceFile.includes("analysis/data/vote_explanations.json"));
+    const other = built["/bills/2025/sb-20/"];
+    assert.ok(!headings(other).includes("Vote explanations"));
+    assert.ok(!other.sourceFile.includes("analysis/data/vote_explanations.json"));
   });
   it("links the committees we have a page for by the Legislature's name", () => {
     const committees = [{ code: "HED", name: "House Committee on Education", url: "/committees/house-education/" }];

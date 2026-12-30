@@ -76,6 +76,7 @@ export function load() {
     mechanisms: readCsv("analysis/mechanisms.csv"),
     billNotes: readCsv("analysis/bill_notes.csv"),
     billFiles: readEach("analysis/data/bills", ".json", readJson), // "<session>.json" -> file, by tools/olis_bills.py
+    voteExplanations: readJson("analysis/data/vote_explanations.json"), // the bills' written vote explanations, by tools/vote_explanations.py
     billTexts: readEach("analysis/bills", ".md", read), // "<session>-<bill>.md" -> our text on a funding bill
     billStages: readCsv("tools/olis_action_stages.csv"),
     glossary: readCsv("analysis/glossary.csv"),
