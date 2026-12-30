@@ -1,6 +1,6 @@
 # "On this page" is a closed row on phones and an open list on desktop, on every page that has it
 
-Status: accepted (2026-12-30, PR #PRNUM)
+Status: accepted (2026-12-30, PR #692)
 
 ## Context
 Topics, guides, tools and three lists had an "On this page" box; people, committee and bill pages, up to 12 phone screens long,
