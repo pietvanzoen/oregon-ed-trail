@@ -188,7 +188,7 @@ a part page covers one piece in depth and names its overview in `parent`, at mos
 that covers its subject and starts a new one only when `fos-work-issue`'s "Which page" tests are met
 (`adr/20261213-2348-overview-and-part-topic-pages.md`). **People profiles are evidence,
 organized by person**: what someone has done and what it means for school funding, dated and cited. What they said is in `quotes_all.jsonl` and
-`positions.csv`, and their page shows it from there (Gov. Kotek's profile still has copies, which go in #666).
+`positions.csv`, and their page shows it from there.
 Facts live in one place: a fact lands in a topic, profile or data table first, and a position, proposal or answer
 cites the same source.
 
