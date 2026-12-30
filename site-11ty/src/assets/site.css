@@ -153,6 +153,21 @@ article>.box+h2{margin-top:16px}
 .box h3:first-child{margin-top:0}
 @media(max-width:640px){.box{padding:16px 16px 2px}.box-short{padding:0}.box-short>h2:first-child{padding:8px 16px}.box-short p{font-size:19px;padding:14px 16px 16px}}
 
+a.h-text:not(:focus-visible){color:inherit;text-decoration:none}
+a.h-text:hover{text-decoration:underline}
+.box>h2:first-child>.h-text{display:flex;align-items:center;gap:10px}
+/* out of the flow, in room the heading keeps for it, so the icon never wraps onto a line of its own */
+@media screen{.js :is(h2,h3):not(.box>h2:first-child):has(>.h-link){padding-right:34px}}
+.h-link{position:absolute;display:inline-flex;align-items:center;justify-content:center;width:26px;height:1lh;margin-left:8px;padding:0;border:0;border-radius:4px;background:none;color:inherit;font:inherit;cursor:pointer;opacity:0;pointer-events:none}
+.h-link .i{width:20px;height:20px}
+html:not(.js) .h-link{display:none}
+.h-link::after{content:"";position:absolute;inset:50% auto auto 50%;width:44px;height:44px;transform:translate(-50%,-50%)} /* touch target */
+.box>h2:first-child>.h-link{position:relative;flex:none;margin-left:0}
+:is(h2,h3):is(:hover,:has(:focus-visible))>.h-link{opacity:1;pointer-events:auto}
+@media(hover:none){:is(h2,h3):target>.h-link{opacity:1;pointer-events:auto}} /* touch: a tap on the heading makes it the target; before that, a hidden button must not take the tap */
+.copy-status{position:fixed;inset:auto 0 24px;z-index:30;width:fit-content;max-width:calc(100% - 32px);margin:0 auto;padding:10px 20px;border-radius:10px;background:var(--ink);color:#fff;font-size:16px;box-shadow:var(--shadow)}
+.copy-status:empty{padding:0}
+
 /* our interpretation inside a list of facts */
 aside.analysis{background:var(--think);border-radius:10px;padding:14px 18px 2px;margin:0 0 18px}
 .box-analysis aside.analysis{background:var(--white)}
@@ -539,7 +554,7 @@ article{overflow-wrap:break-word}
 @media print{.box:not(.box-short,p)::after{display:none}
 @page{margin:15mm 14mm}
 body{background:#fff;color:#000;font-size:11pt;line-height:1.45}
-.skip,.topnav,.menu-button,.mast-divider,.search-toggle,.search-panel,.crumbs,.side,.card,.foot nav,.foot nav+p,form.search{display:none!important}
+.skip,.topnav,.menu-button,.mast-divider,.search-toggle,.search-panel,.crumbs,.side,.card,.foot nav,.foot nav+p,form.search,.h-link,.copy-status{display:none!important}
 .masthead{background:none;color:#000;border-bottom:1.5pt solid #000;margin-bottom:10pt}
 .masthead-row{padding:0 0 4pt}.brand{color:#000}.mark{display:none}.brand-name{font-size:12pt}.brand-tag{font-size:9pt;color:#333}
 .wrap{max-width:none;padding:0}
@@ -739,7 +754,7 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 .bill-filter .list-filter{margin:0 0 14px}.bill-q-box{position:relative;width:18em;max-width:100%}.bill-q-box .i{position:absolute;left:12px;top:50%;translate:0 -50%;width:20px;height:20px;color:var(--muted);pointer-events:none}.bill-filter input{width:100%;padding-left:40px}
 @media(max-width:640px){.bill-q-box{width:100%}}@media(max-width:360px){.bill-q-box .i{display:none}.bill-filter input{padding-left:8px}}
 .bill-filter input::placeholder{color:var(--muted);font-size:16px;opacity:1}main.grid article .bill-filter ul{max-width:none;margin-bottom:12px}.bill-filter .list-filter-n{margin:0 0 18px}.bill-filter .list-filter-n:empty{margin:0}.bill-none:not([hidden]){display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 24px}.bill-none .btn-2{background:var(--white)}
-.bill-group{scroll-margin-top:12px}.bill-group>h2{flex-wrap:wrap}.bill-group .box-note{max-width:46rem}
+.bill-group{scroll-margin-top:12px}.bill-group>h2>.h-text{flex-wrap:wrap}.bill-group .box-note{max-width:46rem}
 .bill-count{background:var(--ground);border-radius:999px;padding:2px 12px;font-size:16px}
 main article .bill-list{list-style:none;padding:0;margin:0;max-width:none}
 .bill-row{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:4px 24px;align-items:start;border-top:1px solid var(--line);padding:16px 0;margin:0}
