@@ -133,6 +133,8 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   - **Bullets** only for parallel items (conditions, options, open questions): at least two, after a lead-in
     sentence, and each bullet keeps its own citations. An argument or an if/then chain stays in prose. Don't put
     several lists close together.
+  - **Tables** for three or more pairs of numbers the reader compares side by side (a share and two estimates of its
+    cost): put a sentence before it with the finding, and keep it to three columns so it fits a phone. One or two pairs stay in the sentence.
   - Yes: "### What a draw needs", a lead-in that says what it takes ("Lawmakers can spend the fund's balance only
     with a three-fifths vote and one of three conditions"), then one cited bullet per condition.
   - No: one 250-word paragraph that runs from the vote rule through a proposal to officials' objections.
@@ -266,6 +268,11 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
     [SRC:…]." / "…, according to the Oregon Encyclopedia [SRC:…]."
   - No: "State money is about two-thirds of the formula's money, according to the Legislative Fiscal Office's 2025-27
     budget review [SRC:…]." (repeats the chip)
+- **Write both sides of a comparison in full**, with the same measure on each side, and describe a group instead of
+  using its statistical name.
+  - Yes: "a district with 30% Census poverty gets 5% less per student than a district with 5% Census poverty"; "AIR
+    sorted districts into five groups by economic need. The group with the most need …"
+  - No: "… than one with 5%"; "districts in the highest fifth"
 - **Every number has its scale and baseline.** Compared with what, for what period, from when. A percentage change
   gives the starting value. A big number gets a sense of scale (a share or per-student figure from a `[DER:…]` row,
   not arithmetic in the text).
@@ -328,6 +335,9 @@ These rules also cover text written into the site's own pages, such as the calcu
 - **A law's or agency's wording for a group stays in quotes.** Summaries of a law use our own words.
   - Yes: "State law adds 0.25 for each student from a family in poverty."
   - No: "State law adds 0.25 for each student in a poverty family." (ORS 327.013's phrase is "in poverty families".)
+  - When the law's label would puzzle a general reader, say in plain words who it covers first, then give the label in
+    quotes: "each child in a state-recognized facility because of neglect or a juvenile court case ("neglected and
+    delinquent children" in the law)". After that, use the plain words.
 - **Name the measure.** Two sources can count the same group differently, so say whose count a figure is, on first
   use in each section.
 - **One term per group.** Use the term in this table. A document's exact name for a measure or program stays as printed.
@@ -381,6 +391,10 @@ These rules also cover text written into the site's own pages, such as the calcu
   (its executive summary and most of its tables are headed December 2026; its cover gives the release date, not a
   month name). After that, "the December 2026
   forecast". Never two names for the same document, on one page or across the site.
+- **Studies:** say who did it and the year on first mention, in the opening if the takeaway rests on it: "a 2025 study for
+  the Legislature by the American Institutes for Research (AIR)". Name it again ("the 2025 AIR study") when the text
+  returns to it after another study, and at its first mention in each section. This is an exception to "Name the source
+  in the sentence only when it changes what the sentence means".
 - **Budget periods:** 2027-29, "the 2027-29 budget" (two years). Avoid "biennium" in text except in quotes.
 - **Bills:** "Senate Bill 1555" on first mention, then "SB 1555". Give the year once on each page, right after the number:
   "Senate Bill 1555 (2026)" or "SB 1555 of 2026". Numbers start again each session, so the site links a bill only when the page gives its year

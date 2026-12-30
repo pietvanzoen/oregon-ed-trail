@@ -33,7 +33,7 @@ for _path in sorted(glob.glob(os.path.join(OLIS, "api_2025r1_history_bills_*.jso
 
 
 KEY = {"MeasurePrefix": "HB", "MeasureNumber": 7}
-MEASURE = KEY | {"CatchLine": " School  bill. ", "ChapterNumber": None}
+MEASURE = KEY | {"CatchLine": " School  bill. ", "ChapterNumber": None, "LCNumber": 779}
 MEASURES = [
     MEASURE,
     {"MeasurePrefix": "SB", "MeasureNumber": 8, "CatchLine": "Roads.", "ChapterNumber": None},
@@ -372,6 +372,7 @@ class Build(unittest.TestCase):
             {
                 "bill": "HB7",
                 "catch_line": "School bill.",
+                "lc": 779,
                 "status": "hearing",
                 "chamber": "H",
                 "committee": "House Committee on Education",

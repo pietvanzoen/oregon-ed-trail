@@ -23,7 +23,8 @@ analysis/updates.csv (What's new) has its own columns instead of a source: date,
 (research, correction or site). page may name several, split by ";": a file under analysis/, or the site address
 (/bills/) of a page with no file there; the site build fails on an address it has no link for.
 A position's actor is a people_notes.csv id or an organization's name, its venue and date are known forms, and its mechanisms and `about`
-exist (mechanisms, proposals and bill notes point at each other by id; RESEARCH.md, "The model"). A people_notes.csv area must appear on a
+exist (mechanisms, proposals and bill notes point at each other by id; RESEARCH.md, "The model"). A quote's person is a
+legislator's or people_notes.csv id or a committee_notes.csv code, and its mechanisms are a list of ids that exist. A people_notes.csv area must appear on a
 legislature/members/ page its row cites, and a district label in analysis text ("D-District 14 (Beaverton & Southwest Portland)")
 must match some people_notes.csv row's area and its person's party and district or the district line of a legislature/members/ page cited in its
 paragraph (not checked: that the row is the named person, or the chamber). Tags in any *source column are checked.
@@ -75,7 +76,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import (
     ANALYSIS,
     DERIVED,
-    LEGISLATURE,
     NEWS_INDEX,
     QUOTES,
     ROOT,
@@ -84,10 +84,13 @@ from common import (
     TIMELINE_TYPES,
     archived,
     front_matter,
+    legislature,
     manifest_by_path,
+    model_csv,
     parse_src,
     read_jsonl,
     read_queue,
+    speakers,
     text_path,
 )
 from olis_bills import read_bill_files, unknown_labels
@@ -478,14 +481,6 @@ def main():
     return 1 if errors else 0
 
 
-def model_csv(name):
-    path = os.path.join(ANALYSIS, name)
-    if not os.path.exists(path):
-        return []
-    with open(path, newline="", encoding="utf-8") as fh:
-        return list(csv.DictReader(fh))
-
-
 MEMBER_PAGE = re.compile(r"\[SRC:(legislature/members/[^\]\s]+\.html)\]")
 DISTRICT_LABEL = re.compile(r"\b([DRI])-District\s+(\d+)\s+\(([^)]+)\)")
 
@@ -531,14 +526,6 @@ def with_seats(notes, errors, warnings):
         seat = seats.get(r["id"])
         out.append(r | {"party": seat["party"], "district": seat["district"]} if seat else r)
     return out
-
-
-def legislature(name):
-    path = os.path.join(LEGISLATURE, f"{name}.json")
-    if not os.path.exists(path):
-        return []
-    with open(path, encoding="utf-8") as fh:
-        return json.load(fh)
 
 
 def check_labels(errors):
@@ -594,7 +581,7 @@ PROPOSAL_FORMALITY = {"bill", "budget", "request", "statement", "post"}
 
 
 def check_mechanisms(topic_meta, glossary, errors):
-    """mechanisms, proposals, bill notes and positions point at each other by id (RESEARCH.md, "The model"); topics list the
+    """mechanisms, proposals, bill notes, positions and quotes point at each other by id (RESEARCH.md, "The model"); topics list the
     mechanisms they cover in `mechanisms:` front matter."""
     cols = {
         "mechanisms.csv": "id name kind legal_basis set_by baseline baseline_row baseline_source term page source",
@@ -697,6 +684,20 @@ def check_mechanisms(topic_meta, glossary, errors):
         unknown(where, p.get("mechanisms") or "")
         if p.get("about") and p["about"] not in {r["id"] for r in proposals} | bill_ids:
             errors.append(f"{where}: about {p['about']} isn't an id in proposals.csv or a bill in {BILL_FILES}")
+    known = speakers()
+    for n, q in enumerate(read_jsonl(QUOTES), 1):
+        where = f"analysis/people/quotes_all.jsonl:{n}"
+        if q.get("person") and q["person"] not in known:
+            errors.append(
+                f"{where}: person {q['person']} isn't an id in people/people_notes.csv or data/legislature/people.json, "
+                "or a committee in committee_notes.csv"
+            )
+        if isinstance(q.get("mechanisms"), list):
+            for m in q["mechanisms"]:
+                if m not in mech_ids:
+                    errors.append(f"{where}: mechanism {m} isn't in analysis/mechanisms.csv")
+        else:
+            errors.append(f"{where}: mechanisms must be a list of ids from analysis/mechanisms.csv; it may be empty")
 
 
 def read_updates():

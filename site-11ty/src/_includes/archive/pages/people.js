@@ -17,7 +17,8 @@ import { filterSeats, findOwnStance, isLead, sortByLastName } from "../data.js";
 import { formatKeyRoles, formatLeadRoles, formatRole, getStatus } from "../entities.js";
 import { formatApDate, formatBothSources, truncate } from "../format.js";
 import { Page, renderTable } from "../page.js";
-import { renderBillRows, renderBillSearch } from "./bills.js";
+import { renderBillRows, renderBillSearch, renderDraftNumber } from "./bills.js";
+import { renderQuotes } from "./quotes.js";
 
 // Our notes, and the generated files buildPeople (data.js) joins to them
 const PEOPLE_FILES = [
@@ -57,7 +58,7 @@ function renderShortSummary(text) {
 }
 function renderVoteTable(ctx, votes) {
   const rows = votes.map(({ id, session, b, vote }) => [
-    `<a href="${getBillUrl(session, b.bill)}">${formatBillNumber(b.bill)} (${getSessionSlug(session)})</a>`,
+    `<a href="${getBillUrl(session, b.bill)}"${renderDraftNumber(b)}>${formatBillNumber(b.bill)} (${getSessionSlug(session)})</a>`,
     renderShortSummary(ctx.texts[id]?.name || b.catch_line),
     `<strong>${escapeHtml(VOTE[vote.kind] || vote.kind)}</strong>, ${CHAMBER[vote.chamber]}, ${formatApDate(vote.date)}`,
   ]);
@@ -191,7 +192,7 @@ function renderDeciders(ctx, p) {
   return (
     renderOthers(
       "offices",
-      "Governor and Department of Education",
+      "Governor and state education leaders",
       others.filter((r) => !isMember(r)),
     ) +
     committees.join("") +
@@ -367,6 +368,12 @@ export function buildPeoplePages(ctx, pages) {
           ]),
         );
     p.body = p.render([h1, "", "<!--summary-->", ...rest].join("\n") + gen, `people/${person.id}.md`);
+    const said = renderQuotes(
+      p,
+      ctx.quotes.filter((q) => q.person === person.id),
+      { named: false },
+    );
+    if (said) p.body += `<h2>In their words</h2>${said}`;
     p.body += renderSeats(ctx, p, person) + renderSponsoredBills(ctx, person) + renderFloorVotes(ctx, person);
     // People get a factual card, never a prose summary
     p.personCard = renderPersonCard(ctx, p, person);

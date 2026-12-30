@@ -9,7 +9,7 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
 - `src/_data/archive.js` is the only data file; it runs `build(load())` from `src/_includes/archive/`, which turns the files into pages: citation pills, "Our analysis" boxes (the files' "Analysis:"
   marker), backticked file references as links, first-mention links to people and dotted links from glossary terms to their pages, backlinks,
   generated person pages (one for every legislator since 2023 and everyone else in `people_notes.csv`, joined by `buildPeople` in `data.js`; a stub without a profile; with each person's positions and proposals from the
-  model CSVs), the list pages (numbers, quotes, timeline, sources, What's new, glossary) and `noindex` stubs for the retired
+  model CSVs and their quotes), the list pages (numbers, quotes, timeline, sources, What's new, glossary) and `noindex` stubs for the retired
   `/decisions/`, `/questions/` and `/promises/` and for the old addresses of the bill tracker, `/tools/bills/`, and of the list of people, `/who-decides/`.
 - `src/_includes/archive/` holds the build's modules (outside `_data/`, where every `.js` file becomes a data key):
   `load.js` is the only module that reads files, runs `git` (one `git log` for every "Last updated" date) or reads
@@ -30,7 +30,7 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
 - The bills tracker is at `/bills/` (`adr/20261226-1256-bills-tracker-pages.md`): `src/_includes/archive/bills.js` works out
   each bill's step, its four progress marks and "what's next" from `analysis/data/bills/<session>.json`, and
   `src/_includes/archive/pages/bills.js` builds the pages. The sessions are at `/bills/`, a session's list at
-  `/bills/<year>/` (until its file exists, a page with its dates from `budget_calendar.csv`), and a bill at `/bills/<year>/hb-2953/`. Our own text on a funding bill is
+  `/bills/<year>/` (until its file exists, a page with its dates from `budget_calendar.csv` and any drafts from `bill_drafts.csv`), and a bill at `/bills/<year>/hb-2953/`. Our own text on a funding bill is
   `analysis/bills/<session>-<bill>.md` (RUNBOOK, "Bill status"). `src/_includes/archive/bill-mentions.js` finds bill names in any page's text and
   `Page.linkBills` links them by year (`adr/20261227-1250-bill-names-link-by-year.md`); topic and people pages list their bills with `renderBillRows`. To see a session under way, copy the 2025 file to a
   2027 one, cut its histories at a date and build; don't commit it.
