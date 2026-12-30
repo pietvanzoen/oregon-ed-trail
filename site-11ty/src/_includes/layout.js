@@ -49,10 +49,21 @@ function renderMainAttrs(aside, wide, search) {
   return `class="${aside ? "grid" : wide ? "" : "narrow"}"${search ? ` data-pagefind-body data-pagefind-filter="kind:${search.kind}" data-pagefind-meta="line[data-line]" data-line="${escapeHtml(search.line)}"` : ""}`;
 }
 
+function renderCopyButton(id) {
+  return `<button type="button" class="h-link" id="${id}-copy" aria-label="Copy link to section:" aria-labelledby="${id}-copy ${id}-text">${renderIcon("link")}</button>`;
+}
+
 // Runs last, so the build's other steps read plain headings; one that holds a link or button can't be a link too
 function renderHeadingLinks(html) {
-  return html.replace(/<(h[23])\b([^>]*? id="([^"]+)"[^>]*)>([\s\S]*?)<\/\1>/g, (heading, tag, attrs, id, inner) =>
-    /<(a|button)\b/.test(inner) ? heading : `<${tag}${attrs}><a class="h-text" href="#${id}">${inner}</a></${tag}>`,
+  const ids = new Set();
+  const linked = html.replace(/<(h[23])\b([^>]*? id="([^"]+)"[^>]*)>([\s\S]*?)<\/\1>/g, (_, tag, attrs, id, inner) => {
+    ids.add(id);
+    const [el, href] = /<(a|button)\b/.test(inner) ? ["span", ""] : ["a", ` href="#${id}"`];
+    return `<${tag}${attrs} aria-labelledby="${id}-text"><${el} class="h-text" id="${id}-text"${href}>${inner}</${el}>${renderCopyButton(id)}</${tag}>`;
+  });
+  // what a heading names is read out by its text alone, without the button's name
+  return linked.replace(/ aria-labelledby="([^" ]+)"/g, (attr, id) =>
+    ids.has(id) ? ` aria-labelledby="${id}-text"` : attr,
   );
 }
 
@@ -167,7 +178,8 @@ ${renderTrail(crumbs, back)}
 </main>
 ${meta ? `<section class="page-meta" aria-labelledby="about-page"><h2 id="about-page">About this page</h2>${meta}</section>` : ""}
 </div>
-${FOOTER}<script type="application/json" id="cards">${JSON.stringify(cards).replace(/</g, "\\u003c")}</script>
+${FOOTER}<p class="copy-status" role="status"></p>
+<script type="application/json" id="cards">${JSON.stringify(cards).replace(/</g, "\\u003c")}</script>
 <script type="module" src="/assets/card.js"></script>
 <script src="/assets/masthead.js"></script>
 <script src="/assets/heading-links.js"></script>

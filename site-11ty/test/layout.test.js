@@ -42,18 +42,41 @@ describe("renderLayout", () => {
     assert.ok(html.includes('{"x":"\\u003c/script>\\u003cb>"}'));
     assert.ok(!html.includes("</script><b>"));
   });
-  it("links each section heading of the article to itself", () => {
+  const copy = (id) =>
+    `<button type="button" class="h-link" id="${id}-copy" aria-label="Copy link to section:" aria-labelledby="${id}-copy ${id}-text"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-link"/></svg></button>`;
+  it("links each section heading of the article to itself, with a copy button its name leaves out", () => {
     const html = page({
       body: '<h2 id="a-b"><svg></svg>A <em>b</em></h2><h3 class="x" id="c">C</h3>',
       aside: '<h2 id="otp">On this page</h2>',
     });
-    assert.ok(html.includes('<h2 id="a-b"><a class="h-text" href="#a-b"><svg></svg>A <em>b</em></a></h2>'));
-    assert.ok(html.includes('<h3 class="x" id="c"><a class="h-text" href="#c">C</a></h3>'));
+    assert.ok(
+      html.includes(
+        `<h2 id="a-b" aria-labelledby="a-b-text"><a class="h-text" id="a-b-text" href="#a-b"><svg></svg>A <em>b</em></a>${copy("a-b")}</h2>`,
+      ),
+    );
+    assert.ok(
+      html.includes(
+        `<h3 class="x" id="c" aria-labelledby="c-text"><a class="h-text" id="c-text" href="#c">C</a>${copy("c")}</h3>`,
+      ),
+    );
     assert.ok(html.includes('<h2 id="otp">On this page</h2>'));
   });
-  it("leaves a heading with no id, or with its own link or button, as it is", () => {
-    const body =
-      '<h2>A</h2><h2 id="b">On <a href="/b/">B</a></h2><h3 id="c">C <button type="button">1</button></h3><h4 id="d">D</h4>';
+  it("a heading with its own link keeps it and gets only the copy button", () => {
+    assert.ok(
+      page({ body: '<h2 id="b">On <a href="/b/">B</a></h2>' }).includes(
+        `<h2 id="b" aria-labelledby="b-text"><span class="h-text" id="b-text">On <a href="/b/">B</a></span>${copy("b")}</h2>`,
+      ),
+    );
+  });
+  it("names a section by its heading's text; a name from elsewhere stays", () => {
+    const html = page({
+      body: '<section aria-labelledby="a"><h2 id="a">A</h2></section><table aria-labelledby="t"><caption id="t">T</caption></table>',
+    });
+    assert.ok(html.includes('<section aria-labelledby="a-text"><h2 id="a"'));
+    assert.ok(html.includes('<table aria-labelledby="t">'));
+  });
+  it("leaves a heading with no id, and an h4, as they are", () => {
+    const body = '<h2>A</h2><h4 id="d">D</h4>';
     assert.ok(page({ body }).includes(body));
   });
   it("a page in the search index carries its kind and line; a module script loads as a module", () => {
