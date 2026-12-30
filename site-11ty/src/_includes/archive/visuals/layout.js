@@ -19,20 +19,21 @@ export function computeRingAngles(values, file) {
 
 // A line chart's x label at index i of n: the first and last sit flush with the plot's edges; at most about 11 show at
 // any width (every stride-th, none crowding the first or last); up to two between show at article width ("" here,
-// "minor" hides at article width); first and last only on a phone. Every point keeps its tick
+// "minor" hides at article width); first and last only where the plot is 300px or narrower. Every point keeps its tick,
+// and 5 points or fewer are too far apart to crowd
 export function getTickClass(i, n) {
   const stride = Math.ceil((n - 1) / 12);
   const every = stride * Math.ceil((n - 1) / 3 / stride);
   if (i === 0) return "first";
   if (i === n - 1) return "last";
-  if (i % stride || i < stride * 1.5 || n - 1 - i < stride * 1.5) return "tick";
+  if (i % stride || (n > 5 && Math.min(i, n - 1 - i) < stride * 1.5)) return "tick";
   return i % every ? "minor" : "";
 }
 
-// Labels pushed apart so none overlap and none pass `max`: each item has a y and, unless `gap` is given, a height h
-export function computeSpread(items, max, gap) {
+// Labels pushed apart so none overlap and none pass `max`: each item has a y and a height h
+export function computeSpread(items, max) {
   const out = items.map((x) => ({ ...x })).sort((a, b) => a.y - b.y);
-  const d = (a, b) => gap ?? (a.h + b.h) / 2 + 4;
+  const d = (a, b) => (a.h + b.h) / 2 + 4;
   for (let i = 1; i < out.length; i++) out[i].y = Math.max(out[i].y, out[i - 1].y + d(out[i - 1], out[i]));
   for (let i = out.length - 1; i >= 0; i--)
     out[i].y = Math.min(out[i].y, i === out.length - 1 ? max : out[i + 1].y - d(out[i], out[i + 1]));
@@ -50,26 +51,35 @@ export function countWrappedLines(t) {
   return lines;
 }
 
-// A line chart's end and start labels in px (ys: each series' points as % from the top, null for a gap); a start
-// label is left out where it would cover another line's first point.
+// A line chart's end and start labels in px (ys: each series' points as % from the top, null for a gap).
 // shortcut: a label's height is estimated (12 characters a line, plus its value), until labels overlap; then measure
 export function computeLineLabels(ys, names, height) {
   const px = (j, i) => (ys[j][i] / 100) * height;
   const ends = ys.map((s) => s.findLastIndex((y) => y !== null));
-  const firsts = ys.map((s) => s.findIndex((y) => y !== null));
   const endLabels = computeSpread(
     ys.map((_, j) => ({ j, i: ends[j], y: px(j, ends[j]), h: (countWrappedLines(names[j]) + 1) * 16 })),
     height,
   );
-  const startLabels = computeSpread(
-    ys.map((_, j) => ({ j, i: firsts[j], y: px(j, firsts[j]) })),
-    height,
-    17,
-  ).filter(
-    ({ j, y }) =>
-      !ys.some((_, k) => k !== j && firsts[k] === firsts[j] && px(k, firsts[k]) > y - 26 && px(k, firsts[k]) < y - 2),
-  );
-  return { ends: endLabels, starts: startLabels };
+  return { ends: endLabels, starts: computeStartLabels(ys, height) };
+}
+
+// `y` is where the CSS hangs a label from: its 16px end 6px above y, so a label below its point has the point's y plus 28
+// shortcut: labels far apart along the axis count as touching, until a chart loses a value that way; then measure widths
+function computeStartLabels(ys, height) {
+  const placed = [];
+  const px = ys.map((s) => s.map((y) => (y === null ? null : (y / 100) * height)));
+  const points = px.map((s, j) => {
+    const i = s.findIndex((y) => y !== null);
+    return { j, i, y: s[i] };
+  });
+  for (const p of points.sort((a, b) => a.y - b.y)) {
+    const dots = px.map((s) => s[p.i]).filter((y) => y !== null);
+    const isClear = (y) =>
+      y - 6 <= height && !dots.some((d) => d > y - 26 && d < y - 2) && !placed.some((o) => Math.abs(o.y - y) < 17);
+    const y = [p.y, p.y + 28].find(isClear);
+    if (y !== undefined) placed.push({ ...p, y, below: y !== p.y });
+  }
+  return placed;
 }
 
 // The sankey's nodes, bands and height in viewBox units (adr/20261216-2324-sankey-visuals.md)

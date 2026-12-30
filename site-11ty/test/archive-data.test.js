@@ -1,7 +1,13 @@
 // buildIndex (data.js) and buildRegistry (entities.js): the loaded archive indexed for lookups, and its entities, on tiny fixtures.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { buildIndex, buildPeople, findNewestDate, parseGitLog } from "../src/_includes/archive/data.js";
+import {
+  buildCommittees,
+  buildIndex,
+  buildPeople,
+  findNewestDate,
+  parseGitLog,
+} from "../src/_includes/archive/data.js";
 import { buildRegistry, sortTopics } from "../src/_includes/archive/entities.js";
 
 const archive = {
@@ -20,38 +26,131 @@ const archive = {
   glossary: [],
   topics: { "a.md": {} },
   guides: { "g.md": {} },
+  peopleNotes: [],
+  committeeNotes: [],
+  legislature: { people: [], seats: [], committees: [], roles: [] },
 };
 
-it("joins a legislator's name and latest seat to our notes, and leaves other people's as written", () => {
+describe("buildPeople", () => {
   const blank = { name: "", office: "", district: "", party: "", official_page: "" };
   const governor = { id: "gov", area: "Statewide", name: "Gov Smith", office: "Governor", official_page: "https://g" };
-  const seat = (session, chamber, district) => ({ session, person: "dee", chamber, district, party: "D" });
-  assert.deepEqual(
-    buildPeople(
-      [{ id: "dee", area: "Salem", ...blank }, governor],
-      [
-        { id: "abe", name: "Abe Lee" },
-        { id: "dee", name: "Ann Dee" },
-      ],
-      [
-        seat("2025R1", "House", "17"),
-        seat("2027R1", "Senate", "9"),
-        { ...seat("2027R1", "House", "3"), person: "abe" },
-      ],
-    ),
-    [
-      {
-        id: "dee",
-        area: "Salem",
-        name: "Ann Dee",
-        office: "Senate",
-        district: "9",
-        party: "D",
-        official_page: "https://www.oregonlegislature.gov/dee",
-      },
-      governor,
+  const seat = (person, session, chamber, district) => ({ session, person, chamber, district, party: "D" });
+  const people = buildPeople([{ id: "dee", area: "Salem", ...blank }, governor], {
+    people: [
+      { id: "abe", name: "Abe Lee" },
+      { id: "dee", name: "Ann Dee" },
+      { id: "eve", name: "Eve Fox" },
+      { id: "gus", name: "Gus Hay" },
+      { id: "ivy", name: "Ivy Jay" },
     ],
-  );
+    seats: [
+      seat("dee", "2025R1", "House", "17"), // changed chambers during the session
+      seat("dee", "2025R1", "Senate", "9"),
+      seat("ivy", "2025R1", "House", "5"),
+      seat("eve", "2025R1", "Senate", "4"),
+      seat("gus", "2026R1", "Senate", "4"),
+      seat("dee", "2027R1", "Senate", "9"),
+      seat("abe", "2027R1", "House", "3"),
+      seat("eve", "2027R1", "Senate", "4"), // resigned, and Gus Hay took the seat
+      seat("gus", "2027R1", "Senate", "4"),
+    ],
+    committees: [
+      { code: "HED", chamber: "House" },
+      { code: "SED", chamber: "Senate" },
+      { code: "JWM", chamber: "Joint" },
+    ],
+    roles: [
+      { session: "2025R1", committee: "HED", person: "dee", title: "Chair" },
+      { session: "2025R1", committee: "JWM", person: "dee", title: "Member" },
+      { session: "2025R1", committee: "SED", person: "dee", title: "Member" },
+      { session: "2027R1", committee: "SED", person: "eve", title: "Member" },
+    ],
+  });
+  it("lists the people with a note first, then every other legislator", () =>
+    assert.deepEqual(
+      people.map((p) => [p.id, p.noted]),
+      [
+        ["dee", true],
+        ["gov", true],
+        ["abe", false],
+        ["eve", false],
+        ["gus", false],
+        ["ivy", false],
+      ],
+    ));
+  it("counts as former whoever has no seat in the newest session, or was replaced in it", () =>
+    assert.deepEqual(
+      people.filter((p) => p.former).map((p) => p.id),
+      ["eve", "ivy"], // not Gus Hay, who has no committee yet
+    ));
+  it("gives a legislator the Legislature's name and latest seat, and each seat its own chamber's committees", () => {
+    const { seats, ...dee } = people[0];
+    assert.deepEqual(dee, {
+      id: "dee",
+      area: "Salem",
+      name: "Ann Dee",
+      office: "Senate",
+      district: "9",
+      party: "D",
+      official_page: "https://www.oregonlegislature.gov/dee",
+      former: false,
+      noted: true,
+    });
+    assert.deepEqual(
+      seats.map((s) => [s.session, s.chamber, s.committees]),
+      [
+        ["2025R1", "House", [{ code: "HED", title: "Chair" }]],
+        [
+          "2025R1",
+          "Senate",
+          [
+            { code: "JWM", title: "Member" },
+            { code: "SED", title: "Member" },
+          ],
+        ],
+        ["2027R1", "Senate", []],
+      ],
+    );
+  });
+  it("leaves other people's rows as written, with no seats", () =>
+    assert.deepEqual(people[1], { ...governor, former: false, seats: [], noted: true }));
+});
+
+describe("buildCommittees", () => {
+  const note = { committee: "HED", short_name: "House Education Committee", what_it_does: "Schools.", source: "S" };
+  const row = { code: "HED", name: "House Committee on Education", chamber: "House", parent: null };
+  const person = (id, label, ...seats) => ({
+    id,
+    name: id,
+    seats: seats.map(([session, title]) => ({
+      session,
+      label,
+      committees: title ? [{ code: "HED", title }] : [{ code: "XX", title: "Chair" }],
+    })),
+  });
+  const people = [
+    person("al", "Rep Zed", ["2023R1", "Chair"], ["2025R1", "Member"]),
+    person("bo", "Rep Adams", ["2025R1", "Member"]),
+    person("cy", "Rep Young", ["2025R1", "Vice-Chair"]),
+    person("di", "Rep Dee", ["2025R1", ""]),
+  ];
+  const build = (n) => buildCommittees([{ ...note, ...n }], [row], people, ["2023R1", "2024R1", "2025R1"]);
+  it("lists each session's members, newest session first, chairs before members and then by last name", () => {
+    const [c] = build({});
+    assert.equal(c.url, "/committees/house-education/");
+    assert.deepEqual(
+      c.sessions.map((s) => [s.session, ...s.members.map((m) => m.person.id)]),
+      [
+        ["2025R1", "cy", "bo", "al"],
+        ["2023R1", "al"],
+      ],
+    );
+  });
+  it("throws on a committee the Legislature doesn't list, and on a note with a gap", () => {
+    assert.throws(() => build({ committee: "NO" }), /no committee NO in committees\.json/);
+    assert.throws(() => build({ source: "" }), /HED has no source/);
+    assert.throws(() => buildCommittees([note], [row], [], ["2025R1"]), /HED has no members in any session/);
+  });
 });
 
 describe("buildIndex", () => {
@@ -93,7 +192,9 @@ describe("buildRegistry", () => {
     history: [],
   });
   const base = {
-    people: [{ id: "jo", name: "Jo Doe", office: "Senate", role_2027: "Chair" }],
+    people: [{ id: "jo", name: "Jo Doe", office: "Senate", role_2027: "Chair", seats: [] }],
+    committees: [],
+    sessions: [],
     topics: {
       "a.md": topic("How much", "The Aardvark"),
       "b.md": topic("How much", "Middle"),
@@ -106,10 +207,10 @@ describe("buildRegistry", () => {
     visuals: { v: { id: "v", kind: "bars", title: "V", description: "dv" } },
     topicFiles: ["a.md", "b.md", "c.md"],
     guideFiles: ["g.md"],
-    bills: [],
+    billNotes: [],
     billStages: [{ stage: "ended", pattern: "upon adjournment" }],
     billTexts: { "2025R1-HB2.md": "# Our name\n\n## In short\n\nS.\n\n## What the bill does\n\nD.\n" },
-    billStatus: {
+    billFiles: {
       "2025R1.json": { session: "2025R1", bills: [bill("HB1"), bill("HB2")] },
       "2025S1.json": { session: "2025S1", bills: [bill("HB2")] },
       "2027R1.json": { session: "2027R1", bills: [bill("HB1")] },
@@ -152,8 +253,8 @@ describe("buildRegistry", () => {
       committee: null,
       history: [{ date: "2025-07-01", chamber: null, text: "Governor vetoed." }],
     };
-    const billStatus = { "2025R1.json": { session: "2025R1", bills: [vetoed] } };
-    const [, status] = buildRegistry({ ...base, billStatus }).entities["bill:2025R1-HB1"].lines;
+    const billFiles = { "2025R1.json": { session: "2025R1", bills: [vetoed] } };
+    const [, status] = buildRegistry({ ...base, billFiles }).entities["bill:2025R1-HB1"].lines;
     assert.equal(status, "Vetoed by the Governor");
   });
   it("finds a bill by number and year, and none when two sessions of a year share the number", () =>

@@ -149,3 +149,7 @@ export function computeNiceScale(values, lines, file) {
 export function toLocalDate(now) {
   return now.toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
 }
+
+export function toCapital(text) {
+  return text[0].toUpperCase() + text.slice(1);
+}

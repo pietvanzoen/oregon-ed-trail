@@ -194,7 +194,7 @@ class Main(unittest.TestCase):
             tempfile.TemporaryDirectory() as d,
             mock.patch.object(olis_people, "OUT", d),
             mock.patch.object(olis_people, "read_csv", return_value=[]),
-            mock.patch.object(olis_people, "read_statuses", return_value=[]),
+            mock.patch.object(olis_people, "read_bill_files", return_value=[]),
             mock.patch.object(olis_people, "odata", lambda entity, filt, select: API[entity]),
         ):
             with mock.patch.object(olis_people, "in_window", return_value=False):

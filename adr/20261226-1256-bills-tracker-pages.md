@@ -3,24 +3,24 @@
 Status: accepted (2026-12-26, PR for #599); addresses changed Dec. 29, 2026 (#661). Related pages and the links from topics and people: [20261227-1250-bill-names-link-by-year.md](20261227-1250-bill-names-link-by-year.md)
 
 ## Context
-`analysis/data/bill_status/<session>.json` says where every education bill stands (`20261225-1247-bill-status-refresh-in-watch-sources.md`):
+`analysis/data/bills/<session>.json` says where every education bill stands (`20261225-1247-bill-status-refresh-in-watch-sources.md`):
 290 bills in 2025. The maintainer decided on #356 and #599 that the tracker is a tool page with a list grouped by status and a
 page for every bill, that only funding bills get our own summary, that "Past the committee deadline" is its own group, and that a
 bill's address carries its session, because numbers start again each session.
 
 ## Decision
 - **Addresses:** every kind of page has its list at `/<name>/` and each item under it, as topics and guides do (the maintainer's
-  rule, Dec. 29, 2026, #661; the list of people is still at `/who-decides/`). So `/bills/` is a page of the sessions with each one's numbers; a session's list is `/bills/<year>/` and a
+  rule, Dec. 29, 2026, #661; people and committees: `20261229-1910-one-people-list-and-committee-pages.md`). So `/bills/` is a page of the sessions with each one's numbers; a session's list is `/bills/<year>/` and a
   bill `/bills/<year>/<bill>/`, and no address changes when a new session starts. The breadcrumbs lead back through them (the maintainer's choice),
   starting at Tools, where the tracker is still listed.
-  Until a regular session has a file in `bill_status/`, its address holds a page built from its `session-<year>` row in
+  Until a regular session has a file in `analysis/data/bills/`, its address holds a page built from its `session-<year>` row in
   `analysis/data/budget_calendar.csv` (Dec. 27), so it can be linked before any bill is listed. The list replaces it with no edit.
   The sessions page names a regular session as short or long. The year decides that (Oregon Constitution, Article IV, section 10), so it isn't stored.
 - **Old addresses:** until Dec. 29, 2026 the tracker was at `/tools/bills/`. That address holds a `noindex` page that says where it
   went; old addresses of a session or a bill get the 404 page, which links to the tracker (`20261203-0019-topic-urls-under-topics.md`).
   Rows of `analysis/updates.csv` from before then keep the old address, and `LINKS` points it at the new one: editing them would make
   a union merge bring the old rows back in every open PR that adds a row (`20261219-1305-union-merge-for-append-only-files.md`).
-- **Funding bills:** a bill whose summary names the State School Fund, or that is in `analysis/bills.csv`. In 2025 that was 15 bills when the pages opened.
+- **Funding bills:** a bill whose summary names the State School Fund, or that our note marks (`school_funding` in `analysis/bill_notes.csv`, `20261229-1724-generated-data-and-notes-by-hand.md`).
 - **Our text** is only for the few funding bills that matter most (the maintainer's choice, Dec. 26): each one has to be written, read and
   kept up when the bill changes. It is one Markdown file per bill, `analysis/bills/<session>-<bill>.md`, checked for citations like the rest of
   `analysis/`. A file whose bill, or a related bill, isn't on the list fails the build.
@@ -51,7 +51,7 @@ bill's address carries its session, because numbers start again each session.
 - **Bills opening inside the list:** one page, but no address for a bill and nothing for topics to link to.
 - **Keeping bill pages out of site search:** a smaller index, but a reader who types "HB 2953" would find only pages that
   mention it.
-- **Our summary as a column in `bills.csv`:** no new file type, but several cited paragraphs in a CSV cell are hard to
+- **Our summary as a column in `bill_notes.csv`:** no new file type, but several cited paragraphs in a CSV cell are hard to
   edit and review.
 - **Scanning one bill page per status for accessibility:** faster, but the sample needs upkeep and misses what
   one bill's data does to its page. Scanning four pages at a time keeps the check at about 90 seconds.

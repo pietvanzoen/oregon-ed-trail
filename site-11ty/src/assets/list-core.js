@@ -1,5 +1,5 @@
 // pattern: functional core
-// The list filters' logic with no DOM (#487): list-filter.js (Sources) and quotes.js call these. Tested in test/list-core.test.js.
+// The list filters' logic with no DOM (#487): list-filter.js (Sources), quotes.js and the bills and people lists use these. Tested in test/list-core.test.js.
 
 export function isMatch(text, query) {
   return text.toLowerCase().includes(query.trim().toLowerCase());

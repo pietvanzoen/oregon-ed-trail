@@ -72,6 +72,6 @@ function renderGroup({ label, icon, url, lede, items }, page) {
 }
 
 export function renderMenu(menu, page = "") {
-  const deciding = page.startsWith("/people/");
-  return `<nav id="menu" class="topnav" aria-label="Main"><ul>${menu.map((g) => renderGroup(g, page)).join("")}<li><a href="/who-decides/"${renderCurrent(page, "/who-decides/", deciding)}>${renderIcon("person")}<span>Who decides</span></a></li><li class="menu-about"><a href="/about/"${renderCurrent(page, "/about/")}>About this site</a></li></ul></nav>`;
+  const deciding = page.startsWith("/people/") || page.startsWith("/committees/");
+  return `<nav id="menu" class="topnav" aria-label="Main"><ul>${menu.map((g) => renderGroup(g, page)).join("")}<li><a href="/people/"${renderCurrent(page, "/people/", deciding)}>${renderIcon("person")}<span>Who decides</span></a></li><li class="menu-about"><a href="/about/"${renderCurrent(page, "/about/")}>About this site</a></li></ul></nav>`;
 }

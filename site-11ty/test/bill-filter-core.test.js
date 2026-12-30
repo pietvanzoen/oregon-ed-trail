@@ -5,7 +5,9 @@ import {
   computeCardView,
   computeGroupView,
   filterBillRows,
+  filterPeopleRows,
   formatBills,
+  formatMatches,
   formatShowAll,
 } from "../src/assets/bill-filter-core.js";
 
@@ -35,10 +37,37 @@ it("needs every filter that is on, but either chamber when both are", () => {
   assert.deepEqual(hits("", ["house", "senate"]), [0, 1, 2]);
   assert.deepEqual(hits("", ["funding", "senate"]), [1]);
 });
+it("shows either party when both are on, still within the chamber", () => {
+  const members = [
+    { text: "A", tags: ["house", "dem"] },
+    { text: "B", tags: ["house", "rep"] },
+    { text: "C", tags: ["senate", "rep"] },
+    { text: "D", tags: ["house"] }, // neither party
+  ];
+  assert.deepEqual(filterBillRows(members, "", ["dem", "rep"]), [true, true, true, false]);
+  assert.deepEqual(filterBillRows(members, "", ["dem", "rep", "house"]), [true, true, false, false]);
+});
+it("finds a legislator's district by its whole number", () => {
+  const people = [
+    "Ann Dee House District 5",
+    "Bo Fox House District 15 · last listed in the 2023-24 interim · 5 bills",
+    "Cy Gee Senate District 5",
+  ];
+  const rows = people.map((text) => ({ text, tags: [] }));
+  assert.deepEqual(filterPeopleRows(rows, "district 5", []), [true, false, true]);
+  assert.deepEqual(filterPeopleRows(rows, "5 house", []), [true, false, false]);
+  assert.deepEqual(filterPeopleRows(rows, "24", []), [false, false, false]);
+  assert.deepEqual(filterPeopleRows(rows, "fox", []), [false, true, false]);
+});
 it("words the button by what it does next, and a count of bills", () => {
   assert.equal(formatShowAll(241, false), "Show all 241");
   assert.equal(formatShowAll(241, true), "Show fewer");
   assert.deepEqual([0, 1, 2].map(formatBills), ["0 bills", "1 bill", "2 bills"]);
+});
+it("says how many bills match a search, and when none do", () => {
+  assert.equal(formatMatches(2, 53, true), "2 of 53 shown");
+  assert.equal(formatMatches(0, 53, true), "No bills match.");
+  assert.equal(formatMatches(53, 53, false), "");
 });
 it("shows six of a group's bills until it's opened", () => {
   const view = (n, open) => computeGroupView([false, ...Array(n).fill(true)], open);

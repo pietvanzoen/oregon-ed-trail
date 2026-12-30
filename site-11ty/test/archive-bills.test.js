@@ -21,6 +21,7 @@ import {
   formatWhere,
   getSessionLength,
   getSessionSlug,
+  isSentTo,
   isSentToWaysAndMeans,
   parseBillText,
   sortDocuments,
@@ -64,6 +65,7 @@ describe("sessions", () => {
     assert.equal(getSessionSlug("2027S1"), "2027s1");
     assert.equal(formatSession("2025R1"), "2025 session");
     assert.equal(formatSession("2027S2"), "2027 special session 2");
+    assert.equal(formatSession("2025I1"), "2025-26 interim");
   });
   it("tells a long session from a short one by its year, and gives a special session no limit", () => {
     assert.deepEqual(getSessionLength("2025R1"), { name: "long", days: 160 });
@@ -236,6 +238,24 @@ it("isSentToWaysAndMeans: counts a referral there, not a plan for one, a committ
     assert.equal(sent(text), false, text);
 });
 
+describe("isSentTo", () => {
+  const sent = (code, chamber, text) => isSentTo(bill({ history: [{ date: "2025-02-01", chamber, text }] }), code);
+  it("tells the two chambers' committees of one name apart", () => {
+    assert.equal(sent("HED", "H", "Referred to Education."), true);
+    assert.equal(sent("SED", "H", "Referred to Education."), false);
+    assert.equal(sent("SED", "S", "Referred to Education, then Ways and Means."), true);
+    assert.equal(sent("HREV", "H", "Referred to Revenue."), true);
+    assert.equal(sent("SFR", "S", "Referred to Finance and Revenue."), true);
+  });
+  it("knows the House committee's 2027 name, and a Ways and Means subcommittee", () => {
+    assert.equal(sent("HED", "H", "Referred to P-12 Education."), true);
+    assert.equal(sent("JWMED", "S", "Assigned to Subcommittee On Education."), true);
+    assert.equal(sent("JWMED", "S", "Assigned to Subcommittee On Natural Resources."), false);
+  });
+  it("throws on a committee it has no wording for", () =>
+    assert.throws(() => sent("XX", "H", ""), /committee XX: add/));
+});
+
 describe("formatWhere", () => {
   const where = (b) => formatWhere(bill(b), "2027R1", stages);
   it("names the committee and its subcommittee", () => {
@@ -298,27 +318,22 @@ describe("formatNext", () => {
 });
 
 describe("members", () => {
+  const seat = (session, label) => ({ session, label });
   const people = [
-    { id: "ruiz", name: "Ricki Ruiz", office: "House" },
-    { id: "smithd", name: "David Brock Smith", office: "Senate" },
-    { id: "riekesmith", name: "Sue Rieke Smith", office: "House" },
-    { id: "wagner", name: "Rob Wagner", office: "Senate" },
-    { id: "kotek", name: "Tina Kotek", office: "Governor" },
-    { id: "carpenter", name: "Tammy Carpenter", office: "House (elected Nov. 3, 2026; unofficial results)" },
+    { id: "ruiz", seats: [seat("2025R1", "Rep Ruiz")] },
+    { id: "linthicumd", seats: [seat("2023R1", "Sen Linthicum")] },
+    { id: "linthicumdi", seats: [seat("2025R1", "Sen Linthicum")] },
+    { id: "nerona", seats: [seat("2023R1", "Rep Neron"), seat("2025R1", "Sen Neron Misslin")] },
+    { id: "kotek", seats: [] },
   ];
-  const id = (n) => findMember(n, people)?.id;
-  it("finds the person the API's name means, in the same chamber", () => {
-    assert.equal(id("Rep Ruiz"), "ruiz");
-    assert.equal(id("Sen Ruiz"), undefined);
-    assert.equal(id("Sen President Wagner"), "wagner");
-    assert.equal(id("Sen Smith DB"), "smithd");
-    assert.equal(id("Rep Rieke Smith"), "riekesmith");
-    assert.equal(id("Rep Carpenter"), "carpenter");
-  });
-  it("doesn't take one Smith for another", () => {
-    assert.equal(id("Rep Smith G"), undefined);
-    assert.equal(id("Rep Smith"), undefined);
-    assert.equal(id("Sen Smith"), undefined);
+  const id = (name, session) => findMember(name, session, people)?.id;
+  it("finds who had that name in that session", () => {
+    assert.equal(id("Rep Ruiz", "2025R1"), "ruiz");
+    assert.equal(id("Rep Ruiz", "2023R1"), undefined);
+    assert.equal(id("Sen Ruiz", "2025R1"), undefined);
+    assert.equal(id("Sen Linthicum", "2023R1"), "linthicumd");
+    assert.equal(id("Sen Linthicum", "2025R1"), "linthicumdi");
+    assert.equal(id("Rep Neron", "2023R1"), id("Sen Neron Misslin", "2025R1"));
   });
   it("writes a name the way the site does", () => {
     assert.equal(formatMember("Rep Nguyen H"), "Rep. H. Nguyen");
@@ -451,7 +466,7 @@ describe("buildBillList", () => {
       }),
     ],
   };
-  const list = buildBillList(file, [{ id: "2027R1-HB2", mechanisms: "" }], stages, "2027-02-10");
+  const list = buildBillList(file, [{ id: "2027R1-HB2", mechanisms: "", school_funding: "yes" }], stages, "2027-02-10");
   const ids = (id) => list.find((g) => g.id === id)?.bills.map((b) => b.bill);
   it("orders groups by how far along they are, leaving out empty ones", () =>
     assert.deepEqual(

@@ -95,7 +95,75 @@ const STATES = [
     "a topic's bills, all shown",
     (p) => p.locator("[aria-labelledby=bills] summary").click(),
   ],
-  ["/people/wright/", "a legislator's bills, all shown", (p) => p.getByText(/^Show all \d+/).click()],
+  [
+    "/people/",
+    "who decides, a committee's other members",
+    (p) =>
+      p
+        .getByText(/^The other \d+ members$/)
+        .first()
+        .click(),
+  ],
+  [
+    "/people/",
+    "all legislators, searched and filtered",
+    async (p) => {
+      await p.click("[data-view=all]");
+      await p.click("[data-filter=house]");
+      await p.fill("#person-q", "education");
+      await p.locator("#person-n", { hasText: "of" }).waitFor();
+    },
+  ],
+  ["/people/ruiz/", "a legislator's earlier sessions", (p) => p.getByText(/^Earlier sessions since 2023/).click()],
+  [
+    "/committees/ways-and-means/",
+    "a committee's members and bills, all shown",
+    async (p) => {
+      for (const summary of await p.locator("article details > summary").all()) await summary.click();
+    },
+  ],
+  [
+    "/committees/ways-and-means/",
+    "a committee's bills, searched",
+    async (p) => {
+      await p.fill("#bill-q", "charter");
+      await p.locator("#bill-n", { hasText: "of" }).waitFor();
+    },
+  ],
+  [
+    "/people/ruiz/",
+    "a legislator's bills, searched with no match",
+    async (p) => {
+      await p.fill("#bill-q", "zzz");
+      await p.locator("#bill-n", { hasText: "No bills match" }).waitFor();
+    },
+  ],
+  [
+    "/people/wright/",
+    "a legislator's floor votes, searched",
+    async (p) => {
+      await p.fill("#vote-q", "education");
+      await p.locator("#vote-n", { hasText: "of" }).waitFor();
+    },
+  ],
+  [
+    "/people/wright/",
+    "a legislator's bills, all shown",
+    (p) =>
+      p
+        .getByText(/^Show all \d+/)
+        .first()
+        .click(),
+  ],
+  [
+    "/people/wright/",
+    "a legislator's floor votes, all shown",
+    (p) =>
+      p
+        .getByText(/^Show all \d+/)
+        .last()
+        .click(),
+  ],
   [
     "/topics/special-education-cap/",
     "a bill's card open",

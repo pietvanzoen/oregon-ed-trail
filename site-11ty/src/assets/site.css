@@ -198,7 +198,7 @@ th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:
 th{font-weight:600}
 /* phones: decision and position tables stack, one block per row, each value after its column name (#393) */
 @media(max-width:640px){table.stack,.stack tbody,.stack tr,.stack td{display:block}.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .stack tr{padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:600}
+  .stack tr{padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:600}.stack tr[hidden]{display:none}
   /* biome-ignore lint/suspicious/noDuplicateProperties: the first is the fallback for browsers without alt text in content */
   .stack td[data-label]::before{content:attr(data-label) ": ";content:attr(data-label) ": "/"";font-weight:600}}
 
@@ -207,8 +207,10 @@ th{font-weight:600}
 .person-card p{margin:0 0 8px}
 .pc-office{font-weight:600}
 .year{display:inline-block;background:#e8f1fa;color:var(--deep);border-radius:6px;padding:1px 8px;font-weight:600;font-size:14px}
+.badge{display:inline-block;border:1px solid transparent;border-radius:6px;padding:1px 10px;font-weight:600;font-size:15px;line-height:24px}.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge.is-now{background:var(--blue);color:var(--white)}.badge.is-role{background:#e8f1fa;color:var(--deep)}.badge.is-former{background:var(--muted);color:var(--white)}.badge.is-elect{border-color:var(--deep);color:var(--deep)}
+.person-name .badge{font-size:13px;padding:0 8px;line-height:20px}
 .pc-more,.pc-src{color:var(--muted);font-size:15px}
-.no-profile{color:var(--muted);font-size:16px;padding:12px 16px}
 
 /* side column */
 .side-box{padding:18px 20px 8px}
@@ -312,6 +314,7 @@ path.viz-line-s3{stroke:var(--l3);stroke-dasharray:7 4}path.viz-line-s4{stroke:v
 .viz-line-dot.viz-line-s1{background:var(--l1)}.viz-line-dot.viz-line-s2{background:var(--l2)}
 .viz-line-dot.viz-line-s3{background:var(--l3)}.viz-line-dot.viz-line-s4{background:var(--white);border:2px solid var(--l4)}
 .viz-line-start{position:absolute;transform:translate(0,calc(-100% - 6px));font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap;background:var(--white);padding:0 3px;margin-left:-3px;font-variant-numeric:tabular-nums}
+.viz-line-start .viz-line-key{display:inline-block;vertical-align:middle;margin:0 5px 0 0}
 .viz-line-ends{position:absolute;left:100%;top:0;bottom:0;width:140px}
 .viz-line-end{position:absolute;left:0;right:0;transform:translateY(-50%);display:flex;gap:6px;align-items:flex-start;padding-left:10px;font-size:13px;line-height:1.25;font-variant-numeric:tabular-nums}
 .viz-line-end b{font-weight:600}.viz-line-v{white-space:nowrap}
@@ -442,10 +445,8 @@ table.viz-rows{display:block;margin:0 0 10px;font-size:14px;line-height:1.25}
 .update .up-date{font-size:14px;color:var(--muted);margin:0}
 .sec-more{font-size:16px;margin:12px 0 0}
 .read-more{margin-top:12px;font-size:16px}
-.read-more summary{cursor:pointer;color:var(--blue);text-decoration:underline;display:inline-flex;align-items:center;min-height:44px}
+.read-more summary{cursor:pointer;padding:10px 0;line-height:24px;font-weight:600} /* 44px target; the browser's arrow says it opens here */
 .read-more summary:focus-visible{outline:3px solid var(--ink);background:var(--focus);color:var(--ink)}
-.read-more[open] summary{margin-bottom:8px}
-.side-box .read-more[open]{margin-top:-8px}.side-box .read-more[open] summary{display:none} /* opened, the rest continues the list */
 
 /* search page */
 .search-page{margin-bottom:12px}
@@ -735,9 +736,9 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 .is-none .bill-dot{width:12px;height:12px;margin-left:8px;border-color:#aeb7bd}.is-none .bill-dot .i{display:none}.is-quiet .bill-dot{border-color:transparent}
 .bill-path[hidden],.bill-path :is(section,li)[hidden],.bill-row[hidden],.bill-more[hidden]{display:none}
 @media(max-width:900px){.js .bill-path:not(.is-placed){display:none}.bill-path.box{padding-block:4px}.bill-path summary{min-height:44px;line-height:44px}.bill-path details[open]{padding-bottom:10px}.bill-path li:not(.is-none)>*{min-height:44px}}
-.bill-filter .list-filter{margin:0 0 14px}.bill-q-box{position:relative;width:18em;max-width:100%}.bill-q-box .i{position:absolute;left:12px;top:50%;translate:0 -50%;width:20px;height:20px;color:var(--muted);pointer-events:none}.bill-q-box #bill-q{width:100%;padding-left:40px}
-@media(max-width:640px){.bill-q-box{width:100%}}@media(max-width:360px){.bill-q-box .i{display:none}.bill-q-box #bill-q{padding-left:8px}}
-#bill-q::placeholder{color:var(--muted);font-size:16px;opacity:1}main.grid article .bill-filter ul{max-width:none;margin-bottom:12px}#bill-n{margin:0 0 18px}#bill-n:empty{margin:0}.bill-none:not([hidden]){display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 24px}.bill-none .btn-2{background:var(--white)}
+.bill-filter .list-filter{margin:0 0 14px}.bill-q-box{position:relative;width:18em;max-width:100%}.bill-q-box .i{position:absolute;left:12px;top:50%;translate:0 -50%;width:20px;height:20px;color:var(--muted);pointer-events:none}.bill-filter input{width:100%;padding-left:40px}
+@media(max-width:640px){.bill-q-box{width:100%}}@media(max-width:360px){.bill-q-box .i{display:none}.bill-filter input{padding-left:8px}}
+.bill-filter input::placeholder{color:var(--muted);font-size:16px;opacity:1}main.grid article .bill-filter ul{max-width:none;margin-bottom:12px}.bill-filter .list-filter-n{margin:0 0 18px}.bill-filter .list-filter-n:empty{margin:0}.bill-none:not([hidden]){display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 24px}.bill-none .btn-2{background:var(--white)}
 .bill-group{scroll-margin-top:12px}.bill-group>h2{flex-wrap:wrap}.bill-group .box-note{max-width:46rem}
 .bill-count{background:var(--ground);border-radius:999px;padding:2px 12px;font-size:16px}
 main article .bill-list{list-style:none;padding:0;margin:0;max-width:none}
@@ -770,4 +771,12 @@ main article .bill-quotes{list-style:none;padding:0;margin:0}.bill-quotes li{bor
   main article .bill-dl{grid-template-columns:minmax(0,1fr);gap:0}.bill-dl dd{margin-bottom:8px}
   .bill-acts li{grid-template-columns:28px auto minmax(0,1fr)}.bill-acts li>:last-child{grid-column:2/-1}}
 @media screen{.bill-over{display:none}}
-@media print{.bill-filter,.bill-more{display:none}}
+/* the count stays, so a filtered list says so on paper */
+@media print{.bill-filter :is(.list-filter,.filters,.bill-none),.bill-more{display:none}}
+/* Lists of people and committees */
+main article .person-list{list-style:none;padding:0;margin:0;max-width:none}.person-row{padding:12px 0;margin:0}.person-row:not([hidden])~.person-row{border-top:1px solid var(--line)}.person-row p{margin:0}
+.person-name{font-weight:600}.person-line{color:var(--muted);font-size:16px}.person-role{font-size:16px}
+.person-row[hidden],.person-group[hidden],#view-who[hidden],#view-all[hidden]{display:none}
+@media(min-width:760px){.person-row{display:grid;grid-template:auto 1fr/minmax(0,1fr) minmax(0,1.3fr);gap:0 24px}.person-name{grid-area:1/1}.person-line{grid-area:2/1}.person-role{grid-area:1/2/3/3;align-self:center}}
+.person-group{margin-bottom:24px}.person-group .bill-count{flex:none}.person-filter #person-q{width:100%;padding-left:40px}#person-n:empty{margin:0}
+@media print{.person-filter,.person-views{display:none}}

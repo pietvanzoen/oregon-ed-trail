@@ -23,7 +23,7 @@ analysis/updates.csv (What's new) has its own columns instead of a source: date,
 (research, correction or site). page may name several, split by ";": a file under analysis/, or the site address
 (/bills/) of a page with no file there; the site build fails on an address it has no link for.
 A position's actor is a people_notes.csv id or an organization's name, its venue and date are known forms, and its mechanisms and `about`
-exist (mechanisms, proposals and bills point at each other by id; RESEARCH.md, "The model"). A people_notes.csv area must appear on a
+exist (mechanisms, proposals and bill notes point at each other by id; RESEARCH.md, "The model"). A people_notes.csv area must appear on a
 legislature/members/ page its row cites, and a district label in analysis text ("D-District 14 (Beaverton & Southwest Portland)")
 must match some people_notes.csv row's area and its person's party and district or the district line of a legislature/members/ page cited in its
 paragraph (not checked: that the row is the named person, or the chamber). Tags in any *source column are checked.
@@ -90,7 +90,7 @@ from common import (
     read_queue,
     text_path,
 )
-from olis_bills import read_statuses, unknown_labels
+from olis_bills import read_bill_files, unknown_labels
 from olis_people import session_order
 
 SECTIONS = ["Analysis", "What the sources say", "Derived figures"]
@@ -415,6 +415,7 @@ def main():
                         if not (row.get("source") or "").strip():
                             errors.append(f"{rel}:{n}: row has no source")
                         if f in (
+                            "committee_notes.csv",
                             "glossary.csv",
                             "mechanisms.csv",
                             "positions.csv",
@@ -543,10 +544,10 @@ def legislature(name):
 def check_labels(errors):
     """Every sponsor and voter on the saved bills is a legislator with a seat in that session."""
     memberships = legislature("legislative_memberships")
-    for status in read_statuses():
+    for status in read_bill_files():
         if unknown := unknown_labels(status["session"], status["bills"], memberships):
             errors.append(
-                f"analysis/data/bill_status/{status['session']}.json: no seat in the session for {', '.join(unknown)}; "
+                f"analysis/data/bills/{status['session']}.json: no seat in the session for {', '.join(unknown)}; "
                 "run tools/olis_people.py, or add a row to tools/olis_left_members.csv"
             )
 
@@ -588,16 +589,17 @@ def check_people_and_positions(errors, warnings, labels):
             errors.append(f"{where}: date must be YYYY, YYYY-MM or YYYY-MM-DD")
 
 
+BILL_FILES = "analysis/data/bills/"  # a file per session, generated
 PROPOSAL_FORMALITY = {"bill", "budget", "request", "statement", "post"}
 
 
 def check_mechanisms(topic_meta, glossary, errors):
-    """mechanisms, proposals, bills and positions point at each other by id (RESEARCH.md, "The model"); topics list the
+    """mechanisms, proposals, bill notes and positions point at each other by id (RESEARCH.md, "The model"); topics list the
     mechanisms they cover in `mechanisms:` front matter."""
     cols = {
         "mechanisms.csv": "id name kind legal_basis set_by baseline baseline_row baseline_source term page source",
         "proposals.csv": "id proposal proposed_by date mechanisms amount formality bill source",
-        "bills.csv": "id session number title sponsors committee status status_date mechanisms source",
+        "bill_notes.csv": "id mechanisms school_funding source",
     }
 
     def read(name):
@@ -606,15 +608,18 @@ def check_mechanisms(topic_meta, glossary, errors):
             return []
         with open(path, newline="", encoding="utf-8") as fh:
             rd = csv.DictReader(fh)
+            # what the Legislature's data says stays out of our notes (tools/olis_bills.py)
+            if name == "bill_notes.csv" and (extra := [c for c in rd.fieldnames or [] if c not in cols[name].split()]):
+                errors.append(f"analysis/{name}: drop the {', '.join(extra)} column; notes don't repeat {BILL_FILES}")
             missing = [c for c in cols[name].split() if c not in (rd.fieldnames or [])]
             if missing:
                 errors.append(f"analysis/{name}: no {', '.join(missing)} column")
                 return []
             return list(rd)
 
-    mechs, bills, proposals = read("mechanisms.csv"), read("bills.csv"), read("proposals.csv")
+    mechs, notes, proposals = read("mechanisms.csv"), read("bill_notes.csv"), read("proposals.csv")
     # A short row leaves missing cells as None; treat them as empty so the checks report, not crash.
-    for row in (*mechs, *bills, *proposals):
+    for row in (*mechs, *notes, *proposals):
         for k, v in row.items():
             if v is None:
                 row[k] = ""
@@ -665,9 +670,17 @@ def check_mechanisms(topic_meta, glossary, errors):
             errors.append(f"{where}: page {m['page']} doesn't list {m['id']} in its `mechanisms:`")
         if m["id"] not in listed:
             errors.append(f"{where}: no topic lists {m['id']} in its `mechanisms:`")
-    bill_ids = {b["id"] for b in bills}
-    for n, b in enumerate(bills, 2):
-        unknown(f"analysis/bills.csv:{n}", b["mechanisms"])
+    bill_ids = {f"{f['session']}-{b['bill']}" for f in read_bill_files() for b in f["bills"]}
+    for n, b in enumerate(notes, 2):
+        where = f"analysis/bill_notes.csv:{n}"
+        if b["id"] not in bill_ids:
+            errors.append(
+                f"{where}: {b['id']} isn't in {BILL_FILES}; to list a bill, add it to tools/olis_bill_list.csv and "
+                'refresh its session first (RUNBOOK, "Bill status")'
+            )
+        unknown(where, b["mechanisms"])
+        if b["school_funding"] not in ("yes", "no"):
+            errors.append(f"{where}: school_funding must be yes or no")
     for n, p in enumerate(proposals, 2):
         where = f"analysis/proposals.csv:{n}"
         if not any(i.strip() for i in p["mechanisms"].split(";")):
@@ -676,14 +689,14 @@ def check_mechanisms(topic_meta, glossary, errors):
         if p["formality"] not in PROPOSAL_FORMALITY:
             errors.append(f"{where}: formality must be one of {', '.join(sorted(PROPOSAL_FORMALITY))}")
         if p["bill"] and p["bill"] not in bill_ids:
-            errors.append(f"{where}: bill {p['bill']} isn't in analysis/bills.csv")
+            errors.append(f"{where}: bill {p['bill']} isn't in {BILL_FILES}")
     for n, p in enumerate(model_csv("positions.csv"), 2):
         where = f"analysis/positions.csv:{n}"
         if not any(i.strip() for i in (p.get("mechanisms") or "").split(";")):
             errors.append(f"{where}: no mechanisms")
         unknown(where, p.get("mechanisms") or "")
         if p.get("about") and p["about"] not in {r["id"] for r in proposals} | bill_ids:
-            errors.append(f"{where}: about {p['about']} isn't an id in proposals.csv or bills.csv")
+            errors.append(f"{where}: about {p['about']} isn't an id in proposals.csv or a bill in {BILL_FILES}")
 
 
 def read_updates():

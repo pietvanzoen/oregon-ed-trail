@@ -31,12 +31,12 @@ import zoneinfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import LEGISLATURE, ROOT
-from olis_bills import bill_labels, in_window, is_legislator, read_csv, read_statuses
+from olis_bills import bill_labels, in_window, is_legislator, read_bill_files, read_csv
 from olis_calendar import odata
 
 OUT = LEGISLATURE
 LEFT = os.path.join(ROOT, "tools", "olis_left_members.csv")
-SINCE = "SessionKey ge '2023'"  # the first session in analysis/data/bill_status/
+SINCE = "SessionKey ge '2023'"  # the first session in analysis/data/bills/
 QUERIES = {  # legislators' contact details aren't asked for
     "Legislators": (SINCE, "SessionKey,LegislatorCode,FirstName,LastName,Chamber,Party,DistrictNumber,WebSiteUrl"),
     "Committees": (SINCE, "SessionKey,CommitteeCode,CommitteeName,CommitteeType,HouseOfAction,ParentCommitteeCode"),
@@ -151,7 +151,7 @@ def main():
         if os.path.exists(path):
             with open(path, encoding="utf-8") as f:
                 old[name] = json.load(f)
-    used = {(s["session"], label) for s in read_statuses() for label in bill_labels(s["bills"])}
+    used = {(s["session"], label) for s in read_bill_files() for label in bill_labels(s["bills"])}
     new = build({entity: odata(entity, *query) for entity, query in QUERIES.items()}, old, read_csv(LEFT), used)
     os.makedirs(OUT, exist_ok=True)
     for name, rows in new.items():

@@ -141,7 +141,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
    gives one sentence on where they stand at most; `make check` warns on a heading or bold-lead bullet that names
    positions or stances). It may have a section that explains what bills and proposals would change (`STYLE.md`, "Bills
    and proposals"). Each topic page lists the rows on its `mechanisms` in a generated "Positions on record" card
-   (`adr/20261220-1241-topic-positions-from-the-csvs.md`), and the tracked bills on them (`bills.csv`) in a "Bills" card.
+   (`adr/20261220-1241-topic-positions-from-the-csvs.md`), and the tracked bills on them (`bill_notes.csv`) in a "Bills" card.
 10\. **Independent fact-check before a PR is ready.** When a session adds research (new or changed files in
     `analysis/`, new news records, new quotes), it starts a separate fact-checker agent before asking for a merge.
     The fact-checker starts fresh: it gets the branch, the rule files its prompt names and a neutral checklist, not the session's reasoning
@@ -178,11 +178,12 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
 
 ## Key files
 - `analysis/people/<slug>.md`, `analysis/people/quotes_all.jsonl` — what officials said, dated and cited
-- `analysis/mechanisms.csv`, `proposals.csv`, `bills.csv`, `positions.csv` — the model (mechanisms with baselines, proposals with formality, bills, dated stances keyed to mechanisms; `RESEARCH.md`, "The model"). Open questions are research issues on GitHub, not files
+- `analysis/mechanisms.csv`, `proposals.csv`, `bill_notes.csv`, `positions.csv` — the model (mechanisms with baselines, proposals with formality, our notes on bills (which mechanisms, and whether it's school funding), dated stances keyed to mechanisms; `RESEARCH.md`, "The model"). Open questions are research issues on GitHub, not files
 - `analysis/people/people_notes.csv` — everyone with a role in the budget (`id` used by proposals and positions): area, roles and source, by hand. `name`, `office`, `district`, `party` and `official_page` are only for people the Legislature's API doesn't have; `make check` fails if a legislator's row fills them (and only warns in the two years they're first listed)
+- `analysis/committee_notes.csv` — the committees with a page (`/committees/<name>/`): code in `committees.json`, short name, what it does and source, by hand
 - `analysis/data/legislature/*.json` — every legislator since 2023 (`people`), their seat in each session (`legislative_memberships`), the `committees` and who sits on them (`committee_memberships`), written daily by `tools/olis_people.py` (never by hand; RUNBOOK, "Legislators and committees"). A sponsor or voter's label ("Rep Smith G") needs its session: it can be another person in another one. Cite an archived source for a person, not these files
 - `analysis/data/*.csv` — SSF history, QEM gap, forecasts, reserves: values copied from sources only (or same-row sums, above)
-- `analysis/data/bill_status/<session>.json` — where each education bill of that session stands, written daily by `tools/olis_bills.py` (never by hand). Its status, steps and committee are our reading of the Legislature's history entries: cite an archived source for a bill, not this file
+- `analysis/data/bills/<session>.json` — each education bill of that session: where it stands, its sponsors, its committee and floor votes, written daily by `tools/olis_bills.py` (never by hand). Its status, steps and committee are our reading of the Legislature's history entries: cite an archived source for a bill, not this file
 - `analysis/bills/<session>-<bill>.md` — our cited text on one of the few funding bills that matter most, shown on its page in the bills tracker (RUNBOOK, "Bill status")
 - `analysis/derived/<topic>.csv` — every value we calculated, written by `tools/derive_<topic>.py` (never by hand)
 - `analysis/visuals/<id>.json` — charts (`kind: bars`, `kind: pie`, `kind: line`, `kind: calendar` for dated steps, `kind: sankey` for money between accounts and `kind: strip` for a spread across districts, drawn with the site's own CSS) and diagrams (`kind: flow`, where a box may carry an `icon` from `icons.js` and a cited `stop`, a line inside it on where a path can end, and an arrow into another row a short `tag` (20 characters at most) naming its branch, drawn beside its head (`adr/20261224-1741-flow-stop-lines.md`); a flow or worked example is titled by the process it shows ("How a bill becomes law"), and the other kinds by their takeaway; `kind: steps` for a worked example; `kind: conditions` for a rule's all/any conditions): each

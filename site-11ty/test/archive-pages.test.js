@@ -1,10 +1,12 @@
 // The page builders (src/_includes/archive/pages/): the logic in them, on small fixtures. Not whole-page snapshots.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { formatKeyRoles, formatLeadRoles, getStatus } from "../src/_includes/archive/entities.js";
+import { buildCommitteePages, filterEarlierMembers, formatMakeup } from "../src/_includes/archive/pages/committees.js";
 import { buildGlossaryPages } from "../src/_includes/archive/pages/glossary.js";
 import { buildHome } from "../src/_includes/archive/pages/home.js";
 import { buildListPages, renderTimelineMarkdown } from "../src/_includes/archive/pages/lists.js";
-import { buildPeoplePages } from "../src/_includes/archive/pages/people.js";
+import { buildPeoplePages, renderSeats } from "../src/_includes/archive/pages/people.js";
 import { addCardsMarkdown, renderPositionsMarkdown } from "../src/_includes/archive/pages/topics.js";
 
 const base = {
@@ -28,6 +30,8 @@ const base = {
   timeline: "| Date | Type | Event | Source |\n|---|---|---|---|\n| 2026-12-10 | Key dates | Past | note |",
   updates: [],
   people: [],
+  committees: [],
+  sessions: [],
   tracked: [],
   billIds: {},
   profiles: {},
@@ -147,11 +151,78 @@ describe("people", () => {
     role_2027: "",
     source: "",
     official_page: "",
+    noted: true,
+    seats: [
+      {
+        session: "2023R1",
+        chamber: "House",
+        district: "9",
+        party: "D",
+        label: "Rep Doe",
+        committees: [{ code: "SED", title: "Member" }],
+      },
+      { session: "2024S1", chamber: "House", district: "9", party: "D", label: "Rep Doe", committees: [] },
+      {
+        session: "2025R1",
+        chamber: "Senate",
+        district: "5",
+        party: "D",
+        label: "Sen Doe",
+        committees: [
+          { code: "JWMNR", title: "Member" },
+          { code: "SED", title: "Vice-Chair" },
+        ],
+      },
+    ],
   };
+  const al = {
+    ...jo,
+    former: true,
+    id: "al",
+    name: "Al <Roe>",
+    role_2025_26: "",
+    area: "",
+    noted: false,
+    seats: [{ session: "2023R1", chamber: "House", district: "3", party: "R", label: "Rep Roe", committees: [] }],
+  };
+  const kim = { ...jo, id: "kim", name: "Kim Bo", office: "Governor", district: "", party: "", seats: [] };
+  const codes = [
+    ["JWM", "Joint Committee on Ways and Means"],
+    ["JWMED", "Subcommittee On Education"],
+    ["HED", "House Committee on Education"],
+    ["SED", "Senate Committee on Education"],
+  ];
+  const member = (person, title, i = person.seats.length - 1) => ({ person, seat: person.seats[i], title });
+  const committees = codes.map(([code, name]) => ({
+    code,
+    name,
+    short: `Short ${code}`,
+    what: `What ${code} does.`,
+    source: "note",
+    url: `/committees/${code.toLowerCase()}/`,
+    sessions: [
+      { session: "2025R1", members: code === "SED" ? [member(jo, "Vice-Chair")] : [] },
+      { session: "2023R1", members: code === "SED" ? [member(al, "Chair"), member(jo, "Member", 0)] : [] },
+    ],
+  }));
+  const person = { kind: "Person", icon: "person", lines: [] };
   const ctx = {
     ...base,
-    people: [jo],
+    people: [jo, kim, al],
+    committees,
+    sessions: ["2023R1", "2025R1"],
+    legislature: {
+      committees: [
+        ...codes.map(([code, name]) => ({ code, name, parent: null })),
+        { code: "JWMNR", name: "Subcommittee On Natural Resources", parent: "JWM" },
+      ],
+    },
     entities: {
+      ...Object.fromEntries(
+        committees.map((c) => [`committee:${c.code}`, { title: c.short, url: c.url, lines: [], name: c.short }]),
+      ),
+      "person:kim": { ...person, title: "Gov. Kim Bo", url: "/people/kim/", name: "Kim Bo" },
+      "person:al": { ...person, title: "Rep. Al <Roe>", url: "/people/al/", name: "Al <Roe>" },
       "person:jo": {
         kind: "Person",
         icon: "person",
@@ -165,9 +236,8 @@ describe("people", () => {
   const pages = [];
   buildPeoplePages(ctx, pages);
   const p = pages.find((x) => x.id === "person:jo");
-  it("boxes a person with no profile and marks the page a stub", () => {
+  it("marks a person with no profile a stub", () => {
     assert.ok(p.stub);
-    assert.ok(p.body.includes('<p class="box no-profile">We don\'t have a profile of this person yet.'));
     assert.equal(p.sourceFile[0], "analysis/people/people_notes.csv");
   });
   it("describes them from people_notes.csv", () =>
@@ -175,6 +245,129 @@ describe("people", () => {
       p.description,
       "Sen. Jo Doe (Democrat, Senate District 5, Salem): Co-chair. Their part in Oregon's school budget, cited.",
     ));
+  it("shows the latest seat, our committees first and a subcommittee's parent, and folds earlier sessions away", () => {
+    const [now, before] = p.body.split("<details");
+    assert.match(now, /<h3>In the 2025 session: Democrat, Senate District 5<\/h3>/);
+    assert.match(now, /<li><a [^>]*>Short SED<\/a>, <strong>vice chair<\/strong><\/li><li>Subcommittee On Natural Res/);
+    assert.match(now, /Natural Resources \(Joint Committee on Ways and Means\)/);
+    assert.match(before, /Earlier sessions since 2023 \(1\).*In the 2023 session: Democrat, House District 9/);
+  });
+  it("says when a former member was last listed, and gives someone with no seat no committees", () => {
+    const card = pages.find((x) => x.id === "person:al").personCard;
+    assert.match(card, /is-former">Former senator<.*Held Senate District 5.*Last listed in the 2023 session/);
+    assert.ok(!pages.find((x) => x.id === "person:kim").body.includes("Seat and committees"));
+  });
+
+  const { body } = pages.find((x) => x.url === "/people/");
+  const [who, all] = body.split('id="view-all"');
+  it("opens the list on who decides: the offices, then each committee", () => {
+    const heads = [...who.matchAll(/<h2 id="(\w+)-h">/g)].map((m) => m[1]);
+    assert.deepEqual(heads, ["offices", "jwm", "jwmed", "hed", "sed"]);
+    assert.match(
+      who,
+      /Democrat, Senate District 5<\/p><p class="person-role"><span class="year">2025<\/span> vice chair/,
+    );
+    assert.ok(!who.includes("/people/al/"));
+  });
+  it("gives a member with no title on the committee their other role, unless it says only that they're on it", () => {
+    const list = (role) => {
+      const ed = { ...jo, role_2025_26: role };
+      const only = committees.map((c) => ({
+        ...c,
+        sessions: [{ session: "2025R1", members: c.code === "SED" ? [member(ed, "Member")] : [] }],
+      }));
+      const out = [];
+      buildPeoplePages({ ...ctx, people: [ed], committees: only }, out);
+      return out.find((x) => x.url === "/people/").body.split('id="view-all"')[0];
+    };
+    assert.match(list("Senate President"), /<span class="year">2025-26<\/span> Senate President/);
+    assert.ok(!list("Short SED member").includes('class="person-role"'));
+  });
+  it("lists every legislator by chamber, the former ones last, with tags for the filters", () => {
+    assert.deepEqual(
+      [...all.matchAll(/<h2 id="(\w+)-h">/g)].map((m) => m[1]),
+      ["senate", "former"],
+    );
+    assert.match(all, /data-tags="house rep"><p class="person-name">.*Al &#60;Roe&#62;/);
+    assert.ok(!all.includes("/people/kim/"));
+  });
+
+  const committeePages = [];
+  buildCommitteePages({ ...ctx, tracked: [] }, committeePages);
+  const sed = committeePages.find((x) => x.url === "/committees/sed/");
+  it("gives a committee its members now, and apart from them those who have left it", () => {
+    const [now, before] = sed.body.split("<details");
+    assert.match(now, /1 member: 1 Democrat\..*\/people\/jo\/.*Vice chair/);
+    assert.match(before, /Earlier members since 2023 \(1\).*\/people\/al\/.*Chair\. Listed in the 2023 session/);
+  });
+  it("puts a committee's breadcrumbs one step below its list's", () => {
+    const list = committeePages.find((x) => x.url === "/committees/");
+    assert.deepEqual(sed.crumbs, [...list.crumbs, ["Committees", "/committees/"]]);
+  });
+  it("says so when none of our bills was sent to a committee", () =>
+    assert.match(sed.body, /None of the bills in our .* was sent to this committee/));
+  it("lists an earlier member once, with every session they sat in and the highest title they held", () => {
+    const [ann, bo] = ["Ann", "Bo"].map((name) => ({ id: name, name, seats: [] }));
+    const on = (session, ...members) => ({ session, members: members.map(([p, title]) => ({ person: p, title })) });
+    const earlier = filterEarlierMembers([
+      on("2027R1", [bo, "Member"]),
+      on("2025R1", [ann, "Vice-Chair"], [bo, "Chair"]),
+      on("2023R1", [ann, "Chair"]),
+    ]);
+    assert.deepEqual(earlier, [{ person: ann, title: "Chair", sessions: ["2023R1", "2025R1"] }]);
+  });
+  it("counts a committee's members by party, and by chamber when it has both", () => {
+    const seat = (party, chamber) => ({ seat: { party, chamber } });
+    const [a, b, c] = [seat("D", "House"), seat("R", "House"), seat("D", "Senate")];
+    assert.equal(formatMakeup([a, b]), "2 members: 1 Democrat and 1 Republican");
+    assert.equal(
+      formatMakeup([a, b, c]),
+      "3 members: 2 Democrats and 1 Republican; 2 from the House and 1 from the Senate",
+    );
+  });
+  it("leads with the last committees listed when a session under way has none yet", () => {
+    const early = { ...jo, seats: [...jo.seats, { ...jo.seats.at(-1), session: "2027R1", committees: [] }] };
+    const page = { card() {} };
+    const [shown, before] = renderSeats(ctx, page, early).split("<details");
+    assert.match(shown, /2027 session.*No committees listed.*2025 session.*Short SED/);
+    assert.ok(before.includes("2023 session") && !before.includes("2024 special"));
+  });
+  it("starts a former member's committees at the last session that lists any", () => {
+    const left = {
+      ...jo,
+      former: true,
+      seats: [...jo.seats, { ...jo.seats.at(-1), session: "2025I1", committees: [] }],
+    };
+    const [shown] = renderSeats(ctx, { card() {} }, left).split("<details");
+    assert.ok(shown.includes("2025 session") && !shown.includes("interim"));
+  });
+  it("says what someone is now: in office, former or elected", () => {
+    const status = (office, seats, former = false) => Object.values(getStatus({ office, seats, former }));
+    assert.deepEqual(status("House", [{}]), ["Representative", "now"]);
+    assert.deepEqual(status("Senate", [{}], true), ["Former senator", "former"]);
+    assert.deepEqual(status("House (elected Nov. 3, 2026; unofficial results)", []), ["Representative-elect", "elect"]);
+    assert.deepEqual(status("Governor", []), ["Governor", "now"]);
+  });
+  it("names the leadership roles someone has now, and none of 2025-26's once the 2027 session is listed", () => {
+    const seat = { session: "2025R1", committees: [{ code: "JWM", title: "Co-Chair" }] };
+    const roles = (role_2025_26, over, newest = "2025I1") =>
+      formatLeadRoles({ role_2025_26, seats: [seat], former: false, ...over }, committees, newest);
+    assert.deepEqual(roles("Speaker of the House; made the assignments"), [
+      "Speaker of the House",
+      "Co-chair, Short JWM",
+    ]);
+    assert.deepEqual(roles("House Republican Leader (Nov 2026)", {}, "2027R1"), ["Co-chair, Short JWM"]);
+    assert.deepEqual(roles("Ways and Means member", { seats: jo.seats }), []); // a vice chair
+    assert.deepEqual(roles("Senate President", { former: true }), []);
+  });
+  it("shows a special session with no committees only when there's nothing else", () => {
+    const one = { ...jo, seats: [{ ...jo.seats.at(-1), session: "2027S1", committees: [] }] };
+    assert.match(renderSeats(ctx, { card() {} }, one), /2027 special session 1.*No committees listed/);
+    assert.deepEqual(formatKeyRoles({ seats: [...jo.seats, ...one.seats] }, committees), ["Short SED, vice chair"]);
+    assert.deepEqual(formatKeyRoles({ seats: [...jo.seats, { ...one.seats[0], session: "2027R1" }] }, committees), []);
+  });
+  it("lists the committees with their chairs", () =>
+    assert.match(committeePages[0].body, /Short SED<\/a>.*0 education bills since 2023/));
 });
 
 describe("people's stances and proposals", () => {
@@ -189,11 +382,20 @@ describe("people's stances and proposals", () => {
     role_2027: "",
     source: "",
     official_page: "",
+    noted: true,
+    seats: [],
   });
   const entity = (id) => ({ kind: "Person", icon: "person", title: id, url: `/people/${id}/`, lines: [], name: id });
   const ctx = {
     ...base,
     people: [person("jo"), person("al")],
+    committees: ["JWM", "JWMED", "HED", "SED"].map((code) => ({
+      code,
+      short: code,
+      url: "/",
+      sessions: [{ session: "2025R1", members: [] }],
+    })),
+    sessions: ["2025R1"],
     entities: { "person:jo": entity("jo"), "person:al": entity("al") },
     mechanisms: [
       { id: "m1", name: "Fund One", page: "t1" },

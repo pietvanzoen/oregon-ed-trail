@@ -1,5 +1,5 @@
 // pattern: functional core
-// The bills tracker's logic: what a bill's record in analysis/data/bill_status/<session>.json (written by
+// The bills tracker's logic: what a bill's record in analysis/data/bills/<session>.json (written by
 // tools/olis_bills.py) says in words. pages/bills.js turns it into pages. Tested in test/archive-bills.test.js.
 
 import { formatApDate } from "./format.js";
@@ -145,6 +145,8 @@ export function getSessionSlug(session) {
   return session.replace(/R1$/, "").toLowerCase();
 }
 export function formatSession(session) {
+  const year = Number(session.slice(0, 4));
+  if (session[4] === "I") return `${year}-${String(year + 1).slice(2)} interim`; // from one long session to the next
   const special = session.match(/^(\d{4})S(\d+)$/);
   return special ? `${special[1]} special session ${special[2]}` : `${session.slice(0, 4)} session`;
 }
@@ -208,13 +210,30 @@ export function formatPill(b, stages) {
   return b.status === "stopped" && isVetoed(b) ? "Vetoed" : STATUS[b.status].pill;
 }
 
-// An action that sent the bill to Ways and Means, now or before; "with subsequent referral to Ways and Means" only plans to
-export function isSentToWaysAndMeans(b) {
-  return b.history.some((a) =>
-    /^(First reading\. )?Referred to Ways and Means|^Motion to (re)?refer to (the )?(Committee on )?Ways and Means\b.*carried/.test(
-      a.text,
-    ),
+function buildReferralRegex(name) {
+  return new RegExp(
+    `^(First reading\\. )?Referred to ${name}\\b|^Motion to (re)?refer to (the )?(Committee on )?${name}\\b.*carried`,
   );
+}
+// How the Legislature's history says a bill went to each committee we have a page for: [the chamber, or null for a joint
+// committee, the action]. The House's committee is "P-12 Education" from 2027 [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3]
+const SENT_TO = {
+  JWM: [null, buildReferralRegex("Ways and Means")],
+  JWMED: [null, /^Assigned to Subcommittee On Education\b/i],
+  HED: ["H", buildReferralRegex("(P-12 )?Education")],
+  SED: ["S", buildReferralRegex("Education")],
+  JPEA: [null, buildReferralRegex("Public Education Appropriation")],
+  HREV: ["H", buildReferralRegex("Revenue")],
+  SFR: ["S", buildReferralRegex("Finance and Revenue")],
+};
+// An action that sent the bill to the committee, now or before; "with subsequent referral to Ways and Means" only plans to
+export function isSentTo(b, code) {
+  if (!SENT_TO[code]) throw new Error(`committee ${code}: add how a bill is sent to it to SENT_TO (bills.js)`);
+  const [chamber, action] = SENT_TO[code];
+  return b.history.some((a) => (!chamber || a.chamber === chamber) && action.test(a.text));
+}
+export function isSentToWaysAndMeans(b) {
+  return isSentTo(b, "JWM");
 }
 
 // How a bill ended, for its search description; the lasting facts only, as a search result can be weeks old
@@ -326,16 +345,9 @@ function parseMember(name) {
   const m = name.match(/^(Rep|Sen) (?:Speaker |President )?(.+?)(?: ([A-Z]{1,2}))?$/);
   return m && { office: m[1] === "Rep" ? "House" : "Senate", title: `${m[1]}.`, last: m[2], initials: m[3] || "" };
 }
-// The people_notes.csv row of that legislator. The API adds initials when two members of a chamber share a last name, so a
-// name without them must match a one-word first name: "Smith" isn't Sue Rieke Smith
-export function findMember(name, people) {
-  const m = parseMember(name);
-  if (!m) return undefined;
-  return people.find((p) => {
-    if (!p.office.startsWith(m.office) || !p.name.endsWith(` ${m.last}`)) return false;
-    const given = p.name.slice(0, -m.last.length - 1).split(" ");
-    return m.initials ? given.map((w) => w[0]).join("") === m.initials : given.length === 1;
-  });
+// The person a bill's sponsor or voter is. A name needs its session: "Sen Linthicum" is two people, years apart
+export function findMember(name, session, people) {
+  return people.find((p) => p.seats.some((s) => s.session === session && s.label === name));
 }
 export function formatMember(name) {
   const m = parseMember(name);
@@ -362,17 +374,18 @@ export function sortDocuments(documents) {
   return documents.map((d) => ({ ...d, url: encodeURI(d.url) })).sort((a, b) => rank(a) - rank(b));
 }
 
-// analysis/bills.csv's ids name the session and bill: "2025R1-HB2953"
-export function getBillRow(rows, session, b) {
-  return rows.find((r) => r.id === `${session}-${b.bill}`);
+// Our note on a bill, if any. analysis/bill_notes.csv's ids name the session and bill: "2025R1-HB2953"
+function getNote(notes, session, b) {
+  return notes.find((r) => r.id === `${session}-${b.bill}`);
 }
-export function getMechanisms(rows, session, b) {
-  return getBillRow(rows, session, b)?.mechanisms.split(/;\s*/).filter(Boolean) || [];
+export function getMechanisms(notes, session, b) {
+  return getNote(notes, session, b)?.mechanisms.split(/;\s*/).filter(Boolean) || [];
 }
 
-// Its summary names the State School Fund, or we've listed it in analysis/bills.csv
-function isFunding(rows, session, b) {
-  return !!getBillRow(rows, session, b) || b.catch_line.includes("State School Fund");
+// What our note says, or, for a bill without one, whether its summary names the State School Fund
+function isFunding(notes, session, b) {
+  const note = getNote(notes, session, b);
+  return note ? note.school_funding === "yes" : b.catch_line.includes("State School Fund");
 }
 
 const HEARD = new Set(["hearing", "work-session", "committee-report"]);
@@ -441,13 +454,13 @@ function formatGroup(id, bills) {
 
 const WEEK = 7 * 24 * 3600 * 1000;
 // A group per step that has bills, furthest along first. In a group: funding bills, then the soonest meeting, then the latest action
-export function buildBillList({ session, refreshed, bills }, rows, stages, today) {
+export function buildBillList({ session, refreshed, bills }, notes, stages, today) {
   const listed = bills.map((b) => {
     if (!STATUS[b.status]) throw new Error(`${b.bill}: unknown status ${b.status}`);
     return {
       ...b,
       next_meeting: getMeeting(b, today),
-      funding: isFunding(rows, session, b),
+      funding: isFunding(notes, session, b),
       recent: Date.parse(refreshed) - Date.parse(b.last_action?.date) <= WEEK,
     };
   });
@@ -519,13 +532,13 @@ export function parseBillTexts(billTexts) {
 }
 
 // Every session's bills in one list, the last to move first, for the pages that aren't a session's own: { id, session, b }
-export function buildTrackedBills(billStatus, rows, today) {
-  return Object.values(billStatus)
+export function buildTrackedBills(billFiles, notes, today) {
+  return Object.values(billFiles)
     .flatMap(({ session, bills }) =>
       bills.map((b) => ({
         id: `${session}-${b.bill}`,
         session,
-        b: { ...b, next_meeting: getMeeting(b, today), funding: isFunding(rows, session, b) },
+        b: { ...b, next_meeting: getMeeting(b, today), funding: isFunding(notes, session, b) },
       })),
     )
     .sort((x, y) => (y.b.last_action?.date || "").localeCompare(x.b.last_action?.date || ""));
@@ -541,12 +554,35 @@ function buildVoteFacts(b, isPerson) {
   );
 }
 // The bills a legislator sponsored: { id, session, b, role, votes }, school funding bills first
-export function filterSponsoredBills(tracked, person, people) {
-  const isPerson = (name) => findMember(name, people)?.id === person.id;
-  const role = ({ chief, regular }) =>
+export function filterSponsoredBills(tracked, person) {
+  const role = ({ chief, regular }, isPerson) =>
     (chief.some(isPerson) && "Chief sponsor") || (regular.some(isPerson) && "Sponsor");
   return tracked
-    .map((t) => ({ ...t, role: role(t.b.sponsors), votes: buildVoteFacts(t.b, isPerson) }))
+    .map((t) => {
+      const isPerson = (name) => !!findMember(name, t.session, [person]);
+      return { ...t, role: role(t.b.sponsors, isPerson), votes: buildVoteFacts(t.b, isPerson) };
+    })
     .filter((t) => t.role)
     .sort((x, y) => y.b.funding - x.b.funding);
+}
+
+// A roll call on passing the bill itself, and not on a motion, such as one to send it back to a committee.
+// The concurrence and conference stages also match refusals and appointments, so those need the words too
+function isBillVote({ text }, stages) {
+  return ["floor-passed", "floor-failed"].includes(findStage(text, stages)) || /\brepassed bill\b/.test(text);
+}
+// A legislator's last yes or no on each bill with the full House or Senate, or their absence if they never voted:
+// { id, session, b, vote }, school funding bills first, then the newest vote
+export function filterFloorVotes(tracked, person, stages) {
+  const list = tracked.flatMap((t) => {
+    const cast = t.b.floor_votes
+      .filter((v) => isBillVote(v, stages))
+      .flatMap(({ chamber, date, votes }) =>
+        Object.entries(votes)
+          .filter(([, names]) => names.some((name) => findMember(name, t.session, [person])))
+          .map(([kind]) => ({ kind, chamber, date })),
+      );
+    return cast.length ? [{ ...t, vote: cast.findLast((v) => ["Aye", "Nay"].includes(v.kind)) || cast.at(-1) }] : [];
+  });
+  return list.sort((x, y) => y.b.funding - x.b.funding || y.vote.date.localeCompare(x.vote.date));
 }

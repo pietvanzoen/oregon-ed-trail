@@ -84,10 +84,11 @@ describe("renderMenu", () => {
     assert.equal(marks.filter((x) => x.includes('aria-current="page"')).length, 1);
     assert.ok(marks.find((x) => x.includes('aria-current="page"')).includes("/guides/a/"));
   });
-  it("counts the timeline as a tool and a person's page as Who decides", () => {
+  it("counts the timeline as a tool and a person's or committee's page as Who decides", () => {
     assert.ok(current("/timeline/").some((x) => x.includes("menu-tools")));
-    assert.ok(current("/people/kotek/").every((x) => x.includes("/who-decides/")));
+    assert.ok(current("/people/kotek/").every((x) => x.includes("/people/")));
     assert.equal(current("/people/kotek/").length, 1);
+    assert.deepEqual(current("/committees/ways-and-means/"), current("/people/kotek/"));
   });
   it("marks a page under a tool as in Tools, without calling the tool the current page", () => {
     const marks = current("/bills/2025/");
