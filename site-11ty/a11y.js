@@ -99,10 +99,10 @@ const STATES = [
   ],
   [
     BILLS_2025,
-    "bills, the school funding and Ways and Means filters on",
+    "bills, the school funding filter and a committee on",
     async (p) => {
       await p.click(".bill-filter button[data-filter=funding]");
-      await p.click(".bill-filter button[data-filter=ways-means]");
+      await p.selectOption("#bill-by", "committee=ways-and-means");
       await p.locator("#bill-n", { hasText: "of" }).waitFor();
     },
   ],
