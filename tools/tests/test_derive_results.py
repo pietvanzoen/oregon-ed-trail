@@ -24,6 +24,22 @@ all_grades_ela_2018_19,53.0
 all_grades_ela_2025_26,44.0
 all_grades_math_2018_19,39.4
 all_grades_math_2025_26,32.9
+naep_grade4_reading_or_2015,220
+naep_grade4_reading_or_2024,207
+naep_grade4_reading_us_2015,221
+naep_grade4_reading_us_2024,214
+naep_grade8_reading_or_2015,268
+naep_grade8_reading_or_2024,255
+naep_grade8_reading_us_2015,264
+naep_grade8_reading_us_2024,257
+naep_grade4_math_or_2015,240
+naep_grade4_math_or_2024,230
+naep_grade4_math_us_2015,241
+naep_grade4_math_us_2024,238
+naep_grade8_math_or_2015,280
+naep_grade8_math_or_2024,268
+naep_grade8_math_us_2015,281
+naep_grade8_math_us_2024,275
 """
 
 
@@ -46,8 +62,18 @@ class DeriveResults(ArchiveTest):
             "grade8_math_rise_2024_25_to_2025_26": 1.0,  # 30.0 - 29.0
             "all_grades_ela_fall_2018_19_to_2025_26": 9.0,  # 53.0 - 44.0
             "all_grades_math_fall_2018_19_to_2025_26": 6.5,  # 39.4 - 32.9
+            "naep_grade4_reading_or_fall_2015_to_2024": 13.0,  # 220 - 207
+            "naep_grade4_reading_us_fall_2015_to_2024": 7.0,  # 221 - 214
+            "naep_grade8_reading_or_fall_2015_to_2024": 13.0,  # 268 - 255
+            "naep_grade8_reading_us_fall_2015_to_2024": 7.0,  # 264 - 257
+            "naep_grade4_math_or_fall_2015_to_2024": 10.0,  # 240 - 230
+            "naep_grade4_math_us_fall_2015_to_2024": 3.0,  # 241 - 238
+            "naep_grade8_math_or_fall_2015_to_2024": 12.0,  # 280 - 268
+            "naep_grade8_math_us_fall_2015_to_2024": 6.0,  # 281 - 275
         }, rows
         assert rows["attendance_fall_2018_19_to_2025_26"]["method"] == "first year - last year"
+        assert rows["grade8_math_fall_2018_19_to_2025_26"]["kind"] == "est"  # spans the scoring change
+        assert rows["naep_grade4_math_or_fall_2015_to_2024"]["unit"] == "points"
         assert rows["attendance_rise_2022_23_to_2025_26"]["method"] == "last year - first year"
 
     def test_wrong_direction_stops(self):

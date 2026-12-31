@@ -14,8 +14,8 @@ parent: results
 
 The case against a larger State School Fund for 2027-29 often starts from one comparison: Oregon's school spending
 rose sharply while results didn't. This page checks the spending and staffing numbers in that case against federal
-and state data. Whether money changes results is a separate question, still open research; test results are
-on the "Results and accountability" page.
+and state data. Test results, and what research says about whether money changes them, are on
+[Results and accountability](results.md).
 
 ## Analysis
 
@@ -133,7 +133,7 @@ If readers weigh the claim at its headline, they compare an 80% rise with fallin
 inflation, spending per student rose about 39% from a low starting year, or 29% from 2010; of the rise before
 inflation, about half went to salaries and a quarter to benefits. Either way, spending per student rose faster than
 prices, and staff grew while enrollment fell. What we can't yet say is whether the spending changed results;
-that is the research on funding and outcomes, not this page.
+[Results and accountability](results.md#these-numbers-cant-show-what-the-money-bought) covers what research says.
 
 The Oregon Department of Education points to rising costs: health care and pensions, students with greater needs, and
 fixed costs that don't fall when enrollment does. The Oregon Education Association said in 2025 that health care and

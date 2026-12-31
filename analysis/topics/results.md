@@ -3,8 +3,8 @@ description: >
   Oregon graduation, attendance and test results since 2014-15, the state's 2029-30 targets, and why the numbers
   alone can't show what school funding bought.
 summary: >
-  More Oregon students graduate on time than a decade ago. Fewer attend regularly or pass state tests than before the
-  pandemic. The statewide numbers alone can't show whether school funding caused either change.
+    A larger share of Oregon students graduate on time than a decade ago. Smaller shares attend regularly or score
+  proficient on state tests than before the pandemic. The statewide numbers alone can't show whether school funding caused either change.
 group: What it buys
 order: 1
 mechanisms:
@@ -16,14 +16,14 @@ Figures copied from sources: `data/student_results.csv`. Our calculations: `deri
 
 ## Analysis
 
-More Oregon students finish high school on time than a decade ago, but fewer attend regularly or pass state tests than
-before the pandemic. These numbers show how students are doing. They can't show, on their own, whether school funding
-is the reason.
+A larger share of Oregon students finish high school on time than a decade ago, but smaller shares attend regularly or
+score proficient on state tests than before the pandemic. These numbers show how students are doing. They can't show,
+on their own, whether school funding is the reason.
 
 ### Graduation is up, while attendance and test scores are down
 
-Oregon's education department publishes yearly results for public school students across the state. Four of them can
-be followed over most of the last decade:
+The Oregon Department of Education publishes yearly results for public school students across the state. Four of them
+can be followed over most of the last decade:
 
 - **Graduating within four years:** 83.0% of students due to finish in 2024-25
   [SRC:ode/accountability/2024-25_cohort-graduation-trends.pdf p.1], up 9.2 percentage points from 2014-15
@@ -31,11 +31,11 @@ be followed over most of the last decade:
 - **Attending regularly** (present more than 90% of enrolled days): 67.8% in 2025-26
   [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.42], 11.8 points lower than in 2018-19, the last
   full year before the pandemic [DER:results/attendance_fall_2018_19_to_2025_26].
-- **Third graders proficient in reading** (the state's English language arts test): 41.5% in 2025-26
-  [SRC:ode/accountability/2025-26_state-test-results_ela.xlsx], 5.0 points lower than in 2018-19
+- **Third graders proficient in reading** (level 3 or 4 of 4 on the state's English language arts test): 41.5% in
+  2025-26 [SRC:ode/accountability/2025-26_state-test-results_ela.xlsx], about 5.0 points lower than in 2018-19
   [DER:results/grade3_ela_fall_2018_19_to_2025_26].
 - **Eighth graders proficient in math:** 30.0% in 2025-26
-  [SRC:ode/accountability/2025-26_state-test-results_math.xlsx], 8.3 points lower than in 2018-19
+  [SRC:ode/accountability/2025-26_state-test-results_math.xlsx], about 8.3 points lower than in 2018-19
   [DER:results/grade8_math_fall_2018_19_to_2025_26].
 
 <!-- site: visual student-results-history -->
@@ -45,36 +45,48 @@ The latest figure is higher than the one before on all four. Attendance is 5.9 p
 [DER:results/grade3_ela_rise_2024_25_to_2025_26] and eighth-grade math 1.1
 [DER:results/grade8_math_rise_2024_25_to_2025_26].
 
-### Our sources explain only some of the change
+### No source we have measures what caused the changes
 
-The pandemic interrupted schooling and testing, and a diploma rule changed. No source we have measures how much of the
-change either one caused.
+Two things changed along the way: the pandemic interrupted schooling and testing, and the state suspended a diploma
+rule. Our sources don't say how much either one mattered.
 
 **Tests.** Eighth-grade math was falling before the pandemic, by 4.6 points from 2014-15 to 2018-19
-[DER:results/grade8_math_fall_2014_15_to_2018_19]. The state then gave no tests in 2019-20
+[DER:results/grade8_math_fall_2014_15_to_2018_19]. Third-grade reading wasn't: 45.6% were proficient in 2014-15
+[SRC:ode/accountability/2014-15_state-test-results_ela.xlsx] and 46.5% in 2018-19
+[SRC:ode/accountability/2018-19_state-test-results_ela.xlsx]. The state then gave no tests in 2019-20
 [SRC:ode/accountability/2020_statewide-report-card_2019-20.pdf p.30], and in 2020-21, when many students had few days
 of in-person school, too few took them for a fair comparison
 [SRC:ode/accountability/2021_statewide-report-card_2020-21.pdf p.35]. Results were much lower when full testing came
 back in 2021-22 [SRC:ode/accountability/2021-22_state-test-results_ela.xlsx]
-[SRC:ode/accountability/2021-22_state-test-results_math.xlsx]. Fewer students take the tests now, too: 88.1% of eighth
-graders took math in 2025-26 [SRC:ode/accountability/2025-26_state-test-results_math.xlsx], against 93.5% in 2018-19
-[SRC:ode/accountability/2018-19_state-test-results_math.xlsx], so the two years don't cover quite the same mix of
-students.
+[SRC:ode/accountability/2021-22_state-test-results_math.xlsx].
 
-Scores fell across the country, but further in Oregon. The National Assessment of Educational Progress tests a sample
-of students in each state [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.33]. Oregon matched or beat
-the U.S. average in 2015 in reading and math, in both fourth and eighth grade. By 2024 it was below average in three:
-fourth-grade reading, fourth-grade math and eighth-grade math
+A smaller share of students take the tests now, too: 88.1% of eighth graders took math in 2025-26
+[SRC:ode/accountability/2025-26_state-test-results_math.xlsx], against 93.5% in 2018-19
+[SRC:ode/accountability/2018-19_state-test-results_math.xlsx], which by our reading makes the two years a less exact
+comparison.
+
+A national test shows scores falling across the country, and further in Oregon. The National Assessment of Educational
+Progress tests a sample of students in each state
+[SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.33]. From 2015 to 2024, Oregon's averages in fourth-
+and eighth-grade reading and math fell by 9 [DER:results/naep_grade4_math_or_fall_2015_to_2024] to 15 points
+[DER:results/naep_grade8_math_or_fall_2015_to_2024], and the country's by 3
+[DER:results/naep_grade4_math_us_fall_2015_to_2024] to 9 [DER:results/naep_grade8_math_us_fall_2015_to_2024]. In 2015
+Oregon was statistically the same as the country on three of the four tests and higher in eighth-grade reading. By
+2024 it was lower on three and the same in eighth-grade reading
 [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.34]
 [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.35].
 
-**Graduation.** Part of the rise came after a diploma rule was suspended. Students used to have to show they had
-essential skills in reading, writing and math. The state dropped that requirement for the class of 2020
-[SRC:ode/accountability/2020_statewide-report-card_2019-20.pdf p.39], and the suspension now runs through 2027-28;
-course credits are still required [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.57]. But 6.2 of the
-9.2 points of gain came by 2018-19, before the change [DER:results/graduation_rise_2014_15_to_2018_19].
+**Graduation.** Students used to have to show they had essential skills in reading, writing and math. The state
+suspended that requirement for the class of 2020 [SRC:ode/accountability/2020_statewide-report-card_2019-20.pdf p.39],
+and the suspension now runs through 2027-28. The department says it removed only a duplicate testing step: the skills
+are still taught and course credits are still required
+[SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.57]. Of the 9.2 points of gain, 6.2 came by 2018-19,
+before the change [DER:results/graduation_rise_2014_15_to_2018_19].
 
-**Attendance.** The state's yearly report cards don't measure what caused the drop.
+**Attendance.** There are no rates for 2019-20, because the data wasn't collected when schools moved to distance
+learning [SRC:ode/accountability/2020_statewide-report-card_2019-20.pdf p.47], or on a comparable basis for 2020-21
+[SRC:ode/accountability/2021_statewide-report-card_2020-21.pdf p.58]. We don't have a source that measures why
+attendance came back lower.
 
 ### The state wants higher results by 2029-30
 
@@ -88,59 +100,66 @@ In April 2026 the State Board of Education set targets for seven results
 | Regular attendance, all grades | 66.5% | 78.3% |
 | Third graders proficient in English language arts | 40.3% | 52.6% |
 | Eighth graders proficient in math | 28.9% | 52.0% |
-| Ninth graders on track to graduate | 86.6% | 94.9% |
+| Ninth graders on track to graduate (a quarter of credits earned) | 86.6% | 94.9% |
 | Graduating within four years | 83.0% | 92.3% |
-| Finishing within five years | 87.4% | 95.4% |
+| Finishing within five years (any diploma or equivalency) | 87.4% | 95.4% |
 
-Source for the table: [SRC:ode/accountability/2026-05_statewide-performance-growth-targets.pdf p.1]. Each result with
-a newer figure rose in 2025-26 by less than the average yearly gain its target needs; [the page on the
-act](sb141-accountability.md) has the figures.
+Eighth-grade math has the furthest to go. It rose 1.1 points in 2025-26
+[DER:results/grade8_math_rise_2024_25_to_2025_26], and its target needs about 4.6 a year on a straight line
+[DER:sb141/grade8_math_yearly_gain_needed]. One year isn't a trend; [the page on the act](sb141-accountability.md)
+covers the others.
 
-People at the board's meeting disagreed about whether schools can get there on current money. The education
-department's director, Charlene Williams, said meeting the targets "does not require new dollars"; a board member and
-a board adviser doubted that [NEWS:NEWS-20260429-oregonian-1].
+Views differ on whether schools can meet the targets without more money. The department's director, Charlene Williams,
+said it "does not require new dollars" because districts can use or redirect what they have. A board member and a
+board adviser doubted that, and the board adopted the targets unanimously [NEWS:NEWS-20260429-oregonian-1].
 
 ### Districts that miss targets get help, then lose some control
 
-Each district also has targets of its own. A district that misses them for two years must accept coaching from the
-state. After three years it must join a more intensive program, which comes with added money. After four, the state
-may decide how the district spends up to 25% of its main state grants
-[SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.4] [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.5]. None of
-this has started: the first year that counts is 2026-27, so coaching can first be required in 2028-29
-[SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.5]. [The page on the act](sb141-accountability.md) explains each
-step.
+The law also calls for each district to have targets of its own [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.3].
+A district that misses them for two years must accept coaching from the state. After three years it must join a more
+intensive program, which comes with added money. After four, the state may decide how the district spends up to 25% of
+its main state grants [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.4]
+[SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.5]. None of this has started: the first year that counts is
+2026-27, so coaching can first be required in 2028-29 [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.5]. [The page
+on the act](sb141-accountability.md) explains each step.
 
 ### These numbers can't show what the money bought
 
-Oregon's spending per student rose 38.8% after inflation from fiscal 2013 to fiscal 2023
-[DER:spending_and_results/ppcs_change_real_pct_fy2013_fy2023]. Over about the same years graduation rose, and
+By our estimate, Oregon's day-to-day spending per student rose 38.8% after inflation from fiscal 2013, a low year, to
+fiscal 2023 [DER:spending_and_results/ppcs_change_real_pct_fy2013_fy2023], or 29.0% counting from fiscal 2010
+[DER:spending_and_results/ppcs_change_real_pct_fy2010_fy2023]. Over about the same years graduation rose, and
 attendance and test results fell. That doesn't show that money helped graduation or failed to help test scores. The
 pandemic, new diploma rules and other changes came in the same years, and nobody can see what results would have been
 with less money.
 
-Studies that compare many schools or states try to separate money from everything else. Researchers read them
-differently:
+Studies that compare many schools or states try to separate money from everything else. Two reviews put the weight in
+different places:
 
 - **Money matters:** a 2017 review by Bruce Baker for the Learning Policy Institute, a research group, found that
-  higher spending per student goes with better results on average, by more in some studies than others, and that it
-  "must be spent wisely" [SRC:reference/2017-12_baker_how-money-matters-for-schools.pdf p.9].
-- **How it's used matters more:** a 2023 review by Danielle Handel and Eric Hanushek of 16 U.S. studies found that
-  test scores rose with added money in the median study, but seven of the 16 showed no clear effect
+  spending more per student goes with better results on average, by more in some studies than others. It concludes
+  that "on balance" money matters, and says it "must be spent wisely"
+  [SRC:reference/2017-12_baker_how-money-matters-for-schools.pdf p.9].
+- **Money alone is no guarantee:** a 2023 review by Danielle Handel and Eric Hanushek, summarized for the Cato
+  Institute, a think tank, looked at 16 U.S. studies of spending and test scores. Scores rose with added money in the
+  median study, but seven of the 16 showed no clear effect
   [SRC:reference/2023-07_handel-hanushek_cato-research-brief-342.pdf p.1]
-  [SRC:reference/2023-07_handel-hanushek_cato-research-brief-342.pdf p.2]. Gains in how long students stay in school
-  were more consistent. The authors say that adding money without deciding how it's used "provides little assurance"
-  of better results [SRC:reference/2023-07_handel-hanushek_cato-research-brief-342.pdf p.2].
+  [SRC:reference/2023-07_handel-hanushek_cato-research-brief-342.pdf p.2]. Studies of how long students stay in school
+  found gains more consistently, though the size varied widely. The authors say this doesn't mean spending can't
+  matter, but that adding money without deciding how it's used "provides little assurance" of better results
+  [SRC:reference/2023-07_handel-hanushek_cato-research-brief-342.pdf p.2].
 
 In Oregon, a 2025 study for the Legislature by the American Institutes for Research found that schools with better
 results cost more to run, all else equal [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.28]. That is a link
-between the two, not proof that adding money raises results.
+between the two, not proof that adding money raises results. The state commission behind the Quality Education Model
+also finds a link, between funding and graduation; [the page on that model's practices](qem-practices-outcomes.md)
+covers it and another review of research.
 
 For one grant program with goals attached, see [the Student Investment Account](student-investment-account.md); for
 where the added money went, see [Spending rose, results fell?](spending-and-results.md).
 
 ### What isn't known
 
-- How much of the rise in graduation comes from the suspended essential skills rule.
+- Whether suspending the essential skills rule raised graduation, and by how much.
 - Why attendance is still well below its 2018-19 level.
 - Whether Oregon districts that got more money improved more than similar districts that didn't. We don't have a study
   that tests this.
@@ -149,8 +168,8 @@ where the added money went, see [Spending rose, results fell?](spending-and-resu
 
 ### Results over time
 
-- **Four-year graduation**, by the school year students were due to graduate: 73.8% in 2014-15, 74.8%, 76.7%, 78.7%,
-  80% in 2018-19, 82.6% in 2019-20, 80.6%, 81.3%, 81.3%, 81.8% and 83.0% in 2024-25
+- **Four-year graduation**, by the school year students were due to graduate: 73.8% in 2014-15, 80% in 2018-19, 82.6%
+  in 2019-20, 80.6% in 2020-21, 81.8% in 2023-24 and 83.0% in 2024-25
   [SRC:ode/accountability/2024-25_cohort-graduation-trends.pdf p.1]. The rate counts regular and modified diplomas
   earned within four years of starting high school
   [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.38]. The 2014-15 report card says rates from
@@ -163,8 +182,8 @@ where the added money went, see [Spending rose, results fell?](spending-and-resu
   [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.42]. Before 2016-17 the measure counted students
   present 90% or more of days [SRC:ode/accountability/2018_statewide-report-card_2017-18.pdf p.69]. The 2020-21 rates
   "are not directly comparable" because attendance reporting changed
-  [SRC:ode/accountability/2021_statewide-report-card_2020-21.pdf p.58]. The 2019-20 report card points to 2018-19 as
-  the latest rate [SRC:ode/accountability/2020_statewide-report-card_2019-20.pdf p.47].
+  [SRC:ode/accountability/2021_statewide-report-card_2020-21.pdf p.58]. Attendance data "was not collected for the
+  2019-20 school year" [SRC:ode/accountability/2020_statewide-report-card_2019-20.pdf p.47].
 - The 2022-23 report card says regular attendance rates "remain significantly below pre-pandemic levels" and calls it
   "a serious concern for Oregon's educators" [SRC:ode/accountability/2023_statewide-report-card_2022-23.pdf p.4].
 - **Third graders proficient in English language arts** (level 3 or 4 on the state test): 45.6% in 2014-15
@@ -194,11 +213,14 @@ where the added money went, see [Spending rose, results fell?](spending-and-resu
   very limited number of days of in-person instruction", the department says results "should not be compared across
   schools, districts, or time" because so few students took them
   [SRC:ode/accountability/2021_statewide-report-card_2020-21.pdf p.35].
-- Files through 2023-24 say students who took the alternate test for those with the most significant cognitive
-  disabilities count as not meeting grade level [SRC:ode/accountability/2023-24_state-test-results_ela.xlsx]; later
-  files don't say so [SRC:ode/accountability/2024-25_state-test-results_ela.xlsx]. Including those students moved the
-  all-grades rates for 2021-22 through 2023-24 by 0.4 points or less, comparing the files with the department's
-  recalculated rates [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.31].
+- The 2018-19 and 2023-24 files say students who took the alternate test, for those with the most significant
+  cognitive disabilities, count as not meeting grade level
+  [SRC:ode/accountability/2018-19_state-test-results_ela.xlsx]
+  [SRC:ode/accountability/2023-24_state-test-results_ela.xlsx]; the 2024-25 file doesn't say so
+  [SRC:ode/accountability/2024-25_state-test-results_ela.xlsx]. The department later recalculated its all-grades rates
+  "to include Extended Assessments": English language arts in 2021-22 is 44.0% on that basis
+  [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.31] and 43.6% in the original file
+  [SRC:ode/accountability/2021-22_state-test-results_ela.xlsx].
 - The tests began in 2014-15, and results can't be compared with earlier state tests
   [SRC:ode/accountability/2015_statewide-report-card_2014-15.pdf p.9].
 - **Ninth graders on track to graduate:** 85.3% in 2018-19 and 73.6% in 2020-21
@@ -206,10 +228,11 @@ where the added money went, see [Spending rose, results fell?](spending-and-resu
   reported" [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.36].
 - **National Assessment of Educational Progress**, which tests samples of students representative of the state or
   nation [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.33]: average scores for Oregon and U.S.
-  public schools. Fourth-grade reading: 220 and 221 in 2015, statistically the same; 207 and 214 in 2024, lower.
-  Eighth-grade reading: 268 and 264 in 2015, higher; 255 and 257 in 2024, the same
-  [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.34]. Fourth-grade math: 238 and 240 in 2015, the
-  same; 229 and 237 in 2024, lower. Eighth-grade math: 283 and 281 in 2015, the same; 268 and 272 in 2024, lower
+  public schools. Fourth-grade reading: 220 and 221 in 2015, statistically the same; 207 and 214 in 2024,
+  statistically lower. Eighth-grade reading: 268 and 264 in 2015, statistically higher; 255 and 257 in 2024,
+  statistically the same [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.34]. Fourth-grade math: 238
+  and 240 in 2015, statistically the same; 229 and 237 in 2024, statistically lower. Eighth-grade math: 283 and 281 in
+  2015, statistically the same; 268 and 272 in 2024, statistically lower
   [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.35].
 
 ### Diploma rules
@@ -219,7 +242,8 @@ where the added money went, see [Spending rose, results fell?](spending-and-resu
   [SRC:ode/accountability/2020_statewide-report-card_2019-20.pdf p.39]. Both were waived again for the class of 2021
   [SRC:ode/accountability/2021_statewide-report-card_2020-21.pdf p.49].
 - Senate Bill 744 (2021) suspended the essential skills assessment through 2023-24, and the State Board of Education
-  extended that through 2027-28. The credit and personalized learning requirements remain
+  extended that through 2027-28. The department says the change removed "a duplicative testing requirement", the
+  essential skills "have not been eliminated", and the credit and personalized learning requirements remain
   [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.57].
 
 ### Targets and accountability
@@ -264,16 +288,18 @@ where the added money went, see [Spending rose, results fell?](spending-and-resu
 ### Research on money and results
 
 - Bruce Baker's 2017 review: "On average, aggregate per-pupil spending is positively associated with improved student
-  outcomes. The size of this effect is larger in some studies than in others", and "money must be spent wisely to
-  yield benefits" [SRC:reference/2017-12_baker_how-money-matters-for-schools.pdf p.9].
+  outcomes. The size of this effect is larger in some studies than in others", "money must be spent wisely to yield
+  benefits", and "on balance, in direct tests of the relationship between financial resources and student outcomes,
+  money matters" [SRC:reference/2017-12_baker_how-money-matters-for-schools.pdf p.9].
 - Danielle Handel and Eric Hanushek's 2023 research brief, published by the Cato Institute and based on their National
   Bureau of Economic Research paper: across 16 U.S. studies of spending and test scores, the median effect of a 10%
   increase in funding was 0.07 standard deviations, and the estimates ranged from -0.244 to +0.543; seven "suggest an
   effect indistinguishable from zero" [SRC:reference/2023-07_handel-hanushek_cato-research-brief-342.pdf p.1]
   [SRC:reference/2023-07_handel-hanushek_cato-research-brief-342.pdf p.2]. Research on how long students stay in
-  school "more consistently finds positive impacts of spending". "It does indicate that simply adding more resources
-  without addressing how and where the resources will be used provides little assurance that student achievement will
-  improve" [SRC:reference/2023-07_handel-hanushek_cato-research-brief-342.pdf p.2]
+  school "more consistently finds positive impacts of spending, but again, these estimated impacts vary widely across
+  studies". The evidence "does not indicate that spending does not matter". "It does indicate that simply adding more
+  resources without addressing how and where the resources will be used provides little assurance that student
+  achievement will improve" [SRC:reference/2023-07_handel-hanushek_cato-research-brief-342.pdf p.2].
 - The American Institutes for Research's cost study for the Legislature, January 2025: "Higher outcomes, as measured
   by the outcome factor score, are associated with greater costs, all else equal"
   [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.28].
@@ -287,10 +313,21 @@ where the added money went, see [Spending rose, results fell?](spending-and-resu
 | Rise in the four-year graduation rate, 2018-19 to 2024-25 | 3.0 percentage points | [DER:results/graduation_rise_2018_19_to_2024_25] |
 | Fall in regular attendance, 2018-19 to 2025-26 | 11.8 percentage points | [DER:results/attendance_fall_2018_19_to_2025_26] |
 | Rise in regular attendance, 2022-23 to 2025-26 | 5.9 percentage points | [DER:results/attendance_rise_2022_23_to_2025_26] |
-| Fall in third graders proficient in English language arts, 2018-19 to 2025-26 | 5.0 percentage points | [DER:results/grade3_ela_fall_2018_19_to_2025_26] |
+| Fall in third graders proficient in English language arts, 2018-19 to 2025-26 (estimate) | 5.0 percentage points | [DER:results/grade3_ela_fall_2018_19_to_2025_26] |
 | Rise in third graders proficient in English language arts, 2024-25 to 2025-26 | 1.2 percentage points | [DER:results/grade3_ela_rise_2024_25_to_2025_26] |
 | Fall in eighth graders proficient in math, 2014-15 to 2018-19 | 4.6 percentage points | [DER:results/grade8_math_fall_2014_15_to_2018_19] |
-| Fall in eighth graders proficient in math, 2018-19 to 2025-26 | 8.3 percentage points | [DER:results/grade8_math_fall_2018_19_to_2025_26] |
+| Fall in eighth graders proficient in math, 2018-19 to 2025-26 (estimate) | 8.3 percentage points | [DER:results/grade8_math_fall_2018_19_to_2025_26] |
 | Rise in eighth graders proficient in math, 2024-25 to 2025-26 | 1.1 percentage points | [DER:results/grade8_math_rise_2024_25_to_2025_26] |
-| Fall in students proficient in English language arts, 2018-19 to 2025-26 | 9.6 percentage points | [DER:results/all_grades_ela_fall_2018_19_to_2025_26] |
-| Fall in students proficient in math, 2018-19 to 2025-26 | 6.5 percentage points | [DER:results/all_grades_math_fall_2018_19_to_2025_26] |
+| Fall in students proficient in English language arts, 2018-19 to 2025-26 (estimate) | 9.6 percentage points | [DER:results/all_grades_ela_fall_2018_19_to_2025_26] |
+| Fall in students proficient in math, 2018-19 to 2025-26 (estimate) | 6.5 percentage points | [DER:results/all_grades_math_fall_2018_19_to_2025_26] |
+| Fall in Oregon's average national score, fourth-grade reading, 2015 to 2024 | 13 points | [DER:results/naep_grade4_reading_or_fall_2015_to_2024] |
+| Fall in the U.S.'s average national score, fourth-grade reading, 2015 to 2024 | 7 points | [DER:results/naep_grade4_reading_us_fall_2015_to_2024] |
+| Fall in Oregon's average national score, eighth-grade reading, 2015 to 2024 | 13 points | [DER:results/naep_grade8_reading_or_fall_2015_to_2024] |
+| Fall in the U.S.'s average national score, eighth-grade reading, 2015 to 2024 | 7 points | [DER:results/naep_grade8_reading_us_fall_2015_to_2024] |
+| Fall in Oregon's average national score, fourth-grade math, 2015 to 2024 | 9 points | [DER:results/naep_grade4_math_or_fall_2015_to_2024] |
+| Fall in the U.S.'s average national score, fourth-grade math, 2015 to 2024 | 3 points | [DER:results/naep_grade4_math_us_fall_2015_to_2024] |
+| Fall in Oregon's average national score, eighth-grade math, 2015 to 2024 | 15 points | [DER:results/naep_grade8_math_or_fall_2015_to_2024] |
+| Fall in the U.S.'s average national score, eighth-grade math, 2015 to 2024 | 9 points | [DER:results/naep_grade8_math_us_fall_2015_to_2024] |
+| Change in Oregon current spending per pupil, fiscal 2013 to fiscal 2023, adjusted for inflation (estimate) | 38.8% | [DER:spending_and_results/ppcs_change_real_pct_fy2013_fy2023] |
+| Change in Oregon current spending per pupil, fiscal 2010 to fiscal 2023, adjusted for inflation (estimate) | 29.0% | [DER:spending_and_results/ppcs_change_real_pct_fy2010_fy2023] |
+| Eighth-grade math: average yearly gain needed to reach the 2029-30 target | 4.6 percentage points a year | [DER:sb141/grade8_math_yearly_gain_needed] |
