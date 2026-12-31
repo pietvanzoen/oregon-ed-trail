@@ -40,8 +40,11 @@ can be followed over most of the last decade:
 
 <!-- site: visual student-results-history -->
 
-The test comparisons with 2018-19 are our estimates: a small change in how the state counts an alternate test probably
-makes the falls look slightly smaller than they were.
+The test comparisons with 2018-19 are our estimates. The 2018-19 files count students who took an alternate test, for
+those with the most significant cognitive disabilities, as not proficient
+[SRC:ode/accountability/2018-19_state-test-results_ela.xlsx]; the latest ones don't say so
+[SRC:ode/accountability/2025-26_state-test-results_ela.xlsx]. By our reading, the falls probably look slightly smaller
+than they were.
 
 The latest figure is higher than the one before on all four. Attendance is 5.9 points above its low in 2022-23
 [DER:results/attendance_rise_2022_23_to_2025_26], third-grade reading rose 1.2 points from 2024-25
@@ -50,8 +53,8 @@ The latest figure is higher than the one before on all four. Attendance is 5.9 p
 
 ### No source we have measures what caused the changes
 
-Our sources don't say how much of the change came from the pandemic, which interrupted schooling and testing, or from
-the state's suspension of a diploma rule.
+Our sources don't say whether, or how much, the pandemic moved these results by interrupting schooling and testing.
+Nor do they say whether suspending a diploma rule raised graduation.
 
 **Tests.** Eighth-grade math was falling before the pandemic, by 4.6 points from 2014-15 to 2018-19
 [DER:results/grade8_math_fall_2014_15_to_2018_19]. Third-grade reading wasn't: 45.6% were proficient in 2014-15
@@ -108,10 +111,10 @@ In April 2026 the State Board of Education set targets for seven results
 | Graduating within four years | 83.0% | 92.3% |
 | Finishing within five years (any diploma or equivalency) | 87.4% | 95.4% |
 
-Eighth-grade math has the furthest to go. It rose 1.1 points in 2025-26
-[DER:results/grade8_math_rise_2024_25_to_2025_26], and reaching its target would take about 4.6 percentage points a
-year if the gains were equal [DER:sb141/grade8_math_yearly_gain_needed]. One year isn't a trend; [the page on the
-act](sb141-accountability.md) covers the others.
+Eighth-grade math has the furthest to go. Reaching its target from the 2024-25 rate would take about 4.6 percentage
+points a year for five years, if the gains were equal [DER:sb141/grade8_math_yearly_gain_needed]. In the first of
+those years it rose 1.1 points [DER:results/grade8_math_rise_2024_25_to_2025_26]. One year isn't a trend; [the page on
+the act](sb141-accountability.md) covers the others.
 
 Views differ on whether schools can meet the targets without more money. The department's director, Charlene Williams,
 said meeting them "does not require new dollars" because districts can use or redirect what they have. A board member
@@ -129,12 +132,12 @@ on the act](sb141-accountability.md) explains each step.
 
 ### These numbers can't show what the money bought
 
-By our estimate, using consumer prices, Oregon's day-to-day spending per student rose 38.8% after inflation from
-fiscal 2013, a low year, to fiscal 2023 [DER:spending_and_results/ppcs_change_real_pct_fy2013_fy2023], or 29.0%
-counting from fiscal 2010 [DER:spending_and_results/ppcs_change_real_pct_fy2010_fy2023]. Over about the same years
-graduation rose, and attendance and test results fell. That doesn't show that money helped graduation or failed to
-help test scores. The pandemic, new diploma rules and other changes came in the same years, and nobody can see what
-results would have been with less money.
+By our estimate, Oregon's day-to-day spending per student rose 38.8% after consumer price inflation, from fiscal 2013,
+a low year, to fiscal 2023 [DER:spending_and_results/ppcs_change_real_pct_fy2013_fy2023], or 29.0% counting from
+fiscal 2010 [DER:spending_and_results/ppcs_change_real_pct_fy2010_fy2023]. Over about the same years graduation rose,
+and attendance and test results fell. That doesn't show that money helped graduation or failed to help test scores.
+The pandemic, new diploma rules and other changes came in the same years, and nobody can see what results would have
+been with less money.
 
 Studies that compare many schools or states try to separate money from everything else. Two reviews put the weight in
 different places:
@@ -156,7 +159,8 @@ In Oregon, a 2025 study for the Legislature by the American Institutes for Resea
 results cost more to run, all else equal [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.28]. That is a link
 between the two, not proof that adding money raises results. The state commission behind the Quality Education Model
 also finds a link, between funding and graduation [SRC:ode/qec/2026_qem_report.pdf p.95]; [the page on that model's
-practices](qem-practices-outcomes.md) covers it and a review by C. Kirabo Jackson.
+practices](qem-practices-outcomes.md) covers it, why it can't settle the question either, and another review of
+research, by C. Kirabo Jackson.
 
 For one grant program with goals attached, see [the Student Investment Account](student-investment-account.md); for
 where the added money went, see [Spending rose, results fell?](spending-and-results.md).
@@ -220,8 +224,9 @@ where the added money went, see [Spending rose, results fell?](spending-and-resu
 - The 2018-19 and 2023-24 files say students who took the alternate test, for those with the most significant
   cognitive disabilities, count as not meeting grade level
   [SRC:ode/accountability/2018-19_state-test-results_ela.xlsx]
-  [SRC:ode/accountability/2023-24_state-test-results_ela.xlsx]; the 2024-25 file doesn't say so
-  [SRC:ode/accountability/2024-25_state-test-results_ela.xlsx]. The department later recalculated its all-grades rates
+  [SRC:ode/accountability/2023-24_state-test-results_ela.xlsx]; the 2024-25 and 2025-26 files don't say so
+  [SRC:ode/accountability/2024-25_state-test-results_ela.xlsx]
+  [SRC:ode/accountability/2025-26_state-test-results_ela.xlsx]. The department later recalculated its all-grades rates
   "to include Extended Assessments": English language arts in 2021-22 is 44.0% on that basis
   [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.31] and 43.6% in the original file
   [SRC:ode/accountability/2021-22_state-test-results_ela.xlsx].
