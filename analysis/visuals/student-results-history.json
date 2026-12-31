@@ -1,7 +1,7 @@
 {
   "id": "student-results-history",
   "kind": "line",
-  "title": "A larger share of Oregon students graduate on time than a decade ago; smaller shares attend regularly or test proficient",
+  "title": "Oregon's graduation rate is up from a decade ago; attendance and test proficiency are down from 2018-19",
   "description": "Line chart: Oregon's four-year graduation rate, regular attendance, third-grade reading and eighth-grade math proficiency, 2014-15 to 2025-26.",
   "column": "value",
   "unit": "%",
@@ -104,7 +104,7 @@
   ],
   "notes": [
     "Graduation: students who earned a regular or modified diploma within four years of starting high school, shown in the school year they were due to finish [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.38]. The state suspended two diploma requirements for the class of 2020 [SRC:ode/accountability/2020_statewide-report-card_2019-20.pdf p.39], and one of them, showing essential skills in reading, writing and math, stays suspended through 2027-28 [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.57].",
-    "Tests: students at level 3 or 4 of 4 on the state test. Third-grade reading is the English language arts test. The 2018-19 and 2023-24 files count students who took the alternate test as not proficient; the 2024-25 and 2025-26 files don't say so, which may make the falls look slightly smaller than they were [SRC:ode/accountability/2018-19_state-test-results_ela.xlsx] [SRC:ode/accountability/2023-24_state-test-results_ela.xlsx] [SRC:ode/accountability/2024-25_state-test-results_ela.xlsx].",
+    "Tests: students at level 3 or 4 of 4 on the state test. Third-grade reading is the English language arts test. The 2018-19 and 2023-24 files count students who took the alternate test as not proficient; the 2024-25 and 2025-26 files don't say so [SRC:ode/accountability/2018-19_state-test-results_ela.xlsx] [SRC:ode/accountability/2023-24_state-test-results_ela.xlsx] [SRC:ode/accountability/2024-25_state-test-results_ela.xlsx] [SRC:ode/accountability/2025-26_state-test-results_ela.xlsx]. The department's own recalculated rates for all grades are slightly higher than the older files' [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.31], so by our reading the falls look slightly smaller than they were.",
     "In 2025-26, {data/student_results/grade3_ela_took_test_2025_26} of third graders took the English language arts test and {data/student_results/grade8_math_took_test_2025_26} of eighth graders the math test, down from {data/student_results/grade3_ela_took_test_2018_19} and {data/student_results/grade8_math_took_test_2018_19} in 2018-19 [SRC:ode/accountability/2025-26_state-test-results_ela.xlsx] [SRC:ode/accountability/2025-26_state-test-results_math.xlsx] [SRC:ode/accountability/2018-19_state-test-results_ela.xlsx] [SRC:ode/accountability/2018-19_state-test-results_math.xlsx]."
   ]
 }

@@ -3,7 +3,7 @@ description: >
   Oregon graduation, attendance and test results since 2014-15, the state's 2029-30 targets, and why the numbers
   alone can't show what school funding bought.
 summary: >
-    A larger share of Oregon students graduate on time than a decade ago. Smaller shares attend regularly or score
+  A larger share of Oregon students graduate on time than a decade ago. Smaller shares attend regularly or score
   proficient on state tests than before the pandemic. The statewide numbers alone can't show whether school funding caused either change.
 group: What it buys
 order: 1
@@ -32,13 +32,16 @@ can be followed over most of the last decade:
   [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.42], 11.8 points lower than in 2018-19, the last
   full year before the pandemic [DER:results/attendance_fall_2018_19_to_2025_26].
 - **Third graders proficient in reading** (level 3 or 4 of 4 on the state's English language arts test): 41.5% in
-  2025-26 [SRC:ode/accountability/2025-26_state-test-results_ela.xlsx], about 5.0 points lower than in 2018-19
+  2025-26 [SRC:ode/accountability/2025-26_state-test-results_ela.xlsx], 5.0 points lower than in 2018-19
   [DER:results/grade3_ela_fall_2018_19_to_2025_26].
 - **Eighth graders proficient in math:** 30.0% in 2025-26
-  [SRC:ode/accountability/2025-26_state-test-results_math.xlsx], about 8.3 points lower than in 2018-19
+  [SRC:ode/accountability/2025-26_state-test-results_math.xlsx], 8.3 points lower than in 2018-19
   [DER:results/grade8_math_fall_2018_19_to_2025_26].
 
 <!-- site: visual student-results-history -->
+
+The test comparisons with 2018-19 are our estimates: a small change in how the state counts an alternate test probably
+makes the falls look slightly smaller than they were.
 
 The latest figure is higher than the one before on all four. Attendance is 5.9 points above its low in 2022-23
 [DER:results/attendance_rise_2022_23_to_2025_26], third-grade reading rose 1.2 points from 2024-25
@@ -47,8 +50,8 @@ The latest figure is higher than the one before on all four. Attendance is 5.9 p
 
 ### No source we have measures what caused the changes
 
-Two things changed along the way: the pandemic interrupted schooling and testing, and the state suspended a diploma
-rule. Our sources don't say how much either one mattered.
+Our sources don't say how much of the change came from the pandemic, which interrupted schooling and testing, or from
+the state's suspension of a diploma rule.
 
 **Tests.** Eighth-grade math was falling before the pandemic, by 4.6 points from 2014-15 to 2018-19
 [DER:results/grade8_math_fall_2014_15_to_2018_19]. Third-grade reading wasn't: 45.6% were proficient in 2014-15
@@ -62,14 +65,14 @@ back in 2021-22 [SRC:ode/accountability/2021-22_state-test-results_ela.xlsx]
 
 A smaller share of students take the tests now, too: 88.1% of eighth graders took math in 2025-26
 [SRC:ode/accountability/2025-26_state-test-results_math.xlsx], against 93.5% in 2018-19
-[SRC:ode/accountability/2018-19_state-test-results_math.xlsx], which by our reading makes the two years a less exact
-comparison.
+[SRC:ode/accountability/2018-19_state-test-results_math.xlsx], so by our reading the two years may not cover the same
+mix of students.
 
 A national test shows scores falling across the country, and further in Oregon. The National Assessment of Educational
 Progress tests a sample of students in each state
-[SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.33]. From 2015 to 2024, Oregon's averages in fourth-
-and eighth-grade reading and math fell by 9 [DER:results/naep_grade4_math_or_fall_2015_to_2024] to 15 points
-[DER:results/naep_grade8_math_or_fall_2015_to_2024], and the country's by 3
+[SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.33]. From 2015 to 2024, Oregon's average scores in
+fourth- and eighth-grade reading and math fell by 9 [DER:results/naep_grade4_math_or_fall_2015_to_2024] to 15 points
+on the test's own scale [DER:results/naep_grade8_math_or_fall_2015_to_2024], and the country's by 3
 [DER:results/naep_grade4_math_us_fall_2015_to_2024] to 9 [DER:results/naep_grade8_math_us_fall_2015_to_2024]. In 2015
 Oregon was statistically the same as the country on three of the four tests and higher in eighth-grade reading. By
 2024 it was lower on three and the same in eighth-grade reading
@@ -83,16 +86,17 @@ are still taught and course credits are still required
 [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.57]. Of the 9.2 points of gain, 6.2 came by 2018-19,
 before the change [DER:results/graduation_rise_2014_15_to_2018_19].
 
-**Attendance.** There are no rates for 2019-20, because the data wasn't collected when schools moved to distance
-learning [SRC:ode/accountability/2020_statewide-report-card_2019-20.pdf p.47], or on a comparable basis for 2020-21
-[SRC:ode/accountability/2021_statewide-report-card_2020-21.pdf p.58]. We don't have a source that measures why
-attendance came back lower.
+**Attendance.** We don't have a source that measures why attendance came back lower. The state has no 2019-20 data,
+because schools moved to distance learning [SRC:ode/accountability/2020_statewide-report-card_2019-20.pdf p.47], and
+says its 2020-21 rates can't be directly compared with earlier ones
+[SRC:ode/accountability/2021_statewide-report-card_2020-21.pdf p.58].
 
 ### The state wants higher results by 2029-30
 
 In April 2026 the State Board of Education set targets for seven results
 [SRC:ode/accountability/2026-05_statewide-performance-growth-targets.pdf p.1], as the Education Accountability Act
-(Senate Bill 141 of 2025) requires [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.2]:
+(Senate Bill 141 of 2025) requires [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.1]
+[SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.2]:
 
 | Result | 2024-25 | 2029-30 target |
 |---|---|---|
@@ -100,23 +104,23 @@ In April 2026 the State Board of Education set targets for seven results
 | Regular attendance, all grades | 66.5% | 78.3% |
 | Third graders proficient in English language arts | 40.3% | 52.6% |
 | Eighth graders proficient in math | 28.9% | 52.0% |
-| Ninth graders on track to graduate (a quarter of credits earned) | 86.6% | 94.9% |
+| Ninth graders on track to graduate (at least a quarter of the credits needed) | 86.6% | 94.9% |
 | Graduating within four years | 83.0% | 92.3% |
 | Finishing within five years (any diploma or equivalency) | 87.4% | 95.4% |
 
 Eighth-grade math has the furthest to go. It rose 1.1 points in 2025-26
-[DER:results/grade8_math_rise_2024_25_to_2025_26], and its target needs about 4.6 a year on a straight line
-[DER:sb141/grade8_math_yearly_gain_needed]. One year isn't a trend; [the page on the act](sb141-accountability.md)
-covers the others.
+[DER:results/grade8_math_rise_2024_25_to_2025_26], and reaching its target would take about 4.6 percentage points a
+year if the gains were equal [DER:sb141/grade8_math_yearly_gain_needed]. One year isn't a trend; [the page on the
+act](sb141-accountability.md) covers the others.
 
 Views differ on whether schools can meet the targets without more money. The department's director, Charlene Williams,
-said it "does not require new dollars" because districts can use or redirect what they have. A board member and a
-board adviser doubted that, and the board adopted the targets unanimously [NEWS:NEWS-20260429-oregonian-1].
+said meeting them "does not require new dollars" because districts can use or redirect what they have. A board member
+and a board adviser doubted that, and the board adopted the targets unanimously [NEWS:NEWS-20260429-oregonian-1].
 
 ### Districts that miss targets get help, then lose some control
 
-The law also calls for each district to have targets of its own [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.3].
-A district that misses them for two years must accept coaching from the state. After three years it must join a more
+Under the act, each district is to have targets of its own [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.3]. A
+district that misses them for two years must accept coaching from the state. After three years it must join a more
 intensive program, which comes with added money. After four, the state may decide how the district spends up to 25% of
 its main state grants [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.4]
 [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.5]. None of this has started: the first year that counts is
@@ -125,12 +129,12 @@ on the act](sb141-accountability.md) explains each step.
 
 ### These numbers can't show what the money bought
 
-By our estimate, Oregon's day-to-day spending per student rose 38.8% after inflation from fiscal 2013, a low year, to
-fiscal 2023 [DER:spending_and_results/ppcs_change_real_pct_fy2013_fy2023], or 29.0% counting from fiscal 2010
-[DER:spending_and_results/ppcs_change_real_pct_fy2010_fy2023]. Over about the same years graduation rose, and
-attendance and test results fell. That doesn't show that money helped graduation or failed to help test scores. The
-pandemic, new diploma rules and other changes came in the same years, and nobody can see what results would have been
-with less money.
+By our estimate, using consumer prices, Oregon's day-to-day spending per student rose 38.8% after inflation from
+fiscal 2013, a low year, to fiscal 2023 [DER:spending_and_results/ppcs_change_real_pct_fy2013_fy2023], or 29.0%
+counting from fiscal 2010 [DER:spending_and_results/ppcs_change_real_pct_fy2010_fy2023]. Over about the same years
+graduation rose, and attendance and test results fell. That doesn't show that money helped graduation or failed to
+help test scores. The pandemic, new diploma rules and other changes came in the same years, and nobody can see what
+results would have been with less money.
 
 Studies that compare many schools or states try to separate money from everything else. Two reviews put the weight in
 different places:
@@ -140,8 +144,8 @@ different places:
   that "on balance" money matters, and says it "must be spent wisely"
   [SRC:reference/2017-12_baker_how-money-matters-for-schools.pdf p.9].
 - **Money alone is no guarantee:** a 2023 review by Danielle Handel and Eric Hanushek, summarized for the Cato
-  Institute, a think tank, looked at 16 U.S. studies of spending and test scores. Scores rose with added money in the
-  median study, but seven of the 16 showed no clear effect
+  Institute, also a research group, looked at 16 U.S. studies of spending and test scores. Scores rose with added
+  money in the median study, but seven of the 16 showed no clear effect
   [SRC:reference/2023-07_handel-hanushek_cato-research-brief-342.pdf p.1]
   [SRC:reference/2023-07_handel-hanushek_cato-research-brief-342.pdf p.2]. Studies of how long students stay in school
   found gains more consistently, though the size varied widely. The authors say this doesn't mean spending can't
@@ -151,8 +155,8 @@ different places:
 In Oregon, a 2025 study for the Legislature by the American Institutes for Research found that schools with better
 results cost more to run, all else equal [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.28]. That is a link
 between the two, not proof that adding money raises results. The state commission behind the Quality Education Model
-also finds a link, between funding and graduation; [the page on that model's practices](qem-practices-outcomes.md)
-covers it and another review of research.
+also finds a link, between funding and graduation [SRC:ode/qec/2026_qem_report.pdf p.95]; [the page on that model's
+practices](qem-practices-outcomes.md) covers it and a review by C. Kirabo Jackson.
 
 For one grant program with goals attached, see [the Student Investment Account](student-investment-account.md); for
 where the added money went, see [Spending rose, results fell?](spending-and-results.md).
@@ -280,9 +284,10 @@ where the added money went, see [Spending rose, results fell?](spending-and-resu
 - If the full Quality Education Model isn't funded, the Quality Education Commission's 2026 report offers more funding
   for programs aimed at the SB 141 metrics as an alternative [SRC:ode/qec/2026_qem_report.pdf p.110].
 - The model assumes that sustained full funding, with districts using the recommended practices, would bring the
-  four-year graduation rate to 90% [SRC:ode/qec/2026_qem_report.pdf p.92]; outcomes inform the commission's judgment
-  but are not inputs to the model [SRC:ode/qec/2026_qem_report.pdf p.95]. See [What the Quality Education Model's
-  practices are expected to do](qem-practices-outcomes.md).
+  four-year graduation rate to 90% [SRC:ode/qec/2026_qem_report.pdf p.92]; the report says regression analyses show a
+  statistically significant relationship between spending per student and graduation, and outcomes inform the
+  commission's judgment but are not inputs to the model [SRC:ode/qec/2026_qem_report.pdf p.95]. See [What the Quality
+  Education Model's practices are expected to do](qem-practices-outcomes.md).
 
 
 ### Research on money and results
@@ -320,14 +325,14 @@ where the added money went, see [Spending rose, results fell?](spending-and-resu
 | Rise in eighth graders proficient in math, 2024-25 to 2025-26 | 1.1 percentage points | [DER:results/grade8_math_rise_2024_25_to_2025_26] |
 | Fall in students proficient in English language arts, 2018-19 to 2025-26 (estimate) | 9.6 percentage points | [DER:results/all_grades_ela_fall_2018_19_to_2025_26] |
 | Fall in students proficient in math, 2018-19 to 2025-26 (estimate) | 6.5 percentage points | [DER:results/all_grades_math_fall_2018_19_to_2025_26] |
-| Fall in Oregon's average national score, fourth-grade reading, 2015 to 2024 | 13 points | [DER:results/naep_grade4_reading_or_fall_2015_to_2024] |
-| Fall in the U.S.'s average national score, fourth-grade reading, 2015 to 2024 | 7 points | [DER:results/naep_grade4_reading_us_fall_2015_to_2024] |
-| Fall in Oregon's average national score, eighth-grade reading, 2015 to 2024 | 13 points | [DER:results/naep_grade8_reading_or_fall_2015_to_2024] |
-| Fall in the U.S.'s average national score, eighth-grade reading, 2015 to 2024 | 7 points | [DER:results/naep_grade8_reading_us_fall_2015_to_2024] |
-| Fall in Oregon's average national score, fourth-grade math, 2015 to 2024 | 9 points | [DER:results/naep_grade4_math_or_fall_2015_to_2024] |
-| Fall in the U.S.'s average national score, fourth-grade math, 2015 to 2024 | 3 points | [DER:results/naep_grade4_math_us_fall_2015_to_2024] |
-| Fall in Oregon's average national score, eighth-grade math, 2015 to 2024 | 15 points | [DER:results/naep_grade8_math_or_fall_2015_to_2024] |
-| Fall in the U.S.'s average national score, eighth-grade math, 2015 to 2024 | 9 points | [DER:results/naep_grade8_math_us_fall_2015_to_2024] |
+| Fall in Oregon's average score on the National Assessment of Educational Progress, fourth-grade reading, 2015 to 2024 | 13 points | [DER:results/naep_grade4_reading_or_fall_2015_to_2024] |
+| Fall in the U.S. average score on the National Assessment of Educational Progress, fourth-grade reading, 2015 to 2024 | 7 points | [DER:results/naep_grade4_reading_us_fall_2015_to_2024] |
+| Fall in Oregon's average score on the National Assessment of Educational Progress, eighth-grade reading, 2015 to 2024 | 13 points | [DER:results/naep_grade8_reading_or_fall_2015_to_2024] |
+| Fall in the U.S. average score on the National Assessment of Educational Progress, eighth-grade reading, 2015 to 2024 | 7 points | [DER:results/naep_grade8_reading_us_fall_2015_to_2024] |
+| Fall in Oregon's average score on the National Assessment of Educational Progress, fourth-grade math, 2015 to 2024 | 9 points | [DER:results/naep_grade4_math_or_fall_2015_to_2024] |
+| Fall in the U.S. average score on the National Assessment of Educational Progress, fourth-grade math, 2015 to 2024 | 3 points | [DER:results/naep_grade4_math_us_fall_2015_to_2024] |
+| Fall in Oregon's average score on the National Assessment of Educational Progress, eighth-grade math, 2015 to 2024 | 15 points | [DER:results/naep_grade8_math_or_fall_2015_to_2024] |
+| Fall in the U.S. average score on the National Assessment of Educational Progress, eighth-grade math, 2015 to 2024 | 9 points | [DER:results/naep_grade8_math_us_fall_2015_to_2024] |
 | Change in Oregon current spending per pupil, fiscal 2013 to fiscal 2023, adjusted for inflation (estimate) | 38.8% | [DER:spending_and_results/ppcs_change_real_pct_fy2013_fy2023] |
 | Change in Oregon current spending per pupil, fiscal 2010 to fiscal 2023, adjusted for inflation (estimate) | 29.0% | [DER:spending_and_results/ppcs_change_real_pct_fy2010_fy2023] |
 | Eighth-grade math: average yearly gain needed to reach the 2029-30 target | 4.6 percentage points a year | [DER:sb141/grade8_math_yearly_gain_needed] |

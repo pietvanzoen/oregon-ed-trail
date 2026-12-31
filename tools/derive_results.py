@@ -34,14 +34,21 @@ CHANGES = [
     ("all_grades_ela", "2018_19", "2025_26", "fall", "Fall in students proficient in English language arts", TESTS),
     ("all_grades_math", "2018_19", "2025_26", "fall", "Fall in students proficient in math", TESTS),
     *(
-        (f"naep_{test}_{place}", "2015", "2024", "fall", f"Fall in {name}'s average national score, {label}", NATIONAL)
+        (
+            f"naep_{test}_{place}",
+            "2015",
+            "2024",
+            "fall",
+            f"Fall in {name} average score on the National Assessment of Educational Progress, {label}",
+            NATIONAL,
+        )
         for test, label in [
             ("grade4_reading", "fourth-grade reading"),
             ("grade8_reading", "eighth-grade reading"),
             ("grade4_math", "fourth-grade math"),
             ("grade8_math", "eighth-grade math"),
         ]
-        for place, name in [("or", "Oregon"), ("us", "the U.S.")]
+        for place, name in [("or", "Oregon's"), ("us", "the U.S.")]
     ),
 ]
 
