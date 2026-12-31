@@ -18,7 +18,7 @@ with nothing to link to. The maintainer decided the shape on Dec. 28 and 29, 202
   Others show as plain text on a person's page.
 - **A sponsor or voter is matched by session and label**, not by name. That needs no rules for shared last names, and finds a
   member's bills from their years in the other chamber.
-- **"Sent here" means an action in the bill's history sent it there**, the rule the Ways and Means filter uses. A planned "subsequent
+- **"Sent here" means an action in the bill's history sent it there**, the rule the bill list's committee menu uses. A planned "subsequent
   referral" doesn't count: it often never happens.
 
 ## Options weighed

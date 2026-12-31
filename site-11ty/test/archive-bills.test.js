@@ -23,7 +23,6 @@ import {
   getSessionLength,
   getSessionSlug,
   isSentTo,
-  isSentToWaysAndMeans,
   parseBillText,
   sortDocuments,
 } from "../src/_includes/archive/bills.js";
@@ -389,8 +388,8 @@ it("canVoteAgain: only after a notice, until a motion to reconsider fails or the
   assert.equal(can(false, NOTICE, FAILED), false); // the notice was about an earlier vote
 });
 
-it("isSentToWaysAndMeans: counts a referral there, not a plan for one, a committee's advice or a failed motion", () => {
-  const sent = (...texts) => isSentToWaysAndMeans(bill({ history: acts(...texts) }));
+it("isSentTo: counts a referral to Ways and Means, not a plan for one, a committee's advice or a failed motion", () => {
+  const sent = (...texts) => isSentTo(bill({ history: acts(...texts) }), "JWM");
   for (const text of [
     "Referred to Ways and Means.",
     "Referred to Ways and Means by prior reference.",

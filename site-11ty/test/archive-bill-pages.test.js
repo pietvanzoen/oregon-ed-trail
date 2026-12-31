@@ -450,7 +450,7 @@ describe("bill pages: what a bill's records and ours add", () => {
       ["house", "senate"],
     );
   });
-  it("filters the bills sent to Ways and Means, apart from school funding, and tags those that are both", () => {
+  it("finds the bills sent to Ways and Means in the menu, not with a button, and counts them apart from school funding", () => {
     const sent = { history: [{ date: "2025-03-01", chamber: "H", text: "Referred to Ways and Means." }] };
     const fund = { catch_line: "Raises the State School Fund." };
     const bills = [
@@ -460,13 +460,15 @@ describe("bill pages: what a bill's records and ours add", () => {
       bill({ bill: "HB4" }),
     ];
     const file = { session: "2025R1", refreshed: "2025-12-25", bills };
-    const list = build({ billFiles: { "2025R1.json": file } })["/bills/2025/"].body;
+    const committee = { code: "JWM", short: "Ways and Means Committee", url: "/committees/ways-and-means/" };
+    const entities = { "committee:JWM": { title: committee.short, url: committee.url, lines: [] } };
+    const list = build({ committees: [committee], entities, billFiles: { "2025R1.json": file } })["/bills/2025/"].body;
     assert.match(list, /data-filter="funding" [^>]*>School funding \(2\)/);
-    assert.match(list, /data-filter="ways-means" [^>]*>Went to Ways and Means \(2\)/);
-    const tags = Object.fromEntries(
-      [...list.matchAll(/data-tags="(.*?)".*?hb-(\d)\//g)].map((m) => [m[2], m[1].replace(" house", "")]),
-    );
-    assert.deepEqual(tags, { 1: "ways-means", 2: "funding", 3: "funding ways-means", 4: "house" });
+    assert.match(list, /<option value="committee=ways-and-means">Ways and Means \(2\)/);
+    assert.doesNotMatch(list, /<button[^>]*>[^<]*Ways and Means/);
+    const sentTag = "committee=ways-and-means";
+    const tags = Object.fromEntries([...list.matchAll(/data-tags="(.*?)".*?hb-(\d)\//g)].map((m) => [m[2], m[1]]));
+    assert.deepEqual(tags, { 1: `house ${sentTag}`, 2: "funding house", 3: `funding house ${sentTag}`, 4: "house" });
   });
   it("offers one committee or one sponsor, chief or not, each with its bills, and marks each bill's row", () => {
     const seats = (label) => [{ session: "2025R1", label }];
