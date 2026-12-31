@@ -159,10 +159,11 @@ different places:
 
 In Oregon, a 2025 study for the Legislature by the American Institutes for Research found that schools with better
 results cost more to run, all else equal [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.28]. That is a link
-between the two, not proof that adding money raises results. The state commission behind the Quality Education Model
-also finds a link, between funding and graduation [SRC:ode/qec/2026_qem_report.pdf p.95]. [The page on that model's
-practices](qem-practices-outcomes.md) says why that can't settle the question either. It also covers another review of
-research, by C. Kirabo Jackson.
+between the two, not proof that adding money raises results.
+
+The state commission behind the Quality Education Model also finds a link, between funding and graduation
+[SRC:ode/qec/2026_qem_report.pdf p.95]. [The page on that model's practices](qem-practices-outcomes.md) says why that
+can't settle the question either. It also covers another review of research, by C. Kirabo Jackson.
 
 For one grant program with goals attached, see [the Student Investment Account](student-investment-account.md); for
 where the added money went, see [Spending rose, results fell?](spending-and-results.md).
