@@ -43,10 +43,12 @@ be followed over most of the last decade:
 The latest figure is higher than the one before on all four. Attendance is 5.9 points above its low in 2022-23
 [DER:results/attendance_rise_2022_23_to_2025_26], third-grade reading rose 1.2 points from 2024-25
 [DER:results/grade3_ela_rise_2024_25_to_2025_26] and eighth-grade math 1.1
-[DER:results/grade8_math_rise_2024_25_to_2025_26]. The share of ninth graders on track to graduate, 86.8%, is the
-highest the state has reported [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.36].
+[DER:results/grade8_math_rise_2024_25_to_2025_26].
 
 ### Our sources explain only some of the change
+
+The pandemic interrupted schooling and testing, and a diploma rule changed. No source we have measures how much of the
+change either one caused.
 
 **Tests.** Eighth-grade math was falling before the pandemic, by 4.6 points from 2014-15 to 2018-19
 [DER:results/grade8_math_fall_2014_15_to_2018_19]. The state then gave no tests in 2019-20
@@ -56,7 +58,8 @@ of in-person school, too few took them for a fair comparison
 back in 2021-22 [SRC:ode/accountability/2021-22_state-test-results_ela.xlsx]
 [SRC:ode/accountability/2021-22_state-test-results_math.xlsx]. Fewer students take the tests now, too: 88.1% of eighth
 graders took math in 2025-26 [SRC:ode/accountability/2025-26_state-test-results_math.xlsx], against 93.5% in 2018-19
-[SRC:ode/accountability/2018-19_state-test-results_math.xlsx].
+[SRC:ode/accountability/2018-19_state-test-results_math.xlsx], so the two years don't cover quite the same mix of
+students.
 
 Scores fell across the country, but further in Oregon. The National Assessment of Educational Progress tests a sample
 of students in each state [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.33]. Oregon matched or beat
@@ -71,8 +74,7 @@ essential skills in reading, writing and math. The state dropped that requiremen
 course credits are still required [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.57]. But 6.2 of the
 9.2 points of gain came by 2018-19, before the change [DER:results/graduation_rise_2014_15_to_2018_19].
 
-**Attendance.** The department called the drop "a serious concern" in its 2022-23 report
-[SRC:ode/accountability/2023_statewide-report-card_2022-23.pdf p.4]. Its report cards don't measure what caused it.
+**Attendance.** The state's yearly report cards don't measure what caused the drop.
 
 ### The state wants higher results by 2029-30
 
@@ -98,7 +100,7 @@ People at the board's meeting disagreed about whether schools can get there on c
 department's director, Charlene Williams, said meeting the targets "does not require new dollars"; a board member and
 a board adviser doubted that [NEWS:NEWS-20260429-oregonian-1].
 
-### Districts that miss their targets get help first, then lose some control
+### Districts that miss targets get help, then lose some control
 
 Each district also has targets of its own. A district that misses them for two years must accept coaching from the
 state. After three years it must join a more intensive program, which comes with added money. After four, the state
