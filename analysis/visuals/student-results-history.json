@@ -1,0 +1,110 @@
+{
+  "id": "student-results-history",
+  "kind": "line",
+  "title": "More Oregon students graduate on time than a decade ago; fewer attend regularly or pass state tests than in 2018-19",
+  "description": "Line chart: Oregon's four-year graduation rate, regular attendance, third-grade reading and eighth-grade math proficiency, 2014-15 to 2025-26.",
+  "column": "value",
+  "unit": "%",
+  "subtitle": "Percent of Oregon public school students, by school year: graduated within four years, attended regularly (present more than 90% of their enrolled days), and scored proficient on state tests.",
+  "x_label": "School year",
+  "x": [
+    "2014-15",
+    "2015-16",
+    "2016-17",
+    "2017-18",
+    "2018-19",
+    "2019-20",
+    "2020-21",
+    "2021-22",
+    "2022-23",
+    "2023-24",
+    "2024-25",
+    "2025-26"
+  ],
+  "series": [
+    {
+      "label": "Graduated in four years",
+      "points": [
+        "data/student_results/graduation_2014_15",
+        "data/student_results/graduation_2015_16",
+        "data/student_results/graduation_2016_17",
+        "data/student_results/graduation_2017_18",
+        "data/student_results/graduation_2018_19",
+        "data/student_results/graduation_2019_20",
+        "data/student_results/graduation_2020_21",
+        "data/student_results/graduation_2021_22",
+        "data/student_results/graduation_2022_23",
+        "data/student_results/graduation_2023_24",
+        "data/student_results/graduation_2024_25",
+        null
+      ],
+      "gap": "The latest rate is for students due to graduate by the end of 2024-25 [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.38]."
+    },
+    {
+      "label": "Attended regularly",
+      "points": [
+        null,
+        null,
+        "data/student_results/attendance_2016_17",
+        "data/student_results/attendance_2017_18",
+        "data/student_results/attendance_2018_19",
+        null,
+        null,
+        "data/student_results/attendance_2021_22",
+        "data/student_results/attendance_2022_23",
+        "data/student_results/attendance_2023_24",
+        "data/student_results/attendance_2024_25",
+        "data/student_results/attendance_2025_26"
+      ],
+      "gap": "Before 2016-17 the measure counted students present for exactly 90% of days too, so those years are left out [SRC:ode/accountability/2018_statewide-report-card_2017-18.pdf p.69]. The 2019-20 report card gives no rate for that year [SRC:ode/accountability/2020_statewide-report-card_2019-20.pdf p.47]. The state changed how attendance was reported in 2020-21, so that year can't be compared with earlier ones [SRC:ode/accountability/2021_statewide-report-card_2020-21.pdf p.58]."
+    },
+    {
+      "label": "Third-grade reading",
+      "points": [
+        "data/student_results/grade3_ela_2014_15",
+        "data/student_results/grade3_ela_2015_16",
+        "data/student_results/grade3_ela_2016_17",
+        "data/student_results/grade3_ela_2017_18",
+        "data/student_results/grade3_ela_2018_19",
+        null,
+        null,
+        "data/student_results/grade3_ela_2021_22",
+        "data/student_results/grade3_ela_2022_23",
+        "data/student_results/grade3_ela_2023_24",
+        "data/student_results/grade3_ela_2024_25",
+        "data/student_results/grade3_ela_2025_26"
+      ],
+      "gap": "No tests were given in 2019-20 [SRC:ode/accountability/2020_statewide-report-card_2019-20.pdf p.30]. In 2020-21 too few students took them for the results to be compared over time [SRC:ode/accountability/2021_statewide-report-card_2020-21.pdf p.35]."
+    },
+    {
+      "label": "Eighth-grade math",
+      "points": [
+        "data/student_results/grade8_math_2014_15",
+        "data/student_results/grade8_math_2015_16",
+        "data/student_results/grade8_math_2016_17",
+        "data/student_results/grade8_math_2017_18",
+        "data/student_results/grade8_math_2018_19",
+        null,
+        null,
+        "data/student_results/grade8_math_2021_22",
+        "data/student_results/grade8_math_2022_23",
+        "data/student_results/grade8_math_2023_24",
+        "data/student_results/grade8_math_2024_25",
+        "data/student_results/grade8_math_2025_26"
+      ],
+      "gap": "No tests were given in 2019-20 [SRC:ode/accountability/2020_statewide-report-card_2019-20.pdf p.30]. In 2020-21 too few students took them for the results to be compared over time [SRC:ode/accountability/2021_statewide-report-card_2020-21.pdf p.35]."
+    }
+  ],
+  "markers": [
+    {
+      "x": "2019-20",
+      "label": "Pandemic begins",
+      "note": "The state called off its 2019-20 tests in response to COVID-19 [SRC:ode/accountability/2020_statewide-report-card_2019-20.pdf p.30]."
+    }
+  ],
+  "notes": [
+    "Graduation: students who earned a regular or modified diploma within four years of starting high school, shown in the school year they were due to finish [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.38]. The state suspended two diploma requirements for the class of 2020 [SRC:ode/accountability/2020_statewide-report-card_2019-20.pdf p.39], and one of them, showing essential skills in reading, writing and math, stays suspended through 2027-28 [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.57].",
+    "Tests: students at level 3 or 4 of 4 on the state test. Third-grade reading is the English language arts test. Files through 2023-24 count students who took the alternate test as not proficient; the 2024-25 and 2025-26 files don't say so [SRC:ode/accountability/2023-24_state-test-results_ela.xlsx] [SRC:ode/accountability/2024-25_state-test-results_ela.xlsx].",
+    "In 2025-26, {data/student_results/grade3_ela_took_test_2025_26} of third graders took the English language arts test and {data/student_results/grade8_math_took_test_2025_26} of eighth graders the math test, down from {data/student_results/grade3_ela_took_test_2018_19} and {data/student_results/grade8_math_took_test_2018_19} in 2018-19 [SRC:ode/accountability/2025-26_state-test-results_ela.xlsx] [SRC:ode/accountability/2025-26_state-test-results_math.xlsx] [SRC:ode/accountability/2018-19_state-test-results_ela.xlsx] [SRC:ode/accountability/2018-19_state-test-results_math.xlsx]."
+  ]
+}
