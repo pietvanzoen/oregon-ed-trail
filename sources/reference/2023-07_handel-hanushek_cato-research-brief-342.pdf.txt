@@ -1,0 +1,219 @@
+RESEARCH
+B R I E F S
+I N
+
+E C O N O M I C
+
+J uly 26, 2023
+
+P O L I C Y
+
+N u m b e r 342
+
+U.S. School Finance
+Resources and Outcomes
+B y D a n ie lle V. H a n d e l , S ta n fo rd I n st it u t e fo r E co n o mic P o lic y R e s e a rc h , S ta n fo rd
+U n i v e rs i t y ; a n d E r i c A. H a n u sh e k , H o ov e r I n st i t u t i o n , S ta n fo r d U n i v e rs i t y
+
+T
+
+he United States has a long history of trying
+
+from a variety of sources to consider how funding of
+
+to improve the achievement and skills of its
+
+schools impacts student outcomes as measured by test
+
+students, particularly disadvantaged students.
+
+scores, test passing rates, or continuation in schooling. We
+
+Beginning with the War on Poverty that com-
+
+have attempted to compile the results of all high-quality
+
+menced in the 1960s, the United States has significantly
+
+analyses that provide direct evidence of the impact of added
+
+expanded funding of students, led by states and localities.
+
+resources. This search included both published and unpub-
+
+But does increasing school funding improve student out-
+
+lished studies and analyses from around the world, although
+
+comes? We assembled and compared historical and modern
+
+our main emphasis was studies of U.S. schools.
+
+research in an attempt to answer this question.
+
+It is difficult to make direct comparisons of the results
+
+Historical research showed limited relationships between
+
+across all the studies, but the analyses of test scores—argu-
+
+standard measures of school resources and student outcomes.
+
+ably the most important of the measures—can be most
+
+It was, however, rightfully questioned because of concerns
+
+readily compared. The impact on test scores is usually
+
+about the quality of many studies and thus the accuracy of the
+
+measured in terms of the average change in individual
+
+results. Nevertheless, some research introduced credible evi-
+
+student standard deviations after a 10 percent increase
+
+dence about the varied effects of increased funding and raised
+
+in spending. The 16 studies connecting spending and test
+
+questions about the overall inefficiency of resource decisions.
+
+scores in the United States have a median effect size of
+
+Modern, improved research techniques have deeply
+
+0.07 standard deviations per 10 percent increase in fund-
+
+penetrated recent analysis of educational resources and
+
+ing (where a positive standard deviation [SD] means
+
+outcomes. These explorations exploit variation in resources
+
+improved test scores), but the study estimates range from
+
+Editor, JEFFREY MIRON, Harvard University and Cato Institute.
+
+−0.244 SD to +0.543. Seven of these studies suggest an effect
+
+the historical data. Almost 80 percent of the variation in
+
+indistinguishable from zero. Part of the variation in estimat-
+
+estimated impacts comes from fundamental differences in the
+
+ed impact simply reflects the imprecision in estimating the
+
+effectiveness of spending in different study circumstances.
+
+role of funding, but half the variation comes from fundamen-
+
+The learning losses during the pandemic make interpreta-
+
+tal differences in impact across studies.
+
+tions of these changes particularly challenging because they
+
+The wide variation in underlying effects can largely be
+attributed to the very different settings in which spending
+
+reveal the significant differences in achievement associated
+with differences in school attainment.
+
+takes place. They range from dramatic changes of a state’s
+
+Modern studies that research the impact of capital
+
+funding formula to recession-induced spending reductions
+
+investments, class size reduction, and teacher incentives
+
+to legislative responses to legal judgments across multiple
+
+on student outcomes similarly reveal substantial differences
+
+states to differences in federal compensatory aid for disad-
+
+between settings. As with the simple spending impact
+
+vantaged students. Thus, each estimated spending impact
+
+studies, these studies produce a range of estimates—many
+
+applies to specific circumstances. For example, knowledge
+
+of which are very imprecisely estimated—but there is no
+
+of the effect of added funds on the achievement of disad-
+
+clear answer for when (or if) instituting such policies will
+
+vantaged students through the federal Title I program does
+
+improve student outcomes.
+
+not necessarily provide information about spending choices
+
+This new evidence on spending impacts, like the historical
+
+if schools were to receive unrestricted funding. Also, the
+
+evidence, does not indicate that spending does not matter. It
+
+median estimated impact of increased funding on test scores
+
+also does not indicate that spending cannot matter. It does
+
+masks substantial differences between age cohorts and
+
+indicate that simply adding more resources without address-
+
+subjects. For example, the median test-score impact from the
+
+ing how and where the resources will be used provides little
+
+16 spending studies is less than the impact of unrestricted
+
+assurance that student achievement will improve. Little
+
+funding increases for math in early grades but significantly
+
+progress has been made investigating the results to uncover
+
+exceeds that for all reading performance measures and for
+
+when more spending will have significant impacts and when
+
+math at age 17.
+
+it will not.
+
+The spending impact on school attainment level is harder
+to interpret because attainment ignores quality differences
+between schools and is dramatically affected by individual
+
+NOTE
+
+responses to differences in the costs and benefits of further
+
+This research brief is based on Danielle V. Handel and Eric A.
+
+schooling. This research more consistently finds positive
+
+Hanushek, “U.S. School Finance: Resources and Outcomes,”
+
+impacts of spending, but again, these estimated impacts
+
+National Bureau of Economic Research Working Paper no.
+
+vary widely across studies and are difficult to reconcile with
+
+30769, February 2023.
+
+The views expressed in this paper are those of the author(s) and should not be attributed to the Cato Institute, its trustees,
+its Sponsors, or any other person or organization. Nothing in this paper should be construed as an attempt to aid or hinder
+the passage of any bill before Congress. Copyright © 2023 Cato Institute. This work by the Cato Institute is licensed under a
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License.
+
+
