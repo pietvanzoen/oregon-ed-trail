@@ -129,8 +129,8 @@ Education committee posts that would do something specific about K-12 schools, c
 - **Past the committee deadline:** applies once the session's `first-chamber-deadline-<year>` row in
   `analysis/data/budget_calendar.csv` is no longer `tentative` (the Legislature has adopted the dates).
 - **On the site:** each push rebuilds the bills tracker (`/bills/`): the sessions, a list by step for each and a page per bill. A bill counts as
-  school funding when its note in `analysis/bill_notes.csv` says `yes` or, with no note, when its summary names the State School Fund; "Went to Ways and Means" reads the
-  bill's history for a referral there, not one planned for later.
+  school funding when its note in `analysis/bill_notes.csv` says `yes` or, with no note, when its summary names the State School Fund; a committee in the "Committee or sponsor" menu
+  reads the bill's history for a referral there, not one planned for later.
 - **Floor votes** are every roll call of the full House or Senate on a listed bill, motions included. A legislator's page shows
   their last yes or no on each bill itself (or that they were absent or excused, if they never voted), and leaves out votes on motions.
   The same table has each of their committee votes, and marks the bills they carried, read from "Carried by ..." in the history.

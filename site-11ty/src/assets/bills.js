@@ -1,19 +1,29 @@
 // pattern: imperative shell
 // The bills list: search, filters and "Show all" (bill-filter-core.js holds the logic). Without JavaScript the filter
 // box stays hidden and every bill shows
-import { computeCardView, computeGroupView, filterBillRows, formatBills, formatShowAll } from "./bill-filter-core.js";
+import {
+  computeCardView,
+  computeGroupView,
+  filterBillRows,
+  findPick,
+  formatBills,
+  formatListQuery,
+  formatShowAll,
+} from "./bill-filter-core.js";
 import { countText } from "./list-core.js";
 
 (() => {
   const box = document.querySelector(".bill-filter");
   if (!box) return;
   const input = box.querySelector("input");
+  const pick = box.querySelector("select"); // a committee or a sponsor; none on a list with neither
   const count = document.getElementById("bill-n");
   const filters = [...box.querySelectorAll("[data-filter]")];
   const none = box.querySelector(".bill-none");
   const items = [...document.querySelectorAll(".bill-row")];
   const rows = items.map((li) => ({
-    text: li.querySelector(".bill-main").textContent,
+    // with the sponsors the row only counts
+    text: `${li.querySelector(".bill-main").textContent} ${li.querySelector("[data-sponsors]")?.dataset.sponsors || ""}`,
     tags: li.dataset.tags.split(" "),
     lc: Number(li.querySelector("[data-lc]")?.dataset.lc),
   }));
@@ -38,6 +48,7 @@ import { countText } from "./list-core.js";
 
   function update() {
     const on = filters.filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.dataset.filter);
+    if (pick?.value) on.push(pick.value);
     const shown = filterBillRows(rows, input.value, on);
     const hits = new Set(items.filter((_, i) => shown[i]));
     for (const g of groups) {
@@ -75,9 +86,17 @@ import { countText } from "./list-core.js";
     count.textContent = countText(hits.size, items.length, filtered);
   }
 
-  // the address keeps ?show= only while its filter is the reader's choice, so a copied section link opens what they see
+  // the address keeps ?show= only while its filter is the reader's choice, and always the menu's choice, so a copied
+  // section link opens what they see
+  const linked = location.search;
+  let show = filters.find((b) => b.dataset.filter === new URLSearchParams(linked).get("show"))?.dataset.filter;
+  function setAddress() {
+    const query = formatListQuery(show, pick?.value);
+    history.replaceState(null, "", location.pathname + query + location.hash);
+  }
   function dropShow() {
-    history.replaceState(null, "", location.pathname + location.hash);
+    show = "";
+    setAddress();
   }
   let timer;
   input.addEventListener("input", () => {
@@ -90,8 +109,13 @@ import { countText } from "./list-core.js";
       dropShow();
       update();
     });
+  pick?.addEventListener("change", () => {
+    setAddress();
+    update();
+  });
   none.querySelector("button").addEventListener("click", () => {
     input.value = "";
+    if (pick) pick.value = "";
     for (const b of filters) b.setAttribute("aria-pressed", "false");
     dropShow();
     update();
@@ -117,8 +141,15 @@ import { countText } from "./list-core.js";
   setPath();
 
   // a link from the sessions page can turn a filter on: ?show=funding
-  const show = new URLSearchParams(location.search).get("show");
   filters.find((b) => b.dataset.filter === show)?.setAttribute("aria-pressed", "true");
+  // and a shared link can make the menu's choice: ?sponsor=ruiz, unless this list has none of their bills
+  const chosen =
+    pick &&
+    findPick(
+      linked,
+      Array.from(pick.options, (o) => o.value),
+    );
+  if (chosen) pick.value = chosen; // else what the browser kept
   box.hidden = false;
   update();
 })();

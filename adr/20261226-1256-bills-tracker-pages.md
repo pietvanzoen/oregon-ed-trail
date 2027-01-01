@@ -30,8 +30,12 @@ bill's address carries its session, because numbers start again each session.
   is grouped by where it died, even while the Governor still has others, unless another bill still waits at the same step: one "Stopped" group held 241 of 2025's 290 bills.
 - **Words:** a bill whose session ended, or that lost a vote, before it became law "died" (the maintainer's choice, #651); a vetoed one
   is "vetoed" and counted apart, and one that lost a floor vote says "Voted down", since a chamber can vote again (SB 726 of 2025 passed four days later). The data's status for all three stays `stopped`. "What has happened" runs oldest first, like the steps above it (#653).
-- **Went to Ways and Means** is its own filter, beside School funding (#644). Counting those bills as school funding would have taken 2025
-  from 30 to 77 of 300, some with nothing about school funding in their summary.
+- **Bills sent to Ways and Means** are a choice in the menu below, not counted as school funding (#644). They had a button of their own until
+  Dec. 30, 2026; the menu finds the same bills, so the maintainer dropped the button. The cost: a reader can no longer combine
+  Ways and Means with a sponsor or another committee. Counting those bills as school funding would have taken 2025 from 30 to 77 of 300, some with nothing about school funding in their summary.
+- **One menu for committee or sponsor** (the maintainer's choice, #647), one pick at a time, kept in the address (`?committee=house-education`, `?sponsor=ruiz`).
+  Two menus could combine a committee with a sponsor but take more room above the list on phones. A native `<select>`, because a `<datalist>` accepts text that
+  matches nothing and can't group its options.
 - **Search:** bill pages are in the site search as a fifth kind, Bills. The list has its own search and filters.
   Results load 20 at a time: "education" now matches 386 pages, 279 of them bills, and each result is its own file.
 - **Related pages:** bill pages are in a group of their own, ten and then "See more", so a sponsor of 30 bills doesn't get 30 links

@@ -242,9 +242,6 @@ export function isSentTo(b, code) {
   const [chamber, action] = SENT_TO[code];
   return b.history.some((a) => (!chamber || a.chamber === chamber) && action.test(a.text));
 }
-export function isSentToWaysAndMeans(b) {
-  return isSentTo(b, "JWM");
-}
 function isInWaysAndMeans(b) {
   return !!b.committee?.endsWith(WAYS);
 }
@@ -408,11 +405,45 @@ function parseMember(name) {
 export function findMember(name, session, people) {
   return people.find((p) => p.seats.some((s) => s.session === session && s.label === name));
 }
+// The legislators who sponsored a bill, chief or not; a committee is no one
+export function findSponsors({ sponsors }, session, people) {
+  const names = [...sponsors.chief, ...sponsors.regular];
+  return [...new Set(names.map((name) => findMember(name, session, people)).filter(Boolean))];
+}
 export function formatMember(name) {
   const m = parseMember(name);
   if (!m) return name;
   const initials = [...m.initials].map((c) => `${c}.`).join("");
   return [m.title, initials, m.last.replace(/ Jr$/, " Jr.")].filter(Boolean).join(" ");
+}
+
+// The party a sponsor had in the bill's session: "D", or undefined for a committee
+export function findParty(name, session, people) {
+  const seats = findMember(name, session, people)?.seats;
+  return seats?.find((s) => s.session === session && s.label === name).party;
+}
+
+const CHIEFS = 3; // chief sponsors a row names before "and 2 more"
+// Who is behind a bill, for its row in a list; null when the records name no one. A bill with no chief sponsor is a
+// committee's. hidden: the names the row only counts, for the search
+export function buildSponsorLine({ chief, regular }, session, people) {
+  const lead = chief.length ? chief : regular;
+  if (!lead.length) return null;
+  const getParty = (name) => findParty(name, session, people);
+  // no line break inside a name and its party, or a count and its party
+  const names = lead
+    .slice(0, CHIEFS)
+    .map((n) => (getParty(n) ? `${formatMember(n)} (${getParty(n)})`.replaceAll(" ", "\u00a0") : formatMember(n)));
+  const rest = lead.slice(CHIEFS);
+  const parties = Object.entries(Object.groupBy(rest.filter(getParty), getParty)).sort();
+  const mix = parties.length ? ` (${parties.map(([party, list]) => `${list.length}\u00a0${party}`).join(", ")})` : "";
+  const label = `${chief.length ? "Chief sponsor" : "Sponsor"}${lead.length > 1 ? "s" : ""}`;
+  const others = chief.length ? regular : [];
+  return {
+    text: `${label}: ${names.join(", ")}${rest.length ? ` and ${rest.length} more${mix}` : ""}`,
+    others: others.length ? `${others.length} other sponsor${others.length > 1 ? "s" : ""}` : "",
+    hidden: [...rest, ...others].map(formatMember).join(", "),
+  };
 }
 
 export function formatDocumentName(name) {

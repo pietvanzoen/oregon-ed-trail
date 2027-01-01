@@ -9,6 +9,7 @@ import { escapeHtml } from "../../../assets/html.js";
 import { renderIcon } from "../../icons.js";
 import {
   buildBillList,
+  buildSponsorLine,
   CHAMBER,
   canVoteAgain,
   computeSteps,
@@ -16,6 +17,8 @@ import {
   filterMainActions,
   findActionIcon,
   findMember,
+  findParty,
+  findSponsors,
   formatBillNumber,
   formatDocumentName,
   formatMeeting,
@@ -34,12 +37,13 @@ import {
   isDead,
   isFinished,
   isOver,
-  isSentToWaysAndMeans,
+  isSentTo,
   LIST,
   PATH,
   STATUS,
   sortDocuments,
 } from "../bills.js";
+import { formatLastFirst } from "../data.js";
 import { formatApAnyDate, formatApDate, truncate } from "../format.js";
 import { Page } from "../page.js";
 import { renderQuotes } from "./quotes.js";
@@ -95,15 +99,23 @@ function renderTags({ ctx, session }, b) {
 export function renderDraftNumber(b) {
   return b.lc ? ` data-lc="${b.lc}"` : "";
 }
+// Under the summary on a session's list; pages that mix sessions leave it out
+function renderSponsorLine({ ctx, session }, b) {
+  const line = buildSponsorLine(b.sponsors, session, ctx.people);
+  if (!line) return "";
+  const hidden = line.hidden && ` data-sponsors="${escapeHtml(line.hidden)}"`;
+  const others = line.others && ` <span>${line.others}</span>`;
+  return `<p class="bill-facts"${hidden}><span>${escapeHtml(line.text)}</span>${others}</p>`;
+}
 // t: { ctx, session, stages, texts, groups, over }, what every part of a session's pages reads. On a page that mixes sessions,
 // mixed holds what else the row says: { facts }, and its number gets the year
 function renderRow(t, b, mixed) {
   const { session, stages } = t;
   const tags = [
     b.funding && "funding",
-    isSentToWaysAndMeans(b) && "ways-means",
     b.recent && "recent",
     b.bill[0] === "H" ? "house" : "senate",
+    ...(mixed ? [] : getPickTags(t, b)),
   ].filter(Boolean);
   const facts = [
     ...(mixed?.facts || []).map((f) => `<span>${escapeHtml(f)}</span>`),
@@ -116,7 +128,7 @@ function renderRow(t, b, mixed) {
   const year = mixed ? ` (${getSessionSlug(session)})` : "";
   return (
     `<li class="bill-row" data-tags="${tags.join(" ")}"><div class="bill-main"><p class="bill-head"><a class="list-link" href="${getBillUrl(session, b.bill)}"${renderDraftNumber(b)}>${formatBillNumber(b.bill)}${year}</a>${renderTags(t, b)}</p>` +
-    `<p class="bill-sum">${escapeHtml(formatSummary(t, `${session}-${b.bill}`, b))}</p><p class="bill-facts">${facts.filter(Boolean).join(" ")}</p></div>${renderTrack(t, b)}</li>`
+    `<p class="bill-sum">${escapeHtml(formatSummary(t, `${session}-${b.bill}`, b))}</p>${mixed ? "" : renderSponsorLine(t, b)}<p class="bill-facts">${facts.filter(Boolean).join(" ")}</p></div>${renderTrack(t, b)}</li>`
   );
 }
 
@@ -187,11 +199,45 @@ export function renderBillSearch(rows, noun = "bill", selector = ".bill-row") {
     : "";
 }
 
+// A committee's or legislator's tag on their bills' rows, their value in the list's menu and their part of its address
+function formatCommitteeTag(c) {
+  return `committee=${c.url.split("/").at(-2)}`;
+}
+function formatSponsorTag(person) {
+  return `sponsor=${person.id}`;
+}
+// The committees a bill was sent to and the legislators who sponsored it, as tags
+function getPickTags({ ctx, session }, b) {
+  return [
+    ...ctx.committees.filter((c) => isSentTo(b, c.code)).map(formatCommitteeTag),
+    ...findSponsors(b, session, ctx.people).map(formatSponsorTag),
+  ];
+}
+
+// The menu that picks one committee or one legislator, each with how many of the list's bills it finds
+function renderPickMenu(t, bills) {
+  const tags = bills.flatMap((b) => getPickTags(t, b));
+  const renderOptions = (label, picks) => {
+    const options = picks
+      .map(([tag, name]) => [tag, name, tags.filter((x) => x === tag).length])
+      .filter(([, , n]) => n)
+      .map(([tag, name, n]) => `<option value="${tag}">${escapeHtml(name)} (${n})</option>`);
+    return options.length ? `<optgroup label="${label}">${options.join("")}</optgroup>` : "";
+  };
+  const committees = t.ctx.committees.map((c) => [formatCommitteeTag(c), c.short.replace(/ Committee$/, "")]);
+  const sponsors = t.ctx.people
+    .map((person) => [formatSponsorTag(person), formatLastFirst(person)])
+    .sort(([, a], [, b]) => a.localeCompare(b));
+  const groups = renderOptions("Sent to committee", committees) + renderOptions("Sponsored by", sponsors);
+  return groups
+    ? `<p class="list-filter" data-pagefind-ignore><label for="bill-by">Committee or sponsor</label><select id="bill-by"><option value="">Any</option>${groups}</select></p>`
+    : "";
+}
+
 // The filters that match at least one bill: none changed in the past week once a session is over
-function renderFilters(bills) {
+function renderFilters(t, bills) {
   const FILTERS = [
     ["funding", "School funding", (b) => b.funding],
-    ["ways-means", "Went to Ways and Means", isSentToWaysAndMeans],
     ["recent", "Changed this week", (b) => b.recent],
     ["house", "House bills", (b) => b.bill[0] === "H"],
     ["senate", "Senate bills", (b) => b.bill[0] === "S"],
@@ -203,7 +249,7 @@ function renderFilters(bills) {
         `<li><button type="button" data-filter="${key}" aria-pressed="false">${label} (${n})</button></li>`,
     );
   return (
-    `<div class="bill-filter" hidden>${renderSearchBox("2953")}` +
+    `<div class="bill-filter" hidden><div class="bill-find">${renderSearchBox("2953")}${renderPickMenu(t, bills)}</div>` +
     `<div class="filters quote-filter" role="group" aria-label="Filter bills"><ul>${buttons.join("")}</ul></div><p class="list-filter-n" id="bill-n" aria-live="polite"></p><p class="bill-none" hidden>No bills match. <button type="button" class="btn-2">Clear the search and filters</button></p></div>`
   );
 }
@@ -227,7 +273,7 @@ function buildListPage(t) {
       : "") +
     // how fresh the list is matters at the top only while a bill can still move
     (bills.every(isFinished) ? "" : `<p class="bill-asof">${updated}</p>`) +
-    renderFilters(bills) +
+    renderFilters(t, bills) +
     groups.map((g) => renderGroup(t, p, g)).join("") +
     `<p class="bill-asof">${updated}, from the Legislature's records. <a href="${LIST}#how-h">How bills get on this list</a></p>`;
   Object.assign(p, {
@@ -362,9 +408,9 @@ For each bill you'll see:
 function buildSessionsPage(ctx, sessions, upcoming) {
   const p = new Page(ctx, "tool:bills", LIST, "Oregon education bill tracker");
   const how = p.render(
-    `Each list has every House bill (HB) and Senate bill (SB) sent to the House or Senate education committee or to the Ways and Means Education Subcommittee. We add bills sent to other committees if they are about K-12 schools, change school money or put a specific duty on schools. We leave out rules for employers or public bodies in general, taxes that aren't set aside for schools, and bills only about colleges, universities or other agencies. The 2023 and 2024 lists don't yet have all the budget and bond bills that moved school money.
+    `Each list has every House bill (HB) and Senate bill (SB) sent to the House or Senate education committee or to the Ways and Means Education Subcommittee. We add bills sent to other committees if they are about K-12 schools, change school money or put a specific duty on schools. We leave out rules for employers or public bodies in general, taxes that aren't set aside for schools, and bills only about colleges, universities or other agencies.
 
-A bill counts as school funding if its summary names the State School Fund, or if we've marked it as changing school funding or how schools are judged. The “Went to Ways and Means” filter shows every bill sent to the Legislature's budget committee, even if it has since left. It leaves out bills that were due to go there and never did. To find a bill by the number it had as a draft, search for LC and the number, such as LC 779. Each bill's place comes from our reading of its history in the Legislature's records.
+A bill counts as school funding if its summary names the State School Fund, or if we've marked it as changing school funding or how schools are judged. The “Committee or sponsor” menu picks the bills sent to one of the [committees we follow](/committees/), or those one legislator sponsored, as a chief sponsor or not. Choose Ways and Means for every bill sent to the Legislature's budget committee. A committee's bills include those that have since left it, but not those that were due to go there and never did. To find a bill by the number it had as a draft, search for LC and the number, such as LC 779. Each bill's place comes from our reading of its history in the Legislature's records.
 
 A short session has fewer bills. In even-numbered years the Legislature can meet for up to 35 days and in odd-numbered years for up to 160, unless two-thirds of each chamber votes for more time [SRC:legislature/constitution/oregon-constitution.html].
 
@@ -399,6 +445,10 @@ function renderMember(p, session, name) {
   // their title is the one they had in that session, as they may have changed chambers since
   return `<a href="${e.url}" data-card="${id}">${name.slice(0, 3)}. ${escapeHtml(person.name)}</a>`;
 }
+function renderSponsor(p, session, name) {
+  const party = findParty(name, session, p.ctx.people);
+  return renderMember(p, session, name) + (party ? `&nbsp;(${party})` : "");
+}
 function renderMembers(p, session, names) {
   return names.map((n) => renderMember(p, session, n)).join(", ");
 }
@@ -420,27 +470,35 @@ function renderSponsors(p, session, { chief, regular }) {
   // a sponsor's page lists the bill among its related pages; a committee member's vote alone doesn't make it one
   for (const person of [...chief, ...regular].map((name) => findMember(name, session, p.ctx.people)))
     if (person) p.refs.add(`person:${person.id}`);
+  const render = (names) => names.map((name) => renderSponsor(p, session, name)).join(", ");
   const li = [
-    chief.length && `<li><strong>Chief sponsors:</strong> ${renderMembers(p, session, chief)}</li>`,
+    chief.length && `<li><strong>Chief sponsors:</strong> ${render(chief)}</li>`,
     regular.length &&
-      `<li><strong>${chief.length ? "Also sponsored by" : "Sponsors"}:</strong> ${renderMembers(p, session, regular)}</li>`,
+      `<li><strong>${chief.length ? `Also sponsored by (${regular.length})` : "Sponsors"}:</strong> ${render(regular)}</li>`,
   ];
   return `<ul>${li.filter(Boolean).join("")}</ul>`;
 }
 
-const VOTE = { Aye: "Yes", Nay: "No" };
+export function renderBadge(text, state) {
+  return `<span class="badge is-${state}">${escapeHtml(text)}</span>`;
+}
+const VOTE = { Aye: "Yes", Nay: "No", "Excused for Business": "Excused" };
+const VOTE_STATE = { Aye: "yes", Nay: "no" };
+export function renderVoteBadge(kind) {
+  return renderBadge(VOTE[kind] || kind, VOTE_STATE[kind] || "away");
+}
 function renderVotes(p, session, votes) {
   return votes
     .map((v) => {
-      const kinds = ["Aye", "Nay", ...Object.keys(v.votes).filter((k) => !VOTE[k])].filter((k) => v.votes[k]);
+      const kinds = ["Aye", "Nay", ...Object.keys(v.votes).filter((k) => !VOTE_STATE[k])].filter((k) => v.votes[k]);
       const li = kinds.map(
         (k) =>
-          `<li><strong>${escapeHtml(VOTE[k] || k)} (${v.votes[k].length}):</strong> ${renderMembers(p, session, v.votes[k])}</li>`,
+          `<li class="vote">${renderVoteBadge(k)} <strong>(${v.votes[k].length}):</strong> ${renderMembers(p, session, v.votes[k])}</li>`,
       );
-      const counts = kinds.map((k) => `${VOTE[k] || k} ${v.votes[k].length}`).join(", ");
+      const counts = kinds.map((k) => `${renderVoteBadge(k)} ${v.votes[k].length}`).join(", ");
       const committee = escapeHtml(v.committee);
       return (
-        `<h3>${renderCommitteeNames(p, v.committee)}, ${formatApDate(v.date)}</h3><p>${escapeHtml(counts)}</p>` +
+        `<h3>${renderCommitteeNames(p, v.committee)}, ${formatApDate(v.date)}</h3><p class="vote">${counts}</p>` +
         `<details class="read-more"><summary>See how each member voted<span class="vh"> in the ${committee}</span></summary><ul>${li.join("")}</ul></details>`
       );
     })
