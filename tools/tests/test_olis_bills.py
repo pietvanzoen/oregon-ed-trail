@@ -136,6 +136,11 @@ class Status(unittest.TestCase):
         assert status("Second reading.", failed) == "floor-vote"
         assert status(passed, "S:" + passed, "S:Governor signed.", "Motion to table carried.") == "law"
 
+    def test_second_and_third_reading_in_one_entry_is_a_third_reading(self):
+        # HB 2395 (2023) in the Senate
+        text = "Rules suspended. Second and third reading."
+        assert status("Referred to Education.", text) == status("Referred to Education.", "Third reading.")
+
     def test_a_meeting_only_scheduled_changes_nothing(self):
         # the first three are in the API's 2026 history, SB 1594's among them; the last follows "Public Hearing and Work Session held."
         for text in (
