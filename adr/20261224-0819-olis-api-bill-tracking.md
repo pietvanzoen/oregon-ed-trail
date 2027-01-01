@@ -1,6 +1,7 @@
 # Bill tracking reads the Legislature's OData API, and finds education bills by referral history
 
-Status: accepted (2026-12-24, PR for #353). Built as in [20261225-1247-bill-status-refresh-in-watch-sources.md](20261225-1247-bill-status-refresh-in-watch-sources.md)
+Status: accepted (2026-12-24, PR for #353). Built as in [20261225-1247-bill-status-refresh-in-watch-sources.md](20261225-1247-bill-status-refresh-in-watch-sources.md).
+The rule for the include and exclude list was widened on Dec. 30, 2026 (#652): `RESEARCH.md`, "Bills", has the current one.
 
 ## Context
 Bill tracking (#356) needs each education bill and where it stands. #353 asked what the Legislature's OData API

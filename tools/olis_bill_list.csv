@@ -29,6 +29,14 @@ session,bill,list,reason
 2025R1,SB487,include,"Would repeal the Corporate Activity Tax, which the Student Success Act dedicated to education"
 2025R1,SB490,include,Would raise the Corporate Activity Tax's threshold for every business; the Student Success Act dedicated the tax to education
 2025R1,SB762,include,"Would repeal the Corporate Activity Tax, which the Student Success Act dedicated to education"
+2025R1,SB916,include,"Unemployment benefits for striking workers, which school districts must take out of their striking employees' later wages; sent to other committees"
+2025R1,HB5006,include,"Final budget bill for 2025-27, with money for school districts and educator training"
+2025R1,SB10,include,"Moved Educator Advancement Fund money to the State School Fund to repay school districts"
+2025R1,SB960,include,"Budget changes for 2025-27: no 2023-25 transfer to the Rainy Day Fund, and an end to the old Summer Learning Fund"
+2025R1,SB5505,include,"State bond limits, including bonds for school construction grants"
+2025R1,SB5530,include,"Lottery, marijuana tax and Fund for Student Success allocations, including the State School Fund's"
+2025R1,SB5531,include,"Lottery bonds, including money for schools' internet access"
+2025R1,SB5550,include,"Final budget bill for 2023-25, which changed where State School Fund money came from"
 2025R1,HB2421,exclude,College admissions
 2025R1,HB2551,exclude,University campus security officers
 2025R1,HB2556,exclude,Portland State University's designation
@@ -77,6 +85,9 @@ session,bill,list,reason
 2026R1,HB5204,include,"End-of-session budget bill, which changed the Department of Education's budget; our pages cite it"
 2026R1,SB1504,include,"Epinephrine in schools, sent to another committee"
 2026R1,SB5703,include,"Lottery and Fund for Student Success allocations; our pages cite it"
+2026R1,HB4075,include,"Hospital loan guarantee from unclaimed property money that would otherwise go to the Common School Fund, which pays school districts"
+2026R1,SB1594,include,"Immigration enforcement policies: school districts must give employees the state's model policies; sent to other committees"
+2026R1,SB1601,include,"Budget changes for 2025-27, including what the Healthy School Facilities Fund pays for and reports on summer learning grants"
 2026R1,HB4122,exclude,Student government at public universities
 2026R1,HB4124,exclude,Study of the college and university system
 2026R1,HB4131,exclude,Mobile pharmacies
@@ -117,6 +128,14 @@ session,bill,list,reason
 2023R1,SB127,include,Would raise the Corporate Activity Tax's threshold for every business; the Student Success Act dedicated the tax to education
 2023R1,SB459,include,"Would repeal the Corporate Activity Tax, which the Student Success Act dedicated to education"
 2023R1,SB731,include,"Would repeal the Corporate Activity Tax, which the Student Success Act dedicated to education"
+2023R1,SB5506,include,"End-of-session bill that completed the 2023-25 budget, with changes to State School Fund, Student Investment Account and school construction money"
+2023R1,HB5005,include,"State bond limits for 2023-25, including bonds for school construction grants"
+2023R1,HB5030,include,"Lottery bonds, including money for schools' internet access"
+2023R1,SB5545,include,"Lottery, marijuana tax and Fund for Student Success allocations for 2021-23"
+2023R1,SB1049,include,"Law changes for the 2023-25 budget, including a higher limit on what the state repays for vision screenings in schools"
+2023R1,HB2009,include,"Business tax breaks, with a new fee that enterprise zone businesses pay to school districts; sent to other committees"
+2023R1,HB3201,include,"Broadband grants: ends the option to move some of the money to the Connecting Oregon Schools Fund, and schools' first preference; sent to other committees"
+2023R1,HB2395,include,Overdose medication: what school districts must tell parents and when schools can give it; sent to other committees
 2023R1,HB2049,exclude,Cybersecurity center at public universities
 2023R1,HB2504,exclude,Early childhood workforce
 2023R1,HB2611,exclude,Health benefits for part-time college faculty
@@ -193,6 +212,11 @@ session,bill,list,reason
 2024R1,HB4143,include,"School sports by biological sex, sent to another committee"
 2024R1,HB4055,include,Would raise the Corporate Activity Tax's threshold for every business; the Student Success Act dedicated the tax to education
 2024R1,SB1542,include,Would raise the Corporate Activity Tax's threshold for every business and exempt some health care payments; the Student Success Act dedicated the tax to education
+2024R1,SB5701,include,"Final budget bill of the session, with changes to State School Fund and Student Investment Account money and the release of money for special education staff"
+2024R1,HB5203,include,"Lottery, marijuana tax and Fund for Student Success allocations for 2023-25, including more lottery money for the State School Fund"
+2024R1,HB5204,include,"Budget bill, which added to the Department of Education's money for youth programs and lessons on synthetic opioids"
+2024R1,SB1562,include,"Raises the limit on the Rainy Day Fund, a general reserve the Legislature can use when state revenue falls"
+2024R1,SB1557,include,Children's mental health services: schools can't deny them because a student also has a developmental disability; sent to other committees
 2024R1,HB4164,exclude,Sexual misconduct at colleges
 2024R1,SB1551,exclude,College grants (Oregon Promise)
 2024R1,SB1592,exclude,Money for colleges to train behavioral health workers

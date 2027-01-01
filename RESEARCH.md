@@ -230,9 +230,13 @@ cites the same source.
 committee votes, floor votes, documents and history. A bill is listed by the rule in
 `adr/20261224-0819-olis-api-bill-tracking.md`: referred to the House or Senate Education committee or assigned to Ways and
 Means' Education subcommittee, plus the bills with a note, then a reviewed include and exclude list,
-`tools/olis_bill_list.csv` (in: school bills sent to other committees and revenue bills that change a listed mechanism,
-such as a repeal of the Corporate Activity Tax but not an exemption for one industry; out: higher education and other
-agencies' bills) where each entry records its reason.
+`tools/olis_bill_list.csv` where each entry records its reason. In: bills sent to other committees that are about
+K-12 schools, change school money or put a specific duty on schools, and revenue bills that change a tax set aside
+for schools, such as a repeal of the Corporate Activity Tax but not an exemption for one industry. A budget or bond
+bill counts if it gives, moves or takes away money for schools. Out: rules for employers or public bodies in general
+(pay, leave, pensions, ethics, contracts, lawsuits) unless a provision is specific to schools, as in SB 916 (2025)
+on strikers' unemployment benefits, general tax bills, studies of them, higher education and other agencies' bills.
+Read the bill's text, not its one-line summary, which can leave schools out.
 
 **`analysis/data/vote_explanations.json`** is generated too, one row per document a legislator filed to explain a vote on
 one of those bills: `bill`, `submitter` and `date` as the Legislature lists them, and `url`. It isn't in the API

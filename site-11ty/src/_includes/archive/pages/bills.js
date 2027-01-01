@@ -91,7 +91,8 @@ function formatSummary(t, id, b) {
 function renderTags({ ctx, session }, b) {
   const ids = getMechanisms(ctx.billNotes, session, b);
   const names = ids.map((id) => ctx.mechanisms.find((m) => m.id === id)?.name || id);
-  if (!names.length && b.funding) names.push("State School Fund");
+  if (!names.length && b.funding)
+    names.push(b.catch_line.includes("State School Fund") ? "State School Fund" : "School funding");
   return names.map((n) => `<span class="pos-tag">${escapeHtml(n)}</span>`).join("");
 }
 // The number the bill had as a draft, for the searches to read
@@ -407,7 +408,9 @@ For each bill you'll see:
 function buildSessionsPage(ctx, sessions, upcoming) {
   const p = new Page(ctx, "tool:bills", LIST, "Oregon education bill tracker");
   const how = p.render(
-    `Each list has every House bill (HB) and Senate bill (SB) sent to the House or Senate education committee or to the Ways and Means Education Subcommittee. We add a few others that matter to schools, and leave out bills only about colleges, universities or other agencies. A bill counts as school funding if its summary names the State School Fund, or if we've marked it as changing school funding or how schools are judged. The “Committee or sponsor” menu picks the bills sent to one of the [committees we follow](/committees/), or those one legislator sponsored, as a chief sponsor or not. Choose Ways and Means for every bill sent to the Legislature's budget committee. A committee's bills include those that have since left it, but not those that were due to go there and never did. To find a bill by the number it had as a draft, search for LC and the number, such as LC 779. Each bill's place comes from our reading of its history in the Legislature's records.
+    `Each list has every House bill (HB) and Senate bill (SB) sent to the House or Senate education committee or to the Ways and Means Education Subcommittee. We add bills sent to other committees if they are about K-12 schools, change school money or put a specific duty on schools. We leave out rules for employers or public bodies in general, taxes that aren't set aside for schools, and bills only about colleges, universities or other agencies.
+
+A bill counts as school funding if its summary names the State School Fund, or if we've marked it as changing school funding or how schools are judged. The “Committee or sponsor” menu picks the bills sent to one of the [committees we follow](/committees/), or those one legislator sponsored, as a chief sponsor or not. Choose Ways and Means for every bill sent to the Legislature's budget committee. A committee's bills include those that have since left it, but not those that were due to go there and never did. To find a bill by the number it had as a draft, search for LC and the number, such as LC 779. Each bill's place comes from our reading of its history in the Legislature's records.
 
 A short session has fewer bills. In even-numbered years the Legislature can meet for up to 35 days and in odd-numbered years for up to 160, unless two-thirds of each chamber votes for more time [SRC:legislature/constitution/oregon-constitution.html].
 

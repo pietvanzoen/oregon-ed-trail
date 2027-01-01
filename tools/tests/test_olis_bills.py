@@ -136,6 +136,26 @@ class Status(unittest.TestCase):
         assert status("Second reading.", failed) == "floor-vote"
         assert status(passed, "S:" + passed, "S:Governor signed.", "Motion to table carried.") == "law"
 
+    def test_second_and_third_reading_in_one_entry_is_a_third_reading(self):
+        # HB 2395 (2023) in the Senate
+        text = "Rules suspended. Second and third reading."
+        assert status("Referred to Education.", text) == status("Referred to Education.", "Third reading.")
+        # with a result it must stop the run, not hide the vote
+        with self.assertRaises(ValueError):
+            status("Referred to Education.", "Second and third reading. Carried by Taylor. Passed.")
+
+    def test_a_meeting_only_scheduled_changes_nothing(self):
+        # the first three are in the API's 2026 history, SB 1594's among them; the last follows "Public Hearing and Work Session held."
+        for text in (
+            "Informational Meeting scheduled.",
+            "Public Hearing Scheduled.",
+            "Public Hearing scheduled.",
+            "Public Hearing and Work Session scheduled.",
+        ):
+            with self.subTest(text=text):
+                assert status("Referred to Education.", text) == "hearing"
+                assert status("Referred to Education.", "Public Hearing held.", text) == "committee-vote"
+
     def test_a_bill_that_ends_at_the_desk_has_left_its_committee(self):
         held = ("Referred to Education.", "Work Session held.")
         for last, committee in (

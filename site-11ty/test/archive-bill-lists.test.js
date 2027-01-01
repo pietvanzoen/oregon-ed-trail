@@ -68,6 +68,15 @@ it("puts every session's bills in one list, latest action first", () => {
   assert.deepEqual(ids(tracked), ["2026R1-HB1", "2025R1-HB2", "2025R1-HB1", "2025R1-HB3"]);
 });
 
+it("tags a funding bill with no mechanism State School Fund only when its summary names the fund", () => {
+  const getTags = (id) => {
+    const html = renderSponsoredBills({ ...ctx, tracked: tracked.filter((t) => t.id === id) }, people[0]);
+    return [...html.matchAll(/pos-tag">([^<]+)</g)].map((m) => m[1]);
+  };
+  assert.deepEqual(getTags("2025R1-HB1"), ["School funding"]);
+  assert.deepEqual(getTags("2025R1-HB3"), ["State School Fund"]);
+});
+
 it("counts a bill as school funding by our note, or by its summary when it has none", () => {
   const files = [
     {
