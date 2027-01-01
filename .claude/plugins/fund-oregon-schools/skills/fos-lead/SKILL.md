@@ -119,7 +119,9 @@ Why: `adr/20261218-1704-auto-merge-vetted-source-prs.md`.
 ## 5. Draft the issues
 
 Search open issues first (`gh api "search/issues?q=repo:pietvanzoen/oregon-ed-trail+is:issue+is:open+<terms>"`)
-and add to an existing issue rather than opening a duplicate.
+and add to an existing issue rather than opening a duplicate. Then run the same search with
+`is:closed+label:after-v1`: the maintainer closed those to keep the first version (V1) short, and reopens them when
+planning the next. If one matches, comment on it with what's new instead of opening another, and leave it closed.
 
 - **Document not out yet**: title says what to archive and analyse; body has `Waits for: <document>, expected <date>`
   (a date from an official page, or "unknown" with where you looked and a `Recheck: <date>` line two weeks out), where it will appear, and what to do once

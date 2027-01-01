@@ -85,7 +85,9 @@ older issue with a `Serves: <id>` line and no `Topic:` still works: take the top
 (`page` in `mechanisms.csv` for a related mechanism). Then read any topic, people or data files the issue names.
 
 **Check for overlapping issues and PRs.** List the open issues on the same topic or question: search open issue bodies
-for the issue's `Topic:`, `Mechanisms:` and legacy `Serves:` values, and titles for its key terms. Then list the open PRs that
+for the issue's `Topic:`, `Mechanisms:` and legacy `Serves:` values, and titles for its key terms. Search closed issues labelled `after-v1` the same way: their questions wait until after
+V1 (the first complete version of the topics and guides), so leave them out of this issue's work and don't open a new
+issue for one. Then list the open PRs that
 change `analysis/topics/` (`gh api "repos/<owner>/<repo>/pulls?state=open&per_page=50"`, then each one's `/files`) and
 read the topic diffs of any on the same subject: their pages aren't on `main` yet. Build on them rather than explain the
 same thing again: write only what's new and name their PR in yours, without linking its page (the build fails on a link to
