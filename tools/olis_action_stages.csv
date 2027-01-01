@@ -7,7 +7,7 @@ conference,Conference committee,[Cc]onference [Cc]ommittee|conferee,"Representat
 concurrence,Concurrence in the other chamber's amendments,concurred in .* amendments|refused to concur,House concurred in Senate amendments and repassed bill.,[SRC:legislature/olis/2025R1/api_2025r1_history_bills_3.json]
 floor-failed,Floor vote: failed,(Third [Rr]eading\.|^Carried by).*[Ff]ailed\.,Third reading. Carried by McLain. Failed.,[SRC:legislature/olis/2025R1/api_2025r1_history_bills_3.json]
 floor-passed,Floor vote: passed,(Third [Rr]eading\b|^Carried by).*Passed\.|^Read third time\b.*Passed\.|^Passed\.|^Repassed\.,Third reading.  Carried by Taylor.  Passed.,[SRC:legislature/olis/2025R1/api_2025r1_history_bills_2.json]
-third-reading,"Third reading, no result in the entry",^(Rules suspended\. )?(Second and )?[Tt]hird [Rr]eading,Third reading.,[SRC:legislature/olis/2025R1/api_2025r1_history_bills_2.json]
+third-reading,"Third reading, no result in the entry",^(Rules suspended\. )?Third [Rr]eading|^(Rules suspended\. )?Second and third reading\.$,Third reading.,[SRC:legislature/olis/2025R1/api_2025r1_history_bills_2.json]
 second-reading,Second reading,^(Rules suspended\. )?Second [Rr]eading,Second reading.,[SRC:legislature/olis/2025R1/api_2025r1_history_bills_2.json]
 introduced,Introduced and first reading,^(Introduction and first reading|First reading),First reading. Referred to Speaker's desk.,[SRC:legislature/olis/2025R1/api_2025r1_history_bills_1.json]
 committee-report,"Committee report, with or without amendments",^(Recommendation|Recommedation|Minority Recommendation|Without recommendation),Recommendation: Without recommendation as to passage and be referred to Judiciary by prior reference.,[SRC:legislature/olis/2025R1/api_2025r1_history_bills_1.json]

@@ -140,6 +140,9 @@ class Status(unittest.TestCase):
         # HB 2395 (2023) in the Senate
         text = "Rules suspended. Second and third reading."
         assert status("Referred to Education.", text) == status("Referred to Education.", "Third reading.")
+        # with a result it must stop the run, not hide the vote
+        with self.assertRaises(ValueError):
+            status("Referred to Education.", "Second and third reading. Carried by Taylor. Passed.")
 
     def test_a_meeting_only_scheduled_changes_nothing(self):
         # the first three are in the API's 2026 history, SB 1594's among them; the last follows "Public Hearing and Work Session held."
