@@ -84,3 +84,17 @@ Compared with current law:
 - 5,000 to 19,999 resident students (25 districts): 0.3% more funding in all, but 15 of the 25 get less.
 - Under 250 resident students (49 districts): 3.4% less funding in all. 1 gets more, 45 get less, 3 don't change.
 - 20,000 or more resident students (3 districts): 1.6% more funding in all. 2 get more, 1 gets less.
+
+SEP count
+Compared with current law:
+- Students counted in poverty (166,268): 61% are in districts that get more, 39% less. The middle student's district gets $96 more per student; the average is $60 more.
+- All resident students (526,947): 49% are in districts that get more, 51% less. The middle student's district gets $15 less per student; the average is $6 more.
+- 1,000 to 4,999 resident students (64 districts): 0.5% more funding in all. 37 get more, 27 get less.
+- Under 250 resident students (49 districts): 1.2% less funding in all. 5 get more, 41 get less, 3 don't change.
+
+poverty 0.5, SEP count
+Compared with current law:
+- Students counted in poverty (166,268): 63% are in districts that get more, 37% less. The middle student's district gets $198 more per student; the average is $141 more.
+- All resident students (526,947): 49% are in districts that get more, 50% less. The middle student's district gets $38 less per student; the average is $12 more.
+- 1,000 to 4,999 resident students (64 districts): 1.1% more funding in all. 39 get more, 25 get less.
+- Under 250 resident students (49 districts): 2.5% less funding in all. 5 get more, 41 get less, 3 don't change.

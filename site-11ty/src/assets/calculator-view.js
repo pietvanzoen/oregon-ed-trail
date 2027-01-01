@@ -11,6 +11,7 @@ import {
   computeCapAdded,
   computeChangeTotal,
   computeLocalCovers,
+  computePovertyAdded,
   computeWeightChange,
   getDirection,
   OUTSIDE_ID,
@@ -27,6 +28,7 @@ import {
 } from "./ssf-formula.js";
 import { renderDotNote } from "./swarm.js";
 
+const CENSUS_MARK = ' <a class="calc-fn" href="#calc-census" aria-label="Census count kept">†</a>';
 const MARK = ' <a class="calc-fn" href="#calc-zero" aria-label="Why $0">*</a>';
 
 export function formatUsd(v) {
@@ -80,12 +82,19 @@ export const LABELS = {
   small: "Small school corrections",
 };
 
-// The weights that differ from current law, as chips
-export function buildWeightChips(weights, law, cap = LAW_CAP) {
+// The poverty counts' names, in the box and the chips
+export const POVERTY_COUNT_LABELS = { census: "Census", sep: "SEP" };
+
+// The weights, poverty count and cap that differ from current law, as chips
+export function buildWeightChips(weights, law, cap = LAW_CAP, povertyCount = "census") {
   const changed = Object.keys(law).filter((k) => Math.abs(weights[k] - law[k]) >= 1e-9);
   const chips = changed.map(
     (k) => `<span class="calc-chip">${LABELS[k]}: ${formatWeight(law[k])} → ${formatWeight(weights[k])}</span>`,
   );
+  if (povertyCount !== "census")
+    chips.push(
+      `<span class="calc-chip">Poverty count: ${POVERTY_COUNT_LABELS.census} → ${POVERTY_COUNT_LABELS[povertyCount]}</span>`,
+    );
   if (cap !== LAW_CAP)
     chips.push(`<span class="calc-chip">Special education cap: ${formatCap(LAW_CAP)} → ${formatCap(cap)}</span>`);
   return chips.join("") || "None: current law";
@@ -150,7 +159,7 @@ export function renderRow(x) {
   const head =
     x.id === OUTSIDE_ID
       ? `<tr class="calc-outside"><th scope="row">${escapeHtml(x.name)}<span class="calc-hint">Held at the department's ${x.ext.toLocaleString("en-US", { maximumFractionDigits: 1 })} weighted students</span></th>`
-      : `<tr><th scope="row"><a href="#one-district-step-by-step" data-ex="${escapeHtml(x.id)}">${escapeHtml(x.name)}</a>${x.ode <= 0 ? MARK : ""}</th>`;
+      : `<tr><th scope="row"><a href="#one-district-step-by-step" data-ex="${escapeHtml(x.id)}">${escapeHtml(x.name)}</a>${x.ode <= 0 ? MARK : ""}${x.censusKept ? CENSUS_MARK : ""}</th>`;
   return `${head}<td>${escapeHtml(x.county)}</td><td>${formatUsd(x.ode)}</td><td>${formatUsd(x.grant)}</td><td${renderToneAttr(x.change)}>${formatSignedUsd(x.change)}</td><td${renderToneAttr(x.perWeighted)}>${formatSignedUsd(x.perWeighted)}</td></tr>`;
 }
 
@@ -188,17 +197,17 @@ export function getYearLabel(/** @type {{cur: number, prior: number}} */ admw) {
   return YEAR_LABEL[getLargerYear(admw)];
 }
 
-// The Extended ADMw step's note: which year's ADMw it takes, at current law and at your weights
+// The Extended ADMw step's note: which year's ADMw it takes, at current law and at your settings
 /** @param {{cur: number, prior: number}} law @param {{cur: number, prior: number}} mine */
 export function formatExtYearNote(law, mine) {
   const [a, b] = [getYearLabel(law), getYearLabel(mine)];
   if (a === b) return a === "equal" ? "The two years' ADMw are equal" : `The larger year's ADMw: ${a}`;
-  if (a === "equal") return `The two years' ADMw are equal at current law; the larger at your weights: ${b}`;
-  if (b === "equal") return `The larger year's ADMw at current law: ${a}; the two years are equal at your weights`;
-  return `The larger year's ADMw: ${a} at current law, ${b} at your weights`;
+  if (a === "equal") return `The two years' ADMw are equal at current law; the larger at your settings: ${b}`;
+  if (b === "equal") return `The larger year's ADMw at current law: ${a}; the two years are equal at your settings`;
+  return `The larger year's ADMw: ${a} at current law, ${b} at your settings`;
 }
 
-// "The math"'s live worked example: one district (d, from the page's model), its computeResults() row at your weights (x,
+// "The math"'s live worked example: one district (d, from the page's model), its computeResults() row at your settings (x,
 // at ratio) and at current law (law, at lawRatio), side by side, and the department's printed figure (docs: the
 // source documents' addresses; deptRatio: the department's printed funding ratio, current law's when not given). Each step names its column in the calculation's CSV (calculator-csv.js).
 /** @param {District} d @param {Row} x @param {number} ratio @param {Row} law @param {number} lawRatio @param {Record<string, string>} [docs] @param {number} [deptRatio] */
@@ -244,7 +253,7 @@ export function buildWorkedExample(d, x, ratio, law, lawRatio, docs, deptRatio =
     ...years.map((y) => ({
       name: `added_${y}`,
       label: `Weighted students added, ${year[y]}`,
-      note: "Each group's students times its change in weight",
+      note: "Each group's students times its new weight, less the department's count times current law's",
       law: formatSignedFourPlaces(law.added[y]),
       value: formatSignedFourPlaces(x.added[y]),
       dept: "",
@@ -323,11 +332,19 @@ export function renderExample(steps) {
     .join("");
 }
 
-// A weight against current law's, and the weighted students the change adds statewide (students: the 2026-27 count)
-export function formatWeightNote(weight, law, students) {
+// A weight against current law's, and the weighted students the change adds statewide (students: the 2026-27 count).
+// deptStudents: the department's count, when students is another one; the note then gives both changes together
+export function formatWeightNote(weight, law, students, deptStudents = students) {
   const { delta, added } = computeWeightChange(weight, law, students);
   if (delta === 0) return { text: "", tone: "" };
   const sign = delta > 0 ? "+" : "−";
+  if (students !== deptStudents) {
+    const both = students * weight - deptStudents * law;
+    return {
+      text: `${sign}${formatWeight(Math.abs(delta))} from current law. With the SEP count, ${both > 0 ? "adds" : "removes"} about ${formatCount(Math.abs(both))} weighted students`,
+      tone: getToneClass(both),
+    };
+  }
   return {
     text: `${sign}${formatWeight(Math.abs(delta))} from current law, ${delta > 0 ? "adds" : "removes"} about ${Math.round(added).toLocaleString("en-US")} weighted students ${delta > 0 ? "to" : "from"} the 2026-27 count`,
     tone: getToneClass(delta),
@@ -345,6 +362,15 @@ export function computeAdmwFromCounts(d, y, weights, cap) {
   );
 }
 
+// what a line of the students table counts, after the group's name
+/** @param {District} d @param {string} k */
+function getCountNote(d, k) {
+  if (k === "small") return ", in ADMw";
+  if (k !== "poverty") return "";
+  if (d.censusKept) return ", Census count (no SEP count published)";
+  return d.povertyDept ? ", SEP count less foster care" : "";
+}
+
 // One district's students with extra weight, both years, and the weights in use: resident students, each group, then
 // the ADMw they add up to
 /** @type {(d: District, weights: Record<string, number>, cap?: number) => string} */
@@ -356,7 +382,9 @@ export function renderStudents(d, weights, cap = LAW_CAP) {
       k === "sped"
         ? [countDistrictSped(d, "cur", cap), countDistrictSped(d, "prior", cap)]
         : [d.counts.cur[k], d.counts.prior[k]];
-    const row = line(`${label}${k === "small" ? ", in ADMw" : ""}`, cur, prior, formatWeight(weights[k]));
+    const row = line(`${label}${getCountNote(d, k)}`, cur, prior, formatWeight(weights[k]));
+    if (k === "poverty" && d.povertyDept)
+      return `${row}${line("Poverty, Census count (current law)", d.povertyDept.cur, d.povertyDept.prior, "")}`;
     if (k !== "sped" || !d.iep) return row;
     return `${row}${line("Special education, before the cap", d.iep.cur.child, d.iep.prior.child, "")}`;
   });
@@ -386,6 +414,17 @@ export function formatCapNote(districts, cap) {
     text: `Counts ${Math.round(added).toLocaleString("en-US")} more students in special education in 2026-27`,
     tone: "calc-up",
     added,
+  };
+}
+
+// The poverty count against current law's: students in poverty it adds statewide
+/** @param {District[]} districts from buildPovertyModel() */
+export function formatPovertyNote(districts) {
+  const added = computePovertyAdded(districts);
+  if (Math.round(added) === 0) return { text: "", tone: "" };
+  return {
+    text: `Counts ${formatCount(Math.abs(added))} ${added > 0 ? "more" : "fewer"} students in poverty than the Census count`,
+    tone: getToneClass(added),
   };
 }
 

@@ -174,6 +174,8 @@ follows State Board of Education rules, which by law draw on Census data, distri
   department's Students Experiencing Poverty measure (direct certification of program enrollment, 130% to 200% of the
   federal poverty level, used to track outcomes)
   [SRC:legislature/olis/2025I1/317452_hed-new-mexico-family-income-index-staff-chart.pdf p.1].
+  See each district's change with that count in the
+  [formula calculator, with the poverty count set to SEP](/tools/formula-calculator/?poverty_count=sep).
 - The department's 2024-25 breakdown of the weighted count shows the weight each group adds, not the number of students:
   English learners 30,167 (4.55% of the total), poverty 15,946 (2.41%), foster 588 (0.09%) [SRC:gov/racial-justice-council/2026-04-27_education-committee-minutes-and-materials.pdf p.29].
 - The 2026 Quality Education Model report: English learners in programs "receive additional 0.5 weight in the State

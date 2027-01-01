@@ -5,7 +5,16 @@
 
 /** @typedef {import("./ssf-formula.js").Row} Row */
 /** @typedef {import("./ssf-formula.js").District} District */
-import { BASE_TARGET, computeResults, computeSum, countDistrictSped, countSped, KEYS, LAW_CAP } from "./ssf-formula.js";
+import {
+  BASE_TARGET,
+  computeResults,
+  computeSum,
+  countDistrictSped,
+  countSped,
+  getDeptPoverty,
+  KEYS,
+  LAW_CAP,
+} from "./ssf-formula.js";
 import { buildSwarm, computeQuantile } from "./swarm.js";
 
 // a change's direction as shown, rounded to the dollar: 1 up, −1 down, 0 for "$0"
@@ -102,10 +111,25 @@ export function countStudents(districts, keys, cap = LAW_CAP) {
   );
 }
 
+// countStudents() with the department's own poverty count, whichever count the districts hold
+/** @type {(districts: District[], keys: string[], cap?: number) => Record<string, number>} */
+export function countDeptStudents(districts, keys, cap = LAW_CAP) {
+  return {
+    ...countStudents(districts, keys, cap),
+    poverty: computeSum(districts, (d) => getDeptPoverty(d, "cur")),
+  };
+}
+
 // The cap against current law's: special education students it adds to the 2026-27 count statewide
 /** @type {(districts: District[], cap: number) => number} */
 export function computeCapAdded(districts, cap) {
   return computeSum(districts, (d) => countDistrictSped(d, "cur", cap) - d.counts.cur.sped);
+}
+
+// The poverty count against current law's: students in poverty it adds to the 2026-27 count statewide
+/** @type {(districts: District[]) => number} */
+export function computePovertyAdded(districts) {
+  return computeSum(districts, (d) => (d.povertyDept ? d.counts.cur.poverty - d.povertyDept.cur : 0));
 }
 
 // Students a cap adds in 2026-27 if approved students count on top of it, not toward it (the cap paragraph)
@@ -319,11 +343,16 @@ export const SPREAD_MIN = 0.2; // percentage points between a grouping's highest
 export const END_MIN_DISTRICTS = 5; // a smaller group is never an end
 export const STILL_BELOW = 0.05; // a group whose percent is under this in size doesn't move
 
-// The kinds of student that get a bullet: those whose weight differs from current law's, and special education also
-// when the cap does
-/** @param {Record<string, number>} weights @param {Record<string, number>} law @param {number} cap */
-export function getCandidates(weights, law, cap) {
-  return STUDENT_KEYS.filter((k) => Math.abs(weights[k] - law[k]) > 1e-9 || (k === "sped" && cap !== LAW_CAP));
+// The kinds of student that get a bullet: those whose weight differs from current law's, special education also when
+// the cap does, and poverty also when the count does
+/** @param {Record<string, number>} weights @param {Record<string, number>} law @param {number} cap @param {string} [povertyCount] */
+export function getCandidates(weights, law, cap, povertyCount) {
+  return STUDENT_KEYS.filter(
+    (k) =>
+      Math.abs(weights[k] - law[k]) > 1e-9 ||
+      (k === "sped" && cap !== LAW_CAP) ||
+      (k === "poverty" && povertyCount === "sep"),
+  );
 }
 
 // an end's template: "still" doesn't move, "against" has most of its districts going against its total, else "normal"
@@ -388,8 +417,8 @@ export function findComparisons(groupings, studentRows, candidates) {
 }
 
 // findComparisons() on computeResults()'s rows and the districts they came from (the tests and the review script)
-/** @param {Row[]} rows @param {District[]} districts @param {Record<string, number>} weights @param {Record<string, number>} law @param {number} cap */
-export function getComparisons(rows, districts, weights, law, cap) {
+/** @param {Row[]} rows @param {District[]} districts @param {{weights: Record<string, number>, law: Record<string, number>, cap: number, povertyCount?: string}} settings */
+export function getComparisons(rows, districts, { weights, law, cap, povertyCount }) {
   const groupings = [
     {
       key: "size",
@@ -408,5 +437,5 @@ export function getComparisons(rows, districts, weights, law, cap) {
       ),
     },
   ];
-  return findComparisons(groupings, buildStudentRows(rows, districts), getCandidates(weights, law, cap));
+  return findComparisons(groupings, buildStudentRows(rows, districts), getCandidates(weights, law, cap, povertyCount));
 }

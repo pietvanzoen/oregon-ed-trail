@@ -64,6 +64,14 @@ const STATES = [
   ],
   [
     "/tools/formula-calculator/",
+    "calculator, SEP poverty count",
+    async (p) => {
+      await p.selectOption("#w-poverty_count", "sep");
+      await p.locator("#calc-census:visible").waitFor();
+    },
+  ],
+  [
+    "/tools/formula-calculator/",
     "calculator, invalid weight",
     async (p) => {
       await p.fill("#w-el", "9");

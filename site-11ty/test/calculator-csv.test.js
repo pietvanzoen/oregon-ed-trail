@@ -143,7 +143,7 @@ describe("the current-law file", () => {
         ([k, v]) =>
           v !== "" &&
           !k.startsWith("weight_") &&
-          !/^(ratio|ratio_dept|cap|formula_total|transportation_total|outside_at_target|estimate_date|page_url|note)$/.test(
+          !/^(ratio|ratio_dept|cap|poverty_count|formula_total|transportation_total|outside_at_target|estimate_date|page_url|note)$/.test(
             k,
           ),
       )
@@ -175,6 +175,7 @@ describe("the current-law file", () => {
       "weight_el",
       "weight_el_dept",
       "cap",
+      "poverty_count",
     ];
     for (const k of same) assert.equal(new Set(rows.map((r) => r[k])).size, 1, k);
     const r = rows[0];

@@ -2,7 +2,7 @@
 // The calculator's build check (#358, #483): the model's numbers must be there and add up to ODE's printed ADMw and
 // transportation total, and the formula module must reproduce ODE's printed grants. Tested in test/formula-check.test.js.
 // It runs in _includes/archive/pages/tools.js, so a failure fails the site build.
-import { computeResults, computeSum, KEYS, POSTGRAD } from "../assets/ssf-formula.js";
+import { buildPovertyModel, computeResults, computeSum, KEYS, POSTGRAD } from "../assets/ssf-formula.js";
 
 /** @type {(a: number, b: number, tol: number, what: string) => void} */
 function checkNear(a, b, tol, what) {
@@ -69,9 +69,16 @@ export function checkFormula(model) {
     [{}, Infinity],
     [{ sped: 1.5 }, 0.15],
   ];
-  for (const [w, cap] of tries) {
-    const at = `${JSON.stringify(w)}${cap ? ` with a ${cap * 100}% cap` : ""}`;
-    const r = computeResults(model, { ...model.weights, ...w }, cap);
+  const sep = buildPovertyModel(model, "sep");
+  /** @type {{w: Record<string, number>, cap: number | undefined, from: Model}[]} */
+  const settings = [
+    ...tries.map(([w, cap]) => ({ w, cap, from: model })),
+    { w: {}, cap: undefined, from: sep },
+    { w: { poverty: 0.5 }, cap: 0.12, from: sep },
+  ];
+  for (const { w, cap, from } of settings) {
+    const at = `${JSON.stringify(w)}${cap ? ` with a ${cap * 100}% cap` : ""}${from === sep ? " with the SEP count" : ""}`;
+    const r = computeResults(from, { ...model.weights, ...w }, cap);
     checkNear(r.formulaRevenue + r.outside * r.ratio, model.pot, 1, `formula revenue at ${at}`);
     const moved = r.rows.reduce((t, x) => t + x.change, 0);
     checkNear(moved, r.outsideTaken + r.zeroTaken, 1, `the district table's sum at ${at}`);

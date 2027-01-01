@@ -22,8 +22,8 @@ export const TOOLS = [
   {
     url: "/tools/formula-calculator/",
     title: "Formula calculator",
-    text: "Change the formula's weights and see each district's share.",
-    more: "Change the State School Fund formula's student weights or special education cap and see each Oregon school district's 2026-27 grant, at the same total.",
+    text: "Change the formula's weights or counts and see each district's share.",
+    more: "Change the State School Fund formula's student weights, special education cap or poverty count and see each Oregon school district's 2026-27 grant, at the same total.",
   },
 ];
 
