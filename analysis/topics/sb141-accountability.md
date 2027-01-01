@@ -63,19 +63,18 @@ archived yet.
 ### What the statewide numbers show so far
 
 In the 2025-26 school year, the first after the 2024-25 baseline, each of the four measures with a 2025-26 statewide
-figure rose by less than the average yearly gain its 2029-30 target needs, though the two test-score figures (third-grade
-reading and eighth-grade math) may not be on the same basis from one year to the next [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.28]. It isn't a year the law counts, and one year is not a trend:
+figure rose by less than the average yearly gain its 2029-30 target needs. It isn't a year the law counts, and one year is not a trend:
 
 - Regular attendance (the share of students present more than 90% of their enrolled days, all grades) rose 1.3
   percentage points to 67.8% [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.3] [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.42]; reaching 78.3% by 2029-30 [SRC:ode/accountability/2026-05_statewide-performance-growth-targets.pdf p.1] needs about 2.4
   points a year on average from the department's 2024-25 statewide rate of 66.5% [SRC:ode/accountability/2026-05_statewide-performance-growth-targets.pdf p.1] [DER:sb141/k12_attendance_yearly_gain_needed].
 - Ninth graders on track to graduate (those who earned at least a quarter of the credits needed by the end of the
   summer after ninth grade) rose 0.2 points to 86.8% [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.36]; the target, 94.9% [SRC:ode/accountability/2026-05_statewide-performance-growth-targets.pdf p.1], needs about 1.7 points a year from the department's 2024-25 statewide rate of 86.6% [SRC:ode/accountability/2026-05_statewide-performance-growth-targets.pdf p.1] [DER:sb141/grade9_on_track_yearly_gain_needed].
-- Third graders proficient in English language arts went from 40% to 42% on the state's report cards [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.29] [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.32], which round
-  to whole percentages; the 2025-26 report card says its charted proficiency rates were recalculated to include
-  Extended Assessments [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.28], so the two years may not be on the same basis. The target,
+- Third graders proficient in English language arts rose 1.2 points
+  [DER:results/grade3_ela_rise_2024_25_to_2025_26] to 41.5% [SRC:ode/accountability/2025-26_state-test-results_ela.xlsx]. The target,
   52.6% [SRC:ode/accountability/2026-05_statewide-performance-growth-targets.pdf p.1], needs about 2.5 points a year from the department's 2024-25 statewide rate of 40.3% [SRC:ode/accountability/2026-05_statewide-performance-growth-targets.pdf p.1] [DER:sb141/grade3_ela_yearly_gain_needed].
-- Eighth graders proficient in math went from 29% to 30% on the same two report cards [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.31] [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.34], with the same caveat; the target, 52.0% [SRC:ode/accountability/2026-05_statewide-performance-growth-targets.pdf p.1], needs about 4.6 points a year from the department's 2024-25 statewide rate of 28.9% [SRC:ode/accountability/2026-05_statewide-performance-growth-targets.pdf p.1] [DER:sb141/grade8_math_yearly_gain_needed], the
+- Eighth graders proficient in math rose 1.1 points [DER:results/grade8_math_rise_2024_25_to_2025_26] to 30.0%
+  [SRC:ode/accountability/2025-26_state-test-results_math.xlsx]; the target, 52.0% [SRC:ode/accountability/2026-05_statewide-performance-growth-targets.pdf p.1], needs about 4.6 points a year from the department's 2024-25 statewide rate of 28.9% [SRC:ode/accountability/2026-05_statewide-performance-growth-targets.pdf p.1] [DER:sb141/grade8_math_yearly_gain_needed], the
   steepest climb of the seven, which the department chose on purpose because current results are lowest [SRC:ode/accountability/2026-05_statewide-performance-growth-targets.pdf p.2].
 - The latest four-year graduation and five-year completion rates are for the same groups of students as the 2024-25
   baseline [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.38] [SRC:ode/accountability/2026-05_statewide-performance-growth-targets.pdf p.1], so there is no later figure yet. The report card gives no combined kindergarten through second grade
@@ -226,7 +225,9 @@ the other state mandates.
   proficient in English language arts [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.29] and 30% of
   eighth graders in math [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.31]. The 2024-25 report card
   printed 40% and 29% [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.32]
-  [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.34]. The 2025-26 report card says: "Visualized
+  [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.34]. The department's statewide test files give one decimal: 40.3% [SRC:ode/accountability/2024-25_state-test-results_ela.xlsx] and 41.5%
+  [SRC:ode/accountability/2025-26_state-test-results_ela.xlsx] in third-grade English language arts, and 28.9% [SRC:ode/accountability/2024-25_state-test-results_math.xlsx] and 30.0%
+  [SRC:ode/accountability/2025-26_state-test-results_math.xlsx] in eighth-grade math. The 2025-26 report card says: "Visualized
   assessment proficiency rates vary from previously published rates due to recalculation to include Extended
   Assessments." [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.28]
 - The latest graduation rates in the 2025-26 report card are 83.0% for students expected to graduate by the end of

@@ -27,7 +27,9 @@ same years, which is consistent with funding mattering but does not by itself se
 
 The strongest evidence the commission cites that money matters is outside research (reviews by C. Kirabo Jackson and
 by Bruce Baker for the Learning Policy Institute). That research concerns spending in general rather than the model's
-particular practices, and research finding smaller or no effects isn't archived yet. What full funding "buys" in the
+particular practices; a 2023 review by Danielle Handel and Eric Hanushek that finds more mixed effects on test scores is on
+[the results page](results.md)
+[SRC:reference/2023-07_handel-hanushek_cato-research-brief-342.pdf p.2]. What full funding "buys" in the
 model is therefore best read as: the 2022 staffing list (smaller elementary classes, counselors, nurses, librarians,
 summer school), priced at today's costs, plus an expectation that districts use it on the recommended practices.
 
@@ -149,7 +151,7 @@ members doubted (`topics/sb141-accountability.md`).
   both reports are counterfactuals (what full funding since 2012-13 would have produced), not projections of funding
   the model from now on [SRC:ode/qec/2024_qem_report.pdf p.59] [SRC:ode/qec/2026_qem_report.pdf p.95]. Both sets: `data/qem_outcome_forecasts.csv`.
 
-### Research on funding and outcomes the commission cites
+### Research on funding and outcomes
 - The 2022 report cited research that student achievement rises when states invest in schools, especially for
   low-income students: a Center for American Progress report, Bruce Baker's review for the Learning Policy Institute,
   and C. Kirabo Jackson's review, which found 12 of 13 multi-state studies show a positive, statistically significant
@@ -158,7 +160,13 @@ members doubted (`topics/sb141-accountability.md`).
   American Progress report, a policy organization's report, filed under `orgs/`
   [SRC:orgs/center-for-american-progress/2018-11-13_quality-approach-school-funding.html]. Jackson's review is cited
   here through the commission's report: its only public copy is a working paper marked not for quotation or distribution.
-  Their own findings, alongside research that finds smaller effects, are still to research.
+- A later review, by Danielle Handel and Eric Hanushek in 2023, isn't among the commission's citations
+  [SRC:ode/qec/2024_qem_report.pdf] [SRC:ode/qec/2026_qem_report.pdf]. Across 16 U.S. studies, the median effect of more
+  funding was higher test scores, but seven "suggest an effect indistinguishable from zero". The authors say the evidence
+  "does not indicate that spending does not matter", but that adding resources without addressing how they are used
+  "provides little assurance that student achievement will improve"
+  [SRC:reference/2023-07_handel-hanushek_cato-research-brief-342.pdf p.1]
+  [SRC:reference/2023-07_handel-hanushek_cato-research-brief-342.pdf p.2].
 - The 2024 report's list of research articles includes Baker, Farrie and Sciarra (2016), "Mind the Gap: 20 Years of
   Progress and Retrenchment in School Funding and Achievement Gaps" (a 2016 research report), alongside studies of class size (Tennessee's Student Teacher
   Achievement Ratio project), early childhood programs and community schools [SRC:ode/qec/2024_qem_report.pdf p.112]
